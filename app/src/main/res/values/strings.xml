@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">Nashmi</string>
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+
+    <string name="langauge_code">en</string>
+    <string name="change_langauge">العربية</string>
+    <string name="login_with_phone">Login with phone</string>
+    <string name="or">or</string>
+    <string name="skip_without_login">Skip</string>
+    <string name="i_agree_to_the">I agree to thee</string>
+    <string name="terms_and_conditions">Terms and condtions</string>
+    <string name="in_addition_to">and</string>
+
+    <string name="policy_of_privacy">Privacy Policy</string>
+    <string name="logo_txt">With Nashmi..Dont Worry</string>
+    <string name="complete_personl_profile">complete personl profile</string>
+    <string name="afar_one_step">you are afar one step complete data to start</string>
+    <string name="profile_picture">profile picture</string>
+    <string name="full_name">full name</string>
+    <string name="email">email</string>
+    <string name="male">male</string>
+    <string name="female">female</string>
+    <string name="finish_profile">Finish</string>
+    <string name="skip_now">skip now</string>
+    <string name="gallery">Gallery</string>
+    <string name="camera">camera</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+
+    <string name="need_open_location">need open your location to can see the nearst places from you</string>
+    <string name="enable_location">enable location</string>
+    <string name="search_on_place">search on place</string>
+
+    <!-- NewOrder Screen-->
+    <string name="new_order_title">new order</string>
+    <string name="delivery_location">Delivery location</string>
+    <string name="what_is_your_order_from_store">what is your order</string>
+    <string name="determine_order_details_specifically">determine order details specifically</string>
+    <string name="enter_promo_code">Enter promo code</string>
+    <string name="discount_50_percenteage">dicount 50% (delivery fees)</string>
+    <string name="order_now">order now</string>
+    <string name="select_destination_address">select destination address</string>
+
+    <!-- PickupLocation Screen-->
+    <string name="pickup_location_title">delivery place</string>
+    <string name="search">search</string>
+    <string name="send">send</string>
+    <string name="house_building_apartment">House number / Building / Apartment</string>
+    <string name="make_sure_there_is_connection">Make sure there is a connection</string>
+    <string name="no_internet_connection">No Internet connection</string>
+
+    <!-- completeProfile Screen-->
+    <string name="name_is_required">Name is rquired</string>
+    <string name="enter_minimum_3_letters">Minimum 3 letters</string>
+    <string name="maximum_50_letter">Maximum 50 Letter</string>
+    <string name="name_must_be_only_letters">Name Must Be only letters</string>
+    <string name="enter_valid_mail">Enter valid Email</string>
+    <string name="toke_not_found">token not found</string>
+    <string name="save_user_info_successfully">Save User Successfully</string>
+    <string name="write_message">Write message</string>
+    <string name="choose_image">Choose image</string>
+    <string name="close_order">Close order</string>
+    <string name="share_location">Share your location</string>
+    <string name="change_driver">Change driver</string>
+    <string name="create_complain">Create a complain</string>
+
+    <!-- PickupLocation Screen-->
+
+    <string name="next">Next</string>
+    <string name="skip_without_login_">Skip without login</string>
+    <string name="edit">تعديل</string>
+    <string name="verify">Verify</string>
+    <string name="resend_verification">إعادة إرسال رمز التنشيط</string>
+    <string name="write_your_phone_number">Please write your phone number</string>
+    <string name="phone_number">Phone number</string>
+
+
+</resources>

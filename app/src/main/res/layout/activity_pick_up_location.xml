@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:focusableInTouchMode="true">
+
+    <fragment
+        android:id="@+id/fragment_map_pickup_location"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.activity.pickuplocation.PickUpLocationActivity" />
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorAccent"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <LinearLayout
+            android:id="@+id/linear_layout_search_area"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:background="@color/white"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageButton
+                android:id="@+id/imgbtn_search_location"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.1"
+                android:background="@color/white"
+                android:contentDescription="@null"
+                android:src="@drawable/search" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_weight="0.9"
+                android:gravity="center_vertical"
+                android:hint="@string/search"
+                android:textColor="@color/outer_space"
+                android:textSize="20sp"
+
+                />
+
+        </LinearLayout>
+    </android.support.constraint.ConstraintLayout>
+
+
+    <ImageView
+        android:id="@+id/pin_center_map"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@null"
+        android:src="@drawable/gps_fixed_indicator"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ProgressBar
+        android:id="@+id/progress_bar_pickup_location"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"></ProgressBar>
+
+
+    <ImageButton
+        android:id="@+id/btn_detect_location"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@color/fui_transparent"
+        android:src="@drawable/detect_location"
+        app:layout_constraintBottom_toTopOf="@+id/view_pickup_location_frame"
+        app:layout_constraintStart_toStartOf="@+id/view_pickup_location_frame" />
+
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/view_pickup_location_frame"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_margin="10dp"
+        android:background="@drawable/view_rounded_corner"
+        android:padding="10dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:id="@+id/tv_pickup_address"
+            android:layout_width="wrap_content"
+            android:layout_height="25dp"
+            android:text="@string/select_destination_address"
+            android:textColor="@color/outer_space"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="@id/view_pickup_location_frame"
+            app:layout_constraintTop_toTopOf="@id/view_pickup_location_frame" />
+
+        <EditText
+            android:id="@+id/et_house_building_flat"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/edit_text_shape"
+            android:hint="@string/house_building_apartment"
+            android:imeOptions="actionDone"
+            android:maxLength="40"
+            android:maxLines="1"
+            android:padding="3dp"
+            android:singleLine="true"
+            android:textColor="@color/paynegrey"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toEndOf="@id/view_pickup_location_frame"
+            app:layout_constraintStart_toStartOf="@id/view_pickup_location_frame"
+            app:layout_constraintTop_toBottomOf="@id/tv_pickup_address" />
+
+        <Button
+            android:id="@+id/btn_send_pickedup_location"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/button_selector"
+            android:enabled="false"
+            android:text="@string/send"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="@id/view_pickup_location_frame"
+            app:layout_constraintStart_toStartOf="@id/view_pickup_location_frame"
+            app:layout_constraintTop_toBottomOf="@id/et_house_building_flat" />
+
+
+    </android.support.constraint.ConstraintLayout>
+
+
+</android.support.constraint.ConstraintLayout>

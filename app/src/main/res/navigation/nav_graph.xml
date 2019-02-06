@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_newOrderFragment"
+            app:destination="@id/newOrderFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/newOrderFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.neworder.NewOrderFragment"
+        android:label="fragment_new_order"
+        tools:layout="@layout/fragment_new_order" >
+        <action
+            android:id="@+id/action_newOrderFragment_to_pickupLocationFragment"
+            app:destination="@id/pickupLocationFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/pickupLocationFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment"
+        android:label="fragment_pickup_location"
+        tools:layout="@layout/fragment_pickup_location" />
+</navigation>

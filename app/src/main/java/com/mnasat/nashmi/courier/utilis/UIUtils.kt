@@ -1,0 +1,148 @@
+package com.mnasat.nashmi.courier.utilis
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.support.v4.app.FragmentActivity
+import android.text.SpannableStringBuilder
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
+import android.util.Log
+import android.view.View
+import android.view.WindowManager
+import android.widget.TextView
+import android.widget.Toast
+import com.firebase.ui.auth.AuthUI
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.PhoneAuthCredential
+import com.google.firebase.auth.PhoneAuthProvider
+import com.mnasat.nashmi.courier.BuildConfig
+import com.mnasat.nashmi.courier.R
+import java.util.*
+import java.util.concurrent.TimeUnit
+
+
+
+fun enableFullScreen(activity: FragmentActivity?) {
+    //show system UI
+    activity!!.window?.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
+
+    //show navigation bar
+    activity.window!!.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+
+
+}
+
+fun disableFullScreen(activity: FragmentActivity?) {
+    //hide system UI
+    activity!!.window!!.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+
+    //hide navigation bar
+    activity.window!!.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+
+
+}
+
+/*concatenate text view to in inject it with clickable links*/
+fun customTextView(view: TextView, activity: Activity) {
+    val spanTxt = SpannableStringBuilder("")
+    val txt1 = SpannableStringBuilder(activity.applicationContext.resources.getString(R.string.i_agree_to_the))
+    val txt2 = SpannableStringBuilder(activity.applicationContext.resources.getString(R.string.terms_and_conditions))
+    val txt3 = SpannableStringBuilder(activity.applicationContext.resources.getString(R.string.in_addition_to))
+    val txt4 = SpannableStringBuilder(activity.applicationContext.resources.getString(R.string.policy_of_privacy))
+
+    spanTxt.append(txt1)
+    spanTxt.append(" ")
+    spanTxt.append(txt2)
+    spanTxt.setSpan(object : ClickableSpan() {
+        override fun onClick(widget: View) {
+            openWebViewActivity(TERMS_AND_CONDITIONS_URL, R.string.terms_and_conditions, activity)
+        }
+    }, spanTxt.length - txt2.length, spanTxt.length, 0)
+    spanTxt.append(" ")
+    spanTxt.append(txt3)
+    spanTxt.append(" ")
+    spanTxt.append(txt4)
+    spanTxt.setSpan(object : ClickableSpan() {
+        override fun onClick(widget: View) {
+            openWebViewActivity(PRVACY_POLICY_URL, R.string.policy_of_privacy, activity)
+        }
+    }, spanTxt.length - txt4.length, spanTxt.length, 0)
+    view.movementMethod = LinkMovementMethod.getInstance()
+    view.setText(spanTxt, TextView.BufferType.SPANNABLE)
+}
+
+/*Use firebaseUI to Authenticate with phone*/
+fun loginWithFirebaseUI(fragmentActivity: FragmentActivity) {
+
+    //Choose authentication providers
+    val providers = arrayListOf(
+            AuthUI.IdpConfig.PhoneBuilder().build())
+
+    // login by mobile number
+    fragmentActivity.startActivityForResult(
+            AuthUI.getInstance()
+                    .createSignInIntentBuilder()
+                    .setTheme(R.style.AppTheme)
+                    .setIsSmartLockEnabled(!BuildConfig.DEBUG /* credentials */, true /* hints */)
+                    .setAvailableProviders(providers)
+                    .build(),
+            RC_FIREBASE_SIGN_IN)
+
+}
+
+
+fun loginWithFirebase(fragmentActivity: FragmentActivity,phoneNumber : String ,callbacks : PhoneAuthProvider.OnVerificationStateChangedCallbacks){
+
+    if (phoneNumber.isNotEmpty()) {
+        PhoneAuthProvider.getInstance().verifyPhoneNumber(
+                phoneNumber,      // Phone number to verify
+                60,               // Timeout duration
+                TimeUnit.SECONDS, // Unit of timeout
+                fragmentActivity,             // Activity (for callback binding)
+                callbacks)
+    }else{
+        Toast.makeText(fragmentActivity,fragmentActivity.getString(R.string.write_your_phone_number),Toast.LENGTH_LONG).show()
+    }
+}
+
+
+
+fun changeLanguage(context: Context, language: String) {
+    val locale = Locale(language)
+    Locale.setDefault(locale)
+
+    val config = context.resources.configuration
+    config.setLocale(locale)
+    context.createConfigurationContext(config)
+    context.resources.updateConfiguration(config, context.resources.displayMetrics)
+}
+
+fun switchLanguage(activity: Activity?) {
+    var langCode = ""
+
+    //get current language of app
+    when (activity!!.applicationContext.resources.getString(R.string.langauge_code)) {
+        "ar" -> langCode = "en"
+        "en" -> langCode = "ar"
+    }
+
+
+    //change language
+    changeLanguage(context = activity.applicationContext, language = langCode)
+
+    //recreate activity to display it with new selected language
+    activity.recreate()
+}
+
+fun hideActionBar(supportActionBar: android.support.v7.app.ActionBar?) {
+    supportActionBar?.hide()
+}
+
+fun openWebViewActivity(url: String, titleRes: Int, activity: Activity) {
+    val intent = Intent("android.intent.action.webviewactivity")
+    intent.putExtra("URL", url)
+    intent.putExtra("TITLE", activity.resources.getString(titleRes))
+    activity.startActivity(intent)
+}

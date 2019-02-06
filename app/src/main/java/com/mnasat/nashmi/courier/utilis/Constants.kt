@@ -1,0 +1,39 @@
+package com.mnasat.nashmi.courier.utilis
+
+
+//request code send from login Activity to firebase Activity
+const val RC_FIREBASE_SIGN_IN: Int = 123
+const val RC_OPEN_CAMERA: Int = 101
+const val RC_OPEN_GALLERY: Int = 1
+const val TERMS_AND_CONDITIONS_URL: String = "https://www.mnasat.com/"
+const val PRVACY_POLICY_URL: String = "https://www.mnasat.com/"
+
+//map pickup location
+const val TAG_FETCHED_LAT: String = "lat"
+const val TAG_FETCHED_LNG: String = "lng"
+const val TAG_FETCHED_RESULT_RECEIVER: String = "receiverTag"
+const val TAG_CITY_NAME: String = "cityName"
+const val DEFAULT_FETCHED_LAT: Double = 30.0
+const val DEFAULT_FETCHED_LNG: Double = 30.0
+const val RC_FETSH_ADDRESS_RECEIVER: Int = 0
+const val RC_PICKUP_LOCATION_ACTIVITY: Int = 104
+const val RESULT_FULL_ADDRESS: String = "FullAddress"
+
+//Backend Constants
+const val USER_TYPE: String = "User"
+const val DEVICE_TYPE: String = "Android"
+const val DEVICE_ID: String = "0000"
+const val GENDER_MALE: String = "Male"
+const val GENDER_FEMALE: String = "Female"
+const val STATUS_SUCCESS: String = "Success"
+const val STATUS_Failure: String = "Failure"
+const val OBSERVALABL_INITIAL_VALUE: String = "initial Value"
+const val COUNTRY_CODE: String = "country_code"
+const val PHONE_NUMBER: String = "phone_number"
+const val FIREBASE_VERIFICATION_ID: String = "firebase_verification_id"
+const val RESEND_TOKEN: String = "resend_token"
+
+
+
+
+
