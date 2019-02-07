@@ -48,7 +48,7 @@ class LoginViewModel : ViewModel() {
                         Log.e("LoginTag", loginResponse.message)
                         return
                     }
-                    
+
                     //update token and it will update ui
                     tokenMutableLiveData.value = loginResponse.response.access_token
 

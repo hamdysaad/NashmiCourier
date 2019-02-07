@@ -18,6 +18,7 @@ import kotlinx.android.synthetic.main.activity_complete_profile.*
 
 class CompleteProfileActivity : BaseActivity() {
     var user: User = User()
+    var type : Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,8 +26,6 @@ class CompleteProfileActivity : BaseActivity() {
         setContentView(R.layout.activity_complete_profile)
 
         val model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
-
-
 
 
 
@@ -39,7 +38,6 @@ class CompleteProfileActivity : BaseActivity() {
 
             // saving is success
             model.saveUserInfo(user = user)
-
 
             //observe status
             model.state.observe(this, Observer<String> {
@@ -63,10 +61,14 @@ class CompleteProfileActivity : BaseActivity() {
         }
 
         iv_profile_picture.setOnClickListener {
+            type = 1
             openPickupImageDialog(this)
         }
 
-
+        idPhotoContainer.setOnClickListener {
+            type = 2
+            openPickupImageDialog(this)
+        }
     }
 
 
@@ -76,12 +78,19 @@ class CompleteProfileActivity : BaseActivity() {
 
             if (requestCode == RC_OPEN_CAMERA) {
                 user.profilePicture = getCapturedImageFromCamera(this)
-                iv_profile_picture.setImageBitmap(user.profilePicture)
+               when(type) {
+                   1 -> iv_profile_picture.setImageBitmap(user.profilePicture)
+                   2 -> ivIdPhoto.setImageBitmap(user.profilePicture)
+               }
+
             }
 
             if (requestCode == RC_OPEN_GALLERY) {
                 user.profilePicture = getSelectedImageFromGallery(this, data)
-                iv_profile_picture.setImageBitmap(user.profilePicture)
+                when(type) {
+                    1 -> iv_profile_picture.setImageBitmap(user.profilePicture)
+                    2 -> ivIdPhoto.setImageBitmap(user.profilePicture)
+                }
 
             }
         }

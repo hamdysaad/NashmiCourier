@@ -9,6 +9,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
+import com.appizona.yehiahd.fastsave.FastSave
 import com.firebase.ui.auth.ErrorCodes
 import com.firebase.ui.auth.IdpResponse
 import com.google.firebase.FirebaseException
@@ -22,9 +23,14 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.sign_in_layout.*
+import com.mnasat.nashmi.courier.utilis.LocaleUtils.ARABIC_LANG_CODE
+import com.mnasat.nashmi.courier.utilis.LocaleUtils.ENGLISH_LANG_CODE
+
+
 
 
 class LoginActivity : BaseActivity() {
@@ -33,12 +39,11 @@ class LoginActivity : BaseActivity() {
     private var storedVerificationId :String? = ""
     private var countryCode :String? = ""
     private var phoneNumber :String? = ""
+    private var lang :String? = ""
     private var resendToken :PhoneAuthProvider.ForceResendingToken? = null
 
     private var dialog : AlertDialog? = null
-
-
-
+    var callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks? = null
 
 
 
@@ -47,22 +52,60 @@ class LoginActivity : BaseActivity() {
         hideActionBar(supportActionBar = supportActionBar)
         setContentView(R.layout.sign_in_layout)
 
-
        dialog = SpotsDialog.Builder().setCancelable(false).setContext(this).build()
         //init ViewModel
-
         btn_langauge.setOnClickListener {
-            switchLanguage(this)
+            changeLanguage()
         }
 
-        var callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
+       initFireBaseCallBack()
+
+        btnNext.setOnClickListener {
+            //check InternetConnection
+            if (etPhoneNumber.text.toString().length in 9..11) {
+                if (!isInternetConnected(this)) {
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+                    return@setOnClickListener
+                }
+
+                dialog?.show()
+                countryCode = tvCountryCode.selectedCountryCode.toString()
+                phoneNumber = etPhoneNumber.text.toString()
+                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+
+            }else{
+                Toast.makeText(this@LoginActivity,getString(R.string.incorrect_phone_number),Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        btnSkip.setOnClickListener {
+            startActivity(Intent(this, EnableLocationActivity::class.java))
+        }
+
+        //set policy and terms text
+        customTextView(tv_terms_policy, this)
+
+    }
+
+    private fun changeLanguage(){
+        if (btn_langauge.text.toString() == "English") {
+            LocaleUtils.setLocale(this@LoginActivity, LocaleUtils.ARABIC_LANG_CODE)
+        } else {
+            LocaleUtils.setLocale(this@LoginActivity, LocaleUtils.ENGLISH_LANG_CODE)
+        }
+        val refresh = Intent(this@LoginActivity, SplashActivity::class.java)
+        startActivity(refresh)
+        this@LoginActivity.finish()
+    }
+
+    private fun initFireBaseCallBack(){
+         callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
 
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
                 dialog?.dismiss()
                 Log.d("Sh", "onVerificationCompleted:" + credential)
 //                signInWithPhoneAuthCredential(credential,this@VerificationActivity,auth)
                 Toast.makeText(this@LoginActivity,"Verification failed",Toast.LENGTH_LONG).show()
-
             }
             override fun onVerificationFailed(e: FirebaseException) {
                 dialog?.dismiss()
@@ -80,7 +123,6 @@ class LoginActivity : BaseActivity() {
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
                 dialog?.dismiss()
-
                 Toast.makeText(this@LoginActivity,"Success",Toast.LENGTH_LONG).show()
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId
@@ -93,73 +135,6 @@ class LoginActivity : BaseActivity() {
                 startActivity(intent)
             }
         }
-
-
-        btnNext.setOnClickListener {
-
-            //check InternetConnection
-            if (!isInternetConnected(this)) {
-                startActivity(Intent(this, NoInternetConnection::class.java))
-                return@setOnClickListener
-            }
-
-            dialog?.show()
-            countryCode = tvCountryCode.selectedCountryCode.toString()
-            phoneNumber = etPhoneNumber.text.toString()
-            loginWithFirebase(this, "+"+countryCode + "" + phoneNumber, callbacks)
-
-        }
-
-        btnSkip.setOnClickListener {
-            startActivity(Intent(this, EnableLocationActivity::class.java))
-        }
-
-        btn_langauge.setOnClickListener {
-            switchLanguage(this)
-        }
-        //set policy and terms text
-        customTextView(tv_terms_policy, this)
-
     }
-
-
-    /*override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        val tag = "LoginActivity"
-
-        if (requestCode == RC_FIREBASE_SIGN_IN) {
-            val response = IdpResponse.fromResultIntent(data)
-
-            // Successfully signed in
-            if (resultCode == Activity.RESULT_OK) {
-
-                //get mobile number just saved in firebase
-                user.phoneNumber = getUserPhoneNumber()
-
-                //save user in database
-                model!!.addUser(user)
-
-                //finish LoginActivity
-                this.finish()
-
-                //launch next activity
-                startActivity(Intent(this, CompleteProfileActivity::class.java))
-                return
-            }
-
-            // User pressed back button
-            if (response == null) {
-                Log.e(tag, "Login canceled by User")
-                return
-            }
-
-            //display error
-            when (response.error!!.errorCode) {
-                ErrorCodes.NO_NETWORK -> Log.e(tag, "No Internet Connection")
-                ErrorCodes.UNKNOWN_ERROR -> Log.e(tag, "Unknown Error")
-            }
-
-        }
-    }*/
 
 }

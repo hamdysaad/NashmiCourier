@@ -4,9 +4,14 @@ import android.app.Activity
 import android.app.Application
 import android.content.pm.ActivityInfo
 import android.os.Bundle
+import com.appizona.yehiahd.fastsave.FastSave
 
 class NashmiApplication : Application() {
 
+    override fun onCreate() {
+        super.onCreate()
+        FastSave.init(applicationContext)
+    }
     fun Application.applyAutoInjector() = registerActivityLifecycleCallbacks(
             object : Application.ActivityLifecycleCallbacks {
 

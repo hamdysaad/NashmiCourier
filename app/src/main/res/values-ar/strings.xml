@@ -10,7 +10,7 @@
 
 
     <string name="langauge_code">ar</string>
-    <string name="change_langauge">English</string>
+    <string name="change_langauge">العربية</string>
     <string name="app_name">نشمي</string>
     <string name="login_with_phone">التسجيل برقم الجوال</string>
     <string name="or">او</string>
@@ -74,5 +74,11 @@
     <string name="resend_verification">إعادة إرسال رمز التنشيط</string>
     <string name="write_your_phone_number">Please write your phone number</string>
     <string name="phone_number">رقم الهاتف</string>
+    <string name="verification_code_is_not_correct">الرقم التاكيدى غير صحيح</string>
+    <string name="with_nashmi_dont_worry">مع نشمي .. لا تشيل هم</string>
+    <string name="we_will_send_activitation_code">سنرسل لك رمز التفعيل لتوثيق حسابك</string>
+    <string name="id_number">رقم الهوية</string>
+    <string name="identity_photo">صورة الهوية</string>
+    <string name="incorrect_phone_number">رقم الهاتف غير صحيح</string>
 
 </resources>

@@ -6,9 +6,13 @@ import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.support.v4.app.FragmentActivity
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.View
+import android.widget.EditText
 import android.widget.Toast
 import com.google.firebase.FirebaseException
 import com.google.firebase.FirebaseTooManyRequestsException
@@ -18,6 +22,7 @@ import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.*
@@ -25,22 +30,24 @@ import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.sign_in_layout.*
 import kotlinx.android.synthetic.main.verification_layout.*
 
-class VerificationActivity : AppCompatActivity(),View.OnClickListener {
+class VerificationActivity : BaseActivity(), View.OnClickListener {
 
     private val TAG = "VerificationActivity"
 
     private lateinit var auth: FirebaseAuth
 
-    private var storedVerificationId :String? = ""
-    private var countryCode :String? = ""
-    private var phoneNumber :String? = ""
-    private var resendToken :PhoneAuthProvider.ForceResendingToken? = null
+    private var storedVerificationId: String? = ""
+    private var countryCode: String? = ""
+    private var phoneNumber: String? = ""
+    private var resendToken: PhoneAuthProvider.ForceResendingToken? = null
     private var model: LoginViewModel? = null
-    var code : String? = null
-    var callbacks : PhoneAuthProvider.OnVerificationStateChangedCallbacks? =null
+    var code: String? = null
+    var callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks? = null
 
     var user: User = User()
-    private var dialog : AlertDialog? = null
+    private var dialog: AlertDialog? = null
+
+    internal var cTimer: CountDownTimer? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,37 +72,16 @@ class VerificationActivity : AppCompatActivity(),View.OnClickListener {
 
         })
 
-        callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
 
-            override fun onVerificationCompleted(credential: PhoneAuthCredential) {
-                dialog?.dismiss()
-                Log.d("Sh", "onVerificationCompleted:" + credential)
-//                signInWithPhoneAuthCredential(credential,this@VerificationActivity,auth)
-                Toast.makeText(this@VerificationActivity,"Verification failed",Toast.LENGTH_LONG).show()
-            }
+        initLoginCallBacks()
 
-            override fun onVerificationFailed(e: FirebaseException) {
-                dialog?.dismiss()
-                Log.w(TAG, "onVerificationFailed", e)
-                e.printStackTrace()
-                if (e is FirebaseAuthInvalidCredentialsException) {
-                    e.printStackTrace()
-                    Toast.makeText(this@VerificationActivity,"Invalid request",Toast.LENGTH_LONG).show()
-                } else if (e is FirebaseTooManyRequestsException) {
+        countDownTimer()
 
-                }
-            }
-            override fun onCodeSent(
-                    verificationId: String?,
-                    token: PhoneAuthProvider.ForceResendingToken
-            ) {
-                dialog?.dismiss()
-                Toast.makeText(this@VerificationActivity,"Success",Toast.LENGTH_LONG).show()
-                // Save verification ID and resending token so we can use them later
-                storedVerificationId = verificationId
-                resendToken = token
-            }
-        }
+        editTextWatcher(etFirstNumberFromLeft, etSecondNumberFromLeft)
+        editTextWatcher(etSecondNumberFromLeft, etThirdNumberFromLeft)
+        editTextWatcher(etThirdNumberFromLeft, etForthNumberFromLeft)
+        editTextWatcher(etForthNumberFromLeft, etFifthNumberFromLeft)
+        editTextWatcher(etFifthNumberFromLeft, etSixthNumberFromLeft)
 
         btnVerify.setOnClickListener(this)
         btnEdit.setOnClickListener(this)
@@ -105,37 +91,76 @@ class VerificationActivity : AppCompatActivity(),View.OnClickListener {
 
 
     override fun onClick(v: View?) {
-        when(v?.id){
-            R.id.btnVerify ->{
-                code = etFirstNumberFromLeft.text.toString()+
-                        etSecondNumberFromLeft.text.toString()+
-                        etThirdNumberFromLeft.text.toString()+
-                        etForthNumberFromLeft.text.toString()+
-                        etFifthNumberFromLeft.text.toString()+
-                        etSixthNumberFromLeft.text.toString()
+        when (v?.id) {
+            R.id.btnVerify -> {
+                if (checkValidation()) {
+                    code = etFirstNumberFromLeft.text.toString() +
+                            etSecondNumberFromLeft.text.toString() +
+                            etThirdNumberFromLeft.text.toString() +
+                            etForthNumberFromLeft.text.toString() +
+                            etFifthNumberFromLeft.text.toString() +
+                            etSixthNumberFromLeft.text.toString()
 
-                val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+                    val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
 
-                signInWithPhoneAuthCredential(credential,this,auth)
+                    signInWithPhoneAuthCredential(credential, this, auth)
+                } else {
+                    Toast.makeText(this, getString(R.string.verification_code_is_not_correct), Toast.LENGTH_SHORT).show()
+                }
 
             }
-            R.id.btnEdit ->{
+            R.id.btnEdit -> {
                 finish()
             }
-            R.id.tvResendVeri ->{
+            R.id.tvResendVeri -> {
+
                 if (!isInternetConnected(this)) {
                     startActivity(Intent(this, NoInternetConnection::class.java))
                     return
                 }
 
+                countDownTimer()
                 dialog?.show()
-                countryCode = tvCountryCode.selectedCountryCode.toString()
-                phoneNumber = etPhoneNumber.text.toString()
-                loginWithFirebase(this, "+"+countryCode + "" + phoneNumber, callbacks!!)
+                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+
             }
         }
     }
 
+
+    private fun initLoginCallBacks() {
+        callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
+            override fun onVerificationCompleted(credential: PhoneAuthCredential) {
+                dialog?.dismiss()
+                Log.d("Sh", "onVerificationCompleted:" + credential)
+//                signInWithPhoneAuthCredential(credential,this@VerificationActivity,auth)
+                Toast.makeText(this@VerificationActivity, "Verification failed", Toast.LENGTH_LONG).show()
+            }
+
+            override fun onVerificationFailed(e: FirebaseException) {
+                dialog?.dismiss()
+                Log.w(TAG, "onVerificationFailed", e)
+                e.printStackTrace()
+                if (e is FirebaseAuthInvalidCredentialsException) {
+                    e.printStackTrace()
+                    Toast.makeText(this@VerificationActivity, "Invalid request", Toast.LENGTH_LONG).show()
+                } else if (e is FirebaseTooManyRequestsException) {
+
+                }
+            }
+
+            override fun onCodeSent(
+                    verificationId: String?,
+                    token: PhoneAuthProvider.ForceResendingToken
+            ) {
+                dialog?.dismiss()
+                Toast.makeText(this@VerificationActivity, "Success", Toast.LENGTH_LONG).show()
+                // Save verification ID and resending token so we can use them later
+                storedVerificationId = verificationId
+                resendToken = token
+            }
+        }
+    }
 
     private fun signInWithPhoneAuthCredential(credential: PhoneAuthCredential, fragmentActivity: FragmentActivity, auth: FirebaseAuth) {
         auth.signInWithCredential(credential)
@@ -143,7 +168,7 @@ class VerificationActivity : AppCompatActivity(),View.OnClickListener {
                     if (task.isSuccessful) {
                         // Sign in success, update UI with the signed-in user's information
                         Log.d(TAG, "signInWithCredential:success")
-                        Toast.makeText(fragmentActivity,"Success",Toast.LENGTH_LONG).show()
+                        Toast.makeText(fragmentActivity, "Success", Toast.LENGTH_LONG).show()
 
                         user.phoneNumber = getUserPhoneNumber()
                         //save user in database
@@ -156,14 +181,79 @@ class VerificationActivity : AppCompatActivity(),View.OnClickListener {
                     } else {
                         // Sign in failed, display a message and update the UI
                         Log.w("Unable to login", "signInWithCredential:failure", task.exception)
-                        Toast.makeText(fragmentActivity,"Failed",Toast.LENGTH_LONG).show()
+                        Toast.makeText(fragmentActivity, "Failed", Toast.LENGTH_LONG).show()
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
-                            Toast.makeText(fragmentActivity,"The verification code entered was invalid",Toast.LENGTH_LONG).show()
+                            Toast.makeText(fragmentActivity, "The verification code entered was invalid", Toast.LENGTH_LONG).show()
                         }
                     }
                 }
     }
+
+    private fun countDownTimer() {
+
+        cTimer = object : CountDownTimer(30000, 1000) {
+
+            override fun onTick(millisUntilFinished: Long) {
+                tvResendVeri.setEnabled(false)
+                tvResendVeri.setTextColor(resources.getColor(R.color.paynegrey))
+                tvTimer.setTextColor(resources.getColor(R.color.selectiveyellow))
+                tvTimer.setText("Wait 00:" + millisUntilFinished / 1000)
+            }
+
+            override fun onFinish() {
+                tvResendVeri.setEnabled(true)
+                tvResendVeri.setTextColor(resources.getColor(R.color.selectiveyellow))
+                tvTimer.setTextColor(resources.getColor(R.color.paynegrey))
+            }
+
+        }.start()
+
+    }
+
+    //cancel timer
+    internal fun cancelTimer() {
+        if (cTimer != null)
+            cTimer!!.cancel()
+    }
+
+    internal fun checkValidation(): Boolean {
+        if (etFirstNumberFromLeft.text.isNotEmpty() &&
+                etSecondNumberFromLeft.text.isNotEmpty() &&
+                etThirdNumberFromLeft.text.isNotEmpty() &&
+                etForthNumberFromLeft.text.isNotEmpty() &&
+                etFifthNumberFromLeft.text.isNotEmpty() &&
+                etSixthNumberFromLeft.text.isNotEmpty()
+        ) {
+
+            return true
+        }
+        return false
+    }
+
+    internal fun editTextWatcher(firstEditText: EditText, secondEditText: EditText) {
+        firstEditText.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                if (firstEditText.text.isNotEmpty()) {
+                    secondEditText.requestFocus()
+                }
+            }
+
+        })
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        cancelTimer()
+    }
+
 
 }

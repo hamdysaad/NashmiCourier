@@ -10,11 +10,11 @@
 
 
     <string name="langauge_code">en</string>
-    <string name="change_langauge">العربية</string>
+    <string name="change_langauge">English</string>
     <string name="login_with_phone">Login with phone</string>
     <string name="or">or</string>
     <string name="skip_without_login">Skip</string>
-    <string name="i_agree_to_the">I agree to thee</string>
+    <string name="i_agree_to_the">I agree to the</string>
     <string name="terms_and_conditions">Terms and condtions</string>
     <string name="in_addition_to">and</string>
 
@@ -80,6 +80,12 @@
     <string name="resend_verification">إعادة إرسال رمز التنشيط</string>
     <string name="write_your_phone_number">Please write your phone number</string>
     <string name="phone_number">Phone number</string>
+    <string name="verification_code_is_not_correct">The verification code is not correct</string>
+    <string name="with_nashmi_dont_worry">With Nashmi..you don\'t have to worry</string>
+    <string name="we_will_send_activitation_code">We\'ll send you an activation code to document your account</string>
+    <string name="id_number">Id number</string>
+    <string name="identity_photo">Identity photo</string>
+    <string name="incorrect_phone_number">Incorrect phone number</string>
 
 
 </resources>

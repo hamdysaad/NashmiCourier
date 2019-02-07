@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.utilis
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.support.v4.app.FragmentActivity
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
@@ -21,6 +22,9 @@ import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import java.util.*
 import java.util.concurrent.TimeUnit
+import android.support.v4.content.ContextCompat.startActivity
+
+
 
 
 
@@ -47,17 +51,17 @@ fun disableFullScreen(activity: FragmentActivity?) {
 /*concatenate text view to in inject it with clickable links*/
 fun customTextView(view: TextView, activity: Activity) {
     val spanTxt = SpannableStringBuilder("")
-    val txt1 = SpannableStringBuilder(activity.applicationContext.resources.getString(R.string.i_agree_to_the))
-    val txt2 = SpannableStringBuilder(activity.applicationContext.resources.getString(R.string.terms_and_conditions))
-    val txt3 = SpannableStringBuilder(activity.applicationContext.resources.getString(R.string.in_addition_to))
-    val txt4 = SpannableStringBuilder(activity.applicationContext.resources.getString(R.string.policy_of_privacy))
+    val txt1 = SpannableStringBuilder(activity.getString(R.string.i_agree_to_the))
+    val txt2 = SpannableStringBuilder(activity.getString(R.string.terms_and_conditions))
+    val txt3 = SpannableStringBuilder(activity.getString(R.string.in_addition_to))
+    val txt4 = SpannableStringBuilder(activity.getString(R.string.policy_of_privacy))
 
     spanTxt.append(txt1)
     spanTxt.append(" ")
     spanTxt.append(txt2)
     spanTxt.setSpan(object : ClickableSpan() {
         override fun onClick(widget: View) {
-            openWebViewActivity(TERMS_AND_CONDITIONS_URL, R.string.terms_and_conditions, activity)
+            openWebViewActivity(TERMS_AND_CONDITIONS_URL, activity.getString(R.string.terms_and_conditions), activity)
         }
     }, spanTxt.length - txt2.length, spanTxt.length, 0)
     spanTxt.append(" ")
@@ -66,7 +70,7 @@ fun customTextView(view: TextView, activity: Activity) {
     spanTxt.append(txt4)
     spanTxt.setSpan(object : ClickableSpan() {
         override fun onClick(widget: View) {
-            openWebViewActivity(PRVACY_POLICY_URL, R.string.policy_of_privacy, activity)
+            openWebViewActivity(PRVACY_POLICY_URL, activity.getString(R.string.policy_of_privacy), activity)
         }
     }, spanTxt.length - txt4.length, spanTxt.length, 0)
     view.movementMethod = LinkMovementMethod.getInstance()
@@ -140,9 +144,14 @@ fun hideActionBar(supportActionBar: android.support.v7.app.ActionBar?) {
     supportActionBar?.hide()
 }
 
-fun openWebViewActivity(url: String, titleRes: Int, activity: Activity) {
-    val intent = Intent("android.intent.action.webviewactivity")
+fun openWebViewActivity(url: String , titleRes: String, activity: Activity) {
+//    val intent = Intent("android.intent.action.webviewactivity")
+    val intent = Intent(activity,WebViewActivity::class.java)
     intent.putExtra("URL", url)
-    intent.putExtra("TITLE", activity.resources.getString(titleRes))
+    intent.putExtra("TITLE", titleRes)
     activity.startActivity(intent)
+
+    /*val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    activity.startActivity(browserIntent)*/
+
 }

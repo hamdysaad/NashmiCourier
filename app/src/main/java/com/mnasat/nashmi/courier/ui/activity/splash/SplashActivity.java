@@ -25,8 +25,6 @@ public class SplashActivity extends BaseActivity {
         setContentView(R.layout.activity_splash);
 
 
-
-
         /* New Handler to start the Menu-Activity
          * and close this Splash-Screen after some seconds.*/
         /* Duration of wait */
