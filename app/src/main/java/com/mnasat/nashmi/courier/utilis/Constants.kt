@@ -32,6 +32,8 @@ const val COUNTRY_CODE: String = "country_code"
 const val PHONE_NUMBER: String = "phone_number"
 const val FIREBASE_VERIFICATION_ID: String = "firebase_verification_id"
 const val RESEND_TOKEN: String = "resend_token"
+const val CAMERA_PERMISSION: Int = 555
+const val REQUEST = 112
 
 
 

@@ -1,18 +1,28 @@
 package com.mnasat.nashmi.courier.utilis
 
+import android.Manifest
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
 import android.support.design.widget.BottomSheetDialog
+import android.support.v4.app.ActivityCompat
+import android.support.v4.content.ContextCompat
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import java.io.File
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.*
+import android.os.Build
+import pl.aprilapps.easyphotopicker.EasyImage
+import pl.tajchert.nammu.Nammu
+import pl.tajchert.nammu.PermissionCallback
+
 
 private var mCurrentPhotoPath: String = ""
 
@@ -41,11 +51,62 @@ fun openPickupImageDialog(activity: Activity) {
         dialog.hide()
     }
     cameraView!!.setOnClickListener {
-        openCamera(activity)
+
+        openEasyCamera(activity)
         dialog.hide()
     }
 
     dialog.show()
+}
+
+
+fun askForWriteToExternalStoragePermission(activity: Activity){
+    val permissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+    if (permissionCheck != PackageManager.PERMISSION_GRANTED) {
+        Nammu.askForPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE, object : PermissionCallback {
+            override fun permissionGranted() {
+                //Nothing, this sample saves to Public gallery so it needs permission
+            }
+
+            override fun permissionRefused() {
+               activity.finish()
+            }
+        })
+    }
+}
+
+
+fun openEasyCamera(activity: Activity) {
+    val permissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+    if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
+        askForCameraPermission(activity)
+    } else {
+        Nammu.askForPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE, object : PermissionCallback {
+            override fun permissionGranted() {
+                askForCameraPermission(activity)
+            }
+
+            override fun permissionRefused() {
+            }
+        })
+    }
+}
+
+fun askForCameraPermission(activity: Activity) {
+    val cameraPermissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.CAMERA)
+    if (cameraPermissionCheck == PackageManager.PERMISSION_GRANTED) {
+        EasyImage.openCameraForImage(activity, 0)
+    } else {
+        Nammu.askForPermission(activity, Manifest.permission.CAMERA, object : PermissionCallback {
+            override fun permissionGranted() {
+                EasyImage.openCameraForImage(activity, 0);
+            }
+
+            override fun permissionRefused() {
+
+            }
+        })
+    }
 }
 
 fun getCapturedImageFromCamera(activity: Activity): Bitmap {
@@ -59,7 +120,6 @@ fun getSelectedImageFromGallery(activity: Activity, intent: Intent?): Bitmap {
 
 
 private fun createImageFile(): File {
-    // Create an image file name
     val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss").format(Date())
     val imageFileName = "JPEG_" + timeStamp + "_"
     val storageDir = Environment.getExternalStoragePublicDirectory(
@@ -75,23 +135,6 @@ private fun createImageFile(): File {
     return image
 }
 
-fun openCamera(activity: Activity) {
-    val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-    if (cameraIntent.resolveActivity(activity.packageManager) != null) {
-        // Create the File where the photo should go
-        var photoFile: File? = null
-        try {
-            photoFile = createImageFile()
-        } catch (ex: IOException) {
-            // Error occurred while creating the File
-        }
 
-        // Continue only if the File was successfully created
-        if (photoFile != null) {
-            cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, Uri.fromFile(photoFile))
-            activity.startActivityForResult(cameraIntent, RC_OPEN_CAMERA)
-        }
-    }
-}
 
 

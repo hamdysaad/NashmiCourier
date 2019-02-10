@@ -62,7 +62,7 @@ class LoginActivity : BaseActivity() {
 
         btnNext.setOnClickListener {
             //check InternetConnection
-            if (etPhoneNumber.text.toString().length in 9..11) {
+            if (etPhoneNumber.text.toString().length == 9) {
                 if (!isInternetConnected(this)) {
                     startActivity(Intent(this, NoInternetConnection::class.java))
                     return@setOnClickListener
@@ -123,7 +123,7 @@ class LoginActivity : BaseActivity() {
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
                 dialog?.dismiss()
-                Toast.makeText(this@LoginActivity,"Success",Toast.LENGTH_LONG).show()
+//                Toast.makeText(this@LoginActivity,"Success",Toast.LENGTH_LONG).show()
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId
                 resendToken = token

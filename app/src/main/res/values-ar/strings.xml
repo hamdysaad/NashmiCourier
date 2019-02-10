@@ -80,5 +80,8 @@
     <string name="id_number">رقم الهوية</string>
     <string name="identity_photo">صورة الهوية</string>
     <string name="incorrect_phone_number">رقم الهاتف غير صحيح</string>
+    <string name="verififcation_code">تأكيد الكود</string>
+    <string name="enter_verification_code">أدخل رمز التحقق للرسالة التي ستتلقاها علي هاتفك</string>
+    <string name="verification_code_entered_is_invalid">كود التحقق غير صحيح</string>
 
 </resources>

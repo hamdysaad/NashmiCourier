@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.completeprofile
 
+import android.Manifest
 import android.app.Activity
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
@@ -14,18 +15,40 @@ import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivi
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_complete_profile.*
+import android.content.pm.PackageManager
+import pl.tajchert.nammu.PermissionCallback
+import android.Manifest.permission
+import android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+import android.graphics.BitmapFactory
+import pl.tajchert.nammu.Nammu
+import android.support.v4.content.ContextCompat
+import pl.aprilapps.easyphotopicker.EasyImage
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.squareup.picasso.Picasso
+import pl.aprilapps.easyphotopicker.DefaultCallback
+import java.io.File
 
 
 class CompleteProfileActivity : BaseActivity() {
     var user: User = User()
-    var type : Int = 0
+    var type: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         hideActionBar(supportActionBar = supportActionBar)
         setContentView(R.layout.activity_complete_profile)
-
+        Nammu.init(this)
         val model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
+
+
+        askForWriteToExternalStoragePermission(this)
+
+        EasyImage.configuration(this)
+                .setImagesFolderName("Nashmi images")
+                .setCopyTakenPhotosToPublicGalleryAppFolder(true)
+                .setCopyPickedImagesToPublicGalleryAppFolder(true)
+                .setAllowMultiplePickInGallery(true)
+
 
 
 
@@ -35,7 +58,6 @@ class CompleteProfileActivity : BaseActivity() {
             if (!validate()) {
                 return@setOnClickListener
             }
-
             // saving is success
             model.saveUserInfo(user = user)
 
@@ -72,26 +94,72 @@ class CompleteProfileActivity : BaseActivity() {
     }
 
 
+    private fun checkGalleryAppAvailability() {
+        if (!EasyImage.canDeviceHandleGallery(this)) {
+            //Device has no app that handles gallery intent
+//            galleryButton.setVisibility(View.GONE)
+        }
+    }
+
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
+
     override fun onActivityResult(requestCode: Int, resultCode: Int,
                                   data: Intent?) {
         if (resultCode == Activity.RESULT_OK) {
 
-            if (requestCode == RC_OPEN_CAMERA) {
-                user.profilePicture = getCapturedImageFromCamera(this)
-               when(type) {
-                   1 -> iv_profile_picture.setImageBitmap(user.profilePicture)
-                   2 -> ivIdPhoto.setImageBitmap(user.profilePicture)
-               }
-
-            }
-
             if (requestCode == RC_OPEN_GALLERY) {
                 user.profilePicture = getSelectedImageFromGallery(this, data)
-                when(type) {
-                    1 -> iv_profile_picture.setImageBitmap(user.profilePicture)
-                    2 -> ivIdPhoto.setImageBitmap(user.profilePicture)
+                when (type) {
+                    1 -> {
+                        userImageContainer.setBackgroundResource(android.R.color.transparent)
+                        iv_profile_picture.setImageBitmap(user.profilePicture)
+                    }
+                    2 -> {
+                        ivIdPhoto.setImageBitmap(user.profilePicture)
+                    }
                 }
 
+            } else {
+                EasyImage.handleActivityResult(requestCode, resultCode, data, this, object : DefaultCallback() {
+                    override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
+                        //Some error handling
+                        e!!.printStackTrace()
+                    }
+
+                    override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
+                        user.profilePicture = BitmapFactory.decodeFile(imageFiles[0].absolutePath)
+
+                        when (type) {
+                            /*   1 -> iv_profile_picture.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
+                               2 -> ivIdPhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))*/
+
+                            1 -> {
+                                if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                                    userImageContainer.setBackgroundResource(android.R.color.transparent)
+                                    Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(iv_profile_picture)
+                                }
+                            }
+                            2 -> {
+                                if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                                    Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(ivIdPhoto)
+                                }
+                            }
+                        }
+                    }
+
+                    override fun onCanceled(source: EasyImage.ImageSource?, type: Int) {
+                        //Cancel handling, you might wanna remove taken photo if it was canceled
+                        if (source == EasyImage.ImageSource.CAMERA_IMAGE) {
+                            val photoFile = EasyImage.lastlyTakenButCanceledPhoto(this@CompleteProfileActivity)
+                            photoFile?.delete()
+                        }
+                    }
+                })
             }
         }
     }

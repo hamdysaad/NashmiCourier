@@ -75,9 +75,9 @@
 
     <string name="next">Next</string>
     <string name="skip_without_login_">Skip without login</string>
-    <string name="edit">تعديل</string>
+    <string name="edit">Change</string>
     <string name="verify">Verify</string>
-    <string name="resend_verification">إعادة إرسال رمز التنشيط</string>
+    <string name="resend_verification">Resend verification code</string>
     <string name="write_your_phone_number">Please write your phone number</string>
     <string name="phone_number">Phone number</string>
     <string name="verification_code_is_not_correct">The verification code is not correct</string>
@@ -86,6 +86,9 @@
     <string name="id_number">Id number</string>
     <string name="identity_photo">Identity photo</string>
     <string name="incorrect_phone_number">Incorrect phone number</string>
+    <string name="verififcation_code">Verification code</string>
+    <string name="enter_verification_code">Enter the verification code for the message you will receive on your phone</string>
+    <string name="verification_code_entered_is_invalid">The verification code entered was invalid</string>
 
 
 </resources>

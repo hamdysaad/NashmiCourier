@@ -83,6 +83,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         editTextWatcher(etForthNumberFromLeft, etFifthNumberFromLeft)
         editTextWatcher(etFifthNumberFromLeft, etSixthNumberFromLeft)
 
+        editTextWatcherPerfomClick(etSixthNumberFromLeft)
+
         btnVerify.setOnClickListener(this)
         btnEdit.setOnClickListener(this)
         tvResendVeri.setOnClickListener(this)
@@ -168,8 +170,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     if (task.isSuccessful) {
                         // Sign in success, update UI with the signed-in user's information
                         Log.d(TAG, "signInWithCredential:success")
-                        Toast.makeText(fragmentActivity, "Success", Toast.LENGTH_LONG).show()
-
                         user.phoneNumber = getUserPhoneNumber()
                         //save user in database
                         model!!.addUser(user)
@@ -185,7 +185,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
-                            Toast.makeText(fragmentActivity, "The verification code entered was invalid", Toast.LENGTH_LONG).show()
+                            Toast.makeText(fragmentActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
                         }
                     }
                 }
@@ -196,14 +196,14 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         cTimer = object : CountDownTimer(30000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
-                tvResendVeri.setEnabled(false)
+                tvResendVeri.isEnabled = false
                 tvResendVeri.setTextColor(resources.getColor(R.color.paynegrey))
                 tvTimer.setTextColor(resources.getColor(R.color.selectiveyellow))
-                tvTimer.setText("Wait 00:" + millisUntilFinished / 1000)
+                tvTimer.text = "Wait 00:" + millisUntilFinished / 1000
             }
 
             override fun onFinish() {
-                tvResendVeri.setEnabled(true)
+                tvResendVeri.isEnabled = true
                 tvResendVeri.setTextColor(resources.getColor(R.color.selectiveyellow))
                 tvTimer.setTextColor(resources.getColor(R.color.paynegrey))
             }
@@ -232,7 +232,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         return false
     }
 
-    internal fun editTextWatcher(firstEditText: EditText, secondEditText: EditText) {
+    private fun editTextWatcher(firstEditText: EditText, secondEditText: EditText) {
         firstEditText.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
 
@@ -244,6 +244,23 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 if (firstEditText.text.isNotEmpty()) {
                     secondEditText.requestFocus()
+                }
+            }
+
+        })
+    }
+
+    private fun editTextWatcherPerfomClick(firstEditText: EditText) {
+        firstEditText.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                if (firstEditText.text.isNotEmpty()) {
+                    btnVerify.performClick()
                 }
             }
 

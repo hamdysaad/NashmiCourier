@@ -62,7 +62,7 @@ dependencies {
 
     //Glide
     implementation 'com.github.bumptech.glide:glide:4.2.0'
-    implementation 'com.squareup.picasso:picasso:2.71828'
+    implementation 'com.squareup.picasso:picasso:2.5.2'
 
     //gif
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.10'
@@ -79,6 +79,12 @@ dependencies {
 
     //fast save in shared pref
     implementation 'com.github.yehiahd:FastSave-Android:1.0.6'
+
+    //image capture
+    implementation 'com.github.jkwiecien:EasyImage:2.1.0'
+
+    //permission helper
+    implementation 'com.github.tajchert:nammu:1.1.1'
 
 
 }
