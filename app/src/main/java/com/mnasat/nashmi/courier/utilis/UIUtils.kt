@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.utilis
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.support.v4.app.FragmentActivity
 import android.text.SpannableStringBuilder
@@ -23,9 +24,8 @@ import com.mnasat.nashmi.courier.R
 import java.util.*
 import java.util.concurrent.TimeUnit
 import android.support.v4.content.ContextCompat.startActivity
-
-
-
+import android.util.Base64
+import java.io.ByteArrayOutputStream
 
 
 fun enableFullScreen(activity: FragmentActivity?) {
@@ -145,13 +145,17 @@ fun hideActionBar(supportActionBar: android.support.v7.app.ActionBar?) {
 }
 
 fun openWebViewActivity(url: String , titleRes: String, activity: Activity) {
-//    val intent = Intent("android.intent.action.webviewactivity")
+
     val intent = Intent(activity,WebViewActivity::class.java)
     intent.putExtra("URL", url)
     intent.putExtra("TITLE", titleRes)
     activity.startActivity(intent)
 
-    /*val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-    activity.startActivity(browserIntent)*/
+}
 
+
+fun encodeToBase64(image: Bitmap, compressFormat: Bitmap.CompressFormat, quality: Int): String {
+    val byteArrayOS = ByteArrayOutputStream()
+    image.compress(compressFormat, quality, byteArrayOS)
+    return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
 }

@@ -1,36 +1,24 @@
 package com.mnasat.nashmi.courier.ui.activity.login
 
-import android.app.Activity
 import android.app.AlertDialog
-import android.app.Dialog
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
-import com.appizona.yehiahd.fastsave.FastSave
-import com.firebase.ui.auth.ErrorCodes
-import com.firebase.ui.auth.IdpResponse
 import com.google.firebase.FirebaseException
 import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthProvider
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.sign_in_layout.*
-import com.mnasat.nashmi.courier.utilis.LocaleUtils.ARABIC_LANG_CODE
-import com.mnasat.nashmi.courier.utilis.LocaleUtils.ENGLISH_LANG_CODE
-
-
 
 
 class LoginActivity : BaseActivity() {
@@ -62,7 +50,7 @@ class LoginActivity : BaseActivity() {
 
         btnNext.setOnClickListener {
             //check InternetConnection
-            if (etPhoneNumber.text.toString().length == 9) {
+            if (etPhoneNumber.text.toString().length in 10..11) {
                 if (!isInternetConnected(this)) {
                     startActivity(Intent(this, NoInternetConnection::class.java))
                     return@setOnClickListener

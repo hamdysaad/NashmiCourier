@@ -21,7 +21,9 @@ import android.Manifest.permission
 import android.Manifest.permission.WRITE_EXTERNAL_STORAGE
 import android.graphics.BitmapFactory
 import pl.tajchert.nammu.Nammu
+import android.graphics.Bitmap
 import android.support.v4.content.ContextCompat
+import com.appizona.yehiahd.fastsave.FastSave
 import pl.aprilapps.easyphotopicker.EasyImage
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.squareup.picasso.Picasso
@@ -32,6 +34,9 @@ import java.io.File
 class CompleteProfileActivity : BaseActivity() {
     var user: User = User()
     var type: Int = 0
+    internal var baseImageUrl = ""
+    var base64Image: String = ""
+    private var bitmap: Bitmap? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -113,14 +118,23 @@ class CompleteProfileActivity : BaseActivity() {
         if (resultCode == Activity.RESULT_OK) {
 
             if (requestCode == RC_OPEN_GALLERY) {
-                user.profilePicture = getSelectedImageFromGallery(this, data)
+                /* iv_profile_picture.isDrawingCacheEnabled = true
+                 val imageBitmap = iv_profile_picture.getDrawingCache()*/
+                bitmap = getSelectedImageFromGallery(this, data)
+                if (bitmap != null) {
+                    base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                }
                 when (type) {
                     1 -> {
                         userImageContainer.setBackgroundResource(android.R.color.transparent)
-                        iv_profile_picture.setImageBitmap(user.profilePicture)
+                        iv_profile_picture.setImageBitmap(bitmap)
+                        user.profilePicture = base64Image
+
                     }
                     2 -> {
-                        ivIdPhoto.setImageBitmap(user.profilePicture)
+                        ivIdPhoto.setImageBitmap(bitmap)
+                        user.nationalIdPicture =  base64Image
+
                     }
                 }
 
@@ -132,20 +146,25 @@ class CompleteProfileActivity : BaseActivity() {
                     }
 
                     override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
-                        user.profilePicture = BitmapFactory.decodeFile(imageFiles[0].absolutePath)
 
+                        val bitmap = BitmapFactory.decodeFile(imageFiles[0].absolutePath)
+                        if (bitmap != null) {
+                            base64Image = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 10)
+                        }
                         when (type) {
                             /*   1 -> iv_profile_picture.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                2 -> ivIdPhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))*/
 
                             1 -> {
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                                    user.profilePicture = base64Image
                                     userImageContainer.setBackgroundResource(android.R.color.transparent)
                                     Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(iv_profile_picture)
                                 }
                             }
                             2 -> {
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                                    user.nationalIdPicture =  base64Image
                                     Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(ivIdPhoto)
                                 }
                             }
@@ -191,7 +210,20 @@ class CompleteProfileActivity : BaseActivity() {
             return false
         }
 
+        if (et_idNumber.text.toString() == "") {
+            et_idNumber.error = getString(R.string.id_number_is_required)
+            return false
+        }
 
+        iv_profile_picture.isDrawingCacheEnabled = true
+        ivIdPhoto.isDrawingCacheEnabled = true
+
+        val profilePictureBitmap = iv_profile_picture.drawingCache
+        val idPictureBitmap = ivIdPhoto.drawingCache
+
+        if (profilePictureBitmap == null || idPictureBitmap == null){
+            return false
+        }
         //check if token not found
         if (getTokenFromsharedPreference(context = baseContext) == "") {
             Toast.makeText(this, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()
@@ -202,7 +234,8 @@ class CompleteProfileActivity : BaseActivity() {
         //collect data and save it in user object
         user.name = et_full_name.text.toString()
         user.email = et_email.text.toString()
-        user.token = getTokenFromsharedPreference(context = baseContext)
+//        user.token = getTokenFromsharedPreference(context = baseContext)
+        user.token = FastSave.getInstance().getString(USER_ACCESS_TOKEN,"")
         user.gender = if (radioMale.isChecked) GENDER_MALE else GENDER_FEMALE
 
         return true

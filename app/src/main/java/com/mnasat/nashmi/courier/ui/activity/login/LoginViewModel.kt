@@ -2,13 +2,17 @@ package com.mnasat.nashmi.courier.ui.activity.login
 
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
+import android.content.Context
 import android.util.Log
+import android.widget.Toast
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.utilis.DEVICE_TYPE
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.USER_TYPE
 import com.mnasat.nashmi.courier.utilis.default
 import retrofit2.Call
@@ -21,7 +25,7 @@ class LoginViewModel : ViewModel() {
     val tokenMutableLiveData = MutableLiveData<String>().default("Initial value!")
 
 
-    fun addUser(user: User) {
+    fun addUser(user: User,context: Context) {
 
         //set parameters will  passed to backend
         val loginRequest = LoginRequest()
@@ -46,11 +50,14 @@ class LoginViewModel : ViewModel() {
                     //case response fail display error message from backend
                     if (loginResponse.status == "Failure") {
                         Log.e("LoginTag", loginResponse.message)
+                        Toast.makeText(context,loginResponse.message,Toast.LENGTH_SHORT).show()
                         return
                     }
 
                     //update token and it will update ui
                     tokenMutableLiveData.value = loginResponse.response.access_token
+                    FastSave.getInstance().saveString(USER_ACCESS_TOKEN,loginResponse.response.access_token)
+
 
                 }
             }

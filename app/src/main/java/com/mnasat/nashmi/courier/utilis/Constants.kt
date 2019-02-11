@@ -20,7 +20,7 @@ const val RC_PICKUP_LOCATION_ACTIVITY: Int = 104
 const val RESULT_FULL_ADDRESS: String = "FullAddress"
 
 //Backend Constants
-const val USER_TYPE: String = "User"
+const val USER_TYPE: String = "Driver"
 const val DEVICE_TYPE: String = "Android"
 const val DEVICE_ID: String = "0000"
 const val GENDER_MALE: String = "Male"
@@ -31,9 +31,11 @@ const val OBSERVALABL_INITIAL_VALUE: String = "initial Value"
 const val COUNTRY_CODE: String = "country_code"
 const val PHONE_NUMBER: String = "phone_number"
 const val FIREBASE_VERIFICATION_ID: String = "firebase_verification_id"
+
 const val RESEND_TOKEN: String = "resend_token"
 const val CAMERA_PERMISSION: Int = 555
 const val REQUEST = 112
+const val USER_ACCESS_TOKEN = "user_access_token"
 
 
 

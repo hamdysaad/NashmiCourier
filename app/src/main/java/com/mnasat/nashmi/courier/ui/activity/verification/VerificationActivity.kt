@@ -1,10 +1,9 @@
-package com.mnasat.nashmi.courier.ui.activity.login
+package com.mnasat.nashmi.courier.ui.activity.verification
 
 import android.app.AlertDialog
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
-import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.support.v4.app.FragmentActivity
@@ -24,10 +23,10 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
+import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
-import kotlinx.android.synthetic.main.sign_in_layout.*
 import kotlinx.android.synthetic.main.verification_layout.*
 
 class VerificationActivity : BaseActivity(), View.OnClickListener {
@@ -65,11 +64,9 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         tvPhoneNumber.text = countryCode + "" + phoneNumber
 
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
-
         //observe token
         model!!.tokenMutableLiveData.observe(this, Observer<String> {
             saveTokenInsharedPreference(it!!, context = baseContext)
-
         })
 
 
@@ -104,6 +101,10 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             etSixthNumberFromLeft.text.toString()
 
                     val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+
+                    user.deviceId = ""
+                    user.phoneNumber = phoneNumber!!
+                    model!!.addUser(user,baseContext)
 
                     signInWithPhoneAuthCredential(credential, this, auth)
                 } else {
@@ -156,7 +157,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
                 dialog?.dismiss()
-                Toast.makeText(this@VerificationActivity, "Success", Toast.LENGTH_LONG).show()
+//                Toast.makeText(this@VerificationActivity, "Success", Toast.LENGTH_LONG).show()
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId
                 resendToken = token
@@ -170,9 +171,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     if (task.isSuccessful) {
                         // Sign in success, update UI with the signed-in user's information
                         Log.d(TAG, "signInWithCredential:success")
-                        user.phoneNumber = getUserPhoneNumber()
+//                        user.phoneNumber = getUserPhoneNumber()
                         //save user in database
-                        model!!.addUser(user)
                         //finish LoginActivity
                         this.finish()
                         //launch next activity

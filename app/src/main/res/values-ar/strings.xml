@@ -72,8 +72,9 @@
     <string name="edit">تعديل</string>
     <string name="verify">تاكيد</string>
     <string name="resend_verification">إعادة إرسال رمز التنشيط</string>
-    <string name="write_your_phone_number">Please write your phone number</string>
+    <string name="write_your_phone_number">من فضلك قم بكتابة رقم الهاتف</string>
     <string name="phone_number">رقم الهاتف</string>
+
     <string name="verification_code_is_not_correct">الرقم التاكيدى غير صحيح</string>
     <string name="with_nashmi_dont_worry">مع نشمي .. لا تشيل هم</string>
     <string name="we_will_send_activitation_code">سنرسل لك رمز التفعيل لتوثيق حسابك</string>
@@ -83,5 +84,6 @@
     <string name="verififcation_code">تأكيد الكود</string>
     <string name="enter_verification_code">أدخل رمز التحقق للرسالة التي ستتلقاها علي هاتفك</string>
     <string name="verification_code_entered_is_invalid">كود التحقق غير صحيح</string>
+    <string name="id_number_is_required">رقم البطاقة مطلوب</string>
 
 </resources>

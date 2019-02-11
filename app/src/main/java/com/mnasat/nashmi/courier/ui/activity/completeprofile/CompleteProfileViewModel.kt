@@ -4,6 +4,7 @@ import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
@@ -25,14 +26,17 @@ class CompleteProfileViewModel : ViewModel() {
         req.fullName = user.name
         req.email = user.email
         req.gender = user.gender
-        req.profilePicture = ""
+        req.profilePicture = user.profilePicture
+        req.nationalIdPicture = user.nationalIdPicture
 
 
         //call Retrofit
-        val service = RetrofitClient.instance!!.create(UserAPI::class.java)
-        val call: Call<BaseResponse> = service.completeProfile(req, "Bearer " + user.token)
+//        val service = RetrofitClient.instance!!.create(UserAPI::class.java)
+//        val call: Call<BaseResponse> = service.completeProfile(req, "Bearer " + user.token)
+        val call: Call<BaseResponse> = ApiManager().networkInterface.completeProfile(req,"Bearer "+ user.token)
         call.enqueue(object : Callback<BaseResponse> {
             override fun onFailure(call: Call<BaseResponse>, t: Throwable) {
+                t.printStackTrace()
                 message.value=t.toString()
 
             }

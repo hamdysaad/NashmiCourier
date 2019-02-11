@@ -59,7 +59,7 @@
 
         <activity android:name=".ui.activity.base.BaseActivity" />
         <activity android:name=".ui.activity.chat.ChatActivity" />
-        <activity android:name=".ui.activity.login.VerificationActivity"></activity>
+        <activity android:name=".ui.activity.verification.VerificationActivity"></activity>
     </application>
 
 </manifest>
