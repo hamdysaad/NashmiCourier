@@ -5,6 +5,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
 import retrofit2.Call
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
 
@@ -13,5 +14,7 @@ interface ApiEndpointInterface{
     @POST(ApiUrls.COMPLETE_PROFILE)
     fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest, @Header("Authorization") authHeader: String)
             : Call<BaseResponse>
+
+
 
 }

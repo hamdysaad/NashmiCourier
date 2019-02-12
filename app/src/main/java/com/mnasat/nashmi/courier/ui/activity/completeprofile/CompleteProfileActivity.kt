@@ -120,24 +120,30 @@ class CompleteProfileActivity : BaseActivity() {
             if (requestCode == RC_OPEN_GALLERY) {
                 /* iv_profile_picture.isDrawingCacheEnabled = true
                  val imageBitmap = iv_profile_picture.getDrawingCache()*/
-                bitmap = getSelectedImageFromGallery(this, data)
-                if (bitmap != null) {
-                    base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
-                }
-                when (type) {
-                    1 -> {
-                        userImageContainer.setBackgroundResource(android.R.color.transparent)
-                        iv_profile_picture.setImageBitmap(bitmap)
-                        user.profilePicture = base64Image
+                var mimeType = getMimeType(baseContext, data)
 
+                if (mimeType!!.contains("image")) {
+                    bitmap = getSelectedImageFromGallery(this, data)
+                    if (bitmap != null) {
+                        base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
                     }
-                    2 -> {
-                        ivIdPhoto.setImageBitmap(bitmap)
-                        user.nationalIdPicture =  base64Image
 
+                    when (type) {
+                        1 -> {
+                            userImageContainer.setBackgroundResource(android.R.color.transparent)
+                            iv_profile_picture.setImageBitmap(bitmap)
+                            user.profilePicture = base64Image
+
+                        }
+                        2 -> {
+                            ivIdPhoto.setImageBitmap(bitmap)
+                            user.nationalIdPicture = base64Image
+
+                        }
                     }
+                }else{
+                    Toast.makeText(this@CompleteProfileActivity,"Invalid format",Toast.LENGTH_SHORT).show()
                 }
-
             } else {
                 EasyImage.handleActivityResult(requestCode, resultCode, data, this, object : DefaultCallback() {
                     override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
@@ -159,13 +165,15 @@ class CompleteProfileActivity : BaseActivity() {
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
                                     user.profilePicture = base64Image
                                     userImageContainer.setBackgroundResource(android.R.color.transparent)
-                                    Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(iv_profile_picture)
+//                                    Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(iv_profile_picture)
+                                    iv_profile_picture.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
                             }
                             2 -> {
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
-                                    user.nationalIdPicture =  base64Image
-                                    Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(ivIdPhoto)
+                                    user.nationalIdPicture = base64Image
+//                                    Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(ivIdPhoto)
+                                    ivIdPhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
                             }
                         }
@@ -205,9 +213,12 @@ class CompleteProfileActivity : BaseActivity() {
         }
 
         // check email is entered but not valid
-        if (!Patterns.EMAIL_ADDRESS.matcher(et_email.text.toString()).matches() && et_email.text.toString() != "") {
+        if (!Patterns.EMAIL_ADDRESS.matcher(et_email.text.toString()).matches() ) {
             et_email.error = getString(R.string.enter_valid_mail)
             return false
+        }
+        if(et_email.text.toString().isEmpty()){
+            et_email.error = getString(R.string.mail_address_required)
         }
 
         if (et_idNumber.text.toString() == "") {
@@ -221,7 +232,7 @@ class CompleteProfileActivity : BaseActivity() {
         val profilePictureBitmap = iv_profile_picture.drawingCache
         val idPictureBitmap = ivIdPhoto.drawingCache
 
-        if (profilePictureBitmap == null || idPictureBitmap == null){
+        if (profilePictureBitmap == null || idPictureBitmap == null) {
             return false
         }
         //check if token not found
@@ -235,7 +246,7 @@ class CompleteProfileActivity : BaseActivity() {
         user.name = et_full_name.text.toString()
         user.email = et_email.text.toString()
 //        user.token = getTokenFromsharedPreference(context = baseContext)
-        user.token = FastSave.getInstance().getString(USER_ACCESS_TOKEN,"")
+        user.token = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         user.gender = if (radioMale.isChecked) GENDER_MALE else GENDER_FEMALE
 
         return true

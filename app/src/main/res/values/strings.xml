@@ -63,6 +63,7 @@
     <string name="maximum_50_letter">Maximum 50 Letter</string>
     <string name="name_must_be_only_letters">Name Must Be only letters</string>
     <string name="enter_valid_mail">Enter valid Email</string>
+    <string name="mail_address_required">Email is required</string>
     <string name="toke_not_found">token not found</string>
     <string name="save_user_info_successfully">Save User Successfully</string>
     <string name="write_message">Write message</string>

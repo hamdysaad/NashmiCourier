@@ -75,6 +75,7 @@
     <string name="write_your_phone_number">من فضلك قم بكتابة رقم الهاتف</string>
     <string name="phone_number">رقم الهاتف</string>
 
+    <string name="mail_address_required">البريد الاكترونى مطلوب</string>
     <string name="verification_code_is_not_correct">الرقم التاكيدى غير صحيح</string>
     <string name="with_nashmi_dont_worry">مع نشمي .. لا تشيل هم</string>
     <string name="we_will_send_activitation_code">سنرسل لك رمز التفعيل لتوثيق حسابك</string>

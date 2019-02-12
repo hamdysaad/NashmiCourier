@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
@@ -22,6 +23,7 @@ import android.os.Build
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
 import pl.tajchert.nammu.PermissionCallback
+import java.io.ByteArrayOutputStream
 
 
 private var mCurrentPhotoPath: String = ""
@@ -29,8 +31,8 @@ private var mCurrentPhotoPath: String = ""
 
 fun openGallery(activity: Activity) {
     val intent = Intent()
-    intent.type = "image/*"
     intent.action = Intent.ACTION_GET_CONTENT
+    intent.type = "image/jpeg"
     activity.startActivityForResult(Intent.createChooser(intent, "Select Picture"), RC_OPEN_GALLERY)
 }
 
@@ -116,6 +118,34 @@ fun getCapturedImageFromCamera(activity: Activity): Bitmap {
 fun getSelectedImageFromGallery(activity: Activity, intent: Intent?): Bitmap {
     val uri = intent!!.getData()
     return MediaStore.Images.Media.getBitmap(activity.contentResolver, uri)
+}
+
+/*fun getSelectedImageUriFromGallery(activity: Activity, intent: Intent?): Bitmap {
+    val outputBuffer = ByteArrayOutputStream()
+    val uri = intent!!.getData()
+
+    if (uri !=null) {
+        val bitmapImage = BitmapFactory.decodeStream(
+                activity.contentResolver.openInputStream(uri))
+
+    }
+    return MediaStore.Images.Media.getBitmap(activity.contentResolver, uri)
+}*/
+
+
+fun getMimeType(context: Context, intent: Intent?): String? {
+    var strMimeType: String? = ""
+    val uri = intent?.data
+
+    if (uri !=null) {
+        val cursor = context.contentResolver.query(uri,
+                arrayOf(MediaStore.MediaColumns.MIME_TYPE), null, null, null)
+
+        if (cursor != null && cursor.moveToNext()) {
+            strMimeType = cursor.getString(0)
+        }
+    }
+    return strMimeType
 }
 
 

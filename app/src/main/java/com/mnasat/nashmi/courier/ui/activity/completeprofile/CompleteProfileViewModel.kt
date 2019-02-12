@@ -16,7 +16,7 @@ import retrofit2.Response
 
 class CompleteProfileViewModel : ViewModel() {
     val state = MutableLiveData<String>().default(OBSERVALABL_INITIAL_VALUE)
-    val message = MutableLiveData<String>().default(OBSERVALABL_INITIAL_VALUE)
+    val message = MutableLiveData<String>()/*.default(OBSERVALABL_INITIAL_VALUE)*/
 
 
     fun saveUserInfo(user: User) {
@@ -31,8 +31,6 @@ class CompleteProfileViewModel : ViewModel() {
 
 
         //call Retrofit
-//        val service = RetrofitClient.instance!!.create(UserAPI::class.java)
-//        val call: Call<BaseResponse> = service.completeProfile(req, "Bearer " + user.token)
         val call: Call<BaseResponse> = ApiManager().networkInterface.completeProfile(req,"Bearer "+ user.token)
         call.enqueue(object : Callback<BaseResponse> {
             override fun onFailure(call: Call<BaseResponse>, t: Throwable) {
