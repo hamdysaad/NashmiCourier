@@ -5,6 +5,8 @@ import android.app.Application
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import com.appizona.yehiahd.fastsave.FastSave
+import com.crashlytics.android.Crashlytics
+import io.fabric.sdk.android.Fabric
 
 class NashmiApplication : Application() {
 

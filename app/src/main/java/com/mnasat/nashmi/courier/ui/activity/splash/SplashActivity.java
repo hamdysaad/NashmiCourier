@@ -10,6 +10,8 @@ import com.mnasat.nashmi.courier.utilis.UIUtilsKt;
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity;
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity;
 import io.fabric.sdk.android.Fabric;
+import com.google.firebase.perf.FirebasePerformance;
+import com.google.firebase.perf.metrics.Trace;
 
 public class SplashActivity extends BaseActivity {
 
@@ -18,11 +20,15 @@ public class SplashActivity extends BaseActivity {
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         Fabric.with(this, new Crashlytics());
+
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
         UIUtilsKt.enableFullScreen(this);
         setContentView(R.layout.activity_splash);
+
+        Trace myTrace = FirebasePerformance.getInstance().newTrace("test_trace");
+        myTrace.start();
 
 
         /* New Handler to start the Menu-Activity

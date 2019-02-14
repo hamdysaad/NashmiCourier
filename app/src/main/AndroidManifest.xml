@@ -60,6 +60,9 @@
         <activity android:name=".ui.activity.base.BaseActivity" />
         <activity android:name=".ui.activity.chat.ChatActivity" />
         <activity android:name=".ui.activity.verification.VerificationActivity"></activity>
+        <meta-data
+            android:name="io.fabric.ApiKey"
+            android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
     </application>
 
 </manifest>

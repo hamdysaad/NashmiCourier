@@ -4,6 +4,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Toast
 import com.google.firebase.FirebaseException
 import com.google.firebase.FirebaseTooManyRequestsException
@@ -85,6 +86,9 @@ class LoginActivity : BaseActivity() {
         startActivity(refresh)
         this@LoginActivity.finish()
     }
+
+
+
 
     private fun initFireBaseCallBack(){
          callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {

@@ -11,6 +11,7 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
 apply plugin: 'io.fabric'
+apply plugin: 'com.google.firebase.firebase-perf'
 
 
 android {
@@ -48,8 +49,9 @@ dependencies {
     implementation 'com.google.firebase:firebase-auth:16.1.0'
     implementation 'com.firebaseui:firebase-ui-auth:4.1.0'
     implementation 'com.google.firebase:firebase-crash:16.2.1'
-    implementation 'com.crashlytics.sdk.android:crashlytics:2.9.8'
+    implementation 'com.crashlytics.sdk.android:crashlytics:2.9.9'
     implementation 'com.google.firebase:firebase-database:16.0.6'
+    implementation 'com.google.firebase:firebase-perf:16.2.3'
 
     //Navigation
     def nav_version = "1.0.0-alpha09"
@@ -69,7 +71,6 @@ dependencies {
 
     //Circle Imageview
     implementation 'de.hdodenhof:circleimageview:2.1.0'
-
 
     //country code selector
     implementation 'com.hbb20:ccp:2.2.4'
@@ -93,7 +94,6 @@ dependencies {
 
     implementation 'com.google.code.gson:gson:2.8.0'
 
-
     //rxjava
     implementation 'io.reactivex.rxjava2:rxjava:2.2.6'
     implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
@@ -101,6 +101,7 @@ dependencies {
 
 
 
+    implementation 'com.google.firebase:firebase-crash:16.2.1'
 }
 repositories {
     mavenCentral()
