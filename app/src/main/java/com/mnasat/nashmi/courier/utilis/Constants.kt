@@ -37,6 +37,9 @@ const val CAMERA_PERMISSION: Int = 555
 const val REQUEST = 112
 const val USER_ACCESS_TOKEN = "user_access_token"
 
+var APP_LANGUAGE: String = "app_lang"
+
+
 
 
 

@@ -55,7 +55,7 @@ class StoresListAdapter(stores: List<Store>, context: Context) : RecyclerView.Ad
 
         init {
             itemView.setOnClickListener { view: View ->
-                Navigation.findNavController(view).navigate(R.id.action_homeFragment_to_newOrderFragment)
+//                Navigation.findNavController(view).navigate(R.id.action_homeFragment_to_newOrderFragment)
             }
 
         }

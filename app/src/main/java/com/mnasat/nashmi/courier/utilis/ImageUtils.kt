@@ -1,8 +1,44 @@
 package com.mnasat.nashmi.courier.utilis
 
+import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.util.Base64
+import android.webkit.URLUtil
+import android.widget.ImageView
+import com.bumptech.glide.Glide
+import com.squareup.picasso.Picasso
 import java.io.ByteArrayOutputStream
+import java.io.File
+
+
+fun setImage(imgPath: String, imageView: ImageView, context: Context) {
+
+    if (imgPath == "") {
+        return
+    }
+
+    if (URLUtil.isValidUrl(imgPath)) {
+        Glide.with(context).load(imgPath).into(imageView)
+        return
+    }
+
+    val imgFile = File(imgPath)
+    if (!imgFile.isFile) {
+        return
+    }
+
+    if (!imgFile.exists()) {
+        return
+    }
+
+    if (!imgFile.isImageFile()) {
+        return
+    }
+
+    Picasso.get().load(imgFile).fit().into(imageView)
+
+}
 
 //add extention function to Bitmap Class
 fun Bitmap.toBase64(): String {
@@ -16,4 +52,11 @@ fun Bitmap.toBase64(): String {
 fun Bitmap.compressSize(w: Int, h: Int): Bitmap {
     return Bitmap.createScaledBitmap(this, w, h, true)
 
+}
+
+fun File.isImageFile(): Boolean {
+    val options = BitmapFactory.Options()
+    options.inJustDecodeBounds = true
+    val bitmap = BitmapFactory.decodeFile(this.path, options)
+    return (options.outWidth != -1 && options.outHeight != -1)
 }

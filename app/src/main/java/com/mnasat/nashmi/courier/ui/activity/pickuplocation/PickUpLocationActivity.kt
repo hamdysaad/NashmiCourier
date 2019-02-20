@@ -17,6 +17,8 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.View
+import com.github.angads25.toggle.interfaces.OnToggledListener
+import com.github.angads25.toggle.model.ToggleableView
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException
 import com.google.android.gms.common.GooglePlayServicesRepairableException
 import com.google.android.gms.common.api.ResolvableApiException
@@ -62,7 +64,7 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pick_up_location)
-        supportActionBar!!.setDisplayOptions(ActionBar.DISPLAY_SHOW_CUSTOM)
+        supportActionBar!!.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
         supportActionBar!!.setCustomView(R.layout.action_bar_pickup_location)
         supportActionBar!!.elevation = 0F
 
@@ -83,13 +85,7 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
 
         createLocationRequest()
 
-        btn_send_pickedup_location.setOnClickListener {
-            val returnIntent = Intent()
-            val fullAddress: String = tv_pickup_address.text.toString() + "\n" + et_house_building_flat.text.toString()
-            returnIntent.putExtra(RESULT_FULL_ADDRESS, fullAddress)
-            setResult(Activity.RESULT_OK, returnIntent)
-            finish()
-        }
+
 
         linear_layout_search_area.setOnClickListener {
             progress_bar_pickup_location.visibility = View.VISIBLE
@@ -100,17 +96,7 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
             detectLocation()
         }
 
-        et_house_building_flat.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(p0: Editable?) {
-                btn_send_pickedup_location.isEnabled = !et_house_building_flat.text.toString().isEmpty()
-            }
 
-            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-            }
-
-            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-            }
-        })
 
 
         mReceiver = FetchAddressResultReceiver(Handler())
@@ -127,8 +113,12 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
         //enable zoom
         map.setOnMarkerClickListener(this)
 
+        toggleSwitch.setOnToggledListener { toggleableView, isOn ->
+
+
+        }
         //Called after the camera position has changed.
-        map.setOnCameraChangeListener {
+       /* map.setOnCameraChangeListener {
             //get the LatLng from center of screen
             googleMap.cameraPosition?.target?.let {
                 val intent = Intent(this, FetchAddressIntentService::class.java)
@@ -142,7 +132,7 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
             }
         }
 
-
+*/
         setUpMap()
     }
 
@@ -299,7 +289,6 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
         if (resultCode == RC_FETSH_ADDRESS_RECEIVER) {
             mReceiver = FetchAddressResultReceiver(Handler())
             mReceiver!!.setReceiver(this)
-            tv_pickup_address.text = resultData.getString(TAG_CITY_NAME)
         }
 
 

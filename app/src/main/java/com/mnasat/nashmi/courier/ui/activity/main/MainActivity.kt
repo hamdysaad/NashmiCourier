@@ -1,82 +1,121 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
+import android.arch.lifecycle.Observer
 import android.os.Bundle
 import android.support.design.widget.NavigationView
 import android.support.v4.content.res.ResourcesCompat
 import android.support.v4.view.GravityCompat
+import android.support.v4.widget.DrawerLayout
 import android.support.v7.app.ActionBarDrawerToggle
+import android.support.v7.widget.Toolbar
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import android.widget.ImageView
+import androidx.navigation.NavController
+import androidx.navigation.Navigation
+import androidx.navigation.ui.NavigationUI
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.utilis.PrefsUtils
+import com.mnasat.nashmi.courier.utilis.setImage
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.toolbar_main.*
 
 
 class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
 
+    var navController: NavController? = null
+    lateinit var toolbar: Toolbar
+    lateinit var drawerLayout: DrawerLayout
+    lateinit var navigationView: NavigationView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        setSupportActionBar(toolbar)
+
+        setupNavigation()
+
+        customizeSideMenu()
+
+    }
+
+    private fun customizeSideMenu() {
+
+        //display profile picture
+        val navigationView = findViewById<View>(R.id.nav_view) as NavigationView
+        val headerView = navigationView.getHeaderView(0)
+        val ivProfilePicture: ImageView = headerView.findViewById(R.id.iv_profile_picture_menu)
+        val user = PrefsUtils.getUserInfo(context = baseContext)
+        PrefsUtils.profilePicturePath.observe(this, Observer {
+            setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
+        })
+        setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
 
 
-        val toggle = ActionBarDrawerToggle(
-                this, drawer_layout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
-        drawer_layout.addDrawerListener(toggle)
-        toggle.syncState()
 
-        nav_view.setNavigationItemSelectedListener(this)
+        //hide not needed items menu
+        if (!PrefsUtils.hasToken(applicationContext)) {
+            navigationView.menu.findItem(R.id.nav_personal_profile).setVisible(false)
 
-        //Changing Navigation drawer icon on action bar
-        toggle.isDrawerIndicatorEnabled = false
-        val drawable = ResourcesCompat.getDrawable(resources, R.drawable.ic_side_menu, this.getTheme())
-        toggle.setHomeAsUpIndicator(drawable)
-        toggle.setToolbarNavigationClickListener {
-            if (drawer_layout.isDrawerVisible(GravityCompat.START)) {
-                drawer_layout.closeDrawer(GravityCompat.START)
-            } else {
-                drawer_layout.openDrawer(GravityCompat.START)
-            }
         }
+    }
+
+
+    private fun setupNavigation() {
+
+        toolbar = findViewById(R.id.toolbar)
+        setSupportActionBar(toolbar)
+        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
+        supportActionBar!!.setDisplayShowHomeEnabled(true)
+
+
+        drawerLayout = findViewById(R.id.drawer_layout)
+        navigationView = findViewById(R.id.nav_view)
+        navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
+        NavigationUI.setupActionBarWithNavController(this, navController!!, drawerLayout)
+        NavigationUI.setupWithNavController(navigationView, navController!!)
+        navigationView.setNavigationItemSelectedListener(this)
+
 
     }
 
     override fun onBackPressed() {
-        if (drawer_layout.isDrawerOpen(GravityCompat.START)) {
-            drawer_layout.closeDrawer(GravityCompat.START)
+        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+            drawerLayout.closeDrawer(GravityCompat.START)
         } else {
             super.onBackPressed()
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        menuInflater.inflate(R.menu.main, menu)
-        return true
+    override fun onSupportNavigateUp(): Boolean {
+        return NavigationUI.navigateUp(this.navController!!, drawerLayout)
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
+        item.isChecked = true
         // Handle navigation view item clicks here.
         when (item.itemId) {
-            R.id.nav_camera -> {
-                // Handle the camera action
+            R.id.nav_personal_profile -> {
+                navController!!.navigate(R.id.personalProfileFragment)
             }
-            R.id.nav_gallery -> {
+            R.id.nav_my_orders -> {
+                navController!!.navigate(R.id.myOrdersFragment)
+            }
+            R.id.nav_help -> {
+                navController!!.navigate(R.id.helpFragment)
+            }
+            R.id.nav_call_us -> {
+                navController!!.navigate(R.id.callUsFragment)
+            }
+            R.id.nav_questions_and_answers -> {
+//                navController!!.navigate(R.id.questionsAndAnswersFragment)
+            }
+            R.id.nav_settings -> {
+                navController!!.navigate(R.id.settingsFragment)
+            }
 
-            }
-            R.id.nav_slideshow -> {
 
-            }
-            R.id.nav_manage -> {
-
-            }
-            R.id.nav_share -> {
-
-            }
-            R.id.nav_send -> {
-
-            }
         }
 
         drawer_layout.closeDrawer(GravityCompat.START)

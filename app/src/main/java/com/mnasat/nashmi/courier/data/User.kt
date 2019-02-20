@@ -13,6 +13,11 @@ class User {
     var phoneNumber: String
     var nationalIdPicture: String
 
+    var profilePictureImg: Bitmap
+    var imgLocalPath: String
+    var profilePictureUrl: String
+    var profilePicturePath: String
+
     init {
         email = "m.ahmed.taha251@gmail.com"
         gender = "Male"
@@ -22,5 +27,13 @@ class User {
         deviceId = ""
         phoneNumber = "01117178454"
         nationalIdPicture = ""
+
+        profilePictureImg = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)
+        token = ""
+        deviceId = ""
+        profilePictureUrl=""
+        profilePicturePath=""
+        imgLocalPath = ""
+
     }
 }

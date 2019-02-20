@@ -62,6 +62,9 @@ fun openPickupImageDialog(activity: Activity) {
 }
 
 
+
+
+
 fun askForWriteToExternalStoragePermission(activity: Activity){
     val permissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
     if (permissionCheck != PackageManager.PERMISSION_GRANTED) {

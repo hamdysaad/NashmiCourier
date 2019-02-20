@@ -13,6 +13,7 @@ import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.Toast
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.FirebaseException
 import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth
@@ -24,6 +25,7 @@ import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
@@ -63,10 +65,18 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         tvPhoneNumber.text = countryCode + "" + phoneNumber
 
+        user.deviceId = ""
+        user.phoneNumber = phoneNumber!!
+
+
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
+        model!!.addUser(user,baseContext)
+
         //observe token
         model!!.tokenMutableLiveData.observe(this, Observer<String> {
             saveTokenInsharedPreference(it!!, context = baseContext)
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN,it)
+
         })
 
 
@@ -102,9 +112,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
                     val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
 
-                    user.deviceId = ""
-                    user.phoneNumber = phoneNumber!!
-                    model!!.addUser(user,baseContext)
+
+
 
                     signInWithPhoneAuthCredential(credential, this, auth)
                 } else {
@@ -171,12 +180,27 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     if (task.isSuccessful) {
                         // Sign in success, update UI with the signed-in user's information
                         Log.d(TAG, "signInWithCredential:success")
-//                        user.phoneNumber = getUserPhoneNumber()
-                        //save user in database
-                        //finish LoginActivity
-                        this.finish()
-                        //launch next activity
-                        startActivity(Intent(this, CompleteProfileActivity::class.java))
+                       model!!.observableLoginResponse.observe(this, Observer {
+                            user.token= it!!.response.access_token
+
+                            if (it!!.message == "User Profile Is Complete") {
+                                val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
+                                verificationViewModel.getUser(getTokenFromsharedPreference(applicationContext))
+                                verificationViewModel.profileInfo.observe(this, Observer {
+                                    user.name = it!!.fullName
+                                    user.gender = it.gender
+                                    user.profilePicturePath = it.profilePictureUrl
+                                    PrefsUtils.setUserInfo(user, applicationContext)
+
+                                    startActivity(Intent(this, MainActivity::class.java))
+                                    finish()
+                                })
+
+                            } else {
+                                startActivity(Intent(this, CompleteProfileActivity::class.java))
+                                finish()
+                            }
+                        })
 
                     } else {
                         // Sign in failed, display a message and update the UI

@@ -7,7 +7,7 @@ class LoginRequest() {
     var deviceId: String
 
     init {
-        userType = "User"
+        userType = "Driver"
         deviceType = "Android"
         deviceId = ""
     }

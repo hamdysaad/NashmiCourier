@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
+import android.support.design.widget.BottomSheetDialog
 import android.support.v4.app.FragmentActivity
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
@@ -25,6 +26,8 @@ import java.util.*
 import java.util.concurrent.TimeUnit
 import android.support.v4.content.ContextCompat.startActivity
 import android.util.Base64
+import android.view.inputmethod.InputMethodManager
+import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import java.io.ByteArrayOutputStream
 
 
@@ -154,8 +157,50 @@ fun openWebViewActivity(url: String , titleRes: String, activity: Activity) {
 }
 
 
+fun openChangeLangDialog(activity: Activity,context: Context) {
+    //create BottomSheetDialog
+    val view = activity.layoutInflater.inflate(R.layout.bottom_sheet_language, null)
+    val dialog = BottomSheetDialog(activity)
+    dialog.setContentView(view)
+
+    //init views using dialog.findViewById()
+    val englishView = dialog.findViewById<View>(R.id.view_english)
+    val arabicView = dialog.findViewById<View>(R.id.view_arabic)
+
+
+    //actions
+    englishView!!.setOnClickListener {
+        changeAppLang(context)
+        dialog.hide()
+        restartApp(activity)
+    }
+    arabicView!!.setOnClickListener {
+        changeAppLang(context)
+        dialog.hide()
+        restartApp(activity)
+    }
+
+    dialog.show()
+}
+
+
 fun encodeToBase64(image: Bitmap, compressFormat: Bitmap.CompressFormat, quality: Int): String {
     val byteArrayOS = ByteArrayOutputStream()
     image.compress(compressFormat, quality, byteArrayOS)
     return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
+}
+
+
+fun hideKeyboardFromFragment(context: Context, view: View) {
+    val imm = context.getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
+    imm.hideSoftInputFromWindow(view.windowToken, 0)
+}
+
+fun restartApp(activity: Activity){
+    val restartApp = Intent(activity, LoginActivity::class.java)
+    restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+    restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+    activity.finish()
+    activity.startActivity(restartApp)
 }

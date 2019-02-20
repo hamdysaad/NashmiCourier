@@ -24,6 +24,9 @@ class LoginViewModel : ViewModel() {
 
     val tokenMutableLiveData = MutableLiveData<String>().default("Initial value!")
 
+    val isLogin = MutableLiveData<String>()
+    val observableLoginResponse=MutableLiveData<LoginResponse>()
+
 
     fun addUser(user: User,context: Context) {
 
@@ -56,7 +59,9 @@ class LoginViewModel : ViewModel() {
 
                     //update token and it will update ui
                     tokenMutableLiveData.value = loginResponse.response.access_token
-                    FastSave.getInstance().saveString(USER_ACCESS_TOKEN,loginResponse.response.access_token)
+
+                    isLogin.value=loginResponse.message
+                    observableLoginResponse.value=loginResponse
 
 
                 }

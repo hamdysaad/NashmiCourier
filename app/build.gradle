@@ -33,6 +33,11 @@ android {
     lintOptions {
         abortOnError false
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
 }
 
 dependencies {
@@ -69,6 +74,8 @@ dependencies {
     implementation 'com.github.bumptech.glide:glide:4.2.0'
     implementation 'com.squareup.picasso:picasso:2.5.2'
 
+    implementation 'com.squareup.picasso:picasso:2.71828'
+
     //gif
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.10'
 
@@ -101,6 +108,10 @@ dependencies {
     implementation 'io.reactivex.rxjava2:rxjava:2.2.6'
     implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
     implementation 'com.jakewharton.rxbinding:rxbinding:0.4.0'
+
+    //custom togglebutton
+    implementation 'com.github.angads25:toggle:1.1.0'
+
 
 
 

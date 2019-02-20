@@ -51,7 +51,7 @@ class LoginActivity : BaseActivity() {
 
         btnNext.setOnClickListener {
             //check InternetConnection
-            if (etPhoneNumber.text.toString().length in 10..11) {
+            if (etPhoneNumber.text.toString().length in 9..11) {
                 if (!isInternetConnected(this)) {
                     startActivity(Intent(this, NoInternetConnection::class.java))
                     return@setOnClickListener
