@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.CAMERA" />
 
     <application
         android:name=".ui.activity.base.NashmiApplication"
@@ -30,8 +30,7 @@
         </activity>
         <activity
             android:name=".ui.activity.login.LoginActivity"
-            android:label="Login"
-            />
+            android:label="Login" />
         <activity
             android:name=".utilis.WebViewActivity"
             android:label="WebView">
@@ -59,10 +58,19 @@
 
         <activity android:name=".ui.activity.base.BaseActivity" />
         <activity android:name=".ui.activity.chat.ChatActivity" />
-        <activity android:name=".ui.activity.verification.VerificationActivity"></activity>
+        <activity android:name=".ui.activity.verification.VerificationActivity" />
+
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
+
+        <service
+            android:name=".service.SocketService"
+            android:enabled="true" />
+        <service
+            android:name=".service.MyLocationService"
+            android:enabled="true"
+            android:exported="true"></service>
     </application>
 
 </manifest>

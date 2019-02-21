@@ -1,8 +1,11 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
 import android.content.Context
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.GsonBuilder
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
+import com.mnasat.nashmi.courier.utilis.getAppLanguage
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -39,9 +42,8 @@ class ApiManager() {
                 .addInterceptor { chain ->
                     val request = chain.request()
                     val newRequest = request.newBuilder()
-                            // .addHeader("Authorization","Basic ZXZpbGNlbGw6MDEwNTI0ZXZpbGNlbGw=")
-                            // .addHeader("Accept", "application/json")
-                            // .addHeader("Content-Type","application/json")
+                            .addHeader("Authorization","Bearer "+FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
+                            .addHeader("Accept-Language",getAppLanguage())
                             .build()
                     chain.proceed(newRequest)
                 }

@@ -15,7 +15,7 @@
     <fragment
         android:id="@+id/faqFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment"
-        android:label="@string/menu_questions_and_answers"
+        android:label="@string/questions_and_answers"
         tools:layout="@layout/fragment_faq" />
     <fragment
         android:id="@+id/newOrderFragment"
@@ -27,32 +27,32 @@
     <fragment
         android:id="@+id/pickupLocationFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment"
-        android:label="fragment_pickup_location"
+        android:label="@string/app_name"
         tools:layout="@layout/fragment_pickup_location" />
     <fragment
         android:id="@+id/personalProfileFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment"
-        android:label="fragment_personal_profile"
+        android:label="@string/personal_profile"
         tools:layout="@layout/fragment_personal_profile" />
     <fragment
         android:id="@+id/myOrdersFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment"
-        android:label="fragment_my_orders"
+        android:label="@string/my_orders"
         tools:layout="@layout/fragment_my_orders" />
     <fragment
         android:id="@+id/helpFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment"
-        android:label="fragment_help"
+        android:label="@string/help"
         tools:layout="@layout/fragment_help" />
     <fragment
         android:id="@+id/callUsFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.callus.CallUsFragment"
-        android:label="fragment_call_us"
+        android:label="@string/contact_us"
         tools:layout="@layout/fragment_call_us" />
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.mnasat.nashmi.courier.ui.settings.SettingsFragment"
-        android:label="fragment_settings"
+        android:label="@string/settings"
         tools:layout="@layout/fragment_settings" >
         <action
             android:id="@+id/action_settingsFragment_to_faqFragment"

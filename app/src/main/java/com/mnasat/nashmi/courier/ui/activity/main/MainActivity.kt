@@ -3,12 +3,9 @@ package com.mnasat.nashmi.courier.ui.activity.main
 import android.arch.lifecycle.Observer
 import android.os.Bundle
 import android.support.design.widget.NavigationView
-import android.support.v4.content.res.ResourcesCompat
 import android.support.v4.view.GravityCompat
 import android.support.v4.widget.DrawerLayout
-import android.support.v7.app.ActionBarDrawerToggle
 import android.support.v7.widget.Toolbar
-import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
@@ -20,7 +17,6 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import com.mnasat.nashmi.courier.utilis.setImage
 import kotlinx.android.synthetic.main.activity_main.*
-import kotlinx.android.synthetic.main.toolbar_main.*
 
 
 class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
@@ -105,10 +101,10 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             R.id.nav_help -> {
                 navController!!.navigate(R.id.helpFragment)
             }
-            R.id.nav_call_us -> {
+            R.id.nav_my_balance -> {
                 navController!!.navigate(R.id.callUsFragment)
             }
-            R.id.nav_questions_and_answers -> {
+            R.id.nav_liver -> {
 //                navController!!.navigate(R.id.questionsAndAnswersFragment)
             }
             R.id.nav_settings -> {

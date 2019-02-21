@@ -2,6 +2,8 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageManager
@@ -26,10 +28,12 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.FetchAddressResultReceiver
 import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
 import com.mnasat.nashmi.courier.utilis.RC_FETSH_ADDRESS_RECEIVER
@@ -48,6 +52,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private lateinit var locationCallback: LocationCallback
     private lateinit var locationRequest: LocationRequest
     private var locationUpdateState = false
+
+    lateinit var model: PickupLocationViewModel
+
+
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -83,6 +91,22 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
         mapFragment.getMapAsync(this)
 
+
+        model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
+        model.getDriverStatus()
+
+        model.isOnline.observe(this, Observer<Boolean> {
+            if (it != null && it == true) {
+
+            } else {
+
+            }
+        })
+
+        model.driverStatus.observe(this, Observer {
+            Log.d("PickupLocationFragment",it)
+        })
+
         return rootView
     }
 
@@ -101,6 +125,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
 
+        toggleSwitch.setOnToggledListener { toggleableView, isOn ->
+            val driverStatusModel = ChangeDriverStatusModel()
+            driverStatusModel.isOnline = isOn
+            model.changeDriverStatus(activity!!.baseContext, driverStatusModel)
+        }
+
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 
@@ -115,26 +145,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         //enable zoom
         map.setOnMarkerClickListener(this)
 
-        toggleSwitch.setOnToggledListener { toggleableView, isOn ->
 
 
-        }
-        //Called after the camera position has changed.
-        /* map.setOnCameraChangeListener {
-             //get the LatLng from center of screen
-             googleMap.cameraPosition?.target?.let {
-                 val intent = Intent(this, FetchAddressIntentService::class.java)
-                 intent.putExtra(TAG_FETCHED_LAT, it.latitude)
-                 intent.putExtra(TAG_FETCHED_LNG, it.longitude)
-                 intent.putExtra(TAG_FETCHED_RESULT_RECEIVER, mReceiver)
-
-                 //start intent service or append task to it if already open
-                 startService(intent)
-
-             }
-         }
-
- */
         setUpMap()
     }
 
@@ -147,11 +159,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             return
         }
 
-        map.isMyLocationEnabled = true
+        map.isMyLocationEnabled = false
 
         //Changing the Map Type
         map.mapType = GoogleMap.MAP_TYPE_NORMAL
-
 
         detectLocation()
     }
@@ -197,7 +208,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (resultCode == Activity.RESULT_OK) {
 
                 val place = PlacePicker.getPlace(data, activity)
-                placeMarkerOnMap(place.latLng)
+                placeMarkerOnMap(place.latLng,0)
                 map.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
             progress_bar_pickup_location.visibility = View.INVISIBLE
@@ -205,12 +216,15 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
-    private fun placeMarkerOnMap(location: LatLng) {
+    private fun placeMarkerOnMap(location: LatLng,type : Int) {
         map.clear()
         val markerOptions = MarkerOptions().position(location)
 
         val titleStr = getAddress(location)  // add these two lines
         markerOptions.title(titleStr)
+        if (type == 1){ //user current location
+            markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin));
+        }
 
         map.addMarker(markerOptions)
     }
@@ -286,6 +300,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 lastLocation = location
                 val currentLatLng = LatLng(location.latitude, location.longitude)
                 map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                placeMarkerOnMap(currentLatLng,1)
             }
         }
     }

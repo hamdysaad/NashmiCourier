@@ -93,8 +93,8 @@
     <string name="menu_personal_profile">الملف الشخصي</string>
     <string name="menu_my_orders">طلباتي</string>
     <string name="menu_help">المساعدة</string>
-    <string name="menu_call_us">اتصل بنا</string>
-    <string name="menu_questions_and_answers">اسئلة واجوبة</string>
+    <string name="menu_my_balance">رصيدى</string>
+    <string name="my_liver">المحفظة</string>
     <string name="menu_settings">الاعدادات</string>
     <string name="menu_be_with_nashmi_team">كن من فريق نمشي</string>
 
@@ -110,5 +110,10 @@
     <string name="language">لغة التطبيق</string>
     <string name="server_error">حدث خطا ما</string>
     <string name="contact_us">اتصل بنا</string>
+    <string name="something_went_wrong">حدث خطا ما</string>
+    <string name="settings">الأعدادات</string>
+    <string name="help">طلب المساعدة</string>
+    <string name="my_orders">طلباتى</string>
+    <string name="personal_profile">الملف الشخصى</string>
 
 </resources>
