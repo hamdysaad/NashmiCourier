@@ -119,4 +119,6 @@
     <string name="about_us">About us</string>
     <string name="language">Language</string>
 
+    <string name="server_error">Server error</string>
+
 </resources>

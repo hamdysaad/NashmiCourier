@@ -13,6 +13,11 @@
 
     </fragment>
     <fragment
+        android:id="@+id/faqFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment"
+        android:label="@string/menu_questions_and_answers"
+        tools:layout="@layout/fragment_faq" />
+    <fragment
         android:id="@+id/newOrderFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.neworder.NewOrderFragment"
         android:label="fragment_new_order"
@@ -48,5 +53,9 @@
         android:id="@+id/settingsFragment"
         android:name="com.mnasat.nashmi.courier.ui.settings.SettingsFragment"
         android:label="fragment_settings"
-        tools:layout="@layout/fragment_settings" />
+        tools:layout="@layout/fragment_settings" >
+        <action
+            android:id="@+id/action_settingsFragment_to_faqFragment"
+            app:destination="@id/faqFragment" />
+    </fragment>
 </navigation>

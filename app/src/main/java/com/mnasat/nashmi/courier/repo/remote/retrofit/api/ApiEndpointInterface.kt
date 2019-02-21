@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.FaqResponse
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -16,5 +17,7 @@ interface ApiEndpointInterface{
             : Call<BaseResponse>
 
 
+    @GET(ApiUrls.FAQ)
+    fun faq(): Call<FaqResponse>
 
 }

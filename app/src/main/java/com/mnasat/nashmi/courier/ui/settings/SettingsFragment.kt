@@ -58,7 +58,7 @@ class SettingsFragment : Fragment() {
 
         tvSubscription = RxView.clicks(questionsAndAnswersContainer).subscribe {
             if (activity != null) {
-//                Navigation.findNavController(rootView).navigate(R.id.action_settingsFragment_to_faqFragment)
+                Navigation.findNavController(rootView).navigate(R.id.action_settingsFragment_to_faqFragment)
 
             }
         }
