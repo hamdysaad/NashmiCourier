@@ -35,8 +35,12 @@ import com.google.android.gms.maps.model.MarkerOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.FetchAddressResultReceiver
+import com.mnasat.nashmi.courier.service.MyLocationService
+import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
 import com.mnasat.nashmi.courier.utilis.RC_FETSH_ADDRESS_RECEIVER
+import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LAT
+import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LONG
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import java.io.IOException
 
@@ -129,6 +133,17 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             val driverStatusModel = ChangeDriverStatusModel()
             driverStatusModel.isOnline = isOn
             model.changeDriverStatus(activity!!.baseContext, driverStatusModel)
+
+            if (isOn){
+
+//                if (SocketService.isRunning)
+                val intent = Intent(activity, MyLocationService::class.java)
+                val b = Bundle()
+                b.putDouble(USER_CURRENT_LAT,lastLocation.latitude)
+                b.putDouble(USER_CURRENT_LONG,lastLocation.longitude)
+                intent.putExtras(b)
+                activity!!.startService(intent)
+            }
         }
 
         mReceiver = FetchAddressResultReceiver(Handler())

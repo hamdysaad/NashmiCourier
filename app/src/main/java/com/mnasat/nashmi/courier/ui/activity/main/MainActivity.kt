@@ -105,7 +105,7 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 navController!!.navigate(R.id.callUsFragment)
             }
             R.id.nav_liver -> {
-//                navController!!.navigate(R.id.questionsAndAnswersFragment)
+                navController!!.navigate(R.id.myWalletFragment)
             }
             R.id.nav_settings -> {
                 navController!!.navigate(R.id.settingsFragment)

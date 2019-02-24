@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.service
 
+import android.annotation.SuppressLint
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -9,17 +10,40 @@ import android.os.Bundle
 import android.location.LocationManager
 import android.util.Log
 import android.content.Context.LOCATION_SERVICE
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.model.LatLng
+import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LAT
+import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LONG
+import com.mnasat.nashmi.courier.utilis.getDistance
+import org.json.JSONObject
+import java.util.*
 
 
-
-
-class MyLocationService : Service() {
+class MyLocationService : SocketService() {
 
 
     private val TAG = "BOOMBOOMTESTGPS"
     private var mLocationManager: LocationManager? = null
     private val LOCATION_INTERVAL = 10000L
     private val LOCATION_DISTANCE = 10f
+    private lateinit var mSocketService: SocketService
+
+
+    internal var timer: Timer? = null
+    val postDriverLocation = JSONObject()
+    var sendDriverLocationModel = SendDriverLocationModel()
+
+
+
+    var firstLat :Double? =null
+    var firstLong :Double? =null
+
+    private lateinit var driverLocation: Location
+
 
     inner class LocationListener(provider: String) : android.location.LocationListener {
         internal var mLastLocation: Location
@@ -32,6 +56,28 @@ class MyLocationService : Service() {
         override fun onLocationChanged(location: Location) {
             Log.e(TAG, "onLocationChanged: $location")
             mLastLocation.set(location)
+
+            driverLocation = location
+            if (baseContext != null) {
+               if (firstLat !=null && firstLong !=null){
+                 var distance = getDistance(firstLat!!,firstLong!!,location.latitude,location.longitude)
+                   if (distance > 50){
+                     /*  sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+                       sendDriverLocationModel.location.longitude = location.longitude
+                       sendDriverLocationModel.location.latitude = location.latitude
+                       sendMessage("UpdateDriverLocation",sendDriverLocationModel)*/
+
+                       updateDriverLocation()
+                   }
+               }
+
+                Timer().schedule(object : TimerTask() {
+                    override fun run() {
+                        updateDriverLocation()
+                    }
+                }, 20000)
+
+            }
         }
 
         override fun onProviderDisabled(provider: String) {
@@ -55,8 +101,12 @@ class MyLocationService : Service() {
     }
 
 
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
+        val b = intent?.extras
+        firstLat = b?.getDouble(USER_CURRENT_LAT)
+        firstLong = b?.getDouble(USER_CURRENT_LONG)
         return START_STICKY
     }
 
@@ -65,6 +115,9 @@ class MyLocationService : Service() {
         super.onCreate()
 
         initializeLocationManager()
+        mSocketService = NashmiApplication.socketService!!
+
+
 
         try {
             mLocationManager?.requestLocationUpdates(
@@ -100,4 +153,13 @@ class MyLocationService : Service() {
             mLocationManager = applicationContext.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         }
     }
+
+    private fun updateDriverLocation(){
+        sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+        sendDriverLocationModel.location.longitude = driverLocation.longitude
+        sendDriverLocationModel.location.latitude = driverLocation.latitude
+        sendMessage("UpdateDriverLocation",sendDriverLocationModel)
+    }
+
+
 }

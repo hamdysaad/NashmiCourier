@@ -70,7 +70,9 @@
         <service
             android:name=".service.MyLocationService"
             android:enabled="true"
-            android:exported="true"></service>
+            >
+
+        </service>
     </application>
 
 </manifest>

@@ -115,5 +115,13 @@
     <string name="help">طلب المساعدة</string>
     <string name="my_orders">طلباتى</string>
     <string name="personal_profile">الملف الشخصى</string>
+    <string name="new_order">طلب جديد</string>
+    <string name="accept">قبول</string>
+    <string name="reject">رفض</string>
+    <string name="from">من</string>
+    <string name="to">الى</string>
+    <string name="profit">ربح اليوم</string>
+    <string name="requests">الطلبات</string>
+    <string name="my_wallet">محفظتى</string>
 
 </resources>

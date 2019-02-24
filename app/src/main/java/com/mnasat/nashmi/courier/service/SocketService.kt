@@ -4,13 +4,15 @@ import android.app.Service
 import android.content.Intent
 import android.os.Binder
 import android.os.IBinder
+import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 
-class SocketService : Service(), HubConnectionListener {
+open class SocketService : Service(), HubConnectionListener {
 
     private val myBinder = LocalBinder()
     private val connection: HubConnection =
-            WebSocketHubConnectionP2(SERVER_URL, TOKEN)
+            WebSocketHubConnectionP2(SERVER_URL, TOKEN) as HubConnection
 
 
     override fun onBind(intent: Intent): IBinder {
@@ -23,6 +25,8 @@ class SocketService : Service(), HubConnectionListener {
             connection.disconnect()
         }
     }
+
+
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
@@ -42,12 +46,14 @@ class SocketService : Service(), HubConnectionListener {
 
 
     override fun onConnected() {
+        isRunning = true
     }
 
     override fun onMessage(message: HubMessage?) {
     }
 
     override fun onDisconnected() {
+        isRunning = false
     }
 
     override fun onError(exception: Exception?) {
@@ -75,8 +81,10 @@ class SocketService : Service(), HubConnectionListener {
     }
 
     companion object {
+
+        var isRunning = false
         val SERVER_URL = "http://stage.nashmi.co/socket"
-        val TOKEN = "Bearer " + "a4628304fad4f50b2b08726274e20584fcad7772def44ec3430495acf6a65292"
+        val TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN,"")
     }
 
 

@@ -56,5 +56,6 @@
   <color name="grey_800">#212121</color>
   <color name="yellow_orange">#FFFAAF3B</color>
   <color name="colorIndivateTab">#FFFFFF</color>
+  <color name="new_order_stroke_color">#E5E5E5</color>
 </resources>
 
