@@ -2,19 +2,24 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.location.Address
 import android.location.Geocoder
 import android.location.Location
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.ActivityOptionsCompat
 import android.support.v4.app.Fragment
+import android.support.v4.content.ContextCompat
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -28,16 +33,14 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.Marker
-import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.FetchAddressResultReceiver
 import com.mnasat.nashmi.courier.service.MyLocationService
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
+import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.RC_FETSH_ADDRESS_RECEIVER
 import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LAT
 import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LONG
@@ -58,7 +61,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private var locationUpdateState = false
 
     lateinit var model: PickupLocationViewModel
-
 
 
     companion object {
@@ -108,7 +110,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         })
 
         model.driverStatus.observe(this, Observer {
-            Log.d("PickupLocationFragment",it)
+            Log.d("PickupLocationFragment", it)
         })
 
         return rootView
@@ -134,16 +136,18 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             driverStatusModel.isOnline = isOn
             model.changeDriverStatus(activity!!.baseContext, driverStatusModel)
 
-            if (isOn){
+            if (isOn) {
 
 //                if (SocketService.isRunning)
                 val intent = Intent(activity, MyLocationService::class.java)
                 val b = Bundle()
-                b.putDouble(USER_CURRENT_LAT,lastLocation.latitude)
-                b.putDouble(USER_CURRENT_LONG,lastLocation.longitude)
+                b.putDouble(USER_CURRENT_LAT, lastLocation.latitude)
+                b.putDouble(USER_CURRENT_LONG, lastLocation.longitude)
                 intent.putExtras(b)
-                activity!!.startService(intent)
-            }else {
+                ContextCompat.startForegroundService(activity!!.baseContext, intent)
+
+
+            } else {
                 val intent = Intent(activity, MyLocationService::class.java)
                 activity!!.stopService(intent)
             }
@@ -164,7 +168,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         map.setOnMarkerClickListener(this)
 
 
-
         setUpMap()
     }
 
@@ -182,6 +185,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         //Changing the Map Type
         map.mapType = GoogleMap.MAP_TYPE_NORMAL
 
+
+
+
         detectLocation()
     }
 
@@ -198,6 +204,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         mReceiver!!.setReceiver(this)
+
 
     }
 
@@ -226,7 +233,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (resultCode == Activity.RESULT_OK) {
 
                 val place = PlacePicker.getPlace(data, activity)
-                placeMarkerOnMap(place.latLng,0)
+                placeMarkerOnMap(place.latLng, 0)
                 map.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
             progress_bar_pickup_location.visibility = View.INVISIBLE
@@ -234,13 +241,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
-    private fun placeMarkerOnMap(location: LatLng,type : Int) {
+    private fun placeMarkerOnMap(location: LatLng, type: Int) {
         map.clear()
         val markerOptions = MarkerOptions().position(location)
 
         val titleStr = getAddress(location)  // add these two lines
         markerOptions.title(titleStr)
-        if (type == 1){ //user current location
+        if (type == 1) { //user current location
             markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin));
         }
 
@@ -318,7 +325,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 lastLocation = location
                 val currentLatLng = LatLng(location.latitude, location.longitude)
                 map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-                placeMarkerOnMap(currentLatLng,1)
+                placeMarkerOnMap(currentLatLng, 1)
             }
         }
     }
@@ -343,6 +350,22 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         return addressText
+    }
+
+
+    private fun drawPolyline() {
+        var x = LatLng(29.9614502, 31.2620954)
+        var y = LatLng(29.958813, 31.254295)
+        var z = LatLng(29.963545, 31.251656)
+        var n = LatLng(29.963313, 31.248105)
+        map.addPolyline(PolylineOptions()
+                .add(x)
+                .add(y)
+                .add(z)
+                .add(n)
+                .width(9f)
+                .color(Color.RED)
+        )
     }
 
 }

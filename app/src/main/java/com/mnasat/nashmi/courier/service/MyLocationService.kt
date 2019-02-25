@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.service
 
 import android.annotation.SuppressLint
-import android.app.Service
+import android.app.*
 import android.content.Context
 import android.content.Intent
 import android.location.Location
@@ -10,15 +10,18 @@ import android.os.Bundle
 import android.location.LocationManager
 import android.util.Log
 import android.content.Context.LOCATION_SERVICE
+import android.os.Build
+import android.support.v4.app.NotificationCompat
+import android.support.v4.app.NotificationManagerCompat
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.LatLng
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LAT
-import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LONG
-import com.mnasat.nashmi.courier.utilis.getDistance
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.*
 import org.json.JSONObject
 import java.util.*
 
@@ -43,7 +46,7 @@ class MyLocationService : Service() {
     var firstLong :Double? =null
 
     private lateinit var driverLocation: Location
-
+    private lateinit var notificationManager: NotificationManagerCompat
 
     inner class LocationListener(provider: String) : android.location.LocationListener {
         internal var mLastLocation: Location
@@ -107,6 +110,24 @@ class MyLocationService : Service() {
         val b = intent?.extras
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
+
+
+        //this code should be inside subscribe listener
+//        val notificationIntent = Intent(this,MainActivity::class.java)
+
+        createNotificationChannel()
+        val notificationIntent = Intent()
+        var pendingIntent = PendingIntent.getActivities(this,PENDING_INTENT_REQUEST_CODE, arrayOf(notificationIntent),PendingIntent.FLAG_UPDATE_CURRENT)
+        var notification = NotificationCompat.Builder(this,CHANNEL_ID)
+                .setContentTitle("Nashmi")
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(true)
+                .build()
+
+        notificationManager.notify(99,notification)
+        startForeground(99,notification)
         return START_STICKY
     }
 
@@ -116,7 +137,7 @@ class MyLocationService : Service() {
 
         initializeLocationManager()
         mSocketService = NashmiApplication.socketService!!
-
+        notificationManager = NotificationManagerCompat.from(this)
 
 
         try {
@@ -164,6 +185,14 @@ class MyLocationService : Service() {
         sendDriverLocationModel.location.latitude = driverLocation.latitude
         NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation",sendDriverLocationModel)
     }
+    private fun createNotificationChannel(){
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O){
+            var notificationChannel = NotificationChannel(CHANNEL_ID,"Nashmi", NotificationManager.IMPORTANCE_HIGH)
+            notificationChannel.description = "Notification Channel"
 
+            var manager : NotificationManager = getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(notificationChannel)
+        }
+    }
 
 }
