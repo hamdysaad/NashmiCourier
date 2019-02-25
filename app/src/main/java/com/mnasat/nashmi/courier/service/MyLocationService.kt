@@ -23,7 +23,7 @@ import org.json.JSONObject
 import java.util.*
 
 
-class MyLocationService : SocketService() {
+class MyLocationService : Service() {
 
 
     private val TAG = "BOOMBOOMTESTGPS"
@@ -143,7 +143,11 @@ class MyLocationService : SocketService() {
                 }
 
             }
+
+
         }
+
+        stopSelf()
     }
 
 
@@ -158,7 +162,7 @@ class MyLocationService : SocketService() {
         sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         sendDriverLocationModel.location.longitude = driverLocation.longitude
         sendDriverLocationModel.location.latitude = driverLocation.latitude
-        sendMessage("UpdateDriverLocation",sendDriverLocationModel)
+        NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation",sendDriverLocationModel)
     }
 
 

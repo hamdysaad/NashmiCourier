@@ -123,5 +123,7 @@
     <string name="profit">ربح اليوم</string>
     <string name="requests">الطلبات</string>
     <string name="my_wallet">محفظتى</string>
+    <string name="total_distance">المسافة الكلية</string>
+    <string name="total_cost">التكلفة الكلية</string>
 
 </resources>

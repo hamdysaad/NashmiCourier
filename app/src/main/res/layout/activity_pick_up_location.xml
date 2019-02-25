@@ -6,11 +6,129 @@
     android:layout_height="match_parent"
     android:focusableInTouchMode="true">
 
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/constraintLayout3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/yellow_orange"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <android.support.constraint.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:visibility="gone"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/driver_new_order_card_bg"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <FrameLayout
+                android:id="@+id/linearLayout3"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="45dp"
+                android:layout_marginEnd="45dp"
+                android:background="@color/platinum"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </FrameLayout>
+
+            <View
+                android:id="@+id/view"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginEnd="21dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/new_order_oval"
+                app:layout_constraintBottom_toTopOf="@+id/linearLayout3"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/tvPlaceName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/outer_space"
+                app:layout_constraintBottom_toBottomOf="@+id/view"
+                app:layout_constraintEnd_toStartOf="@+id/view"
+                app:layout_constraintTop_toTopOf="@+id/view"
+                tools:text="ماكدونالدز الرياض" />
+
+            <TextView
+                android:id="@+id/tvPlaceDistance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="25dp"
+                android:drawableStart="@drawable/ic_location_pin"
+                android:drawablePadding="5dp"
+                android:textColor="@color/ashgrey"
+                app:layout_constraintBottom_toBottomOf="@+id/tvPlaceName"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvPlaceName"
+                tools:text="2.5Km" />
+
+            <View
+                android:id="@+id/viewDimmed"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/new_order_dimmed_oval"
+                app:layout_constraintEnd_toEndOf="@+id/view"
+                app:layout_constraintTop_toBottomOf="@+id/linearLayout3" />
+
+
+            <TextView
+                android:id="@+id/tvPlaceAddress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/outer_space"
+                app:layout_constraintBottom_toBottomOf="@+id/viewDimmed"
+                app:layout_constraintEnd_toStartOf="@+id/viewDimmed"
+                app:layout_constraintTop_toTopOf="@+id/viewDimmed"
+                tools:text="852 Haley Walks" />
+
+
+            <TextView
+                android:id="@+id/tvAddressDistance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="25dp"
+                android:drawableStart="@drawable/ic_location_pin"
+                android:drawablePadding="5dp"
+                android:textColor="@color/ashgrey"
+                app:layout_constraintBottom_toBottomOf="@+id/tvPlaceAddress"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvPlaceAddress"
+                tools:text="2.5Km" />
+
+
+        </android.support.constraint.ConstraintLayout>
+
+    </android.support.constraint.ConstraintLayout>
+
     <fragment
         android:id="@+id/fragment_map_pickup_location"
         android:name="com.google.android.gms.maps.SupportMapFragment"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/constraintLayout3"
         tools:context=".ui.activity.pickuplocation.PickUpLocationActivity" />
 
     <android.support.constraint.ConstraintLayout
@@ -112,17 +230,17 @@
             android:layout_height="35dp"
             android:layout_margin="16dp"
             android:textSize="14sp"
-            app:on="false"
-            app:textOn =""
-            app:textOff =""
-            app:colorOn = "@color/colorAccent"
-            app:colorOff = "@color/white"
             app:colorBorder="@color/platinum"
+            app:colorOff="@color/white"
+            app:colorOn="@color/colorAccent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:on="false"
+            app:textOff=""
+            app:textOn="" />
 
         <TextView
             android:id="@+id/textView5"

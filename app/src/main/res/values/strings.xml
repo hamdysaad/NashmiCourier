@@ -133,5 +133,7 @@
     <string name="profit">Today\'s profit</string>
     <string name="requests">Requests</string>
     <string name="my_wallet">My Wallet</string>
+    <string name="total_distance">Total distance</string>
+    <string name="total_cost">Total cost</string>
 
 </resources>

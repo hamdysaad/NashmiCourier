@@ -143,6 +143,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 b.putDouble(USER_CURRENT_LONG,lastLocation.longitude)
                 intent.putExtras(b)
                 activity!!.startService(intent)
+            }else {
+                val intent = Intent(activity, MyLocationService::class.java)
+                activity!!.stopService(intent)
             }
         }
 

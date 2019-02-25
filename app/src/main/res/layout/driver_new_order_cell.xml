@@ -15,6 +15,7 @@
         android:text="@string/new_order"
         android:textColor="@color/yellow_orange"
         android:textSize="20sp"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
@@ -27,7 +28,7 @@
         android:layout_marginStart="10dp"
         android:layout_marginTop="15dp"
         android:layout_marginEnd="10dp"
-        android:background="@drawable/driver_new_order_card_bg"
+        android:background="@color/white"
         android:elevation="2dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
@@ -53,31 +54,20 @@
             android:textColor="@color/paynegrey"
             android:textSize="15sp"
             app:layout_constraintEnd_toStartOf="@+id/civClientImage"
-            app:layout_constraintStart_toEndOf="@+id/simpleRatingBar"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/civClientImage"
             tools:text="عزيز محمد" />
 
-        <TextView
-            android:id="@+id/tvCost"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="1dp"
-            android:textColor="@color/paynegrey"
-            app:layout_constraintBottom_toBottomOf="@+id/civClientImage"
-            app:layout_constraintEnd_toEndOf="@+id/tvClientName"
-            app:layout_constraintStart_toEndOf="@+id/tvRating"
-            app:layout_constraintTop_toBottomOf="@+id/tvClientName"
-            tools:text="تكلفةالتوصيل 35 ريال" />
 
         <com.willy.ratingbar.ScaleRatingBar xmlns:app="http://schemas.android.com/apk/res-auto"
             android:id="@+id/simpleRatingBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="15dp"
+            android:layout_marginTop="5dp"
             android:padding="1dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tvClientName"
+            app:layout_constraintBottom_toBottomOf="@+id/civClientImage"
+            app:layout_constraintEnd_toEndOf="@+id/tvClientName"
+            app:layout_constraintTop_toBottomOf="@+id/tvClientName"
             app:srb_clickable="true"
             app:srb_drawableEmpty="@drawable/ic_star_off"
             app:srb_drawableFilled="@drawable/ic_star_on"
@@ -95,95 +85,108 @@
             android:id="@+id/tvRating"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="3dp"
             android:textColor="@color/ashgrey"
-            app:layout_constraintStart_toStartOf="@+id/simpleRatingBar"
-            app:layout_constraintTop_toBottomOf="@+id/tvClientName"
+            app:layout_constraintBottom_toBottomOf="@+id/simpleRatingBar"
+            app:layout_constraintEnd_toStartOf="@+id/simpleRatingBar"
+            app:layout_constraintTop_toTopOf="@+id/simpleRatingBar"
             tools:text="124" />
 
     </android.support.constraint.ConstraintLayout>
 
 
-    <View
-        android:id="@+id/view"
-        android:layout_width="10dp"
-        android:layout_height="10dp"
-        android:layout_marginTop="18dp"
-        android:layout_marginEnd="5dp"
-        android:background="@drawable/new_order_oval"
-        app:layout_constraintEnd_toEndOf="@+id/constraintLayout2"
-        app:layout_constraintTop_toBottomOf="@+id/constraintLayout2" />
-
-    <TextView
-        android:id="@+id/tvPlaceName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="6dp"
-        android:layout_marginBottom="8dp"
-        android:textColor="@color/outer_space"
-        app:layout_constraintBottom_toBottomOf="@+id/view"
-        app:layout_constraintEnd_toStartOf="@+id/view"
-        app:layout_constraintTop_toTopOf="@+id/view"
-        tools:text="ماكدونالدز الرياض" />
-
-    <TextView
-        android:id="@+id/tvPlaceDistance"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:drawableStart="@drawable/ic_location_pin"
-        android:drawablePadding="5dp"
-        android:textColor="@color/ashgrey"
-        app:layout_constraintBottom_toBottomOf="@+id/tvPlaceName"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/tvPlaceName"
-        tools:text="2.5Km" />
-
-    <View
-        android:id="@+id/viewDimmed"
-        android:layout_width="10dp"
-        android:layout_height="10dp"
-        android:layout_marginTop="30dp"
-        android:background="@drawable/new_order_dimmed_oval"
-        app:layout_constraintEnd_toEndOf="@+id/view"
-        app:layout_constraintTop_toBottomOf="@+id/view" />
-
-
-    <TextView
-        android:id="@+id/tvPlaceAddress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="6dp"
-        android:layout_marginBottom="8dp"
-        android:textColor="@color/outer_space"
-        app:layout_constraintBottom_toBottomOf="@+id/viewDimmed"
-        app:layout_constraintEnd_toStartOf="@+id/viewDimmed"
-        app:layout_constraintTop_toTopOf="@+id/viewDimmed"
-        tools:text="852 Haley Walks" />
-
-
-    <TextView
-        android:id="@+id/tvAddressDistance"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:drawableStart="@drawable/ic_location_pin"
-        android:drawablePadding="5dp"
-        android:textColor="@color/ashgrey"
-        app:layout_constraintBottom_toBottomOf="@+id/tvPlaceAddress"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/tvPlaceAddress"
-        tools:text="2.5Km" />
-
-
-    <LinearLayout
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/constraintLayout4"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="horizontal"
+        android:layout_height="100dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="17dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/driver_new_order_red_border"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvPlaceAddress">
+        app:layout_constraintTop_toBottomOf="@+id/constraintLayout2">
+
+
+        <android.support.constraint.Guideline
+            android:id="@+id/guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintGuide_percent="0.5"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvTotalDistance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="3dp"
+            android:text="2.5Km"
+            android:textColor="@color/ashgrey"
+            app:layout_constraintBottom_toTopOf="@+id/guideline2"
+            app:layout_constraintEnd_toEndOf="@+id/textView12"
+            app:layout_constraintStart_toStartOf="@+id/textView12" />
+
+        <android.support.constraint.Guideline
+            android:id="@+id/guideline2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.5" />
+
+        <TextView
+            android:id="@+id/textView12"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="3dp"
+            android:text="@string/total_distance"
+            android:textColor="@color/outer_space"
+            app:layout_constraintStart_toEndOf="@+id/guideline"
+            app:layout_constraintTop_toBottomOf="@+id/guideline2" />
+
+        <TextView
+            android:id="@+id/tvTotalCost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="3dp"
+            android:text="35 ريال"
+            android:textColor="@color/ashgrey"
+            app:layout_constraintBottom_toTopOf="@+id/guideline2"
+            app:layout_constraintEnd_toEndOf="@+id/textView13"
+            app:layout_constraintStart_toStartOf="@+id/textView13" />
+
+
+        <TextView
+            android:id="@+id/textView13"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="30dp"
+            android:text="@string/total_cost"
+            android:textColor="@color/outer_space"
+            app:layout_constraintEnd_toStartOf="@+id/guideline"
+            app:layout_constraintTop_toBottomOf="@+id/guideline2" />
+
+    </android.support.constraint.ConstraintLayout>
+
+
+    <LinearLayout
+        android:id="@+id/linearLayout4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="15dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="@+id/constraintLayout4"
+        app:layout_constraintStart_toStartOf="@+id/constraintLayout4"
+        app:layout_constraintTop_toBottomOf="@+id/constraintLayout4">
 
 
         <Button
