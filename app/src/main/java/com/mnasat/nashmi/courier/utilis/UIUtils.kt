@@ -1,12 +1,16 @@
 package com.mnasat.nashmi.courier.utilis
 
+import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.support.design.widget.BottomSheetDialog
+import android.support.v4.app.ActivityCompat
 import android.support.v4.app.FragmentActivity
+import android.support.v4.content.ContextCompat
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
@@ -203,4 +207,19 @@ fun restartApp(activity: Activity){
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
     activity.finish()
     activity.startActivity(restartApp)
+}
+
+fun makeCall(activity: Activity, phoneNumber: String) {
+
+    if (ContextCompat.checkSelfPermission(activity,
+                    Manifest.permission.CALL_PHONE)
+            != PackageManager.PERMISSION_GRANTED) {
+        val requestCode = 1
+        ActivityCompat.requestPermissions(activity,
+                arrayOf(Manifest.permission.CALL_PHONE),
+                requestCode)
+    } else {
+        val intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:".plus(phoneNumber)))
+        activity.startActivity(intent)
+    }
 }

@@ -136,4 +136,24 @@
     <string name="total_distance">Total distance</string>
     <string name="total_cost">Total cost</string>
 
+    <string name="order_number">Order number</string>
+    <string name="user_action_typing">is typing</string>
+    <string name="delivery_cost_35">Delivery cost 35 SAR</string>
+    <string name="azez_mohamed">Azez Mohamed</string>
+    <string name="_4_9">4.9</string>
+
+    <string name="on_way_to_client">On way to client</string>
+    <string name="aziz_mohamed">Aziz Mohamed</string>
+    <string name="_23_sar">23 SAR</string>
+    <string name="change_status">Change the status of the way to the customer</string>
+
+
+    <string-array name="arr_order_steps">
+        <item>submited</item>
+        <item>Finding driver</item>
+        <item>Picking up the order</item>
+        <item>On the way</item>
+        <item>Completing delivery</item>
+    </string-array>
+
 </resources>

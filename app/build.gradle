@@ -127,6 +127,12 @@ dependencies {
     configurations.all {
         exclude group: 'com.android.support', module: 'support-v13'
     }
+
+    //shimmer
+    implementation 'com.facebook.shimmer:shimmer:0.1.0@aar'
+
+    //horizontal steps view
+    implementation 'com.shuhart.stepview:stepview:1.4.0'
 }
 repositories {
     mavenCentral()
