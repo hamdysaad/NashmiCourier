@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
 
     <application
         android:name=".ui.activity.base.NashmiApplication"
@@ -75,6 +77,17 @@
             >
 
         </service>
+
+        <service
+            android:name=".service.CustomLocationService"
+            android:enabled="true"
+            >
+
+        </service>
+
+
+        <service android:name=".service.CustomJobIntentService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
     </application>
 
 </manifest>

@@ -36,9 +36,7 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.service.FetchAddressResultReceiver
-import com.mnasat.nashmi.courier.service.MyLocationService
-import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.service.*
 import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.RC_FETSH_ADDRESS_RECEIVER
@@ -55,7 +53,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     private lateinit var map: GoogleMap
     private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private lateinit var lastLocation: Location
+    private var lastLocation: Location? = null
     private lateinit var locationCallback: LocationCallback
     private lateinit var locationRequest: LocationRequest
     private var locationUpdateState = false
@@ -139,16 +137,23 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (isOn) {
 
 //                if (SocketService.isRunning)
-                val intent = Intent(activity, MyLocationService::class.java)
-                val b = Bundle()
-                b.putDouble(USER_CURRENT_LAT, lastLocation.latitude)
-                b.putDouble(USER_CURRENT_LONG, lastLocation.longitude)
-                intent.putExtras(b)
-                ContextCompat.startForegroundService(activity!!.baseContext, intent)
+
+                if (lastLocation != null) {
+//                    val intent = Intent(activity, MyLocationService::class.java)
+                    val intent = Intent(activity, CustomLocationService::class.java)
+//                    val intent = Intent(activity, CustomJobIntentService::class.java)
+                    val b = Bundle()
+                    b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
+                    b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
+                    intent.putExtras(b)
+//                    CustomJobIntentService.enqueueWork(activity!!,intent)
+                    ContextCompat.startForegroundService(activity!!.baseContext, intent)
+                }
 
 
             } else {
-                val intent = Intent(activity, MyLocationService::class.java)
+//                val intent = Intent(activity, MyLocationService::class.java)
+                val intent = Intent(activity, CustomLocationService::class.java)
                 activity!!.stopService(intent)
             }
         }

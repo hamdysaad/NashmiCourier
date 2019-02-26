@@ -29,6 +29,9 @@ import java.util.*
 class MyLocationService : Service() {
 
 
+
+
+
     private val TAG = "BOOMBOOMTESTGPS"
     private var mLocationManager: LocationManager? = null
     private val LOCATION_INTERVAL = 10000L
@@ -40,7 +43,7 @@ class MyLocationService : Service() {
     val postDriverLocation = JSONObject()
     var sendDriverLocationModel = SendDriverLocationModel()
 
-
+    lateinit var runnable: Runnable
 
     var firstLat :Double? =null
     var firstLong :Double? =null

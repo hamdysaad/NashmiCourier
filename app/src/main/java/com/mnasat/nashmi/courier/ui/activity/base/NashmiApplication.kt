@@ -2,16 +2,20 @@ package com.mnasat.nashmi.courier.ui.activity.base
 
 import android.app.Activity
 import android.app.Application
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.content.pm.ActivityInfo
+import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
 import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import io.fabric.sdk.android.Fabric
 
 class NashmiApplication : Application() {
@@ -35,6 +39,8 @@ class NashmiApplication : Application() {
         FastSave.init(applicationContext)
         startSocketService()
 
+        createNotificationChannel()
+
         if (applicationContext == null){
             val intent = Intent(applicationContext, SocketService::class.java)
             applicationContext.stopService(intent)
@@ -50,6 +56,16 @@ class NashmiApplication : Application() {
         bindService(socketServiceIntent, mConnection, Context.BIND_AUTO_CREATE)
     }
 
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            var notificationChannel = NotificationChannel(CHANNEL_ID, "Nashmi", NotificationManager.IMPORTANCE_DEFAULT)
+            notificationChannel.description = "Notification Channel"
+
+            var manager: NotificationManager = getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(notificationChannel)
+        }
+    }
 
 
 

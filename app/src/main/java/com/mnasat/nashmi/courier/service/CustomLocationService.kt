@@ -1,0 +1,272 @@
+package com.mnasat.nashmi.courier.service
+
+import android.annotation.SuppressLint
+import android.app.*
+import android.content.Context
+import android.content.Intent
+import android.location.Location
+import android.location.LocationManager
+import android.util.Log
+import android.content.Context.LOCATION_SERVICE
+import android.os.*
+import android.support.v4.app.NotificationCompat
+import android.support.v4.app.NotificationManagerCompat
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.model.LatLng
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.*
+import org.json.JSONObject
+import java.util.*
+import android.widget.Toast
+import android.app.NotificationManager
+import android.app.NotificationChannel
+import android.os.Build
+
+
+//import android.support.test.internal.runner.junit4.statement.UiThreadStatement.runOnUiThread
+
+
+class CustomLocationService : Service() {
+
+
+    class CustomThread(/*activity: MainActivity, */context: Context, firstLati: Double, firstLongi: Double) : Runnable {
+        private val TAG = "BOOMBOOMTESTGPS"
+
+
+        private var mLocationManager: LocationManager? = null
+        private val LOCATION_INTERVAL = 10000L
+        private val LOCATION_DISTANCE = 10f
+
+
+        internal var timer: Timer? = null
+        val postDriverLocation = JSONObject()
+        var sendDriverLocationModel = SendDriverLocationModel()
+
+        lateinit var runnable: Runnable
+        var firstLat: Double? = firstLati
+        var firstLong: Double? = firstLongi
+        var context: Context = context
+/*
+        var activity: MainActivity = activity
+*/
+
+
+        private lateinit var driverLocation: Location
+
+
+        inner class LocationListener(provider: String) : android.location.LocationListener {
+            internal var mLastLocation: Location
+
+            init {
+                Log.e(TAG, "LocationListener $provider")
+                mLastLocation = Location(provider)
+            }
+
+            override fun onLocationChanged(location: Location) {
+                Log.e(TAG, "onLocationChanged: $location")
+                mLastLocation.set(location)
+
+                driverLocation = location
+                if (context != null) {
+                    if (firstLat != null && firstLong != null) {
+                        var distance = getDistance(firstLat!!, firstLong!!, location.latitude, location.longitude)
+                        if (distance > 50) {
+                            /*  sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+                              sendDriverLocationModel.location.longitude = location.longitude
+                              sendDriverLocationModel.location.latitude = location.latitude
+                              sendMessage("UpdateDriverLocation",sendDriverLocationModel)*/
+
+                            updateDriverLocation()
+                        }
+                    }
+
+                    Timer().schedule(object : TimerTask() {
+                        override fun run() {
+                            updateDriverLocation()
+                        }
+                    }, 20000)
+
+                }
+            }
+
+            override fun onProviderDisabled(provider: String) {
+                Log.e(TAG, "onProviderDisabled: $provider")
+            }
+
+            override fun onProviderEnabled(provider: String) {
+                Log.e(TAG, "onProviderEnabled: $provider")
+            }
+
+            override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {
+                Log.e(TAG, "onStatusChanged: $provider")
+            }
+        }
+
+        var mLocationListeners = arrayOf(LocationListener(LocationManager.GPS_PROVIDER))
+
+
+        private var mHandler: Handler? = null
+
+        override fun run() {
+            Looper.prepare()
+            initializeLocationManager()
+
+            mHandler = object : Handler() {
+                override fun handleMessage(msg: Message) {
+                    try {
+//                activity.runOnUiThread {
+                        mLocationManager?.requestLocationUpdates(
+                                LocationManager.GPS_PROVIDER, LOCATION_INTERVAL, LOCATION_DISTANCE,
+                                mLocationListeners[0])
+//                }
+
+                    } catch (ex: java.lang.SecurityException) {
+                        Log.i(TAG, "fail to request location update, ignore", ex)
+                    } catch (ex: IllegalArgumentException) {
+                        Log.d(TAG, "gps provider does not exist " + ex.message)
+                    }
+
+                }
+
+
+            }
+
+
+
+            Looper.loop()
+        }
+
+
+        private fun initializeLocationManager() {
+            Log.e(TAG, "initializeLocationManager")
+            if (mLocationManager == null) {
+                mLocationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            }
+        }
+
+        private fun updateDriverLocation() {
+            sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+            sendDriverLocationModel.location.longitude = driverLocation.longitude
+            sendDriverLocationModel.location.latitude = driverLocation.latitude
+            NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+        }
+    }
+
+
+    override fun onBind(intent: Intent): IBinder {
+        TODO("Return the communication channel to the service.")
+    }
+
+
+    var firstLat: Double? = null
+    var firstLong: Double? = null
+
+    private lateinit var notificationManager: NotificationManagerCompat
+    private lateinit var mSocketService: SocketService
+    private lateinit var thread: Thread
+
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        super.onStartCommand(intent, flags, startId)
+        val b = intent?.extras
+        firstLat = b?.getDouble(USER_CURRENT_LAT)
+        firstLong = b?.getDouble(USER_CURRENT_LONG)
+
+
+        //this code should be inside subscribe listener
+//        val notificationIntent = Intent(this,MainActivity::class.java)
+
+
+        val notificationIntent = Intent()
+        //PENDING_INTENT_REQUEST_CODE    PendingIntent.FLAG_UPDATE_CURRENT
+        var pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
+        var notification = NotificationCompat.Builder(this, CHANNEL_ID)
+                .setContentTitle("Nashmi Service")
+                .setContentText("Important notification")
+
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(false)
+                .setChannelId(CHANNEL_ID)
+                .setOngoing(true)
+                .build()
+
+//        notificationManager.notify(1, notification)
+        this.startForeground(1, notification)
+
+
+        thread = Thread(CustomThread(baseContext, firstLat!!, firstLong!!))
+        thread.start()
+        return START_STICKY
+    }
+
+
+    override fun onCreate() {
+        super.onCreate()
+
+
+        /*if (Build.VERSION.SDK_INT >= 26) {
+            val CHANNEL_ID = "my_channel_01"
+            val channel = NotificationChannel(CHANNEL_ID,
+                    "My Channel",
+                    NotificationManager.IMPORTANCE_DEFAULT)
+
+            (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(channel)
+
+            val notification = NotificationCompat.Builder(this, CHANNEL_ID)
+                    .setContentTitle("A service is running in the background")
+                    .setContentText("").build()
+
+            startForeground(1, notification)
+        }*/
+
+
+        mSocketService = NashmiApplication.socketService!!
+        notificationManager = NotificationManagerCompat.from(this)
+
+
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            var notificationChannel = NotificationChannel(CHANNEL_ID, "Nashmi", NotificationManager.IMPORTANCE_HIGH)
+            notificationChannel.description = "Notification Channel"
+
+            var manager: NotificationManager = getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(notificationChannel)
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        try {
+            thread.interrupt()
+
+        } catch (ex: InterruptedException) {
+            // do nothing
+            return
+        }
+
+
+        /*  if (mLocationManager != null) {
+              for (i in 0 until mLocationListeners.size) {
+                  try {
+                      mLocationManager!!.removeUpdates(mLocationListeners[i])
+                  } catch (ex: Exception) {
+                      Log.i(TAG, "fail to remove location listners, ignore", ex)
+                  }
+
+              }
+
+
+          }*/
+
+        stopSelf()
+    }
+
+
+}
