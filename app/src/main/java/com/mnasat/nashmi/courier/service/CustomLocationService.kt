@@ -26,6 +26,7 @@ import android.widget.Toast
 import android.app.NotificationManager
 import android.app.NotificationChannel
 import android.os.Build
+import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 
 
 //import android.support.test.internal.runner.junit4.statement.UiThreadStatement.runOnUiThread
@@ -34,7 +35,7 @@ import android.os.Build
 class CustomLocationService : Service() {
 
 
-    class CustomThread(/*activity: MainActivity, */context: Context, firstLati: Double, firstLongi: Double) : Runnable {
+    class CustomThread(/*activity: MainActivity, */var context: Context, firstLati: Double, firstLongi: Double) : Runnable {
         private val TAG = "BOOMBOOMTESTGPS"
 
 
@@ -50,8 +51,7 @@ class CustomLocationService : Service() {
         lateinit var runnable: Runnable
         var firstLat: Double? = firstLati
         var firstLong: Double? = firstLongi
-        var context: Context = context
-/*
+        /*
         var activity: MainActivity = activity
 */
 
@@ -76,10 +76,6 @@ class CustomLocationService : Service() {
                     if (firstLat != null && firstLong != null) {
                         var distance = getDistance(firstLat!!, firstLong!!, location.latitude, location.longitude)
                         if (distance > 50) {
-                            /*  sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
-                              sendDriverLocationModel.location.longitude = location.longitude
-                              sendDriverLocationModel.location.latitude = location.latitude
-                              sendMessage("UpdateDriverLocation",sendDriverLocationModel)*/
 
                             updateDriverLocation()
                         }
@@ -111,6 +107,7 @@ class CustomLocationService : Service() {
 
 
         private var mHandler: Handler? = null
+
 
         override fun run() {
             Looper.prepare()
@@ -182,20 +179,30 @@ class CustomLocationService : Service() {
 //        val notificationIntent = Intent(this,MainActivity::class.java)
 
 
+
+        //listening to method inside socket
+        val receiveMessageListner = HubEventListener {
+            val jsonData = it!!.arguments[0]
+            val jsonObject: JSONObject = JSONObject(jsonData.asString)
+            val receivedMessage = jsonObject.get("message").toString()
+
+        }
+
+        NashmiApplication.socketService!!.subscribe("updateDriverLocation", receiveMessageListner)
+
         val notificationIntent = Intent()
         //PENDING_INTENT_REQUEST_CODE    PendingIntent.FLAG_UPDATE_CURRENT
         var pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
         var notification = NotificationCompat.Builder(this, CHANNEL_ID)
                 .setContentTitle("Nashmi Service")
                 .setContentText("Important notification")
-
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(false)
                 .setChannelId(CHANNEL_ID)
                 .setOngoing(true)
                 .build()
 
-//        notificationManager.notify(1, notification)
+        notificationManager.notify(1, notification)
         this.startForeground(1, notification)
 
 

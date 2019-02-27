@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.fragment.chat;
+package com.mnasat.nashmi.courier.ui.fragment.chatJava;
 
 import android.os.Bundle;
 import android.support.design.widget.BottomSheetDialogFragment;

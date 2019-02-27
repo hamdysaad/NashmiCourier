@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.fragment.chat;
+package com.mnasat.nashmi.courier.ui.fragment.chatJava;
 
 import android.content.Context;
 import android.support.annotation.NonNull;

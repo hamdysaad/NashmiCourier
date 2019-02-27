@@ -3,6 +3,7 @@
   <component name="assetNames">
     <option name="mapping">
       <map>
+        <entry key="ic_map_pin" value="ic_map_pin_1" />
         <entry key="ic_switch_on" value="ic_switch_off" />
       </map>
     </option>

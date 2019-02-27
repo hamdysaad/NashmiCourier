@@ -25,7 +25,7 @@ import com.mnasat.nashmi.courier.data.StaticConfig;
 import com.mnasat.nashmi.courier.model.Consersation;
 import com.mnasat.nashmi.courier.model.Message;
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity;
-import com.mnasat.nashmi.courier.ui.fragment.chat.ChatSheetFragment;
+import com.mnasat.nashmi.courier.ui.fragment.chatJava.ChatSheetFragment;
 
 import java.util.ArrayList;
 import java.util.HashMap;

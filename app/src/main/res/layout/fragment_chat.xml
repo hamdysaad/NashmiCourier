@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="10dp"
+    android:background="@color/colorIndivateTab"
+    android:orientation="vertical">
+
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/info_constraintLayout_chat_screen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="5dp"
+        android:padding="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_call_driver_chat_screen"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/phone_oval"
+            android:src="@drawable/ic_phone"
+            android:paddingBottom="7dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <android.support.v7.widget.CardView
+            android:id="@+id/cardview_driver_image_chat_screen"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="90dp"
+            android:elevation="12dp"
+            app:cardCornerRadius="30dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/view_order_process_seperator">
+
+            <ImageView
+                android:id="@+id/iv_search_driver_loading"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:src="@drawable/starbucks_logo" />
+        </android.support.v7.widget.CardView>
+
+        <TextView
+            android:id="@+id/tvOwnerName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/azez_mohamed"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toEndOf="@+id/cardview_driver_image_chat_screen"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvCost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/delivery_cost_35"
+            android:textColor="@color/ashgrey"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="@id/tvOwnerName"
+            app:layout_constraintTop_toBottomOf="@id/tvOwnerName" />
+
+        <ImageView
+            android:id="@+id/iv_star_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/path"
+            app:layout_constraintBottom_toBottomOf="@id/tvOwnerName"
+            app:layout_constraintStart_toEndOf="@id/tvOwnerName"
+            app:layout_constraintTop_toTopOf="@id/tvOwnerName" />
+
+        <TextView
+            android:id="@+id/tvRate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:text="@string/_4_9"
+            android:textColor="@color/black"
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="@+id/tvOwnerName"
+            app:layout_constraintStart_toEndOf="@+id/iv_star_icon"
+            app:layout_constraintTop_toTopOf="@+id/tvOwnerName" />
+    </android.support.constraint.ConstraintLayout>
+
+
+    <View
+        android:id="@+id/view_chat_screen_seperator"
+        android:layout_width="match_parent"
+        android:layout_height="1.5dp"
+        app:layout_constraintTop_toBottomOf="@id/info_constraintLayout_chat_screen"
+        android:background="@color/grey_200"
+        android:visibility="visible" />
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/recyclerChat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_above="@id/line"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:scrollbarStyle="outsideOverlay"
+        app:layout_constraintBottom_toTopOf="@+id/et_write_message_chat_screen"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/view_chat_screen_seperator">
+
+    </android.support.v7.widget.RecyclerView>
+
+
+    <ImageButton
+        android:id="@+id/btnActions"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:layout_alignBottom="@+id/et_write_message_chat_screen"
+        android:layout_alignParentStart="true"
+        android:layout_toStartOf="@+id/et_write_message_chat_screen"
+        android:background="@drawable/chat_button_actions_bg"
+        android:src="@drawable/ic_more_dot"
+        app:layout_constraintBottom_toBottomOf="@+id/et_write_message_chat_screen"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/et_write_message_chat_screen"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <EditText
+        android:id="@+id/et_write_message_chat_screen"
+        android:layout_width="0dp"
+        android:layout_height="43dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="5dp"
+        android:layout_marginBottom="10dp"
+        android:layout_toStartOf="@id/btn_send_message"
+        android:background="@drawable/send_message_background"
+        android:drawablePadding="20dp"
+        android:hint="@string/write_message"
+        android:inputType="textLongMessage"
+        android:maxLines="1"
+        android:paddingLeft="7dp"
+        android:paddingRight="7dp"
+        android:textColorHint="#aeafaf"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btn_send_message"
+        app:layout_constraintStart_toEndOf="@+id/btnActions" />
+
+    <Button
+        android:id="@+id/btn_send_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/rounded_corner1"
+        android:elevation="1dp"
+        android:text="@string/send"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toBottomOf="@+id/et_write_message_chat_screen"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/et_write_message_chat_screen"
+        app:layout_constraintTop_toTopOf="@+id/et_write_message_chat_screen" />
+
+
+</android.support.constraint.ConstraintLayout>

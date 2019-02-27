@@ -57,5 +57,8 @@
   <color name="yellow_orange">#FFFAAF3B</color>
   <color name="colorIndivateTab">#FFFFFF</color>
   <color name="new_order_stroke_color">#E5E5E5</color>
+  <color name="slate_gray">#777c8e</color>
+
+  <color name="btn_change_status_container_color">#7f9b9b9b</color>
 </resources>
 

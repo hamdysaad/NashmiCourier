@@ -7,5 +7,5 @@
     <dimen name="fab_margin">16dp</dimen>
     <dimen name="new_order_side_margin">50dp</dimen>
     <dimen name="nashmi_tool_bar">60dp</dimen>
-
+    <dimen name="spacing">8dp</dimen>
 </resources>

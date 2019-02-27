@@ -4,7 +4,9 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
+import android.os.Handler
 import android.support.v4.app.Fragment
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,16 +16,33 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
+import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.service.Request
 import com.mnasat.nashmi.courier.utilis.makeCall
 import kotlinx.android.synthetic.main.fragment_order_process.view.*
+import com.google.maps.model.DirectionsResult
+import com.google.maps.DirectionsApiRequest
+import com.google.maps.PendingResult
+import android.support.v4.content.ContextCompat
+import com.google.android.gms.maps.model.PolylineOptions
+import com.google.android.gms.maps.model.Polyline
+import com.google.maps.internal.PolylineEncoding
+import com.google.maps.model.DirectionsRoute
+import android.os.Looper
+
+
+
+
 
 
 class OrderProcessFragment : Fragment(), OnMapReadyCallback {
+    private var TAG : String = "OrderProcessFragment"
     private lateinit var map: GoogleMap
     private lateinit var model: OrderProcessViewModel
+    private var mGeoApiContext : GeoApiContext? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -82,9 +101,76 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback {
         sourceMarker.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1))
         map.addMarker(sourceMarker)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+
+        if (mGeoApiContext == null){
+            mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
+        }
     }
 
     override fun onResume() {
         super.onResume()
+    }
+
+
+    private fun calculateDirections(marker: Marker) {
+        Log.d(TAG, "calculateDirections: calculating directions.")
+
+        val destination = com.google.maps.model.LatLng(
+                marker.position.latitude,
+                marker.position.longitude
+        )
+        val directions = DirectionsApiRequest(mGeoApiContext)
+
+        directions.alternatives(false) //if true it will get all possible routes false gets the most efficient one
+        directions.origin(
+                com.google.maps.model.LatLng(
+                        31.2548,
+                        29.3254
+                )
+        )
+        Log.d(TAG, "calculateDirections: destination: " + destination.toString())
+        directions.destination(destination).setCallback(object : PendingResult.Callback<DirectionsResult> {
+           override fun onResult(result: DirectionsResult) {
+               addPolylinesToMap(result)
+                Log.d(TAG, "calculateDirections: routes: " + result.routes[0].toString())
+                Log.d(TAG, "calculateDirections: duration: " + result.routes[0].legs[0].duration)
+                Log.d(TAG, "calculateDirections: distance: " + result.routes[0].legs[0].distance)
+                Log.d(TAG, "calculateDirections: geocodedWayPoints: " + result.geocodedWaypoints[0].toString())
+            }
+
+            override fun onFailure(e: Throwable) {
+                Log.e(TAG, "calculateDirections: Failed to get directions: " + e.message)
+
+            }
+        })
+    }
+
+
+    private fun addPolylinesToMap(result: DirectionsResult) {
+        Handler(Looper.getMainLooper()).post { //because it gets different context
+            Log.d(TAG, "run: result routes: " + result.routes.size)
+
+            for (route in result.routes) {
+                Log.d(TAG, "run: leg: " + route.legs[0].toString())
+                val decodedPath = PolylineEncoding.decode(route.overviewPolyline.encodedPath)
+
+                val newDecodedPath : ArrayList<LatLng> = ArrayList()
+
+                // This loops through all the LatLng coordinates of ONE polyline.
+                for (latLng in decodedPath) {
+
+                    //                        Log.d(TAG, "run: latlng: " + latLng.toString());
+
+                    newDecodedPath.add(LatLng(
+                            latLng.lat,
+                            latLng.lng
+                    ))
+                }
+                val polyline = map.addPolyline(PolylineOptions().addAll(newDecodedPath))
+                polyline.color = ContextCompat.getColor(activity!!, R.color.yellow_orange)
+//                polyline.isClickable = true
+
+            }
+        }
     }
 }
