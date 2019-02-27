@@ -39,7 +39,11 @@ const val USER_ACCESS_TOKEN = "user_access_token"
 const val USER_CURRENT_LAT = "user_current_lat"
 const val USER_CURRENT_LONG = "user_current_long"
 const val CHANNEL_ID = "NOTIFICATION_CHANNEL"
+const val CHANNEL_CLICK = "NOTIFICATION_CLICK"
+const val NOTIFICATION_INTENT = "NOTIFICATION_INTENT"
+const val ORDER_DETAILS = "order_details"
 const val PENDING_INTENT_REQUEST_CODE = 5
+
 
 var APP_LANGUAGE: String = "app_lang"
 

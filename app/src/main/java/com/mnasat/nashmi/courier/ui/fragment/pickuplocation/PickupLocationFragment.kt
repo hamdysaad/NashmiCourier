@@ -24,6 +24,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.Navigation
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException
 import com.google.android.gms.common.GooglePlayServicesRepairableException
 import com.google.android.gms.common.api.ResolvableApiException
@@ -37,12 +38,11 @@ import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.*
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
-import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
-import com.mnasat.nashmi.courier.utilis.RC_FETSH_ADDRESS_RECEIVER
-import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LAT
-import com.mnasat.nashmi.courier.utilis.USER_CURRENT_LONG
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
+import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import java.io.IOException
 
 
@@ -51,14 +51,17 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     private var mReceiver: FetchAddressResultReceiver? = null
 
-    private lateinit var map: GoogleMap
+    private var map: GoogleMap? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private var lastLocation: Location? = null
     private lateinit var locationCallback: LocationCallback
     private lateinit var locationRequest: LocationRequest
     private var locationUpdateState = false
+    private var name: String? = null
+    private var isMapInitialized: Boolean = false
 
     lateinit var model: PickupLocationViewModel
+
 
 
     companion object {
@@ -135,11 +138,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             model.changeDriverStatus(activity!!.baseContext, driverStatusModel)
 
             if (isOn) {
-
-//                if (SocketService.isRunning)
-
                 if (lastLocation != null) {
-//                    val intent = Intent(activity, MyLocationService::class.java)
                     val intent = Intent(activity, CustomLocationService::class.java)
 //                    val intent = Intent(activity, CustomJobIntentService::class.java)
                     val b = Bundle()
@@ -149,14 +148,32 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 //                    CustomJobIntentService.enqueueWork(activity!!,intent)
                     ContextCompat.startForegroundService(activity!!.baseContext, intent)
                 }
-
-
             } else {
-//                val intent = Intent(activity, MyLocationService::class.java)
                 val intent = Intent(activity, CustomLocationService::class.java)
                 activity!!.stopService(intent)
             }
         }
+
+
+        btnAccept.setOnClickListener {
+            val args = Bundle()
+            if (name !=null) {
+                val data: String = name!!
+                args.putString(ORDER_DETAILS, data)
+                Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+            }else{
+                Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment)
+            }
+        }
+
+        btnReject.setOnClickListener {
+            if (activity !=null) {
+                val intent = Intent(activity, MainActivity::class.java)
+                activity!!.finish()
+                activity!!.startActivity(intent)
+            }
+        }
+
 
         mReceiver = FetchAddressResultReceiver(Handler())
     }
@@ -170,7 +187,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
 
         //enable zoom
-        map.setOnMarkerClickListener(this)
+        map?.setOnMarkerClickListener(this)
 
 
         setUpMap()
@@ -185,11 +202,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             return
         }
 
-        map.isMyLocationEnabled = false
+        map?.isMyLocationEnabled = false
 
         //Changing the Map Type
-        map.mapType = GoogleMap.MAP_TYPE_NORMAL
-
+        map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 
 
 
@@ -209,6 +225,19 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         mReceiver!!.setReceiver(this)
+
+        name = arguments?.getString(NOTIFICATION_INTENT)
+        if (name !=null){
+            header.visibility = View.VISIBLE
+            driver_new_order_footer.visibility = View.VISIBLE
+            driverOnOrOffContainer.visibility = View.GONE
+            btn_detect_location.visibility = View.GONE
+            if (map != null) {
+                drawPolyline()
+            }else{
+                isMapInitialized = false
+            }
+        }
 
 
     }
@@ -239,7 +268,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
                 val place = PlacePicker.getPlace(data, activity)
                 placeMarkerOnMap(place.latLng, 0)
-                map.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
+                map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
             progress_bar_pickup_location.visibility = View.INVISIBLE
 
@@ -247,7 +276,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
     private fun placeMarkerOnMap(location: LatLng, type: Int) {
-        map.clear()
+        map?.clear()
         val markerOptions = MarkerOptions().position(location)
 
         val titleStr = getAddress(location)  // add these two lines
@@ -256,7 +285,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin));
         }
 
-        map.addMarker(markerOptions)
+        map?.addMarker(markerOptions)
     }
 
     private fun createLocationRequest() {
@@ -329,8 +358,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (location != null) {
                 lastLocation = location
                 val currentLatLng = LatLng(location.latitude, location.longitude)
-                map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                 placeMarkerOnMap(currentLatLng, 1)
+
+                if (map != null && name !=null){
+                    isMapInitialized = true
+                    drawPolyline()
+                }
             }
         }
     }
@@ -363,7 +397,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         var y = LatLng(29.958813, 31.254295)
         var z = LatLng(29.963545, 31.251656)
         var n = LatLng(29.963313, 31.248105)
-        map.addPolyline(PolylineOptions()
+        map?.addPolyline(PolylineOptions()
                 .add(x)
                 .add(y)
                 .add(z)

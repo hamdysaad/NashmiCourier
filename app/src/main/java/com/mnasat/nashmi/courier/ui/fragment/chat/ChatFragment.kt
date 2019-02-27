@@ -13,6 +13,8 @@ import android.view.View
 import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.Message
+import com.mnasat.nashmi.courier.model.chat.Body
+import com.mnasat.nashmi.courier.model.chat.ChatModel
 import com.mnasat.nashmi.courier.service.Request
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.utilis.hideKeyboardFromFragment
@@ -66,11 +68,19 @@ class ChatFragment : Fragment() {
 
         rootView.btn_send_message.setOnClickListener {
             mTyping = true
-            val request = Request()
+           /* val request = Request()
             request.status = "Success"
             request.message = rootView.et_write_message_chat_screen.text.toString()
-            NashmiApplication.socketService!!.sendMessage("SendMessage", request)
-            addMessage(request.message, Message.TYPE_MESSAGE_SENT)
+            NashmiApplication.socketService!!.sendMessage("SendMessage", request)*/
+            val chatModel = ChatModel()
+            chatModel.type = "chat"
+            chatModel.subtype = "message"
+            val body = Body()
+            body.message = rootView.et_write_message_chat_screen.text.toString()
+            body.orderId = "123456"
+            chatModel.body = body
+            addMessage(rootView.et_write_message_chat_screen.text.toString(), Message.TYPE_MESSAGE_SENT)
+            NashmiApplication.socketService!!.sendMessage("SendMessage", chatModel)
             rootView.et_write_message_chat_screen.setText("")
         }
 

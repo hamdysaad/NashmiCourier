@@ -32,10 +32,7 @@ import com.google.android.gms.maps.model.Polyline
 import com.google.maps.internal.PolylineEncoding
 import com.google.maps.model.DirectionsRoute
 import android.os.Looper
-
-
-
-
+import androidx.navigation.Navigation
 
 
 class OrderProcessFragment : Fragment(), OnMapReadyCallback {
@@ -73,7 +70,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback {
 
 
         rootView.ib_chat_driver_order_process.setOnClickListener {
-//            Navigation.findNavController(rootView).navigate(R.id.action_orderProcessFragment_to_chatFragment)
+            Navigation.findNavController(rootView).navigate(R.id.action_orderProcessFragment_to_chatFragment)
         }
 
         rootView.ib_call_driver_order_process.setOnClickListener {

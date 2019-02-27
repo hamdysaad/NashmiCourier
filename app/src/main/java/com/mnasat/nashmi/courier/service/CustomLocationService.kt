@@ -1,20 +1,14 @@
 package com.mnasat.nashmi.courier.service
 
-import android.annotation.SuppressLint
 import android.app.*
 import android.content.Context
 import android.content.Intent
 import android.location.Location
 import android.location.LocationManager
 import android.util.Log
-import android.content.Context.LOCATION_SERVICE
 import android.os.*
 import android.support.v4.app.NotificationCompat
 import android.support.v4.app.NotificationManagerCompat
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
@@ -22,7 +16,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import org.json.JSONObject
 import java.util.*
-import android.widget.Toast
 import android.app.NotificationManager
 import android.app.NotificationChannel
 import android.os.Build
@@ -179,7 +172,6 @@ class CustomLocationService : Service() {
 //        val notificationIntent = Intent(this,MainActivity::class.java)
 
 
-
         //listening to method inside socket
         val receiveMessageListner = HubEventListener {
             val jsonData = it!!.arguments[0]
@@ -193,17 +185,26 @@ class CustomLocationService : Service() {
         val notificationIntent = Intent()
         //PENDING_INTENT_REQUEST_CODE    PendingIntent.FLAG_UPDATE_CURRENT
         var pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
-        var notification = NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("Nashmi Service")
-                .setContentText("Important notification")
-                .setContentIntent(pendingIntent)
-                .setAutoCancel(false)
-                .setChannelId(CHANNEL_ID)
-                .setOngoing(true)
-                .build()
+        var foregroundNotification = createNotification(
+                CHANNEL_ID
+                , pendingIntent
+                , "Nashmi Service"
+                , "Important notification"
+                , false)
+        notificationManager.notify(1, foregroundNotification)
+        this.startForeground(1, foregroundNotification)
 
-        notificationManager.notify(1, notification)
-        this.startForeground(1, notification)
+
+        val notificationClickIntent = Intent(this, MainActivity::class.java)
+        //receive the data from listener and send it with the intent
+        notificationClickIntent.putExtra(NOTIFICATION_INTENT, "notification_intent")
+        var pendingNotificationClickIntent = PendingIntent.getActivities(this, 2, arrayOf(notificationClickIntent), PendingIntent.FLAG_UPDATE_CURRENT)
+        var notificationClick = createNotification(CHANNEL_CLICK
+                , pendingNotificationClickIntent
+                , "New Order"
+                , "Click to see"
+                , true)
+        notificationManager.notify(66, notificationClick)
 
 
         thread = Thread(CustomThread(baseContext, firstLat!!, firstLong!!))
@@ -211,31 +212,24 @@ class CustomLocationService : Service() {
         return START_STICKY
     }
 
+    private fun createNotification(channelType: String, pendingIntent: PendingIntent, title: String, text: String, setAutoCancel: Boolean): Notification {
+
+        return NotificationCompat.Builder(this, channelType)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(setAutoCancel)
+                .setSmallIcon(R.drawable.ic_map_pin)
+                .setChannelId(channelType)
+                .setOngoing(true)
+                .build()
+    }
 
     override fun onCreate() {
         super.onCreate()
 
-
-        /*if (Build.VERSION.SDK_INT >= 26) {
-            val CHANNEL_ID = "my_channel_01"
-            val channel = NotificationChannel(CHANNEL_ID,
-                    "My Channel",
-                    NotificationManager.IMPORTANCE_DEFAULT)
-
-            (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(channel)
-
-            val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-                    .setContentTitle("A service is running in the background")
-                    .setContentText("").build()
-
-            startForeground(1, notification)
-        }*/
-
-
         mSocketService = NashmiApplication.socketService!!
         notificationManager = NotificationManagerCompat.from(this)
-
-
     }
 
     private fun createNotificationChannel() {
