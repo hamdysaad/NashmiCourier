@@ -19,6 +19,8 @@ import java.util.*
 import android.app.NotificationManager
 import android.app.NotificationChannel
 import android.os.Build
+import com.mnasat.nashmi.courier.model.receive_user.Body
+import com.mnasat.nashmi.courier.model.receive_user.ReceiveUserResponse
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 
 
@@ -89,6 +91,8 @@ class CustomLocationService : Service() {
 
             override fun onProviderEnabled(provider: String) {
                 Log.e(TAG, "onProviderEnabled: $provider")
+                updateDriverLocation()
+
             }
 
             override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {
@@ -140,9 +144,19 @@ class CustomLocationService : Service() {
         }
 
         private fun updateDriverLocation() {
-            sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
-            sendDriverLocationModel.location.longitude = driverLocation.longitude
-            sendDriverLocationModel.location.latitude = driverLocation.latitude
+            val location : com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+
+            if (driverLocation.latitude !=0.0 && driverLocation.longitude != 0.0 ) {
+                location.latitude = driverLocation.latitude
+                location.longitude = driverLocation.longitude
+            }else{
+                location.latitude = firstLat
+                location.longitude = firstLong
+            }
+            sendDriverLocationModel.location = location
+
+            Log.d("Send lat",driverLocation.latitude.toString())
+            Log.d("Send long",driverLocation.longitude.toString())
             NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
         }
     }
@@ -160,6 +174,7 @@ class CustomLocationService : Service() {
     private lateinit var mSocketService: SocketService
     private lateinit var thread: Thread
 
+    var sendDriverLocationModel = SendDriverLocationModel()
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
@@ -167,20 +182,48 @@ class CustomLocationService : Service() {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
+        updateDriverLocation()
 
+
+        thread = Thread(CustomThread(baseContext, firstLat!!, firstLong!!))
+        thread.start()
         //this code should be inside subscribe listener
 //        val notificationIntent = Intent(this,MainActivity::class.java)
 
 
         //listening to method inside socket
         val receiveMessageListner = HubEventListener {
+
+
+
             val jsonData = it!!.arguments[0]
             val jsonObject: JSONObject = JSONObject(jsonData.asString)
-            val receivedMessage = jsonObject.get("message").toString()
+            val body : Body  = jsonObject.get("body") as Body
+            val pickUpLat = body.orderRequest.pickupLatitude
+            val pickUpLong = body.orderRequest.pickupLongitude
+            val dropOffLat = body.orderRequest.dropOffLatitude
+            val dropOffLong = body.orderRequest.dropOffLongitude
+            val orderId = body.orderRequest.orderId
+            val userRate = body.orderRequest.userRate
+
+
+
+            val notificationClickIntent = Intent(this, MainActivity::class.java)
+            notificationClickIntent.putExtra(NOTIFICATION_DATA,body)
+            //receive the data from listener and send it with the intent
+            notificationClickIntent.putExtra(NOTIFICATION_INTENT, "notification_intent")
+            var pendingNotificationClickIntent = PendingIntent.getActivities(this, 2, arrayOf(notificationClickIntent), PendingIntent.FLAG_UPDATE_CURRENT)
+            var notificationClick = createNotification(CHANNEL_CLICK
+                    , pendingNotificationClickIntent
+                    , "New Order"
+                    , "Click to see"
+                    , true)
+            notificationManager.notify(66, notificationClick)
 
         }
 
-        NashmiApplication.socketService!!.subscribe("updateDriverLocation", receiveMessageListner)
+//        NashmiApplication.socketService!!.subscribe("updateDriverLocation", receiveMessageListner)
+        NashmiApplication.socketService!!.subscribe("ReceiveOrder", receiveMessageListner)
 
         val notificationIntent = Intent()
         //PENDING_INTENT_REQUEST_CODE    PendingIntent.FLAG_UPDATE_CURRENT
@@ -195,24 +238,15 @@ class CustomLocationService : Service() {
         this.startForeground(1, foregroundNotification)
 
 
-        val notificationClickIntent = Intent(this, MainActivity::class.java)
-        //receive the data from listener and send it with the intent
-        notificationClickIntent.putExtra(NOTIFICATION_INTENT, "notification_intent")
-        var pendingNotificationClickIntent = PendingIntent.getActivities(this, 2, arrayOf(notificationClickIntent), PendingIntent.FLAG_UPDATE_CURRENT)
-        var notificationClick = createNotification(CHANNEL_CLICK
-                , pendingNotificationClickIntent
-                , "New Order"
-                , "Click to see"
-                , true)
-        notificationManager.notify(66, notificationClick)
 
 
-        thread = Thread(CustomThread(baseContext, firstLat!!, firstLong!!))
-        thread.start()
+
+
         return START_STICKY
     }
 
-    private fun createNotification(channelType: String, pendingIntent: PendingIntent, title: String, text: String, setAutoCancel: Boolean): Notification {
+
+     fun createNotification(channelType: String, pendingIntent: PendingIntent, title: String, text: String, setAutoCancel: Boolean): Notification {
 
         return NotificationCompat.Builder(this, channelType)
                 .setContentTitle(title)
@@ -228,7 +262,8 @@ class CustomLocationService : Service() {
     override fun onCreate() {
         super.onCreate()
 
-        mSocketService = NashmiApplication.socketService!!
+
+//        mSocketService = NashmiApplication.socketService!!
         notificationManager = NotificationManagerCompat.from(this)
     }
 
@@ -269,5 +304,22 @@ class CustomLocationService : Service() {
         stopSelf()
     }
 
+
+    private fun updateDriverLocation() {
+        val location : com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+/*
+        if (driverLocation.latitude !=0.0 && driverLocation.longitude != 0.0 ) {
+            location.latitude = driverLocation.latitude
+            location.longitude = driverLocation.longitude
+        }else{*/
+            location.latitude = firstLat
+            location.longitude = firstLong
+//        }
+        sendDriverLocationModel.location = location
+/*
+        Log.d("Send lat",driverLocation.latitude.toString())
+        Log.d("Send long",driverLocation.longitude.toString())*/
+        NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+    }
 
 }

@@ -11,6 +11,7 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.Message
 import com.mnasat.nashmi.courier.model.chat.Body
@@ -33,6 +34,7 @@ class ChatFragment : Fragment() {
     private val mMessages = ArrayList<Message>()
     private var mTyping = false
     lateinit var rootView: View
+    private var sendMyMessage: String = ""
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -68,10 +70,7 @@ class ChatFragment : Fragment() {
 
         rootView.btn_send_message.setOnClickListener {
             mTyping = true
-           /* val request = Request()
-            request.status = "Success"
-            request.message = rootView.et_write_message_chat_screen.text.toString()
-            NashmiApplication.socketService!!.sendMessage("SendMessage", request)*/
+
             val chatModel = ChatModel()
             chatModel.type = "chat"
             chatModel.subtype = "message"
@@ -79,7 +78,8 @@ class ChatFragment : Fragment() {
             body.message = rootView.et_write_message_chat_screen.text.toString()
             body.orderId = "123456"
             chatModel.body = body
-            addMessage(rootView.et_write_message_chat_screen.text.toString(), Message.TYPE_MESSAGE_SENT)
+            sendMyMessage = rootView.et_write_message_chat_screen.text.toString()
+//            addMessage(rootView.et_write_message_chat_screen.text.toString(), Message.TYPE_MESSAGE_SENT)
             NashmiApplication.socketService!!.sendMessage("SendMessage", chatModel)
             rootView.et_write_message_chat_screen.setText("")
         }
@@ -91,11 +91,10 @@ class ChatFragment : Fragment() {
     val receiveMessageListner = HubEventListener {
         val jsonData = it!!.arguments[0]
         val jsonObject: JSONObject = JSONObject(jsonData.asString)
-        val receivedMessage = jsonObject.get("message").toString()
-
+        val body:JSONObject = jsonObject.get("Body") as JSONObject
+        val receivedMessage = body.get("message").toString()
+        addMessage(sendMyMessage, Message.TYPE_MESSAGE_SENT)
         addMessage(receivedMessage, Message.TYPE_MESSAGE_RECEIVED)
-
-
     }
 
     private fun addMessage(msg: String, msgType: Int) {

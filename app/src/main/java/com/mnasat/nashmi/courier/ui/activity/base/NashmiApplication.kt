@@ -32,7 +32,6 @@ class NashmiApplication : Application() {
                 socketService = null
             }
         }
-
     }
 
     override fun onCreate() {
@@ -53,6 +52,7 @@ class NashmiApplication : Application() {
 
     private fun startSocketService() {
         val socketServiceIntent = Intent(this, SocketService::class.java)
+
 
         startService(socketServiceIntent)
         bindService(socketServiceIntent, mConnection, Context.BIND_AUTO_CREATE)

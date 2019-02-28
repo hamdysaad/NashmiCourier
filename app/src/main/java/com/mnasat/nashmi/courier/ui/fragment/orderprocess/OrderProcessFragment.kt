@@ -1,8 +1,11 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 
+import android.Manifest
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.support.v4.app.Fragment
@@ -32,20 +35,56 @@ import com.google.android.gms.maps.model.Polyline
 import com.google.maps.internal.PolylineEncoding
 import com.google.maps.model.DirectionsRoute
 import android.os.Looper
+import android.support.v4.app.ActivityCompat
 import androidx.navigation.Navigation
+import com.example.easywaylocation.EasyWayLocation
+import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
+import com.example.easywaylocation.Listener
+import com.futuremind.recyclerviewfastscroll.Utils
+import com.mnasat.nashmi.courier.utilis.hasLocationPermissions
 
 
-class OrderProcessFragment : Fragment(), OnMapReadyCallback {
-    private var TAG : String = "OrderProcessFragment"
+class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
+    override fun locationCancelled() {
+
+    }
+
+    override fun locationOn() {
+
+        if (hasLocationPermissions(activity!!)) {
+            ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
+        } else {
+            easyWayLocation.beginUpdates()
+            lati = easyWayLocation.latitude
+            longi = easyWayLocation.longitude
+
+        }
+
+    }
+
+    override fun onPositionChanged() {
+        lati = easyWayLocation.latitude
+        longi = easyWayLocation.longitude
+
+    }
+
+    private var TAG: String = "OrderProcessFragment"
     private lateinit var map: GoogleMap
     private lateinit var model: OrderProcessViewModel
-    private var mGeoApiContext : GeoApiContext? = null
+    private var mGeoApiContext: GeoApiContext? = null
+    lateinit var easyWayLocation: EasyWayLocation
+    private var lati: Double? = null
+    private var longi: Double? = null
+
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val rootView = inflater.inflate(R.layout.fragment_order_process, container, false)
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
+
+        easyWayLocation = EasyWayLocation(activity)
+        easyWayLocation.setListener(this)
 
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
 
@@ -99,16 +138,29 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback {
         map.addMarker(sourceMarker)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
-        if (mGeoApiContext == null){
+        if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
     }
 
     override fun onResume() {
         super.onResume()
+
+        if (!hasLocationPermissions(activity!!)) {
+            ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
+        } else
+            easyWayLocation.beginUpdates()
+
+
     }
 
+     override fun onPause() {
+        // stop location updates (saves battery)
+        easyWayLocation.endUpdates()
+        super.onPause()
+    }
 
+    //marker will be changed to current location lat and long
     private fun calculateDirections(marker: Marker) {
         Log.d(TAG, "calculateDirections: calculating directions.")
 
@@ -127,8 +179,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback {
         )
         Log.d(TAG, "calculateDirections: destination: " + destination.toString())
         directions.destination(destination).setCallback(object : PendingResult.Callback<DirectionsResult> {
-           override fun onResult(result: DirectionsResult) {
-               addPolylinesToMap(result)
+            override fun onResult(result: DirectionsResult) {
+                addPolylinesToMap(result)
                 Log.d(TAG, "calculateDirections: routes: " + result.routes[0].toString())
                 Log.d(TAG, "calculateDirections: duration: " + result.routes[0].legs[0].duration)
                 Log.d(TAG, "calculateDirections: distance: " + result.routes[0].legs[0].distance)
@@ -144,19 +196,20 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback {
 
 
     private fun addPolylinesToMap(result: DirectionsResult) {
-        Handler(Looper.getMainLooper()).post { //because it gets different context
+        Handler(Looper.getMainLooper()).post {
+            //because it gets different context
             Log.d(TAG, "run: result routes: " + result.routes.size)
 
             for (route in result.routes) {
                 Log.d(TAG, "run: leg: " + route.legs[0].toString())
                 val decodedPath = PolylineEncoding.decode(route.overviewPolyline.encodedPath)
 
-                val newDecodedPath : ArrayList<LatLng> = ArrayList()
+                val newDecodedPath: ArrayList<LatLng> = ArrayList()
 
                 // This loops through all the LatLng coordinates of ONE polyline.
                 for (latLng in decodedPath) {
 
-                    //                        Log.d(TAG, "run: latlng: " + latLng.toString());
+                    Log.d(TAG, "run: latlng: " + latLng.toString());
 
                     newDecodedPath.add(LatLng(
                             latLng.lat,
@@ -166,8 +219,36 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback {
                 val polyline = map.addPolyline(PolylineOptions().addAll(newDecodedPath))
                 polyline.color = ContextCompat.getColor(activity!!, R.color.yellow_orange)
 //                polyline.isClickable = true
+//                newDecodedPath.remove()
 
             }
         }
     }
+
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        when (requestCode) {
+            1001 ->
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    easyWayLocation.beginUpdates()
+                    lati = easyWayLocation.latitude
+                    longi = easyWayLocation.longitude
+
+                }
+
+        }
+    }
+
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent) {
+        when (requestCode) {
+            LOCATION_SETTING_REQUEST_CODE ->
+                easyWayLocation.onActivityResult(resultCode);
+        }
+    }
+
+
 }

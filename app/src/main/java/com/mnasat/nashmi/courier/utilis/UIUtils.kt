@@ -32,6 +32,7 @@ import android.support.v4.content.ContextCompat.startActivity
 import android.util.Base64
 import android.view.inputmethod.InputMethodManager
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import java.io.ByteArrayOutputStream
 
 
@@ -201,7 +202,7 @@ fun hideKeyboardFromFragment(context: Context, view: View) {
 }
 
 fun restartApp(activity: Activity){
-    val restartApp = Intent(activity, LoginActivity::class.java)
+    val restartApp = Intent(activity, MainActivity::class.java)
     restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -219,7 +220,10 @@ fun makeCall(activity: Activity, phoneNumber: String) {
                 arrayOf(Manifest.permission.CALL_PHONE),
                 requestCode)
     } else {
-        val intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:".plus(phoneNumber)))
+        val intent = Intent(Intent.ACTION_CALL)
+
+        intent.data = Uri.parse("tel:$phoneNumber")
+//        val intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:".plus(phoneNumber)))
         activity.startActivity(intent)
     }
 }

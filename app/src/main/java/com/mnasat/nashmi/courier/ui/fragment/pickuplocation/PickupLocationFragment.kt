@@ -6,6 +6,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageManager
@@ -36,8 +37,10 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.receive_user.Body
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.*
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
 import com.mnasat.nashmi.courier.utilis.*
@@ -58,7 +61,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private lateinit var locationRequest: LocationRequest
     private var locationUpdateState = false
     private var name: String? = null
+    private var notificationData: Body? = null
     private var isMapInitialized: Boolean = false
+    private var pickupLat: Double = 0.0
+    private var pickupLong: Double = 0.0
 
     lateinit var model: PickupLocationViewModel
 
@@ -138,6 +144,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             model.changeDriverStatus(activity!!.baseContext, driverStatusModel)
 
             if (isOn) {
+                startSocketService()
                 if (lastLocation != null) {
                     val intent = Intent(activity, CustomLocationService::class.java)
 //                    val intent = Intent(activity, CustomJobIntentService::class.java)
@@ -226,14 +233,25 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         mReceiver!!.setReceiver(this)
 
-        name = arguments?.getString(NOTIFICATION_INTENT)
-        if (name !=null){
+//        name = arguments?.getString(NOTIFICATION_INTENT)
+        notificationData = arguments?.getSerializable(NOTIFICATION_DATA) as Body?
+//        if (name !=null){
+        if (notificationData !=null){
             header.visibility = View.VISIBLE
             driver_new_order_footer.visibility = View.VISIBLE
             driverOnOrOffContainer.visibility = View.GONE
             btn_detect_location.visibility = View.GONE
+
+            tvClientName.text = notificationData?.orderRequest?.username
+            tvRating.text = "" + notificationData?.orderRequest?.userRate
+            tvTotalCost.text = "" + notificationData?.orderRequest?.cost
+            tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
+            pickupLat = notificationData?.orderRequest?.distanceToPickup!!.toDouble()
+            pickupLong =  notificationData?.orderRequest?.distanceToPickup!!.toDouble()
+//            tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
+
             if (map != null) {
-                drawPolyline()
+                drawPolyline(pickupLat,pickupLong,notificationData?.orderRequest!!.dropOffLatitude,notificationData?.orderRequest!!.dropOffLongitude)
             }else{
                 isMapInitialized = false
             }
@@ -363,7 +381,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
                 if (map != null && name !=null){
                     isMapInitialized = true
-                    drawPolyline()
+                    drawPolyline(location.latitude,location.longitude,pickupLat,pickupLong)
                 }
             }
         }
@@ -392,19 +410,23 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
 
-    private fun drawPolyline() {
-        var x = LatLng(29.9614502, 31.2620954)
-        var y = LatLng(29.958813, 31.254295)
-        var z = LatLng(29.963545, 31.251656)
-        var n = LatLng(29.963313, 31.248105)
+    private fun drawPolyline(pickupLat: Double,pickupLong: Double,dropOffLat: Double,dropOffLong: Double) {
+        var x = LatLng(pickupLat, pickupLong)
+        var y = LatLng(dropOffLat, dropOffLong)
         map?.addPolyline(PolylineOptions()
                 .add(x)
                 .add(y)
-                .add(z)
-                .add(n)
                 .width(9f)
                 .color(Color.RED)
         )
+    }
+
+
+    private fun startSocketService() {
+        val socketServiceIntent = Intent(activity, SocketService::class.java)
+
+        activity!!.startService(socketServiceIntent)
+        activity!!.bindService(socketServiceIntent, NashmiApplication.mConnection, Context.BIND_AUTO_CREATE)
     }
 
 }

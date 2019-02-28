@@ -43,6 +43,7 @@ const val CHANNEL_CLICK = "NOTIFICATION_CLICK"
 const val NOTIFICATION_INTENT = "NOTIFICATION_INTENT"
 const val ORDER_DETAILS = "order_details"
 const val PENDING_INTENT_REQUEST_CODE = 5
+const val NOTIFICATION_DATA = "notification_data"
 
 
 var APP_LANGUAGE: String = "app_lang"

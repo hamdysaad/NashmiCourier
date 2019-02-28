@@ -11,9 +11,11 @@ public class Location implements Serializable
     @SerializedName("latitude")
     @Expose
     private Double latitude;
+
     @SerializedName("longitude")
     @Expose
     private Double longitude;
+
     private final static long serialVersionUID = 8601083571052638439L;
 
     public Double getLatitude() {

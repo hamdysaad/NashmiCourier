@@ -4,17 +4,24 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 
+import com.appizona.yehiahd.fastsave.FastSave;
 import com.crashlytics.android.Crashlytics;
 import com.mnasat.nashmi.courier.R;
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity;
 import com.mnasat.nashmi.courier.utilis.UIUtilsKt;
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity;
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity;
+
 import io.fabric.sdk.android.Fabric;
+
 import com.google.firebase.perf.FirebasePerformance;
 import com.google.firebase.perf.metrics.Trace;
 
+import static com.mnasat.nashmi.courier.utilis.ConstantsKt.USER_ACCESS_TOKEN;
+
 public class SplashActivity extends BaseActivity {
 
+    Intent mainIntent;
 
     @Override
     public void onCreate(Bundle icicle) {
@@ -39,7 +46,12 @@ public class SplashActivity extends BaseActivity {
             @Override
             public void run() {
                 /* Create an Intent that will start the Menu-Activity. */
-                Intent mainIntent = new Intent(SplashActivity.this, LoginActivity.class);
+                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != null && FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").length() > 0) {
+                    mainIntent = new Intent(SplashActivity.this, MainActivity.class);
+
+                } else {
+                    mainIntent = new Intent(SplashActivity.this, LoginActivity.class);
+                }
                 SplashActivity.this.startActivity(mainIntent);
                 SplashActivity.this.finish();
             }

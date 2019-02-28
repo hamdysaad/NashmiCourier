@@ -14,6 +14,7 @@ import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.utilis.NOTIFICATION_DATA
 import com.mnasat.nashmi.courier.utilis.NOTIFICATION_INTENT
 import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import com.mnasat.nashmi.courier.utilis.setImage
@@ -35,20 +36,20 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
         customizeSideMenu()
 
-    }
-
-    override fun onResume() {
-        super.onResume()
         val intent = intent
         if (intent !=null){
-            val notificationClick = intent.getStringExtra(NOTIFICATION_INTENT)
+//            val notificationClick = intent.getStringExtra(NOTIFICATION_INTENT)
+            val notificationData = intent.getSerializableExtra(NOTIFICATION_DATA)
 
             val args = Bundle()
-            args.putString(NOTIFICATION_INTENT, notificationClick)
+//            args.putString(NOTIFICATION_INTENT, notificationClick)
+            args.putSerializable(NOTIFICATION_DATA, notificationData)
             Navigation.findNavController(this,R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
 
         }
     }
+
+
 
     private fun customizeSideMenu() {
 
