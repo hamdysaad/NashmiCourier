@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.service
 
+import android.annotation.SuppressLint
 import android.app.*
 import android.content.Context
 import android.content.Intent
@@ -111,7 +112,8 @@ class CustomLocationService : Service() {
             Looper.prepare()
             initializeLocationManager()
 
-            mHandler = object : Handler() {
+            mHandler = @SuppressLint("HandlerLeak")
+            object : Handler() {
                 override fun handleMessage(msg: Message) {
                     try {
 //                activity.runOnUiThread {
@@ -243,7 +245,7 @@ class CustomLocationService : Service() {
 
         }
 
-        NashmiApplication.socketService!!.subscribe("updateDriverLocation", receiveMessageListner)
+        NashmiApplication.socketService!!.subscribe("ReceiveOrder", receiveMessageListner)
 //        NashmiApplication.socketService!!.subscribe("ReceiveOrder", receiveMessageListner)
 
         val notificationIntent = Intent()
