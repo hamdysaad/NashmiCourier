@@ -19,6 +19,7 @@ import java.util.*
 import android.app.NotificationManager
 import android.app.NotificationChannel
 import android.os.Build
+import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.receive_user.Body
 import com.mnasat.nashmi.courier.model.receive_user.ReceiveUserResponse
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
@@ -144,7 +145,7 @@ class CustomLocationService : Service() {
         }
 
         private fun updateDriverLocation() {
-            val location : com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+            /*val location : com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
 
             if (driverLocation.latitude !=0.0 && driverLocation.longitude != 0.0 ) {
                 location.latitude = driverLocation.latitude
@@ -152,8 +153,23 @@ class CustomLocationService : Service() {
             }else{
                 location.latitude = firstLat
                 location.longitude = firstLong
-            }
-            sendDriverLocationModel.location = location
+            }*/
+
+            val body : com.mnasat.nashmi.courier.model.send_driver_location.Body =  com.mnasat.nashmi.courier.model.send_driver_location.Body()
+            val location : com.mnasat.nashmi.courier.model.send_driver_location.Location =  com.mnasat.nashmi.courier.model.send_driver_location.Location()
+/*
+        if (driverLocation.latitude !=0.0 && driverLocation.longitude != 0.0 ) {
+            location.latitude = driverLocation.latitude
+            location.longitude = driverLocation.longitude
+        }else{*/
+            sendDriverLocationModel.type = "tracking"
+            sendDriverLocationModel.subtype = "tracking"
+            location.latitude = firstLat
+            location.longitude = firstLong
+//        }
+            body.location = location
+            sendDriverLocationModel.body = body
+//            sendDriverLocationModel.location = location
 
             Log.d("Send lat",driverLocation.latitude.toString())
             Log.d("Send long",driverLocation.longitude.toString())
@@ -182,6 +198,10 @@ class CustomLocationService : Service() {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
+
+
+
+
         updateDriverLocation()
 
 
@@ -197,19 +217,20 @@ class CustomLocationService : Service() {
 
 
             val jsonData = it!!.arguments[0]
-            val jsonObject: JSONObject = JSONObject(jsonData.asString)
-            val body : Body  = jsonObject.get("body") as Body
-            val pickUpLat = body.orderRequest.pickupLatitude
+//            val jsonObject: JSONObject = JSONObject(jsonData.asString)
+            val jsonObject: JsonObject? = jsonData.asJsonObject
+//            val body : Body  = jsonObject.get("body") as Body
+           /* val pickUpLat = body.orderRequest.pickupLatitude
             val pickUpLong = body.orderRequest.pickupLongitude
             val dropOffLat = body.orderRequest.dropOffLatitude
             val dropOffLong = body.orderRequest.dropOffLongitude
             val orderId = body.orderRequest.orderId
-            val userRate = body.orderRequest.userRate
+            val userRate = body.orderRequest.userRate*/
 
 
 
             val notificationClickIntent = Intent(this, MainActivity::class.java)
-            notificationClickIntent.putExtra(NOTIFICATION_DATA,body)
+//            notificationClickIntent.putExtra(NOTIFICATION_DATA,body)
             //receive the data from listener and send it with the intent
             notificationClickIntent.putExtra(NOTIFICATION_INTENT, "notification_intent")
             var pendingNotificationClickIntent = PendingIntent.getActivities(this, 2, arrayOf(notificationClickIntent), PendingIntent.FLAG_UPDATE_CURRENT)
@@ -222,8 +243,8 @@ class CustomLocationService : Service() {
 
         }
 
-//        NashmiApplication.socketService!!.subscribe("updateDriverLocation", receiveMessageListner)
-        NashmiApplication.socketService!!.subscribe("ReceiveOrder", receiveMessageListner)
+        NashmiApplication.socketService!!.subscribe("updateDriverLocation", receiveMessageListner)
+//        NashmiApplication.socketService!!.subscribe("ReceiveOrder", receiveMessageListner)
 
         val notificationIntent = Intent()
         //PENDING_INTENT_REQUEST_CODE    PendingIntent.FLAG_UPDATE_CURRENT
@@ -306,19 +327,22 @@ class CustomLocationService : Service() {
 
 
     private fun updateDriverLocation() {
-        val location : com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+        val body : com.mnasat.nashmi.courier.model.send_driver_location.Body =  com.mnasat.nashmi.courier.model.send_driver_location.Body()
+        val location : com.mnasat.nashmi.courier.model.send_driver_location.Location =  com.mnasat.nashmi.courier.model.send_driver_location.Location()
 /*
         if (driverLocation.latitude !=0.0 && driverLocation.longitude != 0.0 ) {
             location.latitude = driverLocation.latitude
             location.longitude = driverLocation.longitude
         }else{*/
+        sendDriverLocationModel.type = "tracking"
+        sendDriverLocationModel.subtype = "tracking"
             location.latitude = firstLat
             location.longitude = firstLong
 //        }
-        sendDriverLocationModel.location = location
-/*
-        Log.d("Send lat",driverLocation.latitude.toString())
-        Log.d("Send long",driverLocation.longitude.toString())*/
+        body.location = location
+        sendDriverLocationModel.body = body
+        Log.v("Send lat",location.latitude.toString())
+        Log.v("Send long",location.longitude.toString())
         NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
     }
 

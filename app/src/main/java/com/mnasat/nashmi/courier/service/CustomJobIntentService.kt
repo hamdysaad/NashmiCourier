@@ -163,9 +163,9 @@ class CustomJobIntentService : JobIntentService() {
     }
 
     private fun updateDriverLocation(){
-        sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+     /*   sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         sendDriverLocationModel.location.longitude = driverLocation?.longitude
-        sendDriverLocationModel.location.latitude = driverLocation?.latitude
+        sendDriverLocationModel.location.latitude = driverLocation?.latitude*/
         NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation",sendDriverLocationModel)
     }
 }
