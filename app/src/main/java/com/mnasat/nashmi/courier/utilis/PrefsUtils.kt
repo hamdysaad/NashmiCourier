@@ -48,6 +48,24 @@ class PrefsUtils {
             val sharedPreference: SharedPreferences = context.getSharedPreferences("USER_INFO", Context.MODE_PRIVATE)
             return sharedPreference.getString("UserToken", "") != ""
         }
+
+
+
+        fun saveFCMToken(context:Context,token:String)
+        {
+            val sharedPreference: SharedPreferences = context.getSharedPreferences("FCM", Context.MODE_PRIVATE)
+            val editor = sharedPreference.edit()
+            editor.apply()
+            editor.putString("FCMToken", token)
+            editor.commit()
+        }
+
+        fun getFCMToken(context:Context):String
+        {
+            val sharedPreference: SharedPreferences = context.getSharedPreferences("FCM", Context.MODE_PRIVATE)
+            return sharedPreference.getString("FCMToken", "")
+
+        }
     }
 
 

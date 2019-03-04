@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.settings
+package com.mnasat.nashmi.courier.ui.fragment.settings
 
 
 import android.os.Bundle
@@ -7,12 +7,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.Navigation
+import com.appizona.yehiahd.fastsave.FastSave
+import com.freshchat.consumer.sdk.Freshchat
+import com.freshchat.consumer.sdk.FreshchatConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.utilis.PRVACY_POLICY_URL
-import com.mnasat.nashmi.courier.utilis.TERMS_AND_CONDITIONS_URL
-import com.mnasat.nashmi.courier.utilis.openChangeLangDialog
-import com.mnasat.nashmi.courier.utilis.openWebViewActivity
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import rx.Subscription
 import java.util.*
@@ -31,6 +31,25 @@ class SettingsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+
+        val freshchatConfig = FreshchatConfig(getString(R.string.fresh_chat_app_id), getString(R.string.fresh_chat_key))
+        Freshchat.getInstance(context!!.applicationContext).init(freshchatConfig)
+
+
+        //Update user information
+        val user = Freshchat.getInstance(context!!.applicationContext).user
+
+//        user.setFirstName("John").setEmail("john@john.doe").setPhone("001", "2542542544")
+        user
+                .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
+                .setEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
+                .setPhone(FastSave.getInstance().getString(USER_COUNTRY_CODE, "")
+                        , FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
+
+
+        Freshchat.getInstance(context!!.applicationContext).user = user
+
 
         if (Locale.getDefault().language == "en") {
             tvAppLangText.text = getString(R.string.english)
@@ -62,6 +81,14 @@ class SettingsFragment : Fragment() {
 
             }
         }
+
+
+        tvSubscription = RxView.clicks(contactUsContainer).subscribe {
+            if (activity != null) {
+                Freshchat.showConversations(activity!!)
+            }
+        }
+
 
     }
 

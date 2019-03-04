@@ -14,9 +14,14 @@ import android.os.Bundle
 import android.os.IBinder
 import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.iid.FirebaseInstanceId
+import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_CLICK
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
+import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import io.fabric.sdk.android.Fabric
 
 class NashmiApplication : Application() {
@@ -46,6 +51,23 @@ class NashmiApplication : Application() {
             val intent = Intent(applicationContext, SocketService::class.java)
             applicationContext.stopService(intent)
         }
+
+
+        /*FirebaseInstanceId.getInstance().instanceId
+                .addOnCompleteListener(OnCompleteListener { task ->
+                    if (!task.isSuccessful) {
+                        return@OnCompleteListener
+                    }
+
+                    // Get new Instance ID token
+                    FCMManager.FCMToken = task.result?.token!!
+//                    PrefsUtils.saveFCMToken(context, FCMManager.FCMToken)
+
+                })*/
+        FCMManager.prepareFCMToken(baseContext)
+
+
+        subscribeMainTopic()
     }
 
 

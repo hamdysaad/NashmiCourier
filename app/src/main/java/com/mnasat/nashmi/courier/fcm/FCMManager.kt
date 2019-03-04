@@ -1,0 +1,76 @@
+package com.mnasat.nashmi.courier.fcm
+
+import android.content.Context
+import android.util.Log
+import android.widget.Toast
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.android.gms.tasks.OnSuccessListener
+import com.google.firebase.iid.FirebaseInstanceId
+import com.google.firebase.messaging.FirebaseMessaging
+import com.mnasat.nashmi.courier.utilis.PrefsUtils
+import java.util.*
+
+object FCMManager {
+    var FCMToken: String = ""
+    var AR_TOPIC = "AllDriversArabic"
+    var EN_TOPIC = "AllDriversEnglish"
+
+    fun subscribeTopic(topic: String) {
+        FirebaseMessaging.getInstance().subscribeToTopic(topic).addOnSuccessListener {
+
+            Log.d("Push Notification","AllDriversEnglish")
+        }
+    }
+
+    fun unSubscribeTopic(topic: String) {
+        FirebaseMessaging.getInstance().unsubscribeFromTopic(topic)
+    }
+
+    fun prepareFCMToken(context: Context) {
+        if (PrefsUtils.getFCMToken(context) == "") {
+            FirebaseInstanceId.getInstance().instanceId
+                    .addOnCompleteListener(OnCompleteListener { task ->
+                        if (!task.isSuccessful) {
+                            return@OnCompleteListener
+                        }
+
+                        // Get new Instance ID token
+                        FCMToken = task.result?.token!!
+                        PrefsUtils.saveFCMToken(context, FCMToken)
+
+                    })
+        }
+    }
+
+   /* fun prepareFCMToken(context: Context) {
+        if (PrefsUtils.getFCMToken(context) == "") {
+            FirebaseInstanceId.getInstance().instanceId
+                    .addOnSuccessListener {
+                        // Get new Instance ID token
+                        FCMToken = it.token
+                        PrefsUtils.saveFCMToken(context, FCMToken)
+
+                    }
+        }
+    }*/
+
+
+
+
+    fun subscribeMainTopic() {
+        when (Locale.getDefault().language) {
+            "en" -> {
+                unSubscribeTopic(FCMManager.AR_TOPIC)
+                subscribeTopic(FCMManager.EN_TOPIC)
+            }
+            else -> {
+                unSubscribeTopic(FCMManager.EN_TOPIC)
+                subscribeTopic(FCMManager.AR_TOPIC)
+            }
+        }
+
+
+    }
+
+
+}

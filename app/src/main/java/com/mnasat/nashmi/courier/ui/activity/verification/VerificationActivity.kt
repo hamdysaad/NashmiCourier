@@ -192,6 +192,12 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                     user.profilePicturePath = it.profilePictureUrl
                                     PrefsUtils.setUserInfo(user, applicationContext)
 
+
+                                    FastSave.getInstance().saveString(USER_NAME,it.fullName)
+                                    FastSave.getInstance().saveString(USER_EMAIL,it.email)
+                                    FastSave.getInstance().saveString(USER_COUNTRY_CODE,countryCode)
+                                    FastSave.getInstance().saveString(USER_PHONE_NUMBER,phoneNumber)
+
                                     startActivity(Intent(this, MainActivity::class.java))
                                     finish()
                                 })

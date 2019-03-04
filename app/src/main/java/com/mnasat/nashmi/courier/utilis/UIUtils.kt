@@ -31,6 +31,7 @@ import java.util.concurrent.TimeUnit
 import android.support.v4.content.ContextCompat.startActivity
 import android.util.Base64
 import android.view.inputmethod.InputMethodManager
+import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import java.io.ByteArrayOutputStream
@@ -176,11 +177,13 @@ fun openChangeLangDialog(activity: Activity,context: Context) {
     //actions
     englishView!!.setOnClickListener {
         changeAppLang(context)
+        FCMManager.subscribeMainTopic()
         dialog.hide()
         restartApp(activity)
     }
     arabicView!!.setOnClickListener {
         changeAppLang(context)
+        FCMManager.subscribeMainTopic()
         dialog.hide()
         restartApp(activity)
     }

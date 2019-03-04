@@ -44,6 +44,10 @@ const val NOTIFICATION_INTENT = "NOTIFICATION_INTENT"
 const val ORDER_DETAILS = "order_details"
 const val PENDING_INTENT_REQUEST_CODE = 5
 const val NOTIFICATION_DATA = "notification_data"
+const val USER_NAME = "user_name"
+const val USER_EMAIL = "user_email"
+const val USER_COUNTRY_CODE = "phone_country_code"
+const val USER_PHONE_NUMBER = "user_phone_number"
 
 
 var APP_LANGUAGE: String = "app_lang"

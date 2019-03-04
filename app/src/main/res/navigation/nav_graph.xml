@@ -61,12 +61,15 @@
         tools:layout="@layout/fragment_call_us" />
     <fragment
         android:id="@+id/settingsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.settings.SettingsFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment"
         android:label="@string/settings"
         tools:layout="@layout/fragment_settings" >
         <action
             android:id="@+id/action_settingsFragment_to_faqFragment"
             app:destination="@id/faqFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_contactUsFragment"
+            app:destination="@id/contactUsFragment" />
     </fragment>
     <fragment
         android:id="@+id/myWalletFragment"
@@ -79,4 +82,9 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment"
         android:label="@string/app_name"
         tools:layout="@layout/fragment_chat" />
+    <fragment
+        android:id="@+id/contactUsFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.contact_us.ContactUsFragment"
+        android:label="fragment_contact_us"
+        tools:layout="@layout/fragment_contact_us" />
 </navigation>
