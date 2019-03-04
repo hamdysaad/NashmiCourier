@@ -20,3 +20,4 @@ fun changeAppLang(context : Context){
         FastSave.getInstance().saveString(APP_LANGUAGE, getAppLanguage())
     }
 }
+
