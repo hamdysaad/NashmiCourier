@@ -47,7 +47,7 @@ class ApiManager() {
          cacheExpiration = if (isUsingDeveloperMode) {
             0
         } else {
-            3600 // 1 hour in seconds.
+            1800 // 1 hour in seconds.
         }
     }
 

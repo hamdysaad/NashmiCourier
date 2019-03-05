@@ -10,6 +10,7 @@ import androidx.navigation.Navigation
 import com.appizona.yehiahd.fastsave.FastSave
 import com.freshchat.consumer.sdk.Freshchat
 import com.freshchat.consumer.sdk.FreshchatConfig
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.*
@@ -19,12 +20,17 @@ import java.util.*
 
 
 class SettingsFragment : Fragment() {
-    lateinit var tvSubscription: Subscription
+    private lateinit var subscription: Subscription
 
-    lateinit var rootView: View
+    private lateinit var remoteConfig: FirebaseRemoteConfig
+
+    private lateinit var rootView: View
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_settings, container, false)
+
+        remoteConfig = initFireBaseRemoteConfig()
+
         return rootView
     }
 
@@ -40,7 +46,7 @@ class SettingsFragment : Fragment() {
         //Update user information
         val user = Freshchat.getInstance(context!!.applicationContext).user
 
-//        user.setFirstName("John").setEmail("john@john.doe").setPhone("001", "2542542544")
+
         user
                 .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
                 .setEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
@@ -60,22 +66,34 @@ class SettingsFragment : Fragment() {
         } else {
             tvAppLangText.text = getString(R.string.arabic)
         }
-        tvSubscription = RxView.clicks(tvTermsAndConditions).subscribe {
-            openWebViewActivity(TERMS_AND_CONDITIONS_URL, activity!!.getString(R.string.terms_and_conditions), activity!!)
+        subscription = RxView.clicks(tvTermsAndConditions).subscribe {
+//            openWebViewActivity(TERMS_AND_CONDITIONS_URL, activity!!.getString(R.string.terms_and_conditions), activity!!)
+            openWebViewActivity(remoteConfig.getString("DRIVER_TERMS"), activity!!.getString(R.string.terms_and_conditions), activity!!)
+            remoteConfig.fetch(cacheExpiration!!)
+            remoteConfig.activateFetched()
         }
 
 
-        tvSubscription = RxView.clicks(tvPrivacyPolicy).subscribe {
-            openWebViewActivity(PRVACY_POLICY_URL, activity!!.getString(R.string.privacy_policy), activity!!)
+        subscription = RxView.clicks(tvPrivacyPolicy).subscribe {
+            openWebViewActivity(remoteConfig.getString("DRIVER_PRIVACY_URL"), activity!!.getString(R.string.privacy_policy), activity!!)
+            remoteConfig.fetch(cacheExpiration!!)
+            remoteConfig.activateFetched()
+
         }
 
-        tvSubscription = RxView.clicks(appLangContainer).subscribe {
+        subscription = RxView.clicks(aboutUsContainer).subscribe {
+            openWebViewActivity(remoteConfig.getString("ABOUT"), activity!!.getString(R.string.about_us), activity!!)
+            remoteConfig.fetch(cacheExpiration!!)
+            remoteConfig.activateFetched()
+        }
+
+        subscription = RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
                 openChangeLangDialog(activity!!, activity!!.baseContext)
             }
         }
 
-        tvSubscription = RxView.clicks(questionsAndAnswersContainer).subscribe {
+        subscription = RxView.clicks(questionsAndAnswersContainer).subscribe {
             if (activity != null) {
                 Navigation.findNavController(rootView).navigate(R.id.action_settingsFragment_to_faqFragment)
 
@@ -83,7 +101,7 @@ class SettingsFragment : Fragment() {
         }
 
 
-        tvSubscription = RxView.clicks(contactUsContainer).subscribe {
+        subscription = RxView.clicks(contactUsContainer).subscribe {
             if (activity != null) {
                 Freshchat.showConversations(activity!!)
             }
@@ -95,6 +113,9 @@ class SettingsFragment : Fragment() {
 
     override fun onDestroy() {
         super.onDestroy()
-        tvSubscription.unsubscribe()
+        subscription.unsubscribe()
     }
+
+
+
 }

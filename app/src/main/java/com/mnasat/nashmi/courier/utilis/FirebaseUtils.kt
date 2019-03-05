@@ -1,7 +1,27 @@
 package com.mnasat.nashmi.courier.utilis
 
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.mnasat.nashmi.courier.R
+
+
+
+
 
 fun getUserPhoneNumber(): String {
     return FirebaseAuth.getInstance().currentUser!!.getPhoneNumber()!!
+}
+
+
+var cacheExpiration: Long? =null
+fun initFireBaseRemoteConfig() : FirebaseRemoteConfig {
+    val remoteConfig : FirebaseRemoteConfig = FirebaseRemoteConfig.getInstance()
+    remoteConfig.setDefaults(R.xml.remote_config_defaults)
+    val isUsingDeveloperMode = remoteConfig.info.configSettings.isDeveloperModeEnabled
+    cacheExpiration = if (isUsingDeveloperMode) {
+        0
+    } else {
+        1800 // 30min in seconds.
+    }
+    return remoteConfig
 }
