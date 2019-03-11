@@ -176,16 +176,24 @@ fun openChangeLangDialog(activity: Activity,context: Context) {
 
     //actions
     englishView!!.setOnClickListener {
-        changeAppLang(context)
-        FCMManager.subscribeMainTopic()
-        dialog.hide()
-        restartApp(activity)
+        if (Locale.getDefault().language != "en") {
+            changeAppLang(context)
+            FCMManager.subscribeMainTopic()
+            dialog.hide()
+            restartApp(activity)
+        }else{
+            dialog.hide()
+        }
     }
     arabicView!!.setOnClickListener {
-        changeAppLang(context)
-        FCMManager.subscribeMainTopic()
-        dialog.hide()
-        restartApp(activity)
+        if (Locale.getDefault().language != "ar") {
+            changeAppLang(context)
+            FCMManager.subscribeMainTopic()
+            dialog.hide()
+            restartApp(activity)
+        }else{
+            dialog.hide()
+        }
     }
 
     dialog.show()

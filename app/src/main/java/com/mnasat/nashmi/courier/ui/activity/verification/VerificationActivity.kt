@@ -256,8 +256,13 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 etFifthNumberFromLeft.text.isNotEmpty() &&
                 etSixthNumberFromLeft.text.isNotEmpty()
         ) {
-
+            btnVerify.isEnabled = true
+            btnVerify.setBackgroundResource(R.color.selectiveyellow)
             return true
+        }else{
+            btnVerify.isEnabled = false
+            btnVerify.setBackgroundResource(R.color.outer_space)
+
         }
         return false
     }
