@@ -133,8 +133,6 @@ class CustomJobIntentService : JobIntentService() {
                 var distance = getDistance(firstLat!!,firstLong!!,driverLocation!!.latitude,driverLocation!!.longitude)
                 if (distance > 50){
 
-
-
                     updateDriverLocation()
                 }
             }
@@ -148,11 +146,6 @@ class CustomJobIntentService : JobIntentService() {
         }
     }
 
-    override fun onStopCurrentWork(): Boolean {
-        //to start the service again don't return false
-        return super.onStopCurrentWork()
-    }
-
     private fun initializeLocationManager() {
         Log.e(TAG, "initializeLocationManager")
         if (mLocationManager == null) {
@@ -161,13 +154,10 @@ class CustomJobIntentService : JobIntentService() {
     }
 
     private fun updateDriverLocation(){
-     /*   sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
-        sendDriverLocationModel.location.longitude = driverLocation?.longitude
-        sendDriverLocationModel.location.latitude = driverLocation?.latitude*/
         sendDriverLocationModel.orderId = "7d613f24-cbfc-48cc-8dcd-7311c8535d45"
         sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
-        sendDriverLocationModel.location.longitude = driverLocation!!.longitude
-        sendDriverLocationModel.location.latitude = driverLocation!!.latitude
+        sendDriverLocationModel.location.longitude = driverLocation?.longitude
+        sendDriverLocationModel.location.latitude = driverLocation?.latitude
         NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation",sendDriverLocationModel)
     }
 }

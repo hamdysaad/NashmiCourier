@@ -86,6 +86,7 @@ open class SocketService : Service(), HubConnectionListener {
 
     companion object {
 
+
         var isRunning = false
         val SERVER_URL = "http://stage.nashmi.co/socket"
         val TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN,"")

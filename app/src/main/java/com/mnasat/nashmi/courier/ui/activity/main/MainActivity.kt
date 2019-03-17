@@ -43,11 +43,11 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val intent = intent
         if (intent !=null){
 //            val notificationClick = intent.getStringExtra(NOTIFICATION_INTENT)
-            val notificationData = intent.getSerializableExtra(NOTIFICATION_DATA)
+            val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
 
             val args = Bundle()
 //            args.putString(NOTIFICATION_INTENT, notificationClick)
-            args.putSerializable(NOTIFICATION_DATA, notificationData)
+            args.putString(NOTIFICATION_DATA, notificationData)
             Navigation.findNavController(this,R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
 
         }

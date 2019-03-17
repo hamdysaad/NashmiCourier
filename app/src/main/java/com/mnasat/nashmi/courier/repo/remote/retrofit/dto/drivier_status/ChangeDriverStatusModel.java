@@ -11,6 +11,13 @@ public class ChangeDriverStatusModel implements Serializable
     @SerializedName("isOnline")
     @Expose
     private Boolean isOnline;
+
+    @SerializedName("latitude")
+    @Expose
+    private Double latitude;
+    @SerializedName("longitude")
+    @Expose
+    private Double longitude;
     private final static long serialVersionUID = 8434899089892831758L;
 
     public Boolean getIsOnline() {
@@ -21,4 +28,19 @@ public class ChangeDriverStatusModel implements Serializable
         this.isOnline = isOnline;
     }
 
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
 }

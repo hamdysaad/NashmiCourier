@@ -36,8 +36,13 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.receive_user.Body
+import com.mnasat.nashmi.courier.model.recieve_order.DropOffLocation
+import com.mnasat.nashmi.courier.model.recieve_order.PickupLocation
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.*
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
@@ -46,6 +51,7 @@ import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivi
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
+import org.json.JSONObject
 import java.io.IOException
 
 
@@ -140,13 +146,16 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         toggleSwitch.setOnToggledListener { toggleableView, isOn ->
             val driverStatusModel = ChangeDriverStatusModel()
             driverStatusModel.isOnline = isOn
+            driverStatusModel.latitude = lastLocation!!.latitude
+            driverStatusModel.longitude = lastLocation!!.longitude
             model.changeDriverStatus(activity!!.baseContext, driverStatusModel)
 
             if (isOn) {
-                startSocketService()
+//                startSocketService()
                 if (lastLocation != null) {
                     MainActivity.isUpdateLocationOn = true
-                    val intent = Intent(activity, CustomLocationService::class.java)
+                    val intent = Intent(activity, CustomLocationTestService::class.java)
+//                    val intent = Intent(activity, CustomLocationService::class.java)
 //                    val intent = Intent(activity, CustomJobIntentService::class.java)
                     val b = Bundle()
                     b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
@@ -157,7 +166,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 }
             } else {
                 MainActivity.isUpdateLocationOn = false
-                val intent = Intent(activity, CustomLocationService::class.java)
+//                val intent = Intent(activity, CustomLocationService::class.java)
+                val intent = Intent(activity, CustomLocationTestService::class.java)
                 activity!!.stopService(intent)
             }
         }
@@ -235,25 +245,45 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         mReceiver!!.setReceiver(this)
 
-//        name = arguments?.getString(NOTIFICATION_INTENT)
-        notificationData = arguments?.getSerializable(NOTIFICATION_DATA) as Body?
+
+        var jsonString = arguments?.getString(NOTIFICATION_DATA)
 //        if (name !=null){
-        if (notificationData != null) {
+        if (jsonString != null) {
             header.visibility = View.VISIBLE
             driver_new_order_footer.visibility = View.VISIBLE
             driverOnOrOffContainer.visibility = View.GONE
             btn_detect_location.visibility = View.GONE
 
-            tvClientName.text = notificationData?.orderRequest?.username
+
+
+            val jsonObject: JSONObject? = JSONObject(jsonString)
+
+            /* var parser = JsonParser()
+             var mJson = parser.parse(jsonString)
+             var gson = Gson()
+             var `object` = gson.fromJson(mJson, MyDataObject::class.java)*/
+
+            val pickupLocation : JSONObject  = jsonObject?.get("pickupLocation") as JSONObject
+            val pickUpLong = pickupLocation.get("longitude")
+            val pickUpLat = pickupLocation.get("latitude")
+
+            val dropOffLocation : JSONObject  = jsonObject?.get("dropOffLocation") as JSONObject
+            val dropOffLat = dropOffLocation.get("latitude")
+            val dropOffLong = dropOffLocation.get("longitude")
+           /* val dropOffLocation : DropOffLocation  = jsonObject?.get("dropOffLocation") as DropOffLocation
+            val dropOffLat = dropOffLocation.latitude
+            val dropOffLong = dropOffLocation.longitude*/
+
+            /*tvClientName.text = notificationData?.orderRequest?.username
             tvRating.text = "" + notificationData?.orderRequest?.userRate
             tvTotalCost.text = "" + notificationData?.orderRequest?.cost
-            tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
-            pickupLat = notificationData?.orderRequest?.distanceToPickup!!.toDouble()
-            pickupLong = notificationData?.orderRequest?.distanceToPickup!!.toDouble()
+            tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup*/
+
 //            tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
 
             if (map != null) {
-                drawPolyline(pickupLat, pickupLong, notificationData?.orderRequest!!.dropOffLatitude, notificationData?.orderRequest!!.dropOffLongitude)
+                drawPolyline(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble()
+                        , dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
             } else {
                 isMapInitialized = false
             }

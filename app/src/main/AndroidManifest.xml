@@ -88,6 +88,13 @@
 
         </service>
 
+        <service
+            android:name=".service.CustomLocationTestService"
+            android:enabled="true"
+            >
+
+        </service>
+
 
         <service android:name=".service.CustomJobIntentService"
             android:permission="android.permission.BIND_JOB_SERVICE"/>
