@@ -69,7 +69,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     lateinit var model: PickupLocationViewModel
 
 
-
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
         const val REQUEST_CHECK_SETTINGS = 2
@@ -146,6 +145,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (isOn) {
                 startSocketService()
                 if (lastLocation != null) {
+                    MainActivity.isUpdateLocationOn = true
                     val intent = Intent(activity, CustomLocationService::class.java)
 //                    val intent = Intent(activity, CustomJobIntentService::class.java)
                     val b = Bundle()
@@ -156,6 +156,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     ContextCompat.startForegroundService(activity!!.baseContext, intent)
                 }
             } else {
+                MainActivity.isUpdateLocationOn = false
                 val intent = Intent(activity, CustomLocationService::class.java)
                 activity!!.stopService(intent)
             }
@@ -164,17 +165,17 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         btnAccept.setOnClickListener {
             val args = Bundle()
-            if (name !=null) {
+            if (name != null) {
                 val data: String = name!!
                 args.putString(ORDER_DETAILS, data)
                 Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
-            }else{
+            } else {
                 Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment)
             }
         }
 
         btnReject.setOnClickListener {
-            if (activity !=null) {
+            if (activity != null) {
                 val intent = Intent(activity, MainActivity::class.java)
                 activity!!.finish()
                 activity!!.startActivity(intent)
@@ -188,10 +189,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     override fun onMarkerClick(p0: Marker?) = false
 
 
-    @SuppressLint("MissingPermission")
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
-
 
         //enable zoom
         map?.setOnMarkerClickListener(this)
@@ -230,13 +229,16 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (!locationUpdateState) {
             startLocationUpdates()
         }
+        if (MainActivity.isUpdateLocationOn) {
+            toggleSwitch.isOn = true
+        }
 
         mReceiver!!.setReceiver(this)
 
 //        name = arguments?.getString(NOTIFICATION_INTENT)
         notificationData = arguments?.getSerializable(NOTIFICATION_DATA) as Body?
 //        if (name !=null){
-        if (notificationData !=null){
+        if (notificationData != null) {
             header.visibility = View.VISIBLE
             driver_new_order_footer.visibility = View.VISIBLE
             driverOnOrOffContainer.visibility = View.GONE
@@ -247,12 +249,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             tvTotalCost.text = "" + notificationData?.orderRequest?.cost
             tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
             pickupLat = notificationData?.orderRequest?.distanceToPickup!!.toDouble()
-            pickupLong =  notificationData?.orderRequest?.distanceToPickup!!.toDouble()
+            pickupLong = notificationData?.orderRequest?.distanceToPickup!!.toDouble()
 //            tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
 
             if (map != null) {
-                drawPolyline(pickupLat,pickupLong,notificationData?.orderRequest!!.dropOffLatitude,notificationData?.orderRequest!!.dropOffLongitude)
-            }else{
+                drawPolyline(pickupLat, pickupLong, notificationData?.orderRequest!!.dropOffLatitude, notificationData?.orderRequest!!.dropOffLongitude)
+            } else {
                 isMapInitialized = false
             }
         }
@@ -277,7 +279,18 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (requestCode == REQUEST_CHECK_SETTINGS) {
             if (resultCode == Activity.RESULT_OK) {
                 locationUpdateState = true
+
                 startLocationUpdates()
+            }
+        }
+
+        if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
+            if (resultCode == Activity.RESULT_OK) {
+                if (map != null)
+                    Handler().postDelayed({
+                        detectLocation()
+                    }, 2000)
+
             }
         }
 
@@ -379,9 +392,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                 placeMarkerOnMap(currentLatLng, 1)
 
-                if (map != null && name !=null){
+                if (map != null && name != null) {
                     isMapInitialized = true
-                    drawPolyline(location.latitude,location.longitude,pickupLat,pickupLong)
+                    drawPolyline(location.latitude, location.longitude, pickupLat, pickupLong)
                 }
             }
         }
@@ -410,7 +423,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
 
-    private fun drawPolyline(pickupLat: Double,pickupLong: Double,dropOffLat: Double,dropOffLong: Double) {
+    private fun drawPolyline(pickupLat: Double, pickupLong: Double, dropOffLat: Double, dropOffLong: Double) {
         var x = LatLng(pickupLat, pickupLong)
         var y = LatLng(dropOffLat, dropOffLong)
         map?.addPolyline(PolylineOptions()
@@ -424,7 +437,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     private fun startSocketService() {
         val socketServiceIntent = Intent(activity, SocketService::class.java)
-
         activity!!.startService(socketServiceIntent)
         activity!!.bindService(socketServiceIntent, NashmiApplication.mConnection, Context.BIND_AUTO_CREATE)
     }

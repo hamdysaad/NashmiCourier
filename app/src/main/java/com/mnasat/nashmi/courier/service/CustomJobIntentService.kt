@@ -132,10 +132,8 @@ class CustomJobIntentService : JobIntentService() {
             if (firstLat !=null && firstLong !=null && driverLocation !=null){
                 var distance = getDistance(firstLat!!,firstLong!!,driverLocation!!.latitude,driverLocation!!.longitude)
                 if (distance > 50){
-                    /*  sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
-                      sendDriverLocationModel.location.longitude = location.longitude
-                      sendDriverLocationModel.location.latitude = location.latitude
-                      sendMessage("UpdateDriverLocation",sendDriverLocationModel)*/
+
+
 
                     updateDriverLocation()
                 }
@@ -166,6 +164,10 @@ class CustomJobIntentService : JobIntentService() {
      /*   sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         sendDriverLocationModel.location.longitude = driverLocation?.longitude
         sendDriverLocationModel.location.latitude = driverLocation?.latitude*/
+        sendDriverLocationModel.orderId = "7d613f24-cbfc-48cc-8dcd-7311c8535d45"
+        sendDriverLocationModel.location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+        sendDriverLocationModel.location.longitude = driverLocation!!.longitude
+        sendDriverLocationModel.location.latitude = driverLocation!!.latitude
         NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation",sendDriverLocationModel)
     }
 }

@@ -8,39 +8,28 @@ import com.google.gson.annotations.SerializedName;
 public class SendDriverLocationModel implements Serializable
 {
 
-    @SerializedName("type")
+    @SerializedName("orderId")
     @Expose
-    private String type;
-    @SerializedName("subtype")
+    private String orderId;
+    @SerializedName("location")
     @Expose
-    private String subtype;
-    @SerializedName("body")
-    @Expose
-    private Body body;
-    private final static long serialVersionUID = -1912782521862642295L;
+    private Location location;
+    private final static long serialVersionUID = 3413041275527502832L;
 
-    public String getType() {
-        return type;
+    public String getOrderId() {
+        return orderId;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setOrderId(String orderId) {
+        this.orderId = orderId;
     }
 
-    public String getSubtype() {
-        return subtype;
+    public Location getLocation() {
+        return location;
     }
 
-    public void setSubtype(String subtype) {
-        this.subtype = subtype;
-    }
-
-    public Body getBody() {
-        return body;
-    }
-
-    public void setBody(Body body) {
-        this.body = body;
+    public void setLocation(Location location) {
+        this.location = location;
     }
 
 }

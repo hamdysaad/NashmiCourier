@@ -23,6 +23,10 @@ import kotlinx.android.synthetic.main.activity_main.*
 
 class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
 
+    companion object {
+         var isUpdateLocationOn = false
+    }
+
     var navController: NavController? = null
     lateinit var toolbar: Toolbar
     lateinit var drawerLayout: DrawerLayout

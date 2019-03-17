@@ -4,6 +4,7 @@ import android.app.Service
 import android.content.Intent
 import android.os.Binder
 import android.os.IBinder
+import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.smartarmenia.dotnetcoresignalrclientjava.*
@@ -41,12 +42,14 @@ open class SocketService : Service(), HubConnectionListener {
             connection.invoke(event, parameters)
         } catch (e: RuntimeException) {
             onError(e)
+
         }
     }
 
 
     override fun onConnected() {
         isRunning = true
+        Log.d("Socket Service","connected")
     }
 
     override fun onMessage(message: HubMessage?) {
@@ -54,10 +57,11 @@ open class SocketService : Service(), HubConnectionListener {
 
     override fun onDisconnected() {
         isRunning = false
+        Log.d("Socket Service","disconnected")
+
     }
 
     override fun onError(exception: Exception?) {
-
 
         exception!!.printStackTrace()
     }

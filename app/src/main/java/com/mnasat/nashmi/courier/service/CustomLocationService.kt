@@ -147,32 +147,15 @@ class CustomLocationService : Service() {
         }
 
         private fun updateDriverLocation() {
-            /*val location : com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
 
-            if (driverLocation.latitude !=0.0 && driverLocation.longitude != 0.0 ) {
-                location.latitude = driverLocation.latitude
-                location.longitude = driverLocation.longitude
-            }else{
-                location.latitude = firstLat
-                location.longitude = firstLong
-            }*/
 
-            val body : com.mnasat.nashmi.courier.model.send_driver_location.Body =  com.mnasat.nashmi.courier.model.send_driver_location.Body()
             val location : com.mnasat.nashmi.courier.model.send_driver_location.Location =  com.mnasat.nashmi.courier.model.send_driver_location.Location()
-/*
-        if (driverLocation.latitude !=0.0 && driverLocation.longitude != 0.0 ) {
-            location.latitude = driverLocation.latitude
-            location.longitude = driverLocation.longitude
-        }else{*/
-            sendDriverLocationModel.type = "tracking"
-            sendDriverLocationModel.subtype = "tracking"
+
             location.latitude = firstLat
             location.longitude = firstLong
-//        }
-            body.location = location
-            sendDriverLocationModel.body = body
-//            sendDriverLocationModel.location = location
 
+            sendDriverLocationModel.location = location
+            sendDriverLocationModel.orderId = "7d613f24-cbfc-48cc-8dcd-7311c8535d45"
             Log.d("Send lat",driverLocation.latitude.toString())
             Log.d("Send long",driverLocation.longitude.toString())
             NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
@@ -336,13 +319,15 @@ class CustomLocationService : Service() {
             location.latitude = driverLocation.latitude
             location.longitude = driverLocation.longitude
         }else{*/
-        sendDriverLocationModel.type = "tracking"
-        sendDriverLocationModel.subtype = "tracking"
+       /* sendDriverLocationModel.type = "tracking"
+        sendDriverLocationModel.subtype = "tracking"*/
             location.latitude = firstLat
             location.longitude = firstLong
+        sendDriverLocationModel.location = location
+        sendDriverLocationModel.orderId = "7d613f24-cbfc-48cc-8dcd-7311c8535d45"
 //        }
-        body.location = location
-        sendDriverLocationModel.body = body
+//        body.location = location
+//        sendDriverLocationModel.body = body
         Log.v("Send lat",location.latitude.toString())
         Log.v("Send long",location.longitude.toString())
         NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
