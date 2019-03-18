@@ -27,6 +27,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.Navigation
+import com.akexorcist.googledirection.DirectionCallback
+import com.akexorcist.googledirection.GoogleDirection
+import com.akexorcist.googledirection.constant.AvoidType
+import com.akexorcist.googledirection.model.Direction
+import com.akexorcist.googledirection.model.Leg
+import com.akexorcist.googledirection.util.DirectionConverter
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException
 import com.google.android.gms.common.GooglePlayServicesRepairableException
 import com.google.android.gms.common.api.ResolvableApiException
@@ -80,7 +86,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private var isMapInitialized: Boolean = false
     private var pickupLat: Double = 0.0
     private var pickupLong: Double = 0.0
-    private var pickupLocation: LatLng? = null
+    private var pickupItemLocation: LatLng? = null
+    private var dropOffItemLocation: LatLng? = null
 
     lateinit var model: PickupLocationViewModel
 
@@ -245,6 +252,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
              tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
              */
 
+            pickupItemLocation = LatLng(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble())
+            dropOffItemLocation = LatLng(dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
             val clientProfilePic = buyerInfo.get("profilePictureUrl").toString()
             if (clientProfilePic.isNotEmpty()) {
                 Picasso
@@ -257,16 +266,18 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             if (map != null) {
                 Handler().postDelayed({
-                    if (lastLocation != null)
+                    getDirections(pickupItemLocation!!,dropOffItemLocation!!)
+                    /*  if (lastLocation != null)
 
-                        drawPolyline(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble()
-                                , dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble()
-                                , lastLocation!!.latitude, lastLocation!!.longitude)
-                    else
-                        drawPolyline(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble()
-                                , dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble()
-                                , 0.0, 0.0)
-                },3000)
+                          drawPolyline(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble()
+                                  , dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble()
+                                  , lastLocation!!.latitude, lastLocation!!.longitude)
+                      else
+                          drawPolyline(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble()
+                                  , dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble()
+                                  , 0.0, 0.0)*/
+//                    calculateDirections(pickupItemLocation!!, dropOffItemLocation!!)
+                }, 3000)
 
             } else {
                 isMapInitialized = false
@@ -485,14 +496,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         var y = LatLng(dropOffLat, dropOffLong)
         var z = LatLng(userCurrentLat, userCurrentLong)
         if (userCurrentLat == 0.0 || userCurrentLong == 0.0) {
-           map!!.addPolyline(PolylineOptions()
+            map!!.addPolyline(PolylineOptions()
                     .add(x)
                     .add(y)
                     .width(9f)
                     .color(Color.YELLOW)
             )
         } else {
-             map!!.addPolyline(PolylineOptions()
+            map!!.addPolyline(PolylineOptions()
                     .add(x)
                     .add(y)
                     .add(z)
@@ -506,23 +517,55 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
 
+    private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
+        GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
+                .from(pickupLocation)
+                .to(dropOffLocation)
+                .avoid(AvoidType.FERRIES)
+                .avoid(AvoidType.HIGHWAYS)
+                .execute(object : DirectionCallback {
 
+                    override fun onDirectionSuccess(direction: Direction, rawBody: String) {
+                        if (direction.isOK) {
+                            // Do something
+                            Log.d("PickupLocation fragment", "Direction success")
 
-    //marker will be changed to current location lat and long
-    private fun calculateDirections(marker: Marker) {
+                            var leg :Leg = direction.routeList[0].legList[0]
+                            var directionPositionList : ArrayList<LatLng> = leg.directionPoint
+                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity,directionPositionList,5,activity!!.resources.getColor(R.color.yellow_orange))
+                            map!!.addPolyline(polylineOptions)
+
+                        } else {
+                            // Do something
+                            Log.d("PickupLocation fragment", ""+direction.errorMessage)
+
+                        }
+                    }
+
+                    override fun onDirectionFailure(t: Throwable) {
+                        // Do something
+                        Log.d("PickupLocation fragment", ""+t.localizedMessage)
+
+                    }
+
+                })
+    }
+
+    private fun calculateDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
         Log.d("PickupLocation fragment", "calculateDirections: calculating directions.")
 
         val destination = com.google.maps.model.LatLng(
-                marker.position.latitude,
-                marker.position.longitude
+                dropOffLocation.latitude,
+                dropOffLocation.longitude
         )
         val directions = DirectionsApiRequest(mGeoApiContext)
 
         directions.alternatives(false) //if true it will get all possible routes false gets the most efficient one
         directions.origin(
+
                 com.google.maps.model.LatLng(
-                        31.2548,
-                        29.3254
+                        pickupLocation.latitude,
+                        pickupLocation.longitude
                 )
         )
         Log.d("PickupLocation fragment", "calculateDirections: destination: " + destination.toString())

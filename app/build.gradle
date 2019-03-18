@@ -153,6 +153,9 @@ dependencies {
     implementation 'com.google.dagger:dagger-android-support:2.20' // if you use the support libraries
     kapt 'com.google.dagger:dagger-android-processor:2.20'
     kapt 'com.google.dagger:dagger-compiler:2.20'
+
+
+    implementation 'com.akexorcist:googledirectionlibrary:1.1.1'
 }
 repositories {
     mavenCentral()
