@@ -36,6 +36,7 @@ const val RESEND_TOKEN: String = "resend_token"
 const val CAMERA_PERMISSION: Int = 555
 const val REQUEST = 112
 const val USER_ACCESS_TOKEN = "user_access_token"
+const val FIREBASE_TOKEN = "firebase_token"
 const val USER_CURRENT_LAT = "user_current_lat"
 const val USER_CURRENT_LONG = "user_current_long"
 const val CHANNEL_ID = "NOTIFICATION_CHANNEL"
@@ -51,6 +52,7 @@ const val USER_PHONE_NUMBER = "user_phone_number"
 
 
 var APP_LANGUAGE: String = "app_lang"
+var IS_FCM_TOKEN_SENT: String = "is_fcm_token_sent"
 
 
 

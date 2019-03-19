@@ -14,10 +14,7 @@ import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.utilis.NOTIFICATION_DATA
-import com.mnasat.nashmi.courier.utilis.NOTIFICATION_INTENT
-import com.mnasat.nashmi.courier.utilis.PrefsUtils
-import com.mnasat.nashmi.courier.utilis.setImage
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 
 
@@ -25,6 +22,7 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
     companion object {
          var isUpdateLocationOn = false
+         var isFcmSent = false
     }
 
     var navController: NavController? = null
@@ -42,14 +40,18 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
         val intent = intent
         if (intent !=null){
-//            val notificationClick = intent.getStringExtra(NOTIFICATION_INTENT)
-            val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
 
-            val args = Bundle()
+            if (intent.getStringExtra(NOTIFICATION_DATA) !=null) {
+                val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
+
+                val args = Bundle()
 //            args.putString(NOTIFICATION_INTENT, notificationClick)
-            args.putString(NOTIFICATION_DATA, notificationData)
-            Navigation.findNavController(this,R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
+                args.putString(NOTIFICATION_DATA, notificationData)
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
+            }else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT,false)){
+                isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT,false)
 
+            }
         }
     }
 

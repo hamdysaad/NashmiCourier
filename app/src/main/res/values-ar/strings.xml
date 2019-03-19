@@ -136,6 +136,7 @@
     <string name="aziz_mohamed">عزيز محمد</string>
     <string name="_23_sar">23 ريال</string>
     <string name="change_status">تغيير الحالة لـ بالطريق للعميل</string>
+    <string name="wrong">Something went wrong</string>
 
     <string-array name="arr_order_steps">
         <item>submited</item>

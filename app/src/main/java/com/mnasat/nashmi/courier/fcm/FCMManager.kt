@@ -3,10 +3,12 @@ package com.mnasat.nashmi.courier.fcm
 import android.content.Context
 import android.util.Log
 import android.widget.Toast
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.gms.tasks.OnSuccessListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.firebase.messaging.FirebaseMessaging
+import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
 import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import java.util.*
 
@@ -37,6 +39,7 @@ object FCMManager {
                         // Get new Instance ID token
                         FCMToken = task.result?.token!!
                         PrefsUtils.saveFCMToken(context, FCMToken)
+                        FastSave.getInstance().saveString(FIREBASE_TOKEN,FCMToken)
 
                     })
         }

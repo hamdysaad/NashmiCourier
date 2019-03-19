@@ -19,6 +19,8 @@ import org.json.JSONObject
 import java.util.*
 import android.app.NotificationManager
 import android.app.NotificationChannel
+import android.content.ComponentName
+import android.content.ServiceConnection
 import android.os.Build
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
@@ -44,6 +46,17 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         var isRunning = false
         val SERVER_URL = "http://stage.nashmi.co/socket"
         val TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+
+
+        var instance: CustomLocationTestService? = null
+        val mConnection = object : ServiceConnection {
+            override fun onServiceConnected(name: ComponentName, service: IBinder) {
+                instance = (service as CustomLocationTestService.LocalBinder).service
+            }
+            override fun onServiceDisconnected(name: ComponentName) {
+                instance = null
+            }
+        }
     }
 
 
@@ -56,6 +69,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     fun subscribe(event: String, eventListener: HubEventListener) {
         connection.subscribeToEvent(event, eventListener)
     }
+
 
     fun sendMessage(event: String, parameters: Any) {
         try {
@@ -227,7 +241,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             Log.v("Send lat", location.latitude.toString())
             Log.v("Send long", location.longitude.toString())
             Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
-            NashmiApplication.socketService!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+            CustomLocationTestService.instance!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
         }
     }
 
@@ -272,7 +286,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 //            val body : Body  = jsonObject.get("body") as Body
 
 
-
+/*
             val notificationClickIntent = Intent(this, MainActivity::class.java)
 //            notificationClickIntent.putExtra(NOTIFICATION_DATA,body)
             //receive the data from listener and send it with the intent
@@ -283,7 +297,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                     , "New Order"
                     , "Click to see"
                     , true)
-            notificationManager.notify(66, notificationClick)
+            notificationManager.notify(66, notificationClick)*/
 
             var intent = Intent(this,MainActivity::class.java)
             intent.putExtra(NOTIFICATION_DATA,jsonObject.toString())
@@ -300,7 +314,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                 CHANNEL_ID
                 , pendingIntent
                 , "Nashmi Service"
-                , "Important notification"
+                , "Doing background work"
                 , false)
         notificationManager.notify(1, foregroundNotification)
         this.startForeground(1, foregroundNotification)

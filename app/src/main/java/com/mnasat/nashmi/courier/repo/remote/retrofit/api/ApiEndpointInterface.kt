@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
@@ -28,5 +29,8 @@ interface ApiEndpointInterface{
 
     @POST(ApiUrls.DRIVER_STATUS)
     fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Call<DriverStatusResponse>
+
+    @POST(ApiUrls.UPDATE_FCM_TOKEN)
+    fun updateFcmToken(@Body fcmModel: FcmModel): Call<BaseResponse>
 
 }

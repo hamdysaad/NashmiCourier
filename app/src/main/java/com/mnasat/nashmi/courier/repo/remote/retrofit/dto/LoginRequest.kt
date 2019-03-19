@@ -4,12 +4,12 @@ class LoginRequest() {
     var phoneNumber: String = "+201117178454"
     var userType: String
     var deviceType: String
-    var deviceId: String
+    var fcmToken: String
 
     init {
         userType = "Driver"
         deviceType = "Android"
-        deviceId = ""
+        fcmToken = ""
     }
 
 }

@@ -25,17 +25,19 @@ class LoginViewModel : ViewModel() {
     val tokenMutableLiveData = MutableLiveData<String>().default("Initial value!")
 
     val isLogin = MutableLiveData<String>()
+    val status = MutableLiveData<String>()
+    val isFCMTokenSent = MutableLiveData<Boolean>()
     val observableLoginResponse=MutableLiveData<LoginResponse>()
 
 
-    fun addUser(user: User,context: Context) {
+    fun addUser(user: User) {
 
         //set parameters will  passed to backend
         val loginRequest = LoginRequest()
         loginRequest.phoneNumber = user.phoneNumber
         loginRequest.userType = USER_TYPE
         loginRequest.deviceType = DEVICE_TYPE
-        loginRequest.deviceId = user.deviceId
+        loginRequest.fcmToken = user.deviceId
 
 
         //call retrofit
@@ -50,19 +52,21 @@ class LoginViewModel : ViewModel() {
                 if (response.body() != null) {
                     val loginResponse: LoginResponse = response.body()!!
 
+                    Log.d("LoginViewModel","fcmToken: "+loginRequest.fcmToken)
                     //case response fail display error message from backend
                     if (loginResponse.status == "Failure") {
                         Log.e("LoginTag", loginResponse.message)
-                        Toast.makeText(context,loginResponse.message,Toast.LENGTH_SHORT).show()
+                        status.value = loginResponse.status
+                        isLogin.value=loginResponse.message
+                        isFCMTokenSent.value = false
                         return
                     }
 
                     //update token and it will update ui
                     tokenMutableLiveData.value = loginResponse.response.access_token
-
                     isLogin.value=loginResponse.message
                     observableLoginResponse.value=loginResponse
-
+                    isFCMTokenSent.value = true
 
                 }
             }

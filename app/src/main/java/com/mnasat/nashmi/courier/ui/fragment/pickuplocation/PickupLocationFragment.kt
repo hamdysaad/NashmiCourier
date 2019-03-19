@@ -26,6 +26,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
@@ -33,6 +34,7 @@ import com.akexorcist.googledirection.constant.AvoidType
 import com.akexorcist.googledirection.model.Direction
 import com.akexorcist.googledirection.model.Leg
 import com.akexorcist.googledirection.util.DirectionConverter
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException
 import com.google.android.gms.common.GooglePlayServicesRepairableException
 import com.google.android.gms.common.api.ResolvableApiException
@@ -52,9 +54,11 @@ import com.google.maps.PendingResult
 import com.google.maps.internal.PolylineEncoding
 import com.google.maps.model.DirectionsResult
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.receive_user.Body
 import com.mnasat.nashmi.courier.model.recieve_order.DropOffLocation
 import com.mnasat.nashmi.courier.model.recieve_order.PickupLocation
+import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.*
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
@@ -117,6 +121,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     lateinit var rootView: View
     var jsonString: String? = null
+    var orderId: String? = null
+    var sendDriverLocationModel = SendDriverLocationModel()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -153,6 +159,19 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         createLocationRequest()
 
+
+        if (!MainActivity.isFcmSent) {
+
+            var updateFcmTokenModel = FcmModel()
+            updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
+            model.updateFcmToken(updateFcmTokenModel)
+
+
+            model.fcmTokenStatus.observe(this, Observer {
+                Log.d("PickupLocationFragment", it)
+            })
+        }
+
         linear_layout_search_area.setOnClickListener {
             progress_bar_pickup_location.visibility = View.VISIBLE
             loadPlacePicker()
@@ -168,7 +187,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             driverStatusModel.isOnline = isOn
             driverStatusModel.latitude = lastLocation!!.latitude
             driverStatusModel.longitude = lastLocation!!.longitude
-            model.changeDriverStatus(activity!!.baseContext, driverStatusModel)
+            model.changeDriverStatus(driverStatusModel)
 
             if (isOn) {
                 if (lastLocation != null) {
@@ -180,6 +199,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
                     intent.putExtras(b)
                     ContextCompat.startForegroundService(activity!!.baseContext, intent)
+                    activity!!.bindService(intent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
                 }
             } else {
                 MainActivity.isUpdateLocationOn = false
@@ -187,6 +207,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 activity!!.stopService(intent)
             }
         }
+
+        model.driverMessage.observe(this, Observer {
+//            Toast.makeText(activity?.baseContext, it, Toast.LENGTH_SHORT).show()
+        })
 
 
         btnAccept.setOnClickListener {
@@ -196,6 +220,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 args.putString(ORDER_DETAILS, data)
                 Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
             } else {
+                sendDriverLocationModel.orderId = orderId
+                CustomLocationTestService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
                 Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment)
             }
         }
@@ -207,6 +233,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 activity!!.startActivity(intent)
             }
         }
+
+
+
 
 
         mReceiver = FetchAddressResultReceiver(Handler())
@@ -243,10 +272,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             val dropOffLat = dropOffLocation.get("latitude")
             val dropOffLong = dropOffLocation.get("longitude")
 
+
             val buyerInfo: JSONObject = jsonObject?.get("buyerInfo") as JSONObject
 
             tvClientName.text = buyerInfo.get("fullName").toString()
             tvRating.text = buyerInfo.get("rate").toString()
+            orderId = buyerInfo.get("id").toString()
+
             /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
              tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
              tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
@@ -266,7 +298,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             if (map != null) {
                 Handler().postDelayed({
-                    getDirections(pickupItemLocation!!,dropOffItemLocation!!)
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
                     /*  if (lastLocation != null)
 
                           drawPolyline(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble()
@@ -530,21 +562,23 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                             // Do something
                             Log.d("PickupLocation fragment", "Direction success")
 
-                            var leg :Leg = direction.routeList[0].legList[0]
-                            var directionPositionList : ArrayList<LatLng> = leg.directionPoint
-                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity,directionPositionList,5,activity!!.resources.getColor(R.color.yellow_orange))
+                            var leg: Leg = direction.routeList[0].legList[0]
+                            var directionPositionList: ArrayList<LatLng> = leg.directionPoint
+                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
                             map!!.addPolyline(polylineOptions)
+
+
 
                         } else {
                             // Do something
-                            Log.d("PickupLocation fragment", ""+direction.errorMessage)
+                            Log.d("PickupLocation fragment", "" + direction.errorMessage)
 
                         }
                     }
 
                     override fun onDirectionFailure(t: Throwable) {
                         // Do something
-                        Log.d("PickupLocation fragment", ""+t.localizedMessage)
+                        Log.d("PickupLocation fragment", "" + t.localizedMessage)
 
                     }
 

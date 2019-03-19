@@ -40,6 +40,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     private var storedVerificationId: String? = ""
     private var countryCode: String? = ""
     private var phoneNumber: String? = ""
+    private var message: String? = ""
+    private var isFCMTokenSent: Boolean? = false
     private var resendToken: PhoneAuthProvider.ForceResendingToken? = null
     private var model: LoginViewModel? = null
     var code: String? = null
@@ -65,18 +67,35 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         tvPhoneNumber.text = countryCode + "" + phoneNumber
 
-        user.deviceId = ""
+        user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
         user.phoneNumber = phoneNumber!!
 
 
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
-        model!!.addUser(user,baseContext)
+        model!!.addUser(user)
+
+
+
+        model!!.isLogin.observe(this, Observer<String> {
+            message = it
+        })
+
+        model!!.status.observe(this, Observer<String> {
+            if (it == "Failure") {
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            }
+
+        })
 
         //observe token
         model!!.tokenMutableLiveData.observe(this, Observer<String> {
             saveTokenInsharedPreference(it!!, context = baseContext)
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN,it)
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it)
 
+        })
+
+        model!!.isFCMTokenSent.observe(this, Observer<Boolean> {
+            isFCMTokenSent = it
         })
 
 
@@ -180,8 +199,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     if (task.isSuccessful) {
                         // Sign in success, update UI with the signed-in user's information
                         Log.d(TAG, "signInWithCredential:success")
-                       model!!.observableLoginResponse.observe(this, Observer {
-                            user.token= it!!.response.access_token
+                        model!!.observableLoginResponse.observe(this, Observer {
+                            user.token = it!!.response.access_token
 
                             if (it!!.message == "User Profile Is Complete") {
                                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
@@ -193,12 +212,13 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                     PrefsUtils.setUserInfo(user, applicationContext)
 
 
-                                    FastSave.getInstance().saveString(USER_NAME,it.fullName)
-                                    FastSave.getInstance().saveString(USER_EMAIL,it.email)
-                                    FastSave.getInstance().saveString(USER_COUNTRY_CODE,countryCode)
-                                    FastSave.getInstance().saveString(USER_PHONE_NUMBER,phoneNumber)
+                                    FastSave.getInstance().saveString(USER_NAME, it.fullName)
+                                    FastSave.getInstance().saveString(USER_EMAIL, it.email)
+                                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
+                                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
 
-                                    startActivity(Intent(this, MainActivity::class.java))
+                                    startActivity(Intent(this, MainActivity::class.java)
+                                            .putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent))
                                     finish()
                                 })
 
@@ -259,7 +279,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             btnVerify.isEnabled = true
             btnVerify.setBackgroundResource(R.color.selectiveyellow)
             return true
-        }else{
+        } else {
             btnVerify.isEnabled = false
             btnVerify.setBackgroundResource(R.color.outer_space)
 
