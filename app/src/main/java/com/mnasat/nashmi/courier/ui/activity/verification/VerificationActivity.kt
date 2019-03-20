@@ -202,7 +202,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                         model!!.observableLoginResponse.observe(this, Observer {
                             user.token = it!!.response.access_token
 
-                            if (it!!.message == "User Profile Is Complete") {
+//                            if (it!!.message == "User Profile Is Complete") {
+                            if (it.isComplete) {
                                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
                                 verificationViewModel.getUser(getTokenFromsharedPreference(applicationContext))
                                 verificationViewModel.profileInfo.observe(this, Observer {

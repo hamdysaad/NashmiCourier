@@ -4,13 +4,16 @@ import com.google.gson.annotations.SerializedName
 
 class LoginResponse() {
     @SerializedName("status")
-    val status: String = ""
+    var status: String = ""
 
     @SerializedName("message")
-    val message: String = ""
+    var message: String = ""
+
+    @SerializedName("isComplete")
+    var isComplete: Boolean = false
 
     @SerializedName("response")
-    val response: Response = Response()
+    var response: Response = Response()
 
     inner class Response() {
         @SerializedName("access_token")

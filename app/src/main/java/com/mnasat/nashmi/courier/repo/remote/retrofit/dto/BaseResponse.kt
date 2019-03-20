@@ -12,4 +12,7 @@ open class BaseResponse {
 
     @SerializedName("response")
     val response: String = ""
+
+    @SerializedName("response")
+    val response: String = ""
 }
