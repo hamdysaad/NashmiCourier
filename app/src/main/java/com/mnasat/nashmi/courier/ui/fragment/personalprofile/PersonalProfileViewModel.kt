@@ -2,10 +2,12 @@ package com.mnasat.nashmi.courier.ui.fragment.personalprofile
 
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 
 import retrofit2.Call
 import retrofit2.Callback
@@ -48,6 +50,7 @@ class PersonalProfileViewModel : ViewModel() {
             override fun onResponse(call: Call<BaseResponse>, response: Response<BaseResponse>) =
                     if (response.isSuccessful) {
                         responseMessage.value = response.body()!!.message
+                        FastSave.getInstance().saveString(USER_ACCESS_TOKEN,response.body()!!.accessToken)
                     } else {
                         responseMessage.value=response.message()
                     }

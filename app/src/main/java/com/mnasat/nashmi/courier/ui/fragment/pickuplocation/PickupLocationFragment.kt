@@ -185,8 +185,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         toggleSwitch.setOnToggledListener { toggleableView, isOn ->
             val driverStatusModel = ChangeDriverStatusModel()
             driverStatusModel.isOnline = isOn
-            driverStatusModel.latitude = lastLocation!!.latitude
-            driverStatusModel.longitude = lastLocation!!.longitude
+//            if (lastLocation!!.latitude !=null) {
+                driverStatusModel.latitude = lastLocation?.latitude
+                driverStatusModel.longitude = lastLocation?.longitude
+//            }
             model.changeDriverStatus(driverStatusModel)
 
             if (isOn) {

@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
@@ -16,8 +17,8 @@ import retrofit2.http.POST
 interface ApiEndpointInterface{
 
     @POST(ApiUrls.COMPLETE_PROFILE)
-    fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest, @Header("Authorization") authHeader: String)
-            : Call<BaseResponse>
+    fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest/*, @Header("Authorization") authHeader: String*/)
+            : Call<CompleteProfileResponse>
 
 
     @GET(ApiUrls.FAQ)

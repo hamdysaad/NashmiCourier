@@ -52,7 +52,7 @@ class LoginViewModel : ViewModel() {
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
                 if (response.body() != null) {
                     val loginResponse: LoginResponse = response.body()!!
-                    Log.d("LoginViewModel","response: "+loginResponse.isComplete)
+                    Log.d("LoginViewModel","response: "+loginResponse.response.isComplete)
                     Log.d("LoginViewModel","fcmToken: "+loginRequest.fcmToken)
                     //case response fail display error message from backend
                     if (loginResponse.status == "Failure") {
@@ -60,7 +60,7 @@ class LoginViewModel : ViewModel() {
                         status.value = loginResponse.status
                         isLogin.value=loginResponse.message
                         isFCMTokenSent.value = false
-                        isComplete.value = loginResponse.isComplete
+                        isComplete.value = loginResponse.response.isComplete
                         return
                     }
 

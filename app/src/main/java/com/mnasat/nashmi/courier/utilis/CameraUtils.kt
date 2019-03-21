@@ -50,12 +50,12 @@ fun openPickupImageDialog(activity: Activity) {
     //actions
     galleryView!!.setOnClickListener {
         openGallery(activity)
-        dialog.hide()
+        dialog.dismiss()
     }
     cameraView!!.setOnClickListener {
 
         openEasyCamera(activity)
-        dialog.hide()
+        dialog.dismiss()
     }
 
     dialog.show()

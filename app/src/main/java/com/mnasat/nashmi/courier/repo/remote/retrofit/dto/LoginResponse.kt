@@ -9,8 +9,7 @@ class LoginResponse() {
     @SerializedName("message")
     var message: String = ""
 
-    @SerializedName("isComplete")
-    var isComplete: Boolean = false
+
 
     @SerializedName("response")
     var response: Response = Response()
@@ -24,6 +23,9 @@ class LoginResponse() {
 
         @SerializedName("token_type")
         val token_type: String = ""
+
+        @SerializedName("isComplete")
+        var isComplete: Boolean = false
 
     }
 
