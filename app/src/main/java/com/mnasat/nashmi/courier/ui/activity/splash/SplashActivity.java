@@ -28,6 +28,8 @@ public class SplashActivity extends BaseActivity {
         super.onCreate(icicle);
         Fabric.with(this, new Crashlytics());
 
+
+
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }

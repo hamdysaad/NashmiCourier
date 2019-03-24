@@ -14,6 +14,7 @@ import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 
@@ -56,6 +57,15 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     }
 
 
+    fun disableActionBarBackButton(){
+        supportActionBar?.setDisplayHomeAsUpEnabled(false)
+        supportActionBar?.setDisplayShowHomeEnabled(false)
+    }
+
+    fun enableActionBarBackButton(){
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDisplayShowHomeEnabled(true)
+    }
 
     private fun customizeSideMenu() {
 
@@ -73,7 +83,7 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
         //hide not needed items menu
         if (!PrefsUtils.hasToken(applicationContext)) {
-            navigationView.menu.findItem(R.id.nav_personal_profile).setVisible(false)
+            navigationView.menu.findItem(R.id.nav_personal_profile).isVisible = false
 
         }
     }
@@ -83,8 +93,8 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
         toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
-        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
-        supportActionBar!!.setDisplayShowHomeEnabled(true)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDisplayShowHomeEnabled(true)
 
 
         drawerLayout = findViewById(R.id.drawer_layout)
@@ -94,7 +104,6 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         NavigationUI.setupWithNavController(navigationView, navController!!)
         navigationView.setNavigationItemSelectedListener(this)
 
-
     }
 
     override fun onBackPressed() {
@@ -103,6 +112,14 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         } else {
             super.onBackPressed()
         }
+
+
+       /* val f = supportFragmentManager.findFragmentById(R.id.container)
+        if (f is OrderProcessFragment){
+
+        }
+        // do something with f
+//            (f as CustomFragmentClass).doSomething()*/
     }
 
     override fun onSupportNavigateUp(): Boolean {

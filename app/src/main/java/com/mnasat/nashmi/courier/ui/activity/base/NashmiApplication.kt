@@ -42,14 +42,14 @@ class NashmiApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         FastSave.init(applicationContext)
-        startSocketService()
+      //  startSocketService()
 
         createNotificationChannel(CHANNEL_ID)
         createNotificationChannel(CHANNEL_CLICK)
 
         if (applicationContext == null){
             val intent = Intent(applicationContext, SocketService::class.java)
-            applicationContext.stopService(intent)
+        //    applicationContext.stopService(intent)
         }
 
 

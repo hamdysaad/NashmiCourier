@@ -36,11 +36,13 @@ import com.google.maps.internal.PolylineEncoding
 import com.google.maps.model.DirectionsRoute
 import android.os.Looper
 import android.support.v4.app.ActivityCompat
+import android.view.KeyEvent
 import androidx.navigation.Navigation
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.futuremind.recyclerviewfastscroll.Utils
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.hasLocationPermissions
 
 
@@ -89,6 +91,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
 
 
+        (activity as MainActivity).disableActionBarBackButton()
+
         val request = Request()
         request.status = "Success"
         request.message = "hello from socket"
@@ -124,8 +128,25 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
             rootView.shimmer_frame_driver_info.stopShimmerAnimation()
 
         }, 5000)
+
+
+
+
+        rootView.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                if (keyCode == KeyEvent.KEYCODE_BACK ) {
+
+                    return@OnKeyListener true
+                }
+            }
+            false
+        })
+
+
         return rootView
     }
+
+
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
@@ -137,6 +158,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
         sourceMarker.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1))
         map.addMarker(sourceMarker)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+
+        map.mapType = GoogleMap.MAP_TYPE_NORMAL
 
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()

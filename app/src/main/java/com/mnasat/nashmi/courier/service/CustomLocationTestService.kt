@@ -39,6 +39,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     private val myBinder = LocalBinder()
     private val connection: HubConnection =
             WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN) as HubConnection
+//            WebSocketHubConnectionP2("http://10.1.10.64:59327/tracking", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIrMjAxMDE2NjYzMzYzIiwianRpIjoiN2MxNzAyYzYtODVjYy00OWFkLWE4NWEtZTUzMWRhMzM0MjQ1IiwiVXNlcm5hbWUiOiIrMjAxMDE2NjYzMzYzIiwiVXNlcklkIjoiZjA0MDIyOTAtNDFhNi00OTMxLThhOWQtZjZjNDk3Y2U4MTQ5IiwiZXhwIjoxNTg1MDUzNDA5LCJpc3MiOiJodHRwOi8vc3RhZ2UubmFzaG1pLmNvLyIsImF1ZCI6Imh0dHA6Ly9zdGFnZS5uYXNobWkuY28vIn0.RrSYIektVRyMOYRV8XfpyDFhSkC2gU_hsWL0UfYbsbA") as HubConnection
 
     companion object {
 
@@ -74,9 +75,9 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     fun sendMessage(event: String, parameters: Any) {
         try {
             connection.invoke(event, parameters)
+
         } catch (e: RuntimeException) {
             onError(e)
-
         }
     }
 
@@ -116,8 +117,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
 
         private var mLocationManager: LocationManager? = null
-        private val LOCATION_INTERVAL = 10000L
-        private val LOCATION_DISTANCE = 10f
+        private val LOCATION_INTERVAL = 20000L
+        private val LOCATION_DISTANCE = 50f
 
 
         internal var timer: Timer? = null
@@ -135,6 +136,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         private lateinit var driverLocation: Location
 
 
+//        inner class LocationListener(provider: String) : android.location.LocationListener {
         inner class LocationListener(provider: String) : android.location.LocationListener {
             internal var mLastLocation: Location
 
@@ -150,19 +152,22 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
                 driverLocation = location
                 if (context != null) {
-                    if (firstLat != null && firstLong != null) {
-                        var distance = getDistance(firstLat!!, firstLong!!, location.latitude, location.longitude)
-                        if (distance > 50) {
 
-                            updateDriverLocation()
-                        }
-                    }
+                    updateDriverLocation()
 
-                    Timer().schedule(object : TimerTask() {
-                        override fun run() {
-                            updateDriverLocation()
-                        }
-                    }, 20000)
+                    /* if (firstLat != null && firstLong != null) {
+                         var distance = getDistance(firstLat!!, firstLong!!, location.latitude, location.longitude)
+                         if (distance > 50) {
+
+                             updateDriverLocation()
+                         }
+                     }
+
+                     Timer().schedule(object : TimerTask() {
+                         override fun run() {
+                             updateDriverLocation()
+                         }
+                     }, 20000)*/
 
                 }
             }
@@ -182,13 +187,15 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             }
         }
 
-        var mLocationListeners = arrayOf(LocationListener(LocationManager.GPS_PROVIDER))
+//        var mLocationListeners = arrayOf(LocationListener(LocationManager.GPS_PROVIDER))
 
 
         private var mHandler: Handler? = null
 
 
         override fun run() {
+            var mLocationListeners = arrayOf(LocationListener(LocationManager.GPS_PROVIDER))
+
             Looper.prepare()
             initializeLocationManager()
 
@@ -198,7 +205,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                     try {
 //                activity.runOnUiThread {
                         mLocationManager?.requestLocationUpdates(
-                                LocationManager.GPS_PROVIDER, LOCATION_INTERVAL, LOCATION_DISTANCE,
+                                LocationManager.GPS_PROVIDER, LOCATION_INTERVAL,LOCATION_DISTANCE,
                                 mLocationListeners[0])
 //                }
 

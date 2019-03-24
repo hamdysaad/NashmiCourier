@@ -59,15 +59,19 @@
 
             <TextView
                 android:id="@+id/tvPlaceName"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
                 android:layout_marginEnd="6dp"
+                android:maxLines="1"
+
                 android:layout_marginBottom="8dp"
+                android:text="ماكدونالدز الرياض"
                 android:textColor="@color/outer_space"
                 app:layout_constraintBottom_toBottomOf="@+id/view"
                 app:layout_constraintEnd_toStartOf="@+id/view"
-                app:layout_constraintTop_toTopOf="@+id/view"
-                android:text="ماكدونالدز الرياض" />
+                app:layout_constraintStart_toEndOf="@+id/tvPlaceDistance"
+                app:layout_constraintTop_toTopOf="@+id/view" />
 
             <TextView
                 android:id="@+id/tvPlaceDistance"
@@ -94,15 +98,18 @@
 
             <TextView
                 android:id="@+id/tvPlaceAddress"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:maxLines="1"
                 android:layout_marginEnd="6dp"
                 android:layout_marginBottom="8dp"
+                android:text="852 Haley Walks"
                 android:textColor="@color/outer_space"
                 app:layout_constraintBottom_toBottomOf="@+id/viewDimmed"
                 app:layout_constraintEnd_toStartOf="@+id/viewDimmed"
-                app:layout_constraintTop_toTopOf="@+id/viewDimmed"
-                android:text="852 Haley Walks" />
+                app:layout_constraintStart_toEndOf="@+id/tvAddressDistance"
+                app:layout_constraintTop_toTopOf="@+id/viewDimmed" />
 
 
             <TextView

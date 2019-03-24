@@ -160,6 +160,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         createLocationRequest()
 
 
+
         if (!MainActivity.isFcmSent) {
 
             var updateFcmTokenModel = FcmModel()
@@ -186,8 +187,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             val driverStatusModel = ChangeDriverStatusModel()
             driverStatusModel.isOnline = isOn
 //            if (lastLocation!!.latitude !=null) {
-                driverStatusModel.latitude = lastLocation?.latitude
-                driverStatusModel.longitude = lastLocation?.longitude
+            driverStatusModel.latitude = lastLocation?.latitude
+            driverStatusModel.longitude = lastLocation?.longitude
 //            }
             model.changeDriverStatus(driverStatusModel)
 
@@ -211,7 +212,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         model.driverMessage.observe(this, Observer {
-//            Toast.makeText(activity?.baseContext, it, Toast.LENGTH_SHORT).show()
+            //            Toast.makeText(activity?.baseContext, it, Toast.LENGTH_SHORT).show()
         })
 
 
@@ -265,29 +266,23 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             val jsonObject: JSONObject? = JSONObject(jsonString)
 
+            Log.d("PickupLocation Fragment", "" + jsonObject)
 
             val pickupLocation: JSONObject = jsonObject?.get("pickupLocation") as JSONObject
             val pickUpLong = pickupLocation.get("longitude")
             val pickUpLat = pickupLocation.get("latitude")
 
-            val dropOffLocation: JSONObject = jsonObject?.get("dropOffLocation") as JSONObject
+            val dropOffLocation: JSONObject = jsonObject.get("dropOffLocation") as JSONObject
             val dropOffLat = dropOffLocation.get("latitude")
             val dropOffLong = dropOffLocation.get("longitude")
 
 
-            val buyerInfo: JSONObject = jsonObject?.get("buyerInfo") as JSONObject
+            val buyerInfo: JSONObject = jsonObject.get("buyerInfo") as JSONObject
 
             tvClientName.text = buyerInfo.get("fullName").toString()
             tvRating.text = buyerInfo.get("rate").toString()
             orderId = buyerInfo.get("id").toString()
 
-            /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
-             tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
-             tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
-             */
-
-            pickupItemLocation = LatLng(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble())
-            dropOffItemLocation = LatLng(dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
             val clientProfilePic = buyerInfo.get("profilePictureUrl").toString()
             if (clientProfilePic.isNotEmpty()) {
                 Picasso
@@ -298,19 +293,26 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                         .into(civClientImage)
             }
 
+            val pickupGeoLocation = jsonObject.get("pickupGeoLocation")
+            val dropOffGeoLocation = jsonObject.get("dropOffGeoLocation")
+
+            tvPlaceName.text = pickupGeoLocation.toString()
+            tvPlaceAddress.text = dropOffGeoLocation.toString()
+
+
+            /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
+             tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
+             tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
+             */
+
+            pickupItemLocation = LatLng(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble())
+            dropOffItemLocation = LatLng(dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
+
+
             if (map != null) {
                 Handler().postDelayed({
                     getDirections(pickupItemLocation!!, dropOffItemLocation!!)
-                    /*  if (lastLocation != null)
 
-                          drawPolyline(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble()
-                                  , dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble()
-                                  , lastLocation!!.latitude, lastLocation!!.longitude)
-                      else
-                          drawPolyline(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble()
-                                  , dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble()
-                                  , 0.0, 0.0)*/
-//                    calculateDirections(pickupItemLocation!!, dropOffItemLocation!!)
                 }, 3000)
 
             } else {
@@ -349,6 +351,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     override fun onResume() {
         super.onResume()
+        (activity as MainActivity).enableActionBarBackButton()
+
         if (!locationUpdateState) {
             startLocationUpdates()
         }
@@ -568,7 +572,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                             var directionPositionList: ArrayList<LatLng> = leg.directionPoint
                             var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
                             map!!.addPolyline(polylineOptions)
-
 
 
                         } else {

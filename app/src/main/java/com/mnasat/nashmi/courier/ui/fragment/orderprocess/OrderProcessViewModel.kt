@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
+import com.mnasat.nashmi.courier.service.CustomLocationTestService
 import com.mnasat.nashmi.courier.service.Request
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 
@@ -11,7 +12,7 @@ import org.json.JSONObject
 
 class OrderProcessViewModel : ViewModel() {
 
-    val mSocketService = NashmiApplication.socketService
+    val mSocketService = CustomLocationTestService.instance
     val socketResponse = MutableLiveData<JSONObject>()
 
     fun sendMessage(event: String, request: Request) {
