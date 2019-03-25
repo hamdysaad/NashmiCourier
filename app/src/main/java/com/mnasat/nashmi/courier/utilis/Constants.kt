@@ -53,6 +53,8 @@ const val USER_PHONE_NUMBER = "user_phone_number"
 
 var APP_LANGUAGE: String = "app_lang"
 var IS_FCM_TOKEN_SENT: String = "is_fcm_token_sent"
+var ORDER_ID: String = "order_id"
+var LOCATION: String = "location"
 
 
 

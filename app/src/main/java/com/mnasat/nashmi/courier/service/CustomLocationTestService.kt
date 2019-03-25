@@ -75,6 +75,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     fun sendMessage(event: String, parameters: Any) {
         try {
             connection.invoke(event, parameters)
+            Log.d("CustomLocationService",""+event)
 
         } catch (e: RuntimeException) {
             onError(e)

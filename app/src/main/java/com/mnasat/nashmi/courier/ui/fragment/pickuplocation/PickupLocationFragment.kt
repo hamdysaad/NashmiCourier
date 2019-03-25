@@ -217,16 +217,19 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
 
         btnAccept.setOnClickListener {
-            val args = Bundle()
+            /*val args = Bundle()
             if (name != null) {
                 val data: String = name!!
                 args.putString(ORDER_DETAILS, data)
                 Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
-            } else {
-                sendDriverLocationModel.orderId = orderId
-                CustomLocationTestService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
-                Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment)
-            }
+            } else {*/
+            sendDriverLocationModel.orderId = orderId
+            CustomLocationTestService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
+            val args = Bundle()
+            args.putString(ORDER_ID,orderId)
+            args.putString(LOCATION,jsonString)
+            Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment,args)
+//            }
         }
 
         btnReject.setOnClickListener {
@@ -281,7 +284,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             tvClientName.text = buyerInfo.get("fullName").toString()
             tvRating.text = buyerInfo.get("rate").toString()
-            orderId = buyerInfo.get("id").toString()
+//            orderId = buyerInfo.get("id").toString()
+            orderId = jsonObject.get("id").toString()
 
             val clientProfilePic = buyerInfo.get("profilePictureUrl").toString()
             if (clientProfilePic.isNotEmpty()) {

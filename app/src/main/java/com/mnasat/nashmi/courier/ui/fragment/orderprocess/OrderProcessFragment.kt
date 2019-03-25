@@ -38,11 +38,18 @@ import android.os.Looper
 import android.support.v4.app.ActivityCompat
 import android.view.KeyEvent
 import androidx.navigation.Navigation
+import com.akexorcist.googledirection.DirectionCallback
+import com.akexorcist.googledirection.GoogleDirection
+import com.akexorcist.googledirection.constant.AvoidType
+import com.akexorcist.googledirection.model.Direction
+import com.akexorcist.googledirection.model.Leg
+import com.akexorcist.googledirection.util.DirectionConverter
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.futuremind.recyclerviewfastscroll.Utils
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.NOTIFICATION_DATA
 import com.mnasat.nashmi.courier.utilis.hasLocationPermissions
 
 
@@ -77,34 +84,37 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
     lateinit var easyWayLocation: EasyWayLocation
     private var lati: Double? = null
     private var longi: Double? = null
+    var jsonString: String? = null
+    var orderId: String? = null
+
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        val rootView = inflater.inflate(R.layout.fragment_order_process, container, false)
+        val rootView = inflater.inflate(R.layout.fragment_order_process,null)
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
 
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
 
-        model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
+//        model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
 
 
         (activity as MainActivity).disableActionBarBackButton()
 
-        val request = Request()
+       /* val request = Request()
         request.status = "Success"
         request.message = "hello from socket"
         model.sendMessage("SendMessage", request)
-        model.subscribeMessage("ReceiveMessage")
+        model.subscribeMessage("ReceiveMessage")*/
 
 
         //observe result
-        model.socketResponse.observe(this, Observer {
+       /* model.socketResponse.observe(this, Observer {
             val displayMessage = it!!.get("status").toString() + it.get("message").toString()
             // doToast(this!!.context!!, displayMessage)
-        })
+        })*/
 
 
         //order number
@@ -132,6 +142,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
 
 
 
+        rootView.isFocusableInTouchMode = true
+        rootView.requestFocus()
         rootView.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
             if (event.action == KeyEvent.ACTION_DOWN) {
                 if (keyCode == KeyEvent.KEYCODE_BACK ) {
@@ -151,6 +163,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
 
+        jsonString = arguments?.getString(NOTIFICATION_DATA)
+
         //add marker
         val latLng = LatLng(29.9, 31.2)
         val sourceMarker = MarkerOptions().position(latLng!!)
@@ -163,6 +177,16 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
 
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
+        }
+
+
+
+        if (map != null) {
+            Handler().postDelayed({
+             //   getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+
+            }, 3000)
+
         }
     }
 
@@ -182,6 +206,47 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
         easyWayLocation.endUpdates()
         super.onPause()
     }
+
+
+
+
+    private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
+        GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
+                .from(pickupLocation)
+                .to(dropOffLocation)
+                .avoid(AvoidType.FERRIES)
+                .avoid(AvoidType.HIGHWAYS)
+                .execute(object : DirectionCallback {
+
+                    override fun onDirectionSuccess(direction: Direction, rawBody: String) {
+                        if (direction.isOK) {
+                            // Do something
+                            Log.d("PickupLocation fragment", "Direction success")
+
+                            var leg: Leg = direction.routeList[0].legList[0]
+                            var directionPositionList: ArrayList<LatLng> = leg.directionPoint
+                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
+                            map!!.addPolyline(polylineOptions)
+
+
+                        } else {
+                            // Do something
+                            Log.d("PickupLocation fragment", "" + direction.errorMessage)
+
+                        }
+                    }
+
+                    override fun onDirectionFailure(t: Throwable) {
+                        // Do something
+                        Log.d("PickupLocation fragment", "" + t.localizedMessage)
+
+                    }
+
+                })
+    }
+
+
+
 
     //marker will be changed to current location lat and long
     private fun calculateDirections(marker: Marker) {
