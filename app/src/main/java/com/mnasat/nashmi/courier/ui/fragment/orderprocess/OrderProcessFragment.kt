@@ -6,6 +6,7 @@ import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.support.v4.app.Fragment
@@ -49,8 +50,13 @@ import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.futuremind.recyclerviewfastscroll.Utils
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.LOCATION
 import com.mnasat.nashmi.courier.utilis.NOTIFICATION_DATA
 import com.mnasat.nashmi.courier.utilis.hasLocationPermissions
+import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.activity_pick_up_location.*
+import kotlinx.android.synthetic.main.driver_new_order_cell.*
+import org.json.JSONObject
 
 
 class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
@@ -64,16 +70,21 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
             ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
         } else {
             easyWayLocation.beginUpdates()
-            lati = easyWayLocation.latitude
-            longi = easyWayLocation.longitude
+            oldLocationLat = easyWayLocation.latitude
+            oldLocationLong = easyWayLocation.longitude
 
         }
 
     }
 
     override fun onPositionChanged() {
-        lati = easyWayLocation.latitude
-        longi = easyWayLocation.longitude
+        newLocationLat = easyWayLocation.latitude
+        newLocationLong = easyWayLocation.longitude
+
+        drawPolyline(oldLocationLat!!,oldLocationLong!!,newLocationLat!!,newLocationLong!!)
+
+        oldLocationLat = easyWayLocation.latitude
+        oldLocationLong = easyWayLocation.longitude
 
     }
 
@@ -87,11 +98,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
     var jsonString: String? = null
     var orderId: String? = null
 
-
+   var oldLocationLat: Double? = null
+   var oldLocationLong: Double? = null
+   var newLocationLat: Double? = null
+   var newLocationLong: Double? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        val rootView = inflater.inflate(R.layout.fragment_order_process,null)
+        val rootView = inflater.inflate(R.layout.fragment_order_process, null)
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
 
@@ -103,18 +117,18 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
 
         (activity as MainActivity).disableActionBarBackButton()
 
-       /* val request = Request()
-        request.status = "Success"
-        request.message = "hello from socket"
-        model.sendMessage("SendMessage", request)
-        model.subscribeMessage("ReceiveMessage")*/
+        /* val request = Request()
+         request.status = "Success"
+         request.message = "hello from socket"
+         model.sendMessage("SendMessage", request)
+         model.subscribeMessage("ReceiveMessage")*/
 
 
         //observe result
-       /* model.socketResponse.observe(this, Observer {
-            val displayMessage = it!!.get("status").toString() + it.get("message").toString()
-            // doToast(this!!.context!!, displayMessage)
-        })*/
+        /* model.socketResponse.observe(this, Observer {
+             val displayMessage = it!!.get("status").toString() + it.get("message").toString()
+             // doToast(this!!.context!!, displayMessage)
+         })*/
 
 
         //order number
@@ -146,7 +160,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
         rootView.requestFocus()
         rootView.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
             if (event.action == KeyEvent.ACTION_DOWN) {
-                if (keyCode == KeyEvent.KEYCODE_BACK ) {
+                if (keyCode == KeyEvent.KEYCODE_BACK) {
 
                     return@OnKeyListener true
                 }
@@ -159,15 +173,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
     }
 
 
-
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
 
-        jsonString = arguments?.getString(NOTIFICATION_DATA)
+        jsonString = arguments?.getString(LOCATION)
 
         //add marker
-        val latLng = LatLng(29.9, 31.2)
-        val sourceMarker = MarkerOptions().position(latLng!!)
+        val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
+        val sourceMarker = MarkerOptions().position(latLng)
         sourceMarker.title("driver")
         sourceMarker.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1))
         map.addMarker(sourceMarker)
@@ -175,19 +188,46 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
 
         map.mapType = GoogleMap.MAP_TYPE_NORMAL
 
+        oldLocationLat = easyWayLocation.latitude
+        oldLocationLong = easyWayLocation.longitude
+
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
 
 
+        if (jsonString != null) {
 
-        if (map != null) {
+            val jsonObject: JSONObject? = JSONObject(jsonString)
+
+            Log.d("PickupLocation Fragment", "" + jsonObject)
+
+            val pickupLocation: JSONObject = jsonObject?.get("pickupLocation") as JSONObject
+            val pickUpLong = pickupLocation.get("longitude")
+            val pickUpLat = pickupLocation.get("latitude")
+
+            val dropOffLocation: JSONObject = jsonObject.get("dropOffLocation") as JSONObject
+            val dropOffLat = dropOffLocation.get("latitude")
+            val dropOffLong = dropOffLocation.get("longitude")
+
+
+            orderId = jsonObject.get("id").toString()
+
+
+            var pickupItemLocation = LatLng(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble())
+            var dropOffItemLocation = LatLng(dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
+
+
+
             Handler().postDelayed({
-             //   getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+                getDirections(pickupItemLocation, dropOffItemLocation)
 
             }, 3000)
 
+
         }
+
+
     }
 
     override fun onResume() {
@@ -201,13 +241,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
 
     }
 
-     override fun onPause() {
+    override fun onPause() {
         // stop location updates (saves battery)
         easyWayLocation.endUpdates()
         super.onPause()
     }
-
-
 
 
     private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
@@ -225,6 +263,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
 
                             var leg: Leg = direction.routeList[0].legList[0]
                             var directionPositionList: ArrayList<LatLng> = leg.directionPoint
+                            for (i in 0 until directionPositionList.size){
+                                Log.d("Order process LatLng",""+i)
+                            }
                             var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
                             map!!.addPolyline(polylineOptions)
 
@@ -246,71 +287,20 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
     }
 
 
+    private fun drawPolyline(oldLocationLat: Double, oldLocationLong: Double, newLocationLat: Double, newLocationLong: Double) {
 
 
-    //marker will be changed to current location lat and long
-    private fun calculateDirections(marker: Marker) {
-        Log.d(TAG, "calculateDirections: calculating directions.")
+        var x = LatLng(oldLocationLat, oldLocationLong)
+        var y = LatLng(newLocationLat, newLocationLong)
 
-        val destination = com.google.maps.model.LatLng(
-                marker.position.latitude,
-                marker.position.longitude
+        map.addPolyline(PolylineOptions()
+                .add(x)
+                .add(y)
+                .width(9f)
+                .color(Color.GRAY)
         )
-        val directions = DirectionsApiRequest(mGeoApiContext)
-
-        directions.alternatives(false) //if true it will get all possible routes false gets the most efficient one
-        directions.origin(
-                com.google.maps.model.LatLng(
-                        31.2548,
-                        29.3254
-                )
-        )
-        Log.d(TAG, "calculateDirections: destination: " + destination.toString())
-        directions.destination(destination).setCallback(object : PendingResult.Callback<DirectionsResult> {
-            override fun onResult(result: DirectionsResult) {
-                addPolylinesToMap(result)
-                Log.d(TAG, "calculateDirections: routes: " + result.routes[0].toString())
-                Log.d(TAG, "calculateDirections: duration: " + result.routes[0].legs[0].duration)
-                Log.d(TAG, "calculateDirections: distance: " + result.routes[0].legs[0].distance)
-                Log.d(TAG, "calculateDirections: geocodedWayPoints: " + result.geocodedWaypoints[0].toString())
-            }
-
-            override fun onFailure(e: Throwable) {
-                Log.e(TAG, "calculateDirections: Failed to get directions: " + e.message)
-
-            }
-        })
-    }
 
 
-    private fun addPolylinesToMap(result: DirectionsResult) {
-        Handler(Looper.getMainLooper()).post {
-            //because it gets different context
-            Log.d(TAG, "run: result routes: " + result.routes.size)
-
-            for (route in result.routes) {
-                Log.d(TAG, "run: leg: " + route.legs[0].toString())
-                val decodedPath = PolylineEncoding.decode(route.overviewPolyline.encodedPath)
-
-                val newDecodedPath: ArrayList<LatLng> = ArrayList()
-
-                // This loops through all the LatLng coordinates of ONE polyline.
-                for (latLng in decodedPath) {
-
-                    Log.d(TAG, "run: latlng: " + latLng.toString());
-
-                    newDecodedPath.add(LatLng(
-                            latLng.lat,
-                            latLng.lng
-                    ))
-                }
-                val polyline = map.addPolyline(PolylineOptions().addAll(newDecodedPath))
-                polyline.color = ContextCompat.getColor(activity!!, R.color.yellow_orange)
-//                polyline.isClickable = true
-//                newDecodedPath.remove()
-
-            }
-        }
     }
 
 
