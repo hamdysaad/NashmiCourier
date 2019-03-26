@@ -207,6 +207,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             } else {
                 MainActivity.isUpdateLocationOn = false
                 val intent = Intent(activity, CustomLocationTestService::class.java)
+//                CustomLocationTestService.connection.disconnect()
                 activity!!.stopService(intent)
             }
         }
@@ -234,6 +235,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         btnReject.setOnClickListener {
             if (activity != null) {
+                sendDriverLocationModel.orderId = orderId
+                CustomLocationTestService.instance?.sendMessage("DeclineOrder", sendDriverLocationModel)
                 val intent = Intent(activity, MainActivity::class.java)
                 activity!!.finish()
                 activity!!.startActivity(intent)

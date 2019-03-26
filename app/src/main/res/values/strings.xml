@@ -147,17 +147,19 @@
     <string name="delivery_cost_35">Delivery cost 35 SAR</string>
     <string name="azez_mohamed">Azez Mohamed</string>
     <string name="_4_9">4.9</string>
+    <string name="done">DONE</string>
 
     <string name="on_way_to_client">On way to client</string>
     <string name="aziz_mohamed">Aziz Mohamed</string>
     <string name="_23_sar">23 SAR</string>
     <string name="change_status">Change the status of the way to the customer</string>
     <string name="wrong">Something went wrong</string>
+    <string name="cancel_order">Cancel order</string>
+    <string name="processed">Processed</string>
 
 
     <string-array name="arr_order_steps">
-        <item>submited</item>
-        <item>Finding driver</item>
+        <item>Order Accepted</item>
         <item>Picking up the order</item>
         <item>On the way</item>
         <item>Completing delivery</item>

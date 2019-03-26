@@ -37,7 +37,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
 
     private val myBinder = LocalBinder()
-    private val connection: HubConnection =
+    val connection: HubConnection =
             WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN) as HubConnection
 //            WebSocketHubConnectionP2("http://10.1.10.64:59327/tracking", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIrMjAxMDE2NjYzMzYzIiwianRpIjoiN2MxNzAyYzYtODVjYy00OWFkLWE4NWEtZTUzMWRhMzM0MjQ1IiwiVXNlcm5hbWUiOiIrMjAxMDE2NjYzMzYzIiwiVXNlcklkIjoiZjA0MDIyOTAtNDFhNi00OTMxLThhOWQtZjZjNDk3Y2U4MTQ5IiwiZXhwIjoxNTg1MDUzNDA5LCJpc3MiOiJodHRwOi8vc3RhZ2UubmFzaG1pLmNvLyIsImF1ZCI6Imh0dHA6Ly9zdGFnZS5uYXNobWkuY28vIn0.RrSYIektVRyMOYRV8XfpyDFhSkC2gU_hsWL0UfYbsbA") as HubConnection
 

@@ -49,17 +49,47 @@ import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.futuremind.recyclerviewfastscroll.Utils
+import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.utilis.LOCATION
 import com.mnasat.nashmi.courier.utilis.NOTIFICATION_DATA
 import com.mnasat.nashmi.courier.utilis.hasLocationPermissions
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
+import kotlinx.android.synthetic.main.fragment_order_process.*
 import org.json.JSONObject
 
 
-class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
+class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener {
+    override fun changeStatus(id: Int) {
+
+        if (id == 1) {
+
+            Log.d("OrderProcessFragment", "" + step)
+
+            if (step == 2) {
+                updateOrderStatusModel.status = 4
+                step_view_order_process.go(step, true)
+                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[1].toString()
+            }else if (step == 3){
+                updateOrderStatusModel.status = 5
+                step_view_order_process.go(step, true)
+                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[2].toString()
+            }
+            else if (step == 4) {
+                updateOrderStatusModel.status = 6
+                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[3].toString()
+                step_view_order_process.done(true)
+            }
+
+            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+
+        }
+
+    }
+
     override fun locationCancelled() {
 
     }
@@ -81,7 +111,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
         newLocationLat = easyWayLocation.latitude
         newLocationLong = easyWayLocation.longitude
 
-        drawPolyline(oldLocationLat!!,oldLocationLong!!,newLocationLat!!,newLocationLong!!)
+
+        drawPolyline(oldLocationLat!!, oldLocationLong!!, newLocationLat!!, newLocationLong!!)
 
         oldLocationLat = easyWayLocation.latitude
         oldLocationLong = easyWayLocation.longitude
@@ -97,51 +128,41 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
     private var longi: Double? = null
     var jsonString: String? = null
     var orderId: String? = null
+    var step = 1
 
-   var oldLocationLat: Double? = null
-   var oldLocationLong: Double? = null
-   var newLocationLat: Double? = null
-   var newLocationLong: Double? = null
+    var oldLocationLat: Double? = null
+    var oldLocationLong: Double? = null
+    var newLocationLat: Double? = null
+    var newLocationLong: Double? = null
+    var clientPhoneNumber: String? = null
+    var updateOrderStatusModel = UpdateOrderStatusModel()
+
+    var pickupLocation: JSONObject? = null
+    var dropOffLocation: JSONObject? = null
+
+    var pickupItemLocation: LatLng? = null
+    var dropOffItemLocation: LatLng? = null
+
+
+    var directionPositionListClone: ArrayList<LatLng>? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val rootView = inflater.inflate(R.layout.fragment_order_process, null)
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
+        (activity as MainActivity).disableActionBarBackButton()
+
+        jsonString = arguments!!.getString(LOCATION)
 
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
 
-//        model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
-
-
-        (activity as MainActivity).disableActionBarBackButton()
-
-        /* val request = Request()
-         request.status = "Success"
-         request.message = "hello from socket"
-         model.sendMessage("SendMessage", request)
-         model.subscribeMessage("ReceiveMessage")*/
-
-
-        //observe result
-        /* model.socketResponse.observe(this, Observer {
-             val displayMessage = it!!.get("status").toString() + it.get("message").toString()
-             // doToast(this!!.context!!, displayMessage)
-         })*/
-
-
-        //order number
-        val orderNumber = rootView.tv_order_number_order_process.text.toString() + " 5436689 "
-        rootView.tv_order_number_order_process.text = orderNumber
+        model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
 
 
         rootView.ib_chat_driver_order_process.setOnClickListener {
             Navigation.findNavController(rootView).navigate(R.id.action_orderProcessFragment_to_chatFragment)
-        }
-
-        rootView.ib_call_driver_order_process.setOnClickListener {
-            makeCall(this!!.activity!!, "01117178454")
         }
 
 
@@ -172,11 +193,77 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
         return rootView
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        btnChangeStatus.setOnClickListener {
+            var changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
+            changeDriverStatusCustomDialog.showDialog(activity!!, this)
+
+        }
+
+
+        model.step.observe(this, Observer {
+            this.step = it!!
+        })
+
+        step_view_order_process.go(1, true)
+
+        var clientName: String? = null
+        if (jsonString != null) {
+
+            val jsonObject: JSONObject? = JSONObject(jsonString)
+
+            Log.d("PickupLocation Fragment", "" + jsonString)
+
+            val buyerInfo: JSONObject = jsonObject!!.get("buyerInfo") as JSONObject
+            val clientProfilePic = buyerInfo.get("profilePictureUrl").toString()
+            if (clientProfilePic.isNotEmpty()) {
+                Picasso
+                        .with(activity)
+                        .load(clientProfilePic)
+                        .resize(100, 100)
+                        .centerCrop()
+                        .into(iv_search_driver_loading)
+            }
+
+            clientName = buyerInfo.get("fullName").toString()
+            clientPhoneNumber = buyerInfo.get("phoneNumber").toString()
+
+            pickupLocation = jsonObject.get("pickupLocation") as JSONObject
+            val pickUpLong = pickupLocation?.get("longitude")
+            val pickUpLat = pickupLocation?.get("latitude")
+
+            dropOffLocation = jsonObject.get("dropOffLocation") as JSONObject
+            val dropOffLat = dropOffLocation?.get("latitude")
+            val dropOffLong = dropOffLocation?.get("longitude")
+
+
+            orderId = jsonObject.get("id").toString()
+
+            updateOrderStatusModel.orderId = orderId
+
+            pickupItemLocation = LatLng(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble())
+            dropOffItemLocation = LatLng(dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
+
+        }
+
+
+        //order number
+        val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
+        tv_order_number_order_process.text = orderNumber
+        tv_driver_name_process_order.text = clientName
+
+
+        ib_call_driver_order_process.setOnClickListener {
+            if (clientPhoneNumber != null)
+                makeCall(this.activity!!, "" + clientPhoneNumber)
+        }
+    }
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
 
-        jsonString = arguments?.getString(LOCATION)
 
         //add marker
         val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
@@ -196,36 +283,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
         }
 
 
-        if (jsonString != null) {
+        Handler().postDelayed({
+            getDirections(pickupItemLocation!!, dropOffItemLocation!!)
 
-            val jsonObject: JSONObject? = JSONObject(jsonString)
-
-            Log.d("PickupLocation Fragment", "" + jsonObject)
-
-            val pickupLocation: JSONObject = jsonObject?.get("pickupLocation") as JSONObject
-            val pickUpLong = pickupLocation.get("longitude")
-            val pickUpLat = pickupLocation.get("latitude")
-
-            val dropOffLocation: JSONObject = jsonObject.get("dropOffLocation") as JSONObject
-            val dropOffLat = dropOffLocation.get("latitude")
-            val dropOffLong = dropOffLocation.get("longitude")
-
-
-            orderId = jsonObject.get("id").toString()
-
-
-            var pickupItemLocation = LatLng(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble())
-            var dropOffItemLocation = LatLng(dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
-
-
-
-            Handler().postDelayed({
-                getDirections(pickupItemLocation, dropOffItemLocation)
-
-            }, 3000)
-
-
-        }
+        }, 3000)
 
 
     }
@@ -263,8 +324,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener {
 
                             var leg: Leg = direction.routeList[0].legList[0]
                             var directionPositionList: ArrayList<LatLng> = leg.directionPoint
-                            for (i in 0 until directionPositionList.size){
-                                Log.d("Order process LatLng",""+i)
+                            directionPositionListClone = directionPositionList
+                            for (i in 0 until directionPositionList.size) {
+                                Log.d("Order process LatLng", "" + leg.directionPoint)
                             }
                             var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
                             map!!.addPolyline(polylineOptions)

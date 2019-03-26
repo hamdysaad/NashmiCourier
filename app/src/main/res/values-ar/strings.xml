@@ -8,6 +8,7 @@
     <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Settings</string>
 
+    <string name="done">تم</string>
 
     <string name="langauge_code">ar</string>
     <string name="change_langauge">العربية</string>
@@ -137,10 +138,11 @@
     <string name="_23_sar">23 ريال</string>
     <string name="change_status">تغيير الحالة لـ بالطريق للعميل</string>
     <string name="wrong">Something went wrong</string>
+    <string name="cancel_order">الغاء الطلب</string>
+    <string name="processed">تغيير الحالة</string>
 
     <string-array name="arr_order_steps">
-        <item>submited</item>
-        <item>Finding driver</item>
+        <item>Order Accepted</item>
         <item>Picking up the order</item>
         <item>On the way</item>
         <item>Completing delivery</item>
