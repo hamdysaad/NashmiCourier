@@ -63,23 +63,28 @@ import org.json.JSONObject
 
 
 class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener {
+
     override fun changeStatus(id: Int) {
 
         if (id == 1) {
 
-            Log.d("OrderProcessFragment", "" + step)
+            Log.d("OrderProcessFragment", "step " + step)
 
+            step++
             if (step == 2) {
                 updateOrderStatusModel.status = 4
-                step_view_order_process.go(step, true)
+                Log.d("OrderProcessFragment","Status "+updateOrderStatusModel.status)
+                step_view_order_process.go(2, true)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[1].toString()
             }else if (step == 3){
                 updateOrderStatusModel.status = 5
-                step_view_order_process.go(step, true)
+                step_view_order_process.go(3, true)
+                Log.d("OrderProcessFragment","Status "+updateOrderStatusModel.status)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[2].toString()
             }
             else if (step == 4) {
                 updateOrderStatusModel.status = 6
+                Log.d("OrderProcessFragment","Status "+updateOrderStatusModel.status)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[3].toString()
                 step_view_order_process.done(true)
             }
@@ -203,9 +208,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
 
 
-        model.step.observe(this, Observer {
+      /*  model.step.observe(this, Observer {
             this.step = it!!
-        })
+        })*/
 
         step_view_order_process.go(1, true)
 

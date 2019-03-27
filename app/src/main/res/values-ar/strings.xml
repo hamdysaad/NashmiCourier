@@ -140,6 +140,7 @@
     <string name="wrong">Something went wrong</string>
     <string name="cancel_order">الغاء الطلب</string>
     <string name="processed">تغيير الحالة</string>
+    <string name="order_accepted">Order Accepted</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

@@ -156,6 +156,7 @@
     <string name="wrong">Something went wrong</string>
     <string name="cancel_order">Cancel order</string>
     <string name="processed">Processed</string>
+    <string name="order_accepted">Order Accepted</string>
 
 
     <string-array name="arr_order_steps">

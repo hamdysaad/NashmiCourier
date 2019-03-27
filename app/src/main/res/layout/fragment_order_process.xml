@@ -40,7 +40,7 @@
             android:id="@+id/tv_on_way_to_client"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/on_way_to_client"
+            android:text="@string/order_accepted"
             android:textSize="15dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
