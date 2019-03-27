@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 
 import android.Manifest
+import android.animation.ValueAnimator
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
@@ -18,26 +19,20 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.Marker
-import com.google.android.gms.maps.model.MarkerOptions
 import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.service.Request
-import com.mnasat.nashmi.courier.utilis.makeCall
 import kotlinx.android.synthetic.main.fragment_order_process.view.*
 import com.google.maps.model.DirectionsResult
 import com.google.maps.DirectionsApiRequest
 import com.google.maps.PendingResult
 import android.support.v4.content.ContextCompat
-import com.google.android.gms.maps.model.PolylineOptions
-import com.google.android.gms.maps.model.Polyline
 import com.google.maps.internal.PolylineEncoding
 import com.google.maps.model.DirectionsRoute
 import android.os.Looper
 import android.support.v4.app.ActivityCompat
 import android.view.KeyEvent
+import android.view.animation.LinearInterpolator
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
@@ -49,12 +44,11 @@ import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.futuremind.recyclerviewfastscroll.Utils
+import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
-import com.mnasat.nashmi.courier.utilis.LOCATION
-import com.mnasat.nashmi.courier.utilis.NOTIFICATION_DATA
-import com.mnasat.nashmi.courier.utilis.hasLocationPermissions
+import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
@@ -68,23 +62,15 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
         if (id == 1) {
 
-            Log.d("OrderProcessFragment", "step " + step)
-
-            step++
-            if (step == 2) {
-                updateOrderStatusModel.status = 4
-                Log.d("OrderProcessFragment","Status "+updateOrderStatusModel.status)
-                step_view_order_process.go(2, true)
-                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[1].toString()
-            }else if (step == 3){
+            Log.d(TAG, "step " + step)
+            if (step == 3) {
                 updateOrderStatusModel.status = 5
                 step_view_order_process.go(3, true)
-                Log.d("OrderProcessFragment","Status "+updateOrderStatusModel.status)
+                Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[2].toString()
-            }
-            else if (step == 4) {
+            } else if (step == 4) {
                 updateOrderStatusModel.status = 6
-                Log.d("OrderProcessFragment","Status "+updateOrderStatusModel.status)
+                Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[3].toString()
                 step_view_order_process.done(true)
             }
@@ -116,6 +102,28 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         newLocationLat = easyWayLocation.latitude
         newLocationLong = easyWayLocation.longitude
 
+        mapMarker?.remove()
+
+
+       /* val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
+        valueAnimator.duration = 3000
+        valueAnimator.interpolator = LinearInterpolator()
+        valueAnimator.addUpdateListener {
+
+            mapMarker = map.addMarker(MarkerOptions()
+                    .position(LatLng(newLocationLat!!, newLocationLong!!))
+                    .anchor(0.5f, 0.5f)
+                    .rotation(getBearing(
+                            LatLng(oldLocationLat!!, oldLocationLong!!),
+                            LatLng(newLocationLat!!, newLocationLong!!))
+                    )
+            )
+            map.animateCamera(CameraUpdateFactory
+                    .newCameraPosition(CameraPosition.Builder().target(LatLng(newLocationLat!!, newLocationLong!!)
+                    ).zoom(15.5f).build()))
+        }*/
+
+        mapMarker = map.addMarker(MarkerOptions().position(LatLng(newLocationLat!!, newLocationLong!!)).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1)))
 
         drawPolyline(oldLocationLat!!, oldLocationLong!!, newLocationLat!!, newLocationLong!!)
 
@@ -147,6 +155,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
     var pickupItemLocation: LatLng? = null
     var dropOffItemLocation: LatLng? = null
+    var mapMarker: Marker? = null
 
 
     var directionPositionListClone: ArrayList<LatLng>? = null
@@ -208,9 +217,17 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
 
 
-      /*  model.step.observe(this, Observer {
+        model.step.observe(this, Observer {
             this.step = it!!
-        })*/
+
+            if (step == 2) {
+                updateOrderStatusModel.status = 4
+                Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                step_view_order_process.go(2, true)
+                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[1].toString()
+                model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+            }
+        })
 
         step_view_order_process.go(1, true)
 
@@ -219,7 +236,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
             val jsonObject: JSONObject? = JSONObject(jsonString)
 
-            Log.d("PickupLocation Fragment", "" + jsonString)
+            Log.d(TAG, "" + jsonString)
 
             val buyerInfo: JSONObject = jsonObject!!.get("buyerInfo") as JSONObject
             val clientProfilePic = buyerInfo.get("profilePictureUrl").toString()
@@ -275,7 +292,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         val sourceMarker = MarkerOptions().position(latLng)
         sourceMarker.title("driver")
         sourceMarker.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1))
-        map.addMarker(sourceMarker)
+        mapMarker = map.addMarker(sourceMarker)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
         map.mapType = GoogleMap.MAP_TYPE_NORMAL
@@ -325,13 +342,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                     override fun onDirectionSuccess(direction: Direction, rawBody: String) {
                         if (direction.isOK) {
                             // Do something
-                            Log.d("PickupLocation fragment", "Direction success")
+                            Log.d(TAG, "Direction success")
 
                             var leg: Leg = direction.routeList[0].legList[0]
                             var directionPositionList: ArrayList<LatLng> = leg.directionPoint
                             directionPositionListClone = directionPositionList
                             for (i in 0 until directionPositionList.size) {
-                                Log.d("Order process LatLng", "" + leg.directionPoint)
+                                Log.d(TAG, "" + leg.directionPoint)
                             }
                             var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
                             map!!.addPolyline(polylineOptions)
@@ -339,14 +356,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
                         } else {
                             // Do something
-                            Log.d("PickupLocation fragment", "" + direction.errorMessage)
+                            Log.d(TAG, "" + direction.errorMessage)
 
                         }
                     }
 
                     override fun onDirectionFailure(t: Throwable) {
                         // Do something
-                        Log.d("PickupLocation fragment", "" + t.localizedMessage)
+                        Log.d(TAG, "" + t.localizedMessage)
 
                     }
 

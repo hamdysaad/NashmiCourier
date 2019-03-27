@@ -34,7 +34,7 @@ class CompleteProfileViewModel : ViewModel() {
 
 
         //call Retrofit
-        val call: Call<CompleteProfileResponse> = ApiManager().networkInterface.completeProfile(req/*,"Bearer "+ user.token*/)
+        val call: Call<CompleteProfileResponse> = ApiManager().networkInterface.completeProfile(req,"Bearer "+ user.token)
         call.enqueue(object : Callback<CompleteProfileResponse> {
             override fun onFailure(call: Call<CompleteProfileResponse>, t: Throwable) {
                 t.printStackTrace()
@@ -52,7 +52,7 @@ class CompleteProfileViewModel : ViewModel() {
 
                 //parse response
                 val baseResponse: CompleteProfileResponse = response.body()!!
-                FastSave.getInstance().saveString(USER_ACCESS_TOKEN,baseResponse.response!!.accessToken)
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN,baseResponse.response?.accessToken)
                 state.value = baseResponse.status
                 message.value = baseResponse.message
 

@@ -18,7 +18,7 @@ class OrderProcessViewModel : ViewModel() {
     @SuppressLint("StaticFieldLeak")
     val mSocketService = CustomLocationTestService.instance
     var step = MutableLiveData<Int>()
-    var counter = 2
+    var counter = 1
 
     fun sendMessage(event: String, updateOrderStatusModel: UpdateOrderStatusModel) {
         if (counter <= 4) {

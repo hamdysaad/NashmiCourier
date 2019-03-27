@@ -54,6 +54,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             override fun onServiceConnected(name: ComponentName, service: IBinder) {
                 instance = (service as CustomLocationTestService.LocalBinder).service
             }
+
             override fun onServiceDisconnected(name: ComponentName) {
                 instance = null
             }
@@ -75,7 +76,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     fun sendMessage(event: String, parameters: Any) {
         try {
             connection.invoke(event, parameters)
-            Log.d("CustomLocationService",""+event)
+            Log.d("CustomLocationService", "" + event)
 
         } catch (e: RuntimeException) {
             onError(e)
@@ -137,7 +138,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         private lateinit var driverLocation: Location
 
 
-//        inner class LocationListener(provider: String) : android.location.LocationListener {
+        //        inner class LocationListener(provider: String) : android.location.LocationListener {
         inner class LocationListener(provider: String) : android.location.LocationListener {
             internal var mLastLocation: Location
 
@@ -151,6 +152,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                 Log.d(TAG, "onLocationChanged: ${location.latitude}")
                 mLastLocation.set(location)
 
+                firstLat = location.latitude
+                firstLong = location.longitude
                 driverLocation = location
                 if (context != null) {
 
@@ -206,7 +209,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                     try {
 //                activity.runOnUiThread {
                         mLocationManager?.requestLocationUpdates(
-                                LocationManager.GPS_PROVIDER, LOCATION_INTERVAL,LOCATION_DISTANCE,
+                                LocationManager.GPS_PROVIDER, LOCATION_INTERVAL, LOCATION_DISTANCE,
                                 mLocationListeners[0])
 //                }
 
@@ -242,14 +245,16 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             location.latitude = firstLat
             location.longitude = firstLong
 
-            sendDriverLocationModel.location = location
-            sendDriverLocationModel.orderId = ""
+            if (!location.latitude.isNaN() && !location.longitude.isNaN() && location.latitude != 0.0 && location.longitude != 0.0) {
+                sendDriverLocationModel.location = location
+                sendDriverLocationModel.orderId = ""
 //            sendDriverLocationModel.toString()
 
-            Log.v("Send lat", location.latitude.toString())
-            Log.v("Send long", location.longitude.toString())
-            Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
-            CustomLocationTestService.instance!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+                Log.v("Send lat", location.latitude.toString())
+                Log.v("Send long", location.longitude.toString())
+                Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
+                CustomLocationTestService.instance!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+            }
         }
     }
 
@@ -274,11 +279,11 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
-
-        val connect = connectSocket()
-        Thread(connect).start()
         connection.addListener(this)
-
+        if (!connection.isConnected) {
+            val connect = connectSocket()
+            Thread(connect).start()
+        }
 
         //this code should be inside subscribe listener
 //        val notificationIntent = Intent(this,MainActivity::class.java)
@@ -307,8 +312,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                     , true)
             notificationManager.notify(66, notificationClick)*/
 
-            var intent = Intent(this,MainActivity::class.java)
-            intent.putExtra(NOTIFICATION_DATA,jsonObject.toString())
+            var intent = Intent(this, MainActivity::class.java)
+            intent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
             startActivity(intent)
 
         }

@@ -17,7 +17,7 @@ import retrofit2.http.POST
 interface ApiEndpointInterface{
 
     @POST(ApiUrls.COMPLETE_PROFILE)
-    fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest/*, @Header("Authorization") authHeader: String*/)
+    fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest, @Header("Authorization") authHeader: String)
             : Call<CompleteProfileResponse>
 
 

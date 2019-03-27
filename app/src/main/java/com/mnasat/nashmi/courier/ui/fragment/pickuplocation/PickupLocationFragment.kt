@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.ActivityManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.arch.lifecycle.Observer
@@ -202,7 +203,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
                     intent.putExtras(b)
                     ContextCompat.startForegroundService(activity!!.baseContext, intent)
-                    activity!!.bindService(intent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+//                    if (isMyServiceRunning(CustomLocationTestService::class.java))
+                        activity?.bindService(intent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
                 }
             } else {
                 MainActivity.isUpdateLocationOn = false
@@ -227,9 +229,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             sendDriverLocationModel.orderId = orderId
             CustomLocationTestService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
             val args = Bundle()
-            args.putString(ORDER_ID,orderId)
-            args.putString(LOCATION,jsonString)
-            Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment,args)
+            args.putString(ORDER_ID, orderId)
+            args.putString(LOCATION, jsonString)
+            Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
 //            }
         }
 
@@ -368,6 +370,15 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         mReceiver!!.setReceiver(this)
+        model.listenToOrderDismiss()
+
+        model.isOrderDismissed.observe(this, Observer {
+            if (it != null && it == true) {
+                val intent = Intent(activity, MainActivity::class.java)
+                activity!!.finish()
+                activity!!.startActivity(intent)
+            }
+        })
 
 
     }
@@ -383,6 +394,16 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     }
 
+
+    private fun isMyServiceRunning(serviceClass: Class<*>): Boolean {
+        val manager = activity?.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        for (service in manager.getRunningServices(Integer.MAX_VALUE)) {
+            if (serviceClass.name == service.service.getClassName()) {
+                return true
+            }
+        }
+        return false
+    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
