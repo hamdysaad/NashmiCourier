@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import android.app.NotificationManager
 import android.app.NotificationChannel
 import android.content.ComponentName
+import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.content.ServiceConnection
 import android.os.Build
 import com.appizona.yehiahd.fastsave.FastSave
@@ -122,7 +123,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
         var firstLat: Double? = firstLati
         var firstLong: Double? = firstLongi
-
 
 
         private lateinit var driverLocation: Location
@@ -291,9 +291,11 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                     , true)
             notificationManager.notify(66, notificationClick)*/
 
-            var intent = Intent(this, MainActivity::class.java)
-            intent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
-            startActivity(intent)
+            var mainActivityIntent = Intent(this, MainActivity::class.java)
+            mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
+                mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            startActivity(mainActivityIntent)
 
         }
 
@@ -351,11 +353,12 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     override fun onDestroy() {
         super.onDestroy()
-        if (connection !=null && connection!!.isConnected) {
-            connection?.disconnect()
+        if (connection.isConnected) {
+            connection.disconnect()
         }
         try {
             thread.interrupt()
+
 
         } catch (ex: InterruptedException) {
             // do nothing

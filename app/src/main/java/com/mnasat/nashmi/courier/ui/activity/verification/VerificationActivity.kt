@@ -211,7 +211,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                         model!!.observableLoginResponse.observe(this, Observer {
                             user.token = it!!.response.access_token
                             FastSave.getInstance().saveString(REFRESH_TOKEN,it.response.refreshToken)
-//                            if (it!!.message == "User Profile Is Complete") {
+
                             if (it.response.isComplete) {
                                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
                                 verificationViewModel.getUser(getTokenFromsharedPreference(applicationContext))

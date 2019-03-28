@@ -12,6 +12,7 @@ import android.widget.ImageView
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
@@ -82,9 +83,8 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
 
         //hide not needed items menu
-        if (!PrefsUtils.hasToken(applicationContext)) {
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty()) {
             navigationView.menu.findItem(R.id.nav_personal_profile).isVisible = false
-
         }
     }
 
@@ -113,13 +113,6 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             super.onBackPressed()
         }
 
-
-       /* val f = supportFragmentManager.findFragmentById(R.id.container)
-        if (f is OrderProcessFragment){
-
-        }
-        // do something with f
-//            (f as CustomFragmentClass).doSomething()*/
     }
 
     override fun onSupportNavigateUp(): Boolean {

@@ -125,7 +125,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
         mapMarker = map.addMarker(MarkerOptions().position(LatLng(newLocationLat!!, newLocationLong!!)).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1)))
 
-        drawPolyline(oldLocationLat!!, oldLocationLong!!, newLocationLat!!, newLocationLong!!)
+//        drawPolyline(oldLocationLat!!, oldLocationLong!!, newLocationLat!!, newLocationLong!!)
 
         oldLocationLat = easyWayLocation.latitude
         oldLocationLong = easyWayLocation.longitude
@@ -305,10 +305,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
 
 
-        Handler().postDelayed({
+        /*Handler().postDelayed({
             getDirections(pickupItemLocation!!, dropOffItemLocation!!)
 
-        }, 3000)
+        }, 3000)*/
 
 
     }
