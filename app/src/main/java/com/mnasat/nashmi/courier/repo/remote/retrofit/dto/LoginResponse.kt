@@ -16,13 +16,19 @@ class LoginResponse() {
 
     inner class Response() {
         @SerializedName("access_token")
-        val access_token: String = ""
+        var access_token: String = ""
+
+        @SerializedName("refreshToken")
+        var refreshToken: String = ""
+
+        @SerializedName("isActivated")
+        var isActivated: Boolean = false
 
         @SerializedName("expires_in")
-        val expires_in: String = ""
+        var expires_in: String = ""
 
         @SerializedName("token_type")
-        val token_type: String = ""
+        var token_type: String = ""
 
         @SerializedName("isComplete")
         var isComplete: Boolean = false

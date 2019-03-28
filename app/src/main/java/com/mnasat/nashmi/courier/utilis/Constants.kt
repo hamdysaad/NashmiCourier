@@ -49,6 +49,7 @@ const val USER_NAME = "user_name"
 const val USER_EMAIL = "user_email"
 const val USER_COUNTRY_CODE = "phone_country_code"
 const val USER_PHONE_NUMBER = "user_phone_number"
+const val REFRESH_TOKEN = "refresh_token"
 
 
 var APP_LANGUAGE: String = "app_lang"

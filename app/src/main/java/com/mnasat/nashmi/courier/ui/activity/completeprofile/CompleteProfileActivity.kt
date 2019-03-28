@@ -37,6 +37,7 @@ class CompleteProfileActivity : BaseActivity() {
     internal var baseImageUrl = ""
     var base64Image: String = ""
     private var bitmap: Bitmap? = null
+    var isSuccess = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,6 +70,7 @@ class CompleteProfileActivity : BaseActivity() {
             //observe status
             model.state.observe(this, Observer<String> {
                 if (it == STATUS_SUCCESS) {
+                    isSuccess = true
                     Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
                     this.finish()
                     startActivity(Intent(this, EnableLocationActivity::class.java))
@@ -77,7 +79,8 @@ class CompleteProfileActivity : BaseActivity() {
             })
 
             model.message.observe(this, Observer<String> {
-                Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
+                if (!isSuccess)
+                    Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
             })
 
 
@@ -141,8 +144,8 @@ class CompleteProfileActivity : BaseActivity() {
 
                         }
                     }
-                }else{
-                    Toast.makeText(this@CompleteProfileActivity,"Invalid format",Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this@CompleteProfileActivity, "Invalid format", Toast.LENGTH_SHORT).show()
                 }
             } else {
                 EasyImage.handleActivityResult(requestCode, resultCode, data, this, object : DefaultCallback() {
@@ -213,11 +216,11 @@ class CompleteProfileActivity : BaseActivity() {
         }
 
         // check email is entered but not valid
-        if (!Patterns.EMAIL_ADDRESS.matcher(et_email.text.toString()).matches() ) {
+        if (!Patterns.EMAIL_ADDRESS.matcher(et_email.text.toString()).matches()) {
             et_email.error = getString(R.string.enter_valid_mail)
             return false
         }
-        if(et_email.text.toString().isEmpty()){
+        if (et_email.text.toString().isEmpty()) {
             et_email.error = getString(R.string.mail_address_required)
         }
 

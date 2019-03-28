@@ -23,6 +23,7 @@ import retrofit2.Response
 class LoginViewModel : ViewModel() {
 
     val tokenMutableLiveData = MutableLiveData<String>().default("Initial value!")
+    val refreshTokenMutableLiveData = MutableLiveData<String>().default("Initial value!")
 
     val isLogin = MutableLiveData<String>()
     val status = MutableLiveData<String>()
@@ -66,6 +67,11 @@ class LoginViewModel : ViewModel() {
 
                     //update token and it will update ui
                     tokenMutableLiveData.value = loginResponse.response.access_token
+                    Log.d("LoginViewModel","access token: "+loginResponse.response.access_token)
+
+                    refreshTokenMutableLiveData.value = loginResponse.response.refreshToken
+                    Log.d("LoginViewModel","refresh token: "+loginResponse.response.refreshToken)
+
                     isLogin.value=loginResponse.message
                     observableLoginResponse.value=loginResponse
                     isFCMTokenSent.value = true

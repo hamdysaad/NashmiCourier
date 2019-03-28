@@ -13,6 +13,7 @@ object ApiUrls {
     const val FAQ = "notifications/api/1.0/FAQ/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"
     const val UPDATE_FCM_TOKEN = "identity/api/2.0/Account/FcmToken"
+    const val REFRESH_TOKEN = "identity/api/2.0/Account/RefreshToken"
 
 
 }

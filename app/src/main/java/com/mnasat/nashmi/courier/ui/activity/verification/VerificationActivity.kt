@@ -91,6 +91,15 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         model!!.tokenMutableLiveData.observe(this, Observer<String> {
             saveTokenInsharedPreference(it!!, context = baseContext)
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it)
+            Log.d("Verification Activity","access token: "+ FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
+
+
+
+        })
+
+        model!!.refreshTokenMutableLiveData.observe(this, Observer<String> {
+//            saveTokenInsharedPreference(it!!, context = baseContext)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it)
 
         })
 
@@ -201,7 +210,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                         Log.d(TAG, "signInWithCredential:success")
                         model!!.observableLoginResponse.observe(this, Observer {
                             user.token = it!!.response.access_token
-
+                            FastSave.getInstance().saveString(REFRESH_TOKEN,it.response.refreshToken)
 //                            if (it!!.message == "User Profile Is Complete") {
                             if (it.response.isComplete) {
                                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)

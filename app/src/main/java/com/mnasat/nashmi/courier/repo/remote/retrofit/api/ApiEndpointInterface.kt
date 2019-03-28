@@ -2,9 +2,11 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
+import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.FaqResponse
@@ -17,7 +19,7 @@ import retrofit2.http.POST
 interface ApiEndpointInterface{
 
     @POST(ApiUrls.COMPLETE_PROFILE)
-    fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest, @Header("Authorization") authHeader: String)
+    fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest/*, @Header("Authorization") authHeader: String*/)
             : Call<CompleteProfileResponse>
 
 
@@ -33,5 +35,8 @@ interface ApiEndpointInterface{
 
     @POST(ApiUrls.UPDATE_FCM_TOKEN)
     fun updateFcmToken(@Body fcmModel: FcmModel): Call<BaseResponse>
+
+    @POST(ApiUrls.REFRESH_TOKEN)
+    fun refreshToken(@Body refreshToken: RefreshTokenModel): Call<LoginResponse>
 
 }

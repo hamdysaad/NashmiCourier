@@ -12,11 +12,8 @@ import android.support.v4.app.NotificationCompat
 import android.support.v4.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
-import org.json.JSONObject
-import java.util.*
 import android.app.NotificationManager
 import android.app.NotificationChannel
 import android.content.ComponentName
@@ -24,8 +21,6 @@ import android.content.ServiceConnection
 import android.os.Build
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.model.receive_user.Body
-import com.mnasat.nashmi.courier.model.receive_user.ReceiveUserResponse
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception
 
@@ -37,14 +32,13 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
 
     private val myBinder = LocalBinder()
-    val connection: HubConnection =
-            WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN) as HubConnection
+    var isSocketConnected = false
+    val connection: HubConnection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
 //            WebSocketHubConnectionP2("http://10.1.10.64:59327/tracking", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIrMjAxMDE2NjYzMzYzIiwianRpIjoiN2MxNzAyYzYtODVjYy00OWFkLWE4NWEtZTUzMWRhMzM0MjQ1IiwiVXNlcm5hbWUiOiIrMjAxMDE2NjYzMzYzIiwiVXNlcklkIjoiZjA0MDIyOTAtNDFhNi00OTMxLThhOWQtZjZjNDk3Y2U4MTQ5IiwiZXhwIjoxNTg1MDUzNDA5LCJpc3MiOiJodHRwOi8vc3RhZ2UubmFzaG1pLmNvLyIsImF1ZCI6Imh0dHA6Ly9zdGFnZS5uYXNobWkuY28vIn0.RrSYIektVRyMOYRV8XfpyDFhSkC2gU_hsWL0UfYbsbA") as HubConnection
 
     companion object {
 
 
-        var isRunning = false
         val SERVER_URL = "http://stage.nashmi.co/socket"
         val TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 
@@ -62,20 +56,20 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
 
-    internal inner class connectSocket : Runnable {
+    internal inner class ConnectSocket : Runnable {
         override fun run() {
-            connection.connect()
+            connection?.connect()
         }
     }
 
     fun subscribe(event: String, eventListener: HubEventListener) {
-        connection.subscribeToEvent(event, eventListener)
+        connection?.subscribeToEvent(event, eventListener)
     }
 
 
     fun sendMessage(event: String, parameters: Any) {
         try {
-            connection.invoke(event, parameters)
+            connection?.invoke(event, parameters)
             Log.d("CustomLocationService", "" + event)
 
         } catch (e: RuntimeException) {
@@ -85,7 +79,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     override fun onConnected() {
         Log.d("Socket Service", "connected")
-
+        isSocketConnected = true
         updateDriverLocation()
 
         thread = Thread(CustomThread(baseContext, firstLat!!, firstLong!!))
@@ -98,6 +92,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
     override fun onDisconnected() {
+        isSocketConnected = false
         Log.d("Socket Service", "disconnected")
     }
 
@@ -123,16 +118,11 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         private val LOCATION_DISTANCE = 50f
 
 
-        internal var timer: Timer? = null
-        val postDriverLocation = JSONObject()
         var sendDriverLocationModel = SendDriverLocationModel()
 
-        lateinit var runnable: Runnable
         var firstLat: Double? = firstLati
         var firstLong: Double? = firstLongi
-        /*
-        var activity: MainActivity = activity
-*/
+
 
 
         private lateinit var driverLocation: Location
@@ -159,19 +149,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
                     updateDriverLocation()
 
-                    /* if (firstLat != null && firstLong != null) {
-                         var distance = getDistance(firstLat!!, firstLong!!, location.latitude, location.longitude)
-                         if (distance > 50) {
-
-                             updateDriverLocation()
-                         }
-                     }
-
-                     Timer().schedule(object : TimerTask() {
-                         override fun run() {
-                             updateDriverLocation()
-                         }
-                     }, 20000)*/
 
                 }
             }
@@ -248,7 +225,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             if (!location.latitude.isNaN() && !location.longitude.isNaN() && location.latitude != 0.0 && location.longitude != 0.0) {
                 sendDriverLocationModel.location = location
                 sendDriverLocationModel.orderId = ""
-//            sendDriverLocationModel.toString()
 
                 Log.v("Send lat", location.latitude.toString())
                 Log.v("Send long", location.longitude.toString())
@@ -268,7 +244,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     var firstLong: Double? = null
 
     private lateinit var notificationManager: NotificationManagerCompat
-    private lateinit var mSocketService: SocketService
     private lateinit var thread: Thread
 
     var sendDriverLocationModel = SendDriverLocationModel()
@@ -279,11 +254,15 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
-        connection.addListener(this)
-        if (!connection.isConnected) {
-            val connect = connectSocket()
+
+        if (!isSocketConnected) {
+
+            val connect = ConnectSocket()
             Thread(connect).start()
+            isSocketConnected = true
         }
+        connection.addListener(this)
+
 
         //this code should be inside subscribe listener
 //        val notificationIntent = Intent(this,MainActivity::class.java)
@@ -372,8 +351,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     override fun onDestroy() {
         super.onDestroy()
-        if (connection.isConnected) {
-            connection.disconnect()
+        if (connection !=null && connection!!.isConnected) {
+            connection?.disconnect()
         }
         try {
             thread.interrupt()
