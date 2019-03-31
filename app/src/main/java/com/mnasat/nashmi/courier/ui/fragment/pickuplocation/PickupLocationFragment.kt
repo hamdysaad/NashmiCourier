@@ -76,6 +76,7 @@ import java.io.IOException
 class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
 
 
+
     private var mReceiver: FetchAddressResultReceiver? = null
 
     private var mGeoApiContext: GeoApiContext? = null
@@ -149,7 +150,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         })
 
         model.driverStatus.observe(this, Observer {
-            Log.d("PickupLocationFragment", it)
+            if (it != null)
+                Log.d("PickupLocationFragment", it)
         })
 
         return rootView
@@ -204,7 +206,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     intent.putExtras(b)
                     ContextCompat.startForegroundService(activity!!.baseContext, intent)
 //                    if (isMyServiceRunning(CustomLocationTestService::class.java))
-                        activity?.bindService(intent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+                    activity?.bindService(intent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
                 }
             } else {
                 MainActivity.isUpdateLocationOn = false
@@ -244,10 +246,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 activity!!.startActivity(intent)
             }
         }
-
-
-
-
 
         mReceiver = FetchAddressResultReceiver(Handler())
     }
@@ -689,5 +687,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         activity!!.startService(socketServiceIntent)
         activity!!.bindService(socketServiceIntent, NashmiApplication.mConnection, Context.BIND_AUTO_CREATE)
     }
+
 
 }

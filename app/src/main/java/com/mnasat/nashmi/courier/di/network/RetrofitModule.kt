@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.di.network
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import dagger.Module
@@ -61,6 +62,7 @@ class RetrofitModule {
                 //                .baseUrl(ApiUrls.BASE_URL)
                 .baseUrl(remoteConfig.getString("BASE_URL"))
                 .addConverterFactory(GsonConverterFactory.create(gson))
+                .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
                 .client(okHttpClient)
         var retrofit: Retrofit = retrofitBuilder.build()
         remoteConfig.fetch(cacheExpiration)

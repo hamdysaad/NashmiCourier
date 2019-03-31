@@ -25,30 +25,21 @@ class PickupLocationViewModel : ViewModel(){
     var isOnline  = MutableLiveData<Boolean>()
 
 
+    var pickupLocationRepo : PickupLocationRepo = PickupLocationRepo()
+
+    var driverStatusResponse = DriverStatusResponse()
+
+
+
     fun getDriverStatus(){
 
-        val call: Call<DriverStatusResponse> = ApiManager().networkInterface.getDriverStatus()
-        call.enqueue(object : Callback<DriverStatusResponse> {
-            override fun onFailure(call: Call<DriverStatusResponse>, t: Throwable) {
-                t.printStackTrace()
-                getDriverMessage.value=t.toString()
+        driverStatusResponse =  pickupLocationRepo.refreshToken(1,null)
+        if (driverStatusResponse.response != null) {
+            getDriverStatus.value = driverStatusResponse.status
+            getDriverMessage.value = driverStatusResponse.message
+            isOnline.value = driverStatusResponse.response.isOnline
 
-            }
-            override fun onResponse(call: Call<DriverStatusResponse>, response: Response<DriverStatusResponse>) {
-
-                //https status error
-                if (!response.isSuccessful) {
-                    getDriverMessage.value = response.code().toString() + " " + response.message()
-                    return
-                }
-                //parse response
-                val driverStatusResponse: DriverStatusResponse = response.body()!!
-                getDriverStatus.value = driverStatusResponse.status
-                getDriverMessage.value = driverStatusResponse.message
-                isOnline.value = driverStatusResponse.response.isOnline
-            }
-        })
-
+        }
     }
 
 
@@ -57,27 +48,9 @@ class PickupLocationViewModel : ViewModel(){
 
     fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel){
 
-        val call: Call<DriverStatusResponse> = ApiManager().networkInterface.postDriverStatus(driverStatusModel)
-        call.enqueue(object : Callback<DriverStatusResponse> {
-            override fun onFailure(call: Call<DriverStatusResponse>, t: Throwable) {
-                t.printStackTrace()
-                driverStatus.value=t.toString()
-
-            }
-            override fun onResponse(call: Call<DriverStatusResponse>, response: Response<DriverStatusResponse>) {
-
-                //https status error
-                if (!response.isSuccessful) {
-
-                    driverMessage.value = response.message()
-                    return
-                }
-                //parse response
-                val driverStatusResponse: DriverStatusResponse = response.body()!!
-                driverStatus.value = driverStatusResponse.status
-                driverMessage.value = driverStatusResponse.message
-            }
-        })
+        driverStatusResponse = pickupLocationRepo.refreshToken(1,driverStatusModel)
+        driverStatus.value = driverStatusResponse.status
+        driverMessage.value = driverStatusResponse.message
 
     }
 
@@ -111,7 +84,7 @@ class PickupLocationViewModel : ViewModel(){
     }
 
 
-    val orderDismissResponse = MutableLiveData<JsonObject>()
+
     var isOrderDismissed = MutableLiveData<Boolean>()
     var isOrderDismissedValue = false
 
@@ -125,6 +98,12 @@ class PickupLocationViewModel : ViewModel(){
                 isOrderDismissed.postValue(isOrderDismissedValue)
             }
         })
+    }
+
+
+    override fun onCleared() {
+        super.onCleared()
+        pickupLocationRepo.clearDisposables()
     }
 
 }

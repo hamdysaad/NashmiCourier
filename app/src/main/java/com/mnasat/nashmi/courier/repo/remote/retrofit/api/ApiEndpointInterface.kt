@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.FaqResponse
+import io.reactivex.Observable
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -28,15 +29,18 @@ interface ApiEndpointInterface{
 
 
     @GET(ApiUrls.DRIVER_STATUS)
-    fun getDriverStatus(): Call<DriverStatusResponse>
+    fun getDriverStatus(): Observable<DriverStatusResponse>
 
     @POST(ApiUrls.DRIVER_STATUS)
-    fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Call<DriverStatusResponse>
+    fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Observable<DriverStatusResponse>
 
     @POST(ApiUrls.UPDATE_FCM_TOKEN)
     fun updateFcmToken(@Body fcmModel: FcmModel): Call<BaseResponse>
 
     @POST(ApiUrls.REFRESH_TOKEN)
     fun refreshToken(@Body refreshToken: RefreshTokenModel): Call<LoginResponse>
+
+    @POST(ApiUrls.REFRESH_TOKEN)
+    fun refreshUserToken(@Body refreshToken: RefreshTokenModel): Observable<LoginResponse>
 
 }
