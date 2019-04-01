@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
-import android.arch.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
@@ -9,21 +8,17 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeD
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import io.reactivex.Observable
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
 import io.reactivex.disposables.CompositeDisposable
 
 
 
 class PickupLocationRepo {
 
-    var driverStatusResponse: DriverStatusResponse? = null
+    var driverStatusResponse = DriverStatusResponse()
     private val disposables = CompositeDisposable()
 
     fun getDriverStatus(): DriverStatusResponse {
@@ -51,16 +46,17 @@ class PickupLocationRepo {
 
                 })
 
-        return driverStatusResponse!!
+        return driverStatusResponse
     }
 
 
-    /* type = 1 --> change driver status
+    /*
+     * type = 1 --> change driver status
      * type = 2 --> get driver status
      */
 
 
-    fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel) {
+    fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel,type: Int) : DriverStatusResponse {
         ApiManager().networkInterface.postDriverStatus(driverStatusModel)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -80,10 +76,12 @@ class PickupLocationRepo {
 
                     override fun onError(e: Throwable) {
                         e.printStackTrace()
-
+                        refreshToken(type,driverStatusModel)
                     }
 
                 })
+
+        return driverStatusResponse
 
     }
 
@@ -112,7 +110,7 @@ class PickupLocationRepo {
 
                         if (type == 1) {
                             if (driverStatusModel != null)
-                                changeDriverStatus(driverStatusModel)
+                                changeDriverStatus(driverStatusModel,type)
                         } else
                             getDriverStatus()
 
@@ -125,12 +123,8 @@ class PickupLocationRepo {
 
                 })
 
-        return if (driverStatusResponse != null) {
-            driverStatusResponse!!
-        } else {
-            driverStatusResponse = DriverStatusResponse()
-            driverStatusResponse!!
-        }
+        return driverStatusResponse
+
     }
 
     fun clearDisposables(){

@@ -87,11 +87,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private lateinit var locationCallback: LocationCallback
     private lateinit var locationRequest: LocationRequest
     private var locationUpdateState = false
-    private var name: String? = null
-    private var notificationData: Body? = null
+
     private var isMapInitialized: Boolean = false
-    private var pickupLat: Double = 0.0
-    private var pickupLong: Double = 0.0
+
     private var pickupItemLocation: LatLng? = null
     private var dropOffItemLocation: LatLng? = null
 
@@ -189,29 +187,24 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         toggleSwitch.setOnToggledListener { toggleableView, isOn ->
             val driverStatusModel = ChangeDriverStatusModel()
             driverStatusModel.isOnline = isOn
-//            if (lastLocation!!.latitude !=null) {
             driverStatusModel.latitude = lastLocation?.latitude
             driverStatusModel.longitude = lastLocation?.longitude
-//            }
             model.changeDriverStatus(driverStatusModel)
 
             if (isOn) {
                 if (lastLocation != null) {
                     MainActivity.isUpdateLocationOn = true
                     val intent = Intent(activity, CustomLocationTestService::class.java)
-
                     val b = Bundle()
                     b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
                     b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
                     intent.putExtras(b)
                     ContextCompat.startForegroundService(activity!!.baseContext, intent)
-//                    if (isMyServiceRunning(CustomLocationTestService::class.java))
                     activity?.bindService(intent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
                 }
             } else {
                 MainActivity.isUpdateLocationOn = false
                 val intent = Intent(activity, CustomLocationTestService::class.java)
-//                CustomLocationTestService.connection.disconnect()
                 activity!!.stopService(intent)
             }
         }
@@ -222,19 +215,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
 
         btnAccept.setOnClickListener {
-            /*val args = Bundle()
-            if (name != null) {
-                val data: String = name!!
-                args.putString(ORDER_DETAILS, data)
-                Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
-            } else {*/
+
             sendDriverLocationModel.orderId = orderId
             CustomLocationTestService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
             val args = Bundle()
             args.putString(ORDER_ID, orderId)
             args.putString(LOCATION, jsonString)
             Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
-//            }
+
         }
 
         btnReject.setOnClickListener {

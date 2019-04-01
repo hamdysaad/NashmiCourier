@@ -48,7 +48,8 @@ class PickupLocationViewModel : ViewModel(){
 
     fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel){
 
-        driverStatusResponse = pickupLocationRepo.refreshToken(1,driverStatusModel)
+//        driverStatusResponse = pickupLocationRepo.refreshToken(1,driverStatusModel)
+        driverStatusResponse = pickupLocationRepo.changeDriverStatus(driverStatusModel,1)
         driverStatus.value = driverStatusResponse.status
         driverMessage.value = driverStatusResponse.message
 
