@@ -17,6 +17,10 @@ public class CompleteProfileResponse implements Serializable
     @SerializedName("response")
     @Expose
     private Response response;
+
+
+
+
     private final static long serialVersionUID = -3572925371635945562L;
 
     public String getStatus() {
@@ -42,5 +46,6 @@ public class CompleteProfileResponse implements Serializable
     public void setResponse(Response response) {
         this.response = response;
     }
+
 
 }

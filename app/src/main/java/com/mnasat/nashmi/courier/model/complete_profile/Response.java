@@ -13,6 +13,9 @@ public class Response implements Serializable
     private String accessToken;
     private final static long serialVersionUID = 3639125144684640909L;
 
+    @SerializedName("refreshToken")
+    @Expose
+    private String refreshToken;
     public String getAccessToken() {
         return accessToken;
     }
@@ -21,4 +24,12 @@ public class Response implements Serializable
         this.accessToken = accessToken;
     }
 
+
+    public String getRefreshToken() {
+        return refreshToken;
+    }
+
+    public void setRefreshToken(String refreshToken) {
+        this.refreshToken = refreshToken;
+    }
 }

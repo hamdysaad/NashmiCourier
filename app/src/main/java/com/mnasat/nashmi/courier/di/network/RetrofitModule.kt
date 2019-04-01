@@ -6,6 +6,7 @@ import com.google.gson.GsonBuilder
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
+import com.mnasat.nashmi.courier.utilis.TokenAuthenticator
 import dagger.Module
 import dagger.Provides
 import okhttp3.OkHttpClient
@@ -56,7 +57,14 @@ class RetrofitModule {
 
     @Provides
     @NetworkScope
+    fun tokenAuthenticator(): TokenAuthenticator {
+        return TokenAuthenticator()
+    }
+
+    @Provides
+    @NetworkScope
     fun retrofit(okHttpClient: OkHttpClient, gson: Gson, remoteConfig: FirebaseRemoteConfig, cacheExpiration: Long): Retrofit {
+
 
         var retrofitBuilder: Retrofit.Builder = Retrofit.Builder()
                 //                .baseUrl(ApiUrls.BASE_URL)

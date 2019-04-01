@@ -325,7 +325,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             return
         }
 
-        connection.disconnect()
         stopSelf()
     }
 

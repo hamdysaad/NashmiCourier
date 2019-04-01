@@ -65,7 +65,8 @@ class CompleteProfileActivity : BaseActivity() {
                 return@setOnClickListener
             }
             // saving is success
-            model.saveUserInfo(user = user)
+//            model.saveUserInfo(user = user)
+            model.callUserCompleteProfile(user = user)
 
             //observe status
             model.state.observe(this, Observer<String> {

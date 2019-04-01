@@ -32,8 +32,9 @@ class PickupLocationViewModel : ViewModel(){
 
 
     fun getDriverStatus(){
+        driverStatusResponse =  pickupLocationRepo.getDriverStatus()
 
-        driverStatusResponse =  pickupLocationRepo.refreshToken(1,null)
+//        driverStatusResponse =  pickupLocationRepo.refreshToken(1,null)
         if (driverStatusResponse.response != null) {
             getDriverStatus.value = driverStatusResponse.status
             getDriverMessage.value = driverStatusResponse.message
@@ -41,6 +42,7 @@ class PickupLocationViewModel : ViewModel(){
 
         }
     }
+
 
 
     val driverStatus = MutableLiveData<String>()

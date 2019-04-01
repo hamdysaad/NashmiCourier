@@ -10,7 +10,6 @@ class LoginResponse() {
     var message: String = ""
 
 
-
     @SerializedName("response")
     var response: Response = Response()
 
@@ -20,15 +19,6 @@ class LoginResponse() {
 
         @SerializedName("refreshToken")
         var refreshToken: String = ""
-
-        @SerializedName("isActivated")
-        var isActivated: Boolean = false
-
-        @SerializedName("expires_in")
-        var expires_in: String = ""
-
-        @SerializedName("token_type")
-        var token_type: String = ""
 
         @SerializedName("isComplete")
         var isComplete: Boolean = false

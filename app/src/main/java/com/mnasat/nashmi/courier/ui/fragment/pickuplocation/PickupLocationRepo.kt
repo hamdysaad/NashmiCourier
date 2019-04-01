@@ -2,18 +2,20 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APIFunctions
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
+import com.mnasat.nashmi.repo.remote.retrofit.dto.langauge.LanguageRequest
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import io.reactivex.disposables.CompositeDisposable
-
 
 
 class PickupLocationRepo {
@@ -37,6 +39,7 @@ class PickupLocationRepo {
 
                     override fun onNext(response: DriverStatusResponse) {
                         driverStatusResponse = response
+
                     }
 
                     override fun onError(e: Throwable) {
@@ -56,7 +59,7 @@ class PickupLocationRepo {
      */
 
 
-    fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel,type: Int) : DriverStatusResponse {
+    fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel, type: Int): DriverStatusResponse {
         ApiManager().networkInterface.postDriverStatus(driverStatusModel)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -76,7 +79,7 @@ class PickupLocationRepo {
 
                     override fun onError(e: Throwable) {
                         e.printStackTrace()
-                        refreshToken(type,driverStatusModel)
+//                        refreshToken(type, driverStatusModel)
                     }
 
                 })
@@ -105,12 +108,13 @@ class PickupLocationRepo {
                     }
 
                     override fun onNext(loginResponse: LoginResponse) {
-                        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse.response.access_token)
-                        FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse.response.refreshToken)
+
+                            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse?.response?.access_token)
+                            FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse?.response?.refreshToken)
 
                         if (type == 1) {
                             if (driverStatusModel != null)
-                                changeDriverStatus(driverStatusModel,type)
+                                changeDriverStatus(driverStatusModel, type)
                         } else
                             getDriverStatus()
 
@@ -127,7 +131,7 @@ class PickupLocationRepo {
 
     }
 
-    fun clearDisposables(){
+    fun clearDisposables() {
         disposables.dispose()
     }
 

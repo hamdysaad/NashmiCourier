@@ -1,0 +1,80 @@
+package com.mnasat.nashmi.courier.utilis
+
+import android.util.Log
+import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import java.io.IOException
+
+ fun refreshToken() : String{
+
+
+    var baseResponse = LoginResponse()
+    val refreshTokenModel = RefreshTokenModel()
+    refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+    refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
+    val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel)
+    callRefresh.enqueue(object : Callback<LoginResponse> {
+        override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
+            t.printStackTrace()
+        }
+        override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
+
+            //https status error
+            if (!response.isSuccessful) {
+                return
+            }
+            baseResponse = response.body()!!
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+
+        }
+
+    })
+
+    return baseResponse.response.access_token
+
+
+}
+
+
+/*
+fun refreshToken()*/
+/*: String *//*
+{
+
+
+    var baseResponse = LoginResponse()
+    val refreshTokenModel = RefreshTokenModel()
+    refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+    refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
+    val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel*/
+/*,"Bearer "+ user.token*//*
+)
+
+    try {
+        var response: Response<LoginResponse> = callRefresh.execute()
+        if (response.isSuccessful) {
+            var refreshTokenResponse = response.body() as LoginResponse
+            if (refreshTokenResponse.response != null && refreshTokenResponse.response.access_token != null) {
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN, refreshTokenResponse.response.access_token)
+                FastSave.getInstance().saveString(REFRESH_TOKEN, refreshTokenResponse.response.refreshToken)
+            }
+        }else{
+            Log.d("RefreshToken","Error")
+        }
+    } catch (e: IOException) {
+
+    }
+
+
+//    return baseResponse.response.access_token
+
+
+}*/

@@ -43,6 +43,7 @@ object APICaller {
             APIFunctions.CHANGE_LANGUAGE -> {
                 httpsRequest = ApiManager().networkInterface.changeLanguage(request as LanguageRequest)
             }
+
         }
 
         mDisposable.add(httpsRequest!!

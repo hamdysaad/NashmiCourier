@@ -29,7 +29,7 @@ class LoginViewModel : ViewModel() {
     val status = MutableLiveData<String>()
     val isFCMTokenSent = MutableLiveData<Boolean>()
     val isComplete = MutableLiveData<Boolean>()
-    val observableLoginResponse=MutableLiveData<LoginResponse>()
+    val observableLoginResponse = MutableLiveData<LoginResponse>()
 
 
     fun addUser(user: User) {
@@ -53,28 +53,31 @@ class LoginViewModel : ViewModel() {
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
                 if (response.body() != null) {
                     val loginResponse: LoginResponse = response.body()!!
-                    Log.d("LoginViewModel","response: "+loginResponse.response.isComplete)
-                    Log.d("LoginViewModel","fcmToken: "+loginRequest.fcmToken)
+
+                    if (loginResponse.response != null)
+                        Log.d("LoginViewModel", "response: " + loginResponse?.response?.isComplete)
+                    Log.d("LoginViewModel", "fcmToken: " + loginRequest.fcmToken)
                     //case response fail display error message from backend
                     if (loginResponse.status == "Failure") {
                         Log.e("LoginTag", loginResponse.message)
                         status.value = loginResponse.status
-                        isLogin.value=loginResponse.message
+                        isLogin.value = loginResponse.message
                         isFCMTokenSent.value = false
-                        isComplete.value = loginResponse.response.isComplete
+
                         return
                     }
 
                     //update token and it will update ui
                     tokenMutableLiveData.value = loginResponse.response.access_token
-                    Log.d("LoginViewModel","access token: "+loginResponse.response.access_token)
+                    Log.d("LoginViewModel", "access token: " + loginResponse.response.access_token)
 
                     refreshTokenMutableLiveData.value = loginResponse.response.refreshToken
-                    Log.d("LoginViewModel","refresh token: "+loginResponse.response.refreshToken)
+                    Log.d("LoginViewModel", "refresh token: " + loginResponse.response.refreshToken)
 
-                    isLogin.value=loginResponse.message
-                    observableLoginResponse.value=loginResponse
+                    isLogin.value = loginResponse.message
+                    observableLoginResponse.value = loginResponse
                     isFCMTokenSent.value = true
+                    isComplete.value = loginResponse.response.isComplete
 
                 }
             }
