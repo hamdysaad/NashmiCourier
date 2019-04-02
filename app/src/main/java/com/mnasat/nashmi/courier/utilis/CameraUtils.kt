@@ -20,6 +20,7 @@ import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.*
 import android.os.Build
+import android.support.v4.app.Fragment
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
 import pl.tajchert.nammu.PermissionCallback
@@ -36,6 +37,12 @@ fun openGallery(activity: Activity) {
     activity.startActivityForResult(Intent.createChooser(intent, "Select Picture"), RC_OPEN_GALLERY)
 }
 
+fun openGallery(fragment: Fragment) {
+    val intent = Intent()
+    intent.type = "image/*"
+    intent.action = Intent.ACTION_GET_CONTENT
+    fragment.startActivityForResult(Intent.createChooser(intent, "Select Picture"), RC_OPEN_GALLERY)
+}
 fun openPickupImageDialog(activity: Activity) {
     //create BottomSheetDialog
     val view = activity.layoutInflater.inflate(R.layout.bottom_sheet_pick_photo, null)
@@ -62,6 +69,29 @@ fun openPickupImageDialog(activity: Activity) {
 }
 
 
+fun openPickupImageDialog(fragment: Fragment, context: Context) {
+    //create BottomSheetDialog
+    val view = fragment.layoutInflater.inflate(R.layout.bottom_sheet_pick_photo, null)
+    val dialog = BottomSheetDialog(context)
+    dialog.setContentView(view)
+
+    //init views using dialog.findViewById()
+    val galleryView = dialog.findViewById<View>(R.id.view_gallery)
+    val cameraView = dialog.findViewById<View>(R.id.view_camera)
+
+
+    //actions
+    galleryView!!.setOnClickListener {
+        openGallery(fragment)
+        dialog.hide()
+    }
+    cameraView!!.setOnClickListener {
+        openEasyCamera(fragment, context)
+        dialog.hide()
+    }
+
+    dialog.show()
+}
 
 
 
@@ -95,6 +125,10 @@ fun openEasyCamera(activity: Activity) {
             }
         })
     }
+}
+
+fun openEasyCamera(fragment: Fragment, context: Context) {
+    EasyImage.openCameraForImage(fragment, 0);
 }
 
 fun askForCameraPermission(activity: Activity) {

@@ -1,0 +1,54 @@
+package com.mnasat.nashmi.courier.socket
+
+import com.google.gson.annotations.Expose
+import com.google.gson.annotations.SerializedName
+import java.io.Serializable
+
+class MessageResponse() : Serializable {
+
+    @SerializedName("orderId")
+    @Expose
+    var orderId: String? = null
+
+    @SerializedName("connectionId")
+    @Expose
+    var connectionId: String? = null
+
+    @SerializedName("message")
+    @Expose
+    var message: String? = null
+
+    @SerializedName("type")
+    @Expose
+    var type: Int = 0
+
+    @SerializedName("imageBase64")
+    @Expose
+    var imageBase64: String? = null
+
+    @SerializedName("imageUrl")
+    @Expose
+    var imageUrl: String? = null
+
+    @SerializedName("location")
+    @Expose
+    var location: Location? = Location()
+
+    inner class Location() {
+        @SerializedName("latitude")
+        @Expose
+        var latitude: Double = 0.0
+
+        @SerializedName("longitude")
+        @Expose
+        var longitude: Double? = 0.0
+    }
+
+
+    companion object {
+        const val TEXT = 1
+        const val IMAGE = 2
+        const val LOCATION = 3
+
+    }
+}

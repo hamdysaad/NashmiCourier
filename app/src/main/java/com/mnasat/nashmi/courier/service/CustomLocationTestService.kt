@@ -37,6 +37,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     val connection: HubConnection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
 
     companion object {
+        var connectionId: String = ""
 
         val SERVER_URL = "http://stage.nashmi.co/socket"
         val TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
@@ -55,12 +56,12 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
 
-    internal inner class ConnectSocket : Runnable {
+    /*internal inner class ConnectSocket : Runnable {
         override fun run() {
             connection.connect()
         }
     }
-
+*/
     fun subscribe(event: String, eventListener: HubEventListener) {
         connection.subscribeToEvent(event, eventListener)
     }
@@ -172,6 +173,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
 
         override fun run() {
+
             var mLocationListeners = arrayOf(LocationListener(LocationManager.GPS_PROVIDER))
 
             Looper.prepare()
@@ -250,9 +252,10 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
         if (!isSocketConnected) {
 
-            val connect = ConnectSocket()
-            Thread(connect).start()
-            isSocketConnected = true
+          /*  val connect = ConnectSocket()
+            Thread(connect).start()*/
+            connection.connect()
+
         }
         connection.addListener(this)
 
@@ -273,6 +276,17 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         }
 
         subscribe("RecievedOrder", receiveMessageListner)
+
+
+        val connectionListner = HubEventListener {
+
+            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
+            connectionId = infoObject!!.get("connectionId").asString
+            Log.e("CustomLocationService", "connectionId=$connectionId")
+
+        }
+
+        subscribe("ConnectionInfo", connectionListner)
 
         val notificationIntent = Intent()
         //PENDING_INTENT_REQUEST_CODE    PendingIntent.FLAG_UPDATE_CURRENT
@@ -316,6 +330,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         super.onDestroy()
         if (connection.isConnected) {
             connection.disconnect()
+            Log.d("CustomLocationService","OnDestroy : Connection is closed")
         }
         try {
             thread.interrupt()
@@ -326,6 +341,9 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         }
 
         stopSelf()
+        Log.d("CustomLocationService","OnDestroy : Service is destroyed")
+
+
     }
 
 

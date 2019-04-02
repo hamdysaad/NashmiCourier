@@ -10,14 +10,14 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.FaqResponse
-import com.mnasat.nashmi.repo.remote.retrofit.dto.langauge.LanguageRequest
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
-import retrofit2.http.Header
 import retrofit2.http.POST
 
 interface ApiEndpointInterface{
@@ -47,7 +47,10 @@ interface ApiEndpointInterface{
     fun refreshUserToken(@Body refreshToken: RefreshTokenModel): Observable<LoginResponse>
 
 
-    @POST("/identity/api/2.0/Account/Language")
-    fun changeLanguage(@Body request: LanguageRequest): Single<Any>
+    @POST(ApiUrls.CHANGE_LANGUAGE)
+    fun changeLanguage(@Body request: LanguageRequest): Single<Response<LoginResponse>>
+
+    @POST(ApiUrls.LOGOUT)
+    fun logout(): Completable
 
 }

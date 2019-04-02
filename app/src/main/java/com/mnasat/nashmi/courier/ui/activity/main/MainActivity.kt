@@ -14,6 +14,7 @@ import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.utilis.*
@@ -127,8 +128,15 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 navController!!.navigate(R.id.personalProfileFragment)
             }
             R.id.nav_my_orders -> {
-                navController!!.navigate(R.id.myOrdersFragment)
+                val args = Bundle()
+                val courier = Courier()
+                courier.phoneNumber = "01113587336"
+                courier.name = "Shehab ElSarky"
+                courier.rating = 2.5
+                args.putSerializable(ARG_COURIER, courier)
+                navController!!.navigate(R.id.chatFragment, args)
             }
+
             R.id.nav_help -> {
                 navController!!.navigate(R.id.helpFragment)
             }

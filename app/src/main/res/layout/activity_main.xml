@@ -16,8 +16,10 @@
 
     <FrameLayout
         android:id="@+id/container"
+        android:layoutDirection="ltr"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        >
 
         <fragment
             android:id="@+id/my_nav_host_fragment"

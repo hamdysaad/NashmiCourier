@@ -12,7 +12,7 @@ import retrofit2.Callback
 import retrofit2.Response
 import java.io.IOException
 
- fun refreshToken() : String{
+ fun refreshToken() {
 
 
     var baseResponse = LoginResponse()
@@ -31,14 +31,16 @@ import java.io.IOException
                 return
             }
             baseResponse = response.body()!!
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
-            FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+            if (baseResponse.response !=null) {
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
+                FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+            }
 
         }
 
     })
 
-    return baseResponse.response.access_token
+
 
 
 }

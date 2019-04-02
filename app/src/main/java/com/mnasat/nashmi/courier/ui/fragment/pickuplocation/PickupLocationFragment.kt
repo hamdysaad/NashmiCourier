@@ -76,7 +76,6 @@ import java.io.IOException
 class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
 
 
-
     private var mReceiver: FetchAddressResultReceiver? = null
 
     private var mGeoApiContext: GeoApiContext? = null
@@ -204,6 +203,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 }
             } else {
                 MainActivity.isUpdateLocationOn = false
+                CustomLocationTestService.instance?.connection?.disconnect()
                 val intent = Intent(activity, CustomLocationTestService::class.java)
                 activity!!.stopService(intent)
             }
@@ -319,6 +319,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        if (isMyServiceRunning(CustomLocationTestService::class.java))
+            activity?.unbindService(CustomLocationTestService.mConnection)
+    }
 
     private fun setUpMap() {
         if (ActivityCompat.checkSelfPermission(activity!!,
@@ -329,7 +334,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         map?.isMyLocationEnabled = false
-
         //Changing the Map Type
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 
@@ -384,7 +388,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private fun isMyServiceRunning(serviceClass: Class<*>): Boolean {
         val manager = activity?.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
         for (service in manager.getRunningServices(Integer.MAX_VALUE)) {
-            if (serviceClass.name == service.service.getClassName()) {
+            if (serviceClass.name == service.service.className) {
                 return true
             }
         }

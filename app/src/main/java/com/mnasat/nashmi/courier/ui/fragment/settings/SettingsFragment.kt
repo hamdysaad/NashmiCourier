@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.settings
 
 
+import android.content.Intent
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.view.LayoutInflater
@@ -13,6 +14,7 @@ import com.freshchat.consumer.sdk.FreshchatConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import rx.Subscription
@@ -23,6 +25,8 @@ class SettingsFragment : Fragment() {
     private lateinit var subscription: Subscription
 
     private lateinit var remoteConfig: FirebaseRemoteConfig
+    private lateinit var model: SettingViewModel
+
 
     private lateinit var rootView: View
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -30,18 +34,15 @@ class SettingsFragment : Fragment() {
         rootView = inflater.inflate(R.layout.fragment_settings, container, false)
 
         remoteConfig = initFireBaseRemoteConfig()
-
+        val freshchatConfig = FreshchatConfig(getString(R.string.fresh_chat_app_id), getString(R.string.fresh_chat_key))
+        Freshchat.getInstance(context!!.applicationContext).init(freshchatConfig)
+        model = SettingViewModel()
         return rootView
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-
-        val freshchatConfig = FreshchatConfig(getString(R.string.fresh_chat_app_id), getString(R.string.fresh_chat_key))
-        Freshchat.getInstance(context!!.applicationContext).init(freshchatConfig)
-
 
         //Update user information
         val user = Freshchat.getInstance(context!!.applicationContext).user
@@ -67,7 +68,7 @@ class SettingsFragment : Fragment() {
             tvAppLangText.text = getString(R.string.arabic)
         }
         subscription = RxView.clicks(tvTermsAndConditions).subscribe {
-//            openWebViewActivity(TERMS_AND_CONDITIONS_URL, activity!!.getString(R.string.terms_and_conditions), activity!!)
+            //            openWebViewActivity(TERMS_AND_CONDITIONS_URL, activity!!.getString(R.string.terms_and_conditions), activity!!)
             openWebViewActivity(remoteConfig.getString("DRIVER_TERMS"), activity!!.getString(R.string.terms_and_conditions), activity!!)
             remoteConfig.fetch(cacheExpiration!!)
             remoteConfig.activateFetched()
@@ -89,7 +90,7 @@ class SettingsFragment : Fragment() {
 
         subscription = RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
-                openChangeLangDialog(activity!!, activity!!.baseContext)
+                openChangeLangDialog(activity!!, activity!!.baseContext,this)
             }
         }
 
@@ -108,14 +109,37 @@ class SettingsFragment : Fragment() {
         }
 
 
+        subscription = RxView.clicks(logoutContainer).subscribe {
+            model.logout()
+            model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
+                doLogout(isLoggedOut!!)
+            })
+        }
+
+
     }
 
+
+    fun doLogout(isLoggedOut: Boolean) {
+        if (isLoggedOut) {
+            FastSave.getInstance().clearSession()
+
+            val restartApp = Intent(activity, LoginActivity::class.java)
+            restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+            activity?.finish()
+            activity?.startActivity(restartApp)
+
+        } else {
+            doToast(context!!, getString(R.string.failed_to_logout))
+        }
+    }
 
     override fun onDestroy() {
         super.onDestroy()
         subscription.unsubscribe()
     }
-
 
 
 }

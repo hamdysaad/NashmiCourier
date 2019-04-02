@@ -2,6 +2,8 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.Manifest
 import android.app.Activity
+import android.arch.lifecycle.ViewModel
+import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -9,6 +11,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.support.design.widget.BottomSheetDialog
 import android.support.v4.app.ActivityCompat
+import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentActivity
 import android.support.v4.content.ContextCompat
 import android.text.SpannableStringBuilder
@@ -32,8 +35,11 @@ import android.support.v4.content.ContextCompat.startActivity
 import android.util.Base64
 import android.view.inputmethod.InputMethodManager
 import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
+import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import java.io.ByteArrayOutputStream
 
 
@@ -163,12 +169,24 @@ fun openWebViewActivity(url: String , titleRes: String, activity: Activity) {
 }
 
 
-fun openChangeLangDialog(activity: Activity,context: Context) {
+fun openChangeLangDialog(activity: Activity,context: Context,fragment: Fragment) {
     //create BottomSheetDialog
     val view = activity.layoutInflater.inflate(R.layout.bottom_sheet_language, null)
     val dialog = BottomSheetDialog(activity)
     dialog.setContentView(view)
 
+    var model : SettingViewModel? =null
+    if (fragment is SettingsFragment) {
+         model = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
+    }
+
+    model?.changeLanguageStatus?.observe(fragment,android.arch.lifecycle.Observer {
+        if (it == "Success"){
+            changeAppLang(context)
+            FCMManager.subscribeMainTopic()
+            restartApp(activity)
+        }
+    })
     //init views using dialog.findViewById()
     val englishView = dialog.findViewById<View>(R.id.view_english)
     val arabicView = dialog.findViewById<View>(R.id.view_arabic)
@@ -177,22 +195,18 @@ fun openChangeLangDialog(activity: Activity,context: Context) {
     //actions
     englishView!!.setOnClickListener {
         if (Locale.getDefault().language != "en") {
-            changeAppLang(context)
-            FCMManager.subscribeMainTopic()
-            dialog.hide()
-            restartApp(activity)
+            model?.changeServerLanguage(LanguageRequest("en-US"))
+            dialog.dismiss()
         }else{
-            dialog.hide()
+            dialog.dismiss()
         }
     }
     arabicView!!.setOnClickListener {
         if (Locale.getDefault().language != "ar") {
-            changeAppLang(context)
-            FCMManager.subscribeMainTopic()
-            dialog.hide()
-            restartApp(activity)
+            model?.changeServerLanguage(LanguageRequest("ar-EG"))
+            dialog.dismiss()
         }else{
-            dialog.hide()
+            dialog.dismiss()
         }
     }
 
@@ -210,6 +224,10 @@ fun encodeToBase64(image: Bitmap, compressFormat: Bitmap.CompressFormat, quality
 fun hideKeyboardFromFragment(context: Context, view: View) {
     val imm = context.getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
     imm.hideSoftInputFromWindow(view.windowToken, 0)
+}
+
+fun doToast(context: Context, message: String) {
+    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 }
 
 fun restartApp(activity: Activity){

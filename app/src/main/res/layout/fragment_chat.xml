@@ -120,7 +120,7 @@
 
 
     <ImageButton
-        android:id="@+id/btnActions"
+        android:id="@+id/btnChatActions"
         android:layout_width="45dp"
         android:layout_height="45dp"
         android:layout_alignBottom="@+id/et_write_message_chat_screen"
@@ -152,7 +152,7 @@
         android:textSize="15sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/btn_send_message"
-        app:layout_constraintStart_toEndOf="@+id/btnActions" />
+        app:layout_constraintStart_toEndOf="@+id/btnChatActions" />
 
     <Button
         android:id="@+id/btn_send_message"

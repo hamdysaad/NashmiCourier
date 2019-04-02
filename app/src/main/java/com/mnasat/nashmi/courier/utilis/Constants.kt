@@ -58,6 +58,12 @@ var ORDER_ID: String = "order_id"
 var LOCATION: String = "location"
 
 
+var HTTP_401: String = "HTTP 401 Unauthorized"
+var HTTP_400: String = "HTTP 400 Unauthorized"
+var ARG_COURIER: String = "arg_courier"
+
+
+
 
 
 

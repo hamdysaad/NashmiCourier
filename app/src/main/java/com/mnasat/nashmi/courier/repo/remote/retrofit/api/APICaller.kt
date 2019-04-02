@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import com.mnasat.nashmi.repo.remote.retrofit.dto.langauge.LanguageRequest
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
 
 
 import io.reactivex.Single
@@ -41,7 +41,7 @@ object APICaller {
 
         when (function) {
             APIFunctions.CHANGE_LANGUAGE -> {
-                httpsRequest = ApiManager().networkInterface.changeLanguage(request as LanguageRequest)
+//                httpsRequest = ApiManager().networkInterface.changeLanguage(request as LanguageRequest)
             }
 
         }

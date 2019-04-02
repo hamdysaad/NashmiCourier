@@ -1,0 +1,18 @@
+package com.mnasat.nashmi.courier.socket
+
+const val SOCKET_URL = "http://stage.nashmi.co/socket"
+
+
+//socket methods
+const val REQUEST_ORDER = "RequestOrder"
+const val SEND_MESSAGE = "SendMessage"
+const val RECEIVE_MESSAGE = "ReceiveMessage"
+const val ORDER_ACCEPTED = "OrderAccepted"
+const val UPDATE_DRIVER_LOCATION = "UpdateDriverLocation"
+const val CONNECTION_INFO = "ConnectionInfo"
+const val UPDATE_ORDER_STATUS = "UpdateOrderStatus"
+const val ORDER_STATUS_UPDATED = "OrderStatusUpdated"
+
+//Tags
+const val SOCKET_TAG = "testSocket"
+

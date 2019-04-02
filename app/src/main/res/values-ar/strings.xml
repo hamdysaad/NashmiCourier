@@ -142,6 +142,10 @@
     <string name="processed">تغيير الحالة</string>
     <string name="order_accepted">Order Accepted</string>
 
+    <string name="logout">تسجيل خروج</string>
+    <string name="failed_to_logout">فشل تسجيل الخروج</string>
+    <string name="select_image">اختر صورة</string>
+
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

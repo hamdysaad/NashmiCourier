@@ -158,6 +158,11 @@
     <string name="processed">Processed</string>
     <string name="order_accepted">Order Accepted</string>
 
+    <string name="logout">Logout</string>
+    <string name="failed_to_logout">failed to log out</string>
+    <string name="select_image">Choose photo</string>
+
+
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

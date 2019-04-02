@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.repo.remote.retrofit.dto.langauge
+package com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge
 
 import com.google.gson.annotations.SerializedName
 

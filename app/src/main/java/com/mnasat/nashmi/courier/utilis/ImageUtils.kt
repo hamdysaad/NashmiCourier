@@ -10,6 +10,8 @@ import com.bumptech.glide.Glide
 import com.squareup.picasso.Picasso
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.FileInputStream
+import java.io.FileNotFoundException
 
 
 fun setImage(imgPath: String, imageView: ImageView, context: Context) {
@@ -59,4 +61,21 @@ fun File.isImageFile(): Boolean {
     options.inJustDecodeBounds = true
     val bitmap = BitmapFactory.decodeFile(this.path, options)
     return (options.outWidth != -1 && options.outHeight != -1)
+}
+fun encodeBitmapToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 100): String? {
+    val byteArrayOS = ByteArrayOutputStream()
+    bitmap.compress(compressFormat, quality, byteArrayOS)
+    return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
+}
+
+fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 100): String? {
+    try {
+        FileInputStream(File(filePath)).use {
+            val bitmap = BitmapFactory.decodeStream(it)
+            return encodeToBase64(bitmap, compressFormat, quality)
+        }
+
+    } catch (e: FileNotFoundException) {
+        return null
+    }
 }

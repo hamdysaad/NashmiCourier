@@ -1,29 +1,31 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
 
+import android.app.Activity
+import android.arch.lifecycle.ViewModelProviders
+import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
+import android.support.design.widget.BottomSheetDialog
 import android.support.v4.app.Fragment
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.google.gson.JsonObject
+import android.widget.Toast
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.Message
-import com.mnasat.nashmi.courier.model.chat.Body
-import com.mnasat.nashmi.courier.model.chat.ChatModel
-import com.mnasat.nashmi.courier.service.Request
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.utilis.hideKeyboardFromFragment
-import com.mnasat.nashmi.courier.utilis.makeCall
-import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
-import kotlinx.android.synthetic.main.fragment_chat.view.*
+import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.socket.MessageRequest
+import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.utilis.*
 
-import org.json.JSONObject
+import kotlinx.android.synthetic.main.fragment_chat.*
+import kotlinx.android.synthetic.main.fragment_chat.view.*
+import pl.aprilapps.easyphotopicker.DefaultCallback
+import pl.aprilapps.easyphotopicker.EasyImage
+import java.io.File
 import java.util.*
 
 
@@ -32,81 +34,114 @@ class ChatFragment : Fragment() {
     private lateinit var recyclerView: RecyclerView
     private var mAdapter: RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
-    private var mTyping = false
+    private lateinit var model: ChatViewModel
+    private lateinit var courier: Courier
+    lateinit var dialog: BottomSheetDialog
+    lateinit var msgHandler: MessageHandler
     lateinit var rootView: View
-    private var sendMyMessage: String = ""
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        rootView = inflater.inflate(R.layout.fragment_chat, container, false)
+        //get order object from previous fragment
+        if (arguments != null) {
+            courier = arguments!!.getSerializable(ARG_COURIER) as Courier
+        }
 
+        //init
+        rootView = inflater.inflate(R.layout.fragment_chat, container, false)
         recyclerView = rootView.findViewById(R.id.recyclerChat) as RecyclerView
         recyclerView.layoutManager = LinearLayoutManager(activity)
-        mAdapter = MessageAdapter(this!!.context!!, mMessages)
+        mAdapter = MessageAdapter(this.context!!, mMessages)
         recyclerView.adapter = mAdapter
+        model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
         (activity as AppCompatActivity).supportActionBar!!.elevation = 0F
+        rootView.tvOwnerName.text = courier.name
+        rootView.tvRate.text = courier.rating.toString()
+        msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerView)
 
-
-        rootView.et_write_message_chat_screen.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(text: Editable?) {
-            }
-
-            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                if (!mTyping) {
-
-                }
-            }
-
-            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-            }
-        })
-
-        NashmiApplication.socketService!!.subscribe("ReceiveMessage", receiveMessageListner)
-
-        rootView.btn_call_driver_chat_screen.setOnClickListener {
-            makeCall(this!!.activity!!, "01117178454")
-        }
-
-        rootView.btn_send_message.setOnClickListener {
-            mTyping = true
-
-            val chatModel = ChatModel()
-            chatModel.type = "chat"
-            chatModel.subtype = "message"
-            val body = Body()
-            body.message = rootView.et_write_message_chat_screen.text.toString()
-            body.orderId = "123456"
-            chatModel.body = body
-            sendMyMessage = rootView.et_write_message_chat_screen.text.toString()
-//            addMessage(rootView.et_write_message_chat_screen.text.toString(), Message.TYPE_MESSAGE_SENT)
-            NashmiApplication.socketService!!.sendMessage("SendMessage", chatModel)
-            rootView.et_write_message_chat_screen.setText("")
-        }
 
         return rootView
 
     }
 
-    val receiveMessageListner = HubEventListener {
-        val jsonData = it!!.arguments[0]
-        val jsonObject: JSONObject = JSONObject(jsonData.asString)
-        val body:JSONObject = jsonObject.get("Body") as JSONObject
-        val receivedMessage = body.get("message").toString()
-        addMessage(sendMyMessage, Message.TYPE_MESSAGE_SENT)
-        addMessage(receivedMessage, Message.TYPE_MESSAGE_RECEIVED)
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        rootView.btn_call_driver_chat_screen.setOnClickListener {
+            makeCall(this.activity!!, courier.phoneNumber)
+        }
+
+        btnChatActions.setOnClickListener {
+            openChatActionsDialoge()
+        }
+
+        rootView.btn_send_message.setOnClickListener {
+            val messageRequest = MessageRequest()
+            messageRequest.orderId = courier.assignedOrder.id
+            messageRequest.type = MessageResponse.TEXT
+            messageRequest.message = rootView.et_write_message_chat_screen.text.toString()
+            model.sendMessage(messageRequest)
+            rootView.et_write_message_chat_screen.setText("")
+        }
+
+        model.listenReceiveMessage()
+        model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
+            mMessages.add(receivedMessage!!)
+            mAdapter!!.notifyItemInserted(mMessages.size - 1)
+
+            //   recyclerView.postDelayed({
+            recyclerView.smoothScrollToPosition(recyclerView.adapter!!.getItemCount() - 1)
+            // }, 100)
+        })
     }
 
-    private fun addMessage(msg: String, msgType: Int) {
-        if (msg == "")
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
+        if (resultCode != Activity.RESULT_OK) {
             return
+        }
 
-        mMessages.add(Message.Builder(msgType).message(msg).build())
-        (mAdapter as MessageAdapter).notifyItemInserted(mMessages.size - 1)
+        super.onActivityResult(requestCode, resultCode, intent)
 
-     //   recyclerView.postDelayed({
-            recyclerView.smoothScrollToPosition(recyclerView.adapter!!.getItemCount() - 1)
-       // }, 100)
+        if (requestCode == RC_OPEN_CAMERA) {
+            EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
+                override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
+                    e!!.printStackTrace()
+                }
+
+                override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
+                    val imagePath = imageFiles[0].absoluteFile.toString()
+                    val base64Image = encodeToBase64(imagePath)
+
+                    val req = MessageRequest()
+                    req.orderId = courier.assignedOrder.id
+                    req.imageBase64 = base64Image!!
+                    req.type = MessageResponse.IMAGE
+                    model.sendMessage(req)
+                }
+            })
+
+
+        }
+
+        if (requestCode == RC_OPEN_GALLERY) {
+            var bitmap: Bitmap? = null
+            bitmap = getSelectedImageFromGallery(this.activity!!, intent)
+            if (bitmap == null) {
+                Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            val req = MessageRequest()
+            req.orderId = courier.assignedOrder.id
+            req.imageBase64 = encodeBitmapToBase64(bitmap)!!
+            req.type = MessageResponse.IMAGE
+            model.sendMessage(req)
+
+
+        }
 
     }
 
@@ -115,6 +150,42 @@ class ChatFragment : Fragment() {
         super.onDestroyView()
         if (activity != null)
             hideKeyboardFromFragment(activity!!, rootView)
+    }
+
+    private fun openChatActionsDialoge() {
+        //create BottomSheetDialog
+        val dialogueView = layoutInflater.inflate(R.layout.bottom_sheet_chat_actions, null)
+        dialog = BottomSheetDialog(this.context!!)
+        dialog.setContentView(dialogueView)
+
+        //init views using dialog.findViewById()
+        val viewSelectImage = dialog.findViewById<View>(R.id.view__select_image_chat)
+        val viewShareLocation = dialog.findViewById<View>(R.id.view__share_location_chat)
+
+        //actions
+
+
+        viewSelectImage!!.setOnClickListener {
+            openPickupImageDialog(this, this.context!!)
+            dialog.hide()
+        }
+
+        viewShareLocation!!.setOnClickListener {
+            val locationUtils = LocationUtils()
+            locationUtils.getCurrentLatLng(activity!!)
+            locationUtils.currentLatLng.observe(this, android.arch.lifecycle.Observer {
+                val messageRequest = MessageRequest()
+                messageRequest.orderId = courier.assignedOrder.id
+                messageRequest.type = MessageResponse.LOCATION
+                messageRequest.location!!.latitude = it!!.latitude
+                messageRequest.location!!.longitude = it.longitude
+                model.sendMessage(messageRequest)
+            })
+            dialog.hide()
+        }
+
+        dialog.show()
+
     }
 
 
