@@ -23,6 +23,9 @@ class LoginResponse() {
         @SerializedName("isComplete")
         var isComplete: Boolean = false
 
+        @SerializedName("isActivated")
+        var isActivated: Boolean = false
+
     }
 
 

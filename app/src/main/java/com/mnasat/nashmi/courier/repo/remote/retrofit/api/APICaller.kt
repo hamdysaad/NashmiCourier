@@ -80,7 +80,6 @@ object APICaller {
                     override fun onNext(t: LoginResponse) {
                         FastSave.getInstance().saveString(USER_ACCESS_TOKEN, t.response.access_token)
                         FastSave.getInstance().saveString(REFRESH_TOKEN, t.response.refreshToken)
-                        callHttp(requestBody!!, apiFunction)
                     }
 
                     override fun onError(e: Throwable) {

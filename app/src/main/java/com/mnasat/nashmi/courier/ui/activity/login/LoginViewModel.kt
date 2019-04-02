@@ -29,6 +29,7 @@ class LoginViewModel : ViewModel() {
     val status = MutableLiveData<String>()
     val isFCMTokenSent = MutableLiveData<Boolean>()
     val isComplete = MutableLiveData<Boolean>()
+    val isActivated = MutableLiveData<Boolean>()
     val observableLoginResponse = MutableLiveData<LoginResponse>()
 
 
@@ -78,6 +79,7 @@ class LoginViewModel : ViewModel() {
                     observableLoginResponse.value = loginResponse
                     isFCMTokenSent.value = true
                     isComplete.value = loginResponse.response.isComplete
+                    isActivated.value = loginResponse.response.isActivated
 
                 }
             }

@@ -100,6 +100,10 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     override fun onError(exception: Exception?) {
         exception!!.printStackTrace()
         thread.interrupt()
+        refreshToken()
+        Handler().postDelayed({
+            connection.connect()
+        },1000)
     }
 
 

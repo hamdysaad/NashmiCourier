@@ -22,6 +22,7 @@ import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
@@ -212,7 +213,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             user.token = it!!.response.access_token
                             FastSave.getInstance().saveString(REFRESH_TOKEN,it.response.refreshToken)
 
-                            if (it.response.isComplete) {
+                            if (it.response.isComplete && it.response.isActivated) {
                                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
                                 verificationViewModel.getUser(getTokenFromsharedPreference(applicationContext))
                                 verificationViewModel.profileInfo.observe(this, Observer {
@@ -220,8 +221,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                     user.gender = it.gender
                                     user.profilePicturePath = it.profilePictureUrl
                                     PrefsUtils.setUserInfo(user, applicationContext)
-
-
                                     FastSave.getInstance().saveString(USER_NAME, it.fullName)
                                     FastSave.getInstance().saveString(USER_EMAIL, it.email)
                                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
@@ -232,6 +231,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                     finish()
                                 })
 
+                            } else if(it.response.isComplete && !it.response.isActivated){
+                                startActivity(Intent(this, PendingActivity::class.java))
                             } else {
                                 startActivity(Intent(this, CompleteProfileActivity::class.java))
                                 finish()

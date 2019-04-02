@@ -145,6 +145,7 @@
     <string name="logout">تسجيل خروج</string>
     <string name="failed_to_logout">فشل تسجيل الخروج</string>
     <string name="select_image">اختر صورة</string>
+    <string name="waiting_for_activation">في انتظار تفعيل الحساب</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
