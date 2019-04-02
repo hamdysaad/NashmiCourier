@@ -16,6 +16,8 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import io.reactivex.disposables.CompositeDisposable
+import retrofit2.Response
+import com.jakewharton.retrofit2.adapter.rxjava2.Result.response
 
 
 class PickupLocationRepo {
@@ -28,7 +30,7 @@ class PickupLocationRepo {
         ApiManager().networkInterface.getDriverStatus()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<DriverStatusResponse> {
+                .subscribe(object : Observer<Response<DriverStatusResponse>> {
                     override fun onComplete() {
 
                     }
@@ -37,8 +39,13 @@ class PickupLocationRepo {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: DriverStatusResponse) {
-                        driverStatusResponse = response
+                    override fun onNext(response: Response<DriverStatusResponse>) {
+                        val statusCode = response.code()
+                        if (statusCode != 400 && statusCode != 401) {
+                            driverStatusResponse = response.body() as DriverStatusResponse
+                        } else {
+                            getDriverStatus()
+                        }
 
                     }
 
@@ -63,7 +70,7 @@ class PickupLocationRepo {
         ApiManager().networkInterface.postDriverStatus(driverStatusModel)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<DriverStatusResponse> {
+                .subscribe(object : Observer<Response<DriverStatusResponse>> {
                     override fun onComplete() {
 
                     }
@@ -73,8 +80,14 @@ class PickupLocationRepo {
 
                     }
 
-                    override fun onNext(response: DriverStatusResponse) {
-                        driverStatusResponse = response
+                    override fun onNext(response: Response<DriverStatusResponse>) {
+                        val statusCode = response.code()
+                        if (statusCode != 400 && statusCode != 401) {
+                            driverStatusResponse = response.body() as DriverStatusResponse
+                        } else {
+                            changeDriverStatus(driverStatusModel, type)
+                        }
+
                     }
 
                     override fun onError(e: Throwable) {
@@ -109,8 +122,8 @@ class PickupLocationRepo {
 
                     override fun onNext(loginResponse: LoginResponse) {
 
-                            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse?.response?.access_token)
-                            FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse?.response?.refreshToken)
+                        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse?.response?.access_token)
+                        FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse?.response?.refreshToken)
 
                         if (type == 1) {
                             if (driverStatusModel != null)

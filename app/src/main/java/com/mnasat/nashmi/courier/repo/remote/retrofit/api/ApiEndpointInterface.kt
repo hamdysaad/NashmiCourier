@@ -14,6 +14,7 @@ import com.mnasat.nashmi.repo.remote.retrofit.dto.langauge.LanguageRequest
 import io.reactivex.Observable
 import io.reactivex.Single
 import retrofit2.Call
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
@@ -31,10 +32,10 @@ interface ApiEndpointInterface{
 
 
     @GET(ApiUrls.DRIVER_STATUS)
-    fun getDriverStatus(): Observable<DriverStatusResponse>
+    fun getDriverStatus(): Observable<Response<DriverStatusResponse>>
 
     @POST(ApiUrls.DRIVER_STATUS)
-    fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Observable<DriverStatusResponse>
+    fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Observable<Response<DriverStatusResponse>>
 
     @POST(ApiUrls.UPDATE_FCM_TOKEN)
     fun updateFcmToken(@Body fcmModel: FcmModel): Call<BaseResponse>
