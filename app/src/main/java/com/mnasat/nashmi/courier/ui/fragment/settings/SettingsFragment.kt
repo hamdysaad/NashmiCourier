@@ -44,6 +44,7 @@ class SettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        root.layoutDirection = setAppViewDirection()
         //Update user information
         val user = Freshchat.getInstance(context!!.applicationContext).user
 

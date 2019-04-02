@@ -33,6 +33,7 @@ import java.util.*
 import java.util.concurrent.TimeUnit
 import android.support.v4.content.ContextCompat.startActivity
 import android.util.Base64
+import android.util.LayoutDirection
 import android.view.inputmethod.InputMethodManager
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
@@ -112,7 +113,7 @@ fun loginWithFirebaseUI(fragmentActivity: FragmentActivity) {
 }
 
 
-fun loginWithFirebase(fragmentActivity: FragmentActivity,phoneNumber : String ,callbacks : PhoneAuthProvider.OnVerificationStateChangedCallbacks){
+fun loginWithFirebase(fragmentActivity: FragmentActivity, phoneNumber: String, callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks) {
 
     if (phoneNumber.isNotEmpty()) {
         PhoneAuthProvider.getInstance().verifyPhoneNumber(
@@ -121,11 +122,10 @@ fun loginWithFirebase(fragmentActivity: FragmentActivity,phoneNumber : String ,c
                 TimeUnit.SECONDS, // Unit of timeout
                 fragmentActivity,             // Activity (for callback binding)
                 callbacks)
-    }else{
-        Toast.makeText(fragmentActivity,fragmentActivity.getString(R.string.write_your_phone_number),Toast.LENGTH_LONG).show()
+    } else {
+        Toast.makeText(fragmentActivity, fragmentActivity.getString(R.string.write_your_phone_number), Toast.LENGTH_LONG).show()
     }
 }
-
 
 
 fun changeLanguage(context: Context, language: String) {
@@ -159,9 +159,9 @@ fun hideActionBar(supportActionBar: android.support.v7.app.ActionBar?) {
     supportActionBar?.hide()
 }
 
-fun openWebViewActivity(url: String , titleRes: String, activity: Activity) {
+fun openWebViewActivity(url: String, titleRes: String, activity: Activity) {
 
-    val intent = Intent(activity,WebViewActivity::class.java)
+    val intent = Intent(activity, WebViewActivity::class.java)
     intent.putExtra("URL", url)
     intent.putExtra("TITLE", titleRes)
     activity.startActivity(intent)
@@ -169,19 +169,19 @@ fun openWebViewActivity(url: String , titleRes: String, activity: Activity) {
 }
 
 
-fun openChangeLangDialog(activity: Activity,context: Context,fragment: Fragment) {
+fun openChangeLangDialog(activity: Activity, context: Context, fragment: Fragment) {
     //create BottomSheetDialog
     val view = activity.layoutInflater.inflate(R.layout.bottom_sheet_language, null)
     val dialog = BottomSheetDialog(activity)
     dialog.setContentView(view)
 
-    var model : SettingViewModel? =null
+    var model: SettingViewModel? = null
     if (fragment is SettingsFragment) {
-         model = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
+        model = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
     }
 
-    model?.changeLanguageStatus?.observe(fragment,android.arch.lifecycle.Observer {
-        if (it == "Success"){
+    model?.changeLanguageStatus?.observe(fragment, android.arch.lifecycle.Observer {
+        if (it == "Success") {
             changeAppLang(context)
             FCMManager.subscribeMainTopic()
             restartApp(activity)
@@ -197,7 +197,7 @@ fun openChangeLangDialog(activity: Activity,context: Context,fragment: Fragment)
         if (Locale.getDefault().language != "en") {
             model?.changeServerLanguage(LanguageRequest("en-US"))
             dialog.dismiss()
-        }else{
+        } else {
             dialog.dismiss()
         }
     }
@@ -205,7 +205,7 @@ fun openChangeLangDialog(activity: Activity,context: Context,fragment: Fragment)
         if (Locale.getDefault().language != "ar") {
             model?.changeServerLanguage(LanguageRequest("ar-EG"))
             dialog.dismiss()
-        }else{
+        } else {
             dialog.dismiss()
         }
     }
@@ -230,7 +230,7 @@ fun doToast(context: Context, message: String) {
     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 }
 
-fun restartApp(activity: Activity){
+fun restartApp(activity: Activity) {
     val restartApp = Intent(activity, MainActivity::class.java)
     restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -255,4 +255,14 @@ fun makeCall(activity: Activity, phoneNumber: String) {
 //        val intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:".plus(phoneNumber)))
         activity.startActivity(intent)
     }
+}
+
+fun setAppViewDirection() : Int{
+    var layoutDirection = 0
+    if (Locale.getDefault().language == "en"){
+        layoutDirection = LayoutDirection.LTR
+    }else {
+        layoutDirection = LayoutDirection.RTL
+    }
+    return layoutDirection
 }

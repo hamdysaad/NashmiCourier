@@ -6,6 +6,7 @@ import android.support.design.widget.NavigationView
 import android.support.v4.view.GravityCompat
 import android.support.v4.widget.DrawerLayout
 import android.support.v7.widget.Toolbar
+import android.util.LayoutDirection
 import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
@@ -36,9 +37,9 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        drawer_layout.layoutDirection = setAppViewDirection()
 
         setupNavigation()
-
         customizeSideMenu()
 
         val intent = intent

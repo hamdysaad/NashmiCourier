@@ -203,7 +203,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 }
             } else {
                 MainActivity.isUpdateLocationOn = false
-                CustomLocationTestService.instance?.connection?.disconnect()
+                if (CustomLocationTestService.instance?.connection?.isConnected == true) {
+                    CustomLocationTestService.instance?.connection?.disconnect()
+                }
                 val intent = Intent(activity, CustomLocationTestService::class.java)
                 activity!!.stopService(intent)
             }
