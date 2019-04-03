@@ -16,6 +16,7 @@ object ApiUrls {
     const val REFRESH_TOKEN = "identity/api/2.0/Account/RefreshToken"
     const val CHANGE_LANGUAGE = "identity/api/2.0/Account/Language"
     const val LOGOUT = "identity/api/2.0/Account/Logout"
+    const val ORDER_STATUS = "ordering/api/1.0/Orders/State"
 
 
 }

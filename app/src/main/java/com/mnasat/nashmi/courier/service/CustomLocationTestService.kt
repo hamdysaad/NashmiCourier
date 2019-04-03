@@ -26,9 +26,6 @@ import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception
 
 
-//import android.support.test.internal.runner.junit4.statement.UiThreadStatement.runOnUiThread
-
-
 class CustomLocationTestService : Service(), HubConnectionListener {
 
 
@@ -97,13 +94,17 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         thread.interrupt()
     }
 
+    var count = 0
     override fun onError(exception: Exception?) {
         exception!!.printStackTrace()
         thread.interrupt()
-        refreshToken()
+
+        count++
+        if (count < 2)
+            refreshToken()
         Handler().postDelayed({
             connection.connect()
-        },1000)
+        }, 1000)
     }
 
 
@@ -256,8 +257,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
         if (!isSocketConnected) {
 
-          /*  val connect = ConnectSocket()
-            Thread(connect).start()*/
+            /*  val connect = ConnectSocket()
+              Thread(connect).start()*/
             connection.connect()
 
         }
@@ -329,12 +330,11 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
 
-
     override fun onDestroy() {
         super.onDestroy()
         if (connection.isConnected) {
             connection.disconnect()
-            Log.d("CustomLocationService","OnDestroy : Connection is closed")
+            Log.d("CustomLocationService", "OnDestroy : Connection is closed")
         }
         try {
             thread.interrupt()
@@ -345,7 +345,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         }
 
         stopSelf()
-        Log.d("CustomLocationService","OnDestroy : Service is destroyed")
+        Log.d("CustomLocationService", "OnDestroy : Service is destroyed")
 
 
     }

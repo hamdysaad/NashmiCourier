@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
+import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
@@ -49,6 +50,10 @@ interface ApiEndpointInterface{
 
     @POST(ApiUrls.CHANGE_LANGUAGE)
     fun changeLanguage(@Body request: LanguageRequest): Single<Response<LoginResponse>>
+
+
+    @GET(ApiUrls.ORDER_STATUS)
+    fun getOrderStatus(): Observable<Response<GetOrderStatusResponse>>
 
     @POST(ApiUrls.LOGOUT)
     fun logout(): Completable

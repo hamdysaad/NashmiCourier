@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import android.util.Log
+import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.CustomLocationTestService
 import com.mnasat.nashmi.courier.service.Request
@@ -14,6 +15,10 @@ import org.json.JSONObject
 
 
 class OrderProcessViewModel : ViewModel() {
+
+    var MLDOrderStatusResponse = MutableLiveData<GetOrderStatusResponse>()
+    var getOrderStatusResponse : GetOrderStatusResponse? = null
+    var orderProcessRepo = OrderProcessRepo()
 
     @SuppressLint("StaticFieldLeak")
     val mSocketService = CustomLocationTestService.instance
@@ -28,6 +33,13 @@ class OrderProcessViewModel : ViewModel() {
             Log.d("OrderProcessViewModel", "" + event)
         }
 
+    }
+
+    fun getOrderStatus(){
+        getOrderStatusResponse = orderProcessRepo.getOrderStatus()
+        if (getOrderStatusResponse !=null){
+            MLDOrderStatusResponse.postValue(getOrderStatusResponse)
+        }
     }
 
 }

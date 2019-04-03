@@ -2,14 +2,12 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 
 import android.Manifest
-import android.animation.ValueAnimator
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Bundle
-import android.os.Handler
 import android.support.v4.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
@@ -21,18 +19,9 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.service.Request
 import kotlinx.android.synthetic.main.fragment_order_process.view.*
-import com.google.maps.model.DirectionsResult
-import com.google.maps.DirectionsApiRequest
-import com.google.maps.PendingResult
-import android.support.v4.content.ContextCompat
-import com.google.maps.internal.PolylineEncoding
-import com.google.maps.model.DirectionsRoute
-import android.os.Looper
 import android.support.v4.app.ActivityCompat
 import android.view.KeyEvent
-import android.view.animation.LinearInterpolator
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
@@ -40,18 +29,17 @@ import com.akexorcist.googledirection.constant.AvoidType
 import com.akexorcist.googledirection.model.Direction
 import com.akexorcist.googledirection.model.Leg
 import com.akexorcist.googledirection.util.DirectionConverter
+import com.appizona.yehiahd.fastsave.FastSave
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
-import com.futuremind.recyclerviewfastscroll.Utils
 import com.google.android.gms.maps.model.*
+import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_pick_up_location.*
-import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import org.json.JSONObject
 
@@ -68,12 +56,20 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 step_view_order_process.go(3, true)
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[2].toString()
+
+                orderStatusResponse.driver.status = step
+                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS,orderStatusResponse)
             } else if (step == 4) {
                 updateOrderStatusModel.status = 6
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[3].toString()
                 step_view_order_process.done(true)
+
+                orderStatusResponse.driver.status = step
+                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS,null)
             }
+
+
 
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
 
@@ -157,7 +153,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     var dropOffItemLocation: LatLng? = null
     var mapMarker: Marker? = null
 
-
+    private var orderStatusResponse = GetOrderStatusResponse()
     var directionPositionListClone: ArrayList<LatLng>? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -174,6 +170,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
 
+
+        model.MLDOrderStatusResponse.observe(this, Observer {
+            if (it !=null){
+                orderStatusResponse = it
+                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS,it)
+            }
+        })
 
         rootView.ib_chat_driver_order_process.setOnClickListener {
             Navigation.findNavController(rootView).navigate(R.id.action_orderProcessFragment_to_chatFragment)
@@ -222,6 +225,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
             if (step == 2) {
                 updateOrderStatusModel.status = 4
+
+                orderStatusResponse.driver.status = step
+                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS,orderStatusResponse)
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 step_view_order_process.go(2, true)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[1].toString()

@@ -49,7 +49,7 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
 
                 val args = Bundle()
-//            args.putString(NOTIFICATION_INTENT, notificationClick)
+//              args.putString(NOTIFICATION_INTENT, notificationClick)
                 args.putString(NOTIFICATION_DATA, notificationData)
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
             }else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT,false)){

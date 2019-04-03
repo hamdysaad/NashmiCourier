@@ -231,6 +231,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (activity != null) {
                 sendDriverLocationModel.orderId = orderId
                 CustomLocationTestService.instance?.sendMessage("DeclineOrder", sendDriverLocationModel)
+
                 val intent = Intent(activity, MainActivity::class.java)
                 activity!!.finish()
                 activity!!.startActivity(intent)
