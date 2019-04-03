@@ -92,14 +92,13 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         model!!.tokenMutableLiveData.observe(this, Observer<String> {
             saveTokenInsharedPreference(it!!, context = baseContext)
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it)
-            Log.d("Verification Activity","access token: "+ FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
-
+            Log.d("Verification Activity", "access token: " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
 
 
         })
 
         model!!.refreshTokenMutableLiveData.observe(this, Observer<String> {
-//            saveTokenInsharedPreference(it!!, context = baseContext)
+            //            saveTokenInsharedPreference(it!!, context = baseContext)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it)
 
         })
@@ -211,7 +210,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                         Log.d(TAG, "signInWithCredential:success")
                         model!!.observableLoginResponse.observe(this, Observer {
                             user.token = it!!.response.access_token
-                            FastSave.getInstance().saveString(REFRESH_TOKEN,it.response.refreshToken)
+                            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
 
                             if (it.response.isComplete && it.response.isActivated) {
                                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
@@ -226,12 +225,14 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
                                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
 
-                                    startActivity(Intent(this, MainActivity::class.java)
-                                            .putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent))
+                                    var mainActivityIntent = Intent(this, MainActivity::class.java)
+                                    mainActivityIntent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
+                                    mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                    startActivity(mainActivityIntent)
                                     finish()
                                 })
 
-                            } else if(it.response.isComplete && !it.response.isActivated){
+                            } else if (it.response.isComplete && !it.response.isActivated) {
                                 startActivity(Intent(this, PendingActivity::class.java))
                             } else {
                                 startActivity(Intent(this, CompleteProfileActivity::class.java))
