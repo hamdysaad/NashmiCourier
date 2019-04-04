@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import com.mnasat.nashmi.courier.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
@@ -54,6 +55,9 @@ interface ApiEndpointInterface{
 
     @GET(ApiUrls.ORDER_STATUS)
     fun getOrderStatus(): Observable<Response<GetOrderStatusResponse>>
+
+    @GET(ApiUrls.DRIVER_STATE)
+    fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>
 
     @POST(ApiUrls.LOGOUT)
     fun logout(): Completable

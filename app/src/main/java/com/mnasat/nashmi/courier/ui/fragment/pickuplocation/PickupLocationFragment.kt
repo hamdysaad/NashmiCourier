@@ -221,7 +221,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             sendDriverLocationModel.orderId = orderId
             CustomLocationTestService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
             val args = Bundle()
-            args.putString(ORDER_ID, orderId)
             args.putString(LOCATION, jsonString)
             Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
 
@@ -324,8 +323,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     override fun onDestroy() {
         super.onDestroy()
-        if (isMyServiceRunning(CustomLocationTestService::class.java))
-            activity?.unbindService(CustomLocationTestService.mConnection)
+       /* if (isMyServiceRunning(CustomLocationTestService::class.java)) {
+            val intent = Intent(activity, CustomLocationTestService::class.java)
+            activity?.stopService(intent)
+        }*/
     }
 
     private fun setUpMap() {

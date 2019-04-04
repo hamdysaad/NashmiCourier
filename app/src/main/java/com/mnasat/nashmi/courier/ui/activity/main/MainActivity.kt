@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
 import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
 import android.support.design.widget.NavigationView
 import android.support.v4.view.GravityCompat
@@ -16,6 +17,8 @@ import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.driver_has_order_or_not_response.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.utilis.*
@@ -25,47 +28,65 @@ import kotlinx.android.synthetic.main.activity_main.*
 class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
 
     companion object {
-         var isUpdateLocationOn = false
-         var isFcmSent = false
+        var isUpdateLocationOn = false
+        var isFcmSent = false
     }
 
     var navController: NavController? = null
     lateinit var toolbar: Toolbar
     lateinit var drawerLayout: DrawerLayout
     lateinit var navigationView: NavigationView
-
+    private lateinit var model: MainActivityViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         drawer_layout.layoutDirection = setAppViewDirection()
+        model = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+
 
         setupNavigation()
         customizeSideMenu()
 
         val intent = intent
-        if (intent !=null){
+        if (intent != null) {
 
-            if (intent.getStringExtra(NOTIFICATION_DATA) !=null) {
+            if (intent.getStringExtra(NOTIFICATION_DATA) != null) {
                 val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
 
                 val args = Bundle()
 //              args.putString(NOTIFICATION_INTENT, notificationClick)
                 args.putString(NOTIFICATION_DATA, notificationData)
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
-            }else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT,false)){
-                isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT,false)
+            } else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
+                isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
 
             }
         }
     }
 
 
-    fun disableActionBarBackButton(){
+    override fun onResume() {
+        super.onResume()
+
+        if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
+            model.getDriverState()
+            model.MLDDriverStateResponse.observe(this, Observer {
+                if (it != null) {
+//                FastSave.getInstance().saveObject(DRIVER_STATE_OBEJCT,it)
+                    val args = Bundle()
+                    args.putSerializable(DRIVER_STATE_OBEJCT, it)
+                    navController!!.navigate(R.id.orderProcessFragment, args)
+//                    Navigation.findNavController(drawer_layout).navigate(R.id.orderProcessFragment, args)
+                }
+            })
+        }
+    }
+    fun disableActionBarBackButton() {
         supportActionBar?.setDisplayHomeAsUpEnabled(false)
         supportActionBar?.setDisplayShowHomeEnabled(false)
     }
 
-    fun enableActionBarBackButton(){
+    fun enableActionBarBackButton() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setDisplayShowHomeEnabled(true)
     }
@@ -81,7 +102,6 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
         })
         setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
-
 
 
         //hide not needed items menu

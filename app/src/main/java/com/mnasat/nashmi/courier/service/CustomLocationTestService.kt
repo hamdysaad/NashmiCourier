@@ -96,6 +96,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     var count = 0
     override fun onError(exception: Exception?) {
+        Log.e("CustomLocationService","Error")
         exception!!.printStackTrace()
         thread.interrupt()
 

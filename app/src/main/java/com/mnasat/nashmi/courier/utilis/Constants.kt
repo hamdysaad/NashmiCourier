@@ -46,6 +46,7 @@ const val ORDER_DETAILS = "order_details"
 const val PENDING_INTENT_REQUEST_CODE = 5
 const val NOTIFICATION_DATA = "notification_data"
 var REQUESTED_ORDER_DETAILS = "requested_order_details"
+var DRIVER_STATE_OBEJCT = "driver_state_object"
 const val USER_NAME = "user_name"
 const val USER_EMAIL = "user_email"
 const val USER_COUNTRY_CODE = "phone_country_code"
