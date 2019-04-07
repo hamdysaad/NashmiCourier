@@ -9,14 +9,17 @@ class MainActivityViewModel : ViewModel() {
 
     var mainActivityRepo = MainActivityRepo()
     var driverStateResponse  = GetDriverOrderStatesResponse()
-    var MLDDriverStateResponse = MutableLiveData<Response>()
+    var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse>()
 
     fun getDriverState(){
-        driverStateResponse = mainActivityRepo.getDriverStates()
-        if (driverStateResponse.response !=null){
-            MLDDriverStateResponse.postValue(driverStateResponse.response)
-        }
+        /*driverStateResponse = mainActivityRepo.getDriverStates()
+        if (driverStateResponse.response !=null){*/
+//            mLDDriverStateResponse.postValue(driverStateResponse)
+            mLDDriverStateResponse = mainActivityRepo.getDriverStates()
+//        }
 
     }
+
+
 
 }

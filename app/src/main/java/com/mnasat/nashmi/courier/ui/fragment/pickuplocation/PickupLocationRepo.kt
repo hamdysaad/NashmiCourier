@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 
+import android.arch.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
@@ -16,9 +17,12 @@ import retrofit2.Response
 class PickupLocationRepo {
 
     var driverStatusResponse = DriverStatusResponse()
+    var mLDDriverStatusResponse = MutableLiveData<DriverStatusResponse>()
     private val disposables = CompositeDisposable()
 
-    fun getDriverStatus(): DriverStatusResponse {
+    var count = 0
+    //    fun getDriverStatus(): DriverStatusResponse {
+    fun getDriverStatus(): MutableLiveData<DriverStatusResponse> {
 
         ApiManager().networkInterface.getDriverStatus()
                 .subscribeOn(Schedulers.io())
@@ -36,8 +40,10 @@ class PickupLocationRepo {
                         val statusCode = response.code()
                         if (statusCode != 400 && statusCode != 401) {
                             driverStatusResponse = response.body() as DriverStatusResponse
+                            mLDDriverStatusResponse.postValue(driverStatusResponse)
                         } else {
-                            getDriverStatus()
+                            if (count < 2)
+                                getDriverStatus()
                         }
 
                     }
@@ -49,8 +55,13 @@ class PickupLocationRepo {
 
                 })
 
-        return driverStatusResponse
+//        return driverStatusResponse
+
+        return mLDDriverStatusResponse
+
     }
+
+
 
 
     /*

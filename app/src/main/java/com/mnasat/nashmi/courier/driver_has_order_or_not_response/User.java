@@ -22,7 +22,7 @@ public class User implements Serializable
     private String profilePictureUrl;
     @SerializedName("rate")
     @Expose
-    private Integer rate;
+    private Double rate;
     private final static long serialVersionUID = 8912477373123327983L;
 
     public String getId() {
@@ -57,11 +57,11 @@ public class User implements Serializable
         this.profilePictureUrl = profilePictureUrl;
     }
 
-    public Integer getRate() {
+    public Double getRate() {
         return rate;
     }
 
-    public void setRate(Integer rate) {
+    public void setRate(Double rate) {
         this.rate = rate;
     }
 

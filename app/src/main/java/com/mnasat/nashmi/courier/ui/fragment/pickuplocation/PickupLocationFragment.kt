@@ -55,6 +55,7 @@ import com.google.maps.PendingResult
 import com.google.maps.internal.PolylineEncoding
 import com.google.maps.model.DirectionsResult
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.receive_user.Body
 import com.mnasat.nashmi.courier.model.recieve_order.DropOffLocation
@@ -64,6 +65,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeD
 import com.mnasat.nashmi.courier.service.*
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
@@ -93,8 +95,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private var dropOffItemLocation: LatLng? = null
 
     lateinit var model: PickupLocationViewModel
+    private lateinit var mainActivityViewModel: MainActivityViewModel
 
 
+    var customServiceIntent : Intent? = null
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
         const val REQUEST_CHECK_SETTINGS = 2
@@ -131,21 +135,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         val mapFragment = this.childFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
         mapFragment.getMapAsync(this)
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
 
         jsonString = arguments?.getString(NOTIFICATION_DATA)
 
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
-        model.getDriverStatus()
-
-        model.isOnline.observe(this, Observer<Boolean> {
-            if (it != null && it == true) {
-
-            } else {
-
-            }
-        })
-
         model.driverStatus.observe(this, Observer {
             if (it != null)
                 Log.d("PickupLocationFragment", it)
@@ -183,6 +178,17 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
 
+
+        model.isOnline.observe(this, Observer<Boolean> {
+            if (it == true) {
+                /*  toggleSwitch.isOn = true
+                  if (CustomLocationTestService.instance == null || !CustomLocationTestService.instance!!.connection.isConnected)
+                      launchBackgroundService()*/
+            } else {
+
+            }
+        })
+
         toggleSwitch.setOnToggledListener { toggleableView, isOn ->
             val driverStatusModel = ChangeDriverStatusModel()
             driverStatusModel.isOnline = isOn
@@ -192,14 +198,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             if (isOn) {
                 if (lastLocation != null) {
-                    MainActivity.isUpdateLocationOn = true
-                    val intent = Intent(activity, CustomLocationTestService::class.java)
+                    customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
                     val b = Bundle()
                     b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
                     b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-                    intent.putExtras(b)
-                    ContextCompat.startForegroundService(activity!!.baseContext, intent)
-                    activity?.bindService(intent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+                    customServiceIntent!!.putExtras(b)
+                    ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
+                    activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
                 }
             } else {
                 MainActivity.isUpdateLocationOn = false
@@ -210,6 +215,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 activity!!.stopService(intent)
             }
         }
+
+
+
+        Handler().postDelayed({
+            model.getDriverStatus()
+        }, 500)
+
 
         model.driverMessage.observe(this, Observer {
             //            Toast.makeText(activity?.baseContext, it, Toast.LENGTH_SHORT).show()
@@ -240,6 +252,29 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 
+   /* fun launchBackgroundService() {
+        MainActivity.isUpdateLocationOn = true
+
+        if (lastLocation == null) {
+            detectLocation()
+            Handler().postDelayed({
+               startService()
+            },2000)
+        }else{
+           startService()
+        }
+    }*/
+
+   /* fun startService(){
+        customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
+        val b = Bundle()
+        b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
+        b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
+        customServiceIntent!!.putExtras(b)
+        ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
+        activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+    }*/
+
     override fun onMarkerClick(p0: Marker?) = false
 
 
@@ -253,6 +288,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
+
+
         if (jsonString != null) {
             header.visibility = View.VISIBLE
             driver_new_order_footer.visibility = View.VISIBLE
@@ -323,10 +360,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     override fun onDestroy() {
         super.onDestroy()
-       /* if (isMyServiceRunning(CustomLocationTestService::class.java)) {
-            val intent = Intent(activity, CustomLocationTestService::class.java)
-            activity?.stopService(intent)
-        }*/
+        /* if (isMyServiceRunning(CustomLocationTestService::class.java)) {
+             val intent = Intent(activity, CustomLocationTestService::class.java)
+             activity?.stopService(intent)
+         }*/
     }
 
     private fun setUpMap() {
@@ -375,6 +412,20 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         })
 
 
+        if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
+            mainActivityViewModel.getDriverState()
+            mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
+                if (it != null) {
+//                FastSave.getInstance().saveObject(DRIVER_STATE_OBEJCT,it)
+                    val args = Bundle()
+                    args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
+//                    navController!!.navigate(R.id.orderProcessFragment, args)
+                    Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+                }
+            })
+        }
+
+
     }
 
 
@@ -411,10 +462,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (resultCode == Activity.RESULT_OK) {
-                if (map != null)
+                if (map != null) {
                     Handler().postDelayed({
                         detectLocation()
                     }, 2000)
+                }else{
+                    setUpMap()
+                }
 
             }
         }

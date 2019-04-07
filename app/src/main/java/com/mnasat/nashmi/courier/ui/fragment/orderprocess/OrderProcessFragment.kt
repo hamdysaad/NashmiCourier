@@ -37,6 +37,7 @@ import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.model.get_order_status.Driver
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
@@ -62,28 +63,29 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[2].toString()
 
-//                orderStatusResponse.driver.status = step
                 orderStatusDriverObj.orderStatus = step
                 response.order = orderStatusDriverObj
-                orderStatusResponse.response= response
+                orderStatusResponse.response = response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
+
             } else if (step == 4) {
                 updateOrderStatusModel.status = 6
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[3].toString()
                 step_view_order_process.done(true)
 
-//                orderStatusResponse.driver.status = step
                 orderStatusDriverObj.orderStatus = step
                 response.order = orderStatusDriverObj
-                orderStatusResponse.response= response
+                orderStatusResponse.response = response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
+                btnChangeStatus.isEnabled = false
+
+                val mainActivityIntent = Intent(activity, MainActivity::class.java)
+                mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                activity!!.finish()
+                startActivity(mainActivityIntent)
             }
-
-
-
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
-
         }
 
     }
@@ -170,9 +172,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     private var response = Response()
     var directionPositionListClone: ArrayList<LatLng>? = null
 
+    var userData: Response? = null
+    var args: Bundle? = null
+    lateinit var rootView: View
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        val rootView = inflater.inflate(R.layout.fragment_order_process, null)
+        rootView = inflater.inflate(R.layout.fragment_order_process, null)
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
         (activity as MainActivity).disableActionBarBackButton()
@@ -186,22 +192,20 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
         mainActivityViewModel.getDriverState()
-        mainActivityViewModel.MLDDriverStateResponse.observe(this, Observer {
-            if (it !=null) {
+        mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
+            if (it != null) {
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
             }
         })
 
-      /*  model.MLDOrderStatusResponse.observe(this, Observer {
-            if (it != null) {
-                orderStatusResponse = it
-                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
-            }
-        })*/
+        /*  model.MLDOrderStatusResponse.observe(this, Observer {
+              if (it != null) {
+                  orderStatusResponse = it
+                  FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
+              }
+          })*/
 
-        rootView.ib_chat_driver_order_process.setOnClickListener {
-            Navigation.findNavController(rootView).navigate(R.id.action_orderProcessFragment_to_chatFragment)
-        }
+
 
 
         rootView.shimmer_frame_driver_info.startShimmerAnimation()
@@ -241,6 +245,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
 
 
+        ib_chat_driver_order_process.setOnClickListener {
+            args!!.putSerializable(ARG_COURIER, userData)
+            Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
+        }
+
         model.step.observe(this, Observer {
             this.step = it!!
 
@@ -248,7 +257,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 updateOrderStatusModel.status = 4
                 orderStatusDriverObj.orderStatus = step
                 response.order = orderStatusDriverObj
-                orderStatusResponse.response= response
+                orderStatusResponse.response = response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 step_view_order_process.go(2, true)
@@ -296,12 +305,31 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             pickupItemLocation = LatLng(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble())
             dropOffItemLocation = LatLng(dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
 
+            userData = Response()
+            var user = User()
+            user.fullName = clientName
+            user.profilePictureUrl = clientProfilePic
+            user.phoneNumber = clientPhoneNumber
+            user.rate = buyerInfo.get("rate").toString().toDouble()
+            userData!!.user = user
+            args = Bundle()
+            args?.putSerializable(ARG_COURIER, userData)
         } else {
 
+            /* val args = Bundle()
+             args.putString(LOCATION, jsonString)
+             Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
+
             val response: Response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
-            if (response != null) {
+            if (response?.user != null) {
                 if (response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty())
                     Picasso.with(activity).load(response.user.profilePictureUrl).resize(100, 100).centerCrop().into(iv_search_driver_loading)
+
+
+                userData = response
+                args = Bundle()
+                args?.putSerializable(ARG_COURIER, userData)
+
 
                 clientName = response.user.fullName
                 clientPhoneNumber = response.user.phoneNumber
@@ -312,9 +340,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                         , response.order.dropOffLocation.longitude.toString().toDouble())
 
                 updateOrderStatusModel.orderId = response.order.id
+                orderId = response.order.id
 
-
-               // FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
+                // FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
 //                Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 step_view_order_process.go(FastSave.getInstance()
                         .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus

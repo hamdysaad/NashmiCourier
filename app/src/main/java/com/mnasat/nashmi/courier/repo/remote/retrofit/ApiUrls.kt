@@ -17,7 +17,8 @@ object ApiUrls {
     const val CHANGE_LANGUAGE = "identity/api/2.0/Account/Language"
     const val LOGOUT = "identity/api/2.0/Account/Logout"
     const val ORDER_STATUS = "ordering/api/1.0/Orders/State"
-    const val DRIVER_STATE = "ordering/api/1.0/Drivers/status"
+//    const val DRIVER_STATE = "ordering/api/1.0/Drivers/State"
+    const val DRIVER_STATE = "ordering/api/1.0/Orders/Driver/State"
 
 
 }

@@ -18,6 +18,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.driver_has_order_or_not_response.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
@@ -41,7 +42,6 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         drawer_layout.layoutDirection = setAppViewDirection()
-        model = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
 
         setupNavigation()
@@ -64,23 +64,6 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         }
     }
 
-
-    override fun onResume() {
-        super.onResume()
-
-        if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
-            model.getDriverState()
-            model.MLDDriverStateResponse.observe(this, Observer {
-                if (it != null) {
-//                FastSave.getInstance().saveObject(DRIVER_STATE_OBEJCT,it)
-                    val args = Bundle()
-                    args.putSerializable(DRIVER_STATE_OBEJCT, it)
-                    navController!!.navigate(R.id.orderProcessFragment, args)
-//                    Navigation.findNavController(drawer_layout).navigate(R.id.orderProcessFragment, args)
-                }
-            })
-        }
-    }
     fun disableActionBarBackButton() {
         supportActionBar?.setDisplayHomeAsUpEnabled(false)
         supportActionBar?.setDisplayShowHomeEnabled(false)
@@ -150,11 +133,11 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             }
             R.id.nav_my_orders -> {
                 val args = Bundle()
-                val courier = Courier()
-                courier.phoneNumber = "01113587336"
-                courier.name = "Shehab ElSarky"
-                courier.rating = 2.5
-                args.putSerializable(ARG_COURIER, courier)
+                val user = User()
+                user.phoneNumber = "01113587336"
+                user.fullName = "Shehab ElSarky"
+                user.rate = 2.5
+                args.putSerializable(ARG_COURIER, user)
                 navController!!.navigate(R.id.chatFragment, args)
             }
 

@@ -30,6 +30,7 @@ public class SplashActivity extends BaseActivity {
 
 
 
+
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }

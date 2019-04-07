@@ -21,6 +21,7 @@ import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.content.ServiceConnection
 import android.os.Build
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.gson.JsonObject
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception

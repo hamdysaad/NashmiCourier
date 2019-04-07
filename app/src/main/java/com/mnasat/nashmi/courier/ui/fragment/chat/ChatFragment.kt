@@ -17,6 +17,8 @@ import android.view.ViewGroup
 import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.utilis.*
@@ -35,7 +37,8 @@ class ChatFragment : Fragment() {
     private var mAdapter: RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
     private lateinit var model: ChatViewModel
-    private lateinit var courier: Courier
+    private lateinit var user: Response
+    private lateinit var userData: User
     lateinit var dialog: BottomSheetDialog
     lateinit var msgHandler: MessageHandler
     lateinit var rootView: View
@@ -45,7 +48,8 @@ class ChatFragment : Fragment() {
                               savedInstanceState: Bundle?): View? {
         //get order object from previous fragment
         if (arguments != null) {
-            courier = arguments!!.getSerializable(ARG_COURIER) as Courier
+            user = arguments!!.getSerializable(ARG_COURIER) as Response
+            userData = user.user
         }
 
         //init
@@ -56,8 +60,8 @@ class ChatFragment : Fragment() {
         recyclerView.adapter = mAdapter
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
         (activity as AppCompatActivity).supportActionBar!!.elevation = 0F
-        rootView.tvOwnerName.text = courier.name
-        rootView.tvRate.text = courier.rating.toString()
+        rootView.tvOwnerName.text = userData.fullName
+        rootView.tvRate.text = userData.rate.toString()
         msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerView)
 
 
@@ -70,7 +74,7 @@ class ChatFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         rootView.btn_call_driver_chat_screen.setOnClickListener {
-            makeCall(this.activity!!, courier.phoneNumber)
+            makeCall(this.activity!!, userData.phoneNumber)
         }
 
         btnChatActions.setOnClickListener {
@@ -79,7 +83,7 @@ class ChatFragment : Fragment() {
 
         rootView.btn_send_message.setOnClickListener {
             val messageRequest = MessageRequest()
-            messageRequest.orderId = courier.assignedOrder.id
+            messageRequest.orderId = user.order.id
             messageRequest.type = MessageResponse.TEXT
             messageRequest.message = rootView.et_write_message_chat_screen.text.toString()
             model.sendMessage(messageRequest)
@@ -116,7 +120,7 @@ class ChatFragment : Fragment() {
                     val base64Image = encodeToBase64(imagePath)
 
                     val req = MessageRequest()
-                    req.orderId = courier.assignedOrder.id
+                    req.orderId = user.order.id
                     req.imageBase64 = base64Image!!
                     req.type = MessageResponse.IMAGE
                     model.sendMessage(req)
@@ -135,7 +139,7 @@ class ChatFragment : Fragment() {
             }
 
             val req = MessageRequest()
-            req.orderId = courier.assignedOrder.id
+            req.orderId = user.order.id
             req.imageBase64 = encodeBitmapToBase64(bitmap)!!
             req.type = MessageResponse.IMAGE
             model.sendMessage(req)
@@ -175,7 +179,7 @@ class ChatFragment : Fragment() {
             locationUtils.getCurrentLatLng(activity!!)
             locationUtils.currentLatLng.observe(this, android.arch.lifecycle.Observer {
                 val messageRequest = MessageRequest()
-                messageRequest.orderId = courier.assignedOrder.id
+                messageRequest.orderId = user.order.id
                 messageRequest.type = MessageResponse.LOCATION
                 messageRequest.location!!.latitude = it!!.latitude
                 messageRequest.location!!.longitude = it.longitude

@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
+import android.app.Application
+import android.arch.lifecycle.AndroidViewModel
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import android.content.Context
@@ -18,7 +20,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class PickupLocationViewModel : ViewModel(){
+class PickupLocationViewModel(application: Application) : AndroidViewModel(application) {
 
     val getDriverStatus = MutableLiveData<String>()
     val getDriverMessage = MutableLiveData<String>()
@@ -28,19 +30,18 @@ class PickupLocationViewModel : ViewModel(){
     var pickupLocationRepo : PickupLocationRepo = PickupLocationRepo()
 
     var driverStatusResponse = DriverStatusResponse()
+    var mLDDriverStatusResponse = MutableLiveData<DriverStatusResponse>()
 
+
+    init {
+        mLDDriverStatusResponse =  pickupLocationRepo.getDriverStatus()
+    }
 
 
     fun getDriverStatus(){
-        driverStatusResponse =  pickupLocationRepo.getDriverStatus()
-
-//        driverStatusResponse =  pickupLocationRepo.refreshToken(1,null)
-        if (driverStatusResponse.response != null) {
-            getDriverStatus.value = driverStatusResponse.status
-            getDriverMessage.value = driverStatusResponse.message
-            isOnline.value = driverStatusResponse.response.isOnline
-
-        }
+            getDriverStatus.value = mLDDriverStatusResponse.value?.status
+            getDriverMessage.value = mLDDriverStatusResponse.value?.message
+            isOnline.postValue(mLDDriverStatusResponse.value?.response?.isOnline)
     }
 
 
