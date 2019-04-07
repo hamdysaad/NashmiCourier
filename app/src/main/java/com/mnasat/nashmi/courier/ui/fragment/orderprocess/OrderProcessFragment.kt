@@ -4,6 +4,7 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 import android.Manifest
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -21,6 +22,7 @@ import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.fragment_order_process.view.*
 import android.support.v4.app.ActivityCompat
+import android.support.v4.content.ContextCompat
 import android.view.KeyEvent
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
@@ -41,6 +43,7 @@ import com.mnasat.nashmi.courier.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.model.get_order_status.Driver
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.service.CustomLocationTestService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
@@ -246,6 +249,15 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
 
         ib_chat_driver_order_process.setOnClickListener {
+            if (CustomLocationTestService.instance == null || CustomLocationTestService.instance?.connection?.isConnected == false){
+               var customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
+                val b = Bundle()
+                b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT,"").toDouble())
+                b.putDouble(USER_CURRENT_LONG, FastSave.getInstance().getString(USER_CACHED_LNG,"").toDouble())
+                customServiceIntent.putExtras(b)
+                ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
+                activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+            }
             args!!.putSerializable(ARG_COURIER, userData)
             Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
         }
@@ -315,17 +327,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             args = Bundle()
             args?.putSerializable(ARG_COURIER, userData)
         } else {
-
-            /* val args = Bundle()
-             args.putString(LOCATION, jsonString)
-             Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
-
             val response: Response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
             if (response?.user != null) {
                 if (response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty())
                     Picasso.with(activity).load(response.user.profilePictureUrl).resize(100, 100).centerCrop().into(iv_search_driver_loading)
-
-
                 userData = response
                 args = Bundle()
                 args?.putSerializable(ARG_COURIER, userData)

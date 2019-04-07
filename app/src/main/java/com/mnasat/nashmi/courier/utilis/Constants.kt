@@ -38,7 +38,10 @@ const val REQUEST = 112
 const val USER_ACCESS_TOKEN = "user_access_token"
 const val FIREBASE_TOKEN = "firebase_token"
 const val USER_CURRENT_LAT = "user_current_lat"
+
 const val USER_CURRENT_LONG = "user_current_long"
+var USER_CACHED_LAT = "user_cached_lat"
+var USER_CACHED_LNG = "user_cached_lng"
 const val CHANNEL_ID = "NOTIFICATION_CHANNEL"
 const val CHANNEL_CLICK = "NOTIFICATION_CLICK"
 const val NOTIFICATION_INTENT = "NOTIFICATION_INTENT"

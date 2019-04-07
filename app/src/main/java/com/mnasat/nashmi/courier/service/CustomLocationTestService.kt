@@ -257,6 +257,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
 
+        FastSave.getInstance().saveString(USER_CACHED_LAT,firstLat.toString())
+        FastSave.getInstance().saveString(USER_CACHED_LNG,firstLong.toString())
         if (!isSocketConnected) {
 
             /*  val connect = ConnectSocket()

@@ -15,7 +15,7 @@ import com.mnasat.nashmi.courier.utilis.refreshToken
 import dagger.Provides
 import okhttp3.Response
 import com.jakewharton.retrofit2.adapter.rxjava2.Result.response
-
+import java.util.concurrent.TimeUnit
 
 
 @Module
@@ -34,25 +34,16 @@ class NetworkModule {
     @NetworkScope
     fun okHttpClient(tokenAuthenticator: TokenAuthenticator, loggingInterceptor: HttpLoggingInterceptor): OkHttpClient {
         return OkHttpClient.Builder()
+                .connectTimeout(30, TimeUnit.SECONDS)
+                .writeTimeout(30, TimeUnit.SECONDS)
+                .readTimeout(30, TimeUnit.SECONDS)
                 .addInterceptor { chain ->
                     val request = chain.request()
                     val newRequest = request.newBuilder()
                             .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                             .addHeader("Accept-Language", getAppLanguage())
                             .build()
-                    //this block is add newly
-                  /*  val response: Response = chain.proceed(newRequest)
-                    if (response.code() == 401) {
-                        refreshToken()
-                    }*/
 
-                   /* var tryCount = 0
-                    while ((chain.proceed(newRequest).code()==401 || chain.proceed(newRequest).code()==400 )&& tryCount < 2) {
-                        Log.d("intercept", "Request is not successful - $tryCount")
-                        tryCount++
-                        // retry the request
-                        chain.proceed(newRequest)
-                    }*/
                     chain.proceed(newRequest)
 
                 }

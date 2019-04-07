@@ -19,7 +19,8 @@ class ChatViewModel : ViewModel() {
 
     fun sendMessage(request: MessageRequest) {
         request.connectionId = CustomLocationTestService.connectionId
-        CustomLocationTestService.instance?.sendMessage(SEND_MESSAGE, request)
+
+        CustomLocationTestService.instance!!.sendMessage(SEND_MESSAGE, request)
     }
 
     fun listenReceiveMessage() {

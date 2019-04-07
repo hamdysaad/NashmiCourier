@@ -12,16 +12,16 @@ class TokenAuthenticator : Authenticator {
     @Throws(IOException::class)
     override fun authenticate(route: Route?, response: Response): Request? {
 
+        if (response.code() == 401)
         refreshToken()
-       /* var accessToken = synchronized(TokenAuthenticator::class.java) {
-            refreshToken()
-        }*/
+
         return response.request().newBuilder()
                 .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-//                .addHeader("Authorization", "Bearer $accessToken")
                 .addHeader("Accept-Language", getAppLanguage())
                 .build()
     }
+
+
 }
 
 

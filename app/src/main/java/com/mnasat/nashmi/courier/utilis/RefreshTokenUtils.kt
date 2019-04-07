@@ -12,7 +12,7 @@ import retrofit2.Callback
 import retrofit2.Response
 import java.io.IOException
 
- fun refreshToken() {
+/*fun refreshToken() {
 
 
     var baseResponse = LoginResponse()
@@ -20,6 +20,13 @@ import java.io.IOException
     refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
     refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
     val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel)
+   *//* var refreshResponse: Response<LoginResponse> = callRefresh.execute()
+     if (refreshResponse != null && refreshResponse.code() == 200){
+         baseResponse = refreshResponse.body() as LoginResponse
+         FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
+         FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+     }*//*
+
     callRefresh.enqueue(object : Callback<LoginResponse> {
         override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
             t.printStackTrace()
@@ -41,42 +48,20 @@ import java.io.IOException
     })
 
 
+}*/
 
 
-}
-
-
-/*
-fun refreshToken()*/
-/*: String *//*
-{
-
-
+fun refreshToken() {
     var baseResponse = LoginResponse()
     val refreshTokenModel = RefreshTokenModel()
     refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
     refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
-    val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel*/
-/*,"Bearer "+ user.token*//*
-)
-
-    try {
-        var response: Response<LoginResponse> = callRefresh.execute()
-        if (response.isSuccessful) {
-            var refreshTokenResponse = response.body() as LoginResponse
-            if (refreshTokenResponse.response != null && refreshTokenResponse.response.access_token != null) {
-                FastSave.getInstance().saveString(USER_ACCESS_TOKEN, refreshTokenResponse.response.access_token)
-                FastSave.getInstance().saveString(REFRESH_TOKEN, refreshTokenResponse.response.refreshToken)
-            }
-        }else{
-            Log.d("RefreshToken","Error")
-        }
-    } catch (e: IOException) {
-
+    val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel)
+    var refreshResponse: Response<LoginResponse> = callRefresh.execute()
+    if (refreshResponse != null && refreshResponse.code() == 200){
+        baseResponse = refreshResponse.body() as LoginResponse
+        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
+        FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
     }
 
-
-//    return baseResponse.response.access_token
-
-
-}*/
+}

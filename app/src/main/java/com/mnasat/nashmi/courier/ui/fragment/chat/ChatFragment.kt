@@ -11,6 +11,7 @@ import android.support.v4.app.Fragment
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -82,6 +83,7 @@ class ChatFragment : Fragment() {
         }
 
         rootView.btn_send_message.setOnClickListener {
+
             val messageRequest = MessageRequest()
             messageRequest.orderId = user.order.id
             messageRequest.type = MessageResponse.TEXT
@@ -94,7 +96,7 @@ class ChatFragment : Fragment() {
         model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
             mMessages.add(receivedMessage!!)
             mAdapter!!.notifyItemInserted(mMessages.size - 1)
-
+            Log.d("ChatFragment","Message sent")
             //   recyclerView.postDelayed({
             recyclerView.smoothScrollToPosition(recyclerView.adapter!!.getItemCount() - 1)
             // }, 100)
