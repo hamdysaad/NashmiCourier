@@ -166,6 +166,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     var pickupLocation: JSONObject? = null
     var dropOffLocation: JSONObject? = null
 
+
     var pickupItemLocation: LatLng? = null
     var dropOffItemLocation: LatLng? = null
     var mapMarker: Marker? = null
@@ -174,6 +175,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     private var orderStatusDriverObj = Order()
     private var response = Response()
     var directionPositionListClone: ArrayList<LatLng>? = null
+
+    var clientName: String? = null
 
     var userData: Response? = null
     var args: Bundle? = null
@@ -249,11 +252,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
 
         ib_chat_driver_order_process.setOnClickListener {
-            if (CustomLocationTestService.instance == null || CustomLocationTestService.instance?.connection?.isConnected == false){
-               var customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
+            if (CustomLocationTestService.instance == null || CustomLocationTestService.instance?.connection?.isConnected == false) {
+                var customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
                 val b = Bundle()
-                b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT,"").toDouble())
-                b.putDouble(USER_CURRENT_LONG, FastSave.getInstance().getString(USER_CACHED_LNG,"").toDouble())
+                b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT, "").toDouble())
+                b.putDouble(USER_CURRENT_LONG, FastSave.getInstance().getString(USER_CACHED_LNG, "").toDouble())
                 customServiceIntent.putExtras(b)
                 ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
                 activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
@@ -280,85 +283,24 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
         step_view_order_process.go(1, true)
 
-        var clientName: String? = null
+
         if (jsonString != null) {
+            response = Parser.getClientDataFromJson(jsonString!!)
 
-            val jsonObject: JSONObject? = JSONObject(jsonString)
-
-            Log.d(TAG, "" + jsonString)
-
-            val buyerInfo: JSONObject = jsonObject!!.get("buyerInfo") as JSONObject
-            val clientProfilePic = buyerInfo.get("profilePictureUrl").toString()
-            if (clientProfilePic.isNotEmpty()) {
-                Picasso
-                        .with(activity)
-                        .load(clientProfilePic)
-                        .resize(100, 100)
-                        .centerCrop()
-                        .into(iv_search_driver_loading)
-            }
-
-            clientName = buyerInfo.get("fullName").toString()
-            clientPhoneNumber = buyerInfo.get("phoneNumber").toString()
-
-            pickupLocation = jsonObject.get("pickupLocation") as JSONObject
-            val pickUpLong = pickupLocation?.get("longitude")
-            val pickUpLat = pickupLocation?.get("latitude")
-
-            dropOffLocation = jsonObject.get("dropOffLocation") as JSONObject
-            val dropOffLat = dropOffLocation?.get("latitude")
-            val dropOffLong = dropOffLocation?.get("longitude")
-
-
-            orderId = jsonObject.get("id").toString()
-
-            updateOrderStatusModel.orderId = orderId
-
-            pickupItemLocation = LatLng(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble())
-            dropOffItemLocation = LatLng(dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
-
-            userData = Response()
-            var user = User()
-            user.fullName = clientName
-            user.profilePictureUrl = clientProfilePic
-            user.phoneNumber = clientPhoneNumber
-            user.rate = buyerInfo.get("rate").toString().toDouble()
-            userData!!.user = user
-            userData!!.order = Order()
-            userData!!.order.id = orderId
-            args = Bundle()
-            args?.putSerializable(ARG_COURIER, userData)
         } else {
             if (arguments?.getSerializable(DRIVER_STATE_OBEJCT) != null) {
-                val response: Response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
-                if (response?.user != null) {
-                    if (response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty())
-                        Picasso.with(activity).load(response.user.profilePictureUrl).resize(100, 100).centerCrop().into(iv_search_driver_loading)
-                    userData = response
-                    args = Bundle()
-                    args?.putSerializable(ARG_COURIER, userData)
-
-
-                    clientName = response.user.fullName
-                    clientPhoneNumber = response.user.phoneNumber
-
-                    pickupItemLocation = LatLng(response.order.pickupLocation.latitude.toString().toDouble()
-                            , response.order.pickupLocation.longitude.toString().toDouble().toString().toDouble())
-                    dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude.toString().toDouble()
-                            , response.order.dropOffLocation.longitude.toString().toDouble())
-
-                    updateOrderStatusModel.orderId = response.order.id
-                    orderId = response.order.id
-
-                    // FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
-//                Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                    step_view_order_process.go(FastSave.getInstance()
-                            .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus
-                            , true)
-
-                }
+                response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
+                step_view_order_process.go(FastSave.getInstance()
+                        .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus
+                        , true)
             }
         }
+
+        userData = response
+        args = Bundle()
+        args?.putSerializable(ARG_COURIER, userData)
+
+        setUiData()
 
         //order number
         val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
@@ -395,10 +337,24 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
         /*Handler().postDelayed({
             getDirections(pickupItemLocation!!, dropOffItemLocation!!)
-
         }, 3000)*/
+    }
 
+    fun setUiData(){
+        updateOrderStatusModel.orderId = response.order.id
+        clientName = response.user.fullName
+        clientPhoneNumber = response.user.phoneNumber
+        pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
+        dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
 
+        if (response.user != null && response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty()) {
+            Picasso
+                    .with(activity)
+                    .load(response.user.profilePictureUrl)
+                    .resize(100, 100)
+                    .centerCrop()
+                    .into(iv_search_driver_loading)
+        }
     }
 
     override fun onResume() {
@@ -457,8 +413,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
                 })
     }
-
-
     private fun drawPolyline(oldLocationLat: Double, oldLocationLong: Double, newLocationLat: Double, newLocationLong: Double) {
 
 

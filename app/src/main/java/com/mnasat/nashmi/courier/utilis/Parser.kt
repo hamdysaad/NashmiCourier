@@ -2,10 +2,58 @@ package com.mnasat.nashmi.courier.utilis
 
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.fragment_order_process.*
+import org.json.JSONObject
 
 
 object Parser {
+
+    fun getClientDataFromJson(jsonString: String): Response {
+
+        val jsonObject: JSONObject? = JSONObject(jsonString)
+        val response = Response()
+        val user = User()
+        val order = Order()
+        val pickupLocationObj = PickupLocation()
+        val dropOffLocationObj = DropOffLocation()
+
+        val buyerInfo: JSONObject = jsonObject!!.get("buyerInfo") as JSONObject
+
+        user.fullName = buyerInfo.get("fullName").toString()
+        user.phoneNumber = buyerInfo.get("phoneNumber").toString()
+        user.profilePictureUrl = buyerInfo.get("profilePictureUrl").toString()
+        user.rate = buyerInfo.get("rate").toString().toDouble()
+
+
+        val pickupLocation :JSONObject = jsonObject.get("pickupLocation") as JSONObject
+        val pickUpLong = pickupLocation?.get("longitude")
+        val pickUpLat = pickupLocation?.get("latitude")
+
+        pickupLocationObj.latitude = pickUpLat.toString().toDouble()
+        pickupLocationObj.longitude = pickUpLong.toString().toDouble()
+
+        val dropOffLocation = jsonObject.get("dropOffLocation") as JSONObject
+        val dropOffLat = dropOffLocation?.get("latitude")
+        val dropOffLong = dropOffLocation?.get("longitude")
+        dropOffLocationObj.latitude = dropOffLat.toString().toDouble()
+        dropOffLocationObj.longitude = dropOffLong.toString().toDouble()
+
+
+
+        val orderId = jsonObject.get("id").toString()
+
+        order.pickupLocation = pickupLocationObj
+        order.dropOffLocation = dropOffLocationObj
+        order.id = orderId
+
+        response.user = user
+        response.order = order
+
+        return response
+    }
 
     fun getCourierFromJson(jsonObject: JsonObject): Courier {
         val courier = Courier()
@@ -47,7 +95,6 @@ object Parser {
         val currentSataus = jsonObject.get("status").asInt
         return currentSataus
     }
-
 
 
 }
