@@ -23,6 +23,7 @@ import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
 import android.arch.lifecycle.Observer
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
@@ -33,7 +34,7 @@ class PersonalProfileFragment : Fragment() {
     var user: User = User()
     var profileInfo: ProfileResponse.ProfileInfo = ProfileResponse().ProfileInfo()
     lateinit var rootView: View
-
+   lateinit var model: PersonalProfileViewModel
     //observables
     var editedName: String = ""
     var editedEmail: String = ""
@@ -46,7 +47,7 @@ class PersonalProfileFragment : Fragment() {
 
         //init
         rootView = inflater.inflate(R.layout.fragment_personal_profile, container, false)
-        val model: PersonalProfileViewModel = ViewModelProviders.of(this).get(PersonalProfileViewModel::class.java)
+        model = ViewModelProviders.of(this).get(PersonalProfileViewModel::class.java)
 
 
         //observables
@@ -58,10 +59,12 @@ class PersonalProfileFragment : Fragment() {
         actions()
 
 
+        model.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
+
         //load info from local
         user = PrefsUtils.getUserInfo(this.context!!)
-        rootView.et_full_name_personal_profile.setText(user.name)
-        rootView.et_email_personal_profile.setText(user.email)
+       /* rootView.et_full_name_personal_profile.setText(user.name)
+        rootView.et_email_personal_profile.setText(user.email)*/
         if (user.gender == GENDER_MALE)
             rootView.radioMale_personal_profile.isChecked = true
         else
@@ -102,6 +105,16 @@ class PersonalProfileFragment : Fragment() {
         return rootView
     }
 
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        model.profileInfo.observe(this, Observer {
+            if (it !=null){
+                et_full_name_personal_profile.setText(it.fullName)
+            }
+        })
+    }
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
 
         if (resultCode == Activity.RESULT_OK) {

@@ -132,13 +132,13 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 navController!!.navigate(R.id.personalProfileFragment)
             }
             R.id.nav_my_orders -> {
-                val args = Bundle()
+                /*val args = Bundle()
                 val user = User()
                 user.phoneNumber = "01113587336"
                 user.fullName = "Shehab ElSarky"
                 user.rate = 2.5
                 args.putSerializable(ARG_COURIER, user)
-                navController!!.navigate(R.id.chatFragment, args)
+                navController!!.navigate(R.id.chatFragment, args)*/
             }
 
             R.id.nav_help -> {

@@ -28,6 +28,9 @@ class ProfileResponse() {
         @SerializedName("profilePicture")
         var profilePicture: String = ""
 
+        @SerializedName("phoneNumber")
+        var phoneNumber: String = ""
+
 
     }
 

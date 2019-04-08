@@ -25,6 +25,10 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.gson.JsonObject
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception
+import android.widget.Toast
+
+
+
 
 
 class CustomLocationTestService : Service(), HubConnectionListener {
@@ -32,6 +36,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     private val myBinder = LocalBinder()
     var isSocketConnected = false
+    var mainActivity : MainActivity?= null
     val connection: HubConnection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
 
     companion object {
@@ -97,18 +102,23 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     var count = 0
     override fun onError(exception: Exception?) {
-        Log.e("CustomLocationService","Error")
+        Log.e("CustomLocationService", "Error")
         exception!!.printStackTrace()
         thread.interrupt()
 
         count++
-        if (count < 2)
+        if (count < 2) {
             refreshToken()
-        Handler().postDelayed({
-            connection.connect()
-        }, 1000)
+            if (mainActivity!=null) {
+                mainActivity?.runOnUiThread {
+                    connection.connect()
+                }
+            }
+        }
     }
-
+    fun setActivity(parent: MainActivity) {
+        mainActivity = parent
+    }
 
     inner class LocalBinder : Binder() {
         val service: CustomLocationTestService
@@ -257,8 +267,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
 
-        FastSave.getInstance().saveString(USER_CACHED_LAT,firstLat.toString())
-        FastSave.getInstance().saveString(USER_CACHED_LNG,firstLong.toString())
+        FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
+        FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
         if (!isSocketConnected) {
 
             /*  val connect = ConnectSocket()

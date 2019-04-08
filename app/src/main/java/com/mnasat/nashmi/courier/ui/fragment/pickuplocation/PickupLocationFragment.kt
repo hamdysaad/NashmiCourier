@@ -54,6 +54,7 @@ import com.google.maps.GeoApiContext
 import com.google.maps.PendingResult
 import com.google.maps.internal.PolylineEncoding
 import com.google.maps.model.DirectionsResult
+import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
@@ -73,6 +74,7 @@ import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import org.json.JSONObject
 import java.io.IOException
+import java.util.concurrent.TimeUnit
 
 
 class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
@@ -98,7 +100,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private lateinit var mainActivityViewModel: MainActivityViewModel
 
 
-    var customServiceIntent : Intent? = null
+    var customServiceIntent: Intent? = null
+
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
         const val REQUEST_CHECK_SETTINGS = 2
@@ -189,32 +192,37 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         })
 
-        toggleSwitch.setOnToggledListener { toggleableView, isOn ->
-            val driverStatusModel = ChangeDriverStatusModel()
-            driverStatusModel.isOnline = isOn
-            driverStatusModel.latitude = lastLocation?.latitude
-            driverStatusModel.longitude = lastLocation?.longitude
-            model.changeDriverStatus(driverStatusModel)
 
-            if (isOn) {
-                if (lastLocation != null) {
-                    customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
-                    val b = Bundle()
-                    b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
-                    b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-                    customServiceIntent!!.putExtras(b)
-                    ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
-                    activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+        /*RxView.clicks(toggleSwitch).debounce(1,TimeUnit.SECONDS)*/
+        Handler().postDelayed({
+            toggleSwitch.setOnToggledListener { toggleableView, isOn ->
+                val driverStatusModel = ChangeDriverStatusModel()
+                driverStatusModel.isOnline = isOn
+                driverStatusModel.latitude = lastLocation?.latitude
+                driverStatusModel.longitude = lastLocation?.longitude
+                model.changeDriverStatus(driverStatusModel)
+
+                if (isOn) {
+                    if (lastLocation != null) {
+                        customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
+                        val b = Bundle()
+                        b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
+                        b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
+                        customServiceIntent!!.putExtras(b)
+                        ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
+                        activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+                    }
+                } else {
+                    MainActivity.isUpdateLocationOn = false
+                    if (CustomLocationTestService.instance?.connection?.isConnected == true) {
+                        CustomLocationTestService.instance?.connection?.disconnect()
+                    }
+                    val intent = Intent(activity, CustomLocationTestService::class.java)
+                    activity!!.stopService(intent)
                 }
-            } else {
-                MainActivity.isUpdateLocationOn = false
-                if (CustomLocationTestService.instance?.connection?.isConnected == true) {
-                    CustomLocationTestService.instance?.connection?.disconnect()
-                }
-                val intent = Intent(activity, CustomLocationTestService::class.java)
-                activity!!.stopService(intent)
             }
-        }
+        }, 1000)
+
 
 
 
@@ -229,7 +237,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
 
         btnAccept.setOnClickListener {
-
+            CustomLocationTestService.instance?.setActivity(activity as MainActivity)
             sendDriverLocationModel.orderId = orderId
             CustomLocationTestService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
             val args = Bundle()
@@ -252,28 +260,29 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 
-   /* fun launchBackgroundService() {
-        MainActivity.isUpdateLocationOn = true
 
-        if (lastLocation == null) {
-            detectLocation()
-            Handler().postDelayed({
-               startService()
-            },2000)
-        }else{
-           startService()
-        }
-    }*/
+    /* fun launchBackgroundService() {
+         MainActivity.isUpdateLocationOn = true
 
-   /* fun startService(){
-        customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
-        val b = Bundle()
-        b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
-        b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-        customServiceIntent!!.putExtras(b)
-        ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
-        activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
-    }*/
+         if (lastLocation == null) {
+             detectLocation()
+             Handler().postDelayed({
+                startService()
+             },2000)
+         }else{
+            startService()
+         }
+     }*/
+
+    /* fun startService(){
+         customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
+         val b = Bundle()
+         b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
+         b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
+         customServiceIntent!!.putExtras(b)
+         ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
+         activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+     }*/
 
     override fun onMarkerClick(p0: Marker?) = false
 
@@ -466,7 +475,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     Handler().postDelayed({
                         detectLocation()
                     }, 2000)
-                }else{
+                } else {
                     setUpMap()
                 }
 
