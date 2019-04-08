@@ -324,38 +324,41 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             user.phoneNumber = clientPhoneNumber
             user.rate = buyerInfo.get("rate").toString().toDouble()
             userData!!.user = user
+            userData!!.order = Order()
+            userData!!.order.id = orderId
             args = Bundle()
             args?.putSerializable(ARG_COURIER, userData)
         } else {
-            val response: Response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
-            if (response?.user != null) {
-                if (response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty())
-                    Picasso.with(activity).load(response.user.profilePictureUrl).resize(100, 100).centerCrop().into(iv_search_driver_loading)
-                userData = response
-                args = Bundle()
-                args?.putSerializable(ARG_COURIER, userData)
+            if (arguments?.getSerializable(DRIVER_STATE_OBEJCT) != null) {
+                val response: Response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
+                if (response?.user != null) {
+                    if (response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty())
+                        Picasso.with(activity).load(response.user.profilePictureUrl).resize(100, 100).centerCrop().into(iv_search_driver_loading)
+                    userData = response
+                    args = Bundle()
+                    args?.putSerializable(ARG_COURIER, userData)
 
 
-                clientName = response.user.fullName
-                clientPhoneNumber = response.user.phoneNumber
+                    clientName = response.user.fullName
+                    clientPhoneNumber = response.user.phoneNumber
 
-                pickupItemLocation = LatLng(response.order.pickupLocation.latitude.toString().toDouble()
-                        , response.order.pickupLocation.longitude.toString().toDouble().toString().toDouble())
-                dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude.toString().toDouble()
-                        , response.order.dropOffLocation.longitude.toString().toDouble())
+                    pickupItemLocation = LatLng(response.order.pickupLocation.latitude.toString().toDouble()
+                            , response.order.pickupLocation.longitude.toString().toDouble().toString().toDouble())
+                    dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude.toString().toDouble()
+                            , response.order.dropOffLocation.longitude.toString().toDouble())
 
-                updateOrderStatusModel.orderId = response.order.id
-                orderId = response.order.id
+                    updateOrderStatusModel.orderId = response.order.id
+                    orderId = response.order.id
 
-                // FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
+                    // FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
 //                Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                step_view_order_process.go(FastSave.getInstance()
-                        .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus
-                        , true)
+                    step_view_order_process.go(FastSave.getInstance()
+                            .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus
+                            , true)
 
+                }
             }
         }
-
 
         //order number
         val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
@@ -371,7 +374,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
-
 
         //add marker
         val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)

@@ -55,10 +55,10 @@ class ChatFragment : Fragment() {
 
         //init
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
-        recyclerView = rootView.findViewById(R.id.recyclerChat) as RecyclerView
-        recyclerView.layoutManager = LinearLayoutManager(activity)
+        recyclerView = rootView.findViewById(R.id.recyclerChat)
         mAdapter = MessageAdapter(this.context!!, mMessages)
         recyclerView.adapter = mAdapter
+        recyclerView.layoutManager = LinearLayoutManager(activity,LinearLayoutManager.VERTICAL,false)
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
         (activity as AppCompatActivity).supportActionBar!!.elevation = 0F
         rootView.tvOwnerName.text = userData.fullName

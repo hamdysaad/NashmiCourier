@@ -60,8 +60,10 @@ fun refreshToken() {
     var refreshResponse: Response<LoginResponse> = callRefresh.execute()
     if (refreshResponse != null && refreshResponse.code() == 200){
         baseResponse = refreshResponse.body() as LoginResponse
-        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
-        FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+        if (baseResponse.response !=null) {
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+        }
     }
 
 }
