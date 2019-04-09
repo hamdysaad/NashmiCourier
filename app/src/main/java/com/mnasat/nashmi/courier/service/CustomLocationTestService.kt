@@ -28,15 +28,12 @@ import java.lang.Exception
 import android.widget.Toast
 
 
-
-
-
 class CustomLocationTestService : Service(), HubConnectionListener {
 
 
     private val myBinder = LocalBinder()
     var isSocketConnected = false
-    var mainActivity : MainActivity?= null
+    var mainActivity: MainActivity? = null
     val connection: HubConnection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
 
     companion object {
@@ -86,7 +83,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         updateDriverLocation()
 
         thread = Thread(CustomThread(baseContext, firstLat!!, firstLong!!))
-        thread.start()
+        thread?.start()
     }
 
     override fun onMessage(message: HubMessage?) {
@@ -97,25 +94,27 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     override fun onDisconnected() {
         isSocketConnected = false
         Log.d("Socket Service", "disconnected")
-        thread.interrupt()
+        thread?.interrupt()
     }
 
     var count = 0
     override fun onError(exception: Exception?) {
         Log.e("CustomLocationService", "Error")
         exception!!.printStackTrace()
-        thread.interrupt()
+        if (thread != null)
+            thread!!.interrupt()
 
         count++
         if (count < 2) {
             refreshToken()
-            if (mainActivity!=null) {
+            if (mainActivity != null) {
                 mainActivity?.runOnUiThread {
                     connection.connect()
                 }
             }
         }
     }
+
     fun setActivity(parent: MainActivity) {
         mainActivity = parent
     }
@@ -256,7 +255,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     var firstLong: Double? = null
 
     private lateinit var notificationManager: NotificationManagerCompat
-    private lateinit var thread: Thread
+    private var thread: Thread? = null
 
     var sendDriverLocationModel = SendDriverLocationModel()
 
@@ -351,7 +350,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             Log.d("CustomLocationService", "OnDestroy : Connection is closed")
         }
         try {
-            thread.interrupt()
+            thread?.interrupt()
 
         } catch (ex: InterruptedException) {
             // do nothing

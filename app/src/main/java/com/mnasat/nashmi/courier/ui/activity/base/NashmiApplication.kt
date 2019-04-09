@@ -28,6 +28,7 @@ class NashmiApplication : Application() {
 
 
     companion object {
+        var instance: NashmiApplication? = null
         var socketService: SocketService? = null
         val mConnection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName, service: IBinder) {
@@ -39,11 +40,13 @@ class NashmiApplication : Application() {
         }
     }
 
+
+
     override fun onCreate() {
         super.onCreate()
         FastSave.init(applicationContext)
       //  startSocketService()
-
+        instance = this
         createNotificationChannel(CHANNEL_ID)
         createNotificationChannel(CHANNEL_CLICK)
 

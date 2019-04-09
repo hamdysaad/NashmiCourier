@@ -146,6 +146,8 @@
     <string name="failed_to_logout">فشل تسجيل الخروج</string>
     <string name="select_image">اختر صورة</string>
     <string name="waiting_for_activation">في انتظار تفعيل الحساب</string>
+    <string name="please_enable_gps">من فضلك قم بفتح تحديد الموقع</string>
+    <string name="no_internet">لا يوجد اتصال بالأنترنت</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

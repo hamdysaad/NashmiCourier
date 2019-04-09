@@ -7,6 +7,7 @@ import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.navigation.Navigation
 import com.appizona.yehiahd.fastsave.FastSave
 import com.freshchat.consumer.sdk.Freshchat
@@ -70,16 +71,25 @@ class SettingsFragment : Fragment() {
         }
         subscription = RxView.clicks(tvTermsAndConditions).subscribe {
             //            openWebViewActivity(TERMS_AND_CONDITIONS_URL, activity!!.getString(R.string.terms_and_conditions), activity!!)
-            openWebViewActivity(remoteConfig.getString("DRIVER_TERMS"), activity!!.getString(R.string.terms_and_conditions), activity!!)
-            remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activateFetched()
+
+            if (NetworkingUtils.isNetworkConnected) {
+                openWebViewActivity(remoteConfig.getString("DRIVER_TERMS"), activity!!.getString(R.string.terms_and_conditions), activity!!)
+                remoteConfig.fetch(cacheExpiration!!)
+                remoteConfig.activateFetched()
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+            }
         }
 
 
         subscription = RxView.clicks(tvPrivacyPolicy).subscribe {
-            openWebViewActivity(remoteConfig.getString("DRIVER_PRIVACY_URL"), activity!!.getString(R.string.privacy_policy), activity!!)
-            remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activateFetched()
+            if (NetworkingUtils.isNetworkConnected) {
+                openWebViewActivity(remoteConfig.getString("DRIVER_PRIVACY_URL"), activity!!.getString(R.string.privacy_policy), activity!!)
+                remoteConfig.fetch(cacheExpiration!!)
+                remoteConfig.activateFetched()
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+            }
 
         }
 
@@ -91,7 +101,11 @@ class SettingsFragment : Fragment() {
 
         subscription = RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
-                openChangeLangDialog(activity!!, activity!!.baseContext,this)
+                if (NetworkingUtils.isNetworkConnected) {
+                    openChangeLangDialog(activity!!, activity!!.baseContext, this)
+                }else{
+                    Toast.makeText(activity,getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
             }
         }
 

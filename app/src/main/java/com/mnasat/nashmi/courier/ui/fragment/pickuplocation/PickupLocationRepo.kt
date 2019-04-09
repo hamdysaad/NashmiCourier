@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 
+import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
@@ -19,6 +20,8 @@ class PickupLocationRepo {
     var driverStatusResponse = DriverStatusResponse()
     var mLDDriverStatusResponse = MutableLiveData<DriverStatusResponse>()
     private val disposables = CompositeDisposable()
+    var isError = false
+    var mldIsDriverStatusChanged = MutableLiveData<Boolean>()
 
     var count = 0
     //    fun getDriverStatus(): DriverStatusResponse {
@@ -50,7 +53,7 @@ class PickupLocationRepo {
 
                     override fun onError(e: Throwable) {
                         e.printStackTrace()
-
+                        isError = true
                     }
 
                 })
@@ -69,6 +72,10 @@ class PickupLocationRepo {
      * type = 2 --> get driver status
      */
 
+    fun getDriverStatusError():Boolean{
+        return isError
+    }
+
 
     fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel, type: Int): DriverStatusResponse {
         ApiManager().networkInterface.postDriverStatus(driverStatusModel)
@@ -76,7 +83,7 @@ class PickupLocationRepo {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(object : Observer<Response<DriverStatusResponse>> {
                     override fun onComplete() {
-
+                        mldIsDriverStatusChanged.postValue(true)
                     }
 
                     override fun onSubscribe(d: Disposable) {
@@ -88,8 +95,10 @@ class PickupLocationRepo {
                         val statusCode = response.code()
                         if (statusCode != 400 && statusCode != 401) {
                             driverStatusResponse = response.body() as DriverStatusResponse
+                            mldIsDriverStatusChanged.postValue(false)
                         } else {
                             changeDriverStatus(driverStatusModel, type)
+                            mldIsDriverStatusChanged.postValue(true)
                         }
 
                     }
@@ -97,12 +106,17 @@ class PickupLocationRepo {
                     override fun onError(e: Throwable) {
                         e.printStackTrace()
 //                        refreshToken(type, driverStatusModel)
+                        mldIsDriverStatusChanged.postValue(false)
                     }
 
                 })
 
         return driverStatusResponse
 
+    }
+
+    fun getDriverStatusChange():MutableLiveData<Boolean>{
+        return mldIsDriverStatusChanged
     }
 
 

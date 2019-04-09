@@ -227,9 +227,12 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
                                     var mainActivityIntent = Intent(this, MainActivity::class.java)
                                     mainActivityIntent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
-                                    mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                                    startActivity(mainActivityIntent)
+
+                                    mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                                    mainActivityIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                    mainActivityIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
                                     finish()
+                                    startActivity(mainActivityIntent)
                                 })
 
                             } else if (it.response.isComplete && !it.response.isActivated) {

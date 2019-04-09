@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.utilis
 
+import android.content.Context
+import android.content.Intent
 import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.data.User
@@ -11,6 +13,10 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.io.IOException
+import android.support.v4.content.ContextCompat.startActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+
+
 
 /*fun refreshToken() {
 
@@ -64,6 +70,11 @@ fun refreshToken() {
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
             FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
         }
-    }
+
+    }/*else if(refreshResponse !=null && refreshResponse.code() == 401){
+        val intent = Intent(this@MainActivity.getApplicationContext(), LoginActivity::class.java)
+        startActivity(intent)
+        finish()
+    }*/
 
 }

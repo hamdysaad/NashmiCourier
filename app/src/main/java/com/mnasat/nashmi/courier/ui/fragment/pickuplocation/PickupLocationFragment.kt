@@ -7,14 +7,13 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
-import android.content.Context
-import android.content.Intent
-import android.content.IntentSender
+import android.content.*
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.location.Address
 import android.location.Geocoder
 import android.location.Location
+import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -93,6 +92,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     private var isMapInitialized: Boolean = false
 
+    var toggleBtnStatus = false
+
     private var pickupItemLocation: LatLng? = null
     private var dropOffItemLocation: LatLng? = null
 
@@ -125,6 +126,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
+
     lateinit var rootView: View
     var jsonString: String? = null
     var orderId: String? = null
@@ -138,6 +140,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         val mapFragment = this.childFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
         mapFragment.getMapAsync(this)
+
+        createLocationRequest()
+
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
 
@@ -155,10 +160,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        createLocationRequest()
-
-
-
         if (!MainActivity.isFcmSent) {
 
             var updateFcmTokenModel = FcmModel()
@@ -171,6 +172,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             })
         }
 
+//        toggleSwitch.isEnabled = false
+
         linear_layout_search_area.setOnClickListener {
             progress_bar_pickup_location.visibility = View.VISIBLE
             loadPlacePicker()
@@ -181,29 +184,34 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
 
+        /* model.isOnline.observe(this, Observer {
+             if (it != null) {
+                 if (it) toggleSwitch.isEnabled = true else toggleSwitch.isEnabled
+             }
+         })*/
 
-        model.isOnline.observe(this, Observer<Boolean> {
-            if (it == true) {
-                /*  toggleSwitch.isOn = true
-                  if (CustomLocationTestService.instance == null || !CustomLocationTestService.instance!!.connection.isConnected)
-                      launchBackgroundService()*/
-            } else {
-
+        model.isDriverStatusChanged()
+        model.mldIsDriverStatusChanged.observe(this, Observer {
+            if (it != null) {
+//                toggleSwitch.isEnabled = true
             }
         })
 
 
-        /*RxView.clicks(toggleSwitch).debounce(1,TimeUnit.SECONDS)*/
-        Handler().postDelayed({
-            toggleSwitch.setOnToggledListener { toggleableView, isOn ->
-                val driverStatusModel = ChangeDriverStatusModel()
-                driverStatusModel.isOnline = isOn
-                driverStatusModel.latitude = lastLocation?.latitude
-                driverStatusModel.longitude = lastLocation?.longitude
-                model.changeDriverStatus(driverStatusModel)
 
-                if (isOn) {
-                    if (lastLocation != null) {
+
+        toggleSwitch.setOnToggledListener { toggleableView, isOn ->
+            val driverStatusModel = ChangeDriverStatusModel()
+            driverStatusModel.isOnline = isOn
+            driverStatusModel.latitude = lastLocation?.latitude
+            driverStatusModel.longitude = lastLocation?.longitude
+            model.changeDriverStatus(driverStatusModel)
+
+            if (isOn) {
+                enableToggleSwitch()
+
+                if (lastLocation != null) {
+                    if (NetworkingUtils.isNetworkConnected) {
                         customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
                         val b = Bundle()
                         b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
@@ -211,20 +219,34 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                         customServiceIntent!!.putExtras(b)
                         ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
                         activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+
+                        toggleBtnStatus = true
+                    }else{
+                        MainActivity.isUpdateLocationOn = false
+//                        toggleSwitch.isOn = false
+                        toggleBtnStatus = false
+                        Toast.makeText(activity,getString(R.string.no_internet),Toast.LENGTH_SHORT).show()
                     }
-                } else {
-                    MainActivity.isUpdateLocationOn = false
-                    if (CustomLocationTestService.instance?.connection?.isConnected == true) {
-                        CustomLocationTestService.instance?.connection?.disconnect()
-                    }
-                    val intent = Intent(activity, CustomLocationTestService::class.java)
-                    activity!!.stopService(intent)
                 }
+            } else {
+                disableToggleSwitch()
+
+                toggleBtnStatus = false
+                MainActivity.isUpdateLocationOn = false
+                if ((CustomLocationTestService.instance != null)/* && CustomLocationTestService?.instance?.connection!!.isConnected*/) {
+                    CustomLocationTestService.instance?.connection?.disconnect()
+                }
+                val intent = Intent(activity, CustomLocationTestService::class.java)
+                activity!!.stopService(intent)
+
             }
-        }, 1000)
-
-
-
+            Handler().postDelayed({
+                if (toggleSwitch != null) {
+                    toggleSwitch.isEnabled = true
+                    toggleSwitch.isOn = toggleBtnStatus
+                }
+            }, 1000)
+        }
 
         Handler().postDelayed({
             model.getDriverStatus()
@@ -260,6 +282,16 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 
+    fun enableToggleSwitch() {
+        toggleSwitch.isEnabled = false
+        toggleSwitch.colorDisabled = activity!!.resources.getColor(R.color.colorAccent)
+    }
+
+    fun disableToggleSwitch() {
+        toggleSwitch.isEnabled = false
+        toggleSwitch.colorDisabled = activity!!.resources.getColor(R.color.platinum)
+        toggleSwitch.colorBorder = activity!!.resources.getColor(R.color.platinum)
+    }
 
     /* fun launchBackgroundService() {
          MainActivity.isUpdateLocationOn = true
@@ -367,12 +399,43 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     }
 
+
+    private val gpsReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == "android.location.PROVIDERS_CHANGED") {
+                val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+                if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+
+                    if (map != null) {
+                        tvEnableGps.visibility = View.GONE
+                        Handler().postDelayed({
+
+                            val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
+                            map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                            placeMarkerOnMap(currentLatLng, 1)
+
+                        }, 3000)
+
+                    }
+
+                } else {
+                    tvEnableGps.visibility = View.VISIBLE
+                }
+            }
+
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         /* if (isMyServiceRunning(CustomLocationTestService::class.java)) {
              val intent = Intent(activity, CustomLocationTestService::class.java)
              activity?.stopService(intent)
          }*/
+       /* if (CustomLocationTestService.mConnection != null) {
+            activity?.unbindService(CustomLocationTestService.mConnection)
+        }*/
+        fusedLocationClient.removeLocationUpdates(locationCallback)
     }
 
     private fun setUpMap() {
@@ -389,24 +452,43 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
 
 
-        detectLocation()
+        Handler().postDelayed({
+            detectLocation()
+        }, 3000)
+
     }
 
     override fun onPause() {
         super.onPause()
+
+        if (gpsReceiver != null)
+            activity!!.unregisterReceiver(gpsReceiver)
         fusedLocationClient.removeLocationUpdates(locationCallback)
         mReceiver!!.setReceiver(null)
     }
 
+    override fun onStop() {
+        super.onStop()
+        fusedLocationClient.removeLocationUpdates(locationCallback)
+
+    }
+
+
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).enableActionBarBackButton()
+
+        activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
 
         if (!locationUpdateState) {
             startLocationUpdates()
         }
         if (MainActivity.isUpdateLocationOn) {
             toggleSwitch.isOn = true
+        }
+
+        if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
+            setUpMap()
         }
 
         mReceiver!!.setReceiver(this)
@@ -444,7 +526,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             mReceiver = FetchAddressResultReceiver(Handler())
             mReceiver!!.setReceiver(this)
         }
-
 
     }
 
@@ -572,18 +653,21 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     @SuppressLint("MissingPermission")
     private fun detectLocation() {
-        fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
-            // Got last known location. In some rare situations this can be null.
-            if (location != null) {
-                lastLocation = location
-                val currentLatLng = LatLng(location.latitude, location.longitude)
-                map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-                placeMarkerOnMap(currentLatLng, 1)
+        if (activity != null && fusedLocationClient.lastLocation != null) {
 
-                /* if (map != null && name != null) {
-                     isMapInitialized = true
-                     drawPolyline(location.latitude, location.longitude, pickupLat, pickupLong)
-                 }*/
+            fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
+                // Got last known location. In some rare situations this can be null.
+                if (location != null) {
+                    lastLocation = location
+                    val currentLatLng = LatLng(location.latitude, location.longitude)
+                    map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                    placeMarkerOnMap(currentLatLng, 1)
+//                    toggleSwitch.isEnabled = true
+                    /* if (map != null && name != null) {
+                 isMapInitialized = true
+                 drawPolyline(location.latitude, location.longitude, pickupLat, pickupLong)
+             }*/
+                }
             }
         }
     }

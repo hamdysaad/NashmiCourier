@@ -25,6 +25,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     val getDriverStatus = MutableLiveData<String>()
     val getDriverMessage = MutableLiveData<String>()
     var isOnline  = MutableLiveData<Boolean>()
+    var isError  = MutableLiveData<Boolean>()
 
 
     var pickupLocationRepo : PickupLocationRepo = PickupLocationRepo()
@@ -45,9 +46,13 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     }
 
 
+    fun getDriverStatusError(){
+        isError.postValue(pickupLocationRepo.getDriverStatusError())
+    }
 
     val driverStatus = MutableLiveData<String>()
     val driverMessage = MutableLiveData<String>()
+    var mldIsDriverStatusChanged = MutableLiveData<Boolean>()
 
     fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel){
 
@@ -58,6 +63,9 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
     }
 
+    fun isDriverStatusChanged(){
+        mldIsDriverStatusChanged = pickupLocationRepo.getDriverStatusChange()
+    }
 
 
 

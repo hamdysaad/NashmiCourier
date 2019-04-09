@@ -194,20 +194,24 @@ fun openChangeLangDialog(activity: Activity, context: Context, fragment: Fragmen
 
     //actions
     englishView!!.setOnClickListener {
+
         if (Locale.getDefault().language != "en") {
             model?.changeServerLanguage(LanguageRequest("en-US"))
             dialog.dismiss()
         } else {
             dialog.dismiss()
         }
+
     }
     arabicView!!.setOnClickListener {
+
         if (Locale.getDefault().language != "ar") {
             model?.changeServerLanguage(LanguageRequest("ar-EG"))
             dialog.dismiss()
         } else {
             dialog.dismiss()
         }
+
     }
 
     dialog.show()
@@ -257,11 +261,11 @@ fun makeCall(activity: Activity, phoneNumber: String) {
     }
 }
 
-fun setAppViewDirection() : Int{
+fun setAppViewDirection(): Int {
     var layoutDirection = 0
-    if (Locale.getDefault().language == "en"){
+    if (Locale.getDefault().language == "en") {
         layoutDirection = LayoutDirection.LTR
-    }else {
+    } else {
         layoutDirection = LayoutDirection.RTL
     }
     return layoutDirection

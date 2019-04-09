@@ -76,13 +76,13 @@
             android:enabled="true" />
         <service
             android:name=".service.MyLocationService"
-            android:enabled="true"></service>
+            android:enabled="true" />
         <service
             android:name=".service.CustomLocationService"
-            android:enabled="true"></service>
+            android:enabled="true" />
         <service
             android:name=".service.CustomLocationTestService"
-            android:enabled="true"></service>
+            android:enabled="true" />
         <service
             android:name=".service.CustomJobIntentService"
             android:permission="android.permission.BIND_JOB_SERVICE" />
@@ -104,7 +104,8 @@
                 android:resource="@xml/freshchat_file_provider_paths" />
         </provider>
 
-        <activity android:name=".ui.activity.PendingActivity"></activity>
+        <activity android:name=".ui.activity.PendingActivity" />
+        <activity android:name=".ui.activity.Test"></activity>
     </application>
 
 </manifest>

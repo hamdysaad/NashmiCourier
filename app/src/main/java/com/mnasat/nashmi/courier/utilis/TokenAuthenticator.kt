@@ -13,7 +13,7 @@ class TokenAuthenticator : Authenticator {
     override fun authenticate(route: Route?, response: Response): Request? {
 
         if (response.code() == 401)
-        refreshToken()
+            refreshToken()
 
         return response.request().newBuilder()
                 .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))

@@ -63,12 +63,12 @@ class PersonalProfileFragment : Fragment() {
 
         //load info from local
         user = PrefsUtils.getUserInfo(this.context!!)
-       /* rootView.et_full_name_personal_profile.setText(user.name)
-        rootView.et_email_personal_profile.setText(user.email)*/
+        /*rootView.et_full_name_personal_profile.setText(user.name)
+        rootView.et_email_personal_profile.setText(user.email)
         if (user.gender == GENDER_MALE)
             rootView.radioMale_personal_profile.isChecked = true
         else
-            rootView.radioFemale_personal_profile.isChecked = true
+            rootView.radioFemale_personal_profile.isChecked = true*/
         setImage(user.profilePicturePath, rootView.iv_profile_picture_personal_profile, context = this.context!!)
 
 
@@ -112,6 +112,11 @@ class PersonalProfileFragment : Fragment() {
         model.profileInfo.observe(this, Observer {
             if (it !=null){
                 et_full_name_personal_profile.setText(it.fullName)
+                et_email_personal_profile.setText(it.email)
+                if (it.gender == GENDER_MALE)
+                    radioMale_personal_profile.isChecked = true
+                else
+                    radioFemale_personal_profile.isChecked = true
             }
         })
     }
