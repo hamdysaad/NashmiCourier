@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.verification
 
+import android.app.Activity
 import android.app.AlertDialog
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
@@ -98,9 +99,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         })
 
         model!!.refreshTokenMutableLiveData.observe(this, Observer<String> {
-            //            saveTokenInsharedPreference(it!!, context = baseContext)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it)
-
         })
 
         model!!.isFCMTokenSent.observe(this, Observer<Boolean> {
@@ -173,7 +172,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
                 dialog?.dismiss()
                 Log.d("Sh", "onVerificationCompleted:" + credential)
-//                signInWithPhoneAuthCredential(credential,this@VerificationActivity,auth)
                 Toast.makeText(this@VerificationActivity, "Verification failed", Toast.LENGTH_LONG).show()
             }
 
@@ -194,7 +192,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
                 dialog?.dismiss()
-//                Toast.makeText(this@VerificationActivity, "Success", Toast.LENGTH_LONG).show()
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId
                 resendToken = token
@@ -225,21 +222,13 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
                                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
 
-                                    var mainActivityIntent = Intent(this, MainActivity::class.java)
-                                    mainActivityIntent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
-
-                                    mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                                    mainActivityIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                                    mainActivityIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-                                    finish()
-                                    startActivity(mainActivityIntent)
+                                    startCertainActivity(MainActivity::class.java)
                                 })
 
                             } else if (it.response.isComplete && !it.response.isActivated) {
-                                startActivity(Intent(this, PendingActivity::class.java))
+                                startCertainActivity(PendingActivity::class.java)
                             } else {
-                                startActivity(Intent(this, CompleteProfileActivity::class.java))
-                                finish()
+                                startCertainActivity(CompleteProfileActivity::class.java)
                             }
                         })
 
@@ -254,6 +243,19 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                         }
                     }
                 }
+    }
+
+    fun startCertainActivity(cls :Class<*> ){
+
+
+        val intent = Intent(this,cls)
+        intent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+        finish()
+        startActivity(intent)
+
     }
 
     private fun countDownTimer() {
