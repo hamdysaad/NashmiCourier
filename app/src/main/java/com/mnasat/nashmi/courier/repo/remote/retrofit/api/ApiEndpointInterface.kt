@@ -60,6 +60,6 @@ interface ApiEndpointInterface{
     fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>
 
     @POST(ApiUrls.LOGOUT)
-    fun logout(): Completable
+    fun logout(): Single<Response<Void>>
 
 }

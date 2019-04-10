@@ -158,6 +158,10 @@ dependencies {
 
 
     implementation 'com.akexorcist:googledirectionlibrary:1.1.1'
+
+
+    //Jsoup
+    implementation 'org.jsoup:jsoup:1.11.3'
 }
 repositories {
     mavenCentral()

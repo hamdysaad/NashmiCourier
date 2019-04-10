@@ -148,6 +148,9 @@
     <string name="waiting_for_activation">في انتظار تفعيل الحساب</string>
     <string name="please_enable_gps">من فضلك قم بفتح تحديد الموقع</string>
     <string name="no_internet">لا يوجد اتصال بالأنترنت</string>
+    <string name="update">تحديث جديد متاح</string>
+    <string name="please_update">توجد نسخة جديدة للتطبيق , من فضلك قم بتحديث التطبيق عن طريق زيارتك لمتجر التطبيقات</string>
+    <string name="update_btn">تحديث</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

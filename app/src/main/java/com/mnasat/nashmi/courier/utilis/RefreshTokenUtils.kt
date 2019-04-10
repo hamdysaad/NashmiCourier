@@ -71,7 +71,10 @@ fun refreshToken() {
             FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
         }
 
-    }/*else if(refreshResponse !=null && refreshResponse.code() == 401){
+    }else{
+        return
+    }
+    /*else if(refreshResponse !=null && refreshResponse.code() == 401){
         val intent = Intent(this@MainActivity.getApplicationContext(), LoginActivity::class.java)
         startActivity(intent)
         finish()

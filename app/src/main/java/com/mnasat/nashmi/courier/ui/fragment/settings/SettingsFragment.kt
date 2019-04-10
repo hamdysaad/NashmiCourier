@@ -76,8 +76,8 @@ class SettingsFragment : Fragment() {
                 openWebViewActivity(remoteConfig.getString("DRIVER_TERMS"), activity!!.getString(R.string.terms_and_conditions), activity!!)
                 remoteConfig.fetch(cacheExpiration!!)
                 remoteConfig.activateFetched()
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -87,8 +87,8 @@ class SettingsFragment : Fragment() {
                 openWebViewActivity(remoteConfig.getString("DRIVER_PRIVACY_URL"), activity!!.getString(R.string.privacy_policy), activity!!)
                 remoteConfig.fetch(cacheExpiration!!)
                 remoteConfig.activateFetched()
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
             }
 
         }
@@ -103,8 +103,8 @@ class SettingsFragment : Fragment() {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
                     openChangeLangDialog(activity!!, activity!!.baseContext, this)
-                }else{
-                    Toast.makeText(activity,getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -125,12 +125,15 @@ class SettingsFragment : Fragment() {
 
 
         subscription = RxView.clicks(logoutContainer).subscribe {
-            model.logout()
-            model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
-                doLogout(isLoggedOut!!)
-            })
-        }
+            if (NetworkingUtils.isNetworkConnected)
+                model.logout()
+            else
+                Toast.makeText(activity,getString(R.string.no_internet),Toast.LENGTH_SHORT).show()
 
+        }
+        model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
+            doLogout(isLoggedOut!!)
+        })
 
     }
 

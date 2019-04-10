@@ -163,6 +163,9 @@
     <string name="waiting_for_activation">في انتظار تفعيل الحساب</string>
     <string name="please_enable_gps">Please enable GPS</string>
     <string name="no_internet">No internet connection</string>
+    <string name="update">New update is available</string>
+    <string name="please_update">There\'s a new version of the app, please update the app by visiting your app store</string>
+    <string name="update_btn">Update</string>
 
 
     <string-array name="arr_order_steps">
