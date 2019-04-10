@@ -428,13 +428,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     override fun onDestroy() {
         super.onDestroy()
-        /* if (isMyServiceRunning(CustomLocationTestService::class.java)) {
-             val intent = Intent(activity, CustomLocationTestService::class.java)
-             activity?.stopService(intent)
-         }*/
-       /* if (CustomLocationTestService.mConnection != null) {
+        if (CustomLocationTestService.isSocketConnected) {
             activity?.unbindService(CustomLocationTestService.mConnection)
-        }*/
+            if (CustomLocationTestService.instance != null){
+                CustomLocationTestService.instance?.connection?.disconnect()
+            }
+        }
+
         fusedLocationClient.removeLocationUpdates(locationCallback)
     }
 

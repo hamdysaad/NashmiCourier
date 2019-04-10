@@ -32,12 +32,13 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
 
     private val myBinder = LocalBinder()
-    var isSocketConnected = false
+
     var mainActivity: MainActivity? = null
     val connection: HubConnection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
 
     companion object {
         var connectionId: String = ""
+        var isSocketConnected = false
 
         val SERVER_URL = "http://stage.nashmi.co/socket"
         val TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")

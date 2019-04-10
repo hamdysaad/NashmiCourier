@@ -4,7 +4,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import dagger.Component
 
 @NetworkScope
-@Component(modules = [(RetrofitModule::class)])
+@Component(modules = [(NetworkModule::class)])
 interface NetworkComponent {
 
     fun getApiManager() : ApiEndpointInterface
