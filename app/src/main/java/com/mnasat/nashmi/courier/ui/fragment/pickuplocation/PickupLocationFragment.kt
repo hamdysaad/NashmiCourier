@@ -409,13 +409,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     if (map != null) {
                         tvEnableGps.visibility = View.GONE
                         Handler().postDelayed({
-
                             val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                             map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                             placeMarkerOnMap(currentLatLng, 1)
 
                         }, 3000)
-
                     }
 
                 } else {
@@ -434,7 +432,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 CustomLocationTestService.instance?.connection?.disconnect()
             }
         }
-
         fusedLocationClient.removeLocationUpdates(locationCallback)
     }
 
