@@ -29,12 +29,20 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-           /* shrinkResources false
-            manifestPlaceholders = [fabricKey:"aad507b30efe4022cb72120cb92c6cd462ebd541"]
-            buildConfigField "String", "FCM_SERVER_KEY", "\"AAAAOkEjyig:APA91bFS9JC6Ae-sj4sNDiJj0mthUn7Bfl-oBIp72csYGgheuIn0GRLNj9_fXfun1AZKpv5PNyxRKfh-LFTEqtrdtRLOC5TGPw_dLapBkQoUuun85SMTsLGB_q-lmV_hNFGCSU6gcpaU\""*/
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        demo {
+            debuggable true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        stage{
+            debuggable true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
+
+
+
     lintOptions {
         abortOnError false
     }
@@ -45,6 +53,51 @@ android {
     }
 
 
+}
+
+
+task switchToRelease() << {
+    copy {
+        description = 'Switches to RELEASE google-services.json'
+        from '../google-services-release.json'
+        into '.'
+        rename { String fileName ->
+            fileName.replace("google-services-release.json", "google-services.json")
+        }
+    }
+}
+
+
+task switchToDemo() << {
+    copy {
+        description = 'Switches to DEBUG google-services.json'
+        from '../google-services-demo.json'
+        into '.'
+        rename { String fileName ->
+            fileName.replace("google-services-demo.json", "google-services.json")
+        }
+    }
+}
+
+task switchToStage() << {
+    copy {
+        description = 'Switches to DEBUG google-services.json'
+        from '../google-services-stage.json'
+        into '.'
+        rename { String fileName ->
+            fileName.replace("google-services-stage.json", "google-services.json")
+        }
+    }
+}
+
+tasks.whenTaskAdded { task ->
+    if (task.name == 'processDebugGoogleServices') {
+        task.dependsOn 'switchToDemo'
+    } else if (task.name == 'processReleaseGoogleServices') {
+        task.dependsOn 'switchToRelease'
+    }else {
+        task.dependsOn 'switchToStage'
+    }
 }
 
 dependencies {

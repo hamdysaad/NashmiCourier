@@ -34,14 +34,14 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     private val myBinder = LocalBinder()
 
     var mainActivity: MainActivity? = null
-    val connection: HubConnection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
+    var connection: HubConnection? = null
 
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
 
         val SERVER_URL = "http://stage.nashmi.co/socket"
-        val TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+        var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 
 
         var instance: CustomLocationTestService? = null
@@ -64,13 +64,13 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 */
     fun subscribe(event: String, eventListener: HubEventListener) {
-        connection.subscribeToEvent(event, eventListener)
+        connection?.subscribeToEvent(event, eventListener)
     }
 
 
     fun sendMessage(event: String, parameters: Any) {
         try {
-            connection.invoke(event, parameters)
+            connection?.invoke(event, parameters)
             Log.d("CustomLocationService", "" + event)
 
         } catch (e: RuntimeException) {
@@ -110,7 +110,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             refreshToken()
             if (mainActivity != null) {
                 mainActivity?.runOnUiThread {
-                    connection.connect()
+                    connection?.connect()
                 }
             }
         }
@@ -266,17 +266,17 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
-
+      connection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
         if (!isSocketConnected) {
 
             /*  val connect = ConnectSocket()
               Thread(connect).start()*/
-            connection.connect()
+            connection?.connect()
 
         }
-        connection.addListener(this)
+        connection?.addListener(this)
 
         //listening to method inside socket
         val receiveMessageListner = HubEventListener {
@@ -346,8 +346,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     override fun onDestroy() {
         super.onDestroy()
-        if (connection.isConnected) {
-            connection.disconnect()
+        if (connection!!.isConnected) {
+            connection!!.disconnect()
             Log.d("CustomLocationService", "OnDestroy : Connection is closed")
         }
         try {
