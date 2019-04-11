@@ -151,6 +151,8 @@
     <string name="update">تحديث جديد متاح</string>
     <string name="please_update">توجد نسخة جديدة للتطبيق , من فضلك قم بتحديث التطبيق عن طريق زيارتك لمتجر التطبيقات</string>
     <string name="update_btn">تحديث</string>
+    <string name="region">المنطقه</string>
+    <string name="city">المدينة</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

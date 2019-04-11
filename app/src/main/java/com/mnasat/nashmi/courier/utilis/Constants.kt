@@ -66,6 +66,8 @@ var LOCATION: String = "location"
 var HTTP_401: String = "HTTP 401 Unauthorized"
 var HTTP_400: String = "HTTP 400 Unauthorized"
 var ARG_COURIER: String = "arg_courier"
+const val FROM_COMPLETE_PROFILE: String = "from_complete_profile"
+const val TRUE: String = "true"
 
 
 

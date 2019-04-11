@@ -29,6 +29,9 @@ android {
     buildTypes {
         release {
             minifyEnabled false
+           /* shrinkResources false
+            manifestPlaceholders = [fabricKey:"aad507b30efe4022cb72120cb92c6cd462ebd541"]
+            buildConfigField "String", "FCM_SERVER_KEY", "\"AAAAOkEjyig:APA91bFS9JC6Ae-sj4sNDiJj0mthUn7Bfl-oBIp72csYGgheuIn0GRLNj9_fXfun1AZKpv5PNyxRKfh-LFTEqtrdtRLOC5TGPw_dLapBkQoUuun85SMTsLGB_q-lmV_hNFGCSU6gcpaU\""*/
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }

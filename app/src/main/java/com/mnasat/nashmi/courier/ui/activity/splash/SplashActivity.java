@@ -37,7 +37,7 @@ public class SplashActivity extends BaseActivity {
     Intent mainIntent;
     FrameLayout forceUpdateContainer;
     Button btnUpdate;
-
+    int SPLASH_DISPLAY_LENGTH = 2500;
     ForceUpdateAsync mTask;
     String currentVersion, latestVersion;
     @Override
@@ -61,23 +61,6 @@ public class SplashActivity extends BaseActivity {
 
 //        forceUpdateContainer.setVisibility(View.VISIBLE);
 
-        int SPLASH_DISPLAY_LENGTH = 2500;
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-//                 Create an Intent that will start the Menu-Activity.
-                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != null && FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").length() > 0) {
-                    mainIntent = new Intent(SplashActivity.this, MainActivity.class);
-
-                } else {
-                    mainIntent = new Intent(SplashActivity.this, LoginActivity.class);
-                }
-                SplashActivity.this.startActivity(mainIntent);
-                SplashActivity.this.finish();
-            }
-        }, SPLASH_DISPLAY_LENGTH);
-
-
         getCurrentVersion();
         btnUpdate.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -97,6 +80,22 @@ public class SplashActivity extends BaseActivity {
     }
 
 
+
+    private void launchActivity(){
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != null && FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").length() > 0) {
+                    mainIntent = new Intent(SplashActivity.this, MainActivity.class);
+
+                } else {
+                    mainIntent = new Intent(SplashActivity.this, LoginActivity.class);
+                }
+                SplashActivity.this.startActivity(mainIntent);
+                SplashActivity.this.finish();
+            }
+        }, SPLASH_DISPLAY_LENGTH);
+    }
 
 
     private void getCurrentVersion(){
@@ -159,7 +158,11 @@ public class SplashActivity extends BaseActivity {
                             forceUpdateContainer.setVisibility(View.VISIBLE);
                         }
                     }
+                }else {
+                    launchActivity();
                 }
+            }else {
+                launchActivity();
             }
             super.onPostExecute(jsonObject);
         }

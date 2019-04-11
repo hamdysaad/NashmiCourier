@@ -15,18 +15,11 @@ import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivi
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_complete_profile.*
-import android.content.pm.PackageManager
-import pl.tajchert.nammu.PermissionCallback
-import android.Manifest.permission
-import android.Manifest.permission.WRITE_EXTERNAL_STORAGE
 import android.graphics.BitmapFactory
 import pl.tajchert.nammu.Nammu
 import android.graphics.Bitmap
-import android.support.v4.content.ContextCompat
 import com.appizona.yehiahd.fastsave.FastSave
 import pl.aprilapps.easyphotopicker.EasyImage
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.squareup.picasso.Picasso
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
 
@@ -46,7 +39,6 @@ class CompleteProfileActivity : BaseActivity() {
         Nammu.init(this)
         val model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
 
-
         askForWriteToExternalStoragePermission(this)
 
         EasyImage.configuration(this)
@@ -55,37 +47,29 @@ class CompleteProfileActivity : BaseActivity() {
                 .setCopyPickedImagesToPublicGalleryAppFolder(true)
                 .setAllowMultiplePickInGallery(true)
 
-
-
-
         btn_finish_profile.setOnClickListener { it ->
 
             //check Validation
             if (!validate()) {
                 return@setOnClickListener
             }
-            // saving is success
-//            model.saveUserInfo(user = user)
             model.callUserCompleteProfile(user = user)
-
-            //observe status
-            model.state.observe(this, Observer<String> {
-                if (it == STATUS_SUCCESS) {
-                    isSuccess = true
-                    Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
-                    this.finish()
-                    startActivity(Intent(this, EnableLocationActivity::class.java))
-                }
-
-            })
-
-            model.message.observe(this, Observer<String> {
-                if (!isSuccess)
-                    Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
-            })
-
-
         }
+
+        model.state.observe(this, Observer<String> {
+            if (it == STATUS_SUCCESS) {
+                isSuccess = true
+                Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
+                this.finish()
+                startActivity(Intent(this, EnableLocationActivity::class.java)
+                        .putExtra(FROM_COMPLETE_PROFILE,TRUE))
+            }
+        })
+
+        model.message.observe(this, Observer<String> {
+            if (!isSuccess)
+                Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
+        })
 
         btn_skip_finish_profile.setOnClickListener {
             startActivity(Intent(this, EnableLocationActivity::class.java))
@@ -102,28 +86,23 @@ class CompleteProfileActivity : BaseActivity() {
         }
     }
 
-
     private fun checkGalleryAppAvailability() {
         if (!EasyImage.canDeviceHandleGallery(this)) {
-            //Device has no app that handles gallery intent
-//            galleryButton.setVisibility(View.GONE)
+
         }
     }
-
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int,
                                   data: Intent?) {
         if (resultCode == Activity.RESULT_OK) {
 
             if (requestCode == RC_OPEN_GALLERY) {
-                /* iv_profile_picture.isDrawingCacheEnabled = true
-                 val imageBitmap = iv_profile_picture.getDrawingCache()*/
+
                 var mimeType = getMimeType(baseContext, data)
 
                 if (mimeType!!.contains("image")) {
@@ -162,8 +141,6 @@ class CompleteProfileActivity : BaseActivity() {
                             base64Image = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 10)
                         }
                         when (type) {
-                            /*   1 -> iv_profile_picture.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
-                               2 -> ivIdPhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))*/
 
                             1 -> {
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
@@ -182,7 +159,6 @@ class CompleteProfileActivity : BaseActivity() {
                             }
                         }
                     }
-
                     override fun onCanceled(source: EasyImage.ImageSource?, type: Int) {
                         //Cancel handling, you might wanna remove taken photo if it was canceled
                         if (source == EasyImage.ImageSource.CAMERA_IMAGE) {
@@ -194,7 +170,6 @@ class CompleteProfileActivity : BaseActivity() {
             }
         }
     }
-
 
     private fun validate(): Boolean {
 
@@ -245,7 +220,6 @@ class CompleteProfileActivity : BaseActivity() {
             return false
         }
 
-
         //collect data and save it in user object
         user.name = et_full_name.text.toString()
         user.email = et_email.text.toString()
@@ -255,7 +229,6 @@ class CompleteProfileActivity : BaseActivity() {
 
         return true
     }
-
 
 }
 

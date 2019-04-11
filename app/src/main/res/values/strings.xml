@@ -166,6 +166,8 @@
     <string name="update">New update is available</string>
     <string name="please_update">There\'s a new version of the app, please update the app by visiting your app store</string>
     <string name="update_btn">Update</string>
+    <string name="region">region</string>
+    <string name="city">City</string>
 
 
     <string-array name="arr_order_steps">
