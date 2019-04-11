@@ -1,0 +1,83 @@
+{
+  "project_info": {
+    "project_number": "680647749265",
+    "firebase_url": "https://nashmi-demo.firebaseio.com",
+    "project_id": "nashmi-demo",
+    "storage_bucket": "nashmi-demo.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:680647749265:android:fb7842cf6e1698d2",
+        "android_client_info": {
+          "package_name": "com.mnasat.nashmi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "680647749265-9bg5rlts7befrjlk4tsv8ki4aul0hvif.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlZ6ZdNR7ItbbhCi-tH-kbvZyeNePstZc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "680647749265-9bg5rlts7befrjlk4tsv8ki4aul0hvif.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "680647749265-cg9hp84h33n8rasivdts54pdqph6i79u.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mnasat.nashmi"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:680647749265:android:d58959d1633c65c4",
+        "android_client_info": {
+          "package_name": "com.mnasat.nashmi.courier"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "680647749265-9bg5rlts7befrjlk4tsv8ki4aul0hvif.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlZ6ZdNR7ItbbhCi-tH-kbvZyeNePstZc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "680647749265-9bg5rlts7befrjlk4tsv8ki4aul0hvif.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "680647749265-cg9hp84h33n8rasivdts54pdqph6i79u.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mnasat.nashmi"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
