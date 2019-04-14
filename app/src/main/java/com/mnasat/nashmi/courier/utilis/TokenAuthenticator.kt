@@ -14,10 +14,14 @@ class TokenAuthenticator : Authenticator {
     override fun authenticate(route: Route?, response: Response): Request? {
 
         if (response.code() == 401) {
+            if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
+                return null
+            } else
                 refreshToken()
-        }else{
+        } else {
             return null
         }
+
         return response.request().newBuilder()
                 .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                 .addHeader("Accept-Language", getAppLanguage())

@@ -36,6 +36,7 @@ const val RESEND_TOKEN: String = "resend_token"
 const val CAMERA_PERMISSION: Int = 555
 const val REQUEST = 112
 const val USER_ACCESS_TOKEN = "user_access_token"
+const val IS_TOKEN_REFRESHED = "is_token_refreshed"
 const val FIREBASE_TOKEN = "firebase_token"
 const val USER_CURRENT_LAT = "user_current_lat"
 
@@ -59,6 +60,7 @@ const val REFRESH_TOKEN = "refresh_token"
 
 var APP_LANGUAGE: String = "app_lang"
 var IS_FCM_TOKEN_SENT: String = "is_fcm_token_sent"
+var IS_SUSPENDED: String = "is_suspended"
 var ORDER_ID: String = "order_id"
 var LOCATION: String = "location"
 

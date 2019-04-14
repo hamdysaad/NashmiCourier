@@ -8,6 +8,7 @@ import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
@@ -30,6 +31,7 @@ class LoginViewModel : ViewModel() {
     val isFCMTokenSent = MutableLiveData<Boolean>()
     val isComplete = MutableLiveData<Boolean>()
     val isActivated = MutableLiveData<Boolean>()
+    val isSuspended = MutableLiveData<Boolean>()
     val observableLoginResponse = MutableLiveData<LoginResponse>()
 
 
@@ -44,11 +46,14 @@ class LoginViewModel : ViewModel() {
 
 
         //call retrofit
-        val service: UserAPI = RetrofitClient.instance!!.create(UserAPI::class.java)
-        val call: Call<LoginResponse> = service.login(loginRequest)
+       /* val service: UserAPI = RetrofitClient.instance!!.create(UserAPI::class.java)
+        val call: Call<LoginResponse> = service.login(loginRequest)*/
+
+
+        val call: Call<LoginResponse> = ApiManager().networkInterface.login(loginRequest)
         call.enqueue(object : Callback<LoginResponse> {
             override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
-
+                t.printStackTrace()
             }
 
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
@@ -80,6 +85,7 @@ class LoginViewModel : ViewModel() {
                     isFCMTokenSent.value = true
                     isComplete.value = loginResponse.response.isComplete
                     isActivated.value = loginResponse.response.isActivated
+                    isSuspended.value = loginResponse.response.isSuspended
 
                 }
             }

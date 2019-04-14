@@ -26,6 +26,9 @@ class LoginResponse() {
         @SerializedName("isActivated")
         var isActivated: Boolean = false
 
+        @SerializedName("isSuspended")
+        var isSuspended: Boolean = false
+
     }
 
 

@@ -1,25 +1,34 @@
 package com.mnasat.nashmi.courier.ui.activity.login
 
 import android.app.AlertDialog
+import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.FirebaseException
 import com.google.firebase.FirebaseTooManyRequestsException
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthProvider
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
+import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.sign_in_layout.*
@@ -33,10 +42,13 @@ class LoginActivity : BaseActivity() {
     private var phoneNumber :String? = ""
     private var lang :String? = ""
     private var resendToken :PhoneAuthProvider.ForceResendingToken? = null
+    private var isFCMTokenSent: Boolean? = false
 
     private var dialog : AlertDialog? = null
     var callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks? = null
 
+    var user: User = User()
+    private var model: LoginViewModel? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,6 +63,40 @@ class LoginActivity : BaseActivity() {
         }
 
        initFireBaseCallBack()
+        model = ViewModelProviders.of(this@LoginActivity).get(LoginViewModel::class.java)
+
+        model!!.isFCMTokenSent.observe(this, Observer<Boolean> {
+            isFCMTokenSent = it
+        })
+
+        model!!.observableLoginResponse.observe(this, Observer {
+            user.token = it!!.response.access_token
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+
+            if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
+                val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
+                verificationViewModel.getUser(getTokenFromsharedPreference(applicationContext))
+                verificationViewModel.profileInfo.observe(this, Observer {
+                    user.name = it!!.fullName
+                    user.gender = it.gender
+                    user.profilePicturePath = it.profilePictureUrl
+                    PrefsUtils.setUserInfo(user, applicationContext)
+                    FastSave.getInstance().saveString(USER_NAME, it.fullName)
+                    FastSave.getInstance().saveString(USER_EMAIL, it.email)
+                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
+                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
+
+                    startCertainActivity(MainActivity::class.java)
+                })
+
+            } else if (it.response.isComplete && !it.response.isActivated) {
+                startCertainActivity(PendingActivity::class.java)
+            }else if (it.response.isComplete && it.response.isSuspended) {
+                startCertainActivity(PendingActivity::class.java)
+            } else {
+                startCertainActivity(CompleteProfileActivity::class.java)
+            }
+        })
 
         btnNext.setOnClickListener {
             //check InternetConnection
@@ -92,6 +138,41 @@ class LoginActivity : BaseActivity() {
 
 
 
+    fun startCertainActivity(cls :Class<*> ){
+
+
+        val intent = Intent(this,cls)
+        intent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
+        intent.putExtra(IS_SUSPENDED, "1")
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+        finish()
+        startActivity(intent)
+
+    }
+
+
+    private fun signInWithPhoneAuthCredential(credential: PhoneAuthCredential,auth :FirebaseAuth) {
+        auth.signInWithCredential(credential)
+                .addOnCompleteListener{ task ->
+                    if (task.isSuccessful) {
+                        // Sign in success, update UI with the signed-in user's information
+                        model!!.addUser(user)
+
+                    } else {
+                        // Sign in failed, display a message and update the UI
+                        Log.w("Unable to login", "signInWithCredential:failure", task.exception)
+                        Toast.makeText(this@LoginActivity, "Failed", Toast.LENGTH_LONG).show()
+
+                        if (task.exception is FirebaseAuthInvalidCredentialsException) {
+                            // The verification code entered was invalid
+                            Toast.makeText(this@LoginActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
+    }
+
 
     private fun initFireBaseCallBack(){
          callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
@@ -99,8 +180,12 @@ class LoginActivity : BaseActivity() {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
                 dialog?.dismiss()
                 Log.d("Sh", "onVerificationCompleted:" + credential)
-//                signInWithPhoneAuthCredential(credential,this@VerificationActivity,auth)
-                Toast.makeText(this@LoginActivity,"Verification failed",Toast.LENGTH_LONG).show()
+                signInWithPhoneAuthCredential(credential,FirebaseAuth.getInstance())
+
+
+                user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
+                user.phoneNumber = etPhoneNumber.text.toString()
+
             }
             override fun onVerificationFailed(e: FirebaseException) {
                 dialog?.dismiss()
@@ -110,7 +195,7 @@ class LoginActivity : BaseActivity() {
                     e.printStackTrace()
                     Toast.makeText(this@LoginActivity,"Invalid request",Toast.LENGTH_LONG).show()
                 } else if (e is FirebaseTooManyRequestsException) {
-
+                    e.printStackTrace()
                 }
             }
             override fun onCodeSent(
@@ -118,7 +203,6 @@ class LoginActivity : BaseActivity() {
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
                 dialog?.dismiss()
-//                Toast.makeText(this@LoginActivity,"Success",Toast.LENGTH_LONG).show()
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId
                 resendToken = token

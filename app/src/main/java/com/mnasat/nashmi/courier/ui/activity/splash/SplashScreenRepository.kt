@@ -1,0 +1,72 @@
+package com.mnasat.nashmi.courier.ui.activity.splash
+
+import android.arch.lifecycle.LiveData
+import android.arch.lifecycle.LiveDataReactiveStreams
+import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.utilis.IS_TOKEN_REFRESHED
+import io.reactivex.Observer
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import retrofit2.Response
+
+
+class SplashScreenRepository {
+
+    private var repository: SplashScreenRepository? = null
+    private val disposables = CompositeDisposable()
+
+
+    // use singleton design pattern to create single instance of SplashScreenRepository for the app
+    val instance: SplashScreenRepository?
+        get() {
+            if (repository == null) {
+                repository = SplashScreenRepository()
+            }
+            return repository
+        }
+
+
+    var counter = 0
+    fun getDriverActivationState(responseListener: ResponseListener) {
+
+        ApiManager().networkInterface.getDriverActivationState()
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<LoginResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<LoginResponse>) {
+                        val statusCode = response.code()
+                        if (statusCode == 200) {
+                            responseListener.onSuccess(response)
+                        } else if (statusCode == 400 || statusCode == 401) {
+                            if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
+                                return
+                            } else {
+                                getDriverActivationState(responseListener)
+                            }
+                        } else {
+                            responseListener.onFailure(response)
+                        }
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+                    }
+
+                })
+    }
+
+}

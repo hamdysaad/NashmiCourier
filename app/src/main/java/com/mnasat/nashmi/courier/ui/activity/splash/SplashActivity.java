@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.ui.activity.splash;
 
+import android.arch.lifecycle.Observer;
+import android.arch.lifecycle.ViewModelProviders;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -8,6 +10,7 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
+import android.support.annotation.Nullable;
 import android.view.View;
 import android.widget.Button;
 import android.widget.FrameLayout;
@@ -15,12 +18,16 @@ import android.widget.FrameLayout;
 import com.appizona.yehiahd.fastsave.FastSave;
 import com.crashlytics.android.Crashlytics;
 import com.mnasat.nashmi.courier.R;
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse;
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity;
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity;
+import com.mnasat.nashmi.courier.utilis.ConstantsKt;
 import com.mnasat.nashmi.courier.utilis.UIUtilsKt;
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity;
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity;
 
 import io.fabric.sdk.android.Fabric;
+import retrofit2.Response;
 
 import com.google.firebase.perf.FirebasePerformance;
 import com.google.firebase.perf.metrics.Trace;
@@ -40,13 +47,12 @@ public class SplashActivity extends BaseActivity {
     int SPLASH_DISPLAY_LENGTH = 2500;
     ForceUpdateAsync mTask;
     String currentVersion, latestVersion;
+    SplashActivityViewModel viewModel;
+
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         Fabric.with(this, new Crashlytics());
-
-
-
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
@@ -59,8 +65,6 @@ public class SplashActivity extends BaseActivity {
         Trace myTrace = FirebasePerformance.getInstance().newTrace("test_trace");
         myTrace.start();
 
-//        forceUpdateContainer.setVisibility(View.VISIBLE);
-
         getCurrentVersion();
         btnUpdate.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -68,6 +72,8 @@ public class SplashActivity extends BaseActivity {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + getPackageName())));
             }
         });
+
+        viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel.class);
     }
 
     @Override
@@ -80,8 +86,28 @@ public class SplashActivity extends BaseActivity {
     }
 
 
+    private void observeDriverActivationState() {
+        viewModel.getDriverActivationState().observe(this, new Observer<LoginResponse>() {
+            @Override
+            public void onChanged(@Nullable LoginResponse loginResponseResponse) {
 
-    private void launchActivity(){
+                if (loginResponseResponse != null) {
+                    if (loginResponseResponse.getResponse().isActivated()
+                            && !loginResponseResponse.getResponse().isSuspended()) {
+                        launchActivity();
+                    } else if (!loginResponseResponse.getResponse().isActivated()) {
+                        startActivity(new Intent(SplashActivity.this, PendingActivity.class));
+                    } else if (loginResponseResponse.getResponse().isSuspended()) {
+                        startActivity(new Intent(SplashActivity.this, PendingActivity.class)
+                                .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
+                    }
+                }
+            }
+        });
+    }
+
+    //customize this intent
+    private void launchActivity() {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -98,12 +124,12 @@ public class SplashActivity extends BaseActivity {
     }
 
 
-    private void getCurrentVersion(){
+    private void getCurrentVersion() {
         PackageManager pm = this.getPackageManager();
         PackageInfo pInfo = null;
 
         try {
-            pInfo =  pm.getPackageInfo(this.getPackageName(),0);
+            pInfo = pm.getPackageInfo(this.getPackageName(), 0);
 
         } catch (PackageManager.NameNotFoundException e1) {
             // TODO Auto-generated catch block
@@ -112,12 +138,8 @@ public class SplashActivity extends BaseActivity {
         if (pInfo != null) {
             currentVersion = pInfo.versionName;
         }
-
-        mTask = (ForceUpdateAsync) new ForceUpdateAsync(currentVersion,this).execute();
-
-
+        mTask = (ForceUpdateAsync) new ForceUpdateAsync(currentVersion, this).execute();
     }
-
 
 
     public class ForceUpdateAsync extends AsyncTask<String, String, JSONObject> {
@@ -125,7 +147,8 @@ public class SplashActivity extends BaseActivity {
         private String latestVersion;
         private String currentVersion;
         private Context context;
-        public ForceUpdateAsync(String currentVersion, Context context){
+
+        public ForceUpdateAsync(String currentVersion, Context context) {
             this.currentVersion = currentVersion;
             this.context = context;
         }
@@ -134,7 +157,7 @@ public class SplashActivity extends BaseActivity {
         protected JSONObject doInBackground(String... params) {
 
             try {
-                latestVersion = Jsoup.connect("https://play.google.com/store/apps/details?id="+context.getPackageName()+"&hl=en")
+                latestVersion = Jsoup.connect("https://play.google.com/store/apps/details?id=" + context.getPackageName() + "&hl=en")
                         .timeout(30000)
                         .userAgent("Mozilla/5.0 (Windows; U; WindowsNT 5.1; en-US; rv1.8.1.6) Gecko/20070725 Firefox/2.0.0.6")
                         .referrer("http://www.google.com")
@@ -151,21 +174,28 @@ public class SplashActivity extends BaseActivity {
 
         @Override
         protected void onPostExecute(JSONObject jsonObject) {
-            if(latestVersion!=null){
-                if(!currentVersion.equalsIgnoreCase(latestVersion)){
-                    if(!(context instanceof SplashActivity)) {
-                        if(!((SplashActivity)context).isFinishing()){
+            if (latestVersion != null) {
+                if (!currentVersion.equalsIgnoreCase(latestVersion)) {
+                    if (!(context instanceof SplashActivity)) {
+                        if (!((SplashActivity) context).isFinishing()) {
                             forceUpdateContainer.setVisibility(View.VISIBLE);
                         }
                     }
-                }else {
-                    launchActivity();
+                } else {
+                    checkValidation();
                 }
-            }else {
-                launchActivity();
+            } else {
+                checkValidation();
             }
             super.onPostExecute(jsonObject);
         }
 
+    }
+
+    private void checkValidation() {
+        if (!FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
+            observeDriverActivationState();
+        else
+            startActivity(new Intent(SplashActivity.this, LoginActivity.class));
     }
 }

@@ -72,11 +72,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
         user.phoneNumber = phoneNumber!!
 
-
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
         model!!.addUser(user)
-
-
 
         model!!.isLogin.observe(this, Observer<String> {
             message = it
@@ -94,8 +91,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             saveTokenInsharedPreference(it!!, context = baseContext)
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it)
             Log.d("Verification Activity", "access token: " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-
-
         })
 
         model!!.refreshTokenMutableLiveData.observe(this, Observer<String> {
@@ -138,9 +133,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             etSixthNumberFromLeft.text.toString()
 
                     val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
-
-
-
 
                     signInWithPhoneAuthCredential(credential, this, auth)
                 } else {
@@ -209,7 +201,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             user.token = it!!.response.access_token
                             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
 
-                            if (it.response.isComplete && it.response.isActivated) {
+                            if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
                                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
                                 verificationViewModel.getUser(getTokenFromsharedPreference(applicationContext))
                                 verificationViewModel.profileInfo.observe(this, Observer {
@@ -226,6 +218,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                 })
 
                             } else if (it.response.isComplete && !it.response.isActivated) {
+                                startCertainActivity(PendingActivity::class.java)
+                            }else if (it.response.isComplete && it.response.isSuspended) {
                                 startCertainActivity(PendingActivity::class.java)
                             } else {
                                 startCertainActivity(CompleteProfileActivity::class.java)
@@ -250,6 +244,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         val intent = Intent(this,cls)
         intent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
+        intent.putExtra(IS_SUSPENDED, "1")
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK

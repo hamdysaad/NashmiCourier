@@ -58,7 +58,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 
 
 fun refreshToken() {
-    var baseResponse = LoginResponse()
+    var baseResponse: LoginResponse
     val refreshTokenModel = RefreshTokenModel()
     refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
     refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
@@ -67,11 +67,13 @@ fun refreshToken() {
     if (refreshResponse != null && refreshResponse.code() == 200){
         baseResponse = refreshResponse.body() as LoginResponse
         if (baseResponse.response !=null) {
+            FastSave.getInstance().saveString(IS_TOKEN_REFRESHED,"true")
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
             FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
         }
 
     }else{
+        FastSave.getInstance().saveString(IS_TOKEN_REFRESHED,"false")
         return
     }
     /*else if(refreshResponse !=null && refreshResponse.code() == 401){

@@ -8,12 +8,14 @@ import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.FaqResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
 import io.reactivex.Completable
+import io.reactivex.Flowable
 import io.reactivex.Observable
 import io.reactivex.Single
 import retrofit2.Call
@@ -61,5 +63,11 @@ interface ApiEndpointInterface{
 
     @POST(ApiUrls.LOGOUT)
     fun logout(): Single<Response<Void>>
+
+    @POST(ApiUrls.LOGIN)
+    fun login(@Body loginRequest: LoginRequest): Call<LoginResponse>
+
+    @GET(ApiUrls.USER_ACTIVATION_STATUS)
+    fun getDriverActivationState(): Observable<Response<LoginResponse>>
 
 }

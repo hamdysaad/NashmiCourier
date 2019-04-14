@@ -16,9 +16,11 @@ object ApiUrls {
     const val REFRESH_TOKEN = "identity/api/2.0/Account/RefreshToken"
     const val CHANGE_LANGUAGE = "identity/api/2.0/Account/Language"
     const val LOGOUT = "identity/api/2.0/Account/Logout"
+    const val LOGIN = "identity/api/2.0/Account/login"
     const val ORDER_STATUS = "ordering/api/1.0/Orders/State"
 //    const val DRIVER_STATE = "ordering/api/1.0/Drivers/State"
     const val DRIVER_STATE = "ordering/api/1.0/Orders/Driver/State"
+    const val USER_ACTIVATION_STATUS = "identity/api/2.0/Account/GetUserActivationStatus"
 
 
 }

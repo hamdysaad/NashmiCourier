@@ -11,8 +11,6 @@ import retrofit2.http.POST
 
 interface UserAPI {
 
-    @POST("identity/api/2.0/Account/login")
-    fun login(@Body loginRequest: LoginRequest): Call<LoginResponse>
 
     @POST(ApiUrls.COMPLETE_PROFILE)
         fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest, @Header("Authorization") authHeader: String)
