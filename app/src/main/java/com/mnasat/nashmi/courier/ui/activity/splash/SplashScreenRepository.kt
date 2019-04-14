@@ -31,7 +31,6 @@ class SplashScreenRepository {
         }
 
 
-    var counter = 0
     fun getDriverActivationState(responseListener: ResponseListener) {
 
         ApiManager().networkInterface.getDriverActivationState()

@@ -215,7 +215,7 @@ class CompleteProfileActivity : BaseActivity() {
             return false
         }
         //check if token not found
-        if (getTokenFromsharedPreference(context = baseContext) == "") {
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"") == "") {
             Toast.makeText(this, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()
             return false
         }

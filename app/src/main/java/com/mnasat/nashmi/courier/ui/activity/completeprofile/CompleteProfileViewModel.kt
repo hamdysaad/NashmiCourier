@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.utilis.default
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import java.net.SocketTimeoutException
 
 class CompleteProfileViewModel : ViewModel() {
     var counter = 0
@@ -78,7 +79,11 @@ class CompleteProfileViewModel : ViewModel() {
         call.enqueue(object : Callback<CompleteProfileResponse> {
             override fun onFailure(call: Call<CompleteProfileResponse>, t: Throwable) {
                 t.printStackTrace()
-                message.value = t.toString()
+                if (t is SocketTimeoutException){
+                    message.value = "Slow internet connection"
+                }else {
+                    message.value = t.toString()
+                }
 
             }
 

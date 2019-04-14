@@ -16,7 +16,7 @@ class PendingActivity : AppCompatActivity() {
         setContentView(R.layout.activity_pending)
 
         var intent = intent
-        if (intent != null) {
+        if (intent?.getStringExtra(IS_SUSPENDED) != null) {
             isSuspended = intent.getStringExtra(IS_SUSPENDED)
             if (isSuspended == "1") {
                 tvSuspended.visibility = View.VISIBLE

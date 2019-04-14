@@ -60,6 +60,8 @@
   <color name="colorIndivateTab">#FFFFFF</color>
   <color name="new_order_stroke_color">#E5E5E5</color>
   <color name="slate_gray">#777c8e</color>
+  <color name="boston_university">#B3C00000</color>
+  <color name="kelly_green">#B364C000</color>
 
   <color name="btn_change_status_container_color">#7f9b9b9b</color>
 </resources>

@@ -71,11 +71,12 @@ class LoginActivity : BaseActivity() {
 
         model!!.observableLoginResponse.observe(this, Observer {
             user.token = it!!.response.access_token
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN,it.response.access_token)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
 
             if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
-                verificationViewModel.getUser(getTokenFromsharedPreference(applicationContext))
+                verificationViewModel.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
                 verificationViewModel.profileInfo.observe(this, Observer {
                     user.name = it!!.fullName
                     user.gender = it.gender
@@ -86,15 +87,22 @@ class LoginActivity : BaseActivity() {
                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
 
-                    startCertainActivity(MainActivity::class.java)
+                    Log.d("LoginActivity","Start MainActivity")
+                    startCertainActivity(MainActivity::class.java,"")
                 })
 
             } else if (it.response.isComplete && !it.response.isActivated) {
-                startCertainActivity(PendingActivity::class.java)
+                Log.d("LoginActivity","Start Pending Activity")
+                startCertainActivity(PendingActivity::class.java,"")
+
             }else if (it.response.isComplete && it.response.isSuspended) {
-                startCertainActivity(PendingActivity::class.java)
+                Log.d("LoginActivity","Start Suspending Activity")
+
+                startCertainActivity(PendingActivity::class.java,"1")
             } else {
-                startCertainActivity(CompleteProfileActivity::class.java)
+                Log.d("LoginActivity","Start Complete Profile Activity")
+
+                startCertainActivity(CompleteProfileActivity::class.java,"")
             }
         })
 
@@ -138,12 +146,12 @@ class LoginActivity : BaseActivity() {
 
 
 
-    fun startCertainActivity(cls :Class<*> ){
+    fun startCertainActivity(cls :Class<*> ,isSuspended : String){
 
 
         val intent = Intent(this,cls)
         intent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
-        intent.putExtra(IS_SUSPENDED, "1")
+        intent.putExtra(IS_SUSPENDED, isSuspended)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
