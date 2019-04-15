@@ -38,6 +38,7 @@ import org.jsoup.Jsoup;
 import java.io.IOException;
 
 import static com.mnasat.nashmi.courier.utilis.ConstantsKt.USER_ACCESS_TOKEN;
+import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showSuccessToast;
 
 public class SplashActivity extends BaseActivity {
 
@@ -66,12 +67,8 @@ public class SplashActivity extends BaseActivity {
         myTrace.start();
 
         getCurrentVersion();
-        btnUpdate.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + getPackageName())));
-            }
-        });
+        btnUpdate.setOnClickListener(v ->
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + getPackageName()))));
 
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel.class);
     }
@@ -87,20 +84,20 @@ public class SplashActivity extends BaseActivity {
 
 
     private void observeDriverActivationState() {
-        viewModel.getDriverActivationState().observe(this, new Observer<LoginResponse>() {
-            @Override
-            public void onChanged(@Nullable LoginResponse loginResponseResponse) {
+        viewModel.getDriverActivationState().observe(this, loginResponseResponse -> {
 
-                if (loginResponseResponse != null) {
-                    if (loginResponseResponse.getResponse().isActivated()
-                            && !loginResponseResponse.getResponse().isSuspended()) {
-                        launchActivity();
-                    } else if (!loginResponseResponse.getResponse().isActivated()) {
-                        startActivity(new Intent(SplashActivity.this, PendingActivity.class));
-                    } else if (loginResponseResponse.getResponse().isSuspended()) {
-                        startActivity(new Intent(SplashActivity.this, PendingActivity.class)
-                                .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
-                    }
+            if (loginResponseResponse != null) {
+                if (loginResponseResponse.getResponse().isActivated()
+                        && !loginResponseResponse.getResponse().isSuspended()) {
+
+                    launchActivity();
+                } else if (!loginResponseResponse.getResponse().isActivated()) {
+
+                    startActivity(new Intent(SplashActivity.this, PendingActivity.class));
+                } else if (loginResponseResponse.getResponse().isSuspended()) {
+
+                    startActivity(new Intent(SplashActivity.this, PendingActivity.class)
+                            .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
                 }
             }
         });
@@ -108,18 +105,15 @@ public class SplashActivity extends BaseActivity {
 
     //customize this intent
     private void launchActivity() {
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != null && FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").length() > 0) {
-                    mainIntent = new Intent(SplashActivity.this, MainActivity.class);
+        new Handler().postDelayed(() -> {
+            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != null && FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").length() > 0) {
+                mainIntent = new Intent(SplashActivity.this, MainActivity.class);
 
-                } else {
-                    mainIntent = new Intent(SplashActivity.this, LoginActivity.class);
-                }
-                SplashActivity.this.startActivity(mainIntent);
-                SplashActivity.this.finish();
+            } else {
+                mainIntent = new Intent(SplashActivity.this, LoginActivity.class);
             }
+            SplashActivity.this.startActivity(mainIntent);
+            SplashActivity.this.finish();
         }, SPLASH_DISPLAY_LENGTH);
     }
 
@@ -132,7 +126,7 @@ public class SplashActivity extends BaseActivity {
             pInfo = pm.getPackageInfo(this.getPackageName(), 0);
 
         } catch (PackageManager.NameNotFoundException e1) {
-            // TODO Auto-generated catch block
+
             e1.printStackTrace();
         }
         if (pInfo != null) {
