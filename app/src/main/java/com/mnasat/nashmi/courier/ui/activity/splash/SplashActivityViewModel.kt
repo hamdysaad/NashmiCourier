@@ -10,10 +10,19 @@ import retrofit2.Response
 
 
 class SplashActivityViewModel:ViewModel(),ResponseListener {
-
-
     var repository :SplashScreenRepository? =null
     private var driverActivateResponse = MutableLiveData<LoginResponse>()
+
+
+
+    override fun onSuccess(response: Response<*>) {
+        driverActivateResponse.postValue(response.body() as LoginResponse)
+    }
+
+    override fun onFailure(response: Response<*>) {
+    }
+
+
 
     init {
         repository = SplashScreenRepository().instance
@@ -26,13 +35,7 @@ class SplashActivityViewModel:ViewModel(),ResponseListener {
 
 
 
-    override fun onSuccess(response: Response<*>) {
-        driverActivateResponse.postValue(response.body() as LoginResponse)
-    }
 
-    override fun onFailure(response: Response<*>) {
-    }
 
-    override fun onFailure() {
-    }
+
 }

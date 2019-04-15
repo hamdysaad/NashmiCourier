@@ -24,7 +24,6 @@ class PickupLocationRepo {
     var mldIsDriverStatusChanged = MutableLiveData<Boolean>()
 
     var count = 0
-    //    fun getDriverStatus(): DriverStatusResponse {
     fun getDriverStatus(): MutableLiveData<DriverStatusResponse> {
 
         ApiManager().networkInterface.getDriverStatus()
@@ -58,13 +57,9 @@ class PickupLocationRepo {
 
                 })
 
-//        return driverStatusResponse
-
         return mLDDriverStatusResponse
 
     }
-
-
 
 
     /*
@@ -105,7 +100,6 @@ class PickupLocationRepo {
 
                     override fun onError(e: Throwable) {
                         e.printStackTrace()
-//                        refreshToken(type, driverStatusModel)
                         mldIsDriverStatusChanged.postValue(false)
                     }
 
@@ -119,48 +113,6 @@ class PickupLocationRepo {
         return mldIsDriverStatusChanged
     }
 
-
-    /*fun refreshToken(type: Int, driverStatusModel: ChangeDriverStatusModel?): DriverStatusResponse {
-        val refreshTokenModel = RefreshTokenModel()
-        refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
-        refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
-
-        ApiManager().networkInterface.refreshUserToken(refreshTokenModel)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<LoginResponse> {
-                    override fun onComplete() {
-
-                    }
-
-                    override fun onSubscribe(d: Disposable) {
-                        disposables.add(d)
-
-                    }
-
-                    override fun onNext(loginResponse: LoginResponse) {
-
-                        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse?.response?.access_token)
-                        FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse?.response?.refreshToken)
-
-                        if (type == 1) {
-                            if (driverStatusModel != null)
-                                changeDriverStatus(driverStatusModel, type)
-                        } else
-                            getDriverStatus()
-
-                    }
-
-                    override fun onError(e: Throwable) {
-                        e.printStackTrace()
-
-                    }
-
-                })
-
-        return driverStatusResponse
-
-    }*/
 
     fun clearDisposables() {
         disposables.dispose()

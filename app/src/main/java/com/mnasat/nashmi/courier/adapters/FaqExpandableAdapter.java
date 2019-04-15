@@ -5,7 +5,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-
 import com.mnasat.nashmi.courier.R;
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.Question;
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.Response;

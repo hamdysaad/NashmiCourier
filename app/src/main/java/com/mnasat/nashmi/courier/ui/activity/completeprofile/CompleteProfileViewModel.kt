@@ -4,15 +4,13 @@ import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
-import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
-import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
 import com.mnasat.nashmi.courier.utilis.OBSERVALABL_INITIAL_VALUE
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
@@ -22,49 +20,30 @@ import retrofit2.Callback
 import retrofit2.Response
 import java.net.SocketTimeoutException
 
-class CompleteProfileViewModel : ViewModel() {
+class CompleteProfileViewModel : ViewModel() ,ResponseListener{
+    override fun onSuccess(response: Response<*>) {
+        regionListResponse.postValue(response.body() as List<RegionResponse>)
+    }
+
+    override fun onFailure(response: Response<*>) {
+    }
+
+
+
+    var repository :CompleteProfileRepo? =null
+
     var counter = 0
     val state = MutableLiveData<String>().default(OBSERVALABL_INITIAL_VALUE)
-    val message = MutableLiveData<String>()/*.default(OBSERVALABL_INITIAL_VALUE)*/
+    val message = MutableLiveData<String>()
+    var regionListResponse = MutableLiveData<List<RegionResponse>>()
 
+    init {
+        repository = CompleteProfileRepo().instance
+    }
 
-    fun saveUserInfo(user: User) {
-
-        //prepare date will pass to backend
-
-
-        val refreshTokenModel = RefreshTokenModel()
-        refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
-        refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
-        val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel/*,"Bearer "+ user.token*/)
-        callRefresh.enqueue(object : Callback<LoginResponse> {
-            override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
-                t.printStackTrace()
-                message.value = t.toString()
-
-            }
-
-            override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
-
-                //https status error
-                if (!response.isSuccessful) {
-                    message.value = response.code().toString() + " " + response.message()
-                    return
-                }
-
-                val baseResponse: LoginResponse = response.body()!!
-
-                    FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
-                    FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
-                    callUserCompleteProfile(user)
-
-
-
-            }
-
-        })
-
-
+    fun getRegions(): MutableLiveData<List<RegionResponse>> {
+        repository!!.getRegions(this)
+        return regionListResponse
     }
 
     fun callUserCompleteProfile(user: User) {
@@ -92,8 +71,7 @@ class CompleteProfileViewModel : ViewModel() {
                 //https status error
                 if (!response.isSuccessful && (response.code() == 401 ||  response.code() == 400) && counter < 2) {
                     counter++
-//                    message.value = response.code().toString() + " " + response.message()
-//                    saveUserInfo(user)
+
                     callUserCompleteProfile(user)
                     return
                 }else if (!response.isSuccessful ){
@@ -117,5 +95,8 @@ class CompleteProfileViewModel : ViewModel() {
         })
     }
 
+    override fun onCleared() {
+        super.onCleared()
+    }
 
 }

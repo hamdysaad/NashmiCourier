@@ -56,7 +56,6 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
     fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel){
 
-//        driverStatusResponse = pickupLocationRepo.refreshToken(1,driverStatusModel)
         driverStatusResponse = pickupLocationRepo.changeDriverStatus(driverStatusModel,1)
         driverStatus.value = driverStatusResponse.status
         driverMessage.value = driverStatusResponse.message
@@ -102,16 +101,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
     fun listenToOrderDismiss() {
         CustomLocationTestService.instance?.subscribe("DismissOrder", HubEventListener {
-           /* val courierObject: JsonObject? = it!!.arguments[0].asJsonObject
-//            orderDismissResponse.postValue(courierObject!!)
-            Log.d("PickupLocationViewModel",""+it.arguments[0].asJsonObject)
-            if (courierObject !=null){
-                isOrderDismissedValue = true
-                isOrderDismissed.postValue(isOrderDismissedValue)
-            }*/
 
-
-//            orderDismissResponse.postValue(courierObject!!)
             Log.d("PickupLocationViewModel",""+it.arguments[0])
             if (it!!.arguments[0] !=null){
                 isOrderDismissedValue = true

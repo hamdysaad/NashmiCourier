@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.ui.activity.completeprofile
 
-import android.Manifest
 import android.app.Activity
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
@@ -19,18 +18,30 @@ import android.graphics.BitmapFactory
 import pl.tajchert.nammu.Nammu
 import android.graphics.Bitmap
 import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.City
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
+import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
 
 
-class CompleteProfileActivity : BaseActivity() {
+class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListener {
+
+    override fun regionCities(regionObject: RegionResponse) {
+        tvRegion.text = regionObject.name
+        citiesList = regionObject.cities
+    }
+
+
     var user: User = User()
     var type: Int = 0
     internal var baseImageUrl = ""
     var base64Image: String = ""
     private var bitmap: Bitmap? = null
     var isSuccess = false
+    var regionList :List<RegionResponse>?= null
+    var citiesList :List<City>?= null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,14 +58,12 @@ class CompleteProfileActivity : BaseActivity() {
                 .setCopyPickedImagesToPublicGalleryAppFolder(true)
                 .setAllowMultiplePickInGallery(true)
 
-        btn_finish_profile.setOnClickListener { it ->
 
-            //check Validation
-            if (!validate()) {
-                return@setOnClickListener
-            }
-            model.callUserCompleteProfile(user = user)
-        }
+        model.getRegions()
+        model.regionListResponse.observe(this, Observer {
+            regionList = it
+        })
+
 
         model.state.observe(this, Observer<String> {
             if (it == STATUS_SUCCESS) {
@@ -71,9 +80,17 @@ class CompleteProfileActivity : BaseActivity() {
                 Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
         })
 
-        btn_skip_finish_profile.setOnClickListener {
-            startActivity(Intent(this, EnableLocationActivity::class.java))
+
+
+        btn_finish_profile.setOnClickListener { it ->
+
+            //check Validation
+            if (!validate()) {
+                return@setOnClickListener
+            }
+            model.callUserCompleteProfile(user = user)
         }
+
 
         iv_profile_picture.setOnClickListener {
             type = 1
@@ -84,13 +101,14 @@ class CompleteProfileActivity : BaseActivity() {
             type = 2
             openPickupImageDialog(this)
         }
-    }
 
-    private fun checkGalleryAppAvailability() {
-        if (!EasyImage.canDeviceHandleGallery(this)) {
 
+        regionContainer.setOnClickListener {
+            val dialog = RegionsCustomDialog()
+            dialog.showRegionDialog(regionList!!,this@CompleteProfileActivity,this@CompleteProfileActivity)
         }
     }
+
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
