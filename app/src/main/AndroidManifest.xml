@@ -23,7 +23,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning"
-        tools:replace="android:allowBackup">
+        tools:replace="android:allowBackup"
+        tools:targetApi="n">
+        <uses-library android:name="org.apache.http.legacy" android:required="false" />
         <service android:name=".service.FetchAddressIntentService" />
 
         <activity android:name=".ui.activity.splash.SplashActivity">

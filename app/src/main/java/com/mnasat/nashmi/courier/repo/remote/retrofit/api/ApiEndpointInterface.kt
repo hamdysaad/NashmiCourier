@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
-import com.mnasat.nashmi.courier.driver_has_order_or_not_response.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
@@ -14,8 +14,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeD
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.FaqResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
-import io.reactivex.Completable
-import io.reactivex.Flowable
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
 import io.reactivex.Observable
 import io.reactivex.Single
 import retrofit2.Call
@@ -33,7 +32,6 @@ interface ApiEndpointInterface{
 
     @GET(ApiUrls.FAQ)
     fun faq(): Call<FaqResponse>
-
 
     @GET(ApiUrls.DRIVER_STATUS)
     fun getDriverStatus(): Observable<Response<DriverStatusResponse>>
@@ -69,5 +67,8 @@ interface ApiEndpointInterface{
 
     @GET(ApiUrls.USER_ACTIVATION_STATUS)
     fun getDriverActivationState(): Observable<Response<LoginResponse>>
+
+    @GET(ApiUrls.REGIONS)
+    fun getRegions(): Observable<Response<List<RegionResponse>>>
 
 }

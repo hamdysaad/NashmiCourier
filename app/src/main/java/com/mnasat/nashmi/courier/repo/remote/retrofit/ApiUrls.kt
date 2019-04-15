@@ -21,6 +21,7 @@ object ApiUrls {
 //    const val DRIVER_STATE = "ordering/api/1.0/Drivers/State"
     const val DRIVER_STATE = "ordering/api/1.0/Orders/Driver/State"
     const val USER_ACTIVATION_STATUS = "identity/api/2.0/Account/GetUserActivationStatus"
+    const val REGIONS = "location/api/1.0/Area/utilities"
 
 
 }

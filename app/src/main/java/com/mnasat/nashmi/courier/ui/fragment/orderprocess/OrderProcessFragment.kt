@@ -36,12 +36,10 @@ import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.model.*
-import com.mnasat.nashmi.courier.driver_has_order_or_not_response.GetDriverOrderStatesResponse
-import com.mnasat.nashmi.courier.driver_has_order_or_not_response.Order
-import com.mnasat.nashmi.courier.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.driver_has_order_or_not_response.User
-import com.mnasat.nashmi.courier.model.get_order_status.Driver
-import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.CustomLocationTestService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -414,8 +412,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 })
     }
     private fun drawPolyline(oldLocationLat: Double, oldLocationLong: Double, newLocationLat: Double, newLocationLong: Double) {
-
-
         var x = LatLng(oldLocationLat, oldLocationLong)
         var y = LatLng(newLocationLat, newLocationLong)
 
@@ -425,7 +421,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 .width(9f)
                 .color(Color.GRAY)
         )
-
 
     }
 

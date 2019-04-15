@@ -20,6 +20,7 @@ import com.crashlytics.android.Crashlytics;
 import com.mnasat.nashmi.courier.R;
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse;
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity;
+import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity;
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity;
 import com.mnasat.nashmi.courier.utilis.ConstantsKt;
 import com.mnasat.nashmi.courier.utilis.UIUtilsKt;
@@ -47,7 +48,7 @@ public class SplashActivity extends BaseActivity {
     Button btnUpdate;
     int SPLASH_DISPLAY_LENGTH = 2500;
     ForceUpdateAsync mTask;
-    String currentVersion, latestVersion;
+    String currentVersion;
     SplashActivityViewModel viewModel;
 
     @Override
@@ -87,15 +88,17 @@ public class SplashActivity extends BaseActivity {
         viewModel.getDriverActivationState().observe(this, loginResponseResponse -> {
 
             if (loginResponseResponse != null) {
-                if (loginResponseResponse.getResponse().isActivated()
-                        && !loginResponseResponse.getResponse().isSuspended()) {
+                boolean isCompleted = loginResponseResponse.getResponse().isComplete();
+                boolean isActivated = loginResponseResponse.getResponse().isActivated();
+                boolean isSuspended = loginResponseResponse.getResponse().isSuspended();
 
+                if (!isCompleted){
+                    startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
+                } else if (isActivated && !isSuspended) {
                     launchActivity();
-                } else if (!loginResponseResponse.getResponse().isActivated()) {
-
+                } else if (!isActivated) {
                     startActivity(new Intent(SplashActivity.this, PendingActivity.class));
-                } else if (loginResponseResponse.getResponse().isSuspended()) {
-
+                } else if (isSuspended) {
                     startActivity(new Intent(SplashActivity.this, PendingActivity.class)
                             .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
                 }

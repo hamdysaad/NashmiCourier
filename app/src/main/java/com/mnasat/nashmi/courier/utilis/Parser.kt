@@ -2,10 +2,8 @@ package com.mnasat.nashmi.courier.utilis
 
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
-import com.mnasat.nashmi.courier.driver_has_order_or_not_response.*
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.fragment_order_process.*
 import org.json.JSONObject
 
 
@@ -41,13 +39,17 @@ object Parser {
         dropOffLocationObj.latitude = dropOffLat.toString().toDouble()
         dropOffLocationObj.longitude = dropOffLong.toString().toDouble()
 
-
+        val pickupGeoLocation = jsonObject.get("pickupGeoLocation")
+        val dropOffGeoLocation = jsonObject.get("dropOffGeoLocation")
 
         val orderId = jsonObject.get("id").toString()
 
         order.pickupLocation = pickupLocationObj
         order.dropOffLocation = dropOffLocationObj
         order.id = orderId
+
+        order.pickupGeoLocation = pickupGeoLocation.toString()
+        order.dropOffGeoLocation = dropOffGeoLocation.toString()
 
         response.user = user
         response.order = order

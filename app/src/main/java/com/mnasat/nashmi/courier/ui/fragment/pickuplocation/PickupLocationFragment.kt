@@ -3,8 +3,6 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.*
@@ -14,7 +12,6 @@ import android.location.Address
 import android.location.Geocoder
 import android.location.Location
 import android.location.LocationManager
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -45,53 +42,41 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
-import com.google.gson.Gson
-import com.google.gson.JsonObject
-import com.google.gson.JsonParser
 import com.google.maps.DirectionsApiRequest
 import com.google.maps.GeoApiContext
 import com.google.maps.PendingResult
 import com.google.maps.internal.PolylineEncoding
 import com.google.maps.model.DirectionsResult
-import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.driver_has_order_or_not_response.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
-import com.mnasat.nashmi.courier.model.receive_user.Body
-import com.mnasat.nashmi.courier.model.recieve_order.DropOffLocation
-import com.mnasat.nashmi.courier.model.recieve_order.PickupLocation
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.*
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import org.json.JSONObject
 import java.io.IOException
-import java.util.concurrent.TimeUnit
 
 
 class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
 
 
     private var mReceiver: FetchAddressResultReceiver? = null
-
     private var mGeoApiContext: GeoApiContext? = null
-
     private var map: GoogleMap? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private var lastLocation: Location? = null
     private lateinit var locationCallback: LocationCallback
     private lateinit var locationRequest: LocationRequest
     private var locationUpdateState = false
-
     private var isMapInitialized: Boolean = false
-
     var toggleBtnStatus = false
 
     private var pickupItemLocation: LatLng? = null
@@ -102,21 +87,18 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
 
     var customServiceIntent: Intent? = null
+    private var response = Response()
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
         const val REQUEST_CHECK_SETTINGS = 2
         private const val PLACE_PICKER_REQUEST = 3
-
-
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity!!)
-
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(p0: LocationResult) {
                 super.onLocationResult(p0)
@@ -172,8 +154,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             })
         }
 
-//        toggleSwitch.isEnabled = false
-
         linear_layout_search_area.setOnClickListener {
             progress_bar_pickup_location.visibility = View.VISIBLE
             loadPlacePicker()
@@ -183,22 +163,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             detectLocation()
         }
 
-
-        /* model.isOnline.observe(this, Observer {
-             if (it != null) {
-                 if (it) toggleSwitch.isEnabled = true else toggleSwitch.isEnabled
-             }
-         })*/
-
         model.isDriverStatusChanged()
         model.mldIsDriverStatusChanged.observe(this, Observer {
             if (it != null) {
 //                toggleSwitch.isEnabled = true
             }
         })
-
-
-
 
         toggleSwitch.setOnToggledListener { toggleableView, isOn ->
             val driverStatusModel = ChangeDriverStatusModel()
@@ -293,31 +263,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         toggleSwitch.colorBorder = activity!!.resources.getColor(R.color.platinum)
     }
 
-    /* fun launchBackgroundService() {
-         MainActivity.isUpdateLocationOn = true
-
-         if (lastLocation == null) {
-             detectLocation()
-             Handler().postDelayed({
-                startService()
-             },2000)
-         }else{
-            startService()
-         }
-     }*/
-
-    /* fun startService(){
-         customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
-         val b = Bundle()
-         b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
-         b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-         customServiceIntent!!.putExtras(b)
-         ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
-         activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
-     }*/
 
     override fun onMarkerClick(p0: Marker?) = false
-
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
@@ -330,59 +277,15 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
 
-
         if (jsonString != null) {
             header.visibility = View.VISIBLE
             driver_new_order_footer.visibility = View.VISIBLE
             driverOnOrOffContainer.visibility = View.GONE
             btn_detect_location.visibility = View.GONE
 
+            response = Parser.getClientDataFromJson(jsonString!!)
 
-            val jsonObject: JSONObject? = JSONObject(jsonString)
-
-            Log.d("PickupLocation Fragment", "" + jsonObject)
-
-            val pickupLocation: JSONObject = jsonObject?.get("pickupLocation") as JSONObject
-            val pickUpLong = pickupLocation.get("longitude")
-            val pickUpLat = pickupLocation.get("latitude")
-
-            val dropOffLocation: JSONObject = jsonObject.get("dropOffLocation") as JSONObject
-            val dropOffLat = dropOffLocation.get("latitude")
-            val dropOffLong = dropOffLocation.get("longitude")
-
-
-            val buyerInfo: JSONObject = jsonObject.get("buyerInfo") as JSONObject
-
-            tvClientName.text = buyerInfo.get("fullName").toString()
-            tvRating.text = buyerInfo.get("rate").toString()
-//            orderId = buyerInfo.get("id").toString()
-            orderId = jsonObject.get("id").toString()
-
-            val clientProfilePic = buyerInfo.get("profilePictureUrl").toString()
-            if (clientProfilePic.isNotEmpty()) {
-                Picasso
-                        .with(activity)
-                        .load(clientProfilePic)
-                        .resize(100, 100)
-                        .centerCrop()
-                        .into(civClientImage)
-            }
-
-            val pickupGeoLocation = jsonObject.get("pickupGeoLocation")
-            val dropOffGeoLocation = jsonObject.get("dropOffGeoLocation")
-
-            tvPlaceName.text = pickupGeoLocation.toString()
-            tvPlaceAddress.text = dropOffGeoLocation.toString()
-
-
-            /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
-             tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
-             tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
-             */
-
-            pickupItemLocation = LatLng(pickUpLat.toString().toDouble(), pickUpLong.toString().toDouble())
-            dropOffItemLocation = LatLng(dropOffLat.toString().toDouble(), dropOffLong.toString().toDouble())
-
+            setUIData()
 
             if (map != null) {
                 Handler().postDelayed({
@@ -394,9 +297,39 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 isMapInitialized = false
             }
 
-
         }
 
+    }
+
+    private fun setUIData(){
+
+        tvClientName.text = response.user.fullName
+        tvRating.text = response.user.rate.toString()
+
+        orderId = response.order.id
+
+        val clientProfilePic = response.user.profilePictureUrl
+        if (clientProfilePic.isNotEmpty()) {
+            Picasso
+                    .with(activity)
+                    .load(clientProfilePic)
+                    .resize(100, 100)
+                    .centerCrop()
+                    .into(civClientImage)
+        }
+
+        val pickupGeoLocation = response.order.pickupGeoLocation
+        val dropOffGeoLocation = response.order.dropOffGeoLocation
+
+        tvPlaceName.text = pickupGeoLocation.toString()
+        tvPlaceAddress.text = dropOffGeoLocation.toString()
+        /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
+         tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
+         tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
+         */
+
+        pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
+        dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude,  response.order.dropOffLocation.longitude)
     }
 
 
@@ -447,8 +380,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         //Changing the Map Type
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 
-
-
         Handler().postDelayed({
             detectLocation()
         }, 3000)
@@ -467,9 +398,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     override fun onStop() {
         super.onStop()
         fusedLocationClient.removeLocationUpdates(locationCallback)
-
     }
-
 
     override fun onResume() {
         super.onResume()
@@ -507,7 +436,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 //                FastSave.getInstance().saveObject(DRIVER_STATE_OBEJCT,it)
                     val args = Bundle()
                     args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-//                    navController!!.navigate(R.id.orderProcessFragment, args)
                     Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
                 }
             })
@@ -523,19 +451,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             mReceiver = FetchAddressResultReceiver(Handler())
             mReceiver!!.setReceiver(this)
         }
-
     }
 
-
-    private fun isMyServiceRunning(serviceClass: Class<*>): Boolean {
-        val manager = activity?.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-        for (service in manager.getRunningServices(Integer.MAX_VALUE)) {
-            if (serviceClass.name == service.service.className) {
-                return true
-            }
-        }
-        return false
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -618,7 +535,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
-
     private fun loadPlacePicker() {
         val builder = PlacePicker.IntentBuilder()
 
@@ -647,7 +563,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null /* Looper */)
     }
 
-
     @SuppressLint("MissingPermission")
     private fun detectLocation() {
         if (activity != null && fusedLocationClient.lastLocation != null) {
@@ -659,16 +574,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     val currentLatLng = LatLng(location.latitude, location.longitude)
                     map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     placeMarkerOnMap(currentLatLng, 1)
-//                    toggleSwitch.isEnabled = true
-                    /* if (map != null && name != null) {
-                 isMapInitialized = true
-                 drawPolyline(location.latitude, location.longitude, pickupLat, pickupLong)
-             }*/
+
                 }
             }
         }
     }
-
 
     private fun getAddress(latLng: LatLng): String {
         val geocoder = Geocoder(activity)
@@ -687,39 +597,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         } catch (e: IOException) {
             Log.e("MapsActivity", e.localizedMessage)
         }
-
         return addressText
     }
-
-
-    private fun drawPolyline(pickupLat: Double, pickupLong: Double, dropOffLat: Double, dropOffLong: Double
-                             , userCurrentLat: Double, userCurrentLong: Double) {
-
-
-        var x = LatLng(pickupLat, pickupLong)
-        var y = LatLng(dropOffLat, dropOffLong)
-        var z = LatLng(userCurrentLat, userCurrentLong)
-        if (userCurrentLat == 0.0 || userCurrentLong == 0.0) {
-            map!!.addPolyline(PolylineOptions()
-                    .add(x)
-                    .add(y)
-                    .width(9f)
-                    .color(Color.YELLOW)
-            )
-        } else {
-            map!!.addPolyline(PolylineOptions()
-                    .add(x)
-                    .add(y)
-                    .add(z)
-                    .width(9f)
-                    .color(Color.YELLOW)
-
-            )
-        }
-
-
-    }
-
 
     private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
         GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
@@ -755,78 +634,5 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
                 })
     }
-
-    private fun calculateDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
-        Log.d("PickupLocation fragment", "calculateDirections: calculating directions.")
-
-        val destination = com.google.maps.model.LatLng(
-                dropOffLocation.latitude,
-                dropOffLocation.longitude
-        )
-        val directions = DirectionsApiRequest(mGeoApiContext)
-
-        directions.alternatives(false) //if true it will get all possible routes false gets the most efficient one
-        directions.origin(
-
-                com.google.maps.model.LatLng(
-                        pickupLocation.latitude,
-                        pickupLocation.longitude
-                )
-        )
-        Log.d("PickupLocation fragment", "calculateDirections: destination: " + destination.toString())
-        directions.destination(destination).setCallback(object : PendingResult.Callback<DirectionsResult> {
-            override fun onResult(result: DirectionsResult) {
-                addPolylinesToMap(result)
-                Log.d("PickupLocation fragment", "calculateDirections: routes: " + result.routes[0].toString())
-                Log.d("PickupLocation fragment", "calculateDirections: duration: " + result.routes[0].legs[0].duration)
-                Log.d("PickupLocation fragment", "calculateDirections: distance: " + result.routes[0].legs[0].distance)
-                Log.d("PickupLocation fragment", "calculateDirections: geocodedWayPoints: " + result.geocodedWaypoints[0].toString())
-            }
-
-            override fun onFailure(e: Throwable) {
-                Log.e("PickupLocation fragment", "calculateDirections: Failed to get directions: " + e.message)
-
-            }
-        })
-    }
-
-
-    private fun addPolylinesToMap(result: DirectionsResult) {
-        Handler(Looper.getMainLooper()).post {
-            //because it gets different context
-            Log.d("PickupLocation fragment", "run: result routes: " + result.routes.size)
-
-            for (route in result.routes) {
-                Log.d("PickupLocation fragment", "run: leg: " + route.legs[0].toString())
-                val decodedPath = PolylineEncoding.decode(route.overviewPolyline.encodedPath)
-
-                val newDecodedPath: ArrayList<LatLng> = ArrayList()
-
-                // This loops through all the LatLng coordinates of ONE polyline.
-                for (latLng in decodedPath) {
-
-                    Log.d("PickupLocation fragment", "run: latlng: " + latLng.toString());
-
-                    newDecodedPath.add(LatLng(
-                            latLng.lat,
-                            latLng.lng
-                    ))
-                }
-                val polyline = map?.addPolyline(PolylineOptions().addAll(newDecodedPath))
-                polyline?.color = ContextCompat.getColor(activity!!, R.color.yellow_orange)
-//                polyline.isClickable = true
-//                newDecodedPath.remove()
-
-            }
-        }
-    }
-
-
-    private fun startSocketService() {
-        val socketServiceIntent = Intent(activity, SocketService::class.java)
-        activity!!.startService(socketServiceIntent)
-        activity!!.bindService(socketServiceIntent, NashmiApplication.mConnection, Context.BIND_AUTO_CREATE)
-    }
-
 
 }

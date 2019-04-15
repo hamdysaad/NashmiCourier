@@ -1,5 +1,5 @@
 
-package com.mnasat.nashmi.courier.driver_has_order_or_not_response;
+package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
 
 import java.io.Serializable;
 import com.google.gson.annotations.Expose;

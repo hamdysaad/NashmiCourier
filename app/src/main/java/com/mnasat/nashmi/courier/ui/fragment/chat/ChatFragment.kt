@@ -17,9 +17,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.Courier
-import com.mnasat.nashmi.courier.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.driver_has_order_or_not_response.User
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.utilis.*
