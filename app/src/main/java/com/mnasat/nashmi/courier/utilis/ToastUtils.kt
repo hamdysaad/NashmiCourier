@@ -13,21 +13,24 @@ fun showSuccessToast(context: Activity) {
     val inflater = context.layoutInflater
     val layout = inflater.inflate(R.layout.custom_toast_layout, null)
     val toast = Toast(context.applicationContext)
-    toast.setGravity(Gravity.FILL_HORIZONTAL  or Gravity.BOTTOM , 10, 30)
+    toast.setGravity(Gravity.FILL_HORIZONTAL or Gravity.BOTTOM, 10, 30)
     toast.duration = Toast.LENGTH_SHORT
     toast.view = layout
     toast.show()
 }
 
-fun showErrorToast(context: Activity) {
+fun showErrorToast(context: Activity, message: String) {
     val inflater = context.layoutInflater
     val layout = inflater.inflate(R.layout.custom_toast_layout, null)
-    val tvToastText : TextView = layout.findViewById(R.id.tvToastText)
-    tvToastText.text = context.getString(R.string.something_went_wrong)
-    val icon :ImageView = layout.findViewById(R.id.icon)
+    val tvToastText: TextView = layout.findViewById(R.id.tvToastText)
+    if (message == "")
+        tvToastText.text = context.getString(R.string.something_went_wrong)
+    else
+        tvToastText.text = message
+    val icon: ImageView = layout.findViewById(R.id.icon)
     icon.setImageResource(R.drawable.ic_wrong)
     val toast = Toast(context.applicationContext)
-    toast.setGravity(Gravity.FILL_HORIZONTAL  or Gravity.BOTTOM , 10, 30)
+    toast.setGravity(Gravity.FILL_HORIZONTAL or Gravity.BOTTOM, 10, 30)
     toast.duration = Toast.LENGTH_SHORT
     toast.view = layout
     toast.show()

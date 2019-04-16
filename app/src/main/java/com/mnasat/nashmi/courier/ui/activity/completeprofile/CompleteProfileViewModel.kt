@@ -11,10 +11,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
-import com.mnasat.nashmi.courier.utilis.OBSERVALABL_INITIAL_VALUE
-import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
-import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import com.mnasat.nashmi.courier.utilis.default
+import com.mnasat.nashmi.courier.utilis.*
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -86,6 +83,7 @@ class CompleteProfileViewModel : ViewModel() ,ResponseListener{
                 if (baseResponse.status == "Success") {
                     FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.accessToken)
                     FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)
                 }
                 state.value = baseResponse.status
                 message.value = baseResponse.message

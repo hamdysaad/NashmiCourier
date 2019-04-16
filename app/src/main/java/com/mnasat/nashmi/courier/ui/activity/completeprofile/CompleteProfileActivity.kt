@@ -28,20 +28,29 @@ import java.io.File
 
 class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListener {
 
-    override fun regionCities(regionObject: RegionResponse) {
-        tvRegion.text = regionObject.name
-        citiesList = regionObject.cities
+    override fun regionCities(regionObject: RegionResponse, position: Int, type: Int) {
+        if (type == 1) {
+            tvRegion.text = regionObject.name
+            regionId = regionObject.id
+            citiesList = regionObject.cities
+            user.areaId = regionId
+        } else {
+            tvCity.text = regionObject.name
+            cityId = regionObject.id
+            user.cityId = cityId
+        }
     }
 
 
     var user: User = User()
     var type: Int = 0
-    internal var baseImageUrl = ""
     var base64Image: String = ""
     private var bitmap: Bitmap? = null
     var isSuccess = false
-    var regionList :List<RegionResponse>?= null
-    var citiesList :List<City>?= null
+    var regionList: List<RegionResponse>? = null
+    var cityId = 0
+    var regionId = 0
+    var citiesList: List<RegionResponse>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,7 +80,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                 Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
                 this.finish()
                 startActivity(Intent(this, EnableLocationActivity::class.java)
-                        .putExtra(FROM_COMPLETE_PROFILE,TRUE))
+                        .putExtra(FROM_COMPLETE_PROFILE, TRUE))
             }
         })
 
@@ -79,7 +88,6 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             if (!isSuccess)
                 Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
         })
-
 
 
         btn_finish_profile.setOnClickListener { it ->
@@ -105,8 +113,19 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
         regionContainer.setOnClickListener {
             val dialog = RegionsCustomDialog()
-            dialog.showRegionDialog(regionList!!,this@CompleteProfileActivity,this@CompleteProfileActivity)
+            dialog.showRegionDialog(regionList!!, this@CompleteProfileActivity, 1, this@CompleteProfileActivity)
         }
+
+
+        cityContainer.setOnClickListener {
+            val dialog = RegionsCustomDialog()
+            if (citiesList != null)
+                dialog.showRegionDialog(citiesList!!, this@CompleteProfileActivity, 2, this@CompleteProfileActivity)
+            else
+                showErrorToast(this@CompleteProfileActivity,getString(R.string.please_select_region))
+        }
+
+
     }
 
 
@@ -177,6 +196,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                             }
                         }
                     }
+
                     override fun onCanceled(source: EasyImage.ImageSource?, type: Int) {
                         //Cancel handling, you might wanna remove taken photo if it was canceled
                         if (source == EasyImage.ImageSource.CAMERA_IMAGE) {
@@ -233,7 +253,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             return false
         }
         //check if token not found
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"") == "") {
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") {
             Toast.makeText(this, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()
             return false
         }

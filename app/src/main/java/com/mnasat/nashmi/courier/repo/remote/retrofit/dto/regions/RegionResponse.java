@@ -11,7 +11,7 @@ public class RegionResponse implements Serializable
 
     @SerializedName("cities")
     @Expose
-    private List<City> cities = null;
+    private List<RegionResponse> cities = null;
     @SerializedName("id")
     @Expose
     private Integer id;
@@ -20,11 +20,11 @@ public class RegionResponse implements Serializable
     private String name;
     private final static long serialVersionUID = -3549011772433390371L;
 
-    public List<City> getCities() {
+    public List<RegionResponse> getCities() {
         return cities;
     }
 
-    public void setCities(List<City> cities) {
+    public void setCities(List<RegionResponse> cities) {
         this.cities = cities;
     }
 

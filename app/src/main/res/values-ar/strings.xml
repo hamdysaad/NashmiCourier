@@ -156,6 +156,7 @@
     <string name="account_suspended">الحساب معلق</string>
     <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
     <string name="search_location">بحث عن مكان</string>
+    <string name="please_select_region">Please select region first</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

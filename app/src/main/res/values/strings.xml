@@ -171,6 +171,7 @@
     <string name="account_suspended">Account suspended</string>
     <string name="make_sure_account_is_activated">Make sure your account is Activated</string>
     <string name="search_location">Search location</string>
+    <string name="please_select_region">Please select region first</string>
 
 
     <string-array name="arr_order_steps">

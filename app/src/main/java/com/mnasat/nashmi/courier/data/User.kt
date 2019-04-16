@@ -17,6 +17,8 @@ class User {
     var imgLocalPath: String
     var profilePictureUrl: String
     var profilePicturePath: String
+    var areaId: Int
+    var cityId: Int
 
     init {
         email = "m.ahmed.taha251@gmail.com"
@@ -34,6 +36,9 @@ class User {
         profilePictureUrl=""
         profilePicturePath=""
         imgLocalPath = ""
+
+        areaId = 0
+        cityId = 0
 
     }
 }

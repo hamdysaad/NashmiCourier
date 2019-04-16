@@ -88,7 +88,7 @@ public class SplashActivity extends BaseActivity {
         viewModel.getDriverActivationState().observe(this, loginResponseResponse -> {
 
             if (loginResponseResponse != null) {
-                boolean isCompleted = loginResponseResponse.getResponse().isComplete();
+                boolean isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED,false);
                 boolean isActivated = loginResponseResponse.getResponse().isActivated();
                 boolean isSuspended = loginResponseResponse.getResponse().isSuspended();
 

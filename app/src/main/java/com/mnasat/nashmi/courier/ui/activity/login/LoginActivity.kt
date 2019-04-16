@@ -110,6 +110,7 @@ class LoginActivity : BaseActivity() {
 
         btnNext.setOnClickListener {
             //check InternetConnection
+            btnNext.isEnabled = false
             if (etPhoneNumber.text.toString().length in 9..11) {
                 if (!isInternetConnected(this)) {
                     startActivity(Intent(this, NoInternetConnection::class.java))
@@ -123,6 +124,7 @@ class LoginActivity : BaseActivity() {
 
             }else{
                 Toast.makeText(this@LoginActivity,getString(R.string.incorrect_phone_number),Toast.LENGTH_SHORT).show()
+                btnNext.isEnabled = true
             }
         }
 
@@ -146,8 +148,6 @@ class LoginActivity : BaseActivity() {
 
 
     fun startCertainActivity(cls :Class<*> ,isSuspended : String){
-
-
         val intent = Intent(this,cls)
         intent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
         intent.putExtra(IS_SUSPENDED, isSuspended)
@@ -156,7 +156,6 @@ class LoginActivity : BaseActivity() {
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
         finish()
         startActivity(intent)
-
     }
 
 
@@ -166,8 +165,9 @@ class LoginActivity : BaseActivity() {
                     if (task.isSuccessful) {
                         // Sign in success, update UI with the signed-in user's information
                         model!!.addUser(user)
-
+                        btnNext.isEnabled = true
                     } else {
+                        btnNext.isEnabled = true
                         // Sign in failed, display a message and update the UI
                         Log.w("Unable to login", "signInWithCredential:failure", task.exception)
                         Toast.makeText(this@LoginActivity, "Failed", Toast.LENGTH_LONG).show()
@@ -187,14 +187,17 @@ class LoginActivity : BaseActivity() {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
                 dialog?.dismiss()
                 Log.d("Sh", "onVerificationCompleted:" + credential)
-                signInWithPhoneAuthCredential(credential,FirebaseAuth.getInstance())
-
 
                 user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                 user.phoneNumber = etPhoneNumber.text.toString()
 
+                signInWithPhoneAuthCredential(credential,FirebaseAuth.getInstance())
+
+
+
             }
             override fun onVerificationFailed(e: FirebaseException) {
+                btnNext.isEnabled = true
                 dialog?.dismiss()
                 Log.w(TAG, "onVerificationFailed", e);
                 e.printStackTrace()
@@ -209,6 +212,7 @@ class LoginActivity : BaseActivity() {
                     verificationId: String?,
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
+                btnNext.isEnabled = true
                 dialog?.dismiss()
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId

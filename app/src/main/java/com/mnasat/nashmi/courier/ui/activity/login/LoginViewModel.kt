@@ -46,9 +46,6 @@ class LoginViewModel : ViewModel() {
 
 
         //call retrofit
-       /* val service: UserAPI = RetrofitClient.instance!!.create(UserAPI::class.java)
-        val call: Call<LoginResponse> = service.login(loginRequest)*/
-
 
         val call: Call<LoginResponse> = ApiManager().networkInterface.login(loginRequest)
         call.enqueue(object : Callback<LoginResponse> {
