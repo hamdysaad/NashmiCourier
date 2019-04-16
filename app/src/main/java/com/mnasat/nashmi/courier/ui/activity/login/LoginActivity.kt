@@ -46,7 +46,6 @@ class LoginActivity : BaseActivity() {
 
     private var dialog : AlertDialog? = null
     var callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks? = null
-
     var user: User = User()
     private var model: LoginViewModel? = null
 
@@ -193,8 +192,6 @@ class LoginActivity : BaseActivity() {
 
                 signInWithPhoneAuthCredential(credential,FirebaseAuth.getInstance())
 
-
-
             }
             override fun onVerificationFailed(e: FirebaseException) {
                 btnNext.isEnabled = true
@@ -203,9 +200,10 @@ class LoginActivity : BaseActivity() {
                 e.printStackTrace()
                 if (e is FirebaseAuthInvalidCredentialsException) {
                     e.printStackTrace()
-                    Toast.makeText(this@LoginActivity,"Invalid request",Toast.LENGTH_LONG).show()
+                    showErrorToast(this@LoginActivity,"Invalid request")
                 } else if (e is FirebaseTooManyRequestsException) {
                     e.printStackTrace()
+                    showErrorToast(this@LoginActivity,getString(R.string.too_many_requests))
                 }
             }
             override fun onCodeSent(

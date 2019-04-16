@@ -47,8 +47,12 @@ class EnableLocationActivity : BaseActivity() {
 
     fun launchActivity(cls: Class<*>) {
         if (isLocationServiceEnabled(context = applicationContext)) {
-            startActivity(Intent(this, cls))
+            val intent = Intent(this,cls)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
             finish()
+            startActivity(intent)
         }
     }
 

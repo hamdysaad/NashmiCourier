@@ -94,13 +94,16 @@ public class SplashActivity extends BaseActivity {
 
                 if (!isCompleted){
                     startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
+                    finish();
                 } else if (isActivated && !isSuspended) {
                     launchActivity();
                 } else if (!isActivated) {
                     startActivity(new Intent(SplashActivity.this, PendingActivity.class));
+                    finish();
                 } else if (isSuspended) {
                     startActivity(new Intent(SplashActivity.this, PendingActivity.class)
                             .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
+                    finish();
                 }
             }
         });
@@ -116,7 +119,7 @@ public class SplashActivity extends BaseActivity {
                 mainIntent = new Intent(SplashActivity.this, LoginActivity.class);
             }
             SplashActivity.this.startActivity(mainIntent);
-            SplashActivity.this.finish();
+            finish();
         }, SPLASH_DISPLAY_LENGTH);
     }
 

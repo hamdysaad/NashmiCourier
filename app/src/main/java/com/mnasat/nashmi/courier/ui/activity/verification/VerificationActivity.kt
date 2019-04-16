@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.ui.activity.verification
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
@@ -240,8 +239,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     }
 
     fun startCertainActivity(cls :Class<*> ){
-
-
         val intent = Intent(this,cls)
         intent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
         intent.putExtra(IS_SUSPENDED, "1")
@@ -250,7 +247,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
         finish()
         startActivity(intent)
-
     }
 
     private fun countDownTimer() {

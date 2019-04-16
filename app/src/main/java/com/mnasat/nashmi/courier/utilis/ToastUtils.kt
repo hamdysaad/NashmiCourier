@@ -5,6 +5,7 @@ import android.content.Context
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.mnasat.nashmi.courier.R
@@ -23,6 +24,8 @@ fun showErrorToast(context: Activity, message: String) {
     val inflater = context.layoutInflater
     val layout = inflater.inflate(R.layout.custom_toast_layout, null)
     val tvToastText: TextView = layout.findViewById(R.id.tvToastText)
+    val toastContainer: LinearLayout = layout.findViewById(R.id.toastContainer)
+    toastContainer.setBackgroundDrawable(context.resources.getDrawable(R.drawable.error_toast_bg))
     if (message == "")
         tvToastText.text = context.getString(R.string.something_went_wrong)
     else

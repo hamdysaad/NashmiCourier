@@ -115,7 +115,7 @@
             android:background="@drawable/edit_text_rounded_corner"
             android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@_.-"
             android:hint="@string/email"
-            android:imeOptions="actionDone"
+            android:imeOptions="actionNext"
             android:inputType="textEmailAddress"
             android:maxLines="1"
             android:padding="5dp"
