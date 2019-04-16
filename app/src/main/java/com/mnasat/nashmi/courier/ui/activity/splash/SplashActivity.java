@@ -114,11 +114,10 @@ public class SplashActivity extends BaseActivity {
         new Handler().postDelayed(() -> {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != null && FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").length() > 0) {
                 mainIntent = new Intent(SplashActivity.this, MainActivity.class);
-
             } else {
                 mainIntent = new Intent(SplashActivity.this, LoginActivity.class);
             }
-            SplashActivity.this.startActivity(mainIntent);
+            startActivity(mainIntent);
             finish();
         }, SPLASH_DISPLAY_LENGTH);
     }
@@ -127,12 +126,9 @@ public class SplashActivity extends BaseActivity {
     private void getCurrentVersion() {
         PackageManager pm = this.getPackageManager();
         PackageInfo pInfo = null;
-
         try {
             pInfo = pm.getPackageInfo(this.getPackageName(), 0);
-
         } catch (PackageManager.NameNotFoundException e1) {
-
             e1.printStackTrace();
         }
         if (pInfo != null) {
@@ -195,7 +191,9 @@ public class SplashActivity extends BaseActivity {
     private void checkValidation() {
         if (!FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
             observeDriverActivationState();
-        else
+        else {
             startActivity(new Intent(SplashActivity.this, LoginActivity.class));
+            finish();
+        }
     }
 }
