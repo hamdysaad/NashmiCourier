@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.utilis
 
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
@@ -24,6 +25,7 @@ fun refreshToken() {
             FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
         }else{
             FastSave.getInstance().saveString(IS_TOKEN_REFRESHED,"false")
+            FirebaseAuth.getInstance().signOut()
             restartApp(NashmiApplication.instance!!)
         }
 

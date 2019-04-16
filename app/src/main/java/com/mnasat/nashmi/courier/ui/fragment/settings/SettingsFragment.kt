@@ -12,6 +12,7 @@ import androidx.navigation.Navigation
 import com.appizona.yehiahd.fastsave.FastSave
 import com.freshchat.consumer.sdk.Freshchat
 import com.freshchat.consumer.sdk.FreshchatConfig
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.R
@@ -141,7 +142,7 @@ class SettingsFragment : Fragment() {
     fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
             FastSave.getInstance().clearSession()
-
+            FirebaseAuth.getInstance().signOut()
             val restartApp = Intent(activity, LoginActivity::class.java)
             restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
