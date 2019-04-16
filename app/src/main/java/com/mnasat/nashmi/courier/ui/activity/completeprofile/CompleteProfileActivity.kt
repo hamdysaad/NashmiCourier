@@ -34,6 +34,9 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             regionId = regionObject.id
             citiesList = regionObject.cities
             user.areaId = regionId
+            tvCity.text = ""
+            user.cityId = 0
+
         } else {
             tvCity.text = regionObject.name
             cityId = regionObject.id

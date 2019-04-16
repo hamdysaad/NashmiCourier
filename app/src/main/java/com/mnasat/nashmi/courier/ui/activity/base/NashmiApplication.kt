@@ -26,63 +26,20 @@ import io.fabric.sdk.android.Fabric
 
 class NashmiApplication : Application() {
 
-
     companion object {
         var instance: NashmiApplication? = null
         var socketService: SocketService? = null
-        val mConnection = object : ServiceConnection {
-            override fun onServiceConnected(name: ComponentName, service: IBinder) {
-                socketService = (service as SocketService.LocalBinder).service
-            }
-            override fun onServiceDisconnected(name: ComponentName) {
-                socketService = null
-            }
-        }
     }
-
-
 
     override fun onCreate() {
         super.onCreate()
         FastSave.init(applicationContext)
-      //  startSocketService()
         instance = this
         createNotificationChannel(CHANNEL_ID)
         createNotificationChannel(CHANNEL_CLICK)
-
-        if (applicationContext == null){
-            val intent = Intent(applicationContext, SocketService::class.java)
-        //    applicationContext.stopService(intent)
-        }
-
-
-        /*FirebaseInstanceId.getInstance().instanceId
-                .addOnCompleteListener(OnCompleteListener { task ->
-                    if (!task.isSuccessful) {
-                        return@OnCompleteListener
-                    }
-
-                    // Get new Instance ID token
-                    FCMManager.FCMToken = task.result?.token!!
-//                    PrefsUtils.saveFCMToken(context, FCMManager.FCMToken)
-
-                })*/
         FCMManager.prepareFCMToken(baseContext)
-
-
         subscribeMainTopic()
     }
-
-
-
-    private fun startSocketService() {
-        val socketServiceIntent = Intent(this, SocketService::class.java)
-
-
-        startService(socketServiceIntent)
-        bindService(socketServiceIntent, mConnection, Context.BIND_AUTO_CREATE)
-    }
-
 
     private fun createNotificationChannel(channelType : String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -93,7 +50,4 @@ class NashmiApplication : Application() {
             manager.createNotificationChannel(notificationChannel)
         }
     }
-
-
-
 }

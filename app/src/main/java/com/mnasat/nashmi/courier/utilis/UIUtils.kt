@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.Manifest
 import android.app.Activity
+import android.app.Application
 import android.arch.lifecycle.ViewModel
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
@@ -243,6 +244,14 @@ fun restartApp(activity: Activity) {
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
     activity.finish()
+    activity.startActivity(restartApp)
+}
+
+fun restartApp(activity: Application) {
+    val restartApp = Intent(activity, LoginActivity::class.java)
+    restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+    restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
     activity.startActivity(restartApp)
 }
 

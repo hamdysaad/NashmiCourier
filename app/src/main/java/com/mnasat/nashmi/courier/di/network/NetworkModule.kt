@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.di.network
 
+import android.app.Application
+import android.content.Context
 import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -21,10 +23,12 @@ import com.mnasat.nashmi.courier.utilis.*
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
+import javax.inject.Singleton
 
 
 @Module
 class NetworkModule {
+
 
     @Provides
     @NetworkScope
@@ -72,7 +76,6 @@ class NetworkModule {
     @Provides
     @NetworkScope
     fun retrofit(okHttpClient: OkHttpClient, gson: Gson, remoteConfig: FirebaseRemoteConfig, cacheExpiration: Long): Retrofit {
-
 
         var retrofitBuilder: Retrofit.Builder = Retrofit.Builder()
                 //                .baseUrl(ApiUrls.BASE_URL)

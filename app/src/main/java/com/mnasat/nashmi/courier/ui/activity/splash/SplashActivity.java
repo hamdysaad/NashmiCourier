@@ -80,13 +80,10 @@ public class SplashActivity extends BaseActivity {
             mTask.cancel(true);
         super.onDestroy();
         UIUtilsKt.disableFullScreen(this);
-
     }
-
 
     private void observeDriverActivationState() {
         viewModel.getDriverActivationState().observe(this, loginResponseResponse -> {
-
             if (loginResponseResponse != null) {
                 boolean isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED,false);
                 boolean isActivated = loginResponseResponse.getResponse().isActivated();
