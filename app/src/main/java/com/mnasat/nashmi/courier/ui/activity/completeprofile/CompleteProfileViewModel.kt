@@ -25,8 +25,6 @@ class CompleteProfileViewModel : ViewModel() ,ResponseListener{
     override fun onFailure(response: Response<*>) {
     }
 
-
-
     var repository :CompleteProfileRepo? =null
 
     var counter = 0
@@ -44,7 +42,6 @@ class CompleteProfileViewModel : ViewModel() ,ResponseListener{
     }
 
     fun callUserCompleteProfile(user: User) {
-
         val req = CompleteProfileRequest()
         req.fullName = user.name
         req.email = user.email
@@ -77,7 +74,6 @@ class CompleteProfileViewModel : ViewModel() ,ResponseListener{
                     return
                 }
 
-
                 //parse response
                 val baseResponse: CompleteProfileResponse = response.body()!!
                 if (baseResponse.status == "Success") {
@@ -95,6 +91,7 @@ class CompleteProfileViewModel : ViewModel() ,ResponseListener{
 
     override fun onCleared() {
         super.onCleared()
+        repository?.clearDisposables()
     }
 
 }

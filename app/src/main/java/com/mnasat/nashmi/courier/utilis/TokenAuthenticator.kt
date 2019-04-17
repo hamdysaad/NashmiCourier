@@ -13,7 +13,7 @@ class TokenAuthenticator : Authenticator {
     @Throws(IOException::class)
     override fun authenticate(route: Route?, response: Response): Request? {
 
-        if (response.code() == 401) {
+        if (response.code() == 401 || response.code().toString() == "401 Unauthorized" /*|| response.networkResponse().toString()!! == "401 Unauthorized"*/) {
             if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
                 return null
             } else

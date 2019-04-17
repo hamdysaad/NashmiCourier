@@ -191,11 +191,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                         activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
 
                         toggleBtnStatus = true
-                    }else{
+                    } else {
                         MainActivity.isUpdateLocationOn = false
 //                        toggleSwitch.isOn = false
                         toggleBtnStatus = false
-                        Toast.makeText(activity,getString(R.string.no_internet),Toast.LENGTH_SHORT).show()
+                        Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                     }
                 }
             } else {
@@ -301,7 +301,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     }
 
-    private fun setUIData(){
+    private fun setUIData() {
 
         tvClientName.text = response.user.fullName
         tvRating.text = response.user.rate.toString()
@@ -329,7 +329,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
          */
 
         pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
-        dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude,  response.order.dropOffLocation.longitude)
+        dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
     }
 
 
@@ -360,8 +360,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     override fun onDestroy() {
         super.onDestroy()
         if (CustomLocationTestService.isSocketConnected) {
-            activity?.unbindService(CustomLocationTestService.mConnection)
-            if (CustomLocationTestService.instance != null){
+
+            if (CustomLocationTestService.instance != null) {
                 CustomLocationTestService.instance?.connection?.disconnect()
             }
         }
@@ -601,38 +601,39 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
     private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
-        GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
-                .from(pickupLocation)
-                .to(dropOffLocation)
-                .avoid(AvoidType.FERRIES)
-                .avoid(AvoidType.HIGHWAYS)
-                .execute(object : DirectionCallback {
+        if (activity != null )
+            GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
+                    .from(pickupLocation)
+                    .to(dropOffLocation)
+                    .avoid(AvoidType.FERRIES)
+                    .avoid(AvoidType.HIGHWAYS)
+                    .execute(object : DirectionCallback {
 
-                    override fun onDirectionSuccess(direction: Direction, rawBody: String) {
-                        if (direction.isOK) {
+                        override fun onDirectionSuccess(direction: Direction, rawBody: String) {
+                            if (direction.isOK) {
+                                // Do something
+                                Log.d("PickupLocation fragment", "Direction success")
+
+                                var leg: Leg = direction.routeList[0].legList[0]
+                                var directionPositionList: ArrayList<LatLng> = leg.directionPoint
+                                var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
+                                map!!.addPolyline(polylineOptions)
+
+
+                            } else {
+                                // Do something
+                                Log.d("PickupLocation fragment", "" + direction.errorMessage)
+
+                            }
+                        }
+
+                        override fun onDirectionFailure(t: Throwable) {
                             // Do something
-                            Log.d("PickupLocation fragment", "Direction success")
-
-                            var leg: Leg = direction.routeList[0].legList[0]
-                            var directionPositionList: ArrayList<LatLng> = leg.directionPoint
-                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
-                            map!!.addPolyline(polylineOptions)
-
-
-                        } else {
-                            // Do something
-                            Log.d("PickupLocation fragment", "" + direction.errorMessage)
+                            Log.d("PickupLocation fragment", "" + t.localizedMessage)
 
                         }
-                    }
 
-                    override fun onDirectionFailure(t: Throwable) {
-                        // Do something
-                        Log.d("PickupLocation fragment", "" + t.localizedMessage)
-
-                    }
-
-                })
+                    })
     }
 
 }

@@ -199,7 +199,9 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                         model!!.observableLoginResponse.observe(this, Observer {
                             user.token = it!!.response.access_token
                             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
-
+                            if (it.response.isComplete){
+                                FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)
+                            }
                             if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
                                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
                                 verificationViewModel.getUser(getTokenFromsharedPreference(applicationContext))
@@ -212,7 +214,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                     FastSave.getInstance().saveString(USER_EMAIL, it.email)
                                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
                                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
-
                                     startCertainActivity(MainActivity::class.java)
                                 })
 

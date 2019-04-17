@@ -102,6 +102,8 @@ public class SplashActivity extends BaseActivity {
                             .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
                     finish();
                 }
+            }else {
+                UIUtilsKt.restartApp(getApplication());
             }
         });
     }

@@ -10,7 +10,7 @@ import retrofit2.Call
 import retrofit2.Response
 
 
-fun refreshToken() {
+@Synchronized fun refreshToken() {
     var baseResponse: LoginResponse
     val refreshTokenModel = RefreshTokenModel()
     refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")

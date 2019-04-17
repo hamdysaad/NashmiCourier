@@ -15,6 +15,9 @@ class OrderProcessRepo {
     private val disposables = CompositeDisposable()
     private var getOrderStatusResponse = GetOrderStatusResponse()
 
+    companion object {
+        var orderStatusCounter = 0
+    }
 
     fun getOrderStatus(): GetOrderStatusResponse {
 
@@ -34,8 +37,11 @@ class OrderProcessRepo {
                         val statusCode = response.code()
                         if (statusCode != 400 && statusCode != 401) {
                             getOrderStatusResponse = response.body() as GetOrderStatusResponse
+                            orderStatusCounter = 0
                         } else {
-                            getOrderStatus()
+                            orderStatusCounter++
+                            if (orderStatusCounter < 2)
+                                getOrderStatus()
                         }
 
                     }

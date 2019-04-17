@@ -202,16 +202,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             }
         })
 
-        /*  model.MLDOrderStatusResponse.observe(this, Observer {
-              if (it != null) {
-                  orderStatusResponse = it
-                  FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
-              }
-          })*/
-
-
-
-
         rootView.shimmer_frame_driver_info.startShimmerAnimation()
         rootView.postDelayed({
             rootView.frame_driver_info_order_process.visibility = View.VISIBLE
@@ -301,7 +291,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         setUiData()
 
         //order number
-        val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
+        var orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
         tv_order_number_order_process.text = orderNumber
         tv_driver_name_process_order.text = clientName
 

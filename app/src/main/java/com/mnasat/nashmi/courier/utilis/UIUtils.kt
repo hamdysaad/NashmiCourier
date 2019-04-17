@@ -36,6 +36,7 @@ import android.support.v4.content.ContextCompat.startActivity
 import android.util.Base64
 import android.util.LayoutDirection
 import android.view.inputmethod.InputMethodManager
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
@@ -252,6 +253,7 @@ fun restartApp(activity: Application) {
     restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+    FastSave.getInstance().clearSession()
     activity.startActivity(restartApp)
 }
 

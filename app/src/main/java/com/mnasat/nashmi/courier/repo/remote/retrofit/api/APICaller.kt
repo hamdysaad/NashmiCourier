@@ -55,7 +55,7 @@ object APICaller {
                     }
 
                     override fun onError(e: Throwable) {
-                        refreshToken()
+//                        refreshToken()
                     }
 
                 }))
