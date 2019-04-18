@@ -11,13 +11,13 @@ import retrofit2.Response
 
 
 @Synchronized fun refreshToken() {
-    var baseResponse: LoginResponse
+    val baseResponse: LoginResponse
     val refreshTokenModel = RefreshTokenModel()
     refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
     refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
     val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel)
-    var refreshResponse: Response<LoginResponse> = callRefresh.execute()
-    if (refreshResponse != null && refreshResponse.code() == 200){
+    val refreshResponse: Response<LoginResponse> = callRefresh.execute()
+    if (refreshResponse.code() == 200){
         baseResponse = refreshResponse.body() as LoginResponse
         if (baseResponse.response !=null && baseResponse.status == "Success") {
             FastSave.getInstance().saveString(IS_TOKEN_REFRESHED,"true")

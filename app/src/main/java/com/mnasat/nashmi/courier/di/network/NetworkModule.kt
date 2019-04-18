@@ -115,9 +115,13 @@ class NetworkModule {
                             .addHeader("Accept-Language", getAppLanguage())
                             .build()
 
-                    chain.proceed(newRequest)
+                    var response = chain.proceed(newRequest)
+                    if(response.code() == 401 || response.code() == 400){
+                        refreshToken()
+                    }
+                    response
                 }
-                .authenticator(tokenAuthenticator)
+//                .authenticator(tokenAuthenticator)
                 .addInterceptor(loggingInterceptor)
                 .build()
     }

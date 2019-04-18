@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.ui.activity.PendingActivity;
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity;
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity;
 import com.mnasat.nashmi.courier.utilis.ConstantsKt;
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils;
 import com.mnasat.nashmi.courier.utilis.UIUtilsKt;
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity;
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity;
@@ -39,6 +40,7 @@ import org.jsoup.Jsoup;
 import java.io.IOException;
 
 import static com.mnasat.nashmi.courier.utilis.ConstantsKt.USER_ACCESS_TOKEN;
+import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showErrorToast;
 import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showSuccessToast;
 
 public class SplashActivity extends BaseActivity {
@@ -83,29 +85,33 @@ public class SplashActivity extends BaseActivity {
     }
 
     private void observeDriverActivationState() {
-        viewModel.getDriverActivationState().observe(this, loginResponseResponse -> {
-            if (loginResponseResponse != null) {
-                boolean isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED,false);
-                boolean isActivated = loginResponseResponse.getResponse().isActivated();
-                boolean isSuspended = loginResponseResponse.getResponse().isSuspended();
+        if (NetworkingUtils.INSTANCE.isNetworkConnected()) {
+            viewModel.getDriverActivationState().observe(this, loginResponseResponse -> {
+                if (loginResponseResponse != null) {
+                    boolean isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
+                    boolean isActivated = loginResponseResponse.getResponse().isActivated();
+                    boolean isSuspended = loginResponseResponse.getResponse().isSuspended();
 
-                if (!isCompleted){
-                    startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
-                    finish();
-                } else if (isActivated && !isSuspended) {
-                    launchActivity();
-                } else if (!isActivated) {
-                    startActivity(new Intent(SplashActivity.this, PendingActivity.class));
-                    finish();
-                } else if (isSuspended) {
-                    startActivity(new Intent(SplashActivity.this, PendingActivity.class)
-                            .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
-                    finish();
+                    if (!isCompleted) {
+                        startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
+                        finish();
+                    } else if (isActivated && !isSuspended) {
+                        launchActivity();
+                    } else if (!isActivated) {
+                        startActivity(new Intent(SplashActivity.this, PendingActivity.class));
+                        finish();
+                    } else if (isSuspended) {
+                        startActivity(new Intent(SplashActivity.this, PendingActivity.class)
+                                .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
+                        finish();
+                    }
+                } else {
+                    UIUtilsKt.restartApp(getApplication());
                 }
-            }else {
-                UIUtilsKt.restartApp(getApplication());
-            }
-        });
+            });
+        }else {
+            showErrorToast(this,getString(R.string.no_internet_connection));
+        }
     }
 
     //customize this intent

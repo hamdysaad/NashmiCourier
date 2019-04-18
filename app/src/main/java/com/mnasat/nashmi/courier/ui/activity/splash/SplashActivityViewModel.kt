@@ -14,12 +14,12 @@ class SplashActivityViewModel:ViewModel(),ResponseListener {
     private var driverActivateResponse = MutableLiveData<LoginResponse>()
 
 
-
     override fun onSuccess(response: Response<*>) {
         driverActivateResponse.postValue(response.body() as LoginResponse)
     }
 
     override fun onFailure(response: Response<*>) {
+        driverActivateResponse.postValue(response.body() as LoginResponse)
     }
 
 
@@ -32,10 +32,6 @@ class SplashActivityViewModel:ViewModel(),ResponseListener {
         repository!!.getDriverActivationState(this)
         return driverActivateResponse
     }
-
-
-
-
 
 
 }

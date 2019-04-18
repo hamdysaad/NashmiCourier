@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.activity.splash
 
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.LiveDataReactiveStreams
+import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
@@ -50,6 +51,7 @@ class SplashScreenRepository {
                         if (statusCode == 200) {
                             responseListener.onSuccess(response)
                         } else if (statusCode == 400 || statusCode == 401) {
+                            Log.d("SplashScreen",""+FastSave.getInstance().getString(IS_TOKEN_REFRESHED, ""))
                             if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
                                 return
                             } else {
