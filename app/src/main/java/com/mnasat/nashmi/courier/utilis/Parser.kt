@@ -9,6 +9,8 @@ import org.json.JSONObject
 
 object Parser {
 
+
+
     fun getClientDataFromJson(jsonString: String): Response {
 
         val jsonObject: JSONObject? = JSONObject(jsonString)
@@ -94,8 +96,8 @@ object Parser {
     }
 
     fun getOrderStatusFromJson(jsonObject: JsonObject): Int {
-        val currentSataus = jsonObject.get("status").asInt
-        return currentSataus
+        val currentStatus = jsonObject.get("status").asInt
+        return currentStatus
     }
 
 

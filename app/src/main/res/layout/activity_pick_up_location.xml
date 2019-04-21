@@ -225,7 +225,7 @@
         android:id="@+id/driverOnOrOffContainer"
         android:layout_width="match_parent"
         android:layout_height="78.0dp"
-        android:background="@color/white"
+        android:background="@drawable/driver_status_bg"
         android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

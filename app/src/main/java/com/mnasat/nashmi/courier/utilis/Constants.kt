@@ -74,3 +74,5 @@ const val TRUE: String = "true"
 
 @kotlin.jvm.JvmField
 var IS_PROFILE_COMPLETED: String = "is_profile_completed"
+
+

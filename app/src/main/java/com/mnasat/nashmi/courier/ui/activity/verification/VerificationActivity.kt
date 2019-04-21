@@ -286,11 +286,11 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 etSixthNumberFromLeft.text.isNotEmpty()
         ) {
             btnVerify.isEnabled = true
-            btnVerify.setBackgroundResource(R.color.selectiveyellow)
+            btnVerify.setBackgroundDrawable(getDrawable(R.drawable.active_btn_rounded_bg))
             return true
         } else {
             btnVerify.isEnabled = false
-            btnVerify.setBackgroundResource(R.color.outer_space)
+            btnVerify.setBackgroundDrawable(getDrawable(R.drawable.unactive_btn_rounded_bg))
 
         }
         return false

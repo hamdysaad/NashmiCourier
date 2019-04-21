@@ -13,6 +13,20 @@
         android:focusableInTouchMode="true"
         android:paddingBottom="10dp">
 
+        <ImageView
+            android:id="@+id/imageView6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:elevation="5dp"
+            app:layout_constraintEnd_toStartOf="@+id/cardview_profile_picture"
+            app:layout_constraintHorizontal_bias="0.19"
+            app:layout_constraintStart_toEndOf="@+id/cardview_profile_picture"
+            app:layout_constraintTop_toTopOf="@+id/cardview_profile_picture"
+            app:srcCompat="@drawable/ic_edit" />
+
         <TextView
             android:id="@+id/tv_complete_personl_profile"
             android:layout_width="wrap_content"
@@ -190,12 +204,12 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp"
-            android:background="@color/colorPrimary"
+            android:background="@drawable/active_btn_rounded_bg"
             android:text="@string/finish_profile"
             android:textColor="@color/white"
             android:textSize="20sp"
+            android:textAllCaps="false"
             app:layout_constraintEnd_toEndOf="@id/et_full_name"
-
             app:layout_constraintHorizontal_bias="0.406"
             app:layout_constraintStart_toStartOf="@id/et_full_name"
             app:layout_constraintTop_toBottomOf="@+id/radiogroup_gender" />

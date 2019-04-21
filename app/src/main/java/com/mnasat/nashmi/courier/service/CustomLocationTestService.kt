@@ -26,6 +26,7 @@ import com.google.gson.JsonObject
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception
 import android.widget.Toast
+import com.mnasat.nashmi.courier.socket.SOCKET_URL
 
 
 class CustomLocationTestService : Service(), HubConnectionListener {
@@ -33,6 +34,9 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     private val myBinder = LocalBinder()
     var mainActivity: MainActivity? = null
     var connection: HubConnection? = null
+    private lateinit var event: String
+    private lateinit var parameters: Any
+    val SOCKET_TAG = "testSocket"
 
     companion object {
         var connectionId: String = ""
@@ -59,6 +63,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
 
     fun sendMessage(event: String, parameters: Any) {
+        this.event = event
+        this.parameters = parameters
         try {
             connection?.invoke(event, parameters)
             Log.d("CustomLocationService", "" + event)
@@ -286,15 +292,39 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             val message = infoObject.get("message").asString
             Log.e("CustomLocationService", "errorType=$errorType")
             Log.e("CustomLocationService", "message=$message")
-            // if (errorType == GENERAL_ERROR ||)
-            refreshToken()
-            Handler().postDelayed({
-                connection?.connect()
-            },500)
+             if (errorType == UNAUTHORIZED) {
+                 refreshToken()
+                 try {
+                     Thread.sleep(500)
+                 } catch (e: Exception) {
+                     e.printStackTrace()
+                 }
 
+//                 connection?.connect()
+                 reconnect()
+             }
         }
         subscribe(SOCKET_ERROR, eventListener)
     }
+
+    fun reconnect() {
+        Log.e(SOCKET_TAG, "reconnect")
+        isSocketConnected = false
+        doConnectSocket()
+        sendMessage(event, parameters)
+    }
+
+    private fun doConnectSocket() {
+        if (!isSocketConnected) {
+            connection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
+            connection?.connect()
+            connection?.addListener(this)
+//            subscribeConnectionInfo()
+//            subscribeSocketError()
+            isSocketConnected = true
+        }
+    }
+
 
     private fun subscribeToReceivedOrder(){
         val receiveMessageListner = HubEventListener {

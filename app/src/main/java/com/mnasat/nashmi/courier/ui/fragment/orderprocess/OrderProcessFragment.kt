@@ -36,6 +36,7 @@ import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.model.*
+import com.mnasat.nashmi.courier.data.OrderState
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -153,6 +154,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     var jsonString: String? = null
     var orderId: String? = null
     var step = 1
+    private lateinit var orderState: GetDriverOrderStatesResponse
 
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
@@ -253,6 +255,16 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
         }
 
+        orderState = FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java)
+        model.listenOrderStatus()
+        moveToNextStep(orderState.response.order.orderStatus)
+
+
+       /* model.orderStatusResponse.observe(this, Observer {
+            status.value = Parser.getOrderStatusFromJson(it!!)
+            orderState.order.orderStatus = status.value!!
+            moveToNextStep(status.value!!)
+        })*/
         model.step.observe(this, Observer {
             this.step = it!!
 
@@ -302,6 +314,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
     }
 
+
+    private fun moveToNextStep(status: Int) {
+        val statusIndex = status - 2
+        step_view_order_process.go(statusIndex, true)
+        tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[statusIndex].toString()
+    }
+
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
 
@@ -328,7 +347,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }, 3000)*/
     }
 
-    fun setUiData(){
+    fun setUiData() {
         updateOrderStatusModel.orderId = response.order.id
         clientName = response.user.fullName
         clientPhoneNumber = response.user.phoneNumber
@@ -354,6 +373,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             easyWayLocation.beginUpdates()
 
 
+       /* if (FastSave.getInstance()
+                        .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null
+                        *//*.response
+                        .order
+                        .orderStatus != null*//*)
+            step_view_order_process.go(FastSave.getInstance()
+                    .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus
+                    , true)*/
     }
 
     override fun onPause() {
@@ -401,6 +428,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
                 })
     }
+
     private fun drawPolyline(oldLocationLat: Double, oldLocationLong: Double, newLocationLat: Double, newLocationLong: Double) {
         var x = LatLng(oldLocationLat, oldLocationLong)
         var y = LatLng(newLocationLat, newLocationLong)
