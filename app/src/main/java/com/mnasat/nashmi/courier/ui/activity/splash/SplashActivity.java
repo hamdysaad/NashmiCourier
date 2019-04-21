@@ -93,24 +93,29 @@ public class SplashActivity extends BaseActivity {
                     boolean isSuspended = loginResponseResponse.getResponse().isSuspended();
 
                     if (!isCompleted) {
-                        startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
-                        finish();
+                        new Handler().postDelayed(() -> {
+                            startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
+                            finish();
+                        }, 3000);
                     } else if (isActivated && !isSuspended) {
                         launchActivity();
                     } else if (!isActivated) {
                         startActivity(new Intent(SplashActivity.this, PendingActivity.class));
                         finish();
                     } else if (isSuspended) {
-                        startActivity(new Intent(SplashActivity.this, PendingActivity.class)
-                                .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
-                        finish();
+                        new Handler().postDelayed(() -> {
+                            startActivity(new Intent(SplashActivity.this, PendingActivity.class)
+                                    .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
+                            finish();
+                        }, 3000);
+
                     }
                 } else {
                     UIUtilsKt.restartApp(getApplication());
                 }
             });
-        }else {
-            showErrorToast(this,getString(R.string.no_internet_connection));
+        } else {
+            showErrorToast(this, getString(R.string.no_internet_connection));
         }
     }
 

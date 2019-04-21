@@ -9,6 +9,7 @@ import android.util.Log
 import android.widget.Toast
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
@@ -20,35 +21,34 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class PickupLocationViewModel(application: Application) : AndroidViewModel(application) {
+class PickupLocationViewModel(application: Application) : AndroidViewModel(application),ResponseListener {
+    var TAG ="PickupLocationViewModel"
 
-    val getDriverStatus = MutableLiveData<String>()
-    val getDriverMessage = MutableLiveData<String>()
+    override fun onSuccess(response: Response<*>) {
+        when(response.body()){
+            response.body() as DriverStatusResponse -> {
+                Log.d(TAG, "response.body() is DriverStatusResponse ")
+                driverStatusResponse = response.body() as DriverStatusResponse
+                driverStatusResponseLiveData.postValue(driverStatusResponse)
+                isOnline.postValue(driverStatusResponse.response.isOnline)
+            }
+        }
+
+    }
+
+    override fun onFailure(response: Response<*>) {
+    }
+
+
     var isOnline  = MutableLiveData<Boolean>()
-    var isError  = MutableLiveData<Boolean>()
-
-
+    var driverStatusResponseLiveData  = MutableLiveData<DriverStatusResponse>()
     var pickupLocationRepo : PickupLocationRepo = PickupLocationRepo()
-
     var driverStatusResponse = DriverStatusResponse()
-    var mLDDriverStatusResponse = MutableLiveData<DriverStatusResponse>()
-
 
     init {
-        mLDDriverStatusResponse =  pickupLocationRepo.getDriverStatus()
+        pickupLocationRepo.getDriverStatus(this)
     }
 
-
-    fun getDriverStatus(){
-            getDriverStatus.value = mLDDriverStatusResponse.value?.status
-            getDriverMessage.value = mLDDriverStatusResponse.value?.message
-            isOnline.postValue(mLDDriverStatusResponse.value?.response?.isOnline)
-    }
-
-
-    fun getDriverStatusError(){
-        isError.postValue(pickupLocationRepo.getDriverStatusError())
-    }
 
     val driverStatus = MutableLiveData<String>()
     val driverMessage = MutableLiveData<String>()
@@ -61,11 +61,6 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
         driverMessage.value = driverStatusResponse.message
 
     }
-
-    fun isDriverStatusChanged(){
-        mldIsDriverStatusChanged = pickupLocationRepo.getDriverStatusChange()
-    }
-
 
 
     val fcmTokenStatus = MutableLiveData<String>()

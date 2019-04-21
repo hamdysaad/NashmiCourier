@@ -85,6 +85,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     lateinit var model: PickupLocationViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
 
+    var lastKnownLatLng: LatLng? = null
 
     var customServiceIntent: Intent? = null
     private var response = Response()
@@ -136,8 +137,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 Log.d("PickupLocationFragment", it)
         })
 
+
         return rootView
     }
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -163,12 +166,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             detectLocation()
         }
 
-        model.isDriverStatusChanged()
-        model.mldIsDriverStatusChanged.observe(this, Observer {
-            if (it != null) {
-//                toggleSwitch.isEnabled = true
-            }
-        })
+//        model.isDriverStatusChanged()
+
 
         toggleSwitch.setOnToggledListener { toggleableView, isOn ->
             val driverStatusModel = ChangeDriverStatusModel()
@@ -179,36 +178,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             if (isOn) {
                 enableToggleSwitch()
-
-                if (lastLocation != null) {
-                    if (NetworkingUtils.isNetworkConnected) {
-                        customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
-                        val b = Bundle()
-                        b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
-                        b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-                        customServiceIntent!!.putExtras(b)
-                        ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
-                        activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
-
-                        toggleBtnStatus = true
-                    } else {
-                        MainActivity.isUpdateLocationOn = false
-//                        toggleSwitch.isOn = false
-                        toggleBtnStatus = false
-                        Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-                    }
-                }
+                launchService()
             } else {
                 disableToggleSwitch()
-
-                toggleBtnStatus = false
-                MainActivity.isUpdateLocationOn = false
-                if ((CustomLocationTestService.instance != null)/* && CustomLocationTestService?.instance?.connection!!.isConnected*/) {
-                    CustomLocationTestService.instance?.connection?.disconnect()
-                }
-                val intent = Intent(activity, CustomLocationTestService::class.java)
-                activity!!.stopService(intent)
-
+                stopService()
             }
             Handler().postDelayed({
                 if (toggleSwitch != null) {
@@ -218,9 +191,19 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }, 1000)
         }
 
-        Handler().postDelayed({
-            model.getDriverStatus()
-        }, 500)
+        model.driverStatusResponseLiveData.observe(this, Observer {
+            val lat = it?.response?.latitude
+            val lng = it?.response?.longitude
+            if (lat != null && lng != null)
+                lastKnownLatLng = LatLng(lat.toDouble(), lng.toDouble())
+        })
+
+        model.isOnline.observe(this, Observer {
+            if (it != null && it == true) {
+                toggleSwitch.isOn = true
+                launchService()
+            }
+        })
 
 
         model.driverMessage.observe(this, Observer {
@@ -250,6 +233,41 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         mReceiver = FetchAddressResultReceiver(Handler())
+    }
+
+    fun launchService() {
+        if (NetworkingUtils.isNetworkConnected) {
+            customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
+            val b = Bundle()
+            if (lastLocation !=null) {
+                b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
+                b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
+            }else{
+                b.putDouble(USER_CURRENT_LAT, lastKnownLatLng!!.latitude)
+                b.putDouble(USER_CURRENT_LONG, lastKnownLatLng!!.longitude)
+            }
+            customServiceIntent!!.putExtras(b)
+            ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
+            activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+            toggleBtnStatus = true
+
+        } else {
+            MainActivity.isUpdateLocationOn = false
+            toggleBtnStatus = false
+            Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+        }
+
+    }
+
+
+    fun stopService() {
+        toggleBtnStatus = false
+        MainActivity.isUpdateLocationOn = false
+        if ((CustomLocationTestService.instance != null)/* && CustomLocationTestService?.instance?.connection!!.isConnected*/) {
+            CustomLocationTestService.instance?.connection?.disconnect()
+        }
+        val intent = Intent(activity, CustomLocationTestService::class.java)
+        activity!!.stopService(intent)
     }
 
     fun enableToggleSwitch() {
@@ -298,6 +316,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
 
         }
+
 
     }
 
@@ -601,7 +620,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
     private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
-        if (activity != null )
+        if (activity != null)
             GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
                     .from(pickupLocation)
                     .to(dropOffLocation)

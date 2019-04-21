@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
+import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
@@ -24,7 +25,7 @@ class PickupLocationRepo {
     var mldIsDriverStatusChanged = MutableLiveData<Boolean>()
 
     var count = 0
-    fun getDriverStatus(): MutableLiveData<DriverStatusResponse> {
+    fun getDriverStatus(responseListener: ResponseListener)/*: MutableLiveData<DriverStatusResponse>*/ {
 
         ApiManager().networkInterface.getDriverStatus()
                 .subscribeOn(Schedulers.io())
@@ -40,12 +41,16 @@ class PickupLocationRepo {
 
                     override fun onNext(response: Response<DriverStatusResponse>) {
                         val statusCode = response.code()
-                        if (statusCode != 400 && statusCode != 401) {
+                        if (statusCode == 200) {
                             driverStatusResponse = response.body() as DriverStatusResponse
                             mLDDriverStatusResponse.postValue(driverStatusResponse)
-                        } else {
+                            responseListener.onSuccess(response)
+                        }
+                        else if(statusCode != 400 && statusCode != 401) {
                             if (count < 2)
-                                getDriverStatus()
+                                getDriverStatus(responseListener)
+                        }else{
+                            responseListener.onFailure(response)
                         }
 
                     }
@@ -57,7 +62,7 @@ class PickupLocationRepo {
 
                 })
 
-        return mLDDriverStatusResponse
+//        return mLDDriverStatusResponse
 
     }
 
