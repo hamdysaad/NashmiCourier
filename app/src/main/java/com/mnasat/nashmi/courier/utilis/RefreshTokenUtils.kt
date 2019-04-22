@@ -27,6 +27,7 @@ import retrofit2.Response
             FastSave.getInstance().saveString(IS_TOKEN_REFRESHED,"false")
             FirebaseAuth.getInstance().signOut()
             restartApp(NashmiApplication.instance!!)
+            return
         }
 
     }else{

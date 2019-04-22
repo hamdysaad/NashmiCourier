@@ -54,7 +54,8 @@ var DRIVER_STATE_OBEJCT = "driver_state_object"
 const val USER_NAME = "user_name"
 const val USER_EMAIL = "user_email"
 const val USER_COUNTRY_CODE = "phone_country_code"
-const val USER_PHONE_NUMBER = "user_phone_number"
+ var USER_PHONE_NUMBER = "user_phone_number"
+ var NATIONAL_ID_IMAGE = "user_phone_number"
 const val REFRESH_TOKEN = "refresh_token"
 
 

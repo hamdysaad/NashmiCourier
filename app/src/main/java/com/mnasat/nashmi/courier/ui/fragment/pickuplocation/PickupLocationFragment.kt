@@ -264,7 +264,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         toggleBtnStatus = false
         MainActivity.isUpdateLocationOn = false
         if ((CustomLocationTestService.instance != null)/* && CustomLocationTestService?.instance?.connection!!.isConnected*/) {
-            CustomLocationTestService.instance?.connection?.disconnect()
+//            CustomLocationTestService.instance?.connection?.disconnect()
+            CustomLocationTestService.instance?.disConnectSocket()
         }
         val intent = Intent(activity, CustomLocationTestService::class.java)
         activity!!.stopService(intent)

@@ -171,7 +171,8 @@ class ChatFragment : Fragment() {
 
 
         viewSelectImage!!.setOnClickListener {
-            openPickupImageDialog(this, this.context!!)
+//            openPickupImageDialog(this, this.context!!)
+            openPickupImageDialog(this, activity!!)
             dialog.hide()
         }
 

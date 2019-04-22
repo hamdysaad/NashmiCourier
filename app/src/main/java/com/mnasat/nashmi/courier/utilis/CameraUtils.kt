@@ -20,6 +20,7 @@ import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.*
 import android.os.Build
+import android.support.v4.app.ActivityCompat.startActivityForResult
 import android.support.v4.app.Fragment
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
@@ -37,12 +38,21 @@ fun openGallery(activity: Activity) {
     activity.startActivityForResult(Intent.createChooser(intent, "Select Picture"), RC_OPEN_GALLERY)
 }
 
+
+fun openGalleryFromFragment(activity: Activity) {
+    val intent = Intent()
+    intent.action = Intent.ACTION_GET_CONTENT
+    intent.type = "image/jpeg"
+    startActivityForResult(activity, Intent.createChooser(intent, "Select Picture"), RC_OPEN_GALLERY, null)
+}
+
 fun openGallery(fragment: Fragment) {
     val intent = Intent()
     intent.type = "image/*"
     intent.action = Intent.ACTION_GET_CONTENT
     fragment.startActivityForResult(Intent.createChooser(intent, "Select Picture"), RC_OPEN_GALLERY)
 }
+
 fun openPickupImageDialog(activity: Activity) {
     //create BottomSheetDialog
     val view = activity.layoutInflater.inflate(R.layout.bottom_sheet_pick_photo, null)
@@ -56,6 +66,7 @@ fun openPickupImageDialog(activity: Activity) {
 
     //actions
     galleryView!!.setOnClickListener {
+
         openGallery(activity)
         dialog.dismiss()
     }
@@ -69,10 +80,10 @@ fun openPickupImageDialog(activity: Activity) {
 }
 
 
-fun openPickupImageDialog(fragment: Fragment, context: Context) {
+fun openPickupImageDialog(fragment: Fragment, activity: Activity) {
     //create BottomSheetDialog
     val view = fragment.layoutInflater.inflate(R.layout.bottom_sheet_pick_photo, null)
-    val dialog = BottomSheetDialog(context)
+    val dialog = BottomSheetDialog(activity)
     dialog.setContentView(view)
 
     //init views using dialog.findViewById()
@@ -83,19 +94,19 @@ fun openPickupImageDialog(fragment: Fragment, context: Context) {
     //actions
     galleryView!!.setOnClickListener {
         openGallery(fragment)
-        dialog.hide()
+        dialog.dismiss()
     }
     cameraView!!.setOnClickListener {
-        openEasyCamera(fragment, context)
-        dialog.hide()
+//        openEasyCamera(fragment, context)
+        openEasyCamera(fragment, activity)
+        dialog.dismiss()
     }
 
     dialog.show()
 }
 
 
-
-fun askForWriteToExternalStoragePermission(activity: Activity){
+fun askForWriteToExternalStoragePermission(activity: Activity) {
     val permissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
     if (permissionCheck != PackageManager.PERMISSION_GRANTED) {
         Nammu.askForPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE, object : PermissionCallback {
@@ -104,7 +115,7 @@ fun askForWriteToExternalStoragePermission(activity: Activity){
             }
 
             override fun permissionRefused() {
-               activity.finish()
+                activity.finish()
             }
         })
     }
@@ -128,7 +139,24 @@ fun openEasyCamera(activity: Activity) {
 }
 
 fun openEasyCamera(fragment: Fragment, context: Context) {
-    EasyImage.openCameraForImage(fragment, 0);
+    EasyImage.openCameraForImage(fragment, 0)
+}
+
+fun openEasyCamera(fragment: Fragment, activity: Activity) {
+    val permissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+    if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
+        askForCameraPermission(activity,fragment)
+    } else {
+        Nammu.askForPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE, object : PermissionCallback {
+            override fun permissionGranted() {
+                askForCameraPermission(activity,fragment)
+            }
+
+            override fun permissionRefused() {
+            }
+        })
+    }
+
 }
 
 fun askForCameraPermission(activity: Activity) {
@@ -138,7 +166,7 @@ fun askForCameraPermission(activity: Activity) {
     } else {
         Nammu.askForPermission(activity, Manifest.permission.CAMERA, object : PermissionCallback {
             override fun permissionGranted() {
-                EasyImage.openCameraForImage(activity, 0);
+                EasyImage.openCameraForImage(activity, 0)
             }
 
             override fun permissionRefused() {
@@ -147,6 +175,26 @@ fun askForCameraPermission(activity: Activity) {
         })
     }
 }
+
+fun askForCameraPermission(activity: Activity,fragment: Fragment) {
+    val cameraPermissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.CAMERA)
+    if (cameraPermissionCheck == PackageManager.PERMISSION_GRANTED) {
+        EasyImage.openCameraForImage(fragment, 0)
+    } else {
+        Nammu.askForPermission(activity, Manifest.permission.CAMERA, object : PermissionCallback {
+            override fun permissionGranted() {
+                EasyImage.openCameraForImage(fragment, 0)
+            }
+
+            override fun permissionRefused() {
+
+            }
+        })
+    }
+}
+
+
+
 
 fun getCapturedImageFromCamera(activity: Activity): Bitmap {
     return MediaStore.Images.Media.getBitmap(activity.contentResolver, Uri.parse(mCurrentPhotoPath))
@@ -174,7 +222,7 @@ fun getMimeType(context: Context, intent: Intent?): String? {
     var strMimeType: String? = ""
     val uri = intent?.data
 
-    if (uri !=null) {
+    if (uri != null) {
         val cursor = context.contentResolver.query(uri,
                 arrayOf(MediaStore.MediaColumns.MIME_TYPE), null, null, null)
 

@@ -61,6 +61,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         dialog = SpotsDialog.Builder().setCancelable(false).setContext(this).build()
 
+        etFirstNumberFromLeft.requestFocus()
         val intent = intent
         countryCode = intent.getStringExtra(COUNTRY_CODE)
         phoneNumber = intent.getStringExtra(PHONE_NUMBER)
@@ -214,6 +215,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                     FastSave.getInstance().saveString(USER_EMAIL, it.email)
                                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
                                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
+                                    FastSave.getInstance().saveString(NATIONAL_ID_IMAGE,it.nationalIdImageUrl)
                                     startCertainActivity(MainActivity::class.java)
                                 })
 

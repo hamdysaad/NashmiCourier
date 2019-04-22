@@ -46,7 +46,7 @@
             android:id="@+id/tv_afar_one_step"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="10dp"
             android:text="@string/afar_one_step"
             android:textColor="@color/paynegrey"
             android:textSize="15sp"
@@ -100,7 +100,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="70.0dp"
+            android:layout_marginTop="15dp"
             android:layout_marginEnd="16dp"
             android:background="@drawable/edit_text_rounded_corner"
             android:digits="غظضذخثتشرقصجفعسنملةىكيطئءؤحزوهدبا abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -114,7 +114,7 @@
             android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cardview_profile_picture">
+            app:layout_constraintTop_toBottomOf="@+id/tv_profile_picture">
 
 
         </android.support.design.widget.TextInputEditText>
@@ -202,13 +202,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="20dp"
             android:layout_marginEnd="20dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/active_btn_rounded_bg"
             android:text="@string/finish_profile"
+            android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="20sp"
-            android:textAllCaps="false"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@id/et_full_name"
             app:layout_constraintHorizontal_bias="0.406"
             app:layout_constraintStart_toStartOf="@id/et_full_name"

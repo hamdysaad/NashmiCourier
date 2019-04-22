@@ -9,8 +9,6 @@ import org.json.JSONObject
 
 object Parser {
 
-
-
     fun getClientDataFromJson(jsonString: String): Response {
 
         val jsonObject: JSONObject? = JSONObject(jsonString)

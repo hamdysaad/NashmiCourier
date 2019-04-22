@@ -39,6 +39,7 @@ import org.jsoup.Jsoup;
 
 import java.io.IOException;
 
+import static com.mnasat.nashmi.courier.utilis.ConstantsKt.IS_PROFILE_COMPLETED;
 import static com.mnasat.nashmi.courier.utilis.ConstantsKt.USER_ACCESS_TOKEN;
 import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showErrorToast;
 import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showSuccessToast;
@@ -88,7 +89,9 @@ public class SplashActivity extends BaseActivity {
         if (NetworkingUtils.INSTANCE.isNetworkConnected()) {
             viewModel.getDriverActivationState().observe(this, loginResponseResponse -> {
                 if (loginResponseResponse != null) {
+//                    boolean isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
                     boolean isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
+                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,isCompleted);
                     boolean isActivated = loginResponseResponse.getResponse().isActivated();
                     boolean isSuspended = loginResponseResponse.getResponse().isSuspended();
 

@@ -57,6 +57,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
 
+
     fun subscribe(event: String, eventListener: HubEventListener) {
         connection?.subscribeToEvent(event, eventListener)
     }
@@ -367,10 +368,16 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         notificationManager = NotificationManagerCompat.from(this)
     }
 
+    fun disConnectSocket(){
+        if (connection!= null && connection!!.isConnected) {
+            connection!!.disconnect()
+            Log.d("CustomLocationService", "OnDestroy : Connection is closed")
+        }
+    }
 
     override fun onDestroy() {
         super.onDestroy()
-        if (connection!!.isConnected) {
+        if (connection!= null && connection!!.isConnected) {
             connection!!.disconnect()
             Log.d("CustomLocationService", "OnDestroy : Connection is closed")
         }

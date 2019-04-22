@@ -16,25 +16,23 @@
             android:id="@+id/textView2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="40dp"
             android:layout_marginTop="68dp"
             android:text="@string/verififcation_code"
             android:textColor="@color/paynegrey"
             android:textSize="23sp"
-            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/textView3"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/textView3"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="40dp"
             android:layout_marginTop="12dp"
-            android:gravity="center"
+            android:gravity="start|center"
             android:text="@string/enter_verification_code"
             android:textColor="@color/darkgray"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="@+id/btnVerify"
+            app:layout_constraintEnd_toEndOf="@+id/etSixthNumberFromLeft"
+            app:layout_constraintStart_toStartOf="@+id/etFirstNumberFromLeft"
             app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
         <TextView
@@ -47,8 +45,8 @@
             android:textSize="22sp"
             app:layout_constraintBottom_toBottomOf="@+id/btnEdit"
             app:layout_constraintHorizontal_bias="0.15"
-            app:layout_constraintLeft_toRightOf="@+id/btnEdit"
-            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/btnEdit"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/btnEdit"
             app:layout_constraintVertical_bias="0.49"
             tools:text="+22544651513" />
@@ -146,10 +144,11 @@
             android:maxLength="1"
             app:layout_constraintBottom_toBottomOf="@+id/etThirdNumberFromLeft"
 
-            app:layout_constraintEnd_toStartOf="@+id/etSixthNumberFromLeft"
+            app:layout_constraintEnd_toStartOf="@+id/etFifthNumberFromLeft"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toEndOf="@+id/etThirdNumberFromLeft"
             app:layout_constraintTop_toTopOf="@+id/etThirdNumberFromLeft"
+            app:layout_constraintVertical_bias="0.0"
             tools:text="4" />
 
 
@@ -157,17 +156,16 @@
             android:id="@+id/etFifthNumberFromLeft"
             android:layout_width="44.75dp"
             android:layout_height="41.5dp"
-            android:layout_marginLeft="208dp"
             android:background="@drawable/edit_txt_rounded_bg"
             android:ems="10"
             android:gravity="center"
             android:inputType="number"
-            android:maxLength="1"
 
+            android:maxLength="1"
             app:layout_constraintBottom_toBottomOf="@+id/etForthNumberFromLeft"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/etSixthNumberFromLeft"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/etSixthNumberFromLeft"
+            app:layout_constraintStart_toEndOf="@+id/etForthNumberFromLeft"
             app:layout_constraintTop_toTopOf="@+id/etForthNumberFromLeft"
             app:layout_constraintVertical_bias="0.0"
             tools:text="5" />
@@ -186,8 +184,9 @@
             app:layout_constraintBottom_toBottomOf="@+id/etFifthNumberFromLeft"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/etForthNumberFromLeft"
+            app:layout_constraintStart_toEndOf="@+id/etFifthNumberFromLeft"
             app:layout_constraintTop_toTopOf="@+id/etFifthNumberFromLeft"
+            app:layout_constraintVertical_bias="0.0"
             tools:text="6" />
 
         <TextView

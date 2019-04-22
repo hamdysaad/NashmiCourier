@@ -61,31 +61,35 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             Log.d(TAG, "step " + step)
             if (step == 3) {
                 updateOrderStatusModel.status = 5
-                step_view_order_process.go(3, true)
+//                step_view_order_process.go(3, true)
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[2].toString()
+                /* tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[2].toString()
 
-                orderStatusDriverObj.orderStatus = step
-                response.order = orderStatusDriverObj
-                orderStatusResponse.response = response
-                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
+                 orderStatusDriverObj.orderStatus = step
+                 response.order = orderStatusDriverObj
+                 orderStatusResponse.response = response
+                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)*/
 
             } else if (step == 4) {
                 updateOrderStatusModel.status = 6
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[3].toString()
-                step_view_order_process.done(true)
+              /*
+                Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[3].toString()*/
 
-                orderStatusDriverObj.orderStatus = step
+
+                /*
+                 step_view_order_process.done(true)
+               orderStatusDriverObj.orderStatus = step
                 response.order = orderStatusDriverObj
-                orderStatusResponse.response = response
-                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
+                orderStatusResponse.response = response*/
+               /* FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
                 btnChangeStatus.isEnabled = false
 
                 val mainActivityIntent = Intent(activity, MainActivity::class.java)
                 mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 activity!!.finish()
-                startActivity(mainActivityIntent)
+                startActivity(mainActivityIntent)*/
             }
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
         }
@@ -254,17 +258,40 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             args!!.putSerializable(ARG_COURIER, userData)
             Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
         }
-
-        orderState = FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java)
         model.listenOrderStatus()
-        moveToNextStep(orderState.response.order.orderStatus)
+
+        if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) !=null) {
+            orderState = FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java)
+            moveToNextStep(orderState.response.order.orderStatus)
+        }
+
+        model.orderStatusResponse.observe(this, Observer {
+            updateOrderStatusModel.status  = Parser.getOrderStatusFromJson(it!!)
 
 
-       /* model.orderStatusResponse.observe(this, Observer {
-            status.value = Parser.getOrderStatusFromJson(it!!)
-            orderState.order.orderStatus = status.value!!
-            moveToNextStep(status.value!!)
-        })*/
+            orderStatusDriverObj.orderStatus = Parser.getOrderStatusFromJson(it!!)
+            response.order = orderStatusDriverObj
+            orderStatusResponse.response = response
+            FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
+            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[Parser.getOrderStatusFromJson(it!!)-3].toString()
+
+            if (updateOrderStatusModel.status == 6){
+                step_view_order_process.done(true)
+
+                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
+                btnChangeStatus.isEnabled = false
+
+                val mainActivityIntent = Intent(activity, MainActivity::class.java)
+                mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                activity!!.finish()
+                startActivity(mainActivityIntent)
+            }else{
+                moveToNextStep(updateOrderStatusModel.status)
+            }
+
+
+
+        })
         model.step.observe(this, Observer {
             this.step = it!!
 
