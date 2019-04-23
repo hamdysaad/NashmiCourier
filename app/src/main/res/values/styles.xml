@@ -1,7 +1,7 @@
 <resources>
 
     <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- Customize your theme here. -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -24,6 +24,17 @@
     <!-- Style to replace actionbar overflow icon. set item 'android:actionOverflowButtonStyle' in AppTheme -->
     <style name="MyActionButtonOverflow" parent="android:style/Widget.Holo.Light.ActionButton.Overflow">
         <item name="android:background">?android:attr/actionBarItemBackground</item>
+    </style>
+
+    <!--parent="android:Theme.DeviceDefault.Dialog"-->
+    <style name="CustomSpotDialog" parent="android:Theme.DeviceDefault.Light.Dialog" >
+
+        <item name="DialogTitleAppearance">@android:style/TextAppearance.Medium</item>
+        <item name="DialogTitleText">Loading…</item>
+        <item name="DialogSpotCount">4</item>
+        <item name="DialogSpotColor">@color/colorAccent</item>
+        <item name="android:background">@drawable/white_rounded_corners</item>
+
     </style>
 
 </resources>

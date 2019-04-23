@@ -12,6 +12,7 @@ import android.text.TextWatcher
 import android.util.Log
 import android.view.View
 import android.widget.EditText
+import android.widget.ScrollView
 import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.FirebaseException
@@ -54,13 +55,14 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     internal var cTimer: CountDownTimer? = null
 
 
+   lateinit var rootView : View
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.verification_layout)
         auth = FirebaseAuth.getInstance()
 
         dialog = SpotsDialog.Builder().setCancelable(false).setContext(this).build()
-
+        rootView = findViewById(R.id.root)
         etFirstNumberFromLeft.requestFocus()
         val intent = intent
         countryCode = intent.getStringExtra(COUNTRY_CODE)
@@ -125,6 +127,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         when (v?.id) {
             R.id.btnVerify -> {
                 if (checkValidation()) {
+                    hideKeyboardFromFragment(this@VerificationActivity,rootView)
                     code = etFirstNumberFromLeft.text.toString() +
                             etSecondNumberFromLeft.text.toString() +
                             etThirdNumberFromLeft.text.toString() +
@@ -326,6 +329,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 if (firstEditText.text.isNotEmpty()) {
+//                    hideKeyboardFromActivity(this@VerificationActivity)
                     btnVerify.performClick()
                 }
             }

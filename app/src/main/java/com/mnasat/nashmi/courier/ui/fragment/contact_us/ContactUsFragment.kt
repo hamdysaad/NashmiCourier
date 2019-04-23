@@ -11,6 +11,7 @@ import com.firebase.ui.auth.AuthUI.getApplicationContext
 import com.freshchat.consumer.sdk.Freshchat
 import com.freshchat.consumer.sdk.FreshchatConfig
 import com.jakewharton.rxbinding.view.RxView
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import kotlinx.android.synthetic.main.fragment_settings.*
 import rx.Subscription
 
@@ -33,6 +34,10 @@ class ContactUsFragment : Fragment() {
 
     }
 
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+    }
 
     override fun onDestroy() {
         super.onDestroy()

@@ -17,7 +17,9 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import rx.Subscription
 import java.util.*
@@ -135,6 +137,12 @@ class SettingsFragment : Fragment() {
         model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
         })
+
+    }
+
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
 
     }
 

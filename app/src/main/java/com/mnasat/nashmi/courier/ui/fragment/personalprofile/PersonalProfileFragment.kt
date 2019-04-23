@@ -159,7 +159,8 @@ class PersonalProfileFragment : Fragment(), RegionsCustomDialog.RegionsListener 
         completeProfileModel.regionListResponse.observe(this, Observer {
             regionList = it
         })
-
+        tv_complete_personl_profile.text = getString(R.string.edit_profile)
+        tv_afar_one_step.visibility = View.GONE
         et_full_name.setText(FastSave.getInstance().getString(USER_NAME, ""))
         btn_finish_profile.text = getString(R.string.save)
         et_idNumber.setText(FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
@@ -199,35 +200,6 @@ class PersonalProfileFragment : Fragment(), RegionsCustomDialog.RegionsListener 
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
 
         super.onActivityResult(requestCode, resultCode, intent)
-        /*if (resultCode == Activity.RESULT_OK) {
-            if (requestCode == RC_OPEN_CAMERA) {
-                EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
-                    override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
-                        e!!.printStackTrace()
-                    }
-
-                    override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
-                        user.profilePicturePath = imageFiles[0].absoluteFile.toString()
-                        setImage(user.profilePicturePath, rootView.iv_profile_picture, context = requireContext())
-                    }
-                })
-            }
-
-            if (requestCode == RC_OPEN_GALLERY) {
-                profilePicture = getSelectedImageFromGallery(this.activity!!, intent)
-                if (profilePicture == null) {
-                    Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
-                    return
-                }
-                rootView.iv_profile_picture.setImageBitmap(profilePicture)
-
-
-            }
-
-            //enable save button because user chosse another photo
-            btn_finish_profile.isEnabled = true
-        }*/
-
         if (resultCode == Activity.RESULT_OK) {
 
             if (requestCode == RC_OPEN_GALLERY) {
@@ -386,7 +358,6 @@ class PersonalProfileFragment : Fragment(), RegionsCustomDialog.RegionsListener 
             rootView.btn_finish_profile.isEnabled = !isSameData()
 
         }
-
 
     }
 

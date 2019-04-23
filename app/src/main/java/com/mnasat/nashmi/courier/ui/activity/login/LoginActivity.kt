@@ -55,7 +55,7 @@ class LoginActivity : BaseActivity() {
         hideActionBar(supportActionBar = supportActionBar)
         setContentView(R.layout.sign_in_layout)
 
-       dialog = SpotsDialog.Builder().setCancelable(false).setContext(this).build()
+       dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
         //init ViewModel
         btn_langauge.setOnClickListener {
             changeLanguage()

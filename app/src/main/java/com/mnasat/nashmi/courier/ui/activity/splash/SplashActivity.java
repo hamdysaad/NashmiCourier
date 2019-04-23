@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.ui.activity.splash;
 
-import android.arch.lifecycle.Observer;
 import android.arch.lifecycle.ViewModelProviders;
 import android.content.Context;
 import android.content.Intent;
@@ -87,15 +86,18 @@ public class SplashActivity extends BaseActivity {
 
     private void observeDriverActivationState() {
         if (NetworkingUtils.INSTANCE.isNetworkConnected()) {
-            viewModel.getDriverActivationState().observe(this, loginResponseResponse -> {
-                if (loginResponseResponse != null) {
-//                    boolean isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
-                    boolean isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
-                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,isCompleted);
-                    boolean isActivated = loginResponseResponse.getResponse().isActivated();
-                    boolean isSuspended = loginResponseResponse.getResponse().isSuspended();
+            viewModel.getDriverActivationState().observe(this, driverStatusResponse -> {
+                if (driverStatusResponse != null) {
+                    boolean isCompleted = false;
 
-                    if (!isCompleted) {
+                    boolean isActivated = driverStatusResponse.getResponse().isActivated();
+                    boolean isSuspended = driverStatusResponse.getResponse().isSuspended();
+                    String userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "");
+
+                    if (userAccessToken.length() > 0) {
+                        isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
+                    }
+                    if (userAccessToken.length() > 0 && !isCompleted) {
                         new Handler().postDelayed(() -> {
                             startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
                             finish();

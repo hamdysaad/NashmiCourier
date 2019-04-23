@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 
 import kotlinx.android.synthetic.main.fragment_chat.*
@@ -150,6 +151,11 @@ class ChatFragment : Fragment() {
 
     }
 
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

@@ -83,6 +83,7 @@
     <string name="next">Next</string>
     <string name="skip_without_login_">Skip without login</string>
     <string name="edit">Change</string>
+    <string name="edit_profile">Edit Profile</string>
     <string name="verify">Verify</string>
     <string name="resend_verification">Resend verification code</string>
     <string name="write_your_phone_number">Please write your phone number</string>

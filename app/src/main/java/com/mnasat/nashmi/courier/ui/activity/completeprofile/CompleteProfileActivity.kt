@@ -17,6 +17,7 @@ import kotlinx.android.synthetic.main.activity_complete_profile.*
 import android.graphics.BitmapFactory
 import pl.tajchert.nammu.Nammu
 import android.graphics.Bitmap
+import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.City
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
@@ -77,6 +78,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         })
 
 
+        emptyView.visibility = View.GONE
         model.state.observe(this, Observer<String> {
             if (it == STATUS_SUCCESS) {
                 isSuccess = true

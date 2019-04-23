@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyWalletRecyclerAdapter
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
 
 
@@ -36,6 +37,12 @@ class MyWalletFragment : Fragment(), MyWalletRecyclerAdapter.OnItemClickListener
         rvMyWallet.setHasFixedSize(true)
         rvMyWallet.adapter = myWalletAdapter
 
+
+    }
+
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
 
     }
 }

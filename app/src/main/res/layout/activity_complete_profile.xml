@@ -6,6 +6,15 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     tools:context=".ui.activity.completeprofile.CompleteProfileActivity">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <View
+            android:id="@+id/emptyView"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"/>
 
     <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
@@ -367,4 +376,5 @@
 
         </android.support.constraint.ConstraintLayout>
     </android.support.constraint.ConstraintLayout>
+    </LinearLayout>
 </ScrollView>

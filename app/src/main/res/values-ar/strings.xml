@@ -71,6 +71,7 @@
     <string name="next">التالي</string>
     <string name="skip_without_login_">متابعة بدون تسجيل</string>
     <string name="edit">تعديل</string>
+    <string name="edit_profile">تعديل الملف الشخصى</string>
     <string name="verify">تاكيد</string>
     <string name="resend_verification">إعادة إرسال رمز التنشيط</string>
     <string name="write_your_phone_number">من فضلك قم بكتابة رقم الهاتف</string>

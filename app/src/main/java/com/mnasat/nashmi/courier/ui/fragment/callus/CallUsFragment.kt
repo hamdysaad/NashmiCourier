@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 
 
 // TODO: Rename parameter arguments, choose names that match
@@ -26,5 +27,9 @@ class CallUsFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_call_us, container, false)
     }
 
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+    }
 
 }

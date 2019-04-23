@@ -1,18 +1,22 @@
 package com.mnasat.nashmi.courier.ui.activity.splash
 
-import android.arch.lifecycle.LiveData
-import android.arch.lifecycle.LiveDataReactiveStreams
+
 import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.utilis.IS_TOKEN_REFRESHED
+import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import retrofit2.Call
+import retrofit2.Callback
 import retrofit2.Response
 
 
@@ -31,9 +35,32 @@ class SplashScreenRepository {
             return repository
         }
 
-
     fun getDriverActivationState(responseListener: ResponseListener) {
 
+        var userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN,"")
+        var userRefreshToken = FastSave.getInstance().getString(REFRESH_TOKEN,"")
+        var refreshTokenModel = RefreshTokenModel()
+        refreshTokenModel.accessToken = userAccessToken
+        refreshTokenModel.refreshToken = userRefreshToken
+        val call: Call<LoginResponse> =   ApiManager().networkInterface.refreshToken(refreshTokenModel)
+        call.enqueue(object : Callback<LoginResponse> {
+            override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
+                t.printStackTrace()
+
+            }
+            override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
+                //https status error
+                if (!response.isSuccessful) {
+                    return
+                }
+                //parse response
+                callDriverActivationStatus(responseListener)
+            }
+        })
+
+    }
+
+    fun callDriverActivationStatus(responseListener: ResponseListener){
         ApiManager().networkInterface.getDriverActivationState()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -55,6 +82,7 @@ class SplashScreenRepository {
                             if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
                                 return
                             } else {
+                                Thread.sleep(200)
                                 getDriverActivationState(responseListener)
                             }
                         } else {

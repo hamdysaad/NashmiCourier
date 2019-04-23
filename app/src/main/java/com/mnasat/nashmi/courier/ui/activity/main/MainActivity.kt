@@ -3,7 +3,9 @@ package com.mnasat.nashmi.courier.ui.activity.main
 import android.arch.lifecycle.Observer
 import android.content.Intent
 import android.os.Bundle
+import android.support.constraint.ConstraintLayout
 import android.support.design.widget.NavigationView
+import android.support.v4.content.ContextCompat
 import android.support.v4.view.GravityCompat
 import android.support.v4.widget.DrawerLayout
 import android.support.v7.widget.Toolbar
@@ -17,9 +19,11 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
+import kotlinx.android.synthetic.main.custom_toolbar.*
 
 
 class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
@@ -34,14 +38,21 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     lateinit var drawerLayout: DrawerLayout
     lateinit var navigationView: NavigationView
     private lateinit var model: MainActivityViewModel
+   var cl_custom_header_main: ConstraintLayout ? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         drawer_layout.layoutDirection = setAppViewDirection()
+        when(getAppLanguage()) {
+            "en-US" ->  ib_menu_main_fragment.rotationY = -180f
+            "ar-EG" ->  ib_menu_main_fragment.rotationY =  180f
+        }
 
+        cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
 
         setupNavigation()
         customizeSideMenu()
+
 
         val intent = intent
         if (intent != null) {
@@ -58,16 +69,36 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
             }
         }
+
+
+        ib_menu_main_fragment.setOnClickListener {
+            if (drawerLayout.isDrawerOpen(GravityCompat.START))
+                drawerLayout.closeDrawer(GravityCompat.START)
+            else
+                drawerLayout.openDrawer(GravityCompat.START)
+        }
     }
 
-    fun disableActionBarBackButton() {
-        supportActionBar?.setDisplayHomeAsUpEnabled(false)
-        supportActionBar?.setDisplayShowHomeEnabled(false)
+    fun removeMarginBetweenToolbarAndFrag(){
+        emptyView.visibility = View.GONE
     }
 
-    fun enableActionBarBackButton() {
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
+    fun setMarginBetweenToolbarAndFrag(){
+        emptyView.visibility = View.VISIBLE
+    }
+
+    fun hideToolbarButtons() {
+       /* supportActionBar?.setDisplayHomeAsUpEnabled(false)
+        supportActionBar?.setDisplayShowHomeEnabled(false)*/
+        ib_menu_main_fragment.visibility = View.GONE
+        ib_notification_main.visibility = View.GONE
+    }
+
+    fun showToolbarButtonsButton() {
+        /*supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDisplayShowHomeEnabled(true)*/
+        ib_menu_main_fragment.visibility = View.VISIBLE
+        ib_notification_main.visibility = View.VISIBLE
     }
 
     private fun customizeSideMenu() {
@@ -92,16 +123,17 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
     private fun setupNavigation() {
 
-        toolbar = findViewById(R.id.toolbar)
+      /*  toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
+        supportActionBar?.setDisplayShowHomeEnabled(true)*/
+
 
 
         drawerLayout = findViewById(R.id.drawer_layout)
         navigationView = findViewById(R.id.nav_view)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
-        NavigationUI.setupActionBarWithNavController(this, navController!!, drawerLayout)
+//        NavigationUI.setupActionBarWithNavController(this, navController!!, drawerLayout)
         NavigationUI.setupWithNavController(navigationView, navController!!)
         navigationView.setNavigationItemSelectedListener(this)
 
