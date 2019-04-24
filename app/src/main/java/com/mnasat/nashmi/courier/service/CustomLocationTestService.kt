@@ -34,8 +34,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     private val myBinder = LocalBinder()
     var mainActivity: MainActivity? = null
     var connection: HubConnection? = null
-    private lateinit var event: String
-    private lateinit var parameters: Any
+    private var event: String? = null
+    private var parameters: Any? = null
     val SOCKET_TAG = "testSocket"
 
     companion object {
@@ -55,7 +55,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             }
         }
     }
-
 
 
     fun subscribe(event: String, eventListener: HubEventListener) {
@@ -78,8 +77,10 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     override fun onConnected() {
         Log.d("Socket Service", "connected")
         isSocketConnected = true
+        if (event != null && parameters != null) {
+            sendMessage(event!!, parameters!!)
+        }
         updateDriverLocation()
-
         subscribeSocketError()
 
         thread = Thread(CustomThread(baseContext, firstLat!!, firstLong!!))
@@ -108,10 +109,18 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
         count++
         if (count < 2) {
-//            refreshToken()
+            refreshToken()
+
             if (mainActivity != null) {
                 mainActivity?.runOnUiThread {
-                    connection?.connect()
+                    //                    connection?.connect()
+                    try {
+                        Thread.sleep(500)
+                        reconnect()
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+
                 }
             }
         }
@@ -258,7 +267,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
-      connection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
+        connection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
         if (!isSocketConnected) {
@@ -293,17 +302,18 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             val message = infoObject.get("message").asString
             Log.e("CustomLocationService", "errorType=$errorType")
             Log.e("CustomLocationService", "message=$message")
-             if (errorType == UNAUTHORIZED) {
-                 refreshToken()
-                 try {
-                     Thread.sleep(500)
-                 } catch (e: Exception) {
-                     e.printStackTrace()
-                 }
+            if (errorType == UNAUTHORIZED) {
+                refreshToken()
+                try {
+                    Thread.sleep(500)
+                    reconnect()
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
 
 //                 connection?.connect()
-                 reconnect()
-             }
+
+            }
         }
         subscribe(SOCKET_ERROR, eventListener)
     }
@@ -312,22 +322,24 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         Log.e(SOCKET_TAG, "reconnect")
         isSocketConnected = false
         doConnectSocket()
-        sendMessage(event, parameters)
+
     }
 
     private fun doConnectSocket() {
         if (!isSocketConnected) {
-            connection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
+            connection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
             connection?.connect()
             connection?.addListener(this)
 //            subscribeConnectionInfo()
 //            subscribeSocketError()
             isSocketConnected = true
+            if (event != null && parameters != null)
+                sendMessage(event!!, parameters!!)
         }
     }
 
 
-    private fun subscribeToReceivedOrder(){
+    private fun subscribeToReceivedOrder() {
         val receiveMessageListner = HubEventListener {
             val jsonData = it!!.arguments[0]
             val jsonObject: JsonObject? = jsonData.asJsonObject
@@ -342,7 +354,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
 
-    private fun subscribeToConnectionInfo(){
+    private fun subscribeToConnectionInfo() {
         val connectionListner = HubEventListener {
             val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
             connectionId = infoObject!!.get("connectionId").asString
@@ -368,8 +380,9 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         notificationManager = NotificationManagerCompat.from(this)
     }
 
-    fun disConnectSocket(){
-        if (connection!= null && connection!!.isConnected) {
+    fun disConnectSocket() {
+
+        if (connection != null && connection!!.isConnected) {
             connection!!.disconnect()
             Log.d("CustomLocationService", "OnDestroy : Connection is closed")
         }
@@ -377,9 +390,19 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     override fun onDestroy() {
         super.onDestroy()
-        if (connection!= null && connection!!.isConnected) {
-            connection!!.disconnect()
-            Log.d("CustomLocationService", "OnDestroy : Connection is closed")
+        if (connection != null) {
+            try {
+                if (connection!!.isConnected) {
+                    connection!!.disconnect()
+                    Log.d("CustomLocationService", "OnDestroy : Connection is closed")
+                }
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+                Log.e("CustomLocationService", "connection is null")
+            }
+
+
         }
         try {
             thread?.interrupt()

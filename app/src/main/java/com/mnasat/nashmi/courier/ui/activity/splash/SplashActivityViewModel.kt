@@ -9,9 +9,10 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import retrofit2.Response
 
 
-class SplashActivityViewModel:ViewModel(),ResponseListener {
-    var repository :SplashScreenRepository? =null
+class SplashActivityViewModel : ViewModel(), ResponseListener {
+    var repository: SplashScreenRepository? = null
     private var driverActivateResponse = MutableLiveData<LoginResponse>()
+    public var statusCode = MutableLiveData<Int>()
 
 
     override fun onSuccess(response: Response<*>) {
@@ -20,8 +21,9 @@ class SplashActivityViewModel:ViewModel(),ResponseListener {
 
     override fun onFailure(response: Response<*>) {
         driverActivateResponse.postValue(response.body() as LoginResponse)
-    }
+        statusCode.postValue(response.code())
 
+    }
 
 
     init {

@@ -113,15 +113,16 @@ class NetworkModule {
                             .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                             .addHeader("Accept-Language", getAppLanguage())
                             .build()
-                    var response = chain.proceed(newRequest)
-                   /*
-                    if (response.code() == 401 || response.code() == 400) {
-                        if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false")
-                            refreshToken()
-                        else
-                            return@addInterceptor response
-                    }*/
-                    response
+                    /* var response = chain.proceed(newRequest)
+
+                     if (response.code() == 401 || response.code() == 400) {
+                         if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false")
+                             refreshToken()
+                         else
+                             return@addInterceptor response
+                     }*/
+//                    response
+                    chain.proceed(newRequest)
                 }
                 .authenticator(tokenAuthenticator)
                 .addInterceptor(loggingInterceptor)

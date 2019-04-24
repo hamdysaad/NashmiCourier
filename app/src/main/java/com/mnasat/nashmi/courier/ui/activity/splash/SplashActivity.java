@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.splash;
 
+import android.arch.lifecycle.Observer;
 import android.arch.lifecycle.ViewModelProviders;
 import android.content.Context;
 import android.content.Intent;
@@ -86,8 +87,24 @@ public class SplashActivity extends BaseActivity {
 
     private void observeDriverActivationState() {
         if (NetworkingUtils.INSTANCE.isNetworkConnected()) {
+
+            viewModel.getStatusCode().observe(this, new Observer<Integer>() {
+                @Override
+                public void onChanged(@Nullable Integer integer) {
+
+                    if (integer !=null && integer.equals(401)){
+                        startActivity(new Intent(SplashActivity.this,LoginActivity.class));
+                        finish();
+                    }
+                }
+            });
+
             viewModel.getDriverActivationState().observe(this, driverStatusResponse -> {
                 if (driverStatusResponse != null) {
+
+
+
+
                     boolean isCompleted = false;
 
                     boolean isActivated = driverStatusResponse.getResponse().isActivated();

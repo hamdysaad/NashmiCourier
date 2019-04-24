@@ -14,10 +14,10 @@ class TokenAuthenticator : Authenticator {
     override fun authenticate(route: Route?, response: Response): Request? {
 
         if (response.code() == 401 || response.code().toString() == "401 Unauthorized" /*|| response.networkResponse().toString()!! == "401 Unauthorized"*/) {
-            if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
+            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
                 refreshToken()
-            } else
-                return null
+           /* } else
+                return null*/
         } else {
             return null
         }

@@ -51,6 +51,7 @@ class SplashScreenRepository {
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
                 //https status error
                 if (!response.isSuccessful) {
+                    responseListener.onFailure(response)
                     return
                 }
                 //parse response

@@ -61,6 +61,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 updateOrderStatusModel.status = 5
 //                step_view_order_process.go(3, true)
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
                 /* tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[2].toString()
 
                  orderStatusDriverObj.orderStatus = step
@@ -71,9 +72,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             } else if (step == 4) {
                 updateOrderStatusModel.status = 6
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
-              /*
-                Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[3].toString()*/
+                Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
+
+                /*
+                  Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                  tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[3].toString()*/
 
 
                 /*
@@ -284,7 +287,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 activity!!.finish()
                 startActivity(mainActivityIntent)
             }else{
-                moveToNextStep(updateOrderStatusModel.status)
+                moveToNextStep(updateOrderStatusModel.status -2)
             }
 
 

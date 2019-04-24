@@ -39,9 +39,12 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     lateinit var navigationView: NavigationView
     private lateinit var model: MainActivityViewModel
    var cl_custom_header_main: ConstraintLayout ? = null
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
         drawer_layout.layoutDirection = setAppViewDirection()
         when(getAppLanguage()) {
             "en-US" ->  ib_menu_main_fragment.rotationY = -180f

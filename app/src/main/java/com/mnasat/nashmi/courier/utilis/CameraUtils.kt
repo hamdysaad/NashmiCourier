@@ -115,7 +115,7 @@ fun askForWriteToExternalStoragePermission(activity: Activity) {
             }
 
             override fun permissionRefused() {
-                activity.finish()
+//                activity.finish()
             }
         })
     }
