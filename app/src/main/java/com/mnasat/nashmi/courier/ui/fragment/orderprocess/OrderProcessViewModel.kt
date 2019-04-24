@@ -32,7 +32,7 @@ class OrderProcessViewModel : ViewModel() {
         if (counter <= 4) {
             ++counter
             mSocketService?.sendMessage(event, updateOrderStatusModel)
-            step.value = counter
+//            step.value = counter
             Log.d("OrderProcessViewModel", "" + event)
         }
     }

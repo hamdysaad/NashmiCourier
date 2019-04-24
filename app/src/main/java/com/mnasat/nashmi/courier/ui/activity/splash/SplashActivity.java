@@ -18,7 +18,7 @@ import android.widget.FrameLayout;
 import com.appizona.yehiahd.fastsave.FastSave;
 import com.crashlytics.android.Crashlytics;
 import com.mnasat.nashmi.courier.R;
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse;
+
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity;
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity;
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity;
@@ -29,7 +29,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity;
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity;
 
 import io.fabric.sdk.android.Fabric;
-import retrofit2.Response;
+
 
 import com.google.firebase.perf.FirebasePerformance;
 import com.google.firebase.perf.metrics.Trace;
@@ -39,10 +39,9 @@ import org.jsoup.Jsoup;
 
 import java.io.IOException;
 
-import static com.mnasat.nashmi.courier.utilis.ConstantsKt.IS_PROFILE_COMPLETED;
+
 import static com.mnasat.nashmi.courier.utilis.ConstantsKt.USER_ACCESS_TOKEN;
 import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showErrorToast;
-import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showSuccessToast;
 
 public class SplashActivity extends BaseActivity {
 
@@ -87,12 +86,10 @@ public class SplashActivity extends BaseActivity {
 
     private void observeDriverActivationState() {
         if (NetworkingUtils.INSTANCE.isNetworkConnected()) {
-
             viewModel.getStatusCode().observe(this, new Observer<Integer>() {
                 @Override
                 public void onChanged(@Nullable Integer integer) {
-
-                    if (integer !=null && integer.equals(401)){
+                    if (integer !=null && (integer.equals(401) || integer.equals(500))){
                         startActivity(new Intent(SplashActivity.this,LoginActivity.class));
                         finish();
                     }
@@ -101,9 +98,6 @@ public class SplashActivity extends BaseActivity {
 
             viewModel.getDriverActivationState().observe(this, driverStatusResponse -> {
                 if (driverStatusResponse != null) {
-
-
-
 
                     boolean isCompleted = false;
 
@@ -221,7 +215,7 @@ public class SplashActivity extends BaseActivity {
     }
 
     private void checkValidation() {
-        if (!FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").length() >0)
             observeDriverActivationState();
         else {
             startActivity(new Intent(SplashActivity.this, LoginActivity.class));

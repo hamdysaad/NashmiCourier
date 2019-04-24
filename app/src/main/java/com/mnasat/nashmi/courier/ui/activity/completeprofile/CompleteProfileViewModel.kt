@@ -18,6 +18,10 @@ import retrofit2.Response
 import java.net.SocketTimeoutException
 
 class CompleteProfileViewModel : ViewModel() ,ResponseListener{
+    override fun onFailure() {
+
+    }
+
     override fun onSuccess(response: Response<*>) {
         regionListResponse.postValue(response.body() as List<RegionResponse>)
     }

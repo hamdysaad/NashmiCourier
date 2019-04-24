@@ -270,7 +270,22 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             updateOrderStatusModel.status  = Parser.getOrderStatusFromJson(it!!)
 
 
-            orderStatusDriverObj.orderStatus = Parser.getOrderStatusFromJson(it!!)
+            this.step = updateOrderStatusModel.status -2
+
+            if (step == 2) {
+                updateOrderStatusModel.status = 4
+                orderStatusDriverObj.orderStatus = step
+                response.order = orderStatusDriverObj
+                orderStatusResponse.response = response
+                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
+                Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                step_view_order_process.go(2, true)
+                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[1].toString()
+                model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+            }
+
+//            orderStatusDriverObj.orderStatus = Parser.getOrderStatusFromJson(it!!)
+            orderStatusDriverObj.orderStatus = updateOrderStatusModel.status
             response.order = orderStatusDriverObj
             orderStatusResponse.response = response
             FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
@@ -287,14 +302,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 activity!!.finish()
                 startActivity(mainActivityIntent)
             }else{
-                moveToNextStep(updateOrderStatusModel.status -2)
+                moveToNextStep(step)
             }
 
 
 
         })
         model.step.observe(this, Observer {
-            this.step = it!!
+           /* this.step = it!!
 
             if (step == 2) {
                 updateOrderStatusModel.status = 4
@@ -306,7 +321,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 step_view_order_process.go(2, true)
                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[1].toString()
                 model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
-            }
+            }*/
         })
 
         step_view_order_process.go(1, true)

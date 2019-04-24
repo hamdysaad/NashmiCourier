@@ -46,11 +46,16 @@ class SplashScreenRepository {
         call.enqueue(object : Callback<LoginResponse> {
             override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
                 t.printStackTrace()
+                responseListener.onFailure()
 
             }
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
                 //https status error
                 if (!response.isSuccessful) {
+                    responseListener.onFailure(response)
+                    return
+                }
+                if ((response.body() as LoginResponse).response.toString() == "null"){
                     responseListener.onFailure(response)
                     return
                 }

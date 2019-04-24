@@ -22,6 +22,10 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class PickupLocationViewModel(application: Application) : AndroidViewModel(application),ResponseListener {
+    override fun onFailure() {
+
+    }
+
     var TAG ="PickupLocationViewModel"
 
     override fun onSuccess(response: Response<*>) {
