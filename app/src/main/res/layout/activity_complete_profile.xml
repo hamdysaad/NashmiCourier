@@ -78,8 +78,8 @@
                 android:id="@+id/userImageContainer"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="30.0dp"
-                android:background="@drawable/ic_logo">
+                android:layout_marginTop="0dp"
+                android:background="@drawable/profile_default_image">
 
                 <ImageView
                     android:id="@+id/iv_profile_picture"

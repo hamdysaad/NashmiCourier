@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-
     android:paddingBottom="15dp"
     android:background="@drawable/driver_new_order_bg">
 
@@ -28,7 +27,7 @@
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="0dp"
+        android:layout_marginTop="12dp"
         android:layout_marginEnd="10dp"
         android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
@@ -124,12 +123,10 @@
             android:id="@+id/tvTotalDistance"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="3dp"
             android:text="2.5Km"
             android:textColor="@color/ashgrey"
             app:layout_constraintBottom_toTopOf="@+id/guideline2"
-            app:layout_constraintEnd_toEndOf="@+id/textView12"
-            app:layout_constraintStart_toStartOf="@+id/textView12" />
+            app:layout_constraintEnd_toEndOf="@+id/textView12" />
 
         <android.support.constraint.Guideline
             android:id="@+id/guideline2"
@@ -142,35 +139,52 @@
             android:id="@+id/textView12"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="30dp"
-            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
             android:text="@string/total_distance"
             android:textColor="@color/outer_space"
-            app:layout_constraintStart_toEndOf="@+id/guideline"
+            app:layout_constraintEnd_toStartOf="@+id/imageView7"
             app:layout_constraintTop_toBottomOf="@+id/guideline2" />
 
         <TextView
             android:id="@+id/tvTotalCost"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="3dp"
             android:text="35 ريال"
             android:textColor="@color/ashgrey"
             app:layout_constraintBottom_toTopOf="@+id/guideline2"
-            app:layout_constraintEnd_toEndOf="@+id/textView13"
-            app:layout_constraintStart_toStartOf="@+id/textView13" />
+            app:layout_constraintEnd_toEndOf="@+id/textView13" />
 
 
         <TextView
             android:id="@+id/textView13"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:layout_marginEnd="30dp"
+            android:layout_marginEnd="8dp"
             android:text="@string/total_cost"
             android:textColor="@color/outer_space"
-            app:layout_constraintEnd_toStartOf="@+id/guideline"
+            app:layout_constraintEnd_toStartOf="@+id/imageView8"
             app:layout_constraintTop_toBottomOf="@+id/guideline2" />
+
+        <ImageView
+            android:id="@+id/imageView7"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toTopOf="@+id/textView12"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvTotalDistance"
+            app:srcCompat="@drawable/ic_action_share_locationn" />
+
+        <ImageView
+            android:id="@+id/imageView8"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toTopOf="@+id/textView13"
+            app:layout_constraintEnd_toStartOf="@+id/guideline"
+            app:layout_constraintTop_toBottomOf="@+id/tvTotalCost"
+            app:srcCompat="@drawable/ic_action_pay" />
 
     </android.support.constraint.ConstraintLayout>
 
