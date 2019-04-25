@@ -99,7 +99,7 @@ public class SplashActivity extends BaseActivity {
             viewModel.getDriverActivationState().observe(this, driverStatusResponse -> {
                 if (driverStatusResponse != null) {
 
-                    boolean isCompleted = false;
+                    boolean isCompleted;
 
                     boolean isActivated = driverStatusResponse.getResponse().isActivated();
                     boolean isSuspended = driverStatusResponse.getResponse().isSuspended();
@@ -107,31 +107,36 @@ public class SplashActivity extends BaseActivity {
 
                     if (userAccessToken.length() > 0) {
                         isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
-                    }
-                    if (userAccessToken.length() > 0 && !isCompleted) {
-                        new Handler().postDelayed(() -> {
-                            startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
-                            finish();
-                        }, 3000);
-                    } else if (isActivated && !isSuspended) {
-                        launchActivity();
-                    } else if (!isActivated) {
-                        startActivity(new Intent(SplashActivity.this, PendingActivity.class));
-                        finish();
-                    } else if (isSuspended) {
-                        new Handler().postDelayed(() -> {
-                            startActivity(new Intent(SplashActivity.this, PendingActivity.class)
-                                    .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
-                            finish();
-                        }, 3000);
 
+                        if ( !isCompleted) {
+                            new Handler().postDelayed(() -> {
+                                startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
+                                finish();
+                            }, 3000);
+                        } else if (isActivated && !isSuspended) {
+                            launchActivity();
+                        } else if (!isActivated) {
+                            startActivity(new Intent(SplashActivity.this, PendingActivity.class));
+                            finish();
+                        } else if (isSuspended) {
+                            new Handler().postDelayed(() -> {
+                                startActivity(new Intent(SplashActivity.this, PendingActivity.class)
+                                        .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
+                                finish();
+                            }, 3000);
+
+                        }
+                    }else {
+                        UIUtilsKt.restartApp(getApplication());
                     }
+
                 } else {
                     UIUtilsKt.restartApp(getApplication());
                 }
             });
         } else {
             showErrorToast(this, getString(R.string.no_internet_connection));
+            UIUtilsKt.restartApp(getApplication());
         }
     }
 

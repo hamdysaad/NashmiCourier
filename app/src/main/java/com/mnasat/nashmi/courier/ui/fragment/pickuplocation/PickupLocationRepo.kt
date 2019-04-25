@@ -25,7 +25,7 @@ class PickupLocationRepo {
     var mldIsDriverStatusChanged = MutableLiveData<Boolean>()
 
     var count = 0
-    fun getDriverStatus(responseListener: ResponseListener)/*: MutableLiveData<DriverStatusResponse>*/ {
+    fun getDriverStatus(responseListener: ResponseListener) {
 
         ApiManager().networkInterface.getDriverStatus()
                 .subscribeOn(Schedulers.io())

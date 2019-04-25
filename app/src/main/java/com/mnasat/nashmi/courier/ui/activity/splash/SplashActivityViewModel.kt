@@ -22,7 +22,7 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
     }
 
     override fun onFailure(response: Response<*>) {
-        if ((response.body() as LoginResponse).response.toString() == "null") {
+        if ((response.body() as LoginResponse).status == "Failure") {
             statusCode.postValue(401)
             return
         }

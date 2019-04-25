@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
+import android.support.annotation.ColorRes
 import android.support.design.widget.BottomSheetDialog
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
@@ -130,9 +131,6 @@ fun loginWithFirebase(fragmentActivity: FragmentActivity, phoneNumber: String, c
 }
 
 
-
-
-
 fun changeLanguage(context: Context, language: String) {
     val locale = Locale(language)
     Locale.setDefault(locale)
@@ -185,6 +183,8 @@ fun openChangeLangDialog(activity: Activity, context: Context, fragment: Fragmen
         model = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
     }
 
+
+
     model?.changeLanguageStatus?.observe(fragment, android.arch.lifecycle.Observer {
         if (it == "Success") {
             changeAppLang(context)
@@ -194,32 +194,45 @@ fun openChangeLangDialog(activity: Activity, context: Context, fragment: Fragmen
     })
     //init views using dialog.findViewById()
     val englishView = dialog.findViewById<View>(R.id.view_english)
+    val tvEnglish = dialog.findViewById<TextView>(R.id.tvEnglish)
     val arabicView = dialog.findViewById<View>(R.id.view_arabic)
+    val tvArabic = dialog.findViewById<TextView>(R.id.tvArabic)
 
+    if (getAppLanguage() == "en-US") {
+        textColor(tvEnglish!!, tvArabic!!, activity, R.color.yellow_orange, R.color.trolleygrey)
+        /*tvEnglish?.setTextColor(ContextCompat.getColor(activity,R.color.yellow_orange))
+        tvArabic?.setTextColor(ContextCompat.getColor(activity,R.color.trolleygrey))*/
+    } else {
+        textColor(tvArabic!!, tvEnglish!!, activity, R.color.yellow_orange, R.color.trolleygrey)
 
+        /*  tvEnglish?.setTextColor(ContextCompat.getColor(activity,R.color.trolleygrey))
+          tvArabic?.setTextColor(ContextCompat.getColor(activity,R.color.yellow_orange))*/
+    }
     //actions
     englishView!!.setOnClickListener {
-
         if (Locale.getDefault().language != "en") {
             model?.changeServerLanguage(LanguageRequest("en-US"))
+            textColor(tvEnglish, tvArabic, activity, R.color.yellow_orange, R.color.trolleygrey)
             dialog.dismiss()
         } else {
             dialog.dismiss()
         }
-
     }
     arabicView!!.setOnClickListener {
-
         if (Locale.getDefault().language != "ar") {
             model?.changeServerLanguage(LanguageRequest("ar-EG"))
+            textColor(tvArabic, tvEnglish, activity, R.color.yellow_orange, R.color.trolleygrey)
             dialog.dismiss()
         } else {
             dialog.dismiss()
         }
-
     }
-
     dialog.show()
+}
+
+fun textColor(activeTxtView: TextView, dimmedTxtView: TextView, activity: Activity, @ColorRes activeColorId: Int, @ColorRes dimmedColorId: Int) {
+    activeTxtView?.setTextColor(ContextCompat.getColor(activity, activeColorId))
+    dimmedTxtView?.setTextColor(ContextCompat.getColor(activity, dimmedColorId))
 }
 
 
@@ -235,7 +248,7 @@ fun hideKeyboardFromFragment(context: Context, view: View) {
     imm.hideSoftInputFromWindow(view.windowToken, 0)
 }
 
-fun hideKeyboardFromActivity(activity: Activity){
+fun hideKeyboardFromActivity(activity: Activity) {
     activity.window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
 }
 

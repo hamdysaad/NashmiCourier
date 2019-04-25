@@ -346,8 +346,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
             var mainActivityIntent = Intent(this, MainActivity::class.java)
             mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
-                mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+//            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
+            mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             startActivity(mainActivityIntent)
         }
         subscribe(RECEIVED_ORDER, receiveMessageListner)
@@ -382,7 +382,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     fun disConnectSocket() {
 
-        if (connection != null && connection!!.isConnected) {
+        if (connection != null/* && connection!!.isConnected*/) {
             connection!!.disconnect()
             Log.d("CustomLocationService", "OnDestroy : Connection is closed")
         }

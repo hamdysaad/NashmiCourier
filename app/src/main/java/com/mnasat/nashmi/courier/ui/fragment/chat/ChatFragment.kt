@@ -60,7 +60,7 @@ class ChatFragment : Fragment() {
         recyclerView.adapter = mAdapter
         recyclerView.layoutManager = LinearLayoutManager(activity,LinearLayoutManager.VERTICAL,false)
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
-        (activity as AppCompatActivity).supportActionBar!!.elevation = 0F
+//        (activity as AppCompatActivity).supportActionBar!!.elevation = 0F
         rootView.tvOwnerName.text = userData.fullName
         rootView.tvRate.text = userData.rate.toString()
         msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerView)

@@ -189,12 +189,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 lastKnownLatLng = LatLng(lat.toDouble(), lng.toDouble())
         })
 
-        model.isOnline.observe(this, Observer {
-            if (it != null && it == true) {
-                toggleSwitch.isOn = true
-                launchService()
-            }
-        })
+
 
 
         model.driverMessage.observe(this, Observer {
@@ -415,6 +410,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         super.onResume()
         (activity as MainActivity).showToolbarButtonsButton()
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+
+
+        model.isOnline.observe(this, Observer {
+            if (it != null && it == true) {
+                toggleSwitch.isOn = true
+                launchService()
+            }
+        })
 
         activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
 

@@ -102,6 +102,7 @@ class SettingsFragment : Fragment() {
             remoteConfig.activateFetched()
         }
 
+
         subscription = RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {

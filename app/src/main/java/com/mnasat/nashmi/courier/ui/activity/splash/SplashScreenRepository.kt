@@ -55,7 +55,8 @@ class SplashScreenRepository {
                     responseListener.onFailure(response)
                     return
                 }
-                if ((response.body() as LoginResponse).response.toString() == "null"){
+                var loginResponse = response.body() as LoginResponse
+                if (loginResponse.status == "Failure"){
                     responseListener.onFailure(response)
                     return
                 }

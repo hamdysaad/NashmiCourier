@@ -31,6 +31,7 @@
                 android:src="@drawable/ic_gallery" />
 
             <TextView
+                android:id="@+id/tvEnglish"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="0.8"
@@ -68,6 +69,7 @@
                 android:src="@drawable/ic_camera" />
 
             <TextView
+                android:id="@+id/tvArabic"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="0.8"
