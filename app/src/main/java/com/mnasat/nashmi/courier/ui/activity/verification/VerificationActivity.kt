@@ -126,20 +126,25 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.btnVerify -> {
-                if (checkValidation()) {
-                    hideKeyboardFromFragment(this@VerificationActivity,rootView)
-                    code = etFirstNumberFromLeft.text.toString() +
-                            etSecondNumberFromLeft.text.toString() +
-                            etThirdNumberFromLeft.text.toString() +
-                            etForthNumberFromLeft.text.toString() +
-                            etFifthNumberFromLeft.text.toString() +
-                            etSixthNumberFromLeft.text.toString()
+                if (!isInternetConnected(this)) {
+                    showErrorToast(this,getString(R.string.no_internet_connection))
+                    return
+                }else {
+                    if (checkValidation()) {
+                        hideKeyboardFromFragment(this@VerificationActivity, rootView)
+                        code = etFirstNumberFromLeft.text.toString() +
+                                etSecondNumberFromLeft.text.toString() +
+                                etThirdNumberFromLeft.text.toString() +
+                                etForthNumberFromLeft.text.toString() +
+                                etFifthNumberFromLeft.text.toString() +
+                                etSixthNumberFromLeft.text.toString()
 
-                    val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+                        val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
 
-                    signInWithPhoneAuthCredential(credential, this, auth)
-                } else {
-                    Toast.makeText(this, getString(R.string.verification_code_is_not_correct), Toast.LENGTH_SHORT).show()
+                        signInWithPhoneAuthCredential(credential, this, auth)
+                    } else {
+                        Toast.makeText(this, getString(R.string.verification_code_is_not_correct), Toast.LENGTH_SHORT).show()
+                    }
                 }
 
             }
