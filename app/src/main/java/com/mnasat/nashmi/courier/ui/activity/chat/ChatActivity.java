@@ -72,7 +72,7 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
 
         editWriteMessage = findViewById(R.id.editWriteMessage);
         if (idFriend != null && nameFriend != null) {
-            getSupportActionBar().setTitle(nameFriend);
+//            getSupportActionBar().setTitle(nameFriend);
             linearLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
             recyclerChat =  findViewById(R.id.recyclerChat);
             recyclerChat.setLayoutManager(linearLayoutManager);

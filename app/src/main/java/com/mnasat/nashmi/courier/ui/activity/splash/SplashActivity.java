@@ -11,9 +11,11 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
 import android.support.annotation.Nullable;
+import android.support.constraint.ConstraintLayout;
 import android.view.View;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 
 import com.appizona.yehiahd.fastsave.FastSave;
 import com.crashlytics.android.Crashlytics;
@@ -27,47 +29,52 @@ import com.mnasat.nashmi.courier.utilis.NetworkingUtils;
 import com.mnasat.nashmi.courier.utilis.UIUtilsKt;
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity;
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity;
-
 import io.fabric.sdk.android.Fabric;
-
-
 import com.google.firebase.perf.FirebasePerformance;
 import com.google.firebase.perf.metrics.Trace;
-
 import org.json.JSONObject;
 import org.jsoup.Jsoup;
-
 import java.io.IOException;
-
-
 import static com.mnasat.nashmi.courier.utilis.ConstantsKt.USER_ACCESS_TOKEN;
 import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showErrorToast;
+import static com.mnasat.nashmi.courier.utilis.UIUtilsKt.restartApp;
 
 public class SplashActivity extends BaseActivity {
 
     Intent mainIntent;
     FrameLayout forceUpdateContainer;
     Button btnUpdate;
+    Button btnRetry;
     int SPLASH_DISPLAY_LENGTH = 2500;
     ForceUpdateAsync mTask;
     String currentVersion;
     SplashActivityViewModel viewModel;
+    FrameLayout noInternetLayoutContainer;
+    ImageView ivSplashImage;
 
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         Fabric.with(this, new Crashlytics());
-
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().hide();
-        }
         UIUtilsKt.enableFullScreen(this);
         setContentView(R.layout.activity_splash);
 
         forceUpdateContainer = findViewById(R.id.forceUpdateContainer);
         btnUpdate = findViewById(R.id.btnUpdate);
+        btnRetry = findViewById(R.id.btnRetry);
+        ivSplashImage = findViewById(R.id.ivSplashImage);
+        noInternetLayoutContainer = findViewById(R.id.noInternetLayoutContainer);
         Trace myTrace = FirebasePerformance.getInstance().newTrace("test_trace");
         myTrace.start();
+
+        btnRetry.setOnClickListener(v -> {
+            if (NetworkingUtils.INSTANCE.isNetworkConnected()) {
+               startActivity(new Intent(SplashActivity.this,SplashActivity.class));
+               finish();
+            }else {
+                showErrorToast(this,getString(R.string.no_internet_connection));
+            }
+        });
 
         getCurrentVersion();
         btnUpdate.setOnClickListener(v ->
@@ -86,16 +93,6 @@ public class SplashActivity extends BaseActivity {
 
     private void observeDriverActivationState() {
         if (NetworkingUtils.INSTANCE.isNetworkConnected()) {
-            viewModel.getStatusCode().observe(this, new Observer<Integer>() {
-                @Override
-                public void onChanged(@Nullable Integer integer) {
-                    if (integer !=null && (integer.equals(401) || integer.equals(500))){
-                        startActivity(new Intent(SplashActivity.this,LoginActivity.class));
-                        finish();
-                    }
-                }
-            });
-
             viewModel.getDriverActivationState().observe(this, driverStatusResponse -> {
                 if (driverStatusResponse != null) {
 
@@ -108,7 +105,7 @@ public class SplashActivity extends BaseActivity {
                     if (userAccessToken.length() > 0) {
                         isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
 
-                        if ( !isCompleted) {
+                        if (!isCompleted) {
                             new Handler().postDelayed(() -> {
                                 startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
                                 finish();
@@ -126,17 +123,31 @@ public class SplashActivity extends BaseActivity {
                             }, 3000);
 
                         }
-                    }else {
-                        UIUtilsKt.restartApp(getApplication());
+                    } else {
+                        new Handler().postDelayed(() ->
+                                restartApp(getApplication()), 2500);
                     }
 
                 } else {
-                    UIUtilsKt.restartApp(getApplication());
+                    new Handler().postDelayed(() ->
+                            restartApp(getApplication()), 2500);
                 }
             });
+
+            viewModel.getStatusCode().observe(this, integer -> {
+                if (integer != null && (integer.equals(401) || integer.equals(500))) {
+                    new Handler().postDelayed(() -> {
+                        startActivity(new Intent(SplashActivity.this, LoginActivity.class));
+                        finish();
+
+                    }, 2500);
+                }
+            });
+
         } else {
             showErrorToast(this, getString(R.string.no_internet_connection));
-            UIUtilsKt.restartApp(getApplication());
+            ivSplashImage.setVisibility(View.GONE);
+            noInternetLayoutContainer.setVisibility(View.VISIBLE);
         }
     }
 
@@ -220,7 +231,7 @@ public class SplashActivity extends BaseActivity {
     }
 
     private void checkValidation() {
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").length() >0)
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").length() > 0)
             observeDriverActivationState();
         else {
             startActivity(new Intent(SplashActivity.this, LoginActivity.class));

@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Build
 import android.support.annotation.ColorRes
 import android.support.design.widget.BottomSheetDialog
 import android.support.v4.app.ActivityCompat
@@ -42,6 +43,7 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import java.io.ByteArrayOutputStream
@@ -271,8 +273,12 @@ fun restartApp(activity: Application) {
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
     FastSave.getInstance().clearSession()
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+        restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+    }
     activity.startActivity(restartApp)
 }
+
 
 fun makeCall(activity: Activity, phoneNumber: String) {
 

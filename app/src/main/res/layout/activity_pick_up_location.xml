@@ -142,6 +142,13 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:context=".ui.activity.pickuplocation.PickUpLocationActivity" />
 
+    <!--<ImageView
+        android:id="@+id/ivMask"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/android_bg"
+        android:scaleType="fitXY"/>-->
+
     <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

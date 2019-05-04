@@ -58,7 +58,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        hideActionBar(supportActionBar = supportActionBar)
+//        hideActionBar(supportActionBar = supportActionBar)
         setContentView(R.layout.activity_complete_profile)
         Nammu.init(this)
         val model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
@@ -82,7 +82,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         model.state.observe(this, Observer<String> {
             if (it == STATUS_SUCCESS) {
                 isSuccess = true
-                Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
+                Toast.makeText(this,getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
                 this.finish()
                 startActivity(Intent(this, EnableLocationActivity::class.java)
                         .putExtra(FROM_COMPLETE_PROFILE, TRUE))
@@ -95,8 +95,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         })
 
 
-        btn_finish_profile.setOnClickListener { it ->
-
+        btn_finish_profile.setOnClickListener {
             //check Validation
             if (!validate()) {
                 return@setOnClickListener
@@ -218,7 +217,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
         //check InternetConnection
         if (!isInternetConnected(this)) {
-            startActivity(Intent(this, NoInternetConnection::class.java))
+            showErrorToast(this,getString(R.string.no_internet_connection))
             return false
         }
 

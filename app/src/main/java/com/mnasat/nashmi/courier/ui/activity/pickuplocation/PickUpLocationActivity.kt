@@ -64,9 +64,9 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pick_up_location)
-        supportActionBar!!.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
+      /*  supportActionBar!!.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
         supportActionBar!!.setCustomView(R.layout.action_bar_pickup_location)
-        supportActionBar!!.elevation = 0F
+        supportActionBar!!.elevation = 0F*/
 
 
         val mapFragment = supportFragmentManager

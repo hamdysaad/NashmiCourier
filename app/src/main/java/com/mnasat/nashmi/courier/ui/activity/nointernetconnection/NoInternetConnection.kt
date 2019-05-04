@@ -9,7 +9,6 @@ class NoInternetConnection : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_no_internet_connection)
-        supportActionBar!!.hide()
 
     }
 }

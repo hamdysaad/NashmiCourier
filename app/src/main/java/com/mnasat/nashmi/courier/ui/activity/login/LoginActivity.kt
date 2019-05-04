@@ -52,7 +52,6 @@ class LoginActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        hideActionBar(supportActionBar = supportActionBar)
         setContentView(R.layout.sign_in_layout)
 
        dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
@@ -72,9 +71,7 @@ class LoginActivity : BaseActivity() {
             user.token = it!!.response.access_token
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN,it.response.access_token)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
-          /*  FastSave.getInstance().saveString(IS_ACTIVATED,""+it.response.isActivated)
-            FastSave.getInstance().saveString(IS_ACTIVATED,""+it.response.isSuspended)*/
-
+            Log.d("LoginActivity","Access token :" + FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
             if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
                 verificationViewModel.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
@@ -87,7 +84,6 @@ class LoginActivity : BaseActivity() {
                     FastSave.getInstance().saveString(USER_EMAIL, it.email)
                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
-
                     Log.d("LoginActivity","Start MainActivity")
                     startCertainActivity(MainActivity::class.java,"")
                 })
@@ -95,36 +91,33 @@ class LoginActivity : BaseActivity() {
             } else if (it.response.isComplete && !it.response.isActivated) {
                 Log.d("LoginActivity","Start Pending Activity")
                 startCertainActivity(PendingActivity::class.java,"")
-
             }else if (it.response.isComplete && it.response.isSuspended) {
                 Log.d("LoginActivity","Start Suspending Activity")
-
                 startCertainActivity(PendingActivity::class.java,"1")
             } else {
                 Log.d("LoginActivity","Start Complete Profile Activity")
-
                 startCertainActivity(CompleteProfileActivity::class.java,"")
             }
         })
 
         btnNext.setOnClickListener {
             //check InternetConnection
-            btnNext.isEnabled = false
-            if (etPhoneNumber.text.toString().length in 9..11) {
-                if (!isInternetConnected(this)) {
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-                    return@setOnClickListener
+            if (!isInternetConnected(this)) {
+                showErrorToast(this,getString(R.string.no_internet_connection))
+            }else {
+                btnNext.isEnabled = false
+                if (etPhoneNumber.text.toString().length in 9..11) {
+                    dialog?.show()
+                    countryCode = tvCountryCode.selectedCountryCode.toString()
+                    phoneNumber = etPhoneNumber.text.toString()
+                    loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+
+                } else {
+                    Toast.makeText(this@LoginActivity, getString(R.string.incorrect_phone_number), Toast.LENGTH_SHORT).show()
+                    btnNext.isEnabled = true
                 }
-
-                dialog?.show()
-                countryCode = tvCountryCode.selectedCountryCode.toString()
-                phoneNumber = etPhoneNumber.text.toString()
-                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
-
-            }else{
-                Toast.makeText(this@LoginActivity,getString(R.string.incorrect_phone_number),Toast.LENGTH_SHORT).show()
-                btnNext.isEnabled = true
             }
+
         }
 
 

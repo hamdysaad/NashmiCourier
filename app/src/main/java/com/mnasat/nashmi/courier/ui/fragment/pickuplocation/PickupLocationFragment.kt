@@ -308,12 +308,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
     private fun setUIData() {
-
         tvClientName.text = response.user.fullName
         tvRating.text = response.user.rate.toString()
-
         orderId = response.order.id
-
         val clientProfilePic = response.user.profilePictureUrl
         if (clientProfilePic.isNotEmpty()) {
             Picasso
@@ -326,7 +323,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         val pickupGeoLocation = response.order.pickupGeoLocation
         val dropOffGeoLocation = response.order.dropOffGeoLocation
-
         tvPlaceName.text = pickupGeoLocation.toString()
         tvPlaceAddress.text = dropOffGeoLocation.toString()
         /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
@@ -387,9 +383,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 
         Handler().postDelayed({
+//            ivMask.visibility = View.GONE
             detectLocation()
         }, 3000)
-
     }
 
     override fun onPause() {

@@ -47,7 +47,6 @@ class SplashScreenRepository {
             override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
                 t.printStackTrace()
                 responseListener.onFailure()
-
             }
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
                 //https status error
@@ -60,7 +59,10 @@ class SplashScreenRepository {
                     responseListener.onFailure(response)
                     return
                 }
+
                 //parse response
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN,loginResponse.response.access_token)
+                FastSave.getInstance().saveString(REFRESH_TOKEN,loginResponse.response.refreshToken)
                 callDriverActivationStatus(responseListener)
             }
         })
