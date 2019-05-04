@@ -43,7 +43,6 @@ class LoginActivity : BaseActivity() {
     private var lang :String? = ""
     private var resendToken :PhoneAuthProvider.ForceResendingToken? = null
     private var isFCMTokenSent: Boolean? = false
-
     private var dialog : AlertDialog? = null
     var callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks? = null
     var user: User = User()
@@ -84,6 +83,8 @@ class LoginActivity : BaseActivity() {
                     FastSave.getInstance().saveString(USER_EMAIL, it.email)
                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
+                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)
+
                     Log.d("LoginActivity","Start MainActivity")
                     startCertainActivity(MainActivity::class.java,"")
                 })
@@ -91,12 +92,18 @@ class LoginActivity : BaseActivity() {
             } else if (it.response.isComplete && !it.response.isActivated) {
                 Log.d("LoginActivity","Start Pending Activity")
                 startCertainActivity(PendingActivity::class.java,"")
+                FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)
+
             }else if (it.response.isComplete && it.response.isSuspended) {
                 Log.d("LoginActivity","Start Suspending Activity")
                 startCertainActivity(PendingActivity::class.java,"1")
+                FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)
+
             } else {
                 Log.d("LoginActivity","Start Complete Profile Activity")
                 startCertainActivity(CompleteProfileActivity::class.java,"")
+                FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,false)
+
             }
         })
 

@@ -37,10 +37,14 @@ fun refreshToken() {
                 baseResponse = refreshResponse.body() as LoginResponse
                 if (baseResponse.response != null && baseResponse.status == "Success") {
                     FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "true")
-                    FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
-                    FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+                    if (oldAccessToken != baseResponse.response.access_token ) {
+                        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
+                        FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+                    }else
+                        return
                 } else {
                     FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "false")
+                    FastSave.getInstance().clearSession()
                     FirebaseAuth.getInstance().signOut()
                     restartApp(NashmiApplication.instance!!)
                     return
@@ -71,4 +75,4 @@ fun refreshToken() {
         return
     }*/
 
-}
+    }
