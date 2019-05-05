@@ -25,7 +25,6 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel

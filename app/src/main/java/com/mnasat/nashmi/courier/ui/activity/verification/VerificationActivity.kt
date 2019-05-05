@@ -28,7 +28,6 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.verification_layout.*
@@ -78,11 +77,11 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         model!!.addUser(user)
 
         model!!.isLogin.observe(this, Observer<String> {
-            btnVerify.isEnabled = true
             message = it
         })
 
         model!!.status.observe(this, Observer<String> {
+            btnVerify.isEnabled = true
             if (it == "Failure") {
                 Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
             }
@@ -161,7 +160,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             R.id.tvResendVeri -> {
 
                 if (!isInternetConnected(this)) {
-                    startActivity(Intent(this, NoInternetConnection::class.java))
+                    showErrorToast(this,getString(R.string.no_internet_connection))
                     return
                 }
 

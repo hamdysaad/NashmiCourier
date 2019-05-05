@@ -280,7 +280,7 @@ class PersonalProfileFragment : Fragment(), RegionsCustomDialog.RegionsListener 
 
         //check InternetConnection
         if (!isInternetConnected(this.context!!)) {
-            activity!!.startActivity(Intent(activity, NoInternetConnection::class.java))
+            showErrorToast(activity!!,getString(R.string.no_internet_connection))
             return false
         }
 
