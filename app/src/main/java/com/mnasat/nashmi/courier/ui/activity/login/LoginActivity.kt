@@ -70,6 +70,8 @@ class LoginActivity : BaseActivity() {
             user.token = it!!.response.access_token
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN,it.response.access_token)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+
+            Log.d("LoginActivity","Refresh token :" + FastSave.getInstance().getString(REFRESH_TOKEN,""))
             Log.d("LoginActivity","Access token :" + FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
             if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)

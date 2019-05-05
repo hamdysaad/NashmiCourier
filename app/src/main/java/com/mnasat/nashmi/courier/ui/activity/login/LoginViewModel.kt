@@ -23,8 +23,8 @@ import retrofit2.Response
 
 class LoginViewModel : ViewModel() {
 
-    val tokenMutableLiveData = MutableLiveData<String>().default("Initial value!")
-    val refreshTokenMutableLiveData = MutableLiveData<String>().default("Initial value!")
+    var tokenMutableLiveData = MutableLiveData<String>().default("Initial value!")
+    var refreshTokenMutableLiveData = MutableLiveData<String>().default("Initial value!")
 
     val isLogin = MutableLiveData<String>()
     val status = MutableLiveData<String>()

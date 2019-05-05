@@ -78,6 +78,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         model!!.addUser(user)
 
         model!!.isLogin.observe(this, Observer<String> {
+            btnVerify.isEnabled = true
             message = it
         })
 
@@ -93,14 +94,18 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             saveTokenInsharedPreference(it!!, context = baseContext)
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it)
             Log.d("Verification Activity", "access token: " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+
         })
 
         model!!.refreshTokenMutableLiveData.observe(this, Observer<String> {
             FastSave.getInstance().saveString(REFRESH_TOKEN, it)
+            Log.d("Verification Activity", "refresh token: " + FastSave.getInstance().getString(REFRESH_TOKEN, ""))
+
         })
 
         model!!.isFCMTokenSent.observe(this, Observer<Boolean> {
             isFCMTokenSent = it
+
         })
 
 
@@ -126,7 +131,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.btnVerify -> {
-
+                btnVerify.isEnabled = false
                 if (checkValidation()) {
                     if (!isInternetConnected(this)) {
                         showErrorToast(this, getString(R.string.no_internet_connection))
@@ -144,6 +149,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
                     signInWithPhoneAuthCredential(credential, this, auth)
                 } else {
+                    btnVerify.isEnabled = true
                     Toast.makeText(this, getString(R.string.verification_code_is_not_correct), Toast.LENGTH_SHORT).show()
                 }
 
@@ -169,14 +175,18 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
 
     private fun initLoginCallBacks() {
+
+
         callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
+                btnVerify.isEnabled = true
                 dialog?.dismiss()
                 Log.d("Sh", "onVerificationCompleted:" + credential)
                 Toast.makeText(this@VerificationActivity, "Verification failed", Toast.LENGTH_LONG).show()
             }
 
             override fun onVerificationFailed(e: FirebaseException) {
+                btnVerify.isEnabled = true
                 dialog?.dismiss()
                 Log.w(TAG, "onVerificationFailed", e)
                 e.printStackTrace()
@@ -189,9 +199,11 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             }
 
             override fun onCodeSent(
+
                     verificationId: String?,
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
+                btnVerify.isEnabled = true
                 dialog?.dismiss()
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId
@@ -203,12 +215,13 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     private fun signInWithPhoneAuthCredential(credential: PhoneAuthCredential, fragmentActivity: FragmentActivity, auth: FirebaseAuth) {
         auth.signInWithCredential(credential)
                 .addOnCompleteListener(fragmentActivity) { task ->
+                    btnVerify.isEnabled = true
                     if (task.isSuccessful) {
                         // Sign in success, update UI with the signed-in user's information
                         Log.d(TAG, "signInWithCredential:success")
                         model!!.observableLoginResponse.observe(this, Observer {
                             user.token = it!!.response.access_token
-                            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+//                            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
                             if (it.response.isComplete) {
                                 FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
                             }
