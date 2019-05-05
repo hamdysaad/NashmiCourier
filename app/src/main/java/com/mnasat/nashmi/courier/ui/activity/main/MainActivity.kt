@@ -126,19 +126,13 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
     private fun setupNavigation() {
 
-      /*  toolbar = findViewById(R.id.toolbar)
-        setSupportActionBar(toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)*/
-
-
-
         drawerLayout = findViewById(R.id.drawer_layout)
         navigationView = findViewById(R.id.nav_view)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
 //        NavigationUI.setupActionBarWithNavController(this, navController!!, drawerLayout)
         NavigationUI.setupWithNavController(navigationView, navController!!)
         navigationView.setNavigationItemSelectedListener(this)
+
 
     }
 

@@ -72,6 +72,7 @@ class LoginActivity : BaseActivity() {
 
             Log.d("LoginActivity","Refresh token :" + FastSave.getInstance().getString(REFRESH_TOKEN,""))
             Log.d("LoginActivity","Access token :" + FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
+
             if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
                 verificationViewModel.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
@@ -82,8 +83,7 @@ class LoginActivity : BaseActivity() {
                     PrefsUtils.setUserInfo(user, applicationContext)
                     FastSave.getInstance().saveString(USER_NAME, it.fullName)
                     FastSave.getInstance().saveString(USER_EMAIL, it.email)
-                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
-                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
+
                     FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)
 
                     Log.d("LoginActivity","Start MainActivity")
@@ -118,6 +118,10 @@ class LoginActivity : BaseActivity() {
                     dialog?.show()
                     countryCode = tvCountryCode.selectedCountryCode.toString()
                     phoneNumber = etPhoneNumber.text.toString()
+
+                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, tvCountryCode.selectedCountryCode.toString())
+                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, etPhoneNumber.text.toString())
+
                     loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
 
                 } else {
@@ -166,11 +170,12 @@ class LoginActivity : BaseActivity() {
                         // Sign in success, update UI with the signed-in user's information
                         model!!.addUser(user)
                         btnNext.isEnabled = true
+                        FastSave.getInstance().saveString(IS_MOBILE_VERIFIED,"true")
                     } else {
                         btnNext.isEnabled = true
                         // Sign in failed, display a message and update the UI
                         Log.w("Unable to login", "signInWithCredential:failure", task.exception)
-                        Toast.makeText(this@LoginActivity, "Failed", Toast.LENGTH_LONG).show()
+                        Toast.makeText(this@LoginActivity, getString(R.string.unable_to_login), Toast.LENGTH_LONG).show()
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
@@ -211,6 +216,8 @@ class LoginActivity : BaseActivity() {
                     verificationId: String?,
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
+                if (verificationId !=null)
+                FastSave.getInstance().saveString(USER_VERIFICATION_ID,verificationId)
                 btnNext.isEnabled = true
                 dialog?.dismiss()
                 // Save verification ID and resending token so we can use them later

@@ -9,19 +9,24 @@
         android:id="@+id/homeFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment"
         android:label="fragment_home"
-        tools:layout="@layout/fragment_home" >
+        tools:layout="@layout/fragment_home">
 
     </fragment>
     <fragment
         android:id="@+id/faqFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment"
         android:label="@string/questions_and_answers"
-        tools:layout="@layout/fragment_faq" />
+        tools:layout="@layout/fragment_faq">
+
+
+    </fragment>
+
+
     <fragment
         android:id="@+id/newOrderFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.neworder.NewOrderFragment"
         android:label="fragment_new_order"
-        tools:layout="@layout/fragment_new_order" >
+        tools:layout="@layout/fragment_new_order">
 
     </fragment>
 
@@ -29,7 +34,7 @@
         android:id="@+id/orderProcessFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment"
         android:label="@string/app_name"
-        tools:layout="@layout/fragment_order_process" >
+        tools:layout="@layout/fragment_order_process">
         <action
             android:id="@+id/action_orderProcessFragment_to_chatFragment"
             app:destination="@id/chatFragment" />
@@ -63,10 +68,16 @@
         android:id="@+id/settingsFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment"
         android:label="@string/settings"
-        tools:layout="@layout/fragment_settings" >
+        tools:layout="@layout/fragment_settings">
         <action
             android:id="@+id/action_settingsFragment_to_faqFragment"
-            app:destination="@id/faqFragment" />
+            app:destination="@id/faqFragment"
+            app:enterAnim="@anim/anim_slide_in_from_right"
+            app:exitAnim="@anim/anim_slide_out_from_right"
+            app:popEnterAnim="@anim/anim_slide_in_from_left"
+            app:popExitAnim="@anim/anim_slide_out_from_left"
+            />
+
         <action
             android:id="@+id/action_settingsFragment_to_contactUsFragment"
             app:destination="@id/contactUsFragment" />

@@ -139,6 +139,7 @@ class SettingsFragment : Fragment() {
             doLogout(isLoggedOut!!)
         })
 
+
     }
 
     override fun onResume() {

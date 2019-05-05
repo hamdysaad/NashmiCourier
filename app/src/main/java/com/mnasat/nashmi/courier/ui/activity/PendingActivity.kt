@@ -25,6 +25,5 @@ class PendingActivity : AppCompatActivity() {
             }
         }
 
-
     }
 }

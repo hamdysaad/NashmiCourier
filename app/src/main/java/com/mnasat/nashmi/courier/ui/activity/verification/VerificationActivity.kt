@@ -68,10 +68,22 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         phoneNumber = intent.getStringExtra(PHONE_NUMBER)
         storedVerificationId = intent.getStringExtra(FIREBASE_VERIFICATION_ID)
 
-        tvPhoneNumber.text = countryCode + "" + phoneNumber
 
         user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-        user.phoneNumber = phoneNumber!!
+
+        if (phoneNumber !=null && countryCode !=null) {
+            tvPhoneNumber.text = countryCode + "" + phoneNumber
+            user.phoneNumber = phoneNumber!!
+
+
+        }else{
+            countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE,"")
+            phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER,"")
+            storedVerificationId = FastSave.getInstance().getString(USER_VERIFICATION_ID,"")
+
+            tvPhoneNumber.text = countryCode + "" + phoneNumber
+            user.phoneNumber = phoneNumber!!
+        }
 
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
         model!!.addUser(user)
@@ -85,7 +97,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             if (it == "Failure") {
                 Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
             }
-
         })
 
         //observe token
@@ -216,6 +227,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 .addOnCompleteListener(fragmentActivity) { task ->
                     btnVerify.isEnabled = true
                     if (task.isSuccessful) {
+                        FastSave.getInstance().saveString(IS_MOBILE_VERIFIED,"true")
                         // Sign in success, update UI with the signed-in user's information
                         Log.d(TAG, "signInWithCredential:success")
                         model!!.observableLoginResponse.observe(this, Observer {

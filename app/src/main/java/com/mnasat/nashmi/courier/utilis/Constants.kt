@@ -38,6 +38,8 @@ const val REQUEST = 112
 const val USER_ACCESS_TOKEN = "user_access_token"
 const val IS_TOKEN_REFRESHED = "is_token_refreshed"
 const val FIREBASE_TOKEN = "firebase_token"
+const val IS_MOBILE_VERIFIED = "is_mobile_verified"
+const val USER_VERIFICATION_ID = "user_verification_id"
 const val USER_CURRENT_LAT = "user_current_lat"
 
 const val USER_CURRENT_LONG = "user_current_long"

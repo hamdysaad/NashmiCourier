@@ -24,6 +24,7 @@ import com.mnasat.nashmi.courier.R;
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity;
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity;
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity;
+import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity;
 import com.mnasat.nashmi.courier.utilis.ConstantsKt;
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils;
 import com.mnasat.nashmi.courier.utilis.UIUtilsKt;
@@ -35,6 +36,8 @@ import com.google.firebase.perf.metrics.Trace;
 import org.json.JSONObject;
 import org.jsoup.Jsoup;
 import java.io.IOException;
+
+import static com.mnasat.nashmi.courier.utilis.ConstantsKt.IS_MOBILE_VERIFIED;
 import static com.mnasat.nashmi.courier.utilis.ConstantsKt.USER_ACCESS_TOKEN;
 import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showErrorToast;
 import static com.mnasat.nashmi.courier.utilis.UIUtilsKt.restartApp;
@@ -103,25 +106,34 @@ public class SplashActivity extends BaseActivity {
                     String userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "");
 
                     if (userAccessToken.length() > 0) {
-                        isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
 
-                        if (!isCompleted) {
+                        if (!FastSave.getInstance().getString(IS_MOBILE_VERIFIED, "").equals("true")){
                             new Handler().postDelayed(() -> {
-                                startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
+                                startActivity(new Intent(SplashActivity.this, VerificationActivity.class));
                                 finish();
                             }, 3000);
-                        } else if (isActivated && !isSuspended) {
-                            launchActivity();
-                        } else if (!isActivated) {
-                            startActivity(new Intent(SplashActivity.this, PendingActivity.class));
-                            finish();
-                        } else if (isSuspended) {
-                            new Handler().postDelayed(() -> {
-                                startActivity(new Intent(SplashActivity.this, PendingActivity.class)
-                                        .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
-                                finish();
-                            }, 3000);
+                        }else {
 
+                            isCompleted = FastSave.getInstance().getBoolean(ConstantsKt.IS_PROFILE_COMPLETED, false);
+
+                            if (!isCompleted) {
+                                new Handler().postDelayed(() -> {
+                                    startActivity(new Intent(SplashActivity.this, CompleteProfileActivity.class));
+                                    finish();
+                                }, 3000);
+                            } else if (isActivated && !isSuspended) {
+                                launchActivity();
+                            } else if (!isActivated) {
+                                startActivity(new Intent(SplashActivity.this, PendingActivity.class));
+                                finish();
+                            } else if (isSuspended) {
+                                new Handler().postDelayed(() -> {
+                                    startActivity(new Intent(SplashActivity.this, PendingActivity.class)
+                                            .putExtra(ConstantsKt.getIS_SUSPENDED(), "1"));
+                                    finish();
+                                }, 3000);
+
+                            }
                         }
                     } else {
                         new Handler().postDelayed(() ->
