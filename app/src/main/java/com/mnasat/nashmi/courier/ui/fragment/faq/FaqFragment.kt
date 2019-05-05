@@ -33,10 +33,11 @@ class FaqFragment : Fragment() {
 
         val model = ViewModelProviders.of(this).get(FaqViewModel::class.java)
         rv_faq.layoutManager = LinearLayoutManager(activity)
-
+        rv_faq.visibility = View.GONE
         model.faqData(activity)
         model.data.observe(this, Observer<List<Response>> {
 
+            faqProgressbar.visibility = View.GONE
             val dummy = ArrayList<Response>()
             for (i in 0 until it!!.size){
                 val question : Question = it[i].question
@@ -48,7 +49,7 @@ class FaqFragment : Fragment() {
 
             adapter = FaqExpandableAdapter(this.context,dummy)
             rv_faq.adapter = adapter
-
+            rv_faq.visibility = View.VISIBLE
         })
     }
 

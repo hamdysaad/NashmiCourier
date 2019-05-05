@@ -23,6 +23,10 @@ import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import rx.Subscription
 import java.util.*
+import com.firebase.ui.auth.AuthUI.getApplicationContext
+import android.view.animation.AnimationUtils.loadAnimation
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
 
 
 class SettingsFragment : Fragment() {
@@ -72,7 +76,7 @@ class SettingsFragment : Fragment() {
         } else {
             tvAppLangText.text = getString(R.string.arabic)
         }
-        subscription = RxView.clicks(tvTermsAndConditions).subscribe {
+        RxView.clicks(tvTermsAndConditions).subscribe {
             //            openWebViewActivity(TERMS_AND_CONDITIONS_URL, activity!!.getString(R.string.terms_and_conditions), activity!!)
 
             if (NetworkingUtils.isNetworkConnected) {
@@ -85,7 +89,7 @@ class SettingsFragment : Fragment() {
         }
 
 
-        subscription = RxView.clicks(tvPrivacyPolicy).subscribe {
+         RxView.clicks(tvPrivacyPolicy).subscribe {
             if (NetworkingUtils.isNetworkConnected) {
                 openWebViewActivity(remoteConfig.getString("DRIVER_PRIVACY_URL"), activity!!.getString(R.string.privacy_policy), activity!!)
                 remoteConfig.fetch(cacheExpiration!!)
@@ -96,14 +100,14 @@ class SettingsFragment : Fragment() {
 
         }
 
-        subscription = RxView.clicks(aboutUsContainer).subscribe {
+         RxView.clicks(aboutUsContainer).subscribe {
             openWebViewActivity(remoteConfig.getString("ABOUT"), activity!!.getString(R.string.about_us), activity!!)
             remoteConfig.fetch(cacheExpiration!!)
             remoteConfig.activateFetched()
         }
 
 
-        subscription = RxView.clicks(appLangContainer).subscribe {
+         RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
                     openChangeLangDialog(activity!!, activity!!.baseContext, this)
@@ -113,7 +117,7 @@ class SettingsFragment : Fragment() {
             }
         }
 
-        subscription = RxView.clicks(questionsAndAnswersContainer).subscribe {
+         RxView.clicks(questionsAndAnswersContainer).subscribe {
             if (activity != null) {
                 Navigation.findNavController(rootView).navigate(R.id.action_settingsFragment_to_faqFragment)
 
@@ -121,14 +125,14 @@ class SettingsFragment : Fragment() {
         }
 
 
-        subscription = RxView.clicks(contactUsContainer).subscribe {
+        RxView.clicks(contactUsContainer).subscribe {
             if (activity != null) {
                 Freshchat.showConversations(activity!!)
             }
         }
 
 
-        subscription = RxView.clicks(logoutContainer).subscribe {
+        RxView.clicks(logoutContainer).subscribe {
             if (NetworkingUtils.isNetworkConnected)
                 model.logout()
             else
@@ -139,7 +143,7 @@ class SettingsFragment : Fragment() {
             doLogout(isLoggedOut!!)
         })
 
-
+        runFadeAnimation()
     }
 
     override fun onResume() {
@@ -165,10 +169,21 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        subscription.unsubscribe()
-    }
 
+
+
+    fun runFadeAnimation(){
+        if (isAdded) {
+            val aniFade = AnimationUtils.loadAnimation(activity, R.anim.fade_in)
+            tvTermsAndConditions.startAnimation(aniFade)
+            contactUsContainer.startAnimation(aniFade)
+            questionsAndAnswersContainer.startAnimation(aniFade)
+            tvPrivacyPolicy.startAnimation(aniFade)
+            tvShareApp.startAnimation(aniFade)
+            aboutUsContainer.startAnimation(aniFade)
+            appLangContainer.startAnimation(aniFade)
+            logoutContainer.startAnimation(aniFade)
+        }
+    }
 
 }

@@ -13,6 +13,7 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
 import androidx.navigation.NavController
+import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
@@ -33,12 +34,13 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         var isFcmSent = false
     }
 
+    lateinit var navOptions: NavOptions
     var navController: NavController? = null
     lateinit var toolbar: Toolbar
     lateinit var drawerLayout: DrawerLayout
     lateinit var navigationView: NavigationView
     private lateinit var model: MainActivityViewModel
-   var cl_custom_header_main: ConstraintLayout ? = null
+    var cl_custom_header_main: ConstraintLayout? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,15 +48,23 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         setContentView(R.layout.activity_main)
 
         drawer_layout.layoutDirection = setAppViewDirection()
-        when(getAppLanguage()) {
-            "en-US" ->  ib_menu_main_fragment.rotationY = -180f
-            "ar-EG" ->  ib_menu_main_fragment.rotationY =  180f
+        when (getAppLanguage()) {
+            "en-US" -> ib_menu_main_fragment.rotationY = -180f
+            "ar-EG" -> ib_menu_main_fragment.rotationY = 180f
         }
 
         cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
 
         setupNavigation()
         customizeSideMenu()
+
+
+        navOptions= NavOptions.Builder()
+                .setEnterAnim(R.anim.anim_slide_in_from_right)
+                .setExitAnim(R.anim.anim_slide_out_from_right)
+                .setPopEnterAnim(R.anim.anim_slide_in_from_left)
+                .setPopExitAnim(R.anim.anim_slide_out_from_left)
+                .build()
 
 
         val intent = intent
@@ -82,24 +92,22 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         }
     }
 
-    fun removeMarginBetweenToolbarAndFrag(){
+    fun removeMarginBetweenToolbarAndFrag() {
         emptyView.visibility = View.GONE
     }
 
-    fun setMarginBetweenToolbarAndFrag(){
+    fun setMarginBetweenToolbarAndFrag() {
         emptyView.visibility = View.VISIBLE
     }
 
     fun hideToolbarButtons() {
-       /* supportActionBar?.setDisplayHomeAsUpEnabled(false)
-        supportActionBar?.setDisplayShowHomeEnabled(false)*/
+
         ib_menu_main_fragment.visibility = View.GONE
         ib_notification_main.visibility = View.GONE
     }
 
     fun showToolbarButtonsButton() {
-        /*supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)*/
+
         ib_menu_main_fragment.visibility = View.VISIBLE
         ib_notification_main.visibility = View.VISIBLE
     }
@@ -180,7 +188,7 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 navController!!.navigate(R.id.myWalletFragment)
             }
             R.id.nav_settings -> {
-                navController!!.navigate(R.id.settingsFragment)
+                navController!!.navigate(R.id.settingsFragment,null,navOptions)
             }
 
 
