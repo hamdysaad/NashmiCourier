@@ -160,6 +160,7 @@
 
     <string name="logout">Logout</string>
     <string name="failed_to_logout">failed to log out</string>
+    <string name="unable_to_login">غير قادر على تسجيل الدخول</string>
     <string name="select_image">Choose photo</string>
     <string name="waiting_for_activation">في انتظار تفعيل الحساب</string>
     <string name="please_enable_gps">Please enable GPS</string>

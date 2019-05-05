@@ -55,7 +55,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     internal var cTimer: CountDownTimer? = null
 
 
-   lateinit var rootView : View
+    lateinit var rootView: View
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.verification_layout)
@@ -126,26 +126,27 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.btnVerify -> {
-                if (!isInternetConnected(this)) {
-                    showErrorToast(this,getString(R.string.no_internet_connection))
-                    return
-                }else {
-                    if (checkValidation()) {
-                        hideKeyboardFromFragment(this@VerificationActivity, rootView)
-                        code = etFirstNumberFromLeft.text.toString() +
-                                etSecondNumberFromLeft.text.toString() +
-                                etThirdNumberFromLeft.text.toString() +
-                                etForthNumberFromLeft.text.toString() +
-                                etFifthNumberFromLeft.text.toString() +
-                                etSixthNumberFromLeft.text.toString()
 
-                        val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
-
-                        signInWithPhoneAuthCredential(credential, this, auth)
-                    } else {
-                        Toast.makeText(this, getString(R.string.verification_code_is_not_correct), Toast.LENGTH_SHORT).show()
+                if (checkValidation()) {
+                    if (!isInternetConnected(this)) {
+                        showErrorToast(this, getString(R.string.no_internet_connection))
+                        return
                     }
+                    hideKeyboardFromFragment(this@VerificationActivity, rootView)
+                    code = etFirstNumberFromLeft.text.toString() +
+                            etSecondNumberFromLeft.text.toString() +
+                            etThirdNumberFromLeft.text.toString() +
+                            etForthNumberFromLeft.text.toString() +
+                            etFifthNumberFromLeft.text.toString() +
+                            etSixthNumberFromLeft.text.toString()
+
+                    val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+
+                    signInWithPhoneAuthCredential(credential, this, auth)
+                } else {
+                    Toast.makeText(this, getString(R.string.verification_code_is_not_correct), Toast.LENGTH_SHORT).show()
                 }
+
 
             }
             R.id.btnEdit -> {
@@ -208,8 +209,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                         model!!.observableLoginResponse.observe(this, Observer {
                             user.token = it!!.response.access_token
                             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
-                            if (it.response.isComplete){
-                                FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)
+                            if (it.response.isComplete) {
+                                FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
                             }
                             if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
                                 val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
@@ -223,13 +224,13 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                     FastSave.getInstance().saveString(USER_EMAIL, it.email)
                                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
                                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
-                                    FastSave.getInstance().saveString(NATIONAL_ID_IMAGE,it.nationalIdImageUrl)
+                                    FastSave.getInstance().saveString(NATIONAL_ID_IMAGE, it.nationalIdImageUrl)
                                     startCertainActivity(MainActivity::class.java)
                                 })
 
                             } else if (it.response.isComplete && !it.response.isActivated) {
                                 startCertainActivity(PendingActivity::class.java)
-                            }else if (it.response.isComplete && it.response.isSuspended) {
+                            } else if (it.response.isComplete && it.response.isSuspended) {
                                 startCertainActivity(PendingActivity::class.java)
                             } else {
                                 startCertainActivity(CompleteProfileActivity::class.java)
@@ -239,7 +240,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     } else {
                         // Sign in failed, display a message and update the UI
                         Log.w("Unable to login", "signInWithCredential:failure", task.exception)
-                        Toast.makeText(fragmentActivity, "Failed", Toast.LENGTH_LONG).show()
+                        Toast.makeText(fragmentActivity, getString(R.string.unable_to_login), Toast.LENGTH_LONG).show()
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
@@ -249,8 +250,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 }
     }
 
-    fun startCertainActivity(cls :Class<*> ){
-        val intent = Intent(this,cls)
+    fun startCertainActivity(cls: Class<*>) {
+        val intent = Intent(this, cls)
         intent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
         intent.putExtra(IS_SUSPENDED, "1")
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
@@ -318,6 +319,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 if (firstEditText.text.isNotEmpty()) {
                     secondEditText.requestFocus()
+                    checkValidation()
                 }
             }
 
@@ -334,7 +336,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 if (firstEditText.text.isNotEmpty()) {
-//                    hideKeyboardFromActivity(this@VerificationActivity)
                     btnVerify.performClick()
                 }
             }

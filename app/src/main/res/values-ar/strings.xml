@@ -160,6 +160,7 @@
     <string name="please_select_region">Please select region first</string>
     <string name="too_many_requests">لقد حظرنا جميع الطلبات من هذا الجهاز بسبب نشاط غير عادي. حاول مرة أخرى في وقت لاحق.</string>
     <string name="retry">اعادة المحاولة</string>
+    <string name="unable_to_login"></string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
