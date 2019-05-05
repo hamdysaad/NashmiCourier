@@ -229,6 +229,7 @@ class LoginActivity : BaseActivity() {
                 intent.putExtra(PHONE_NUMBER,etPhoneNumber.text.toString())
                 intent.putExtra(FIREBASE_VERIFICATION_ID,verificationId)
                 startActivity(intent)
+
             }
         }
     }

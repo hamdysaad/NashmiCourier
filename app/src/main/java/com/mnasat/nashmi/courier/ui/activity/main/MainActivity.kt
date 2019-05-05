@@ -35,6 +35,7 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     }
 
     lateinit var navOptions: NavOptions
+    lateinit var navOptionsFlip: NavOptions
     var navController: NavController? = null
     lateinit var toolbar: Toolbar
     lateinit var drawerLayout: DrawerLayout
@@ -67,6 +68,14 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 .build()
 
 
+        navOptionsFlip= NavOptions.Builder()
+                .setEnterAnim(R.animator.card_flip_right_in)
+                .setExitAnim(R.animator.card_flip_right_out)
+                .setPopEnterAnim(R.animator.card_flip_left_in)
+                .setPopExitAnim(R.animator.card_flip_left_out)
+                .build()
+
+
         val intent = intent
         if (intent != null) {
 
@@ -74,7 +83,6 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
 
                 val args = Bundle()
-//              args.putString(NOTIFICATION_INTENT, notificationClick)
                 args.putString(NOTIFICATION_DATA, notificationData)
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
             } else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
