@@ -199,6 +199,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         })
 
 
+
         btnAccept.setOnClickListener {
             CustomLocationTestService.instance?.setActivity(activity as MainActivity)
             sendDriverLocationModel.orderId = orderId
@@ -280,6 +281,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         setMapStyle(map!!,activity!!,TAG)
         setUpMap()
 
+        Handler().postDelayed({
+            if (isAdded){
+                (activity as MainActivity).hideMaskImage()
+            }
+        }, 3000)
+
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
@@ -297,7 +304,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (map != null) {
                 Handler().postDelayed({
                     getDirections(pickupItemLocation!!, dropOffItemLocation!!)
-
                 }, 3000)
 
             } else {

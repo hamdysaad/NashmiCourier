@@ -11,6 +11,7 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.location.Location
 import android.os.Bundle
+import android.os.Handler
 import android.support.v4.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
@@ -387,6 +388,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
+        Handler().postDelayed({
+            if (isAdded){
+                (activity as MainActivity).hideMaskImage()
+            }
+        }, 3000)
 
 
         /*Handler().postDelayed({

@@ -108,6 +108,13 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         ib_notification_main.visibility = View.VISIBLE
     }
 
+    fun showMaskImage(){
+        ivMask.visibility = View.VISIBLE
+    }
+    fun hideMaskImage(){
+        ivMask.visibility = View.GONE
+    }
+
     private fun customizeSideMenu() {
         //display profile picture
         val navigationView = findViewById<View>(R.id.nav_view) as NavigationView
