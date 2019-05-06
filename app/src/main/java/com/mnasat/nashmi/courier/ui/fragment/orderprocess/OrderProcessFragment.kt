@@ -2,12 +2,14 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 
 import android.Manifest
+import android.animation.ValueAnimator
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.location.Location
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.util.Log
@@ -24,6 +26,7 @@ import kotlinx.android.synthetic.main.fragment_order_process.view.*
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.view.KeyEvent
+import android.view.animation.LinearInterpolator
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
@@ -510,5 +513,53 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
     }
 
+
+
+
+    /**
+ * Method to animate marker to destination location
+ * @param destination destination location (must contain bearing attribute, to ensure
+ *                    marker rotation will work correctly)
+ * @param marker marker to be animated
+ */
+    fun animateMarker(destination: Location, marker: Marker?) {
+        if (marker != null) {
+            val startPosition = marker.position
+            val endPosition = LatLng(destination.latitude, destination.longitude)
+
+            val startRotation = marker.rotation
+
+            val latLngInterpolator = LatLngInterpolator.LinearFixed()
+            val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
+            valueAnimator.duration = 1000 // duration 1 second
+            valueAnimator.interpolator = LinearInterpolator()
+            valueAnimator.addUpdateListener { animation ->
+                try {
+                    val v = animation.animatedFraction
+                    val newPosition = latLngInterpolator.interpolate(v, startPosition, endPosition)
+                    marker.position = newPosition
+                    marker.rotation = computeRotation(v, startRotation, destination.getBearing())
+                } catch (ex: Exception) {
+                    // I don't care atm..
+                }
+            }
+
+            valueAnimator.start()
+        }
+    }
+
+    private fun computeRotation(fraction: Float, start: Float, end: Float): Float {
+        val normalizeEnd = end - start // rotate start to 0
+        val normalizedEndAbs = (normalizeEnd + 360) % 360
+        val direction = (if (normalizedEndAbs > 180) -1 else 1).toFloat() // -1 = anticlockwise, 1 = clockwise
+        val rotation: Float
+        if (direction > 0) {
+            rotation = normalizedEndAbs
+        } else {
+            rotation = normalizedEndAbs - 360
+        }
+        val result = fraction * rotation + start
+        return (result + 360) % 360
+    }
 
 }
