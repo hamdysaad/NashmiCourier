@@ -150,8 +150,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         oldLocationLong = easyWayLocation.longitude
 
     }
-
-    private var TAG: String = "OrderProcessFragment"
+    private val TAG = OrderProcessFragment::class.java.simpleName
     private lateinit var map: GoogleMap
     private lateinit var model: OrderProcessViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
@@ -171,8 +170,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     var clientPhoneNumber: String? = null
     var updateOrderStatusModel = UpdateOrderStatusModel()
 
-    var pickupLocation: JSONObject? = null
-    var dropOffLocation: JSONObject? = null
+
 
 
     var pickupItemLocation: LatLng? = null
@@ -189,6 +187,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     var userData: Response? = null
     var args: Bundle? = null
     lateinit var rootView: View
+
+
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -369,6 +369,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
+        setMapStyle(map,activity!!,TAG)
 
         //add marker
         val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)

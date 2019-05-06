@@ -6,6 +6,7 @@ import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.*
 import android.content.pm.PackageManager
+import android.content.res.Resources
 import android.location.Address
 import android.location.Geocoder
 import android.location.Location
@@ -59,6 +60,7 @@ import java.io.IOException
 class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
 
 
+    private val TAG = PickupLocationFragment::class.java.simpleName
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
     private var map: GoogleMap? = null
@@ -225,10 +227,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (NetworkingUtils.isNetworkConnected) {
             customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
             val b = Bundle()
-            if (lastLocation !=null) {
+            if (lastLocation != null) {
                 b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
                 b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-            }else{
+            } else {
                 b.putDouble(USER_CURRENT_LAT, lastKnownLatLng!!.latitude)
                 b.putDouble(USER_CURRENT_LONG, lastKnownLatLng!!.longitude)
             }
@@ -275,7 +277,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         map = googleMap
         //enable zoom
         map?.setOnMarkerClickListener(this)
-
+        setMapStyle(map!!,activity!!,TAG)
         setUpMap()
 
         if (mGeoApiContext == null) {
@@ -383,7 +385,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 
         Handler().postDelayed({
-//            ivMask.visibility = View.GONE
+            //            ivMask.visibility = View.GONE
             detectLocation()
         }, 3000)
     }
