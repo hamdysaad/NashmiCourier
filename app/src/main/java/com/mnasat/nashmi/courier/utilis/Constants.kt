@@ -59,6 +59,7 @@ const val USER_COUNTRY_CODE = "phone_country_code"
  var USER_PHONE_NUMBER = "user_phone_number"
  var NATIONAL_ID_IMAGE = "user_phone_number"
 const val REFRESH_TOKEN = "refresh_token"
+const val LANGUAGE_CHANGED = "language_changed"
 
 
 var APP_LANGUAGE: String = "app_lang"

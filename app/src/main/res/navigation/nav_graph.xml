@@ -45,11 +45,7 @@
         android:label="@string/app_name"
         tools:layout="@layout/fragment_pickup_location"
         >
-        <!--<action  app:enterAnim="@animator/card_flip_right_in"
-            app:exitAnim="@animator/card_flip_right_out"
-            app:popEnterAnim="@animator/card_flip_left_in"
-            app:popExitAnim="@animator/card_flip_left_out"
-            />-->
+
     </fragment>
     <fragment
         android:id="@+id/personalProfileFragment"

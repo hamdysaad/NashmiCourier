@@ -202,13 +202,10 @@ fun openChangeLangDialog(activity: Activity, context: Context, fragment: Fragmen
 
     if (getAppLanguage() == "en-US") {
         textColor(tvEnglish!!, tvArabic!!, activity, R.color.yellow_orange, R.color.trolleygrey)
-        /*tvEnglish?.setTextColor(ContextCompat.getColor(activity,R.color.yellow_orange))
-        tvArabic?.setTextColor(ContextCompat.getColor(activity,R.color.trolleygrey))*/
+
     } else {
         textColor(tvArabic!!, tvEnglish!!, activity, R.color.yellow_orange, R.color.trolleygrey)
 
-        /*  tvEnglish?.setTextColor(ContextCompat.getColor(activity,R.color.trolleygrey))
-          tvArabic?.setTextColor(ContextCompat.getColor(activity,R.color.yellow_orange))*/
     }
     //actions
     englishView!!.setOnClickListener {
@@ -265,6 +262,7 @@ fun restartApp(activity: Activity) {
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
     activity.finish()
     activity.startActivity(restartApp)
+    activity.overridePendingTransition(0,0)
 }
 
 fun restartApp(activity: Application) {

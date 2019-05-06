@@ -58,6 +58,11 @@ class LoginActivity : BaseActivity() {
             changeLanguage()
         }
 
+       /* if (intent != null) {
+            if (intent.getStringExtra(LANGUAGE_CHANGED)!=null && intent.getStringExtra(LANGUAGE_CHANGED) == "true"){
+                flipRootView(rootView,applicationContext,400)
+            }
+        }*/
        initFireBaseCallBack()
         model = ViewModelProviders.of(this@LoginActivity).get(LoginViewModel::class.java)
 
@@ -131,8 +136,6 @@ class LoginActivity : BaseActivity() {
             }
 
         }
-
-
         //set policy and terms text
         customTextView(tv_terms_policy, this)
 
@@ -144,8 +147,10 @@ class LoginActivity : BaseActivity() {
         } else {
             LocaleUtils.setLocale(this@LoginActivity, LocaleUtils.ENGLISH_LANG_CODE)
         }
-        val refresh = Intent(this@LoginActivity, SplashActivity::class.java)
+        val refresh = Intent(this@LoginActivity, LoginActivity::class.java)
+        refresh.putExtra(LANGUAGE_CHANGED,"true")
         startActivity(refresh)
+        overridePendingTransition(0,0)
         this@LoginActivity.finish()
     }
 
