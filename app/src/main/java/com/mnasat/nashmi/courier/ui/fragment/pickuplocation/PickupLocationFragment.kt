@@ -279,16 +279,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
-        //enable zoom
+        map?.uiSettings?.isCompassEnabled = false
         map?.setOnMarkerClickListener(this)
         setMapStyle(map!!, activity!!, TAG)
         setUpMap()
 
-        /* Handler().postDelayed({
-             if (isAdded){
-               ivMask.visibility = View.GONE
-             }
-         }, 1500)*/
 
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
