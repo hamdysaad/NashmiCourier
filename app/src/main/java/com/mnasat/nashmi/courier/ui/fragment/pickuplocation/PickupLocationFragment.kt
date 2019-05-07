@@ -284,7 +284,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         setMapStyle(map!!, activity!!, TAG)
         setUpMap()
 
-
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
@@ -294,9 +293,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             driver_new_order_footer.visibility = View.VISIBLE
             driverOnOrOffContainer.visibility = View.GONE
             btn_detect_location.visibility = View.GONE
-
             response = Parser.getClientDataFromJson(jsonString!!)
-
             setUIData()
 
             if (map != null) {
@@ -307,10 +304,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             } else {
                 isMapInitialized = false
             }
-
         }
-
-
     }
 
     private fun setUIData() {
@@ -390,6 +384,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         Handler().postDelayed({
             ivMask.visibility = View.GONE
+        },1500)
+        Handler().postDelayed({
             detectLocation()
         }, 3000)
     }

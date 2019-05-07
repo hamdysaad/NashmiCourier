@@ -7,29 +7,57 @@ import android.os.Handler
 import android.support.annotation.IdRes
 import android.support.constraint.ConstraintLayout
 import android.support.design.widget.NavigationView
-import android.support.v4.content.ContextCompat
 import android.support.v4.view.GravityCompat
 import android.support.v4.widget.DrawerLayout
+import android.support.v7.app.ActionBarDrawerToggle
+import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.Toolbar
-import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
-import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
+import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
+
+import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
+import java.util.ArrayList
 
 
-class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
+class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
+
+    override fun menuItemClicked(position: Int) {
+        when (position) {
+            0 -> {
+                setFragmentDestination(R.id.personalProfileFragment, null)
+            }
+            1 -> {
+
+
+            }
+            2 -> {
+                setFragmentDestination(R.id.helpFragment, null)
+            }
+            3 -> {
+                setFragmentDestination(R.id.callUsFragment, null)
+            }
+            4 -> {
+                setFragmentDestination(R.id.myWalletFragment, null)
+            }
+            5 -> {
+                setFragmentDestination(R.id.settingsFragment, null)
+            }
+            //  menuRv.getAdapter().notifyDataSetChanged();
+            //setSelectedMenuItem(position);
+        }
+        drawer_layout.closeDrawer(GravityCompat.START)
+    }
+
 
     companion object {
         var isUpdateLocationOn = false
@@ -43,13 +71,14 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     lateinit var navigationView: NavigationView
     private lateinit var model: MainActivityViewModel
     var cl_custom_header_main: ConstraintLayout? = null
-
+    internal var menuList = ArrayList<MenuModel>()
+    lateinit var mDrawerToggle: ActionBarDrawerToggle
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
         drawer_layout.layoutDirection = setAppViewDirection()
+
         when (getAppLanguage()) {
             "en-US" -> ib_menu_main_fragment.rotationY = -180f
             "ar-EG" -> ib_menu_main_fragment.rotationY = 180f
@@ -60,13 +89,30 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         setupNavigation()
         customizeSideMenu()
 
+        mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
+            override fun onDrawerClosed(view: View) {
+            }
+
+            override fun onDrawerOpened(drawerView: View) {
+
+            }
+
+           override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+                super.onDrawerSlide(drawerView, slideOffset)
+               mainView.translationX = slideOffset * drawerView.width
+                drawerLayout.bringChildToFront(drawerView)
+                drawerLayout.requestLayout()
+            }
+        }
+        drawerLayout.addDrawerListener (mDrawerToggle)
+
         navOptions = NavOptions.Builder()
                 .setEnterAnim(R.anim.anim_slide_in_from_right)
                 .setExitAnim(R.anim.anim_slide_out_from_right)
                 .setPopEnterAnim(R.anim.anim_slide_in_from_left)
                 .setPopExitAnim(R.anim.anim_slide_out_from_left)
                 .build()
-
+        prepareLoggedInMenuItems()
 
         val intent = intent
         if (intent != null) {
@@ -109,22 +155,27 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     }
 
 
+    private fun prepareLoggedInMenuItems() {
+        menuList.clear()
+        menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
+        menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
+        menuList.add(MenuModel(getString(R.string.menu_help), R.drawable.ic_menu_3, ""))
+        menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
+        menuList.add(MenuModel(getString(R.string.my_liver), R.drawable.ic_menu_5, ""))
+        menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
+        val layoutManager = LinearLayoutManager(this)
+        menuRv.layoutManager = layoutManager
+        menuRv.setHasFixedSize(true)
+        menuRv.adapter = SideMenuAdapter(menuList, R.layout.menu_list_item, this@MainActivity)
+    }
 
     private fun customizeSideMenu() {
-        //display profile picture
-        val navigationView = findViewById<View>(R.id.nav_view) as NavigationView
-        val headerView = navigationView.getHeaderView(0)
-        val ivProfilePicture: ImageView = headerView.findViewById(R.id.iv_profile_picture_menu)
+        val ivProfilePicture: ImageView = findViewById(R.id.iv_profile_picture_menu)
         val user = PrefsUtils.getUserInfo(context = baseContext)
         PrefsUtils.profilePicturePath.observe(this, Observer {
             setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
         })
         setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
-
-        //hide not needed items menu
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty()) {
-            navigationView.menu.findItem(R.id.nav_personal_profile).isVisible = false
-        }
     }
 
     private fun setupNavigation() {
@@ -132,7 +183,6 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         navigationView = findViewById(R.id.nav_view)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         NavigationUI.setupWithNavController(navigationView, navController!!)
-        navigationView.setNavigationItemSelectedListener(this)
     }
 
     override fun onBackPressed() {
@@ -152,45 +202,12 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         return NavigationUI.navigateUp(this.navController!!, drawerLayout)
     }
 
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        item.isChecked = true
-        // Handle navigation view item clicks here.
-        when (item.itemId) {
-            R.id.nav_personal_profile -> {
-                setFragmentDestination(R.id.personalProfileFragment,null)
-            }
-            R.id.nav_my_orders -> {
-                /*val args = Bundle()
-                val user = User()
-                user.phoneNumber = "01113587336"
-                user.fullName = "Shehab ElSarky"
-                user.rate = 2.5
-                args.putSerializable(ARG_COURIER, user)
-                navController!!.navigate(R.id.chatFragment, args)*/
-            }
 
-            R.id.nav_help -> {
-                setFragmentDestination(R.id.helpFragment,null)
-            }
-            R.id.nav_my_balance -> {
-                setFragmentDestination(R.id.callUsFragment,null)
-            }
-            R.id.nav_liver -> {
-                setFragmentDestination(R.id.myWalletFragment,null)
-            }
-            R.id.nav_settings -> {
-                setFragmentDestination(R.id.settingsFragment,null)
-            }
-        }
-
-        drawer_layout.closeDrawer(GravityCompat.START)
-        return true
-    }
-
-    private fun setFragmentDestination(@IdRes resId: Int, bundle : Bundle?) {
+    private fun setFragmentDestination(@IdRes resId: Int, bundle: Bundle?) {
         Handler().postDelayed({
             navController!!.navigate(resId, bundle, navOptions)
         }, 0)
     }
-
 }
+
+
