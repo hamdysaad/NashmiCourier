@@ -21,6 +21,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
@@ -107,6 +108,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     var jsonString: String? = null
     var orderId: String? = null
     var sendDriverLocationModel = SendDriverLocationModel()
+    lateinit var ivMask: ImageView
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -117,6 +119,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
         mapFragment.getMapAsync(this)
 
+        ivMask = rootView.findViewById(R.id.ivMask)
         createLocationRequest()
 
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
@@ -278,14 +281,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         map = googleMap
         //enable zoom
         map?.setOnMarkerClickListener(this)
-        setMapStyle(map!!,activity!!,TAG)
+        setMapStyle(map!!, activity!!, TAG)
         setUpMap()
 
-        Handler().postDelayed({
-            if (isAdded){
-                (activity as MainActivity).hideMaskImage()
-            }
-        }, 3000)
+        /* Handler().postDelayed({
+             if (isAdded){
+               ivMask.visibility = View.GONE
+             }
+         }, 1500)*/
 
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
@@ -391,7 +394,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 
         Handler().postDelayed({
-            //            ivMask.visibility = View.GONE
+            ivMask.visibility = View.GONE
             detectLocation()
         }, 3000)
     }
@@ -624,8 +627,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
                     .from(pickupLocation)
                     .to(dropOffLocation)
-                    .avoid(AvoidType.FERRIES)
-                    .avoid(AvoidType.HIGHWAYS)
                     .execute(object : DirectionCallback {
 
                         override fun onDirectionSuccess(direction: Direction, rawBody: String) {

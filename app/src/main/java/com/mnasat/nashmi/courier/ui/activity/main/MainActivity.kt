@@ -108,12 +108,7 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         ib_notification_main.visibility = View.VISIBLE
     }
 
-    fun showMaskImage(){
-        ivMask.visibility = View.VISIBLE
-    }
-    fun hideMaskImage(){
-        ivMask.visibility = View.GONE
-    }
+
 
     private fun customizeSideMenu() {
         //display profile picture
@@ -136,7 +131,6 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         drawerLayout = findViewById(R.id.drawer_layout)
         navigationView = findViewById(R.id.nav_view)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
-//        NavigationUI.setupActionBarWithNavController(this, navController!!, drawerLayout)
         NavigationUI.setupWithNavController(navigationView, navController!!)
         navigationView.setNavigationItemSelectedListener(this)
     }

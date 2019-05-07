@@ -28,6 +28,7 @@ import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.view.KeyEvent
 import android.view.animation.LinearInterpolator
+import android.widget.ImageView
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
@@ -188,6 +189,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     var userData: Response? = null
     var args: Bundle? = null
     lateinit var rootView: View
+    lateinit var ivMask : ImageView
 
 
 
@@ -196,6 +198,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         rootView = inflater.inflate(R.layout.fragment_order_process, null)
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
+        ivMask = rootView.findViewById(R.id.ivMask)
         (activity as MainActivity).hideToolbarButtons()
 
         jsonString = arguments?.getString(LOCATION)
@@ -390,9 +393,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
         Handler().postDelayed({
             if (isAdded){
-                (activity as MainActivity).hideMaskImage()
+                ivMask.visibility = View.GONE
             }
-        }, 3000)
+        }, 1500)
 
 
         /*Handler().postDelayed({
