@@ -52,9 +52,14 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
             5 -> {
                 setFragmentDestination(R.id.settingsFragment, null)
             }
-            //  menuRv.getAdapter().notifyDataSetChanged();
-            //setSelectedMenuItem(position);
+
         }
+        menuList[oldPosition].isSelected = false
+        menuRv.adapter?.notifyItemChanged(oldPosition)
+        menuList[position].isSelected = true
+        menuRv.adapter?.notifyItemChanged(position)
+        oldPosition = position
+
         drawer_layout.closeDrawer(GravityCompat.START)
     }
 
@@ -73,6 +78,7 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
     var cl_custom_header_main: ConstraintLayout? = null
     internal var menuList = ArrayList<MenuModel>()
     lateinit var mDrawerToggle: ActionBarDrawerToggle
+    private var oldPosition: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -166,7 +172,7 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         val layoutManager = LinearLayoutManager(this)
         menuRv.layoutManager = layoutManager
         menuRv.setHasFixedSize(true)
-        menuRv.adapter = SideMenuAdapter(menuList, R.layout.menu_list_item, this@MainActivity)
+        menuRv.adapter = SideMenuAdapter(this,menuList, R.layout.menu_list_item, this@MainActivity)
     }
 
     private fun customizeSideMenu() {

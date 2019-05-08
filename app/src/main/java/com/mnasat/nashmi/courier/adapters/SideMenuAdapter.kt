@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
+import android.graphics.Color
+import android.support.v4.content.ContextCompat
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
@@ -8,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
+import com.mnasat.nashmi.courier.R
 
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import kotlinx.android.synthetic.main.menu_list_item.view.*
@@ -15,7 +18,7 @@ import kotlinx.android.synthetic.main.menu_list_item.view.*
 import java.util.ArrayList
 
 
-class SideMenuAdapter(var mList: ArrayList<MenuModel>,var layout: Int, var itemCallback: MenuItemCallback) : RecyclerView.Adapter<SideMenuAdapter.SideMenuViewHolder>() {
+class SideMenuAdapter(var context: Context,var mList: ArrayList<MenuModel>,var layout: Int, var itemCallback: MenuItemCallback) : RecyclerView.Adapter<SideMenuAdapter.SideMenuViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SideMenuViewHolder {
         val layoutView = LayoutInflater.from(parent.context).inflate(layout, null)
@@ -23,6 +26,13 @@ class SideMenuAdapter(var mList: ArrayList<MenuModel>,var layout: Int, var itemC
     }
 
     override fun onBindViewHolder(holder: SideMenuViewHolder, position: Int) {
+        val item = mList[position]
+        if (item.isSelected) {
+            holder.itemLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.yellow_orange))
+        } else {
+            holder.itemLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
+        }
+
         holder.menuTitle.text = mList[position].itemName
         holder.txtMoney.text = mList[position].itemWallet
         holder.menuIcon.setImageResource(mList[position].itemIcon)

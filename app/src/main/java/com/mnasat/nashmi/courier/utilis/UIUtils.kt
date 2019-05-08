@@ -267,9 +267,9 @@ fun restartApp(activity: Activity) {
 
 fun restartApp(activity: Application) {
     val restartApp = Intent(activity, LoginActivity::class.java)
-    restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-    restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-    restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+    restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    restartApp.addFlags( Intent.FLAG_ACTIVITY_CLEAR_TOP)
+    restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
     FastSave.getInstance().clearSession()
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
         restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)

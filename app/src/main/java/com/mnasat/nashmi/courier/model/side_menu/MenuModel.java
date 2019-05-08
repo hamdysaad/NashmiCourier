@@ -7,6 +7,7 @@ public class MenuModel {
     private String itemName;
     private String itemWallet;
     private int itemIcon;
+    private boolean isSelected;
 
     public MenuModel(String itemName, int itemIcon, String itemWallet) {
         this.itemName = itemName;
@@ -15,6 +16,14 @@ public class MenuModel {
     }
 
     public MenuModel() {
+    }
+
+    public boolean isSelected() {
+        return isSelected;
+    }
+
+    public void setSelected(boolean selected) {
+        isSelected = selected;
     }
 
     public String getItemWallet() {

@@ -66,11 +66,20 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         this.event = event
         this.parameters = parameters
         try {
-            connection?.invoke(event, parameters)
+            if (!isSocketConnected) {
+                reconnect()
+            } else {
+                connection?.invoke(event, parameters)
+            }
             Log.d("CustomLocationService", "" + event)
 
         } catch (e: RuntimeException) {
+            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"").isNotEmpty())
             onError(e)
+            else{
+                stopSelf()
+                logOut()
+            }
         }
     }
 
@@ -100,15 +109,15 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         thread?.interrupt()
     }
 
-    var count = 0
+
     override fun onError(exception: Exception?) {
         Log.e("CustomLocationService", "Error")
+        isSocketConnected = false
         exception!!.printStackTrace()
-        if (thread != null)
-            thread!!.interrupt()
+        /*if (thread != null)
+            thread!!.interrupt()*/
 
-        count++
-        if (count < 2) {
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
             refreshToken()
 
             if (mainActivity != null) {
@@ -120,10 +129,12 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
-
                 }
             }
-        }
+        }/*else{
+            logOut()
+            stopSelf()
+        }*/
     }
 
     fun setActivity(parent: MainActivity) {
@@ -303,14 +314,19 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             Log.e("CustomLocationService", "errorType=$errorType")
             Log.e("CustomLocationService", "message=$message")
             if (errorType == UNAUTHORIZED) {
-                refreshToken()
-                try {
-                    Thread.sleep(500)
-                    reconnect()
-                } catch (e: Exception) {
-                    e.printStackTrace()
+                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"").isNotEmpty()) {
+                    refreshToken()
+                    try {
+                        Thread.sleep(500)
+                        reconnect()
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }else {
+                    stopSelf()
+                    logOut()
+                    return@HubEventListener
                 }
-
 //                 connection?.connect()
 
             }
