@@ -1,7 +1,5 @@
 package com.mnasat.nashmi.courier.adapters
-
 import android.content.Context
-import android.graphics.Color
 import android.support.v4.content.ContextCompat
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
@@ -28,7 +26,7 @@ class SideMenuAdapter(var context: Context,var mList: ArrayList<MenuModel>,var l
     override fun onBindViewHolder(holder: SideMenuViewHolder, position: Int) {
         val item = mList[position]
         if (item.isSelected) {
-            holder.itemLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.gainsboro))
+            holder.itemLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.platinum))
         } else {
             holder.itemLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
         }

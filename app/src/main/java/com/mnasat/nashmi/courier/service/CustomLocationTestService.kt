@@ -30,7 +30,6 @@ import com.mnasat.nashmi.courier.socket.SOCKET_URL
 
 
 class CustomLocationTestService : Service(), HubConnectionListener {
-
     private val myBinder = LocalBinder()
     var mainActivity: MainActivity? = null
     var connection: HubConnection? = null
@@ -56,11 +55,9 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         }
     }
 
-
     fun subscribe(event: String, eventListener: HubEventListener) {
         connection?.subscribeToEvent(event, eventListener)
     }
-
 
     fun sendMessage(event: String, parameters: Any) {
         this.event = event
@@ -72,7 +69,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                 connection?.invoke(event, parameters)
             }
             Log.d("CustomLocationService", "" + event)
-
         } catch (e: RuntimeException) {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
                 onError(e)
@@ -96,8 +92,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
     override fun onMessage(message: HubMessage?) {
-
-
     }
 
     override fun onDisconnected() {
@@ -106,7 +100,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         subscribeSocketError()
         thread?.interrupt()
     }
-
 
     override fun onError(exception: Exception?) {
         Log.e("CustomLocationService", "Error")
@@ -132,7 +125,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     fun setActivity(parent: MainActivity) {
         mainActivity = parent
     }
-
     inner class LocalBinder : Binder() {
         val service: CustomLocationTestService
             get() {
@@ -141,17 +133,14 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             }
     }
 
-
     override fun onBind(intent: Intent): IBinder {
         return myBinder
     }
 
     var firstLat: Double? = null
     var firstLong: Double? = null
-
     private lateinit var notificationManager: NotificationManagerCompat
     private var thread: Thread? = null
-
     var sendDriverLocationModel = SendDriverLocationModel()
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -167,7 +156,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             connection?.connect()
         }
         connection?.addListener(this)
-
         //listening to method inside socket
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
@@ -184,7 +172,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                 , false)
         notificationManager.notify(1, foregroundNotification)
         this.startForeground(1, foregroundNotification)
-
         return START_STICKY
     }
 
@@ -204,14 +191,12 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
-
                 } else {
                     stopSelf()
                     logOut()
                     return@HubEventListener
                 }
 //                 connection?.connect()
-
             }
         }
         subscribe(SOCKET_ERROR, eventListener)
@@ -221,7 +206,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         Log.e(SOCKET_TAG, "reconnect")
         isSocketConnected = false
         doConnectSocket()
-
     }
 
     private fun doConnectSocket() {
@@ -237,12 +221,10 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         }
     }
 
-
     private fun subscribeToReceivedOrder() {
         val receiveMessageListner = HubEventListener {
             val jsonData = it!!.arguments[0]
             val jsonObject: JsonObject? = jsonData.asJsonObject
-
             var mainActivityIntent = Intent(this, MainActivity::class.java)
             mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
 //            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
@@ -251,7 +233,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         }
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
-
 
     private fun subscribeToConnectionInfo() {
         val connectionListner = HubEventListener {
@@ -280,7 +261,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
     fun disConnectSocket() {
-
         if (connection != null/* && connection!!.isConnected*/) {
             connection!!.disconnect()
             Log.d("CustomLocationService", "OnDestroy : Connection is closed")
@@ -295,25 +275,19 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                     connection!!.disconnect()
                     Log.d("CustomLocationService", "OnDestroy : Connection is closed")
                 }
-
             } catch (e: Exception) {
                 e.printStackTrace()
                 Log.e("CustomLocationService", "connection is null")
             }
-
-
         }
         try {
             thread?.interrupt()
-
         } catch (ex: InterruptedException) {
-            // do nothing
             return
         }
         stopSelf()
         Log.d("CustomLocationService", "OnDestroy : Service is destroyed")
     }
-
 
     private fun updateDriverLocation() {
         val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
@@ -326,5 +300,4 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
         sendMessage("UpdateDriverLocation", sendDriverLocationModel)
     }
-
 }

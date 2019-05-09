@@ -64,7 +64,7 @@
 
     <android.support.design.widget.NavigationView
         android:id="@+id/nav_view"
-        android:layout_width="250dp"
+        android:layout_width="300dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="@color/white"
@@ -82,7 +82,8 @@
             <android.support.v7.widget.RecyclerView
                 android:id="@+id/menuRv"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                tools:listitem ="@layout/menu_list_item"/>
 
 
         </LinearLayout>

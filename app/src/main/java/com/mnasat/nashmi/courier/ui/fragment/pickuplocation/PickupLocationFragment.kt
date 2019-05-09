@@ -21,6 +21,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.navigation.Navigation
@@ -92,7 +93,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(p0: LocationResult) {
                 super.onLocationResult(p0)
-
                 lastLocation = p0.lastLocation
             }
         }
@@ -103,7 +103,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     var jsonString: String? = null
     var orderId: String? = null
     var sendDriverLocationModel = SendDriverLocationModel()
-    lateinit var ivMask: ImageView
+    lateinit var ivMask: FrameLayout
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -134,12 +134,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             (activity as MainActivity).clearSelectedMenuItem()
 
         if (!MainActivity.isFcmSent) {
-
             var updateFcmTokenModel = FcmModel()
             updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
             model.updateFcmToken(updateFcmTokenModel)
-
-
             model.fcmTokenStatus.observe(this, Observer {
                 Log.d("PickupLocationFragment", it)
             })
@@ -326,7 +323,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                         tvEnableGps.visibility = View.GONE
                         Handler().postDelayed({
                             val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
-                            map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                            map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
+                                    )
                             placeMarkerOnMap(currentLatLng, 1)
                         }, 3000)
                     }

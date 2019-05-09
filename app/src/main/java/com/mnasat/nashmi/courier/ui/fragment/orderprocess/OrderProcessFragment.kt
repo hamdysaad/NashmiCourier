@@ -28,6 +28,7 @@ import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.view.KeyEvent
 import android.view.animation.LinearInterpolator
+import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
@@ -189,7 +190,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     var userData: Response? = null
     var args: Bundle? = null
     lateinit var rootView: View
-    lateinit var ivMask : ImageView
+    lateinit var ivMask : FrameLayout
 
 
 

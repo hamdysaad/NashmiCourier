@@ -12,6 +12,7 @@ import android.util.Log
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 
 class CustomThread(var context: Context, firstLati: Double, firstLongi: Double) : Runnable {
+
     private val TAG = "Socket thread"
     private var mLocationManager: LocationManager? = null
     private val LOCATION_INTERVAL = 20000L
@@ -39,10 +40,7 @@ class CustomThread(var context: Context, firstLati: Double, firstLongi: Double) 
             firstLong = location.longitude
             driverLocation = location
             if (context != null) {
-
                 updateDriverLocation()
-
-
             }
         }
 
@@ -68,7 +66,6 @@ class CustomThread(var context: Context, firstLati: Double, firstLongi: Double) 
     override fun run() {
 
         var mLocationListeners = arrayOf(LocationListener(LocationManager.GPS_PROVIDER))
-
         Looper.prepare()
         initializeLocationManager()
 

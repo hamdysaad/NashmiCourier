@@ -12,8 +12,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="70dp"
-        android:elevation="5dp"
         android:background="@android:color/transparent"
+        android:elevation="5dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
@@ -218,12 +218,12 @@
 
     </ProgressBar>
 
-    <ImageView
+    <FrameLayout
         android:id="@+id/ivMask"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@drawable/pattern_bg"
         android:scaleType="fitXY"
-        android:src="@drawable/off_white_bg"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -235,9 +235,9 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginBottom="15dp"
-        android:visibility="visible"
         android:background="@color/fui_transparent"
         android:src="@drawable/detect_location"
+        android:visibility="visible"
         app:layout_constraintBottom_toTopOf="@+id/driverOnOrOffContainer"
         app:layout_constraintStart_toStartOf="parent" />
 
