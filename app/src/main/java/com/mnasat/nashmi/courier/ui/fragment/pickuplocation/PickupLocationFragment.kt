@@ -174,7 +174,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     toggleSwitch.isEnabled = true
                     toggleSwitch.isOn = toggleBtnStatus
                 }
-            }, 1000)
+            }, 2000)
         }
 
         model.driverStatusResponseLiveData.observe(this, Observer {

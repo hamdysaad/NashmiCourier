@@ -20,6 +20,15 @@ public class Test extends AppCompatActivity {
     }
 
 
+
+    /**
+     * Check if the connection is fast
+     * @param type
+     * @param subType
+     * @return
+     */
+
+
     /*private BroadcastReceiver gpsReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {

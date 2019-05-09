@@ -20,6 +20,7 @@ import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import com.mnasat.nashmi.courier.utilis.*
+import okhttp3.Dispatcher
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
@@ -98,10 +99,17 @@ class NetworkModule {
         return loggingInterceptor
     }
 
+    @Provides
+    @NetworkScope
+    fun dispatcher() : Dispatcher{
+        val dispatcher = Dispatcher()
+        dispatcher.maxRequests = 3
+        return dispatcher
+    }
 
     @Provides
     @NetworkScope
-    fun okHttpClient(tokenAuthenticator: TokenAuthenticator, loggingInterceptor: HttpLoggingInterceptor): OkHttpClient {
+    fun okHttpClient(tokenAuthenticator: TokenAuthenticator, loggingInterceptor: HttpLoggingInterceptor,dispatcher: Dispatcher): OkHttpClient {
 
         return OkHttpClient.Builder()
                 .connectTimeout(30, TimeUnit.SECONDS)
@@ -124,6 +132,7 @@ class NetworkModule {
 //                    response
                     chain.proceed(newRequest)
                 }
+                .dispatcher(dispatcher)
                 .authenticator(tokenAuthenticator)
                 .addInterceptor(loggingInterceptor)
                 .build()
