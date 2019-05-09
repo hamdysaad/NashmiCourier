@@ -7,6 +7,7 @@ import android.os.Handler
 import android.support.annotation.IdRes
 import android.support.constraint.ConstraintLayout
 import android.support.design.widget.NavigationView
+import android.support.v4.content.ContextCompat
 import android.support.v4.view.GravityCompat
 import android.support.v4.widget.DrawerLayout
 import android.support.v7.app.ActionBarDrawerToggle
@@ -33,27 +34,23 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
     override fun menuItemClicked(position: Int) {
         when (position) {
-            0 -> {
+            0 ->
                 setFragmentDestination(R.id.personalProfileFragment, null)
-            }
             1 -> {
 
 
             }
-            2 -> {
+            2 ->
                 setFragmentDestination(R.id.helpFragment, null)
-            }
-            3 -> {
+            3 ->
                 setFragmentDestination(R.id.callUsFragment, null)
-            }
-            4 -> {
+            4 ->
                 setFragmentDestination(R.id.myWalletFragment, null)
-            }
-            5 -> {
+            5 ->
                 setFragmentDestination(R.id.settingsFragment, null)
-            }
-
         }
+
+        selectedItemPos = position
         menuList[oldPosition].isSelected = false
         menuRv.adapter?.notifyItemChanged(oldPosition)
         menuList[position].isSelected = true
@@ -61,6 +58,13 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         oldPosition = position
 
         drawer_layout.closeDrawer(GravityCompat.START)
+    }
+
+    fun clearSelectedMenuItem() {
+        if (menuRv.adapter != null) {
+            val holder = menuRv.findViewHolderForAdapterPosition(selectedItemPos) as SideMenuAdapter.SideMenuViewHolder?
+            holder?.itemLayout?.setBackgroundColor(ContextCompat.getColor(this, R.color.white))
+        }
     }
 
 
@@ -79,6 +83,7 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
     internal var menuList = ArrayList<MenuModel>()
     lateinit var mDrawerToggle: ActionBarDrawerToggle
     private var oldPosition: Int = 0
+    private var selectedItemPos: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -207,7 +212,6 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
     override fun onSupportNavigateUp(): Boolean {
         return NavigationUI.navigateUp(this.navController!!, drawerLayout)
     }
-
 
     private fun setFragmentDestination(@IdRes resId: Int, bundle: Bundle?) {
         Handler().postDelayed({

@@ -28,7 +28,7 @@ class SideMenuAdapter(var context: Context,var mList: ArrayList<MenuModel>,var l
     override fun onBindViewHolder(holder: SideMenuViewHolder, position: Int) {
         val item = mList[position]
         if (item.isSelected) {
-            holder.itemLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.yellow_orange))
+            holder.itemLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.gainsboro))
         } else {
             holder.itemLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
         }

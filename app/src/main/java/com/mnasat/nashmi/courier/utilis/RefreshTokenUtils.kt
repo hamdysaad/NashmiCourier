@@ -41,8 +41,10 @@ fun refreshToken() {
                         if (oldAccessToken != baseResponse.response.access_token) {
                             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
                             FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
-                        } else
+                        } else {
+                            logOut()
                             return
+                        }
                     } else {
                         logOut()
                         return

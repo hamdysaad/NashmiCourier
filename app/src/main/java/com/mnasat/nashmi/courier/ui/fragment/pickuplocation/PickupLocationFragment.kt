@@ -60,7 +60,6 @@ import java.io.IOException
 
 class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
 
-
     private val TAG = PickupLocationFragment::class.java.simpleName
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
@@ -72,15 +71,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private var locationUpdateState = false
     private var isMapInitialized: Boolean = false
     var toggleBtnStatus = false
-
     private var pickupItemLocation: LatLng? = null
     private var dropOffItemLocation: LatLng? = null
-
     lateinit var model: PickupLocationViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
-
     var lastKnownLatLng: LatLng? = null
-
     var customServiceIntent: Intent? = null
     private var response = Response()
 
@@ -112,18 +107,15 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-
         rootView = inflater.inflate(R.layout.activity_pick_up_location, container, false)
 
         val mapFragment = this.childFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
         mapFragment.getMapAsync(this)
-
         ivMask = rootView.findViewById(R.id.ivMask)
         createLocationRequest()
 
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-
 
         jsonString = arguments?.getString(NOTIFICATION_DATA)
 
@@ -132,14 +124,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (it != null)
                 Log.d("PickupLocationFragment", it)
         })
-
-
         return rootView
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (isAdded)
+            (activity as MainActivity).clearSelectedMenuItem()
 
         if (!MainActivity.isFcmSent) {
 
@@ -163,8 +155,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
 //        model.isDriverStatusChanged()
-
-
         toggleSwitch.setOnToggledListener { toggleableView, isOn ->
             val driverStatusModel = ChangeDriverStatusModel()
             driverStatusModel.isOnline = isOn
@@ -194,14 +184,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 lastKnownLatLng = LatLng(lat.toDouble(), lng.toDouble())
         })
 
-
-
-
         model.driverMessage.observe(this, Observer {
             //            Toast.makeText(activity?.baseContext, it, Toast.LENGTH_SHORT).show()
         })
-
-
 
         btnAccept.setOnClickListener {
             CustomLocationTestService.instance?.setActivity(activity as MainActivity)
@@ -223,7 +208,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 activity!!.startActivity(intent)
             }
         }
-
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 
@@ -248,7 +232,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             toggleBtnStatus = false
             Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
         }
-
     }
 
 
@@ -320,7 +303,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     .centerCrop()
                     .into(civClientImage)
         }
-
         val pickupGeoLocation = response.order.pickupGeoLocation
         val dropOffGeoLocation = response.order.dropOffGeoLocation
         tvPlaceName.text = pickupGeoLocation.toString()
@@ -340,22 +322,18 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (intent.action == "android.location.PROVIDERS_CHANGED") {
                 val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
                 if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-
                     if (map != null) {
                         tvEnableGps.visibility = View.GONE
                         Handler().postDelayed({
                             val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                             map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                             placeMarkerOnMap(currentLatLng, 1)
-
                         }, 3000)
                     }
-
                 } else {
                     tvEnableGps.visibility = View.VISIBLE
                 }
             }
-
         }
     }
 
@@ -441,7 +419,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         })
 
-
         if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
             mainActivityViewModel.getDriverState()
             mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
@@ -453,13 +430,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 }
             })
         }
-
-
     }
 
 
     override fun onReceiveResult(resultCode: Int, resultData: Bundle) {
-
         if (resultCode == RC_FETSH_ADDRESS_RECEIVER) {
             mReceiver = FetchAddressResultReceiver(Handler())
             mReceiver!!.setReceiver(this)
@@ -472,11 +446,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (requestCode == REQUEST_CHECK_SETTINGS) {
             if (resultCode == Activity.RESULT_OK) {
                 locationUpdateState = true
-
                 startLocationUpdates()
             }
         }
-
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (resultCode == Activity.RESULT_OK) {
                 if (map != null) {
@@ -486,32 +458,26 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 } else {
                     setUpMap()
                 }
-
             }
         }
-
         if (requestCode == PLACE_PICKER_REQUEST) {
             if (resultCode == Activity.RESULT_OK) {
-
                 val place = PlacePicker.getPlace(data, activity)
                 placeMarkerOnMap(place.latLng, 0)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
             progress_bar_pickup_location.visibility = View.INVISIBLE
-
         }
     }
 
     private fun placeMarkerOnMap(location: LatLng, type: Int) {
         map?.clear()
         val markerOptions = MarkerOptions().position(location)
-
         val titleStr = getAddress(location)  // add these two lines
         markerOptions.title(titleStr)
         if (type == 1) { //user current location
             markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin));
         }
-
         map?.addMarker(markerOptions)
     }
 
@@ -520,7 +486,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         locationRequest.interval = 10000
         locationRequest.fastestInterval = 5000
         locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-
         val builder = LocationSettingsRequest.Builder()
                 .addLocationRequest(locationRequest)
 
@@ -552,7 +517,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         val builder = PlacePicker.IntentBuilder()
 
         try {
-
             val bundle: Bundle = ActivityOptionsCompat.makeCustomAnimation(activity!!.baseContext, R.anim.slide_up_info, R.anim.slide_down_info).toBundle()!!;
             val intent: Intent = builder.build(activity)
             startActivityForResult(intent, PLACE_PICKER_REQUEST, bundle)
@@ -598,7 +562,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         val addresses: List<Address>?
         val address: Address?
         var addressText = ""
-
         try {
             addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
             if (null != addresses && !addresses.isEmpty()) {
@@ -612,7 +575,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
         return addressText
     }
-
     private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
         if (activity != null)
             GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
@@ -624,7 +586,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                             if (direction.isOK) {
                                 // Do something
                                 Log.d("PickupLocation fragment", "Direction success")
-
                                 var leg: Leg = direction.routeList[0].legList[0]
                                 var directionPositionList: ArrayList<LatLng> = leg.directionPoint
                                 var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
@@ -634,16 +595,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                             } else {
                                 // Do something
                                 Log.d("PickupLocation fragment", "" + direction.errorMessage)
-
                             }
                         }
-
                         override fun onDirectionFailure(t: Throwable) {
                             // Do something
                             Log.d("PickupLocation fragment", "" + t.localizedMessage)
-
                         }
-
                     })
     }
 
