@@ -67,7 +67,6 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         }
     }
 
-
     companion object {
         var isUpdateLocationOn = false
         var isFcmSent = false
@@ -172,7 +171,7 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_help), R.drawable.ic_menu_3, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
-        menuList.add(MenuModel(getString(R.string.my_liver), R.drawable.ic_menu_5, ""))
+        menuList.add(MenuModel(getString(R.string.my_liver), R.drawable.ic_menu_5, "350 SAR"))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
         val layoutManager = LinearLayoutManager(this)
         menuRv.layoutManager = layoutManager
