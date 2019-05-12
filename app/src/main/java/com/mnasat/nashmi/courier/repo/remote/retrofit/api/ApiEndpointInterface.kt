@@ -2,10 +2,12 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
+import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.GOOGLE_MAPS_DIRECTIONS_API
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
@@ -19,11 +21,9 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import retrofit2.Call
 import retrofit2.Response
-import retrofit2.http.Body
-import retrofit2.http.GET
-import retrofit2.http.POST
+import retrofit2.http.*
 
-interface ApiEndpointInterface{
+interface ApiEndpointInterface {
 
     @POST(ApiUrls.COMPLETE_PROFILE)
     fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest/*, @Header("Authorization") authHeader: String*/)
@@ -70,5 +70,13 @@ interface ApiEndpointInterface{
 
     @GET(ApiUrls.REGIONS)
     fun getRegions(): Observable<Response<List<RegionResponse>>>
+
+    @GET("directions/json")
+    abstract fun getDirectionTo(
+            @Url url: String
+            , @Query("origin") origin: String
+            , @Query("destination") destination: String
+            , @Query("key") key: String)
+            : Call<Direction>
 
 }

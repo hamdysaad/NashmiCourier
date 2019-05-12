@@ -4,6 +4,9 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.model.direction.Direction
+import com.mnasat.nashmi.courier.model.direction.Step
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
@@ -13,6 +16,8 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import io.reactivex.disposables.CompositeDisposable
+import retrofit2.Call
+import retrofit2.Callback
 import retrofit2.Response
 
 
@@ -26,7 +31,6 @@ class PickupLocationRepo {
 
     var count = 0
     fun getDriverStatus(responseListener: ResponseListener) {
-
         ApiManager().networkInterface.getDriverStatus()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -116,6 +120,47 @@ class PickupLocationRepo {
 
     fun getDriverStatusChange():MutableLiveData<Boolean>{
         return mldIsDriverStatusChanged
+    }
+
+
+
+
+    fun getDirectionsTo(origin: String, destination: String, key: String): LiveData<Direction> {
+        val data = MutableLiveData<Direction>()
+        ApiManager().networkInterface.getDirectionTo(ApiUrls.GOOGLE_MAPS_DIRECTIONS_API,origin, destination, key)
+                .enqueue(object : Callback<Direction> {
+                    override fun onResponse(call: Call<Direction>, response: Response<Direction>) {
+                        if (response.isSuccessful) {
+                            data.value = response.body()
+                        }
+                    }
+
+                    override fun onFailure(call: Call<Direction>, t: Throwable) {
+                        data.value = null
+                    }
+                })
+        return data
+    }
+
+
+    fun getPolyline(direction: Direction?): LiveData<ArrayList<String>> {
+        val list = ArrayList<Step>()
+        val polyline = MutableLiveData<ArrayList<String>>()
+        var polylineArray: ArrayList<String>? = null
+
+        if (direction != null && direction.status.equals("OK")) {
+            val count = direction.routes[0].legs[0].steps.size
+            val array = arrayOfNulls<Step>(direction.routes[0].legs[0].steps.size)
+            list.addAll(direction.routes[0].legs[0].steps)
+            val steps = list.toArray(array)
+
+            polylineArray = ArrayList(count)
+            for (i in 0 until count) {
+                polylineArray[i] = steps[i]?.polyline!!.points
+            }
+        }
+        polyline.value = polylineArray
+        return polyline
     }
 
 

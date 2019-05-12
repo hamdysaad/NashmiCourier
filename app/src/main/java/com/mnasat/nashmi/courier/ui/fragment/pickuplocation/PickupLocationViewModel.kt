@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 import android.app.Application
 import android.arch.lifecycle.AndroidViewModel
+import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import android.content.Context
@@ -10,6 +11,7 @@ import android.widget.Toast
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
@@ -94,6 +96,15 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     }
 
 
+    fun getDirectionLiveData(origin: String, destination: String, key: String): LiveData<Direction> {
+        return pickupLocationRepo.getDirectionsTo(origin, destination, key)
+    }
+
+    fun getPoylineLiveData(direction: Direction): LiveData<ArrayList<String>> {
+        return pickupLocationRepo.getPolyline(direction)
+    }
+
+
 
     var isOrderDismissed = MutableLiveData<Boolean>()
     var isOrderDismissedValue = false
@@ -108,6 +119,9 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
             }
         })
     }
+
+
+
 
 
     override fun onCleared() {

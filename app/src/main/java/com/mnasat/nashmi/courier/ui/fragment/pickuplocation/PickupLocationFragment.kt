@@ -7,6 +7,7 @@ import android.arch.lifecycle.ViewModelProviders
 import android.content.*
 import android.content.pm.PackageManager
 import android.content.res.Resources
+import android.graphics.Color
 import android.location.Address
 import android.location.Geocoder
 import android.location.Location
@@ -44,6 +45,7 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.google.maps.GeoApiContext
+import com.google.maps.android.PolyUtil
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -86,6 +88,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         const val REQUEST_CHECK_SETTINGS = 2
         private const val PLACE_PICKER_REQUEST = 3
     }
+
+    private var polylineArray: ArrayList<Polyline>? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -209,7 +214,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 
-    fun launchService() {
+    private fun launchService() {
         if (NetworkingUtils.isNetworkConnected) {
             customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
             val b = Bundle()
@@ -234,7 +239,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
 
-    fun stopService() {
+    private fun stopService() {
         toggleBtnStatus = false
         MainActivity.isUpdateLocationOn = false
         if ((CustomLocationTestService.instance != null)/* && CustomLocationTestService?.instance?.connection!!.isConnected*/) {
@@ -246,12 +251,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         activity!!.unbindService(CustomLocationTestService.mConnection)
     }
 
-    fun enableToggleSwitch() {
+    private fun enableToggleSwitch() {
         toggleSwitch.isEnabled = false
         toggleSwitch.colorDisabled = activity!!.resources.getColor(R.color.colorAccent)
     }
 
-    fun disableToggleSwitch() {
+    private fun disableToggleSwitch() {
         toggleSwitch.isEnabled = false
         toggleSwitch.colorDisabled = activity!!.resources.getColor(R.color.platinum)
         toggleSwitch.colorBorder = activity!!.resources.getColor(R.color.platinum)
@@ -281,7 +286,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             if (map != null) {
                 Handler().postDelayed({
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+//                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+                    getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
                 }, 3000)
 
             } else {
@@ -315,6 +321,39 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
         dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
     }
+
+
+
+
+
+    fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng){
+        model.getDirectionLiveData(pickupLocation.latitude.toString()
+                + ","
+                + pickupLocation.longitude, dropOffLocation.latitude.toString() + "," + dropOffLocation.longitude,
+                getString(R.string.google_maps_key))
+                .observe(this, Observer {
+                    model.getPoylineLiveData(it!!).observe(this, Observer {
+                        if (polylineArray != null) {
+                            for (polyline in polylineArray!!) {
+                                polyline.remove()
+                            }
+                        }
+                        if (it != null) {
+                            polylineArray = ArrayList<Polyline>(it.size)
+                            Log.d("reached here", "reached here")
+                            for (i in 0 until it.size) {
+                                val options = PolylineOptions()
+                                options.color(Color.RED)
+                                options.width(10f)
+                                options.addAll(PolyUtil.decode(it[i]))
+                                polylineArray!![i] = map!!.addPolyline(options)
+
+                            }
+                        }
+                    })
+                })
+    }
+
 
 
     private val gpsReceiver = object : BroadcastReceiver() {

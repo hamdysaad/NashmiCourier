@@ -399,7 +399,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }, 1500)
 
 
-        /*Handler().postDelayed({
+       /* Handler().postDelayed({
             getDirections(pickupItemLocation!!, dropOffItemLocation!!)
         }, 3000)*/
     }

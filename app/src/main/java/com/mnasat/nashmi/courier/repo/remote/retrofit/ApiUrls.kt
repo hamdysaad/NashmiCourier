@@ -7,7 +7,6 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit
 object ApiUrls {
 
     const val BASE_URL = "http://stage.nashmi.co/"
-//    const val COMPLETE_PROFILE = "identity/api/2.0/Account/driver/completeprofile"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val SEARCH_AUTO_COMPLETE = "catalog/api/1.0/Store/autocomplete"
     const val FAQ = "notifications/api/1.0/FAQ/faqs"
@@ -18,10 +17,10 @@ object ApiUrls {
     const val LOGOUT = "identity/api/2.0/Account/Logout"
     const val LOGIN = "identity/api/2.0/Account/login"
     const val ORDER_STATUS = "ordering/api/1.0/Orders/State"
-//    const val DRIVER_STATE = "ordering/api/1.0/Drivers/State"
     const val DRIVER_STATE = "ordering/api/1.0/Orders/Driver/State"
     const val USER_ACTIVATION_STATUS = "identity/api/2.0/Account/GetUserActivationStatus"
     const val REGIONS = "location/api/1.0/Area/utilities"
+    const val GOOGLE_MAPS_DIRECTIONS_API = "https://maps.googleapis.com/maps/api/"
 
 
 }

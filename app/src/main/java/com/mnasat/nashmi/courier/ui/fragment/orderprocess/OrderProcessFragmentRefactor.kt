@@ -39,6 +39,7 @@ import com.akexorcist.googledirection.model.Leg
 import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.*
+import com.google.maps.android.PolyUtil
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -60,7 +61,13 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
         newLocationLat = lastLocation!!.latitude
         newLocationLong = lastLocation!!.longitude
 
-        mapMarker?.remove()
+        val targetLocation = Location("")
+        targetLocation.latitude = newLocationLat!!
+        targetLocation.longitude = newLocationLong!!
+        animateMarker(targetLocation,mapMarker)
+
+        //commented recently
+//        mapMarker?.remove()
 
 
         /* val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
@@ -81,12 +88,13 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
                      ).zoom(15.5f).build()))
          }*/
 
-        mapMarker = map.addMarker(MarkerOptions().position(LatLng(newLocationLat!!, newLocationLong!!)).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1)))
+        //commented recently
+      /*  mapMarker = map.addMarker(MarkerOptions().position(LatLng(newLocationLat!!, newLocationLong!!)).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1)))
 
 //        drawPolyline(oldLocationLat!!, oldLocationLong!!, newLocationLat!!, newLocationLong!!)
 
         oldLocationLat = lastLocation!!.latitude
-        oldLocationLong = lastLocation!!.longitude
+        oldLocationLong = lastLocation!!.longitude*/
 
     }
 
@@ -188,6 +196,8 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
     private var locationManager: LocationManager? = null
     private var locationProvider: String? = null
     private var lastLocation: Location? = null
+
+
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -386,6 +396,9 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
         oldLocationLat = lastLocation!!.latitude
         oldLocationLong = lastLocation!!.longitude
 
+
+
+
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
@@ -395,6 +408,9 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
             getDirections(pickupItemLocation!!, dropOffItemLocation!!)
         }, 3000)*/
     }
+
+
+
 
     fun setUiData() {
         updateOrderStatusModel.orderId = response.order.id
@@ -436,7 +452,6 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
                         if (direction.isOK) {
                             // Do something
                             Log.d(TAG, "Direction success")
-
                             var leg: Leg = direction.routeList[0].legList[0]
                             var directionPositionList: ArrayList<LatLng> = leg.directionPoint
                             directionPositionListClone = directionPositionList
@@ -446,18 +461,14 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
                             var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
                             map!!.addPolyline(polylineOptions)
 
-
                         } else {
                             // Do something
                             Log.d(TAG, "" + direction.errorMessage)
-
                         }
                     }
-
                     override fun onDirectionFailure(t: Throwable) {
                         // Do something
                         Log.d(TAG, "" + t.localizedMessage)
-
                     }
 
                 })
@@ -473,13 +484,10 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
                 .width(9f)
                 .color(Color.GRAY)
         )
-
     }
-
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
         when (requestCode) {
             1001 ->
                 // If request is cancelled, the result arrays are empty.
@@ -489,55 +497,7 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
                     longi = lastLocation!!.longitude
 
                 }
-
         }
-    }
-
-
-    /**
-     * Method to animate marker to destination location
-     * @param destination destination location (must contain bearing attribute, to ensure
-     *                    marker rotation will work correctly)
-     * @param marker marker to be animated
-     */
-    fun animateMarker(destination: Location, marker: Marker?) {
-        if (marker != null) {
-            val startPosition = marker.position
-            val endPosition = LatLng(destination.latitude, destination.longitude)
-
-            val startRotation = marker.rotation
-
-            val latLngInterpolator = LatLngInterpolator.LinearFixed()
-            val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
-            valueAnimator.duration = 1000 // duration 1 second
-            valueAnimator.interpolator = LinearInterpolator()
-            valueAnimator.addUpdateListener { animation ->
-                try {
-                    val v = animation.animatedFraction
-                    val newPosition = latLngInterpolator.interpolate(v, startPosition, endPosition)
-                    marker.position = newPosition
-                    marker.rotation = computeRotation(v, startRotation, destination.getBearing())
-                } catch (ex: Exception) {
-                    // I don't care atm..
-                }
-            }
-
-            valueAnimator.start()
-        }
-    }
-
-    private fun computeRotation(fraction: Float, start: Float, end: Float): Float {
-        val normalizeEnd = end - start // rotate start to 0
-        val normalizedEndAbs = (normalizeEnd + 360) % 360
-        val direction = (if (normalizedEndAbs > 180) -1 else 1).toFloat() // -1 = anticlockwise, 1 = clockwise
-        val rotation: Float
-        if (direction > 0) {
-            rotation = normalizedEndAbs
-        } else {
-            rotation = normalizedEndAbs - 360
-        }
-        val result = fraction * rotation + start
-        return (result + 360) % 360
     }
 
 }
