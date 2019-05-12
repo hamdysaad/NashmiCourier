@@ -46,7 +46,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         var instance: CustomLocationTestService? = null
         val mConnection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName, service: IBinder) {
-                instance = (service as CustomLocationTestService.LocalBinder).service
+                instance = (service as CustomLocationTestService.LocalBinder).getService()
             }
 
             override fun onServiceDisconnected(name: ComponentName) {
@@ -105,10 +105,12 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         Log.e("CustomLocationService", "Error")
         isSocketConnected = false
         exception!!.printStackTrace()
-        if (NetworkingUtils.isNetworkConnected && NetworkingUtils.isConnectedFast(mainActivity!!)) {
-            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-                refreshToken()
-                if (mainActivity != null) {
+        if (mainActivity != null) {
+            if (NetworkingUtils.isNetworkConnected
+                    && NetworkingUtils.isConnectedFast(mainActivity!!)) {
+                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
+                    refreshToken()
+
                     mainActivity?.runOnUiThread {
                         try {
                             Thread.sleep(1000)
@@ -125,12 +127,16 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     fun setActivity(parent: MainActivity) {
         mainActivity = parent
     }
-    inner class LocalBinder : Binder() {
-        val service: CustomLocationTestService
-            get() {
-                return this@CustomLocationTestService
 
-            }
+    inner class LocalBinder : Binder() {
+        /* val service: CustomLocationTestService
+             get() {
+                 return this@CustomLocationTestService
+
+             }*/
+        fun getService(): CustomLocationTestService {
+            return this@CustomLocationTestService
+        }
     }
 
     override fun onBind(intent: Intent): IBinder {
@@ -172,7 +178,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                 , false)
         notificationManager.notify(1, foregroundNotification)
         this.startForeground(1, foregroundNotification)
-        return START_STICKY
+
+        return Service.START_STICKY
     }
 
     private fun subscribeSocketError() {

@@ -13,6 +13,7 @@ import android.location.Location
 import android.location.LocationManager
 import android.os.Bundle
 import android.os.Handler
+import android.os.IBinder
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.ActivityOptionsCompat
 import android.support.v4.app.Fragment
@@ -221,6 +222,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
             customServiceIntent!!.putExtras(b)
             ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
+            //for taking an object from service
             activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
             toggleBtnStatus = true
 
@@ -236,11 +238,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         toggleBtnStatus = false
         MainActivity.isUpdateLocationOn = false
         if ((CustomLocationTestService.instance != null)/* && CustomLocationTestService?.instance?.connection!!.isConnected*/) {
-//            CustomLocationTestService.instance?.connection?.disconnect()
+            CustomLocationTestService.instance?.connection?.disconnect()
             CustomLocationTestService.instance?.disConnectSocket()
         }
         val intent = Intent(activity, CustomLocationTestService::class.java)
         activity!!.stopService(intent)
+        activity!!.unbindService(CustomLocationTestService.mConnection)
     }
 
     fun enableToggleSwitch() {
@@ -324,7 +327,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                         Handler().postDelayed({
                             val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
-                                    )
+                            )
                             placeMarkerOnMap(currentLatLng, 1)
                         }, 3000)
                     }
@@ -344,6 +347,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         }
         fusedLocationClient.removeLocationUpdates(locationCallback)
+        activity?.unbindService(CustomLocationTestService.mConnection)
+
     }
 
     private fun setUpMap() {
@@ -360,7 +365,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         Handler().postDelayed({
             ivMask.visibility = View.GONE
-        },1500)
+        }, 1500)
         Handler().postDelayed({
             detectLocation()
         }, 3000)
@@ -573,6 +578,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
         return addressText
     }
+
     private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
         if (activity != null)
             GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
@@ -595,11 +601,15 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                                 Log.d("PickupLocation fragment", "" + direction.errorMessage)
                             }
                         }
+
                         override fun onDirectionFailure(t: Throwable) {
                             // Do something
                             Log.d("PickupLocation fragment", "" + t.localizedMessage)
                         }
                     })
     }
+
+
+
 
 }

@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
+import kotlinx.android.synthetic.main.nav_header_main.*
 import java.util.ArrayList
 
 
@@ -83,6 +84,7 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
     lateinit var mDrawerToggle: ActionBarDrawerToggle
     private var oldPosition: Int = 0
     private var selectedItemPos: Int = 0
+    var language = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,8 +92,17 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         drawer_layout.layoutDirection = setAppViewDirection()
 
         when (getAppLanguage()) {
-            "en-US" -> ib_menu_main_fragment.rotationY = -180f
-            "ar-EG" -> ib_menu_main_fragment.rotationY = 180f
+            "en-US" -> {
+                language = "en-US"
+                ib_menu_main_fragment.rotationY = -180f
+                nav_view.setBackgroundResource(R.drawable.ic_side_menu_right_bg)
+            }
+            "ar-EG" -> {
+                language = "ar-EG"
+                ib_menu_main_fragment.rotationY = 180f
+                nav_view.setBackgroundResource(R.drawable.ic_side_menu_left_bg)
+                sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
+            }
         }
 
         cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
@@ -109,7 +120,11 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
                 super.onDrawerSlide(drawerView, slideOffset)
-               mainView.translationX = slideOffset * drawerView.width
+               if (language == "ar-EG"){
+                   mainView.translationX = -(slideOffset * drawerView.width)
+               }else {
+                   mainView.translationX = slideOffset * drawerView.width
+               }
                 drawerLayout.bringChildToFront(drawerView)
                 drawerLayout.requestLayout()
             }
