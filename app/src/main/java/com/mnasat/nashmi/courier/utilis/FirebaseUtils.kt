@@ -1,5 +1,9 @@
 package com.mnasat.nashmi.courier.utilis
 
+import android.app.Activity
+import android.content.Context
+import android.os.Bundle
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
@@ -24,4 +28,13 @@ fun initFireBaseRemoteConfig() : FirebaseRemoteConfig {
         1800 // 30min in seconds.
     }
     return remoteConfig
+}
+
+
+fun logEvent(fireBaseAnalytics: FirebaseAnalytics,context: Context, eventName: String, bundle: Bundle) {
+    fireBaseAnalytics.logEvent(eventName, bundle)
+}
+
+fun logView(fireBaseAnalytics: FirebaseAnalytics ,activity: Activity) {
+    fireBaseAnalytics.setCurrentScreen(activity, activity.javaClass.simpleName, null /* class override */)
 }

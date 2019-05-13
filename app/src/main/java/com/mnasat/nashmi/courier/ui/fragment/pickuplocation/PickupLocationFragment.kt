@@ -339,7 +339,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                             }
                         }
                         if (it != null) {
-                            polylineArray = ArrayList<Polyline>(it.size)
+                            polylineArray = ArrayList(it.size)
                             Log.d("reached here", "reached here")
                             for (i in 0 until it.size) {
                                 val options = PolylineOptions()

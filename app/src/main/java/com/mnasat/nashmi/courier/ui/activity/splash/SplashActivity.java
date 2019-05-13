@@ -19,6 +19,7 @@ import android.widget.ImageView;
 
 import com.appizona.yehiahd.fastsave.FastSave;
 import com.crashlytics.android.Crashlytics;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.mnasat.nashmi.courier.R;
 
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity;
@@ -39,6 +40,8 @@ import java.io.IOException;
 
 import static com.mnasat.nashmi.courier.utilis.ConstantsKt.IS_MOBILE_VERIFIED;
 import static com.mnasat.nashmi.courier.utilis.ConstantsKt.USER_ACCESS_TOKEN;
+import static com.mnasat.nashmi.courier.utilis.FirebaseUtilsKt.logEvent;
+import static com.mnasat.nashmi.courier.utilis.FirebaseUtilsKt.logView;
 import static com.mnasat.nashmi.courier.utilis.ToastUtilsKt.showErrorToast;
 import static com.mnasat.nashmi.courier.utilis.UIUtilsKt.restartApp;
 
@@ -55,12 +58,16 @@ public class SplashActivity extends BaseActivity {
     FrameLayout noInternetLayoutContainer;
     ImageView ivSplashImage;
 
+
+    private FirebaseAnalytics mFirebaseAnalytics;
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         Fabric.with(this, new Crashlytics());
         UIUtilsKt.enableFullScreen(this);
         setContentView(R.layout.activity_splash);
+
+
 
         forceUpdateContainer = findViewById(R.id.forceUpdateContainer);
         btnUpdate = findViewById(R.id.btnUpdate);
@@ -69,6 +76,11 @@ public class SplashActivity extends BaseActivity {
         noInternetLayoutContainer = findViewById(R.id.noInternetLayoutContainer);
         Trace myTrace = FirebasePerformance.getInstance().newTrace("test_trace");
         myTrace.start();
+
+        // Obtain the FirebaseAnalytics instance.
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        logEvent(mFirebaseAnalytics,this, "Analytic events",new Bundle());
+        logView(mFirebaseAnalytics,this);
 
         btnRetry.setOnClickListener(v -> {
             if (NetworkingUtils.INSTANCE.isNetworkConnected()) {

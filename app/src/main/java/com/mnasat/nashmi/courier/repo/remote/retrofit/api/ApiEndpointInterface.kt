@@ -72,7 +72,7 @@ interface ApiEndpointInterface {
     fun getRegions(): Observable<Response<List<RegionResponse>>>
 
     @GET("directions/json")
-    abstract fun getDirectionTo(
+    fun getDirectionTo(
             @Url url: String
             , @Query("origin") origin: String
             , @Query("destination") destination: String
