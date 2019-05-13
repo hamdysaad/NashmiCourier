@@ -15,17 +15,20 @@
 
     <application
         android:name=".ui.activity.base.NashmiApplication"
-        android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup"
         tools:targetApi="n">
-        <uses-library android:name="org.apache.http.legacy" android:required="false" />
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
         <service android:name=".service.FetchAddressIntentService" />
 
         <activity android:name=".ui.activity.splash.SplashActivity">
@@ -50,8 +53,8 @@
         <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" />
         <activity
             android:name=".ui.activity.main.MainActivity"
-            android:label=""
             android:hardwareAccelerated="true"
+            android:label=""
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.activity.enablelocation.EnableLocationActivity" />
@@ -109,7 +112,8 @@
         </provider>
 
         <activity android:name=".ui.activity.PendingActivity" />
-        <activity android:name=".ui.activity.Test"></activity>
+        <activity android:name=".ui.activity.Test" />
+        <activity android:name=".ui.activity.mapbox.MapBoxActivity"></activity>
     </application>
 
 </manifest>

@@ -41,7 +41,7 @@ android {
         stage {
             debuggable true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-           /* applicationIdSuffix ".stage"
+            /* applicationIdSuffix ".stage"
             versionNameSuffix "-stage"*/
             buildConfigField "String", "GOOGLE_API_KEY", '"AIzaSyBBXhv2CqTY1MvC8go-ct_Jkd9stF86WHU"'
         }
@@ -98,7 +98,6 @@ task switchToStage() << {
     }
 }
 
-
 /*afterEvaluate {
     processDebugGoogleServices.dependsOn switchToDemo
     processReleaseGoogleServices.dependsOn switchToRelease
@@ -150,7 +149,6 @@ dependencies {
     implementation 'com.google.android.gms:play-services-location:15.0.1'
     implementation 'com.google.android.gms:play-services-places:15.0.1'
     implementation 'com.google.maps.android:android-maps-utils:0.4'
-
 
     //Google directions
     implementation 'com.google.maps:google-maps-services:0.9.1'
@@ -237,7 +235,6 @@ dependencies {
 
     //google directions library
     implementation 'com.akexorcist:googledirectionlibrary:1.1.1'
-
 
     //Jsoup
     implementation 'org.jsoup:jsoup:1.11.3'
