@@ -1,3 +1,4 @@
+/*
 package com.mnasat.nashmi.courier.ui.activity.mapbox;
 
 import android.location.Location;
@@ -35,3 +36,4 @@ class LocationListeningCallback implements LocationEngineCallback<LocationEngine
         return lastLocation;
     }
 }
+*/

@@ -421,7 +421,7 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
 
         if (response.user != null && response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty()) {
             Picasso
-                    .get()
+                    .with(activity)
                     .load(response.user.profilePictureUrl)
                     .resize(100, 100)
                     .centerCrop()

@@ -303,8 +303,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         val clientProfilePic = response.user.profilePictureUrl
         if (clientProfilePic.isNotEmpty()) {
             Picasso
-//                    .with(activity)
-                    .get()
+                    .with(activity)
                     .load(clientProfilePic)
                     .resize(100, 100)
                     .centerCrop()

@@ -1,3 +1,4 @@
+/*
 package com.mnasat.nashmi.courier.ui.activity.mapbox;
 
 import android.support.v7.app.AppCompatActivity;
@@ -224,13 +225,15 @@ public class EmbeddedNavigationActivity extends AppCompatActivity implements OnN
                 });
     }
 
-    /**
+    */
+/**
      * Sets the anchor of the spacer for the speed widget, thus setting the anchor for the speed widget
      * (The speed widget is anchored to the spacer, which is there because padding between items and
      * their anchors in CoordinatorLayouts is finicky.
      *
      * @param res resource for view of which to anchor the spacer
-     */
+     *//*
+
     private void setSpeedWidgetAnchor(@IdRes int res) {
         CoordinatorLayout.LayoutParams layoutParams = (CoordinatorLayout.LayoutParams) spacer.getLayoutParams();
         layoutParams.setAnchorId(res);
@@ -329,3 +332,4 @@ public class EmbeddedNavigationActivity extends AppCompatActivity implements OnN
         }
     }
 }
+*/

@@ -40,13 +40,13 @@
     </style>
 
 
-    <style name="CustomNavigationMapRoute" parent="NavigationMapRoute">
+    <!--<style name="CustomNavigationMapRoute" parent="NavigationMapRoute">
         <item name="upcomingManeuverArrowBorderColor">@color/jasper</item>
-    </style>
+    </style>-->
 
-    <style name="CustomNavigationView" parent="NavigationViewLight">
+    <!--<style name="CustomNavigationView" parent="NavigationViewLight">
         <item name="navigationViewRouteStyle">@style/CustomNavigationMapRoute</item>
-    </style>
+    </style>-->
 
     <style name="CustomInstructionView" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="navigationViewPrimary">@color/mapbox_navigation_view_color_primary</item>
@@ -54,7 +54,7 @@
         <item name="navigationViewAccent">@color/mapbox_navigation_view_color_accent</item>
         <item name="navigationViewPrimaryText">@color/mapbox_navigation_view_color_secondary</item>
         <item name="navigationViewSecondaryText">@color/mapbox_navigation_view_color_accent_text</item>
-        <item name="navigationViewDivider">@color/mapbox_navigation_view_color_divider</item>
+        <!--<item name="navigationViewDivider">@color/mapbox_navigation_view_color_divider</item>-->
 
         <item name="navigationViewListBackground">@color/mapbox_navigation_view_color_list_background</item>
 
@@ -69,13 +69,13 @@
 
         <item name="navigationViewRouteStyle">@style/NavigationMapRoute</item>
 
-        <item name="navigationViewLocationLayerStyle">@style/NavigationLocationLayerStyle</item>
+        <!--<item name="navigationViewLocationLayerStyle">@style/NavigationLocationLayerStyle</item>-->
 
         <item name="navigationViewDestinationMarker">@drawable/map_marker_light</item>
 
-        <item name="navigationViewRouteOverviewDrawable">@drawable/ic_route_preview</item>
+        <!--<item name="navigationViewRouteOverviewDrawable">@drawable/ic_route_preview</item>-->
 
-        <item name="navigationViewMapStyle">@string/navigation_guidance_day</item>
+        <!--<item name="navigationViewMapStyle">@string/navigation_guidance_day</item>-->
     </style>
 
 

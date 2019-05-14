@@ -164,6 +164,7 @@
     <string name="explanation">عليك منح الاذن لتتبع موقعك الخاص</string>
 
     <string name="current_night_mode" translatable="false">current_night_mode</string>
+    <string name="mapbox">تتبع</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

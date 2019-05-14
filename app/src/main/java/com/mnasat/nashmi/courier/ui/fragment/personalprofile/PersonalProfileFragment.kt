@@ -168,7 +168,7 @@ class PersonalProfileFragment : Fragment(), RegionsCustomDialog.RegionsListener 
         val nationalImage = FastSave.getInstance().getString(NATIONAL_ID_IMAGE, "")
 
         if (nationalImage != null && nationalImage.isNotEmpty()) {
-            Picasso.get().load(nationalImage)
+            Picasso.with(activity).load(nationalImage)
                     .into(ivIdPhoto)
         }
 

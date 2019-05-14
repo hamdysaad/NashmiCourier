@@ -7,11 +7,13 @@ import android.os.Bundle
 import android.widget.Toast
 import com.mapbox.android.core.location.LocationEngine
 import com.mapbox.android.core.location.LocationEngineProvider
-import com.mapbox.android.core.location.LocationEngineRequest
 import com.mapbox.android.core.permissions.PermissionsListener
 import com.mapbox.android.core.permissions.PermissionsManager
+import com.mapbox.api.directions.v5.models.DirectionsResponse
+import com.mapbox.geojson.Point
 import com.mapbox.mapboxsdk.Mapbox
 import com.mapbox.mapboxsdk.camera.CameraUpdateFactory
+import com.mapbox.mapboxsdk.constants.Style
 import com.mapbox.mapboxsdk.geometry.LatLng
 import com.mapbox.mapboxsdk.maps.MapView
 import com.mapbox.mapboxsdk.maps.MapboxMap
@@ -19,27 +21,18 @@ import com.mapbox.mapboxsdk.maps.OnMapReadyCallback
 
 import com.mnasat.nashmi.courier.R
 
-import com.mapbox.mapboxsdk.maps.Style
-import com.mapbox.mapboxsdk.net.ConnectivityListener
 import com.mapbox.mapboxsdk.plugins.locationlayer.LocationLayerPlugin
-import com.mapbox.mapboxsdk.plugins.locationlayer.modes.CameraMode
-import com.mapbox.mapboxsdk.plugins.locationlayer.modes.RenderMode
+
+import com.mapbox.services.android.navigation.ui.v5.NavigationLauncher
+import com.mapbox.services.android.navigation.ui.v5.NavigationLauncherOptions
 
 
-class MapBoxActivity : AppCompatActivity(), OnMapReadyCallback, PermissionsListener,ConnectivityListener {
 
+class MapBoxActivity : AppCompatActivity(), OnMapReadyCallback/*, PermissionsListener, ConnectivityListener*/ {
 
     private lateinit var mapView: MapView
     private lateinit var map: MapboxMap
-    private lateinit var permissionsManager: PermissionsManager
-    private lateinit var locationEngine: LocationEngine
-    private lateinit var locationLayerPlugin: LocationLayerPlugin
-    private lateinit var originLocation: Location
 
-    var DEFAULT_INTERVAL_IN_MILLISECONDS = 1000L
-    var DEFAULT_MAX_WAIT_TIME = DEFAULT_INTERVAL_IN_MILLISECONDS * 5
-
-    private val callback = LocationListeningCallback(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,81 +40,32 @@ class MapBoxActivity : AppCompatActivity(), OnMapReadyCallback, PermissionsListe
         setContentView(R.layout.activity_mapbox)
         mapView = findViewById(R.id.mapView)
         mapView.onCreate(savedInstanceState)
-        mapView.getMapAsync(this)
+//        mapView.getMapAsync(this)
+        navigate()
     }
 
 
     override fun onMapReady(mapboxMap: MapboxMap) {
         map = mapboxMap
-        enableLocation()
+      //  enableLocation()
         mapboxMap.setStyle(Style.MAPBOX_STREETS) {
             // Map is set up and the style has loaded. Now you can add data or make other map adjustments
-
+            navigate()
         }
     }
 
-    override fun onNetworkStateChanged(connected: Boolean) {
-        if (connected){
-            initializeLocationEngine()
-        }
-    }
-
-    @SuppressLint("MissingPermission")
-    private fun initializeLocationEngine(){
-        locationEngine = LocationEngineProvider.getBestLocationEngine(this)
-        var request = LocationEngineRequest.Builder(DEFAULT_INTERVAL_IN_MILLISECONDS)
-                .setPriority(LocationEngineRequest.PRIORITY_NO_POWER)
-                .setMaxWaitTime(DEFAULT_MAX_WAIT_TIME)
+    private fun navigate() {
+        val origin = Point.fromLngLat(-77.03613, 38.90992)
+        val destination = Point.fromLngLat(-77.0365, 38.8977)
+        var options: NavigationLauncherOptions = NavigationLauncherOptions.builder().origin(origin)
+                .destination(destination).shouldSimulateRoute(true)
                 .build()
-
-        locationEngine.requestLocationUpdates(request, callback, mainLooper)
-        locationEngine.getLastLocation(callback)
-
-        var lastLocation : Location = callback.lastLocation
-        if (lastLocation !=null) {
-            originLocation = lastLocation
-            setCameraPosition(lastLocation)
-        }
-
-
+        NavigationLauncher.startNavigation(this, options)
+        finish()
     }
 
-    @SuppressLint("MissingPermission")
-    private fun initializeLocationLayer(){
-        locationLayerPlugin = LocationLayerPlugin(mapView,map,locationEngine)
-        //the method responsible for current location icon
-        locationLayerPlugin.setLocationLayerEnabled(true)
-        locationLayerPlugin.cameraMode = CameraMode.TRACKING
-        locationLayerPlugin.renderMode = RenderMode.GPS //RenderMode.GPS
-    }
 
-    private fun setCameraPosition(location : Location){
-        map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(location.latitude,location.longitude),13.0 ))
-    }
 
-    private fun enableLocation() {
-        if (PermissionsManager.areLocationPermissionsGranted(this)) {
-            initializeLocationEngine()
-            initializeLocationLayer()
-        } else {
-            permissionsManager = PermissionsManager(this)
-            permissionsManager.requestLocationPermissions(this)
-        }
-    }
-
-    override fun onExplanationNeeded(permissionsToExplain: MutableList<String>?) {
-         Toast.makeText(this,getString(R.string.explanation),Toast.LENGTH_SHORT).show()
-    }
-
-    override fun onPermissionResult(granted: Boolean) {
-        if (granted){
-            enableLocation()
-        }
-    }
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        permissionsManager.onRequestPermissionsResult(requestCode,permissions,grantResults)
-    }
 
     override fun onStart() {
         super.onStart()
@@ -140,7 +84,6 @@ class MapBoxActivity : AppCompatActivity(), OnMapReadyCallback, PermissionsListe
 
     override fun onStop() {
         super.onStop()
-        locationEngine?.removeLocationUpdates(callback)
         mapView.onStop()
     }
 
