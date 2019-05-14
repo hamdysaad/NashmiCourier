@@ -161,6 +161,9 @@
     <string name="too_many_requests">لقد حظرنا جميع الطلبات من هذا الجهاز بسبب نشاط غير عادي. حاول مرة أخرى في وقت لاحق.</string>
     <string name="retry">اعادة المحاولة</string>
     <string name="unable_to_login">غير قادر على تسجيل الدخول</string>
+    <string name="explanation">عليك منح الاذن لتتبع موقعك الخاص</string>
+
+    <string name="current_night_mode" translatable="false">current_night_mode</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

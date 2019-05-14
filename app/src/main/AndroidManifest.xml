@@ -113,7 +113,9 @@
 
         <activity android:name=".ui.activity.PendingActivity" />
         <activity android:name=".ui.activity.Test" />
-        <activity android:name=".ui.activity.mapbox.MapBoxActivity"></activity>
+        <activity android:name=".ui.activity.mapbox.MapBoxActivity" />
+        <activity android:name=".ui.activity.mapbox.MapBoxNavigationActivity" />
+        <activity android:name=".ui.activity.mapbox.EmbeddedNavigationActivity"></activity>
     </application>
 
 </manifest>

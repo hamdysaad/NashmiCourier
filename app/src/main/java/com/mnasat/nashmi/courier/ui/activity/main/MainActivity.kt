@@ -24,6 +24,7 @@ import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.mapbox.EmbeddedNavigationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
@@ -49,6 +50,10 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
                 setFragmentDestination(R.id.myWalletFragment, null)
             5 ->
                 setFragmentDestination(R.id.settingsFragment, null)
+            6 ->{
+                startActivity(Intent(this,EmbeddedNavigationActivity::class.java))
+            }
+
         }
 
         selectedItemPos = position
@@ -188,6 +193,7 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_liver), R.drawable.ic_menu_5, "350 SAR"))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
+        menuList.add(MenuModel("MapBox", R.drawable.ic_menu_6, ""))
         val layoutManager = LinearLayoutManager(this)
         menuRv.layoutManager = layoutManager
         menuRv.setHasFixedSize(true)

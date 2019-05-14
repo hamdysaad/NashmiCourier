@@ -286,7 +286,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             if (map != null) {
                 Handler().postDelayed({
-//                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+                    //                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
                     getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
                 }, 3000)
 
@@ -303,7 +303,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         val clientProfilePic = response.user.profilePictureUrl
         if (clientProfilePic.isNotEmpty()) {
             Picasso
-                    .with(activity)
+//                    .with(activity)
+                    .get()
                     .load(clientProfilePic)
                     .resize(100, 100)
                     .centerCrop()
@@ -323,10 +324,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
 
-
-
-
-    fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng){
+    fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
         model.getDirectionLiveData(pickupLocation.latitude.toString()
                 + ","
                 + pickupLocation.longitude, dropOffLocation.latitude.toString() + "," + dropOffLocation.longitude,
@@ -353,7 +351,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     })
                 })
     }
-
 
 
     private val gpsReceiver = object : BroadcastReceiver() {
@@ -386,7 +383,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         }
         fusedLocationClient.removeLocationUpdates(locationCallback)
-        activity?.unbindService(CustomLocationTestService.mConnection)
+        if (CustomLocationTestService.isSocketConnected)
+            activity?.unbindService(CustomLocationTestService.mConnection)
 
     }
 
@@ -647,8 +645,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                         }
                     })
     }
-
-
 
 
 }

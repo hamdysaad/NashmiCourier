@@ -241,7 +241,11 @@ dependencies {
 
     //mapbox
     implementation 'com.mapbox.mapboxsdk:mapbox-android-sdk:7.3.2'
+    implementation 'com.mapbox.mapboxsdk:mapbox-android-plugin-locationlayer:0.5.0'
 
+    //mapbox navigation
+    implementation 'com.mapbox.mapboxsdk:mapbox-android-navigation:0.37.0'
+    implementation 'com.mapbox.mapboxsdk:mapbox-android-navigation-ui:0.37.0'
 }
 repositories {
     mavenCentral()
