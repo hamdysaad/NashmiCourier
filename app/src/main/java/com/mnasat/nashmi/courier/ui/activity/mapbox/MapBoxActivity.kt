@@ -48,18 +48,23 @@ class MapBoxActivity : AppCompatActivity(), OnMapReadyCallback/*, PermissionsLis
     override fun onMapReady(mapboxMap: MapboxMap) {
         map = mapboxMap
       //  enableLocation()
-        mapboxMap.setStyle(Style.MAPBOX_STREETS) {
+        mapboxMap.setStyle(Style.SATELLITE) {
             // Map is set up and the style has loaded. Now you can add data or make other map adjustments
             navigate()
         }
     }
 
     private fun navigate() {
+        val styleId = resources.getIdentifier("NavigationViewStyle", "style", packageName)
         val origin = Point.fromLngLat(-77.03613, 38.90992)
         val destination = Point.fromLngLat(-77.0365, 38.8977)
-        var options: NavigationLauncherOptions = NavigationLauncherOptions.builder().origin(origin)
-                .destination(destination).shouldSimulateRoute(true)
+        var options: NavigationLauncherOptions = NavigationLauncherOptions
+                .builder()
+                .origin(origin)
+                .destination(destination)
+                .shouldSimulateRoute(true)
                 .build()
+
         NavigationLauncher.startNavigation(this, options)
         finish()
     }

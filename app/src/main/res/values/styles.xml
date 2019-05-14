@@ -80,4 +80,12 @@
 
 
 
+    <style name="NavigationViewStyle" parent="Theme.AppCompat.NoActionBar">
+        <item name="navigationViewPrimary">@color/yellow_orange</item>
+        <item name="navigationViewSecondary">@color/yellow_orange</item>
+        <item name="navigationViewAccent">@color/mapboxPink</item>
+    </style>
+
+
+
 </resources>

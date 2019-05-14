@@ -63,9 +63,14 @@
   <color name="boston_university">#B3C00000</color>
   <color name="kelly_green">#B364C000</color>
 
-  <color name="mapboxBlue">#62bdee</color>
-  <color name="mapboxWhite">#ffffff</color>
-  <color name="mapboxGrayLight">#e0e4ea</color>
+
+    <color name="mapboxWhite">#ffffff</color>
+    <color name="mapboxBlue">#4264fb</color>
+    <color name="mapboxGrayLight">#c6d2e1</color>
+    <color name="mapboxPink">#ee4e8b</color>
+    <color name="mapboxYellow">#d9d838</color>
+    <color name="mapboxRed">#b43b71</color>
+
   <color name="btn_change_status_container_color">#7f9b9b9b</color>
 </resources>
 
