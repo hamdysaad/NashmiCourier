@@ -10,8 +10,10 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
+import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
 import android.support.constraint.ConstraintLayout;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.FrameLayout;
@@ -19,7 +21,15 @@ import android.widget.ImageView;
 
 import com.appizona.yehiahd.fastsave.FastSave;
 import com.crashlytics.android.Crashlytics;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.dynamiclinks.DynamicLink;
+import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
+import com.google.firebase.dynamiclinks.PendingDynamicLinkData;
+import com.google.firebase.dynamiclinks.ShortDynamicLink;
 import com.mnasat.nashmi.courier.R;
 
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity;
@@ -47,6 +57,7 @@ import static com.mnasat.nashmi.courier.utilis.UIUtilsKt.restartApp;
 
 public class SplashActivity extends BaseActivity {
 
+    private static final String TAG = SplashActivity.class.getSimpleName();
     Intent mainIntent;
     FrameLayout forceUpdateContainer;
     Button btnUpdate;
@@ -68,7 +79,6 @@ public class SplashActivity extends BaseActivity {
         setContentView(R.layout.activity_splash);
 
 
-
         forceUpdateContainer = findViewById(R.id.forceUpdateContainer);
         btnUpdate = findViewById(R.id.btnUpdate);
         btnRetry = findViewById(R.id.btnRetry);
@@ -82,6 +92,8 @@ public class SplashActivity extends BaseActivity {
         logEvent(mFirebaseAnalytics,this, "Analytic events",new Bundle());
         logView(mFirebaseAnalytics,this);
 
+
+
         btnRetry.setOnClickListener(v -> {
             if (NetworkingUtils.INSTANCE.isNetworkConnected()) {
                startActivity(new Intent(SplashActivity.this,SplashActivity.class));
@@ -90,12 +102,33 @@ public class SplashActivity extends BaseActivity {
                 showErrorToast(this,getString(R.string.no_internet_connection));
             }
         });
-
+        viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel.class);
+        getDeepLink();
         getCurrentVersion();
         btnUpdate.setOnClickListener(v ->
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + getPackageName()))));
 
-        viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel.class);
+    }
+
+
+    private void getDeepLink(){
+        FirebaseDynamicLinks.getInstance()
+                .getDynamicLink(getIntent())
+                .addOnSuccessListener(this, pendingDynamicLinkData -> {
+                    // Get deep link from result (may be null if no link is found)
+                    Uri deepLink = null;
+                    if (pendingDynamicLinkData != null) {
+                        deepLink = pendingDynamicLinkData.getLink();
+                        if (deepLink.getPath() != null && deepLink.getPath().length() >0){
+                            startActivity(new Intent(SplashActivity.this,CompleteProfileActivity.class));
+                        }
+                    }
+
+
+
+                })
+                .addOnFailureListener(this, e ->
+                        Log.w(TAG, "getDynamicLink:onFailure", e));
     }
 
     @Override
