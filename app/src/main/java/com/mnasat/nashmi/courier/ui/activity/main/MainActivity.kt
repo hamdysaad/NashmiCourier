@@ -34,45 +34,6 @@ import java.util.ArrayList
 
 class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
-    override fun menuItemClicked(position: Int) {
-        when (position) {
-            0 ->
-                setFragmentDestination(R.id.personalProfileFragment, null)
-            1 -> {
-
-
-            }
-            2 ->
-                setFragmentDestination(R.id.helpFragment, null)
-            3 ->
-                setFragmentDestination(R.id.callUsFragment, null)
-            4 ->
-                setFragmentDestination(R.id.myWalletFragment, null)
-            5 ->
-                setFragmentDestination(R.id.settingsFragment, null)
-            6 ->{
-                startActivity(Intent(this,MapBoxActivity::class.java))
-            }
-
-        }
-
-        selectedItemPos = position
-        menuList[oldPosition].isSelected = false
-        menuRv.adapter?.notifyItemChanged(oldPosition)
-        menuList[position].isSelected = true
-        menuRv.adapter?.notifyItemChanged(position)
-        oldPosition = position
-
-        drawer_layout.closeDrawer(GravityCompat.START)
-    }
-
-    fun clearSelectedMenuItem() {
-        if (menuRv.adapter != null) {
-            val holder = menuRv.findViewHolderForAdapterPosition(selectedItemPos) as SideMenuAdapter.SideMenuViewHolder?
-            holder?.itemLayout?.setBackgroundColor(ContextCompat.getColor(this, R.color.white))
-        }
-    }
-
     companion object {
         var isUpdateLocationOn = false
         var isFcmSent = false
@@ -184,7 +145,6 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         ib_notification_main.visibility = View.VISIBLE
     }
 
-
     private fun prepareLoggedInMenuItems() {
         menuList.clear()
         menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
@@ -193,11 +153,47 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_liver), R.drawable.ic_menu_5, "350 SAR"))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
-        menuList.add(MenuModel(getString(R.string.mapbox), R.drawable.ic_menu_6, ""))
+        menuList.add(MenuModel(getString(R.string.mapbox), R.drawable.ic_menu_2, ""))
         val layoutManager = LinearLayoutManager(this)
         menuRv.layoutManager = layoutManager
         menuRv.setHasFixedSize(true)
         menuRv.adapter = SideMenuAdapter(this,menuList, R.layout.menu_list_item, this@MainActivity)
+    }
+
+    override fun menuItemClicked(position: Int) {
+        when (position) {
+            0 ->
+                setFragmentDestination(R.id.personalProfileFragment, null)
+            1 -> {
+
+
+            }
+            2 ->
+                setFragmentDestination(R.id.helpFragment, null)
+            3 ->
+                setFragmentDestination(R.id.callUsFragment, null)
+            4 ->
+                setFragmentDestination(R.id.myWalletFragment, null)
+            5 ->
+                setFragmentDestination(R.id.settingsFragment, null)
+            6 ->{
+                startActivity(Intent(this,MapBoxActivity::class.java))
+            }
+        }
+        selectedItemPos = position
+        menuList[oldPosition].isSelected = false
+        menuRv.adapter?.notifyItemChanged(oldPosition)
+        menuList[position].isSelected = true
+        menuRv.adapter?.notifyItemChanged(position)
+        oldPosition = position
+        drawer_layout.closeDrawer(GravityCompat.START)
+    }
+
+    fun clearSelectedMenuItem() {
+        if (menuRv.adapter != null) {
+            val holder = menuRv.findViewHolderForAdapterPosition(selectedItemPos) as SideMenuAdapter.SideMenuViewHolder?
+            holder?.itemLayout?.setBackgroundColor(ContextCompat.getColor(this, R.color.white))
+        }
     }
 
     private fun customizeSideMenu() {
@@ -222,7 +218,6 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         } else {
             super.onBackPressed()
         }
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

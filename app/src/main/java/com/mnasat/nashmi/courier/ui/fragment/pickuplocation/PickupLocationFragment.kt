@@ -111,6 +111,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     var sendDriverLocationModel = SendDriverLocationModel()
     lateinit var ivMask: FrameLayout
 
+    @SuppressLint("LogNotTimber")
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.activity_pick_up_location, container, false)
@@ -133,7 +134,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         return rootView
     }
 
-
+    @SuppressLint("LogNotTimber")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         if (isAdded)
@@ -262,7 +263,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         toggleSwitch.colorBorder = activity!!.resources.getColor(R.color.platinum)
     }
 
-
     override fun onMarkerClick(p0: Marker?) = false
 
     override fun onMapReady(googleMap: GoogleMap) {
@@ -317,12 +317,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
          tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
          tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
          */
-
         pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
         dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
     }
 
-
+    @SuppressLint("LogNotTimber")
     fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
         model.getDirectionLiveData(pickupLocation.latitude.toString()
                 + ","
@@ -340,17 +339,15 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                             Log.d("reached here", "reached here")
                             for (i in 0 until it.size) {
                                 val options = PolylineOptions()
-                                options.color(Color.RED)
+                                options.color(Color.YELLOW)
                                 options.width(10f)
                                 options.addAll(PolyUtil.decode(it[i]))
                                 polylineArray!![i] = map!!.addPolyline(options)
-
                             }
                         }
                     })
                 })
     }
-
 
     private val gpsReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -376,7 +373,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     override fun onDestroy() {
         super.onDestroy()
         if (CustomLocationTestService.isSocketConnected) {
-
             if (CustomLocationTestService.instance != null) {
                 CustomLocationTestService.instance?.connection?.disconnect()
             }
@@ -384,7 +380,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         fusedLocationClient.removeLocationUpdates(locationCallback)
         if (CustomLocationTestService.isSocketConnected)
             activity?.unbindService(CustomLocationTestService.mConnection)
-
     }
 
     private fun setUpMap() {
@@ -394,22 +389,16 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), LOCATION_PERMISSION_REQUEST_CODE)
             return
         }
-
         map?.isMyLocationEnabled = false
         //Changing the Map Type
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 
-        Handler().postDelayed({
-            ivMask.visibility = View.GONE
-        }, 1500)
-        Handler().postDelayed({
-            detectLocation()
-        }, 3000)
+        Handler().postDelayed({ ivMask.visibility = View.GONE }, 1500)
+        Handler().postDelayed({ detectLocation() }, 3000)
     }
 
     override fun onPause() {
         super.onPause()
-
         if (gpsReceiver != null)
             activity!!.unregisterReceiver(gpsReceiver)
         fusedLocationClient.removeLocationUpdates(locationCallback)
@@ -425,7 +414,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         super.onResume()
         (activity as MainActivity).showToolbarButtonsButton()
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-
 
         model.isOnline.observe(this, Observer {
             if (it != null && it == true) {
@@ -470,7 +458,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             })
         }
     }
-
 
     override fun onReceiveResult(resultCode: Int, resultData: Bundle) {
         if (resultCode == RC_FETSH_ADDRESS_RECEIVER) {
@@ -595,7 +582,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         }
     }
-
+    @SuppressLint("LogNotTimber")
     private fun getAddress(latLng: LatLng): String {
         val geocoder = Geocoder(activity)
         val addresses: List<Address>?
@@ -615,6 +602,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         return addressText
     }
 
+    @SuppressLint("LogNotTimber")
     private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
         if (activity != null)
             GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
