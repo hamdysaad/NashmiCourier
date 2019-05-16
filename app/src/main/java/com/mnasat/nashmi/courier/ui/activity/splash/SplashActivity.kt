@@ -1,0 +1,226 @@
+package com.mnasat.nashmi.courier.ui.activity.splash
+import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.AsyncTask
+import android.os.Bundle
+import android.os.Handler
+import android.view.View
+import com.appizona.yehiahd.fastsave.FastSave
+import com.crashlytics.android.Crashlytics
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
+import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
+import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import io.fabric.sdk.android.Fabric
+import com.google.firebase.perf.FirebasePerformance
+import org.json.JSONObject
+import org.jsoup.Jsoup
+import java.io.IOException
+import com.mnasat.nashmi.courier.utilis.IS_MOBILE_VERIFIED
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
+import com.mnasat.nashmi.courier.utilis.getDeepLink
+import com.mnasat.nashmi.courier.utilis.logEvent
+import com.mnasat.nashmi.courier.utilis.logView
+import com.mnasat.nashmi.courier.utilis.showErrorToast
+import com.mnasat.nashmi.courier.utilis.restartApp
+import kotlinx.android.synthetic.main.activity_no_internet_connection.*
+import kotlinx.android.synthetic.main.activity_splash.*
+import kotlinx.android.synthetic.main.force_update_view.*
+
+class SplashActivity : BaseActivity(),View.OnClickListener {
+    companion object {
+        private val TAG = SplashActivity::class.java.simpleName
+    }
+    private  var mainIntent: Intent? = null
+    private var SPLASH_DISPLAY_LENGTH = 2500
+    private var mTask: ForceUpdateAsync? = null
+    private lateinit var currentVersion: String
+    private lateinit var viewModel: SplashActivityViewModel
+    private var mFirebaseAnalytics: FirebaseAnalytics? = null
+
+    public override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Fabric.with(this, Crashlytics())
+        enableFullScreen(this)
+        setContentView(R.layout.activity_splash)
+
+        val myTrace = FirebasePerformance.getInstance().newTrace("test_trace")
+        myTrace.start()
+
+        // Obtain the FirebaseAnalytics instance.
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this)
+        logEvent(mFirebaseAnalytics!!, this, "Analytic events", Bundle())
+        logView(mFirebaseAnalytics!!, this)
+
+        viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
+        getDeepLink(this, CompleteProfileActivity::class.java, TAG)
+        getCurrentVersion()
+        btnUpdate?.setOnClickListener (this)
+        btnRetry?.setOnClickListener (this)
+    }
+
+    override fun onClick(v: View?) {
+        when(v?.id){
+            R.id.btnRetry ->{
+                if (NetworkingUtils.isNetworkConnected) {
+                    startActivity(Intent(this@SplashActivity, SplashActivity::class.java))
+                    finish()
+                } else {
+                    showErrorToast(this, getString(R.string.no_internet_connection))
+                }
+            }
+            R.id.btnUpdate ->{
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        if (mTask != null && mTask!!.status != AsyncTask.Status.FINISHED)
+            mTask!!.cancel(true)
+        super.onDestroy()
+        disableFullScreen(this)
+    }
+
+    private fun observeDriverActivationState() {
+        if (NetworkingUtils.isNetworkConnected) {
+            viewModel.getDriverActivationState().observe(this,Observer { driverStatusResponse ->
+                if (driverStatusResponse != null) {
+                    val isCompleted: Boolean
+                    val isActivated = driverStatusResponse!!.response.isActivated
+                    val isSuspended = driverStatusResponse!!.response.isSuspended
+                    val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+
+                    if (userAccessToken.isNotEmpty()) {
+
+                        if (FastSave.getInstance().getString(IS_MOBILE_VERIFIED, "") != "true") {
+                            Handler().postDelayed({
+                                startActivity(Intent(this@SplashActivity, VerificationActivity::class.java))
+                                finish()
+                            }, 3000)
+                        } else {
+                            isCompleted = FastSave.getInstance().getBoolean(IS_PROFILE_COMPLETED, false)
+
+                            when {
+                                !isCompleted -> Handler().postDelayed({
+                                    startActivity(Intent(this@SplashActivity, CompleteProfileActivity::class.java))
+                                    finish()
+                                }, 3000)
+                                isActivated && !isSuspended -> launchActivity()
+                                !isActivated -> {
+                                    startActivity(Intent(this@SplashActivity, PendingActivity::class.java))
+                                    finish()
+                                }
+                                isSuspended -> Handler().postDelayed({
+                                    startActivity(Intent(this@SplashActivity, PendingActivity::class.java)
+                                            .putExtra(IS_SUSPENDED, "1"))
+                                    finish()
+                                }, 3000)
+                            }
+                        }
+                    } else {
+                        Handler().postDelayed({ restartApp(application) }, 2500)
+                    }
+                } else {
+                    Handler().postDelayed({ restartApp(application) }, 2500)
+                }
+            })
+            viewModel.statusCode.observe(this, Observer{ integer ->
+                if (integer != null && (integer == 401 || integer == 500)) {
+                    Handler().postDelayed({
+                        startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
+                        finish()
+                    }, 2500)
+                }
+            })
+        } else {
+            showErrorToast(this, getString(R.string.no_internet_connection))
+            ivSplashImage?.visibility = View.GONE
+            noInternetLayoutContainer?.visibility = View.VISIBLE
+        }
+    }
+
+    //customize this intent
+    private fun launchActivity() {
+        Handler().postDelayed({
+            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != null && FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
+                mainIntent = Intent(this@SplashActivity, MainActivity::class.java)
+             else
+                mainIntent = Intent(this@SplashActivity, LoginActivity::class.java)
+
+            startActivity(mainIntent)
+            finish()
+        }, SPLASH_DISPLAY_LENGTH.toLong())
+    }
+
+    private fun getCurrentVersion() {
+        val pm = this.packageManager
+        var pInfo: PackageInfo? = null
+        try {
+            pInfo = pm.getPackageInfo(this.packageName, 0)
+        } catch (e1: PackageManager.NameNotFoundException) {
+            e1.printStackTrace()
+        }
+
+        if (pInfo != null) {
+            currentVersion = pInfo.versionName
+        }
+        mTask = ForceUpdateAsync(currentVersion, this).execute() as ForceUpdateAsync
+    }
+
+    inner class ForceUpdateAsync(private val currentVersion: String, private val context: Context) : AsyncTask<String, String, JSONObject>() {
+        private var latestVersion: String? = null
+
+        override fun doInBackground(vararg params: String): JSONObject {
+            try {
+                latestVersion = Jsoup.connect("https://play.google.com/store/apps/details?id=" + context.packageName + "&hl=en")
+                        .timeout(30000)
+                        .userAgent("Mozilla/5.0 (Windows; U; WindowsNT 5.1; en-US; rv1.8.1.6) Gecko/20070725 Firefox/2.0.0.6")
+                        .referrer("http://www.google.com")
+                        .get()
+                        .select("div[itemprop=softwareVersion]")
+                        .first()
+                        .ownText()
+            } catch (e: IOException) {
+                e.printStackTrace()
+            }
+            return JSONObject()
+        }
+        override fun onPostExecute(jsonObject: JSONObject) {
+            if (latestVersion != null) {
+                if (!currentVersion.equals(latestVersion!!, ignoreCase = true)) {
+                    if (context !is SplashActivity) {
+                        if (!(context as SplashActivity).isFinishing) {
+                            forceUpdateContainer?.visibility = View.VISIBLE
+                        }
+                    }
+                } else {
+                    checkValidation()
+                }
+            } else {
+                checkValidation()
+            }
+            super.onPostExecute(jsonObject)
+        }
+    }
+
+    private fun checkValidation() {
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
+            observeDriverActivationState()
+        else {
+            startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
+            finish()
+        }
+    }
+}
