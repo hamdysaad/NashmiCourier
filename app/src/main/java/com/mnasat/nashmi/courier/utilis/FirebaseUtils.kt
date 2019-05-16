@@ -47,13 +47,9 @@ fun logView(fireBaseAnalytics: FirebaseAnalytics ,activity: Activity) {
                 // Get deep link from result (may be null if no link is found)
                 var deepLink: Uri? = null
                 if (pendingDynamicLinkData != null) {
-                    deepLink = pendingDynamicLinkData!!.getLink()
-                    if (deepLink!!.path != null && deepLink!!.path!!.length > 0) {
-                        activity.startActivity(Intent(activity, cls))
-                    }
+                    deepLink = pendingDynamicLinkData!!.link
+                    activity.startActivity(Intent(activity, cls))
                 }
-
-
             }
             .addOnFailureListener(activity) { e -> Log.w(TAG, "getDynamicLink:onFailure", e) }
  }

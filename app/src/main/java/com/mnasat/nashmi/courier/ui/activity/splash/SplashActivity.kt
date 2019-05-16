@@ -40,7 +40,6 @@ import kotlinx.android.synthetic.main.force_update_view.*
 
 class SplashActivity : BaseActivity(),View.OnClickListener {
     companion object {
-        private val TAG = SplashActivity::class.java.simpleName
     }
     private  var mainIntent: Intent? = null
     private var SPLASH_DISPLAY_LENGTH = 2500
@@ -64,7 +63,6 @@ class SplashActivity : BaseActivity(),View.OnClickListener {
         logView(mFirebaseAnalytics!!, this)
 
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
-        getDeepLink(this, CompleteProfileActivity::class.java, TAG)
         getCurrentVersion()
         btnUpdate?.setOnClickListener (this)
         btnRetry?.setOnClickListener (this)
