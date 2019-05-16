@@ -62,13 +62,16 @@ android {
 }
 
 
-task switchToRelease() << {
-    copy {
-        description = 'Switches to RELEASE google-services.json'
-        from '../google-services-release.json'
-        into '.'
-        rename { String fileName ->
-            fileName.replace("google-services-release.json", "google-services.json")
+//task switchToRelease() << {
+task switchToRelease()  {
+    doLast {
+        copy {
+            description = 'Switches to RELEASE google-services.json'
+            from '../google-services-release.json'
+            into '.'
+            rename { String fileName ->
+                fileName.replace("google-services-release.json", "google-services.json")
+            }
         }
     }
 }
@@ -76,24 +79,30 @@ task switchToRelease() << {
 
 
 
-task switchToDemo() << {
-    copy {
-        description = 'Switches to DEBUG google-services.json'
-        from '../google-services-demo.json'
-        into '.'
-        rename { String fileName ->
-            fileName.replace("google-services-demo.json", "google-services.json")
+//task switchToDemo() << {
+task switchToDemo() {
+    doLast {
+        copy {
+            description = 'Switches to DEBUG google-services.json'
+            from '../google-services-demo.json'
+            into '.'
+            rename { String fileName ->
+                fileName.replace("google-services-demo.json", "google-services.json")
+            }
         }
     }
 }
 
-task switchToStage() << {
-    copy {
-        description = 'Switches to STAGE google-services.json'
-        from '../google-services-stage.json'
-        into '.'
-        rename { String fileName ->
-            fileName.replace("google-services-stage.json", "google-services.json")
+//task switchToStage() << {
+task switchToStage()  {
+    doLast {
+        copy {
+            description = 'Switches to STAGE google-services.json'
+            from '../google-services-stage.json'
+            into '.'
+            rename { String fileName ->
+                fileName.replace("google-services-stage.json", "google-services.json")
+            }
         }
     }
 }

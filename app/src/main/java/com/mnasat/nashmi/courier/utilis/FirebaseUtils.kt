@@ -3,17 +3,14 @@ package com.mnasat.nashmi.courier.utilis
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.Intent.getIntent
 import android.net.Uri
 import android.os.Bundle
-import android.support.v4.content.ContextCompat.startActivity
 import android.util.Log
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 
 
 fun getUserPhoneNumber(): String {
