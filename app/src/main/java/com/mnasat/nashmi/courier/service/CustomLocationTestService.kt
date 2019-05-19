@@ -1,33 +1,19 @@
 package com.mnasat.nashmi.courier.service
 
-import android.annotation.SuppressLint
 import android.app.*
-import android.content.Context
 import android.content.Intent
-import android.location.Location
-import android.location.LocationManager
 import android.util.Log
 import android.os.*
-import android.support.v4.app.NotificationCompat
 import android.support.v4.app.NotificationManagerCompat
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
-import android.app.NotificationManager
-import android.app.NotificationChannel
 import android.content.ComponentName
-import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.content.ServiceConnection
-import android.os.Build
 import com.appizona.yehiahd.fastsave.FastSave
-import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.gson.JsonObject
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception
-import android.widget.Toast
-import com.mnasat.nashmi.courier.socket.SOCKET_URL
-
 
 class CustomLocationTestService : Service(), HubConnectionListener {
     private val myBinder = LocalBinder()
@@ -42,13 +28,12 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         var isSocketConnected = false
         val SERVER_URL = "http://stage.nashmi.co/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
-
         var instance: CustomLocationTestService? = null
+
         val mConnection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName, service: IBinder) {
-                instance = (service as CustomLocationTestService.LocalBinder).getService()
+                instance = (service as LocalBinder).getService()
             }
-
             override fun onServiceDisconnected(name: ComponentName) {
                 instance = null
             }
@@ -109,16 +94,17 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             if (NetworkingUtils.isNetworkConnected
                     && NetworkingUtils.isConnectedFast(mainActivity!!)) {
                 if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-                    refreshToken()
+                    //commented recently
+//                    refreshToken()
 
-                    mainActivity?.runOnUiThread {
+//                    mainActivity?.runOnUiThread {
                         try {
                             Thread.sleep(1000)
                             reconnect()
                         } catch (e: Exception) {
                             e.printStackTrace()
                         }
-                    }
+//                    }
                 }
             }
         }
@@ -129,11 +115,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
     inner class LocalBinder : Binder() {
-        /* val service: CustomLocationTestService
-             get() {
-                 return this@CustomLocationTestService
-
-             }*/
         fun getService(): CustomLocationTestService {
             return this@CustomLocationTestService
         }
@@ -155,31 +136,26 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
-        connection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, CustomLocationTestService.TOKEN)
+        connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
         if (!isSocketConnected) {
             connection?.connect()
         }
         connection?.addListener(this)
-        //listening to method inside socket
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
         subscribeSocketError()
 
         val notificationIntent = Intent()
-        //PENDING_INTENT_REQUEST_CODE    PendingIntent.FLAG_UPDATE_CURRENT
         var pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
-        var foregroundNotification = createNotification(
-                CHANNEL_ID
-                , pendingIntent
-                , "Nashmi Service"
-                , "Doing background work"
+        var foregroundNotification = createNotification(this, CHANNEL_ID, pendingIntent, "Nashmi Service"
+                , "Background service is running"
                 , false)
         notificationManager.notify(1, foregroundNotification)
         this.startForeground(1, foregroundNotification)
 
-        return Service.START_STICKY
+        return START_STICKY
     }
 
     private fun subscribeSocketError() {
@@ -217,7 +193,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
 
     private fun doConnectSocket() {
         if (!isSocketConnected) {
-            connection = WebSocketHubConnectionP2(CustomLocationTestService.SERVER_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+            connection = WebSocketHubConnectionP2(SERVER_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
             connection?.connect()
             connection?.addListener(this)
 //            subscribeConnectionInfo()
@@ -234,7 +210,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             val jsonObject: JsonObject? = jsonData.asJsonObject
             var mainActivityIntent = Intent(this, MainActivity::class.java)
             mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
-//            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
             mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             startActivity(mainActivityIntent)
         }
@@ -250,17 +225,6 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         subscribe(CONNECTION_INFO, connectionListner)
     }
 
-    fun createNotification(channelType: String, pendingIntent: PendingIntent, title: String, text: String, setAutoCancel: Boolean): Notification {
-        return NotificationCompat.Builder(this, channelType)
-                .setContentTitle(title)
-                .setContentText(text)
-                .setContentIntent(pendingIntent)
-                .setAutoCancel(setAutoCancel)
-                .setSmallIcon(R.drawable.ic_map_pin)
-                .setChannelId(channelType)
-                .setOngoing(true)
-                .build()
-    }
 
     override fun onCreate() {
         super.onCreate()
