@@ -37,39 +37,43 @@ class SplashScreenRepository {
 
     fun getDriverActivationState(responseListener: ResponseListener) {
 
-        var userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN,"")
-        var userRefreshToken = FastSave.getInstance().getString(REFRESH_TOKEN,"")
+        var userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+        var userRefreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
         var refreshTokenModel = RefreshTokenModel()
         refreshTokenModel.accessToken = userAccessToken
         refreshTokenModel.refreshToken = userRefreshToken
-        val call: Call<LoginResponse> =   ApiManager().networkInterface.refreshToken(refreshTokenModel)
+        val call: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel)
         call.enqueue(object : Callback<LoginResponse> {
             override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
                 t.printStackTrace()
                 responseListener.onFailure()
             }
+
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
                 //https status error
-                if (!response.isSuccessful) {
-                    responseListener.onFailure(response)
+                if (!response.isSuccessful && response.code() != 500) {
+                        responseListener.onFailure(response)
+                    return
+                }else if ( response.code() == 500){
+                    responseListener.onFailure()
                     return
                 }
                 var loginResponse = response.body() as LoginResponse
-                if (loginResponse.status == "Failure"){
+                if (loginResponse.status == "Failure") {
                     responseListener.onFailure(response)
                     return
                 }
 
                 //parse response
-                FastSave.getInstance().saveString(USER_ACCESS_TOKEN,loginResponse.response.access_token)
-                FastSave.getInstance().saveString(REFRESH_TOKEN,loginResponse.response.refreshToken)
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse.response.access_token)
+                FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse.response.refreshToken)
                 callDriverActivationStatus(responseListener)
             }
         })
 
     }
 
-    fun callDriverActivationStatus(responseListener: ResponseListener){
+    fun callDriverActivationStatus(responseListener: ResponseListener) {
         ApiManager().networkInterface.getDriverActivationState()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -87,7 +91,7 @@ class SplashScreenRepository {
                         if (statusCode == 200) {
                             responseListener.onSuccess(response)
                         } else if (statusCode == 400 || statusCode == 401) {
-                            Log.d("SplashScreen",""+FastSave.getInstance().getString(IS_TOKEN_REFRESHED, ""))
+                            Log.d("SplashScreen", "" + FastSave.getInstance().getString(IS_TOKEN_REFRESHED, ""))
                             if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
                                 return
                             } else {
