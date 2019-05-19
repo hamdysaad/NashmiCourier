@@ -37,6 +37,7 @@ import java.util.concurrent.TimeUnit
 import android.support.v4.content.ContextCompat.startActivity
 import android.util.Base64
 import android.util.LayoutDirection
+import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.fcm.FCMManager
@@ -304,4 +305,19 @@ fun setAppViewDirection(): Int {
         layoutDirection = LayoutDirection.RTL
     }
     return layoutDirection
+}
+
+
+fun disableBackButton(rootView : View){
+    rootView.isFocusableInTouchMode = true
+    rootView.requestFocus()
+    rootView.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            if (keyCode == KeyEvent.KEYCODE_BACK) {
+
+                return@OnKeyListener true
+            }
+        }
+        false
+    })
 }

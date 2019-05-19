@@ -277,17 +277,20 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         if (jsonString != null) {
+
+            disableBackButton(rootView)
             header.visibility = View.VISIBLE
             driver_new_order_footer.visibility = View.VISIBLE
             driverOnOrOffContainer.visibility = View.GONE
             btn_detect_location.visibility = View.GONE
+
             response = Parser.getClientDataFromJson(jsonString!!)
             setUIData()
 
             if (map != null) {
                 Handler().postDelayed({
-                    //                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
-                    getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
+                                        getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+//                    getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
                 }, 3000)
 
             } else {
@@ -321,7 +324,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
     }
 
-    @SuppressLint("LogNotTimber")
+   /* @SuppressLint("LogNotTimber")
     fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
         model.getDirectionLiveData(pickupLocation.latitude.toString()
                 + ","
@@ -347,7 +350,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                         }
                     })
                 })
-    }
+    }*/
 
     private val gpsReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {

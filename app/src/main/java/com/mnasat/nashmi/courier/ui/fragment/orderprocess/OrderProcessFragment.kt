@@ -225,21 +225,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
         }, 5000)
 
-
-
-
-        rootView.isFocusableInTouchMode = true
-        rootView.requestFocus()
-        rootView.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
-            if (event.action == KeyEvent.ACTION_DOWN) {
-                if (keyCode == KeyEvent.KEYCODE_BACK) {
-
-                    return@OnKeyListener true
-                }
-            }
-            false
-        })
-
+        disableBackButton(rootView)
 
         return rootView
     }
@@ -384,7 +370,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         mapMarker = map.addMarker(sourceMarker)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
-        map.mapType = GoogleMap.MAP_TYPE_NORMAL
+       // map.mapType = GoogleMap.MAP_TYPE_NORMAL
 
         oldLocationLat = easyWayLocation.latitude
         oldLocationLong = easyWayLocation.longitude

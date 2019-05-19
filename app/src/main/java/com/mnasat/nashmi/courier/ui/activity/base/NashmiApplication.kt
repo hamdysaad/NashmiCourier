@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.os.IBinder
 import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
+import com.google.android.gms.maps.MapsInitializer
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.mnasat.nashmi.courier.fcm.FCMManager
@@ -35,6 +36,7 @@ class NashmiApplication : Application() {
         super.onCreate()
         FastSave.init(applicationContext)
         instance = this
+        MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
         createNotificationChannel(CHANNEL_CLICK)
         FCMManager.prepareFCMToken(baseContext)
