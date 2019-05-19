@@ -66,7 +66,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             if (!isSocketConnected) {
                 reconnect()
             } else {
-                connection?.invoke(event, parameters)
+                connection?.invoke(this.event, this.parameters)
             }
             Log.d("CustomLocationService", "" + event)
         } catch (e: RuntimeException) {
@@ -203,12 +203,12 @@ class CustomLocationTestService : Service(), HubConnectionListener {
                     logOut()
                     return@HubEventListener
                 }
-//                 connection?.connect()
             }
         }
         subscribe(SOCKET_ERROR, eventListener)
     }
 
+    @Synchronized
     fun reconnect() {
         Log.e(SOCKET_TAG, "reconnect")
         isSocketConnected = false
@@ -278,7 +278,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         super.onDestroy()
         if (connection != null) {
             try {
-                if (connection!!.isConnected) {
+                if (isSocketConnected) {
                     connection!!.disconnect()
                     Log.d("CustomLocationService", "OnDestroy : Connection is closed")
                 }

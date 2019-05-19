@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.utilis.LocaleUtils
 import com.mnasat.nashmi.courier.utilis.getDeepLink
 import rx.functions.Action1
 import com.google.android.gms.maps.MapView
+import com.mnasat.nashmi.courier.fcm.FCMManager
 import rx.Observable
 import rx.android.schedulers.AndroidSchedulers
 import rx.schedulers.Schedulers
@@ -34,6 +35,8 @@ open class BaseActivity : AppCompatActivity() {
                 }, DEEP_LINK_DELAY.toLong())
 
         initializeGoogleMap()
+       // FCMManager.prepareFCMToken(baseContext)
+
         //  Fixed Portrait orientation
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
     }

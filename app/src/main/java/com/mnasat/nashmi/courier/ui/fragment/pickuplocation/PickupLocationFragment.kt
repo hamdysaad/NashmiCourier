@@ -143,9 +143,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (!MainActivity.isFcmSent) {
             var updateFcmTokenModel = FcmModel()
             updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
+            Log.d(TAG,"Firebase token: "+FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
             model.updateFcmToken(updateFcmTokenModel)
             model.fcmTokenStatus.observe(this, Observer {
                 Log.d("PickupLocationFragment", it)
+
             })
         }
 
@@ -373,17 +375,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        if (CustomLocationTestService.isSocketConnected) {
-            if (CustomLocationTestService.instance != null) {
-                CustomLocationTestService.instance?.connection?.disconnect()
-            }
-        }
-        fusedLocationClient.removeLocationUpdates(locationCallback)
-        if (CustomLocationTestService.isSocketConnected)
-            activity?.unbindService(CustomLocationTestService.mConnection)
-    }
 
     private fun setUpMap() {
         if (ActivityCompat.checkSelfPermission(activity!!,
@@ -410,6 +401,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     override fun onStop() {
         super.onStop()
+        stopService()
+
         fusedLocationClient.removeLocationUpdates(locationCallback)
     }
 
