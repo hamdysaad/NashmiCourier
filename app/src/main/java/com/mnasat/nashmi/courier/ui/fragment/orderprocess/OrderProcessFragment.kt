@@ -226,6 +226,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }, 5000)
 
         disableBackButton(rootView)
+        (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
 
         return rootView
     }
@@ -391,19 +392,21 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     }
 
     fun setUiData() {
-        updateOrderStatusModel.orderId = response.order.id
-        clientName = response.user.fullName
-        clientPhoneNumber = response.user.phoneNumber
-        pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
-        dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+        if (response.order !=null) {
+            updateOrderStatusModel.orderId = response.order.id
+            clientName = response.user.fullName
+            clientPhoneNumber = response.user.phoneNumber
+            pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
+            dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
 
-        if (response.user != null && response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty()) {
-            Picasso
-                    .with(activity)
-                    .load(response.user.profilePictureUrl)
-                    .resize(100, 100)
-                    .centerCrop()
-                    .into(iv_search_driver_loading)
+            if (response.user != null && response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty()) {
+                Picasso
+                        .with(activity)
+                        .load(response.user.profilePictureUrl)
+                        .resize(100, 100)
+                        .centerCrop()
+                        .into(iv_search_driver_loading)
+            }
         }
     }
 

@@ -146,6 +146,11 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         ib_notification_main.visibility = View.VISIBLE
     }
 
+    fun enableOrDisableToolbarMenuButton(isEnabled : Boolean) {
+        ib_menu_main_fragment.isEnabled = isEnabled
+    }
+
+
 
 
     private fun prepareLoggedInMenuItems() {

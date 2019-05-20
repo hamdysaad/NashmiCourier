@@ -12,7 +12,9 @@ import android.content.ComponentName
 import android.content.ServiceConnection
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.ResponseListener
 import com.smartarmenia.dotnetcoresignalrclientjava.*
+import retrofit2.Response
 import java.lang.Exception
 
 class CustomLocationTestService : Service(), HubConnectionListener {
@@ -22,6 +24,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     private var event: String? = null
     private var parameters: Any? = null
     val SOCKET_TAG = "testSocket"
+    private var socketServiceRepo: SocketServiceRepo = SocketServiceRepo()
+
 
     companion object {
         var connectionId: String = ""
@@ -34,6 +38,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             override fun onServiceConnected(name: ComponentName, service: IBinder) {
                 instance = (service as LocalBinder).getService()
             }
+
             override fun onServiceDisconnected(name: ComponentName) {
                 instance = null
             }
@@ -87,25 +92,12 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     }
 
     override fun onError(exception: Exception?) {
-        Log.e("CustomLocationService", "Error")
+        Log.e("CustomLocationService", "Socket Exception Error")
         isSocketConnected = false
         exception!!.printStackTrace()
-        if (mainActivity != null) {
-            if (NetworkingUtils.isNetworkConnected
-                    && NetworkingUtils.isConnectedFast(mainActivity!!)) {
-                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-                    //commented recently
-//                    refreshToken()
-
-//                    mainActivity?.runOnUiThread {
-                        try {
-                            Thread.sleep(1000)
-                            reconnect()
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-//                    }
-                }
+        if (NetworkingUtils.isNetworkConnected) {
+            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
+                callingRefreshTokenApi()
             }
         }
     }
@@ -148,8 +140,8 @@ class CustomLocationTestService : Service(), HubConnectionListener {
         subscribeSocketError()
 
         val notificationIntent = Intent()
-        var pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
-        var foregroundNotification = createNotification(this, CHANNEL_ID, pendingIntent, "Nashmi Service"
+        val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
+        val foregroundNotification = createNotification(this, CHANNEL_ID, pendingIntent, "Nashmi Service"
                 , "Background service is running"
                 , false)
         notificationManager.notify(1, foregroundNotification)
@@ -167,21 +159,34 @@ class CustomLocationTestService : Service(), HubConnectionListener {
             Log.e("CustomLocationService", "message=$message")
             if (errorType == UNAUTHORIZED) {
                 if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-                    refreshToken()
-                    try {
-                        Thread.sleep(1000)
-                        reconnect()
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
+//                    callingRefreshTokenApi()
                 } else {
-                    stopSelf()
                     logOut()
+                    stopSelf()
                     return@HubEventListener
                 }
             }
         }
         subscribe(SOCKET_ERROR, eventListener)
+    }
+
+    private fun callingRefreshTokenApi() {
+        val isTokenBeingRefreshed: String = FastSave.getInstance().getString(IS_TOKEN_BEING_REFRESHED, "")
+        if (isTokenBeingRefreshed.isNotEmpty() || isTokenBeingRefreshed == "false")
+            socketServiceRepo.refreshToken(object : ResponseListener {
+                override fun onSuccess(response: Response<*>) {
+                    reconnect()
+                }
+
+                override fun onFailure(response: Response<*>) {
+                }
+
+                override fun onFailure() {
+                    logOut()
+                    stopSelf()
+                }
+
+            })
     }
 
     @Synchronized
@@ -229,6 +234,7 @@ class CustomLocationTestService : Service(), HubConnectionListener {
     override fun onCreate() {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
+
     }
 
     fun disConnectSocket() {

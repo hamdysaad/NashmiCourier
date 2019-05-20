@@ -160,7 +160,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             detectLocation()
         }
 
-//        model.isDriverStatusChanged()
+
         toggleSwitch.setOnToggledListener { toggleableView, isOn ->
             val driverStatusModel = ChangeDriverStatusModel()
             driverStatusModel.isOnline = isOn
@@ -208,10 +208,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (activity != null) {
                 sendDriverLocationModel.orderId = orderId
                 CustomLocationTestService.instance?.sendMessage("DeclineOrder", sendDriverLocationModel)
-
-                val intent = Intent(activity, MainActivity::class.java)
-                activity!!.finish()
-                activity!!.startActivity(intent)
+               Handler().postDelayed({
+                   val intent = Intent(activity, MainActivity::class.java)
+                   activity!!.finish()
+                   activity!!.startActivity(intent)
+               },0)
             }
         }
         mReceiver = FetchAddressResultReceiver(Handler())
@@ -249,9 +250,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             CustomLocationTestService.instance?.connection?.disconnect()
             CustomLocationTestService.instance?.disConnectSocket()
         }
-        val intent = Intent(activity, CustomLocationTestService::class.java)
-        activity!!.stopService(intent)
-        activity!!.unbindService(CustomLocationTestService.mConnection)
+        if(CustomLocationTestService.isSocketConnected) {
+            val intent = Intent(activity, CustomLocationTestService::class.java)
+            activity!!.stopService(intent)
+            activity!!.unbindService(CustomLocationTestService.mConnection)
+        }
     }
 
     private fun enableToggleSwitch() {
@@ -285,7 +288,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             driver_new_order_footer.visibility = View.VISIBLE
             driverOnOrOffContainer.visibility = View.GONE
             btn_detect_location.visibility = View.GONE
-
+            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
             response = Parser.getClientDataFromJson(jsonString!!)
             setUIData()
 
@@ -298,6 +301,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             } else {
                 isMapInitialized = false
             }
+        }else{
+            (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
         }
     }
 
