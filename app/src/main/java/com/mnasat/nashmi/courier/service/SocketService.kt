@@ -20,7 +20,7 @@ import java.lang.Exception
 class SocketService : Service(), HubConnectionListener {
     private val myBinder = LocalBinder()
     var mainActivity: MainActivity? = null
-    var connection: HubConnection? = null
+    var connection: HubConnection? = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
     private var event: String? = null
     private var parameters: Any? = null
     val SOCKET_TAG = "testSocket"
@@ -60,8 +60,10 @@ class SocketService : Service(), HubConnectionListener {
             }
             Log.d("CustomLocationService", "" + event)
         } catch (e: RuntimeException) {
+            e.printStackTrace()
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
-                onError(e)
+//                reconnect()
+//            refreshToken()
             else {
                 stopSelf()
                 logOut()
@@ -93,12 +95,22 @@ class SocketService : Service(), HubConnectionListener {
 
     override fun onError(exception: Exception?) {
         Log.e("CustomLocationService", "Socket Exception Error")
-        isSocketConnected = false
+
         exception!!.printStackTrace()
+
+        /*
+        isSocketConnected = false
         if (NetworkingUtils.isNetworkConnected) {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
                 callingRefreshTokenApi()
             }
+        }*/
+    }
+
+
+    internal inner class ConnectSocket : Runnable {
+        override fun run() {
+            connection!!.connect()
         }
     }
 
@@ -128,11 +140,12 @@ class SocketService : Service(), HubConnectionListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
-        connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
+        val connect = ConnectSocket()
+        Thread(connect).start()
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
         if (!isSocketConnected) {
-            connection?.connect()
+            doConnectSocket()
         }
         connection?.addListener(this)
         subscribeToReceivedOrder()
@@ -159,7 +172,7 @@ class SocketService : Service(), HubConnectionListener {
             Log.e("CustomLocationService", "message=$message")
             if (errorType == UNAUTHORIZED) {
                 if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-//                    callingRefreshTokenApi()
+                    callingRefreshTokenApi()
                 } else {
                     logOut()
                     stopSelf()
@@ -199,10 +212,11 @@ class SocketService : Service(), HubConnectionListener {
     private fun doConnectSocket() {
         if (!isSocketConnected) {
             connection = WebSocketHubConnectionP2(SERVER_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-            connection?.connect()
+            val connect = ConnectSocket()
+            Thread(connect).start()
             connection?.addListener(this)
 //            subscribeConnectionInfo()
-//            subscribeSocketError()
+            subscribeSocketError()
             isSocketConnected = true
             if (event != null && parameters != null)
                 sendMessage(event!!, parameters!!)

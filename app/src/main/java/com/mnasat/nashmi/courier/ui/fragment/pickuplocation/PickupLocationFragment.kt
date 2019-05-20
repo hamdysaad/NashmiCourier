@@ -102,7 +102,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     lateinit var rootView: View
     var jsonString: String? = null
     var orderId: String? = null
+    var isToggleOn = false
     var sendDriverLocationModel = SendDriverLocationModel()
+    var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
     lateinit var ivMask: FrameLayout
 
     @SuppressLint("LogNotTimber")
@@ -137,7 +139,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (!MainActivity.isFcmSent) {
             var updateFcmTokenModel = FcmModel()
             updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-            Log.d(TAG,"Firebase token: "+FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
+            Log.d(TAG, "Firebase token: " + FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
             model.updateFcmToken(updateFcmTokenModel)
             model.fcmTokenStatus.observe(this, Observer {
                 Log.d("PickupLocationFragment", it)
@@ -185,13 +187,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         })
 
         model.driverMessage.observe(this, Observer {
-            //            Toast.makeText(activity?.baseContext, it, Toast.LENGTH_SHORT).show()
         })
 
         btnAccept.setOnClickListener {
-            SocketService.instance?.setActivity(activity as MainActivity)
-            sendDriverLocationModel.orderId = orderId
-            SocketService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
+            //  SocketService.instance?.setActivity(activity as MainActivity)
+            acceptOrderModel.orderId = orderId
+//            SocketService.instance?.connection?.connect()
+            SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
             val args = Bundle()
             args.putString(LOCATION, jsonString)
             Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
@@ -200,13 +202,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         btnReject.setOnClickListener {
             if (activity != null) {
-                sendDriverLocationModel.orderId = orderId
-                SocketService.instance?.sendMessage("DeclineOrder", sendDriverLocationModel)
-               Handler().postDelayed({
-                   val intent = Intent(activity, MainActivity::class.java)
-                   activity!!.finish()
-                   activity!!.startActivity(intent)
-               },0)
+                acceptOrderModel.orderId = orderId
+                SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
+                activity?.recreate()
+                /* Handler().postDelayed({
+                     val intent = Intent(activity, MainActivity::class.java)
+                     activity!!.finish()
+                     activity!!.startActivity(intent)
+                 }, 0)*/
             }
         }
         mReceiver = FetchAddressResultReceiver(Handler())
@@ -244,10 +247,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             SocketService.instance?.connection?.disconnect()
             SocketService.instance?.disConnectSocket()
         }
-        if(SocketService.isSocketConnected) {
+        if (SocketService.isSocketConnected) {
+            try {
             val intent = Intent(activity, SocketService::class.java)
             activity!!.stopService(intent)
             activity!!.unbindService(SocketService.mConnection)
+            } catch(e : RuntimeException) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -288,14 +295,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             if (map != null) {
                 Handler().postDelayed({
-                                        getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
 //                    getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
                 }, 3000)
 
             } else {
                 isMapInitialized = false
             }
-        }else{
+        } else {
             (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
         }
     }
@@ -325,33 +332,33 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
     }
 
-   /* @SuppressLint("LogNotTimber")
-    fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
-        model.getDirectionLiveData(pickupLocation.latitude.toString()
-                + ","
-                + pickupLocation.longitude, dropOffLocation.latitude.toString() + "," + dropOffLocation.longitude,
-                getString(R.string.google_maps_key))
-                .observe(this, Observer {
-                    model.getPoylineLiveData(it!!).observe(this, Observer {
-                        if (polylineArray != null) {
-                            for (polyline in polylineArray!!) {
-                                polyline.remove()
-                            }
-                        }
-                        if (it != null) {
-                            polylineArray = ArrayList(it.size)
-                            Log.d("reached here", "reached here")
-                            for (i in 0 until it.size) {
-                                val options = PolylineOptions()
-                                options.color(Color.YELLOW)
-                                options.width(10f)
-                                options.addAll(PolyUtil.decode(it[i]))
-                                polylineArray!![i] = map!!.addPolyline(options)
-                            }
-                        }
-                    })
-                })
-    }*/
+    /* @SuppressLint("LogNotTimber")
+     fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
+         model.getDirectionLiveData(pickupLocation.latitude.toString()
+                 + ","
+                 + pickupLocation.longitude, dropOffLocation.latitude.toString() + "," + dropOffLocation.longitude,
+                 getString(R.string.google_maps_key))
+                 .observe(this, Observer {
+                     model.getPoylineLiveData(it!!).observe(this, Observer {
+                         if (polylineArray != null) {
+                             for (polyline in polylineArray!!) {
+                                 polyline.remove()
+                             }
+                         }
+                         if (it != null) {
+                             polylineArray = ArrayList(it.size)
+                             Log.d("reached here", "reached here")
+                             for (i in 0 until it.size) {
+                                 val options = PolylineOptions()
+                                 options.color(Color.YELLOW)
+                                 options.width(10f)
+                                 options.addAll(PolyUtil.decode(it[i]))
+                                 polylineArray!![i] = map!!.addPolyline(options)
+                             }
+                         }
+                     })
+                 })
+     }*/
 
     private val gpsReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -400,9 +407,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     override fun onStop() {
         super.onStop()
-        stopService()
-
         fusedLocationClient.removeLocationUpdates(locationCallback)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        stopService()
     }
 
     override fun onResume() {
@@ -577,6 +587,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         }
     }
+
     @SuppressLint("LogNotTimber")
     private fun getAddress(latLng: LatLng): String {
         val geocoder = Geocoder(activity)
