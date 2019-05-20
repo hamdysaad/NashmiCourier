@@ -100,7 +100,7 @@
             android:name=".service.CustomLocationService"
             android:enabled="true" />
         <service
-            android:name=".service.CustomLocationTestService"
+            android:name=".service.SocketService"
             android:enabled="true" />
         <service
             android:name=".service.CustomJobIntentService"

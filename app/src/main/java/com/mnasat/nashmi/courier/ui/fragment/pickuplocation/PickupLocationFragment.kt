@@ -6,15 +6,12 @@ import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.*
 import android.content.pm.PackageManager
-import android.content.res.Resources
-import android.graphics.Color
 import android.location.Address
 import android.location.Geocoder
 import android.location.Location
 import android.location.LocationManager
 import android.os.Bundle
 import android.os.Handler
-import android.os.IBinder
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.ActivityOptionsCompat
 import android.support.v4.app.Fragment
@@ -24,12 +21,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.Toast
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
-import com.akexorcist.googledirection.constant.AvoidType
 import com.akexorcist.googledirection.model.Direction
 import com.akexorcist.googledirection.model.Leg
 import com.akexorcist.googledirection.util.DirectionConverter
@@ -45,7 +40,6 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.google.maps.GeoApiContext
-import com.google.maps.android.PolyUtil
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -195,9 +189,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         })
 
         btnAccept.setOnClickListener {
-            CustomLocationTestService.instance?.setActivity(activity as MainActivity)
+            SocketService.instance?.setActivity(activity as MainActivity)
             sendDriverLocationModel.orderId = orderId
-            CustomLocationTestService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
+            SocketService.instance?.sendMessage("AcceptOrder", sendDriverLocationModel)
             val args = Bundle()
             args.putString(LOCATION, jsonString)
             Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
@@ -207,7 +201,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         btnReject.setOnClickListener {
             if (activity != null) {
                 sendDriverLocationModel.orderId = orderId
-                CustomLocationTestService.instance?.sendMessage("DeclineOrder", sendDriverLocationModel)
+                SocketService.instance?.sendMessage("DeclineOrder", sendDriverLocationModel)
                Handler().postDelayed({
                    val intent = Intent(activity, MainActivity::class.java)
                    activity!!.finish()
@@ -220,7 +214,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     private fun launchService() {
         if (NetworkingUtils.isNetworkConnected) {
-            customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
+            customServiceIntent = Intent(activity, SocketService::class.java)
             val b = Bundle()
             if (lastLocation != null) {
                 b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
@@ -232,7 +226,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             customServiceIntent!!.putExtras(b)
             ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
             //for taking an object from service
-            activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+            activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
             toggleBtnStatus = true
 
         } else {
@@ -246,14 +240,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private fun stopService() {
         toggleBtnStatus = false
         MainActivity.isUpdateLocationOn = false
-        if ((CustomLocationTestService.instance != null)/* && CustomLocationTestService?.instance?.connection!!.isConnected*/) {
-            CustomLocationTestService.instance?.connection?.disconnect()
-            CustomLocationTestService.instance?.disConnectSocket()
+        if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
+            SocketService.instance?.connection?.disconnect()
+            SocketService.instance?.disConnectSocket()
         }
-        if(CustomLocationTestService.isSocketConnected) {
-            val intent = Intent(activity, CustomLocationTestService::class.java)
+        if(SocketService.isSocketConnected) {
+            val intent = Intent(activity, SocketService::class.java)
             activity!!.stopService(intent)
-            activity!!.unbindService(CustomLocationTestService.mConnection)
+            activity!!.unbindService(SocketService.mConnection)
         }
     }
 

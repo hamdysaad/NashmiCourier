@@ -1,21 +1,16 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 import android.annotation.SuppressLint
-import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import android.util.Log
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
-import com.mnasat.nashmi.courier.service.CustomLocationTestService
-import com.mnasat.nashmi.courier.service.Request
+import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
-import org.json.JSONObject
 
 
 class OrderProcessViewModel : ViewModel() {
@@ -26,7 +21,7 @@ class OrderProcessViewModel : ViewModel() {
     val orderStatusResponse = MutableLiveData<JsonObject>()
 
     @SuppressLint("StaticFieldLeak")
-    val mSocketService = CustomLocationTestService.instance
+    val mSocketService = SocketService.instance
     var step = MutableLiveData<Int>()
     var counter = 1
 

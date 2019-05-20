@@ -23,7 +23,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
-import com.mnasat.nashmi.courier.service.CustomLocationTestService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.utilis.*

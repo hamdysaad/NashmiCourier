@@ -11,7 +11,7 @@ import android.os.Message
 import android.util.Log
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 
-class CustomThread(var context: Context, firstLati: Double, firstLongi: Double) : Runnable {
+class UpdateLocationThread(var context: Context, firstLati: Double, firstLongi: Double) : Runnable {
 
     private val TAG = "Socket thread"
     private var mLocationManager: LocationManager? = null
@@ -113,7 +113,7 @@ class CustomThread(var context: Context, firstLati: Double, firstLongi: Double) 
             Log.v("Send lat", location.latitude.toString())
             Log.v("Send long", location.longitude.toString())
             Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
-            CustomLocationTestService.instance!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+            SocketService.instance!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
         }
     }
 }

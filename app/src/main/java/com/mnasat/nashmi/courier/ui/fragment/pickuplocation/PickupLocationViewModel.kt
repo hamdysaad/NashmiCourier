@@ -4,13 +4,7 @@ import android.app.Application
 import android.arch.lifecycle.AndroidViewModel
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.ViewModel
-import android.content.Context
 import android.util.Log
-import android.widget.Toast
-import com.appizona.yehiahd.fastsave.FastSave
-import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
@@ -18,8 +12,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
-import com.mnasat.nashmi.courier.service.CustomLocationTestService
-import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
+import com.mnasat.nashmi.courier.service.SocketService
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import retrofit2.Call
 import retrofit2.Callback
@@ -112,7 +105,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     var isOrderDismissedValue = false
 
     fun listenToOrderDismiss() {
-        CustomLocationTestService.instance?.subscribe("DismissOrder", HubEventListener {
+        SocketService.instance?.subscribe("DismissOrder", HubEventListener {
 
             Log.d("PickupLocationViewModel",""+it.arguments[0])
             if (it!!.arguments[0] !=null){

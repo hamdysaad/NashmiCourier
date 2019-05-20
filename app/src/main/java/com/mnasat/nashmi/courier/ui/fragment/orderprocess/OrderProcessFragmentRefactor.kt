@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 
 import android.Manifest
-import android.animation.ValueAnimator
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
@@ -29,7 +28,6 @@ import kotlinx.android.synthetic.main.fragment_order_process.view.*
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.view.KeyEvent
-import android.view.animation.LinearInterpolator
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
@@ -39,19 +37,17 @@ import com.akexorcist.googledirection.model.Leg
 import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.*
-import com.google.maps.android.PolyUtil
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
-import com.mnasat.nashmi.courier.service.CustomLocationTestService
+import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.fragment_order_process.*
-import org.json.JSONObject
 
 
 class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDriverStatusCustomDialog.ChangeStatusListener
@@ -257,14 +253,14 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
 
 
         ib_chat_driver_order_process.setOnClickListener {
-            if (CustomLocationTestService.instance == null || CustomLocationTestService.instance?.connection?.isConnected == false) {
-                var customServiceIntent = Intent(activity, CustomLocationTestService::class.java)
+            if (SocketService.instance == null || SocketService.instance?.connection?.isConnected == false) {
+                var customServiceIntent = Intent(activity, SocketService::class.java)
                 val b = Bundle()
                 b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT, "").toDouble())
                 b.putDouble(USER_CURRENT_LONG, FastSave.getInstance().getString(USER_CACHED_LNG, "").toDouble())
                 customServiceIntent.putExtras(b)
                 ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
-                activity?.bindService(customServiceIntent, CustomLocationTestService.mConnection, Context.BIND_AUTO_CREATE)
+                activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
             }
             args!!.putSerializable(ARG_COURIER, userData)
             Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
