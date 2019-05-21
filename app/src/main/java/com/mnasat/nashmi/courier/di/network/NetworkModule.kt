@@ -20,6 +20,7 @@ import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.network.HttpInterceptor
 import okhttp3.Dispatcher
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -121,7 +122,7 @@ class NetworkModule {
                             .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                             .addHeader("Accept-Language", getAppLanguage())
                             .build()
-                    /* var response = chain.proceed(newRequest)
+                     /*var response = chain.proceed(newRequest)
 
                      if (response.code() == 401 || response.code() == 400) {
                          if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false")

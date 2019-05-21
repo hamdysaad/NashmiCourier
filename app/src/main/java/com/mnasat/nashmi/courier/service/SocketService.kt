@@ -18,6 +18,7 @@ import retrofit2.Response
 import java.lang.Exception
 
 class SocketService : Service(), HubConnectionListener {
+    private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
     var mainActivity: MainActivity? = null
     var connection: HubConnection? = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
@@ -58,7 +59,7 @@ class SocketService : Service(), HubConnectionListener {
             } else {
                 connection?.invoke(this.event, this.parameters)
             }
-            Log.d("CustomLocationService", "" + event)
+            Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
@@ -94,7 +95,7 @@ class SocketService : Service(), HubConnectionListener {
     }
 
     override fun onError(exception: Exception?) {
-        Log.e("CustomLocationService", "Socket Exception Error")
+        Log.e(TAG, "Socket Exception Error")
 
         exception!!.printStackTrace()
 
@@ -168,9 +169,9 @@ class SocketService : Service(), HubConnectionListener {
             val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
             val errorType = infoObject!!.get("errorType").asInt
             val message = infoObject.get("message").asString
-            Log.e("CustomLocationService", "errorType=$errorType")
-            Log.e("CustomLocationService", "message=$message")
-            if (errorType == UNAUTHORIZED) {
+            Log.e(TAG, "errorType=$errorType")
+            Log.e(TAG, "message=$message")
+            if (errorType == UNAUTHORIZED || errorType == DISALLOWED_OPERATION) {
                 if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
                     callingRefreshTokenApi()
                 } else {
@@ -239,7 +240,7 @@ class SocketService : Service(), HubConnectionListener {
         val connectionListner = HubEventListener {
             val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
             connectionId = infoObject!!.get("connectionId").asString
-            Log.e("CustomLocationService", "connectionId=$connectionId")
+            Log.e(TAG ,"connectionId=$connectionId")
         }
         subscribe(CONNECTION_INFO, connectionListner)
     }
@@ -254,7 +255,7 @@ class SocketService : Service(), HubConnectionListener {
     fun disConnectSocket() {
         if (connection != null/* && connection!!.isConnected*/) {
             connection!!.disconnect()
-            Log.d("CustomLocationService", "OnDestroy : Connection is closed")
+            Log.d(TAG, "OnDestroy : Connection is closed")
         }
     }
 
@@ -264,11 +265,11 @@ class SocketService : Service(), HubConnectionListener {
             try {
                 if (isSocketConnected) {
                     connection!!.disconnect()
-                    Log.d("CustomLocationService", "OnDestroy : Connection is closed")
+                    Log.d(TAG, "OnDestroy : Connection is closed")
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
-                Log.e("CustomLocationService", "connection is null")
+                Log.e(TAG, "connection is null")
             }
         }
         try {
@@ -277,7 +278,7 @@ class SocketService : Service(), HubConnectionListener {
             return
         }
         stopSelf()
-        Log.d("CustomLocationService", "OnDestroy : Service is destroyed")
+        Log.d(TAG, "OnDestroy : Service is destroyed")
     }
 
     private fun updateDriverLocation() {

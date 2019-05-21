@@ -212,6 +212,30 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                  }, 0)*/
             }
         }
+
+        if (jsonString != null) {
+
+            disableBackButton(rootView)
+            header?.visibility = View.VISIBLE
+            driver_new_order_footer?.visibility = View.VISIBLE
+            driverOnOrOffContainer?.visibility = View.GONE
+            btn_detect_location?.visibility = View.GONE
+            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
+            response = Parser.getClientDataFromJson(jsonString!!)
+            setUIData()
+
+            if (map != null) {
+                Handler().postDelayed({
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+//                    getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
+                }, 3000)
+
+            } else {
+                isMapInitialized = false
+            }
+        } else {
+            (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
+        }
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 
@@ -253,7 +277,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             activity!!.stopService(intent)
             activity!!.unbindService(SocketService.mConnection)
             } catch(e : RuntimeException) {
-                e.printStackTrace();
+                e.printStackTrace()
+            } catch (e : IllegalArgumentException){
+                e.printStackTrace()
+            } catch (e : NullPointerException){
+                e.printStackTrace()
             }
         }
     }
@@ -284,15 +312,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         if (jsonString != null) {
 
-            disableBackButton(rootView)
-            header.visibility = View.VISIBLE
-            driver_new_order_footer.visibility = View.VISIBLE
-            driverOnOrOffContainer.visibility = View.GONE
-            btn_detect_location.visibility = View.GONE
-            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
-            response = Parser.getClientDataFromJson(jsonString!!)
-            setUIData()
-
             if (map != null) {
                 Handler().postDelayed({
                     getDirections(pickupItemLocation!!, dropOffItemLocation!!)
@@ -302,9 +321,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             } else {
                 isMapInitialized = false
             }
-        } else {
+        } /*else {
             (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
-        }
+        }*/
     }
 
     private fun setUIData() {
