@@ -40,7 +40,6 @@ class SocketServiceRepo {
                     FastSave.getInstance().saveString(IS_TOKEN_BEING_REFRESHED,"false")
                     if (!refreshResponse.isSuccessful) {
 
-
                         return
                     }
                     //parse response

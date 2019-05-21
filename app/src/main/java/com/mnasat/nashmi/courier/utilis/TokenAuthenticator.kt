@@ -1,12 +1,9 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.os.ConditionVariable
-import android.os.SystemClock
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.ResponseListener
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import java.io.IOException
-
 import okhttp3.Authenticator
 import okhttp3.Request
 import okhttp3.Response
@@ -40,7 +37,7 @@ class TokenAuthenticator : Authenticator {
 
     private val LOCK = ConditionVariable(true)
     private val mIsRefreshing = AtomicBoolean(false)
-    private val REFRESH_WAIT_TIMEOUT = 5000
+    private val REFRESH_WAIT_TIMEOUT = 4000
     @Throws(IOException::class)
     @Synchronized
     override fun authenticate(route: Route?, response: Response): Request? {

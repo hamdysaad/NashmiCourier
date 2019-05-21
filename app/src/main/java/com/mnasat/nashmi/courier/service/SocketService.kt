@@ -54,21 +54,22 @@ class SocketService : Service(), HubConnectionListener {
         this.event = event
         this.parameters = parameters
         try {
-            if (!isSocketConnected) {
+            /*if (!isSocketConnected) {
                 reconnect()
             } else {
                 connection?.invoke(this.event, this.parameters)
-            }
+            }*/
+            connection?.invoke(this.event, this.parameters)
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
-            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
+           /* if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
 //                reconnect()
 //            refreshToken()
             else {
                 stopSelf()
                 logOut()
-            }
+            }*/
         }
     }
 
@@ -90,7 +91,7 @@ class SocketService : Service(), HubConnectionListener {
     override fun onDisconnected() {
         isSocketConnected = false
         Log.d("Socket Service", "disconnected")
-        subscribeSocketError()
+//        subscribeSocketError()
         thread?.interrupt()
     }
 
@@ -145,13 +146,13 @@ class SocketService : Service(), HubConnectionListener {
         Thread(connect).start()
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
-        if (!isSocketConnected) {
+        /*if (!isSocketConnected) {
             doConnectSocket()
-        }
+        }*/
         connection?.addListener(this)
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
-        subscribeSocketError()
+//        subscribeSocketError()
 
         val notificationIntent = Intent()
         val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
@@ -193,11 +194,11 @@ class SocketService : Service(), HubConnectionListener {
                 }
 
                 override fun onFailure(response: Response<*>) {
+
                 }
 
                 override fun onFailure() {
-                    logOut()
-                    stopSelf()
+
                 }
 
             })
@@ -217,7 +218,7 @@ class SocketService : Service(), HubConnectionListener {
             Thread(connect).start()
             connection?.addListener(this)
 //            subscribeConnectionInfo()
-            subscribeSocketError()
+//            subscribeSocketError()
             isSocketConnected = true
             if (event != null && parameters != null)
                 sendMessage(event!!, parameters!!)
