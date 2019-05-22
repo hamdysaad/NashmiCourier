@@ -165,7 +165,8 @@
 
     <string name="current_night_mode" translatable="false">current_night_mode</string>
     <string name="mapbox">تتبع</string>
-
+    <string name="back">تراجع</string>
+    <string name="cancel_order_txt">هل تريد حقا الغاء الطلب</string>
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

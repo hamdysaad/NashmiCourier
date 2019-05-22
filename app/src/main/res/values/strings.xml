@@ -180,6 +180,8 @@
     <string name="explanation">You have to enable permission to track your own location</string>
     <string name="current_night_mode" translatable="false">current_night_mode</string>
     <string name="mapbox">Tracking</string>
+    <string name="back">Back</string>
+    <string name="cancel_order_txt">You really want to cancel the request</string>
 
 
     <string-array name="arr_order_steps">
