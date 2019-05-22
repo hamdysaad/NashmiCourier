@@ -52,7 +52,7 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick {
         btnCancel = dialog?.findViewById(R.id.btnCancel)
         rvReasons = dialog?.findViewById(R.id.rvReasons)
         rvReasons?.layoutManager = LinearLayoutManager(context)
-        rvReasons?.adapter = CancellationReasonsAdapter(context, setReasons(),this)
+        rvReasons?.adapter = CancellationReasonsAdapter(context!!, setReasons(),this)
 
         btnCancel?.setOnClickListener {
             dialog?.dismiss()
