@@ -6,8 +6,6 @@ import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.*
 import android.content.pm.PackageManager
-import android.location.Address
-import android.location.Geocoder
 import android.location.Location
 import android.location.LocationManager
 import android.os.Bundle
@@ -23,11 +21,6 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.navigation.Navigation
-import com.akexorcist.googledirection.DirectionCallback
-import com.akexorcist.googledirection.GoogleDirection
-import com.akexorcist.googledirection.model.Direction
-import com.akexorcist.googledirection.model.Leg
-import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException
 import com.google.android.gms.common.GooglePlayServicesRepairableException
@@ -53,11 +46,11 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
-import java.io.IOException
 
 
 class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
 
+    private var isLocationPermissionGranted: Boolean = false
     private val TAG = PickupLocationFragment::class.java.simpleName
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
@@ -83,8 +76,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         private const val PLACE_PICKER_REQUEST = 3
     }
 
-    private var polylineArray: ArrayList<Polyline>? = null
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -102,8 +93,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     lateinit var rootView: View
     var jsonString: String? = null
     var orderId: String? = null
-    var isToggleOn = false
-    var sendDriverLocationModel = SendDriverLocationModel()
     var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
     lateinit var ivMask: FrameLayout
 
@@ -127,6 +116,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (it != null)
                 Log.d("PickupLocationFragment", it)
         })
+
         return rootView
     }
 
@@ -143,7 +133,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             model.updateFcmToken(updateFcmTokenModel)
             model.fcmTokenStatus.observe(this, Observer {
                 Log.d("PickupLocationFragment", it)
-
             })
         }
 
@@ -224,11 +213,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             response = Parser.getClientDataFromJson(jsonString!!)
             setUIData()
 
-            if (map != null) {
+            if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
                 Handler().postDelayed({
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
 //                    getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
-                }, 3000)
+                }, 200)
 
             } else {
                 isMapInitialized = false
@@ -273,14 +262,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
         if (SocketService.isSocketConnected) {
             try {
-            val intent = Intent(activity, SocketService::class.java)
-            activity!!.stopService(intent)
-            activity!!.unbindService(SocketService.mConnection)
-            } catch(e : RuntimeException) {
+                val intent = Intent(activity, SocketService::class.java)
+                activity!!.stopService(intent)
+                activity!!.unbindService(SocketService.mConnection)
+            } catch (e: RuntimeException) {
                 e.printStackTrace()
-            } catch (e : IllegalArgumentException){
+            } catch (e: IllegalArgumentException) {
                 e.printStackTrace()
-            } catch (e : NullPointerException){
+            } catch (e: NullPointerException) {
                 e.printStackTrace()
             }
         }
@@ -312,11 +301,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         if (jsonString != null) {
 
-            if (map != null) {
+            if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
                 Handler().postDelayed({
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
 //                    getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
-                }, 3000)
+//                }, 3000)
+                }, 0)
 
             } else {
                 isMapInitialized = false
@@ -351,33 +341,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
     }
 
-    /* @SuppressLint("LogNotTimber")
-     fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
-         model.getDirectionLiveData(pickupLocation.latitude.toString()
-                 + ","
-                 + pickupLocation.longitude, dropOffLocation.latitude.toString() + "," + dropOffLocation.longitude,
-                 getString(R.string.google_maps_key))
-                 .observe(this, Observer {
-                     model.getPoylineLiveData(it!!).observe(this, Observer {
-                         if (polylineArray != null) {
-                             for (polyline in polylineArray!!) {
-                                 polyline.remove()
-                             }
-                         }
-                         if (it != null) {
-                             polylineArray = ArrayList(it.size)
-                             Log.d("reached here", "reached here")
-                             for (i in 0 until it.size) {
-                                 val options = PolylineOptions()
-                                 options.color(Color.YELLOW)
-                                 options.width(10f)
-                                 options.addAll(PolyUtil.decode(it[i]))
-                                 polylineArray!![i] = map!!.addPolyline(options)
-                             }
-                         }
-                     })
-                 })
-     }*/
 
     private val gpsReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -386,12 +349,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
                     if (map != null) {
                         tvEnableGps.visibility = View.GONE
-                        Handler().postDelayed({
-                            val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
-                            map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
-                            )
-                            placeMarkerOnMap(currentLatLng, 1)
-                        }, 3000)
+//                        Handler().postDelayed({
+                        val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
+                        map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
+                        )
+                        placeMarkerOnMap(currentLatLng, 1, map!!, activity!!)
+//                        }, 200)
                     }
                 } else {
                     tvEnableGps.visibility = View.VISIBLE
@@ -400,26 +363,54 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
-
     private fun setUpMap() {
         if (ActivityCompat.checkSelfPermission(activity!!,
                         android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(activity!!,
                     arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), LOCATION_PERMISSION_REQUEST_CODE)
+
+            if (ActivityCompat.shouldShowRequestPermissionRationale(activity!!,
+                            android.Manifest.permission.ACCESS_FINE_LOCATION)) {
+
+                //Prompt the user once explanation has been shown
+//                requestPermissions(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), LOCATION_PERMISSION_REQUEST_CODE)
+                activity?.finish()
+            }
+
             return
+
         }
         map?.isMyLocationEnabled = false
         //Changing the Map Type
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 
-        Handler().postDelayed({ ivMask.visibility = View.GONE }, 1500)
-        Handler().postDelayed({ detectLocation() }, 3000)
+        ivMask.visibility = View.GONE
+        detectLocation()
+
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            LOCATION_PERMISSION_REQUEST_CODE ->
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    onMapReady(map!!)
+
+                } else {
+                    if (ActivityCompat.shouldShowRequestPermissionRationale(activity!!,
+                                    android.Manifest.permission.ACCESS_FINE_LOCATION)) {
+
+                        // case 4 User has denied permission but not permanently
+                        Toast.makeText(activity!!,"Permission denied",Toast.LENGTH_SHORT).show()
+                    }
+                }
+        }
     }
 
     override fun onPause() {
         super.onPause()
-        if (gpsReceiver != null)
-            activity!!.unregisterReceiver(gpsReceiver)
+        activity!!.unregisterReceiver(gpsReceiver)
         fusedLocationClient.removeLocationUpdates(locationCallback)
         mReceiver!!.setReceiver(null)
     }
@@ -449,7 +440,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
 
         if (!locationUpdateState) {
-            startLocationUpdates()
+            startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
         }
         if (MainActivity.isUpdateLocationOn) {
             toggleSwitch.isOn = true
@@ -496,40 +487,26 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (requestCode == REQUEST_CHECK_SETTINGS) {
             if (resultCode == Activity.RESULT_OK) {
                 locationUpdateState = true
-                startLocationUpdates()
+                startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
             }
         }
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (resultCode == Activity.RESULT_OK) {
                 if (map != null) {
-                    Handler().postDelayed({
-                        detectLocation()
-                    }, 2000)
-                } else {
-                    setUpMap()
+                    detectLocation()
                 }
             }
         }
         if (requestCode == PLACE_PICKER_REQUEST) {
             if (resultCode == Activity.RESULT_OK) {
                 val place = PlacePicker.getPlace(data, activity)
-                placeMarkerOnMap(place.latLng, 0)
+                placeMarkerOnMap(place.latLng, 0, map!!, activity!!)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
             progress_bar_pickup_location.visibility = View.INVISIBLE
         }
     }
 
-    private fun placeMarkerOnMap(location: LatLng, type: Int) {
-        map?.clear()
-        val markerOptions = MarkerOptions().position(location)
-        val titleStr = getAddress(location)  // add these two lines
-        markerOptions.title(titleStr)
-        if (type == 1) { //user current location
-            markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin));
-        }
-        map?.addMarker(markerOptions)
-    }
 
     private fun createLocationRequest() {
         locationRequest = LocationRequest()
@@ -544,16 +521,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         task.addOnSuccessListener {
             locationUpdateState = true
-            startLocationUpdates()
+            startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
         }
         task.addOnFailureListener { e ->
-            // 6
             if (e is ResolvableApiException) {
-                // Location settings are not satisfied, but this can be fixed
-                // by showing the user a dialog.
                 try {
-                    // Show the dialog by calling startResolutionForResult(),
-                    // and check the result in onActivityResult().
+
                     e.startResolutionForResult(activity,
                             REQUEST_CHECK_SETTINGS)
                 } catch (sendEx: IntentSender.SendIntentException) {
@@ -565,7 +538,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     private fun loadPlacePicker() {
         val builder = PlacePicker.IntentBuilder()
-
         try {
             val bundle: Bundle = ActivityOptionsCompat.makeCustomAnimation(activity!!.baseContext, R.anim.slide_up_info, R.anim.slide_down_info).toBundle()!!;
             val intent: Intent = builder.build(activity)
@@ -578,85 +550,18 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
-
-    private fun startLocationUpdates() {
-        if (ActivityCompat.checkSelfPermission(activity!!,
-                        android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(activity!!,
-                    arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
-                    LOCATION_PERMISSION_REQUEST_CODE)
-            return
-        }
-        fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null /* Looper */)
-    }
-
     @SuppressLint("MissingPermission")
     private fun detectLocation() {
         if (activity != null && fusedLocationClient.lastLocation != null) {
-
             fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
                 // Got last known location. In some rare situations this can be null.
                 if (location != null) {
                     lastLocation = location
                     val currentLatLng = LatLng(location.latitude, location.longitude)
                     map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-                    placeMarkerOnMap(currentLatLng, 1)
-
+                    placeMarkerOnMap(currentLatLng, 1, map!!, activity!!)
                 }
             }
         }
     }
-
-    @SuppressLint("LogNotTimber")
-    private fun getAddress(latLng: LatLng): String {
-        val geocoder = Geocoder(activity)
-        val addresses: List<Address>?
-        val address: Address?
-        var addressText = ""
-        try {
-            addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
-            if (null != addresses && !addresses.isEmpty()) {
-                address = addresses[0]
-                for (i in 0 until address.maxAddressLineIndex) {
-                    addressText += if (i == 0) address.getAddressLine(i) else "\n" + address.getAddressLine(i)
-                }
-            }
-        } catch (e: IOException) {
-            Log.e("MapsActivity", e.localizedMessage)
-        }
-        return addressText
-    }
-
-    @SuppressLint("LogNotTimber")
-    private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
-        if (activity != null)
-            GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
-                    .from(pickupLocation)
-                    .to(dropOffLocation)
-                    .execute(object : DirectionCallback {
-
-                        override fun onDirectionSuccess(direction: Direction, rawBody: String) {
-                            if (direction.isOK) {
-                                // Do something
-                                Log.d("PickupLocation fragment", "Direction success")
-                                var leg: Leg = direction.routeList[0].legList[0]
-                                var directionPositionList: ArrayList<LatLng> = leg.directionPoint
-                                var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
-                                map!!.addPolyline(polylineOptions)
-
-
-                            } else {
-                                // Do something
-                                Log.d("PickupLocation fragment", "" + direction.errorMessage)
-                            }
-                        }
-
-                        override fun onDirectionFailure(t: Throwable) {
-                            // Do something
-                            Log.d("PickupLocation fragment", "" + t.localizedMessage)
-                        }
-                    })
-    }
-
-
 }

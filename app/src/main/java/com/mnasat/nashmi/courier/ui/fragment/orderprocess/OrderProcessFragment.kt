@@ -87,13 +87,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                orderStatusDriverObj.orderStatus = step
                 response.order = orderStatusDriverObj
                 orderStatusResponse.response = response*/
-               /* FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
-                btnChangeStatus.isEnabled = false
+                /* FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
+                 btnChangeStatus.isEnabled = false
 
-                val mainActivityIntent = Intent(activity, MainActivity::class.java)
-                mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                activity!!.finish()
-                startActivity(mainActivityIntent)*/
+                 val mainActivityIntent = Intent(activity, MainActivity::class.java)
+                 mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                 activity!!.finish()
+                 startActivity(mainActivityIntent)*/
             }
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
         }
@@ -150,6 +150,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         oldLocationLong = easyWayLocation.longitude
 
     }
+
     private val TAG = OrderProcessFragment::class.java.simpleName
     private lateinit var map: GoogleMap
     private lateinit var model: OrderProcessViewModel
@@ -171,8 +172,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     var updateOrderStatusModel = UpdateOrderStatusModel()
 
 
-
-
     var pickupItemLocation: LatLng? = null
     var dropOffItemLocation: LatLng? = null
     var mapMarker: Marker? = null
@@ -187,8 +186,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     var userData: Response? = null
     var args: Bundle? = null
     lateinit var rootView: View
-    lateinit var ivMask : FrameLayout
-
+    lateinit var ivMask: FrameLayout
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -253,16 +251,16 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
         model.listenOrderStatus()
 
-        if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) !=null) {
+        if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
             orderState = FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java)
             moveToNextStep(orderState.response.order.orderStatus)
         }
 
         model.orderStatusResponse.observe(this, Observer {
-            updateOrderStatusModel.status  = Parser.getOrderStatusFromJson(it!!)
+            updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
 
 
-            this.step = updateOrderStatusModel.status -2
+            this.step = updateOrderStatusModel.status - 2
 
             if (step == 2) {
                 updateOrderStatusModel.status = 4
@@ -281,9 +279,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             response.order = orderStatusDriverObj
             orderStatusResponse.response = response
             FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
-            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[Parser.getOrderStatusFromJson(it!!)-3].toString()
+            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[Parser.getOrderStatusFromJson(it!!) - 3].toString()
 
-            if (updateOrderStatusModel.status == 6){
+            if (updateOrderStatusModel.status == 6) {
                 step_view_order_process.done(true)
 
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
@@ -293,27 +291,26 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 activity!!.finish()
                 startActivity(mainActivityIntent)
-            }else{
+            } else {
                 moveToNextStep(step)
             }
 
 
-
         })
         model.step.observe(this, Observer {
-           /* this.step = it!!
+            /* this.step = it!!
 
-            if (step == 2) {
-                updateOrderStatusModel.status = 4
-                orderStatusDriverObj.orderStatus = step
-                response.order = orderStatusDriverObj
-                orderStatusResponse.response = response
-                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
-                Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                step_view_order_process.go(2, true)
-                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[1].toString()
-                model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
-            }*/
+             if (step == 2) {
+                 updateOrderStatusModel.status = 4
+                 orderStatusDriverObj.orderStatus = step
+                 response.order = orderStatusDriverObj
+                 orderStatusResponse.response = response
+                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
+                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                 step_view_order_process.go(2, true)
+                 tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[1].toString()
+                 model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+             }*/
         })
 
         step_view_order_process.go(1, true)
@@ -358,7 +355,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
-        setMapStyle(map,activity!!,TAG)
+        setMapStyle(map, activity!!, TAG)
 
         //add marker
         val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
@@ -368,7 +365,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         mapMarker = map.addMarker(sourceMarker)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
-       // map.mapType = GoogleMap.MAP_TYPE_NORMAL
+        // map.mapType = GoogleMap.MAP_TYPE_NORMAL
 
         oldLocationLat = easyWayLocation.latitude
         oldLocationLong = easyWayLocation.longitude
@@ -376,20 +373,16 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
-        Handler().postDelayed({
-            if (isAdded){
-                ivMask.visibility = View.GONE
-            }
-        }, 1500)
+        ivMask.visibility = View.GONE
 
 
-       /* Handler().postDelayed({
-            getDirections(pickupItemLocation!!, dropOffItemLocation!!)
-        }, 3000)*/
+        /* Handler().postDelayed({
+             getDirections(pickupItemLocation!!, dropOffItemLocation!!)
+         }, 3000)*/
     }
 
     fun setUiData() {
-        if (response.order !=null) {
+        if (response.order != null) {
             updateOrderStatusModel.orderId = response.order.id
             clientName = response.user.fullName
             clientPhoneNumber = response.user.phoneNumber
@@ -416,9 +409,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             easyWayLocation.beginUpdates()
 
 
-       /* if (FastSave.getInstance()
-                        .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null
-                        *//*.response
+        /* if (FastSave.getInstance()
+                         .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null
+                         *//*.response
                         .order
                         .orderStatus != null*//*)
             step_view_order_process.go(FastSave.getInstance()
@@ -511,14 +504,12 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     }
 
 
-
-
     /**
- * Method to animate marker to destination location
- * @param destination destination location (must contain bearing attribute, to ensure
- *                    marker rotation will work correctly)
- * @param marker marker to be animated
- */
+     * Method to animate marker to destination location
+     * @param destination destination location (must contain bearing attribute, to ensure
+     *                    marker rotation will work correctly)
+     * @param marker marker to be animated
+     */
     fun animateMarker(destination: Location, marker: Marker?) {
         if (marker != null) {
             val startPosition = marker.position

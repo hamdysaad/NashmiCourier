@@ -1,19 +1,33 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.IntentSender
+import android.content.pm.PackageManager
 import android.content.res.Resources
+import android.location.Address
+import android.location.Geocoder
 import android.location.Location
 import android.net.Uri
+import android.support.v4.app.ActivityCompat
 import android.util.Log
 import android.view.animation.LinearInterpolator
+import com.akexorcist.googledirection.DirectionCallback
+import com.akexorcist.googledirection.GoogleDirection
+import com.akexorcist.googledirection.model.Direction
+import com.akexorcist.googledirection.model.Leg
+import com.akexorcist.googledirection.util.DirectionConverter
+import com.google.android.gms.common.api.ResolvableApiException
+import com.google.android.gms.location.*
+import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.MapStyleOptions
-import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
+import java.io.IOException
 import java.util.*
 
 
@@ -82,3 +96,108 @@ private fun computeRotation(fraction: Float, start: Float, end: Float): Float {
     val result = fraction * rotation + start
     return (result + 360) % 360
 }
+
+
+@SuppressLint("LogNotTimber")
+fun getAddress(latLng: LatLng, activity: Activity): String {
+    val geocoder = Geocoder(activity)
+    val addresses: List<Address>?
+    val address: Address?
+    var addressText = ""
+    try {
+        addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+        if (null != addresses && !addresses.isEmpty()) {
+            address = addresses[0]
+            for (i in 0 until address.maxAddressLineIndex) {
+                addressText += if (i == 0) address.getAddressLine(i) else "\n" + address.getAddressLine(i)
+            }
+        }
+    } catch (e: IOException) {
+        Log.e("MapsActivity", e.localizedMessage)
+    }
+    return addressText
+}
+
+
+fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity) {
+    map.clear()
+    val markerOptions = MarkerOptions().position(location)
+    val titleStr = getAddress(location, activity)  // add these two lines
+    markerOptions.title(titleStr)
+    if (type == 1) { //user current location
+        markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin));
+    }
+    map.addMarker(markerOptions)
+}
+
+
+@SuppressLint("LogNotTimber")
+fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng,activity: Activity,map: GoogleMap) {
+        GoogleDirection.withServerKey(activity.getString(R.string.google_maps_server_key_for_directions))
+                .from(pickupLocation)
+                .to(dropOffLocation)
+                .execute(object : DirectionCallback {
+
+                    override fun onDirectionSuccess(direction: Direction, rawBody: String) {
+                        if (direction.isOK) {
+                            // Do something
+                            Log.d("PickupLocation fragment", "Direction success")
+                            var leg: Leg = direction.routeList[0].legList[0]
+                            var directionPositionList: ArrayList<LatLng> = leg.directionPoint
+                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
+                            map.addPolyline(polylineOptions)
+
+
+                        } else {
+                            // Do something
+                            Log.d("PickupLocation fragment", "" + direction.errorMessage)
+                        }
+                    }
+
+                    override fun onDirectionFailure(t: Throwable) {
+                        // Do something
+                        Log.d("PickupLocation fragment", "" + t.localizedMessage)
+                    }
+                })
+}
+
+ fun startLocationUpdates(activity: Activity, locationCallback: LocationCallback, locationRequest: LocationRequest,fusedLocationClient: FusedLocationProviderClient) {
+    if (ActivityCompat.checkSelfPermission(activity,
+                    android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        ActivityCompat.requestPermissions(activity,
+                arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
+                PickupLocationFragment.LOCATION_PERMISSION_REQUEST_CODE)
+        return
+    }
+    fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null /* Looper */)
+}
+
+
+
+/* @SuppressLint("LogNotTimber")
+     fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
+         model.getDirectionLiveData(pickupLocation.latitude.toString()
+                 + ","
+                 + pickupLocation.longitude, dropOffLocation.latitude.toString() + "," + dropOffLocation.longitude,
+                 getString(R.string.google_maps_key))
+                 .observe(this, Observer {
+                     model.getPoylineLiveData(it!!).observe(this, Observer {
+                         if (polylineArray != null) {
+                             for (polyline in polylineArray!!) {
+                                 polyline.remove()
+                             }
+                         }
+                         if (it != null) {
+                             polylineArray = ArrayList(it.size)
+                             Log.d("reached here", "reached here")
+                             for (i in 0 until it.size) {
+                                 val options = PolylineOptions()
+                                 options.color(Color.YELLOW)
+                                 options.width(10f)
+                                 options.addAll(PolyUtil.decode(it[i]))
+                                 polylineArray!![i] = map!!.addPolyline(options)
+                             }
+                         }
+                     })
+                 })
+     }*/
