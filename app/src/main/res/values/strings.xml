@@ -185,6 +185,9 @@
     <string name="permission_denied">Permission denied</string>
     <string name="permission_denied_permanently">Permission denied permanently</string>
     <string name="activate_location">Activate location</string>
+    <string name="are_you_sure_you_want_to_logout">Are you sure you want to logout?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
 
 
     <string-array name="arr_order_steps">

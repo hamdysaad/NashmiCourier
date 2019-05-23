@@ -170,6 +170,9 @@
     <string name="permission_denied">تم رفض طلب الأذن</string>
     <string name="permission_denied_permanently">تم رفض طلب الأذن نهائيا</string>
     <string name="activate_location">تفعيل الموقع</string>
+    <string name="are_you_sure_you_want_to_logout">هل انت متاكد من تسجيل خروجك بالتطبيق؟</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

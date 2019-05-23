@@ -435,7 +435,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
             setUpMap()
         }
-        counter = 0
+       // counter = 0
 
 
         mReceiver!!.setReceiver(this)
