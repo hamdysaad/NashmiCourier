@@ -67,7 +67,7 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick {
     }
 
     private fun setReasons() : ArrayList<CancellationReasonsModel>{
-        var reason = CancellationReasonsModel()
+        val reason = CancellationReasonsModel()
         reason.reason="Tired"
         reason.id=1
         reasonsList.add(reason)

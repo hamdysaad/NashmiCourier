@@ -67,7 +67,6 @@ class ChatFragment : Fragment() {
 
 
         return rootView
-
     }
 
 
@@ -77,13 +76,11 @@ class ChatFragment : Fragment() {
         rootView.btn_call_driver_chat_screen.setOnClickListener {
             makeCall(this.activity!!, userData.phoneNumber)
         }
-
         btnChatActions.setOnClickListener {
             openChatActionsDialoge()
         }
 
         rootView.btn_send_message.setOnClickListener {
-
             val messageRequest = MessageRequest()
             messageRequest.orderId = user.order.id
             messageRequest.type = MessageResponse.TEXT
@@ -108,7 +105,6 @@ class ChatFragment : Fragment() {
         if (resultCode != Activity.RESULT_OK) {
             return
         }
-
         super.onActivityResult(requestCode, resultCode, intent)
 
         if (requestCode == RC_OPEN_CAMERA) {
@@ -116,7 +112,6 @@ class ChatFragment : Fragment() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
                     e!!.printStackTrace()
                 }
-
                 override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
                     val imagePath = imageFiles[0].absoluteFile.toString()
                     val base64Image = encodeToBase64(imagePath)
@@ -128,8 +123,6 @@ class ChatFragment : Fragment() {
                     model.sendMessage(req)
                 }
             })
-
-
         }
 
         if (requestCode == RC_OPEN_GALLERY) {
@@ -145,8 +138,6 @@ class ChatFragment : Fragment() {
             req.imageBase64 = encodeBitmapToBase64(bitmap)!!
             req.type = MessageResponse.IMAGE
             model.sendMessage(req)
-
-
         }
 
     }
@@ -154,7 +145,6 @@ class ChatFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setMarginBetweenToolbarAndFrag()
-
     }
 
     override fun onDestroyView() {
@@ -174,12 +164,10 @@ class ChatFragment : Fragment() {
         val viewShareLocation = dialog.findViewById<View>(R.id.view__share_location_chat)
 
         //actions
-
-
         viewSelectImage!!.setOnClickListener {
 //            openPickupImageDialog(this, this.context!!)
             openPickupImageDialog(this, activity!!)
-            dialog.hide()
+            dialog.dismiss()
         }
 
         viewShareLocation!!.setOnClickListener {
@@ -193,12 +181,9 @@ class ChatFragment : Fragment() {
                 messageRequest.location!!.longitude = it.longitude
                 model.sendMessage(messageRequest)
             })
-            dialog.hide()
+            dialog.dismiss()
         }
 
         dialog.show()
-
     }
-
-
 }

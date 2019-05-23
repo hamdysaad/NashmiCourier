@@ -188,6 +188,8 @@
     <string name="are_you_sure_you_want_to_logout">Are you sure you want to logout?</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
+    <string name="issuing_an_invoice">Issuing an invoice</string>
+    <string name="make_a_complaint">Make a complaint</string>
 
 
     <string-array name="arr_order_steps">

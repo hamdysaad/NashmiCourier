@@ -173,6 +173,8 @@
     <string name="are_you_sure_you_want_to_logout">هل انت متاكد من تسجيل خروجك بالتطبيق؟</string>
     <string name="yes">نعم</string>
     <string name="no">لا</string>
+    <string name="issuing_an_invoice">اصدار فاتورة</string>
+    <string name="make_a_complaint">ارفع شكوى</string>
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
         <item>Picking up the order</item>
