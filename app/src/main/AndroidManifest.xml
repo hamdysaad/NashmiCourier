@@ -25,7 +25,8 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup"
         tools:targetApi="n">
-        <activity android:name=".ui.activity.LocationPermissionActivity"></activity>
+        <activity android:name=".ui.activity.SettingsActivity"></activity>
+        <activity android:name=".ui.activity.LocationPermissionActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"

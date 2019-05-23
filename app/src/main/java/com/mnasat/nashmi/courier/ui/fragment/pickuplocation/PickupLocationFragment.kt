@@ -508,7 +508,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         task.addOnSuccessListener {
             locationUpdateState = true
-            startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
+            try {
+                startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
+
+            }catch (e : KotlinNullPointerException){
+                e.printStackTrace()
+            }
         }
         task.addOnFailureListener { e ->
             if (e is ResolvableApiException) {

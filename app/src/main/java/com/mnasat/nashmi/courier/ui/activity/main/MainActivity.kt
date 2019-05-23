@@ -32,7 +32,7 @@ import kotlinx.android.synthetic.main.nav_header_main.*
 import java.util.ArrayList
 
 
-class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
+open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
     companion object {
         var isUpdateLocationOn = false
@@ -78,6 +78,7 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
         mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
             override fun onDrawerClosed(view: View) {
+
             }
 
             override fun onDrawerOpened(drawerView: View) {
@@ -236,6 +237,9 @@ class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
     }
 
     private fun setFragmentDestination(@IdRes resId: Int, bundle: Bundle?) {
+        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+            drawerLayout.closeDrawer(GravityCompat.START)
+        }
         Handler().postDelayed({
             navController!!.navigate(resId, bundle, navOptions)
         }, 0)
