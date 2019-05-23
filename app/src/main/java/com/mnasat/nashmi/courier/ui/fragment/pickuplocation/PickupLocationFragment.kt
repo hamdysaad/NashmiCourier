@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.arch.lifecycle.Observer
@@ -37,9 +38,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
-import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.*
+import com.mnasat.nashmi.courier.ui.activity.LocationPermissionActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.utilis.*
@@ -50,7 +51,6 @@ import kotlinx.android.synthetic.main.driver_new_order_cell.*
 
 class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
 
-    private var isLocationPermissionGranted: Boolean = false
     private val TAG = PickupLocationFragment::class.java.simpleName
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
@@ -69,6 +69,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     var lastKnownLatLng: LatLng? = null
     var customServiceIntent: Intent? = null
     private var response = Response()
+    var counter = 0
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -194,11 +195,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
                 activity?.recreate()
-                /* Handler().postDelayed({
-                     val intent = Intent(activity, MainActivity::class.java)
-                     activity!!.finish()
-                     activity!!.startActivity(intent)
-                 }, 0)*/
             }
         }
 
@@ -349,12 +345,10 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
                     if (map != null) {
                         tvEnableGps.visibility = View.GONE
-//                        Handler().postDelayed({
                         val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
                         )
                         placeMarkerOnMap(currentLatLng, 1, map!!, activity!!)
-//                        }, 200)
                     }
                 } else {
                     tvEnableGps.visibility = View.VISIBLE
@@ -366,27 +360,27 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private fun setUpMap() {
         if (ActivityCompat.checkSelfPermission(activity!!,
                         android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(activity!!,
-                    arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), LOCATION_PERMISSION_REQUEST_CODE)
-
-            if (ActivityCompat.shouldShowRequestPermissionRationale(activity!!,
-                            android.Manifest.permission.ACCESS_FINE_LOCATION)) {
-
-                //Prompt the user once explanation has been shown
-//                requestPermissions(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), LOCATION_PERMISSION_REQUEST_CODE)
-                activity?.finish()
+            counter++
+            if (counter < 2)
+                ActivityCompat.requestPermissions(activity!!,
+                        arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), LOCATION_PERMISSION_REQUEST_CODE)
+            else {
+                ivMask.visibility = View.GONE
+                //  User has denied permission once but he didn't clicked on "Never Show again" check box
+                if (ActivityCompat.shouldShowRequestPermissionRationale(activity!!,
+                                android.Manifest.permission.ACCESS_FINE_LOCATION)) {
+                    //Prompt the user once explanation has been shown
+                    showErrorToast(activity!!, getString(R.string.permission_denied))
+                    startActivity(Intent(activity,LocationPermissionActivity::class.java))
+                }
             }
-
             return
-
         }
         map?.isMyLocationEnabled = false
         //Changing the Map Type
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
-
         ivMask.visibility = View.GONE
         detectLocation()
-
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
@@ -396,14 +390,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 // If request is cancelled, the result arrays are empty.
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                     onMapReady(map!!)
-
-                } else {
-                    if (ActivityCompat.shouldShowRequestPermissionRationale(activity!!,
-                                    android.Manifest.permission.ACCESS_FINE_LOCATION)) {
-
-                        // case 4 User has denied permission but not permanently
-                        Toast.makeText(activity!!,"Permission denied",Toast.LENGTH_SHORT).show()
-                    }
                 }
         }
     }
@@ -449,6 +435,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
             setUpMap()
         }
+        counter = 0
+
 
         mReceiver!!.setReceiver(this)
         model.listenToOrderDismiss()
@@ -465,7 +453,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             mainActivityViewModel.getDriverState()
             mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
                 if (it != null) {
-//                FastSave.getInstance().saveObject(DRIVER_STATE_OBEJCT,it)
                     val args = Bundle()
                     args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
                     Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)

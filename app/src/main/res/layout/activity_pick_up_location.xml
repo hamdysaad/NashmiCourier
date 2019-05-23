@@ -67,7 +67,6 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="6dp"
                 android:layout_marginBottom="8dp"
-
                 android:maxLines="1"
                 android:text="ماكدونالدز الرياض"
                 android:textColor="@color/outer_space"

@@ -25,6 +25,8 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup"
         tools:targetApi="n">
+        <activity android:name=".ui.activity.LocationPermissionActivity"></activity>
+
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false" />
@@ -34,20 +36,21 @@
         <activity android:name=".ui.activity.splash.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data
-                    android:host="nashmi.page.link"
-                    android:scheme="https"/>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
 
                 <data
                     android:host="nashmi.page.link"
-                    android:scheme="http"/>
-
+                    android:scheme="https" />
+                <data
+                    android:host="nashmi.page.link"
+                    android:scheme="http" />
             </intent-filter>
         </activity>
         <activity
@@ -127,7 +130,7 @@
         <activity android:name=".ui.activity.Test" />
         <activity android:name=".ui.activity.mapbox.MapBoxActivity" />
         <activity android:name=".ui.activity.mapbox.MapBoxNavigationActivity" />
-        <activity android:name=".ui.activity.mapbox.EmbeddedNavigationActivity"></activity>
+        <activity android:name=".ui.activity.mapbox.EmbeddedNavigationActivity" />
         <activity android:name=".ui.activity.mapbox.MapBoxActivityTest" />
     </application>
 

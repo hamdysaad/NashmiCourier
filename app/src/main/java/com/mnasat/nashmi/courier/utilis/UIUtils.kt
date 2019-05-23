@@ -11,6 +11,7 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import android.support.annotation.ColorRes
 import android.support.design.widget.BottomSheetDialog
 import android.support.v4.app.ActivityCompat
@@ -320,4 +321,15 @@ fun disableBackButton(rootView : View){
         }
         false
     })
+}
+
+fun startSettingsInstalledAppDetails(activity: Activity){
+    val intent = Intent()
+    intent.action = Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+    intent.addCategory(Intent.CATEGORY_DEFAULT)
+    intent.data = Uri.parse("package:"+activity.packageName)
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
+    intent.addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
+    activity.startActivity(intent)
 }

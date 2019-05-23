@@ -3,8 +3,8 @@
 
 
     <string name="freshchat_file_provider_authority" translatable="false">com.mnasat.nashmi.courier.provider</string>
-    <string name="fresh_chat_app_id" tools:ignore="TypographyDashes" translatable="false">d69f0e74-9b34-4fb9-9129-7730b9870328</string>
-    <string name="fresh_chat_key" tools:ignore="TypographyDashes" translatable="false">c8cce4ec-11d1-4b6f-be21-5a6007b55d5b</string>
+    <string name="fresh_chat_app_id" translatable="false" tools:ignore="TypographyDashes">d69f0e74-9b34-4fb9-9129-7730b9870328</string>
+    <string name="fresh_chat_key" translatable="false" tools:ignore="TypographyDashes">c8cce4ec-11d1-4b6f-be21-5a6007b55d5b</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Android Studio</string>
@@ -182,6 +182,9 @@
     <string name="mapbox">Tracking</string>
     <string name="back">Back</string>
     <string name="cancel_order_txt">You really want to cancel the request</string>
+    <string name="permission_denied">Permission denied</string>
+    <string name="permission_denied_permanently">Permission denied permanently</string>
+    <string name="activate_location">Activate location</string>
 
 
     <string-array name="arr_order_steps">

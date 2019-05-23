@@ -15,7 +15,6 @@ apply plugin: 'com.google.firebase.firebase-perf'
 apply plugin: 'kotlin-kapt'
 
 
-
 android {
     compileSdkVersion 28
     defaultConfig {
@@ -48,7 +47,6 @@ android {
     }
 
 
-
     lintOptions {
         abortOnError false
     }
@@ -63,7 +61,7 @@ android {
 
 
 //task switchToRelease() << {
-task switchToRelease()  {
+task switchToRelease() {
     doLast {
         copy {
             description = 'Switches to RELEASE google-services.json'
@@ -75,8 +73,6 @@ task switchToRelease()  {
         }
     }
 }
-
-
 
 
 //task switchToDemo() << {
@@ -94,7 +90,7 @@ task switchToDemo() {
 }
 
 //task switchToStage() << {
-task switchToStage()  {
+task switchToStage() {
     doLast {
         copy {
             description = 'Switches to STAGE google-services.json'
