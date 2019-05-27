@@ -156,7 +156,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             if (isOn) {
                 enableToggleSwitch()
-                launchService()
+//                launchService()
             } else {
                 disableToggleSwitch()
                 stopService()
@@ -168,6 +168,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 }
             }, 2000)
         }
+
+
+
 
         model.driverStatusResponseLiveData.observe(this, Observer {
             val lat = it?.response?.latitude
@@ -198,8 +201,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         }
 
-        if (jsonString != null) {
+        //Accept or reject order
+        acceptOrRejectUi()
+        mReceiver = FetchAddressResultReceiver(Handler())
+    }
 
+    private fun acceptOrRejectUi(){
+        if (jsonString != null) {
             disableBackButton(rootView)
             header?.visibility = View.VISIBLE
             driver_new_order_footer?.visibility = View.VISIBLE
@@ -208,11 +216,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
             response = Parser.getClientDataFromJson(jsonString!!)
             setUIData()
-
             if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
                 Handler().postDelayed({
                     getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
-//                    getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
                 }, 200)
 
             } else {
@@ -221,19 +227,21 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         } else {
             (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
         }
-        mReceiver = FetchAddressResultReceiver(Handler())
     }
 
     private fun launchService() {
         if (NetworkingUtils.isNetworkConnected) {
             customServiceIntent = Intent(activity, SocketService::class.java)
             val b = Bundle()
-            if (lastLocation != null) {
-                b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
-                b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-            } else {
-                b.putDouble(USER_CURRENT_LAT, lastKnownLatLng!!.latitude)
-                b.putDouble(USER_CURRENT_LONG, lastKnownLatLng!!.longitude)
+            when {
+                lastLocation != null -> {
+                    b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
+                    b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
+                }
+                else -> {
+                    b.putDouble(USER_CURRENT_LAT, lastKnownLatLng!!.latitude)
+                    b.putDouble(USER_CURRENT_LONG, lastKnownLatLng!!.longitude)
+                }
             }
             customServiceIntent!!.putExtras(b)
             ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
@@ -300,16 +308,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
                 Handler().postDelayed({
                     getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
-//                    getGoogleDirections(pickupItemLocation!!, dropOffItemLocation!!)
-//                }, 3000)
                 }, 0)
 
             } else {
                 isMapInitialized = false
             }
-        } /*else {
-            (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
-        }*/
+        }
     }
 
     private fun setUIData() {

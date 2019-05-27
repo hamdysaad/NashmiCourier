@@ -18,63 +18,74 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class PickupLocationViewModel(application: Application) : AndroidViewModel(application),ResponseListener {
-    override fun onFailure() {
+class PickupLocationViewModel(application: Application) : AndroidViewModel(application)/*,ResponseListener*/ {
 
-    }
+    val TAG = PickupLocationViewModel::class.java.simpleName
+    var isOnline = MutableLiveData<Boolean>()
+    var driverStatusResponseLiveData = MutableLiveData<DriverStatusResponse>()
+    var pickupLocationRepo: PickupLocationRepo = PickupLocationRepo()
+    var driverStatusResponse = DriverStatusResponse()
 
-    var TAG ="PickupLocationViewModel"
-
-    override fun onSuccess(response: Response<*>) {
-        when(response.body()){
-            response.body() as DriverStatusResponse -> {
+    init {
+        pickupLocationRepo.getDriverStatus(object : ResponseListener {
+            override fun onSuccess(response: Response<*>) {
                 Log.d(TAG, "response.body() is DriverStatusResponse ")
                 driverStatusResponse = response.body() as DriverStatusResponse
                 driverStatusResponseLiveData.postValue(driverStatusResponse)
                 isOnline.postValue(driverStatusResponse.response.isOnline)
             }
-        }
 
-    }
+            override fun onFailure(response: Response<*>) {
 
-    override fun onFailure(response: Response<*>) {
-    }
+            }
 
+            override fun onFailure() {
+            }
 
-    var isOnline  = MutableLiveData<Boolean>()
-    var driverStatusResponseLiveData  = MutableLiveData<DriverStatusResponse>()
-    var pickupLocationRepo : PickupLocationRepo = PickupLocationRepo()
-    var driverStatusResponse = DriverStatusResponse()
-
-    init {
-        pickupLocationRepo.getDriverStatus(this)
+        })
     }
 
 
     val driverStatus = MutableLiveData<String>()
     val driverMessage = MutableLiveData<String>()
-    var mldIsDriverStatusChanged = MutableLiveData<Boolean>()
 
-    fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel){
+    fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel) {
 
-        driverStatusResponse = pickupLocationRepo.changeDriverStatus(driverStatusModel,1)
-        driverStatus.value = driverStatusResponse.status
-        driverMessage.value = driverStatusResponse.message
+        pickupLocationRepo.changeDriverStatus(driverStatusModel, 1,object :ResponseListener{
+
+            override fun onSuccess(response: Response<*>) {
+                driverStatusResponse = response.body() as DriverStatusResponse
+                driverStatus.value = driverStatusResponse.status
+                driverMessage.value = driverStatusResponse.message
+                isOnline.postValue(driverStatusModel.isOnline)
+            }
+
+            override fun onFailure(response: Response<*>) {
+                driverStatusResponse = response.body() as DriverStatusResponse
+                driverStatus.value = driverStatusResponse.status
+                driverMessage.value = driverStatusResponse.message
+            }
+
+            override fun onFailure() {
+
+            }
+
+        })
 
     }
 
 
     val fcmTokenStatus = MutableLiveData<String>()
 
-    fun updateFcmToken(fcmModel:  FcmModel){
-
+    fun updateFcmToken(fcmModel: FcmModel) {
         val call: Call<BaseResponse> = ApiManager().networkInterface.updateFcmToken(fcmModel)
         call.enqueue(object : Callback<BaseResponse> {
             override fun onFailure(call: Call<BaseResponse>, t: Throwable) {
                 t.printStackTrace()
-                fcmTokenStatus.value=t.toString()
+                fcmTokenStatus.value = t.toString()
 
             }
+
             override fun onResponse(call: Call<BaseResponse>, response: Response<BaseResponse>) {
 
                 //https status error
@@ -100,23 +111,19 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     }
 
 
-
     var isOrderDismissed = MutableLiveData<Boolean>()
     var isOrderDismissedValue = false
 
     fun listenToOrderDismiss() {
         SocketService.instance?.subscribe("DismissOrder", HubEventListener {
 
-            Log.d("PickupLocationViewModel",""+it.arguments[0])
-            if (it!!.arguments[0] !=null){
+            Log.d("PickupLocationViewModel", "" + it.arguments[0])
+            if (it!!.arguments[0] != null) {
                 isOrderDismissedValue = true
                 isOrderDismissed.postValue(isOrderDismissedValue)
             }
         })
     }
-
-
-
 
 
     override fun onCleared() {

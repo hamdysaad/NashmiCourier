@@ -76,8 +76,6 @@ class SettingsFragment : Fragment() {
             tvAppLangText.text = getString(R.string.arabic)
         }
         RxView.clicks(tvTermsAndConditions).subscribe {
-            //            openWebViewActivity(TERMS_AND_CONDITIONS_URL, activity!!.getString(R.string.terms_and_conditions), activity!!)
-
             if (NetworkingUtils.isNetworkConnected) {
                 openWebViewActivity(remoteConfig.getString("DRIVER_TERMS"), activity!!.getString(R.string.terms_and_conditions), activity!!)
                 remoteConfig.fetch(cacheExpiration!!)
@@ -141,7 +139,7 @@ class SettingsFragment : Fragment() {
         model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
         })
-        runFadeAnimation()
+//        runFadeAnimation()
     }
 
     override fun onResume() {

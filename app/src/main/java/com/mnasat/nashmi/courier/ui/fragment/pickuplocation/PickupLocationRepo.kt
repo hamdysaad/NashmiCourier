@@ -81,13 +81,13 @@ class PickupLocationRepo {
     }
 
 
-    fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel, type: Int): DriverStatusResponse {
+    fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel, type: Int,responseListener: ResponseListener)/*: DriverStatusResponse*/ {
         ApiManager().networkInterface.postDriverStatus(driverStatusModel)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(object : Observer<Response<DriverStatusResponse>> {
                     override fun onComplete() {
-                        mldIsDriverStatusChanged.postValue(true)
+//                        mldIsDriverStatusChanged.postValue(true)
                     }
 
                     override fun onSubscribe(d: Disposable) {
@@ -96,25 +96,33 @@ class PickupLocationRepo {
                     }
 
                     override fun onNext(response: Response<DriverStatusResponse>) {
-                        val statusCode = response.code()
-                        if (statusCode != 400 && statusCode != 401) {
-                            driverStatusResponse = response.body() as DriverStatusResponse
-                            mldIsDriverStatusChanged.postValue(false)
-                        } else {
-                            changeDriverStatus(driverStatusModel, type)
-                            mldIsDriverStatusChanged.postValue(true)
+                        when (response.code()) {
+                            400, 401 -> {
+                                driverStatusResponse = response.body() as DriverStatusResponse
+/*
+                                mldIsDriverStatusChanged.postValue(false)
+*/
+                                changeDriverStatus(driverStatusModel, type,responseListener)
+                                responseListener.onFailure(response)
+
+                            }
+                            200 -> {
+                               /* mldIsDriverStatusChanged.postValue(true)*/
+                                responseListener.onSuccess(response)
+                            }
                         }
 
                     }
 
                     override fun onError(e: Throwable) {
                         e.printStackTrace()
-                        mldIsDriverStatusChanged.postValue(false)
+                        responseListener.onFailure()
+                       /* mldIsDriverStatusChanged.postValue(false)*/
                     }
 
                 })
 
-        return driverStatusResponse
+        /*return driverStatusResponse*/
 
     }
 

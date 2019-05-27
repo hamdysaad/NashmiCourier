@@ -85,18 +85,18 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
             }
 
-           override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
                 super.onDrawerSlide(drawerView, slideOffset)
-               if (language == "ar-EG"){
-                   mainView.translationX = -(slideOffset * drawerView.width)
-               }else {
-                   mainView.translationX = slideOffset * drawerView.width
-               }
+                if (language == "ar-EG") {
+                    mainView.translationX = -(slideOffset * drawerView.width)
+                } else {
+                    mainView.translationX = slideOffset * drawerView.width
+                }
                 drawerLayout.bringChildToFront(drawerView)
                 drawerLayout.requestLayout()
             }
         }
-        drawerLayout.addDrawerListener (mDrawerToggle)
+        drawerLayout.addDrawerListener(mDrawerToggle)
 
         navOptions = NavOptions.Builder()
                 .setEnterAnim(R.anim.anim_slide_in_from_right)
@@ -146,11 +146,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         ib_notification_main.visibility = View.VISIBLE
     }
 
-    fun enableOrDisableToolbarMenuButton(isEnabled : Boolean) {
+    fun enableOrDisableToolbarMenuButton(isEnabled: Boolean) {
         ib_menu_main_fragment.isEnabled = isEnabled
     }
-
-
 
 
     private fun prepareLoggedInMenuItems() {
@@ -165,7 +163,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         val layoutManager = LinearLayoutManager(this)
         menuRv.layoutManager = layoutManager
         menuRv.setHasFixedSize(true)
-        menuRv.adapter = SideMenuAdapter(this,menuList, R.layout.menu_list_item, this@MainActivity)
+        menuRv.adapter = SideMenuAdapter(this, menuList, R.layout.menu_list_item, this@MainActivity)
     }
 
     override fun menuItemClicked(position: Int) {
@@ -184,8 +182,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
                 setFragmentDestination(R.id.myWalletFragment, null)
             5 ->
                 setFragmentDestination(R.id.settingsFragment, null)
-            6 ->{
-                startActivity(Intent(this,MapBoxActivity::class.java))
+            6 -> {
+                startActivity(Intent(this, MapBoxActivity::class.java))
             }
         }
         selectedItemPos = position
@@ -224,7 +222,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
-            super.onBackPressed()
+            val count = supportFragmentManager.backStackEntryCount
+            if (count == 0) {
+                super.onBackPressed();
+            } else {
+                supportFragmentManager.popBackStack();
+            }
         }
     }
 
