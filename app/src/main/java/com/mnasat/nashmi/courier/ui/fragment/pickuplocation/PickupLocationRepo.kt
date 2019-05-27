@@ -98,10 +98,8 @@ class PickupLocationRepo {
                     override fun onNext(response: Response<DriverStatusResponse>) {
                         when (response.code()) {
                             400, 401 -> {
-                                driverStatusResponse = response.body() as DriverStatusResponse
-/*
-                                mldIsDriverStatusChanged.postValue(false)
-*/
+                               /* driverStatusResponse = response.body() as DriverStatusResponse
+                                mldIsDriverStatusChanged.postValue(false)*/
                                 changeDriverStatus(driverStatusModel, type,responseListener)
                                 responseListener.onFailure(response)
 

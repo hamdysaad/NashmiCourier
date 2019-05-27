@@ -50,7 +50,6 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     val driverMessage = MutableLiveData<String>()
 
     fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel) {
-
         pickupLocationRepo.changeDriverStatus(driverStatusModel, 1,object :ResponseListener{
 
             override fun onSuccess(response: Response<*>) {

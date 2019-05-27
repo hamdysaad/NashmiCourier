@@ -106,8 +106,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
         mapFragment.getMapAsync(this)
         ivMask = rootView.findViewById(R.id.ivMask)
-        createLocationRequest()
-
+        activity?.runOnUiThread {
+            createLocationRequest()
+        }
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
         jsonString = arguments?.getString(NOTIFICATION_DATA)
@@ -127,14 +128,19 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (isAdded)
             (activity as MainActivity).clearSelectedMenuItem()
 
-        if (!MainActivity.isFcmSent) {
-            var updateFcmTokenModel = FcmModel()
-            updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-            Log.d(TAG, "Firebase token: " + FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
-            model.updateFcmToken(updateFcmTokenModel)
-            model.fcmTokenStatus.observe(this, Observer {
-                Log.d("PickupLocationFragment", it)
-            })
+        activity?.runOnUiThread {
+            if (!MainActivity.isFcmSent) {
+                var updateFcmTokenModel = FcmModel()
+                updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
+                Log.d(TAG, "Firebase token: " + FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
+                model.updateFcmToken(updateFcmTokenModel)
+                model.fcmTokenStatus.observe(this, Observer {
+                    Log.d("PickupLocationFragment", it)
+                })
+            }
+
+            //Accept or reject order
+            acceptOrRejectUi()
         }
 
         linear_layout_search_area.setOnClickListener {
@@ -202,11 +208,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         //Accept or reject order
-        acceptOrRejectUi()
+        /*activity?.runOnUiThread {
+            acceptOrRejectUi()
+        }*/
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 
-    private fun acceptOrRejectUi(){
+    private fun acceptOrRejectUi() {
         if (jsonString != null) {
             disableBackButton(rootView)
             header?.visibility = View.VISIBLE
@@ -375,7 +383,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                                 android.Manifest.permission.ACCESS_FINE_LOCATION)) {
                     //Prompt the user once explanation has been shown
                     showErrorToast(activity!!, getString(R.string.permission_denied))
-                    startActivity(Intent(activity,LocationPermissionActivity::class.java))
+                    startActivity(Intent(activity, LocationPermissionActivity::class.java))
                 }
             }
             return
@@ -439,7 +447,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
             setUpMap()
         }
-       // counter = 0
+        // counter = 0
 
 
         mReceiver!!.setReceiver(this)
@@ -515,7 +523,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             try {
                 startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
 
-            }catch (e : KotlinNullPointerException){
+            } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
         }

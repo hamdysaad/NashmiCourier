@@ -76,47 +76,49 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         setupNavigation()
         customizeSideMenu()
 
-        mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
-            override fun onDrawerClosed(view: View) {
+        runOnUiThread {
+            mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
+                override fun onDrawerClosed(view: View) {
 
-            }
-
-            override fun onDrawerOpened(drawerView: View) {
-
-            }
-
-            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
-                super.onDrawerSlide(drawerView, slideOffset)
-                if (language == "ar-EG") {
-                    mainView.translationX = -(slideOffset * drawerView.width)
-                } else {
-                    mainView.translationX = slideOffset * drawerView.width
                 }
-                drawerLayout.bringChildToFront(drawerView)
-                drawerLayout.requestLayout()
+
+                override fun onDrawerOpened(drawerView: View) {
+
+                }
+
+                override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+                    super.onDrawerSlide(drawerView, slideOffset)
+                    if (language == "ar-EG") {
+                        mainView.translationX = -(slideOffset * drawerView.width)
+                    } else {
+                        mainView.translationX = slideOffset * drawerView.width
+                    }
+                    drawerLayout.bringChildToFront(drawerView)
+                    drawerLayout.requestLayout()
+                }
             }
-        }
-        drawerLayout.addDrawerListener(mDrawerToggle)
+            drawerLayout.addDrawerListener(mDrawerToggle)
 
-        navOptions = NavOptions.Builder()
-                .setEnterAnim(R.anim.anim_slide_in_from_right)
-                .setExitAnim(R.anim.anim_slide_out_from_right)
-                .setPopEnterAnim(R.anim.anim_slide_in_from_left)
-                .setPopExitAnim(R.anim.anim_slide_out_from_left)
-                .build()
-        prepareLoggedInMenuItems()
+            navOptions = NavOptions.Builder()
+                    .setEnterAnim(R.anim.anim_slide_in_from_right)
+                    .setExitAnim(R.anim.anim_slide_out_from_right)
+                    .setPopEnterAnim(R.anim.anim_slide_in_from_left)
+                    .setPopExitAnim(R.anim.anim_slide_out_from_left)
+                    .build()
+            prepareLoggedInMenuItems()
 
-        val intent = intent
-        if (intent != null) {
-            if (intent.getStringExtra(NOTIFICATION_DATA) != null) {
-                val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
+            val intent = intent
+            if (intent != null) {
+                if (intent.getStringExtra(NOTIFICATION_DATA) != null) {
+                    val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
 
-                val args = Bundle()
-                args.putString(NOTIFICATION_DATA, notificationData)
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
-            } else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
-                isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
+                    val args = Bundle()
+                    args.putString(NOTIFICATION_DATA, notificationData)
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
+                } else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
+                    isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
 
+                }
             }
         }
 
@@ -240,12 +242,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
     }
 
     private fun setFragmentDestination(@IdRes resId: Int, bundle: Bundle?) {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawer(GravityCompat.START)
-        }
-        Handler().postDelayed({
+        runOnUiThread {
+            if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                drawerLayout.closeDrawer(GravityCompat.START)
+            }
             navController!!.navigate(resId, bundle, navOptions)
-        }, 0)
+        }
+
     }
 }
 

@@ -214,12 +214,13 @@ class SocketService : Service(), HubConnectionListener {
     private fun doConnectSocket() {
         if (!isSocketConnected) {
             connection = WebSocketHubConnectionP2(SERVER_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-            val connect = ConnectSocket()
+            /*val connect = ConnectSocket()
             Thread(connect).start()
             connection?.addListener(this)
-//            subscribeConnectionInfo()
+            isSocketConnected = true*/
+
+            //            subscribeConnectionInfo()
 //            subscribeSocketError()
-            isSocketConnected = true
             if (event != null && parameters != null)
                 sendMessage(event!!, parameters!!)
         }

@@ -63,12 +63,12 @@ object FCMManager {
     fun subscribeMainTopic() {
         when (Locale.getDefault().language) {
             "en" -> {
-                unSubscribeTopic(FCMManager.AR_TOPIC)
-                subscribeTopic(FCMManager.EN_TOPIC)
+                unSubscribeTopic(AR_TOPIC)
+                subscribeTopic(EN_TOPIC)
             }
             else -> {
-                unSubscribeTopic(FCMManager.EN_TOPIC)
-                subscribeTopic(FCMManager.AR_TOPIC)
+                unSubscribeTopic(EN_TOPIC)
+                subscribeTopic(AR_TOPIC)
             }
         }
 
