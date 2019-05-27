@@ -76,6 +76,9 @@ fun refreshToken(responseListener: ResponseListener) {
     if (oldAccessToken.isNotEmpty() && FastSave.getInstance().getString(REFRESH_TOKEN, "").isNotEmpty()) {
         refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
+
+        FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "false")
+
         val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel)
         callRefresh.enqueue(object : Callback<LoginResponse> {
             override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
@@ -136,6 +139,8 @@ fun syncRefreshToken() {
     if (oldAccessToken.isNotEmpty() && FastSave.getInstance().getString(REFRESH_TOKEN, "").isNotEmpty()) {
         refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
+
+        FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "false")
         val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel)
         val refreshResponse: Response<LoginResponse> = callRefresh.execute()
         if (refreshResponse.code() == 200) {

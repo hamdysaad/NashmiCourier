@@ -160,10 +160,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             driverStatusModel.longitude = lastLocation?.longitude
             model.changeDriverStatus(driverStatusModel)
 
-            if (isOn) {
+            if (isOn)
                 enableToggleSwitch()
-//                launchService()
-            } else {
+            else {
                 disableToggleSwitch()
                 stopService()
             }
@@ -189,14 +188,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         })
 
         btnAccept.setOnClickListener {
-            //  SocketService.instance?.setActivity(activity as MainActivity)
             acceptOrderModel.orderId = orderId
-//            SocketService.instance?.connection?.connect()
             SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
             val args = Bundle()
             args.putString(LOCATION, jsonString)
             Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
-
         }
 
         btnReject.setOnClickListener {
@@ -207,10 +203,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         }
 
-        //Accept or reject order
-        /*activity?.runOnUiThread {
-            acceptOrRejectUi()
-        }*/
+
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 

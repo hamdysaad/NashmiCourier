@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.os.ConditionVariable
+import android.os.SystemClock
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.ResponseListener
 import java.io.IOException
@@ -13,36 +14,53 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 class TokenAuthenticator : Authenticator {
 
+    companion object {
+        var tokenAuthenticator: TokenAuthenticator? = null
+        @Synchronized
+        fun getInstance(): TokenAuthenticator {
+            if (tokenAuthenticator == null) {
+                tokenAuthenticator = TokenAuthenticator()
+            }
+            return tokenAuthenticator!!
+        }
+    }
 
-    /* @Throws(IOException::class)
-     override fun authenticate(route: Route?, response: Response): Request? {
+    @Throws(IOException::class)
+    override fun authenticate(route: Route?, response: Response): Request? {
 
-         if (response.code() == 401 || response.code().toString() == "401 Unauthorized" *//*|| response.networkResponse().toString()!! == "401 Unauthorized"*//*) {
+        if (response.code() == 401) {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-                refreshToken()
+//                refreshToken()
+                if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
+                    syncRefreshToken()
 
-            }else
+                    return response.request().newBuilder()
+                            .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+                            .addHeader("Accept-Language", getAppLanguage())
+                            .build()
+
+                }else{
+                    return null
+                }
+
+            } else
                 return null
 
         } else {
             return null
         }
 
-        return response.request().newBuilder()
-                .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                .addHeader("Accept-Language", getAppLanguage())
-                .build()
-    }*/
+    }
 
 
-    private val LOCK = ConditionVariable(true)
+    /*private val LOCK = ConditionVariable(true)
     private val mIsRefreshing = AtomicBoolean(false)
     private val REFRESH_WAIT_TIMEOUT = 4000
     @Throws(IOException::class)
     @Synchronized
     override fun authenticate(route: Route?, response: Response): Request? {
 
-        if (response.code() == HttpURLConnection.HTTP_UNAUTHORIZED  /*|| response.networkResponse().toString()!! == "401 Unauthorized"*/) {
+        if (response.code() == HttpURLConnection.HTTP_UNAUTHORIZED  *//*|| response.networkResponse().toString()!! == "401 Unauthorized"*//*) {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
                 if (mIsRefreshing.compareAndSet(false, true)) {
                     LOCK.close()
@@ -62,9 +80,8 @@ class TokenAuthenticator : Authenticator {
                     })
 
 
-                    //                SystemClock.sleep(1000);
 
-                }/* else {
+                } else {
                     // Another thread is refreshing the token for us, let's wait for it.
                     val conditionOpened = LOCK.block(REFRESH_WAIT_TIMEOUT.toLong())
 
@@ -80,7 +97,7 @@ class TokenAuthenticator : Authenticator {
                                 .addHeader("Accept-Language", getAppLanguage())
                                 .build()
                     }
-                }*/
+                }
 
             } else
                 return null
@@ -93,7 +110,7 @@ class TokenAuthenticator : Authenticator {
                 .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                 .addHeader("Accept-Language", getAppLanguage())
                 .build()
-    }
+    }*/
 }
 
 

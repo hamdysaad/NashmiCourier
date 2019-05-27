@@ -25,6 +25,7 @@ class SocketService : Service(), HubConnectionListener {
     private var event: String? = null
     private var parameters: Any? = null
     val SOCKET_TAG = "testSocket"
+    var isServiceTokenRefreshed = false
     private var socketServiceRepo: SocketServiceRepo = SocketServiceRepo()
 
 
@@ -54,22 +55,12 @@ class SocketService : Service(), HubConnectionListener {
         this.event = event
         this.parameters = parameters
         try {
-            /*if (!isSocketConnected) {
-                reconnect()
-            } else {
-                connection?.invoke(this.event, this.parameters)
-            }*/
+
             connection?.invoke(this.event, this.parameters)
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
-           /* if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
-//                reconnect()
-//            refreshToken()
-            else {
-                stopSelf()
-                logOut()
-            }*/
+
         }
     }
 
@@ -79,10 +70,11 @@ class SocketService : Service(), HubConnectionListener {
         if (event != null && parameters != null) {
             sendMessage(event!!, parameters!!)
         }
-        updateDriverLocation()
         subscribeSocketError()
         thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
         thread?.start()
+        updateDriverLocation()
+
     }
 
     override fun onMessage(message: HubMessage?) {
@@ -97,16 +89,8 @@ class SocketService : Service(), HubConnectionListener {
 
     override fun onError(exception: Exception?) {
         Log.e(TAG, "Socket Exception Error")
-
         exception!!.printStackTrace()
 
-        /*
-        isSocketConnected = false
-        if (NetworkingUtils.isNetworkConnected) {
-            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-                callingRefreshTokenApi()
-            }
-        }*/
     }
 
 
@@ -146,13 +130,10 @@ class SocketService : Service(), HubConnectionListener {
         Thread(connect).start()
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
-        /*if (!isSocketConnected) {
-            doConnectSocket()
-        }*/
+
         connection?.addListener(this)
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
-//        subscribeSocketError()
 
         val notificationIntent = Intent()
         val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
@@ -174,7 +155,13 @@ class SocketService : Service(), HubConnectionListener {
             Log.e(TAG, "message=$message")
             if (errorType == UNAUTHORIZED || errorType == DISALLOWED_OPERATION) {
                 if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-                    callingRefreshTokenApi()
+                    try {
+                        if (isServiceTokenRefreshed)
+                            callingRefreshTokenApi()
+                    } catch (e: InterruptedException) {
+                        e.printStackTrace()
+                    }
+
                 } else {
                     logOut()
                     stopSelf()
@@ -190,15 +177,16 @@ class SocketService : Service(), HubConnectionListener {
         if (isTokenBeingRefreshed.isNotEmpty() || isTokenBeingRefreshed == "false")
             socketServiceRepo.refreshToken(object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
+                    isServiceTokenRefreshed = true
                     reconnect()
                 }
 
                 override fun onFailure(response: Response<*>) {
-
+                    isServiceTokenRefreshed = false
                 }
 
                 override fun onFailure() {
-
+                    isServiceTokenRefreshed = false
                 }
 
             })
@@ -214,15 +202,15 @@ class SocketService : Service(), HubConnectionListener {
     private fun doConnectSocket() {
         if (!isSocketConnected) {
             connection = WebSocketHubConnectionP2(SERVER_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-            /*val connect = ConnectSocket()
+            val connect = ConnectSocket()
             Thread(connect).start()
             connection?.addListener(this)
-            isSocketConnected = true*/
+            isSocketConnected = true
 
-            //            subscribeConnectionInfo()
-//            subscribeSocketError()
-            if (event != null && parameters != null)
-                sendMessage(event!!, parameters!!)
+            //subscribeConnectionInfo()
+            // subscribeSocketError()
+          /*  if (event != null && parameters != null)
+                sendMessage(event!!, parameters!!)*/
         }
     }
 
@@ -242,7 +230,7 @@ class SocketService : Service(), HubConnectionListener {
         val connectionListner = HubEventListener {
             val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
             connectionId = infoObject!!.get("connectionId").asString
-            Log.e(TAG ,"connectionId=$connectionId")
+            Log.e(TAG, "connectionId=$connectionId")
         }
         subscribe(CONNECTION_INFO, connectionListner)
     }

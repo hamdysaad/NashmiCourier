@@ -1,9 +1,7 @@
 package com.mnasat.nashmi.courier.ui.activity.main
-
 import android.arch.lifecycle.Observer
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
 import android.support.annotation.IdRes
 import android.support.constraint.ConstraintLayout
 import android.support.design.widget.NavigationView
@@ -21,7 +19,6 @@ import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
-
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
@@ -55,28 +52,26 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        drawer_layout.layoutDirection = setAppViewDirection()
-
-        when (getAppLanguage()) {
-            "en-US" -> {
-                language = "en-US"
-                ib_menu_main_fragment.rotationY = -180f
-                nav_view.setBackgroundResource(R.drawable.ic_side_menu_right_bg)
-            }
-            "ar-EG" -> {
-                language = "ar-EG"
-                ib_menu_main_fragment.rotationY = 180f
-                nav_view.setBackgroundResource(R.drawable.ic_side_menu_left_bg)
-                sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
-            }
-        }
 
         cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
 
-        setupNavigation()
-        customizeSideMenu()
-
         runOnUiThread {
+            drawer_layout.layoutDirection = setAppViewDirection()
+            when (getAppLanguage()) {
+                "en-US" -> {
+                    language = "en-US"
+                    ib_menu_main_fragment.rotationY = -180f
+                    nav_view.setBackgroundResource(R.drawable.ic_side_menu_right_bg)
+                }
+                "ar-EG" -> {
+                    language = "ar-EG"
+                    ib_menu_main_fragment.rotationY = 180f
+                    nav_view.setBackgroundResource(R.drawable.ic_side_menu_left_bg)
+                    sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
+                }
+            }
+            setupNavigation()
+            customizeSideMenu()
             mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
                 override fun onDrawerClosed(view: View) {
 

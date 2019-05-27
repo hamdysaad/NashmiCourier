@@ -60,7 +60,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
             }
 
             override fun onFailure(response: Response<*>) {
-                driverStatusResponse = response.body() as DriverStatusResponse
+//                driverStatusResponse = response.body() as DriverStatusResponse
                 driverStatus.value = driverStatusResponse.status
                 driverMessage.value = driverStatusResponse.message
             }

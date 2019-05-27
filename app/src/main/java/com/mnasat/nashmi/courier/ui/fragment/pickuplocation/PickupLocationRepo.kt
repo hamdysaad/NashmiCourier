@@ -87,7 +87,7 @@ class PickupLocationRepo {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(object : Observer<Response<DriverStatusResponse>> {
                     override fun onComplete() {
-//                        mldIsDriverStatusChanged.postValue(true)
+
                     }
 
                     override fun onSubscribe(d: Disposable) {
@@ -98,29 +98,25 @@ class PickupLocationRepo {
                     override fun onNext(response: Response<DriverStatusResponse>) {
                         when (response.code()) {
                             400, 401 -> {
-                               /* driverStatusResponse = response.body() as DriverStatusResponse
-                                mldIsDriverStatusChanged.postValue(false)*/
-                                changeDriverStatus(driverStatusModel, type,responseListener)
+//                                changeDriverStatus(driverStatusModel, type,responseListener)
                                 responseListener.onFailure(response)
 
                             }
                             200 -> {
-                               /* mldIsDriverStatusChanged.postValue(true)*/
+
                                 responseListener.onSuccess(response)
                             }
                         }
-
                     }
 
                     override fun onError(e: Throwable) {
                         e.printStackTrace()
                         responseListener.onFailure()
-                       /* mldIsDriverStatusChanged.postValue(false)*/
                     }
 
                 })
 
-        /*return driverStatusResponse*/
+
 
     }
 

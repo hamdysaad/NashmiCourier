@@ -1,36 +1,25 @@
 package com.mnasat.nashmi.courier.di.network
 
-import android.app.Application
-import android.content.Context
-import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
-import com.mnasat.nashmi.courier.di.network.NetworkScope
-
 import dagger.Module
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
-
 import dagger.Provides
-import okhttp3.Response
-import com.jakewharton.retrofit2.adapter.rxjava2.Result.response
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import com.mnasat.nashmi.courier.utilis.*
-import com.mnasat.nashmi.courier.utilis.network.HttpInterceptor
 import okhttp3.Dispatcher
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
-import javax.inject.Singleton
 
 
 @Module
 class NetworkModule {
-
 
     @Provides
     @NetworkScope
@@ -72,7 +61,7 @@ class NetworkModule {
     @Provides
     @NetworkScope
     fun tokenAuthenticator(): TokenAuthenticator {
-        return TokenAuthenticator()
+        return TokenAuthenticator.getInstance()
     }
 
     @Provides
@@ -104,7 +93,8 @@ class NetworkModule {
     @NetworkScope
     fun dispatcher() : Dispatcher{
         val dispatcher = Dispatcher()
-        dispatcher.maxRequests = 3
+        dispatcher.maxRequests = 1
+        dispatcher.maxRequestsPerHost = 1
         return dispatcher
     }
 
@@ -122,16 +112,10 @@ class NetworkModule {
                             .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                             .addHeader("Accept-Language", getAppLanguage())
                             .build()
-                     /*var response = chain.proceed(newRequest)
 
-                     if (response.code() == 401 || response.code() == 400) {
-                         if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false")
-                             refreshToken()
-                         else
-                             return@addInterceptor response
-                     }*/
-//                    response
+//                    SystemClock.sleep(600)
                     chain.proceed(newRequest)
+
                 }
                 .dispatcher(dispatcher)
                 .authenticator(tokenAuthenticator)

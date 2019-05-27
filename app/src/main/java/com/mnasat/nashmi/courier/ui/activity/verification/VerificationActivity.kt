@@ -155,9 +155,12 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             etFifthNumberFromLeft.text.toString() +
                             etSixthNumberFromLeft.text.toString()
 
-                    val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
-
-                    signInWithPhoneAuthCredential(credential, this, auth)
+                    if (storedVerificationId !=null && code !=null) {
+                        val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+                        signInWithPhoneAuthCredential(credential, this, auth)
+                    }else{
+                        restartApp(application)
+                    }
                 } else {
                     btnVerify.isEnabled = true
                     Toast.makeText(this, getString(R.string.verification_code_is_not_correct), Toast.LENGTH_SHORT).show()

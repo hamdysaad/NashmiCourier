@@ -57,24 +57,28 @@ class SettingsFragment : Fragment() {
         val user = Freshchat.getInstance(context!!.applicationContext).user
 
 
-        user
+        activity?.runOnUiThread {
+            user
                 .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
                 .setEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
                 .setPhone(FastSave.getInstance().getString(USER_COUNTRY_CODE, "")
                         , FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
 
+            Freshchat.getInstance(context!!.applicationContext).user = user
 
-        Freshchat.getInstance(context!!.applicationContext).user = user
-
-        if (Locale.getDefault().language == "en") {
-            tvAppLangText.text = getString(R.string.english)
-            contactUsArrow.rotationY = 180f
-            questionsAndAnswersArrow.rotationY = 180f
-            aboutAppArrow.rotationY = 180f
-            appLangArrow.rotationY = 180f
-        } else {
-            tvAppLangText.text = getString(R.string.arabic)
+            if (Locale.getDefault().language == "en") {
+                tvAppLangText.text = getString(R.string.english)
+                contactUsArrow.rotationY = 180f
+                questionsAndAnswersArrow.rotationY = 180f
+                aboutAppArrow.rotationY = 180f
+                appLangArrow.rotationY = 180f
+            } else {
+                tvAppLangText.text = getString(R.string.arabic)
+            }
         }
+
+
+
         RxView.clicks(tvTermsAndConditions).subscribe {
             if (NetworkingUtils.isNetworkConnected) {
                 openWebViewActivity(remoteConfig.getString("DRIVER_TERMS"), activity!!.getString(R.string.terms_and_conditions), activity!!)
@@ -126,7 +130,6 @@ class SettingsFragment : Fragment() {
         RxView.clicks(logoutContainer).subscribe {
             if (NetworkingUtils.isNetworkConnected) {
                 val logoutDialog = LogoutDialog()
-
                 logoutDialog.showDialog(activity!!,object:LogoutDialog.LogoutDialogListener{
                     override fun onLogout() {
                         model.logout()
