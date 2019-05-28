@@ -140,13 +140,13 @@ fun syncRefreshToken() {
         refreshTokenModel.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         refreshTokenModel.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
 
-        FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "false")
+        FastSave.getInstance().saveString(IS_SYNC_TOKEN_REFRESHED, "true")
         val callRefresh: Call<LoginResponse> = ApiManager().networkInterface.refreshToken(refreshTokenModel)
         val refreshResponse: Response<LoginResponse> = callRefresh.execute()
         if (refreshResponse.code() == 200) {
             baseResponse = refreshResponse.body() as LoginResponse
             if (baseResponse.response != null && baseResponse.status == "Success") {
-                FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "true")
+                FastSave.getInstance().saveString(IS_SYNC_TOKEN_REFRESHED, "false")
                 if (oldAccessToken != baseResponse.response.access_token) {
                     FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
                     FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)

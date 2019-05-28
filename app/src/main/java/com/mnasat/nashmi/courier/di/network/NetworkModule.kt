@@ -94,8 +94,8 @@ class NetworkModule {
     @NetworkScope
     fun dispatcher(): Dispatcher {
         val dispatcher = Dispatcher()
-        dispatcher.maxRequests = 1
-        dispatcher.maxRequestsPerHost = 1
+        dispatcher.maxRequests = 3
+      //  dispatcher.maxRequestsPerHost = 1
         return dispatcher
     }
 
@@ -116,15 +116,16 @@ class NetworkModule {
 
                     var response = chain.proceed(newRequest) //response of the request
                     if (response.code() == 401) {
-                        syncRefreshToken()
-                        val newRequest = request.newBuilder() //modified request
-                                .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                                .addHeader("Accept-Language", getAppLanguage())
-                                .build()
+                        if (FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED, "").isEmpty() ||FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED,"") == "false") {
+                            syncRefreshToken()
+                            val newRequest = request.newBuilder() //modified request with the new access token
+                                    .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+                                    .addHeader("Accept-Language", getAppLanguage())
+                                    .build()
 
-                        response = chain.proceed(newRequest)
+                            response = chain.proceed(newRequest) // proceed with the response
+                        }
                     }
-
                     response
                 }
                 .dispatcher(dispatcher)

@@ -48,6 +48,7 @@
     <string name="pickup_location_title">مكان التوصيل</string>
     <string name="search">بحث</string>
     <string name="send">ارسل</string>
+    <string name="btnSend">ارسل</string>
     <string name="house_building_apartment">رقم البيت / العمارة / الشقة</string>
     <string name="make_sure_there_is_connection">لا يوجد اتصال بالانترنت</string>
     <string name="no_internet_connection">تأكد من وجود اتصال</string>
@@ -175,6 +176,12 @@
     <string name="no">لا</string>
     <string name="issuing_an_invoice">اصدار فاتورة</string>
     <string name="make_a_complaint">ارفع شكوى</string>
+    <string name="complains_suggestions">الشكاوي والاقتراحات</string>
+    <string name="call_us">اتصل بنا</string>
+    <string name="complains">Complains</string>
+    <string name="suggestions">الاقتراحات</string>
+    <string name="complain_address">عنوان الشكوى</string>
+    <string name="write_your_comment_here">اكتب تعليقك هنا</string>
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

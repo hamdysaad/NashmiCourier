@@ -71,10 +71,11 @@ class SocketService : Service(), HubConnectionListener {
             sendMessage(event!!, parameters!!)
         }
         subscribeSocketError()
-        thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
-        thread?.start()
+        Log.d("Socket Service", "First Location Update")
         updateDriverLocation()
 
+        thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
+        thread?.start()
     }
 
     override fun onMessage(message: HubMessage?) {
@@ -90,9 +91,7 @@ class SocketService : Service(), HubConnectionListener {
     override fun onError(exception: Exception?) {
         Log.e(TAG, "Socket Exception Error")
         exception!!.printStackTrace()
-
     }
-
 
     internal inner class ConnectSocket : Runnable {
         override fun run() {
@@ -137,9 +136,8 @@ class SocketService : Service(), HubConnectionListener {
 
         val notificationIntent = Intent()
         val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
-        val foregroundNotification = createNotification(this, CHANNEL_ID, pendingIntent, "Nashmi Service"
-                , "Background service is running"
-                , false)
+        val foregroundNotification =
+                createNotification(this, CHANNEL_ID, pendingIntent, "Nashmi Service", "Background service is running", false)
         notificationManager.notify(1, foregroundNotification)
         this.startForeground(1, foregroundNotification)
 
@@ -156,8 +154,8 @@ class SocketService : Service(), HubConnectionListener {
             if (errorType == UNAUTHORIZED || errorType == DISALLOWED_OPERATION) {
                 if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
                     try {
-                        if (isServiceTokenRefreshed)
-                            callingRefreshTokenApi()
+                        syncRefreshToken()
+                        reconnect()
                     } catch (e: InterruptedException) {
                         e.printStackTrace()
                     }
@@ -172,25 +170,6 @@ class SocketService : Service(), HubConnectionListener {
         subscribe(SOCKET_ERROR, eventListener)
     }
 
-    private fun callingRefreshTokenApi() {
-        val isTokenBeingRefreshed: String = FastSave.getInstance().getString(IS_TOKEN_BEING_REFRESHED, "")
-        if (isTokenBeingRefreshed.isNotEmpty() || isTokenBeingRefreshed == "false")
-            socketServiceRepo.refreshToken(object : ResponseListener {
-                override fun onSuccess(response: Response<*>) {
-                    isServiceTokenRefreshed = true
-                    reconnect()
-                }
-
-                override fun onFailure(response: Response<*>) {
-                    isServiceTokenRefreshed = false
-                }
-
-                override fun onFailure() {
-                    isServiceTokenRefreshed = false
-                }
-
-            })
-    }
 
     @Synchronized
     fun reconnect() {
@@ -201,16 +180,12 @@ class SocketService : Service(), HubConnectionListener {
 
     private fun doConnectSocket() {
         if (!isSocketConnected) {
-            connection = WebSocketHubConnectionP2(SERVER_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+            SystemClock.sleep(2000)
+            TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+            connection = WebSocketHubConnectionP2(SERVER_URL,TOKEN)
             val connect = ConnectSocket()
             Thread(connect).start()
             connection?.addListener(this)
-            isSocketConnected = true
-
-            //subscribeConnectionInfo()
-            // subscribeSocketError()
-          /*  if (event != null && parameters != null)
-                sendMessage(event!!, parameters!!)*/
         }
     }
 

@@ -1,4 +1,5 @@
 package com.mnasat.nashmi.courier.ui.activity.main
+
 import android.arch.lifecycle.Observer
 import android.content.Intent
 import android.os.Bundle
@@ -54,7 +55,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         setContentView(R.layout.activity_main)
 
         cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
-
+        initializeMapBox()
         runOnUiThread {
             drawer_layout.layoutDirection = setAppViewDirection()
             when (getAppLanguage()) {
@@ -125,6 +126,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         }
     }
 
+    fun initializeMapBox() {
+        var mapBoxIntent = Intent(this@MainActivity, MapBoxActivity::class.java)
+    }
+
     fun removeMarginBetweenToolbarAndFrag() {
         emptyView.visibility = View.GONE
     }
@@ -147,6 +152,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         ib_menu_main_fragment.isEnabled = isEnabled
     }
 
+    fun setToolbarTitle(title: String) {
+        tvCustomToolbarText.text = title
+    }
 
     private fun prepareLoggedInMenuItems() {
         menuList.clear()
@@ -173,10 +181,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
             }
             2 ->
                 setFragmentDestination(R.id.helpFragment, null)
-            3 ->
-                setFragmentDestination(R.id.callUsFragment, null)
-            4 ->
+            3 -> {
+//                setFragmentDestination(R.id.callUsFragment, null)
+            }
+            4 -> {
                 setFragmentDestination(R.id.myWalletFragment, null)
+            }
             5 ->
                 setFragmentDestination(R.id.settingsFragment, null)
             6 -> {

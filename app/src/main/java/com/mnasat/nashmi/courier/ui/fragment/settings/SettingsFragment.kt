@@ -56,7 +56,6 @@ class SettingsFragment : Fragment() {
         //Update user information
         val user = Freshchat.getInstance(context!!.applicationContext).user
 
-
         activity?.runOnUiThread {
             user
                 .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
@@ -148,6 +147,7 @@ class SettingsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+        (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
     }
 
     fun doLogout(isLoggedOut: Boolean) {

@@ -81,7 +81,9 @@ class LoginActivity : BaseActivity() {
             Log.d("LoginActivity", "Access token :" + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
 
             when {
+
                 it.response.isComplete && it.response.isActivated && !it.response.isSuspended -> {
+                    Log.d("LoginActivity", "IsComplete :" + it.response.isComplete)
                     val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
                     verificationViewModel.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                     verificationViewModel.profileInfo.observe(this, Observer {

@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 
 class UpdateLocationThread(var context: Context, firstLati: Double, firstLongi: Double) : Runnable {
 
-    private val TAG = "Socket thread"
+    private val TAG = UpdateLocationThread::class.java.simpleName
     private var mLocationManager: LocationManager? = null
     private val LOCATION_INTERVAL = 20000L
     private val LOCATION_DISTANCE = 50f
@@ -113,6 +113,7 @@ class UpdateLocationThread(var context: Context, firstLati: Double, firstLongi: 
             Log.v("Send lat", location.latitude.toString())
             Log.v("Send long", location.longitude.toString())
             Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
+            Log.d(TAG, "First Thread Location Update")
             SocketService.instance!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
         }
     }

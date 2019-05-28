@@ -58,6 +58,7 @@
     <string name="pickup_location_title">delivery place</string>
     <string name="search">search</string>
     <string name="send">send</string>
+    <string name="btnSend">Send</string>
     <string name="house_building_apartment">House number / Building / Apartment</string>
     <string name="make_sure_there_is_connection">Make sure there is a connection</string>
     <string name="no_internet_connection">No Internet connection</string>
@@ -190,6 +191,12 @@
     <string name="no">No</string>
     <string name="issuing_an_invoice">Issuing an invoice</string>
     <string name="make_a_complaint">Make a complaint</string>
+    <string name="complains_suggestions">Complaints and suggestions</string>
+    <string name="call_us">Call us</string>
+    <string name="complains">Complains</string>
+    <string name="suggestions">Suggestions</string>
+    <string name="complain_address">Complain address</string>
+    <string name="write_your_comment_here">Write your comment here</string>
 
 
     <string-array name="arr_order_steps">

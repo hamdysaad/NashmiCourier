@@ -70,8 +70,6 @@ class MapBoxActivity : AppCompatActivity(), OnMapReadyCallback/*, PermissionsLis
     }
 
 
-
-
     override fun onStart() {
         super.onStart()
         mapView.onStart()

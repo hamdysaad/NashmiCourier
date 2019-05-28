@@ -420,6 +420,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         super.onResume()
         (activity as MainActivity).showToolbarButtonsButton()
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
 
         model.isOnline.observe(this, Observer {
             if (it != null && it == true) {
