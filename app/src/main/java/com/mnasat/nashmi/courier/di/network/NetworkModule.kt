@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import com.mnasat.nashmi.courier.utilis.*
 import okhttp3.Dispatcher
+import okhttp3.Request
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
@@ -91,7 +92,7 @@ class NetworkModule {
 
     @Provides
     @NetworkScope
-    fun dispatcher() : Dispatcher{
+    fun dispatcher(): Dispatcher {
         val dispatcher = Dispatcher()
         dispatcher.maxRequests = 1
         dispatcher.maxRequestsPerHost = 1
@@ -100,25 +101,33 @@ class NetworkModule {
 
     @Provides
     @NetworkScope
-    fun okHttpClient(tokenAuthenticator: TokenAuthenticator, loggingInterceptor: HttpLoggingInterceptor,dispatcher: Dispatcher): OkHttpClient {
+    fun okHttpClient(tokenAuthenticator: TokenAuthenticator, loggingInterceptor: HttpLoggingInterceptor, dispatcher: Dispatcher): OkHttpClient {
 
         return OkHttpClient.Builder()
                 .connectTimeout(30, TimeUnit.SECONDS)
                 .writeTimeout(30, TimeUnit.SECONDS)
                 .readTimeout(30, TimeUnit.SECONDS)
                 .addInterceptor { chain ->
-                    val request = chain.request()
-                    val newRequest = request.newBuilder()
+                    val request = chain.request() //original request
+                    val newRequest = request.newBuilder() //modified request
                             .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                             .addHeader("Accept-Language", getAppLanguage())
                             .build()
 
-//                    SystemClock.sleep(600)
-                    chain.proceed(newRequest)
+                    var response = chain.proceed(newRequest) //response of the request
+                    if (response.code() == 401) {
+                        syncRefreshToken()
+                        val newRequest = request.newBuilder() //modified request
+                                .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+                                .addHeader("Accept-Language", getAppLanguage())
+                                .build()
 
+                        response = chain.proceed(newRequest)
+                    }
+
+                    response
                 }
                 .dispatcher(dispatcher)
-                .authenticator(tokenAuthenticator)
                 .addInterceptor(loggingInterceptor)
                 .build()
     }

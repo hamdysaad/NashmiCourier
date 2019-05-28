@@ -31,7 +31,7 @@ class TokenAuthenticator : Authenticator {
         if (response.code() == 401) {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
 //                refreshToken()
-                if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
+             //   if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
                     syncRefreshToken()
 
                     return response.request().newBuilder()
@@ -39,10 +39,10 @@ class TokenAuthenticator : Authenticator {
                             .addHeader("Accept-Language", getAppLanguage())
                             .build()
 
-                }else{
+                /*}else{
                     return null
                 }
-
+*/
             } else
                 return null
 
