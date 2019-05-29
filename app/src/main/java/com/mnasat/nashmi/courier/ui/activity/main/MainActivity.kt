@@ -138,14 +138,18 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         emptyView.visibility = View.VISIBLE
     }
 
-    fun hideToolbarButtons() {
-        ib_menu_main_fragment.visibility = View.GONE
-        ib_notification_main.visibility = View.GONE
-    }
 
-    fun showToolbarButtonsButton() {
-        ib_menu_main_fragment.visibility = View.VISIBLE
-        ib_notification_main.visibility = View.VISIBLE
+    fun showOrHideToolbarButtonsButton(isShow: Boolean) {
+        when {
+            isShow -> {
+                ib_menu_main_fragment.visibility = View.VISIBLE
+                ib_notification_main.visibility = View.VISIBLE
+            }
+            else -> {
+                ib_menu_main_fragment.visibility = View.GONE
+                ib_notification_main.visibility = View.GONE
+            }
+        }
     }
 
     fun enableOrDisableToolbarMenuButton(isEnabled: Boolean) {
@@ -155,6 +159,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
     fun setToolbarTitle(title: String) {
         tvCustomToolbarText.text = title
     }
+
+    fun showOrHideNotificationButton(isShow: Boolean){
+        when{
+            isShow -> ib_notification_main.visibility = View.VISIBLE
+            else   -> ib_notification_main.visibility = View.GONE
+        }
+    }
+
 
     private fun prepareLoggedInMenuItems() {
         menuList.clear()

@@ -200,7 +200,7 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
         rootView = inflater.inflate(R.layout.fragment_order_process, null)
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
-        (activity as MainActivity).hideToolbarButtons()
+        (activity as MainActivity).showOrHideToolbarButtonsButton(false)
 
         jsonString = arguments?.getString(LOCATION)
 

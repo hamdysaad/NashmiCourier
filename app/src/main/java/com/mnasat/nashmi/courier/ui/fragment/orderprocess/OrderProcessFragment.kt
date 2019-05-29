@@ -195,7 +195,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
         ivMask = rootView.findViewById(R.id.ivMask)
-        (activity as MainActivity).hideToolbarButtons()
+        (activity as MainActivity).showOrHideToolbarButtonsButton(false)
 
         jsonString = arguments?.getString(LOCATION)
 

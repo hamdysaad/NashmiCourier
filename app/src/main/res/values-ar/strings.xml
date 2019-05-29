@@ -180,7 +180,7 @@
     <string name="call_us">اتصل بنا</string>
     <string name="complains">Complains</string>
     <string name="suggestions">الاقتراحات</string>
-    <string name="complain_address">عنوان الشكوى</string>
+    <string name="complain_address">العنوان</string>
     <string name="write_your_comment_here">اكتب تعليقك هنا</string>
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

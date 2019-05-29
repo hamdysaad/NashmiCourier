@@ -25,7 +25,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup"
         tools:targetApi="n">
-        <activity android:name=".ui.activity.SettingsActivity"></activity>
+
         <activity android:name=".ui.activity.LocationPermissionActivity" />
 
         <uses-library
@@ -72,7 +72,7 @@
             android:hardwareAccelerated="true"
             android:label=""
             android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustNothing" />
         <activity android:name=".ui.activity.enablelocation.EnableLocationActivity" />
         <activity
             android:name=".ui.activity.pickuplocation.PickUpLocationActivity"

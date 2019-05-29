@@ -80,7 +80,7 @@
 
 
         <android.support.constraint.ConstraintLayout
-            android:id="@+id/constraintLayout8"
+            android:id="@+id/orderNumbersContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
@@ -97,28 +97,38 @@
                 android:id="@+id/tvOrderNumber"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
-                android:drawableEnd="@drawable/path"
+                android:layout_marginEnd="8dp"
                 android:padding="10dp"
                 android:text="@string/order_number"
                 android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/ivDownArrow"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/ivDownArrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:src="@drawable/path"
+                app:layout_constraintBottom_toBottomOf="@+id/tvOrderNumber"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvOrderNumber" />
 
             <android.support.v7.widget.RecyclerView
                 android:id="@+id/rvOrders"
                 android:layout_width="match_parent"
-                android:layout_height="300dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
-                android:layout_marginTop="8dp"
                 android:layout_marginEnd="20dp"
-                android:layout_marginBottom="1dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/curved_bottom_background"
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/tvOrderNumber"
-                app:layout_constraintTop_toBottomOf="@+id/tvOrderNumber">
+                app:layout_constraintTop_toBottomOf="@+id/tvOrderNumber"
+                tools:listitem="@layout/order_list_item">
 
             </android.support.v7.widget.RecyclerView>
 
@@ -126,22 +136,24 @@
 
 
         <EditText
-            android:id="@+id/tvComplainAddress"
+            android:id="@+id/etComplainAddress"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:background="@drawable/gainsboro_curved_borders"
             android:hint="@string/complain_address"
+            android:inputType="textMultiLine"
             android:maxLines="1"
             android:padding="10dp"
             android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/constraintLayout8"
-            app:layout_constraintStart_toStartOf="@+id/constraintLayout8"
-            app:layout_constraintTop_toBottomOf="@+id/constraintLayout8" />
+            android:maxLength="40"
+            app:layout_constraintEnd_toEndOf="@+id/orderNumbersContainer"
+            app:layout_constraintStart_toStartOf="@+id/orderNumbersContainer"
+            app:layout_constraintTop_toBottomOf="@+id/orderNumbersContainer" />
 
 
         <EditText
-            android:id="@+id/tvComment"
+            android:id="@+id/etComment"
             android:layout_width="0dp"
             android:layout_height="150dp"
             android:layout_marginTop="20dp"
@@ -150,11 +162,13 @@
             android:hint="@string/write_your_comment_here"
             android:maxLines="10"
             android:padding="10dp"
+            android:inputType="textMultiLine"
             android:textColor="@color/outer_space"
             android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/tvComplainAddress"
-            app:layout_constraintStart_toStartOf="@+id/tvComplainAddress"
-            app:layout_constraintTop_toBottomOf="@+id/tvComplainAddress" />
+            android:imeOptions="actionDone"
+            app:layout_constraintEnd_toEndOf="@+id/etComplainAddress"
+            app:layout_constraintStart_toStartOf="@+id/etComplainAddress"
+            app:layout_constraintTop_toBottomOf="@+id/etComplainAddress" />
 
         <TextView
             android:id="@+id/tvNumber"
@@ -163,22 +177,23 @@
             android:layout_marginStart="15dp"
             android:layout_marginTop="5dp"
             android:text="300/300"
-            app:layout_constraintStart_toStartOf="@+id/tvComment"
-            app:layout_constraintTop_toBottomOf="@+id/tvComment" />
+            app:layout_constraintStart_toStartOf="@+id/etComment"
+            app:layout_constraintTop_toBottomOf="@+id/etComment" />
 
         <Button
             android:id="@+id/btnSend"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginBottom="30dp"
-            android:background="@drawable/accept_button_bg"
+            android:enabled="false"
+            android:background="@drawable/unactive_btn_rounded_bg"
             android:text="@string/btnSend"
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="@+id/tvComment"
+            app:layout_constraintEnd_toEndOf="@+id/etComment"
             app:layout_constraintHorizontal_bias="0.498"
-            app:layout_constraintStart_toStartOf="@+id/tvComment" />
+            app:layout_constraintStart_toStartOf="@+id/etComment" />
     </android.support.constraint.ConstraintLayout>
 
 
