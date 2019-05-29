@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import com.mnasat.nashmi.courier.model.complains.ComplainsModel
+import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.model.direction.Direction
@@ -19,6 +21,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageReque
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
 import io.reactivex.Observable
 import io.reactivex.Single
+import kotlinx.coroutines.Deferred
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
@@ -78,6 +81,13 @@ interface ApiEndpointInterface {
             , @Query("destination") destination: String
             , @Query("key") key: String)
             : Call<Direction>
+
+
+    @POST(ApiUrls.COMPLAINS)
+    fun complains(@Body complainsModel: ComplainsModel): Deferred<Response<ComplainsResponse>>
+
+    @POST(ApiUrls.SUGGEST)
+    fun suggest(@Body complainsModel: ComplainsModel): Deferred<Response<ComplainsResponse>>
 
 
 

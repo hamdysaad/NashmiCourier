@@ -46,8 +46,8 @@ class OrderProcessRepo {
                             orderStatusCounter = 0
                         } else {
                             orderStatusCounter++
-                            if (orderStatusCounter < 2)
-                                getOrderStatus()
+                          /*  if (orderStatusCounter < 2)
+                                getOrderStatus()*/
                         }
 
                     }
