@@ -18,6 +18,7 @@ import pl.tajchert.nammu.Nammu
 import android.graphics.Bitmap
 import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.City
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
@@ -143,7 +144,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
             if (requestCode == RC_OPEN_GALLERY) {
 
-                var mimeType = getMimeType(baseContext, data)
+                val mimeType = getMimeType(baseContext, data)
 
                 if (mimeType!!.contains("image")) {
                     bitmap = getSelectedImageFromGallery(this, data)
@@ -161,7 +162,6 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                         2 -> {
                             ivIdPhoto.setImageBitmap(bitmap)
                             user.nationalIdPicture = base64Image
-
                         }
                     }
                 } else {
@@ -186,14 +186,12 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
                                     user.profilePicture = base64Image
                                     userImageContainer.setBackgroundResource(android.R.color.transparent)
-//                                    Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(iv_profile_picture)
                                     iv_profile_picture.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
                             }
                             2 -> {
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
                                     user.nationalIdPicture = base64Image
-//                                    Picasso.with(this@CompleteProfileActivity).load(imageFiles[0].absoluteFile).fit().into(ivIdPhoto)
                                     ivIdPhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
                             }

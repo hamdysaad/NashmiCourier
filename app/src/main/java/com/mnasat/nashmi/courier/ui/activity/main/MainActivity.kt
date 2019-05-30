@@ -126,46 +126,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         }
     }
 
-    fun initializeMapBox() {
-        var mapBoxIntent = Intent(this@MainActivity, MapBoxActivity::class.java)
-    }
-
-    fun removeMarginBetweenToolbarAndFrag() {
-        emptyView.visibility = View.GONE
-    }
-
-    fun setMarginBetweenToolbarAndFrag() {
-        emptyView.visibility = View.VISIBLE
-    }
-
-
-    fun showOrHideToolbarButtonsButton(isShow: Boolean) {
-        when {
-            isShow -> {
-                ib_menu_main_fragment.visibility = View.VISIBLE
-                ib_notification_main.visibility = View.VISIBLE
-            }
-            else -> {
-                ib_menu_main_fragment.visibility = View.GONE
-                ib_notification_main.visibility = View.GONE
-            }
-        }
-    }
-
-    fun enableOrDisableToolbarMenuButton(isEnabled: Boolean) {
-        ib_menu_main_fragment.isEnabled = isEnabled
-    }
-
-    fun setToolbarTitle(title: String) {
-        tvCustomToolbarText.text = title
-    }
-
-    fun showOrHideNotificationButton(isShow: Boolean){
-        when{
-            isShow -> ib_notification_main.visibility = View.VISIBLE
-            else   -> ib_notification_main.visibility = View.GONE
-        }
-    }
 
 
     private fun prepareLoggedInMenuItems() {
@@ -267,6 +227,51 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         }
 
     }
+
+
+
+    fun initializeMapBox() {
+        var mapBoxIntent = Intent(this@MainActivity, MapBoxActivity::class.java)
+    }
+
+    fun removeMarginBetweenToolbarAndFrag() {
+        emptyView.visibility = View.GONE
+    }
+
+    fun setMarginBetweenToolbarAndFrag() {
+        emptyView.visibility = View.VISIBLE
+    }
+
+
+    fun showOrHideToolbarButtonsButton(isShow: Boolean) {
+        when {
+            isShow -> {
+                ib_menu_main_fragment.visibility = View.VISIBLE
+                ib_notification_main.visibility = View.VISIBLE
+            }
+            else -> {
+                ib_menu_main_fragment.visibility = View.GONE
+                ib_notification_main.visibility = View.GONE
+            }
+        }
+    }
+
+    fun enableOrDisableToolbarMenuButton(isEnabled: Boolean) {
+        ib_menu_main_fragment.isEnabled = isEnabled
+    }
+
+    fun setToolbarTitle(title: String) {
+        tvCustomToolbarText.text = title
+    }
+
+    fun showOrHideNotificationButton(isShow: Boolean){
+        when{
+            isShow -> ib_notification_main.visibility = View.VISIBLE
+            else   -> ib_notification_main.visibility = View.GONE
+        }
+    }
+
+
 }
 
 

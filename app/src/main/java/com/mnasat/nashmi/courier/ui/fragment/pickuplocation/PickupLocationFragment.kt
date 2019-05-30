@@ -7,6 +7,7 @@ import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.*
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.location.Location
 import android.location.LocationManager
 import android.os.Bundle
@@ -34,6 +35,7 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.google.maps.GeoApiContext
+import com.google.maps.android.PolyUtil
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -304,6 +306,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
 
+        //accept and reject ui condition
         if (jsonString != null) {
 
             if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
@@ -313,6 +316,31 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
             } else {
                 isMapInitialized = false
+            }
+        }
+
+        val points = ArrayList<LatLng>()
+        points.add(LatLng(29.952272, 31.280755))
+        points.add(LatLng(29.948786, 31.276710))
+        points.add(LatLng(29.950859, 31.273196))
+        points.add(LatLng(29.955183, 31.279038))
+
+        Handler().postDelayed({
+            val polygon = map!!.addPolygon(PolygonOptions().addAll(points)
+                    .strokeColor(ContextCompat.getColor(activity!!,R.color.yellow_orange))
+                    .strokeWidth(4f)
+                    )
+        },2000)
+
+
+
+        map?.setOnCameraMoveStartedListener() {
+            //get the LatLng from center of screen
+            googleMap.cameraPosition?.target?.let {
+                val contain = PolyUtil.containsLocation(it.latitude, it.longitude, points, true)
+                if(contain){
+                    Toast.makeText(activity!!,"We support your location",Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }

@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.utilis
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.util.Base64
 import android.webkit.URLUtil
 import android.widget.ImageView
@@ -78,4 +79,14 @@ fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bit
     } catch (e: FileNotFoundException) {
         return null
     }
+}
+
+
+fun rotateBitmapImage(image :Bitmap,width : Int,height :Int,degree : Float):Bitmap{
+    val matrix = Matrix()
+    matrix.postRotate(degree)
+    val scaledBitmap = Bitmap.createScaledBitmap(image, width, height, true)
+    val rotatedBitmap = Bitmap.createBitmap(scaledBitmap, 0, 0, scaledBitmap.width, scaledBitmap.height, matrix, true)
+
+    return rotatedBitmap
 }
