@@ -131,35 +131,7 @@ fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Acti
 }
 
 
-@SuppressLint("LogNotTimber")
-fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng,activity: Activity,map: GoogleMap) {
-        GoogleDirection.withServerKey(activity.getString(R.string.google_maps_server_key_for_directions))
-                .from(pickupLocation)
-                .to(dropOffLocation)
-                .execute(object : DirectionCallback {
 
-                    override fun onDirectionSuccess(direction: Direction, rawBody: String) {
-                        if (direction.isOK) {
-                            // Do something
-                            Log.d("PickupLocation fragment", "Direction success")
-                            var leg: Leg = direction.routeList[0].legList[0]
-                            var directionPositionList: ArrayList<LatLng> = leg.directionPoint
-                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
-                            map.addPolyline(polylineOptions)
-
-
-                        } else {
-                            // Do something
-                            Log.d("PickupLocation fragment", "" + direction.errorMessage)
-                        }
-                    }
-
-                    override fun onDirectionFailure(t: Throwable) {
-                        // Do something
-                        Log.d("PickupLocation fragment", "" + t.localizedMessage)
-                    }
-                })
-}
 
  fun startLocationUpdates(activity: Activity, locationCallback: LocationCallback, locationRequest: LocationRequest,fusedLocationClient: FusedLocationProviderClient) {
     if (ActivityCompat.checkSelfPermission(activity,

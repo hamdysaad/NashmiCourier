@@ -232,8 +232,8 @@ fun openChangeLangDialog(activity: Activity, context: Context, fragment: Fragmen
 }
 
 fun textColor(activeTxtView: TextView, dimmedTxtView: TextView, activity: Activity, @ColorRes activeColorId: Int, @ColorRes dimmedColorId: Int) {
-    activeTxtView?.setTextColor(ContextCompat.getColor(activity, activeColorId))
-    dimmedTxtView?.setTextColor(ContextCompat.getColor(activity, dimmedColorId))
+    activeTxtView.setTextColor(ContextCompat.getColor(activity, activeColorId))
+    dimmedTxtView.setTextColor(ContextCompat.getColor(activity, dimmedColorId))
 }
 
 

@@ -23,6 +23,11 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.navigation.Navigation
+import com.akexorcist.googledirection.DirectionCallback
+import com.akexorcist.googledirection.GoogleDirection
+import com.akexorcist.googledirection.model.Direction
+import com.akexorcist.googledirection.model.Leg
+import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException
 import com.google.android.gms.common.GooglePlayServicesRepairableException
@@ -49,6 +54,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
+import java.util.ArrayList
 
 
 class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
@@ -319,30 +325,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         }
 
-        val points = ArrayList<LatLng>()
-        points.add(LatLng(29.952272, 31.280755))
-        points.add(LatLng(29.948786, 31.276710))
-        points.add(LatLng(29.950859, 31.273196))
-        points.add(LatLng(29.955183, 31.279038))
-
-        Handler().postDelayed({
-            val polygon = map!!.addPolygon(PolygonOptions().addAll(points)
-                    .strokeColor(ContextCompat.getColor(activity!!,R.color.yellow_orange))
-                    .strokeWidth(4f)
-                    )
-        },2000)
-
-
-
-        map?.setOnCameraMoveStartedListener() {
-            //get the LatLng from center of screen
-            googleMap.cameraPosition?.target?.let {
-                val contain = PolyUtil.containsLocation(it.latitude, it.longitude, points, true)
-                if(contain){
-                    Toast.makeText(activity!!,"We support your location",Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
     }
 
     private fun setUIData() {
@@ -591,5 +573,36 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 }
             }
         }
+    }
+
+
+
+    @SuppressLint("LogNotTimber")
+    fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng,activity: Activity,map: GoogleMap) {
+        GoogleDirection.withServerKey(activity.getString(R.string.google_maps_server_key_for_directions))
+                .from(pickupLocation)
+                .to(dropOffLocation)
+                .execute(object : DirectionCallback {
+
+                    override fun onDirectionSuccess(direction: Direction, rawBody: String) {
+                        if (direction.isOK) {
+                            // Do something
+                            Log.d("PickupLocation fragment", "Direction success")
+                            var leg: Leg = direction.routeList[0].legList[0]
+                            var directionPositionList: ArrayList<LatLng> = leg.directionPoint
+                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
+                            map.addPolyline(polylineOptions)
+
+                        } else {
+                            // Do something
+                            Log.d("PickupLocation fragment", "" + direction.errorMessage)
+                        }
+                    }
+
+                    override fun onDirectionFailure(t: Throwable) {
+                        // Do something
+                        Log.d("PickupLocation fragment", "" + t.localizedMessage)
+                    }
+                })
     }
 }

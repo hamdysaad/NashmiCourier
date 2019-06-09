@@ -64,6 +64,7 @@
     <string name="write_message">اكتب رسالة</string>
     <string name="choose_image">اختر صورة</string>
     <string name="close_order">غلق الطلب</string>
+    <string name="close">غلق</string>
     <string name="share_location">شارك موقعك</string>
     <string name="change_driver">تغيير السواق</string>
     <string name="create_complain">عمل شكوى</string>
@@ -182,6 +183,12 @@
     <string name="suggestions">الاقتراحات</string>
     <string name="complain_address">العنوان</string>
     <string name="write_your_comment_here">اكتب تعليقك هنا</string>
+    <string name="order_fees">مصاريف الطلب</string>
+    <string name="_10_riyals_have_been_added_to_your_wallet_for_delivery_charges_for_this_application">تم اضافة ١٠ ريال الي محفظتك نظير مصاريف التوصيل لهذا الطلب</string>
+    <string name="current_orders">طلبات حالية</string>
+    <string name="previous_orders">طلبات سابقة</string>
+    <string name="received">تم توصيلها</string>
+    <string name="reorder">اعادة الطلب</string>
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.support.v4.app.FragmentActivity
+import android.support.v4.content.ContextCompat
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -324,11 +325,11 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 etSixthNumberFromLeft.text.isNotEmpty()
         ) {
             btnVerify.isEnabled = true
-            btnVerify.setBackgroundDrawable(getDrawable(R.drawable.active_btn_rounded_bg))
+            btnVerify.background = ContextCompat.getDrawable(this,R.drawable.active_btn_rounded_bg)
             return true
         } else {
             btnVerify.isEnabled = false
-            btnVerify.setBackgroundDrawable(getDrawable(R.drawable.unactive_btn_rounded_bg))
+            btnVerify.background = ContextCompat.getDrawable(this,R.drawable.unactive_btn_rounded_bg)
 
         }
         return false

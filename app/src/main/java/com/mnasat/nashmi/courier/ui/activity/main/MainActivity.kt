@@ -39,10 +39,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
     lateinit var navOptions: NavOptions
     var navController: NavController? = null
-    lateinit var toolbar: Toolbar
     lateinit var drawerLayout: DrawerLayout
     lateinit var navigationView: NavigationView
-    private lateinit var model: MainActivityViewModel
     var cl_custom_header_main: ConstraintLayout? = null
     internal var menuList = ArrayList<MenuModel>()
     lateinit var mDrawerToggle: ActionBarDrawerToggle
@@ -57,63 +55,22 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
         initializeMapBox()
         runOnUiThread {
-            drawer_layout.layoutDirection = setAppViewDirection()
-            when (getAppLanguage()) {
-                "en-US" -> {
-                    language = "en-US"
-                    ib_menu_main_fragment.rotationY = -180f
-                    nav_view.setBackgroundResource(R.drawable.ic_side_menu_right_bg)
-                }
-                "ar-EG" -> {
-                    language = "ar-EG"
-                    ib_menu_main_fragment.rotationY = 180f
-                    nav_view.setBackgroundResource(R.drawable.ic_side_menu_left_bg)
-                    sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
-                }
-            }
+            initSideMenuDirectionAndBg()
             setupNavigation()
             customizeSideMenu()
-            mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
-                override fun onDrawerClosed(view: View) {
-
-                }
-
-                override fun onDrawerOpened(drawerView: View) {
-
-                }
-
-                override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
-                    super.onDrawerSlide(drawerView, slideOffset)
-                    if (language == "ar-EG") {
-                        mainView.translationX = -(slideOffset * drawerView.width)
-                    } else {
-                        mainView.translationX = slideOffset * drawerView.width
-                    }
-                    drawerLayout.bringChildToFront(drawerView)
-                    drawerLayout.requestLayout()
-                }
-            }
-            drawerLayout.addDrawerListener(mDrawerToggle)
-
-            navOptions = NavOptions.Builder()
-                    .setEnterAnim(R.anim.anim_slide_in_from_right)
-                    .setExitAnim(R.anim.anim_slide_out_from_right)
-                    .setPopEnterAnim(R.anim.anim_slide_in_from_left)
-                    .setPopExitAnim(R.anim.anim_slide_out_from_left)
-                    .build()
+            initSideMenuAnimation()
+            initNavOptions()
             prepareLoggedInMenuItems()
 
             val intent = intent
             if (intent != null) {
                 if (intent.getStringExtra(NOTIFICATION_DATA) != null) {
                     val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
-
                     val args = Bundle()
                     args.putString(NOTIFICATION_DATA, notificationData)
                     Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
                 } else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
                     isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
-
                 }
             }
         }
@@ -126,6 +83,55 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         }
     }
 
+    private fun initSideMenuDirectionAndBg() {
+        drawer_layout.layoutDirection = setAppViewDirection()
+        when (getAppLanguage()) {
+            "en-US" -> {
+                language = "en-US"
+                ib_menu_main_fragment.rotationY = -180f
+                nav_view.setBackgroundResource(R.drawable.ic_side_menu_right_bg)
+            }
+            "ar-EG" -> {
+                language = "ar-EG"
+                ib_menu_main_fragment.rotationY = 180f
+                nav_view.setBackgroundResource(R.drawable.ic_side_menu_left_bg)
+                sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
+            }
+        }
+    }
+
+    private fun initSideMenuAnimation() {
+        mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
+            override fun onDrawerClosed(view: View) {
+
+            }
+
+            override fun onDrawerOpened(drawerView: View) {
+
+            }
+
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+                super.onDrawerSlide(drawerView, slideOffset)
+                if (language == "ar-EG") {
+                    mainView.translationX = -(slideOffset * drawerView.width)
+                } else {
+                    mainView.translationX = slideOffset * drawerView.width
+                }
+                drawerLayout.bringChildToFront(drawerView)
+                drawerLayout.requestLayout()
+            }
+        }
+        drawerLayout.addDrawerListener(mDrawerToggle)
+    }
+
+    private fun initNavOptions() {
+        navOptions = NavOptions.Builder()
+                .setEnterAnim(R.anim.anim_slide_in_from_right)
+                .setExitAnim(R.anim.anim_slide_out_from_right)
+                .setPopEnterAnim(R.anim.anim_slide_in_from_left)
+                .setPopExitAnim(R.anim.anim_slide_out_from_left)
+                .build()
+    }
 
 
     private fun prepareLoggedInMenuItems() {
@@ -228,8 +234,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
     }
 
-
-
     fun initializeMapBox() {
         var mapBoxIntent = Intent(this@MainActivity, MapBoxActivity::class.java)
     }
@@ -241,7 +245,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
     fun setMarginBetweenToolbarAndFrag() {
         emptyView.visibility = View.VISIBLE
     }
-
 
     fun showOrHideToolbarButtonsButton(isShow: Boolean) {
         when {
@@ -270,7 +273,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
             else   -> ib_notification_main.visibility = View.GONE
         }
     }
-
 
 }
 

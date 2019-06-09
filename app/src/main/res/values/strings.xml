@@ -76,6 +76,7 @@
     <string name="write_message">Write message</string>
     <string name="choose_image">Choose image</string>
     <string name="close_order">Close order</string>
+    <string name="close">Close</string>
     <string name="share_location">Share your location</string>
     <string name="change_driver">Change driver</string>
     <string name="create_complain">Create a complain</string>
@@ -197,7 +198,12 @@
     <string name="suggestions">Suggestions</string>
     <string name="complain_address">Address</string>
     <string name="write_your_comment_here">Write your comment here</string>
-
+    <string name="order_fees">Order fees</string>
+    <string name="_10_riyals_have_been_added_to_your_wallet_for_delivery_charges_for_this_application">10 riyals have been added to your wallet for delivery charges for this application</string>
+    <string name="current_orders">Current orders</string>
+    <string name="previous_orders">Previous orders</string>
+    <string name="received">received</string>
+    <string name="reorder">Reorder</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
