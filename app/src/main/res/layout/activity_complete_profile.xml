@@ -31,7 +31,7 @@
             android:layout_marginEnd="8dp"
             android:elevation="5dp"
             app:layout_constraintEnd_toStartOf="@+id/cardview_profile_picture"
-            app:layout_constraintHorizontal_bias="0.19"
+            app:layout_constraintHorizontal_bias="0.816"
             app:layout_constraintStart_toEndOf="@+id/cardview_profile_picture"
             app:layout_constraintTop_toTopOf="@+id/cardview_profile_picture"
             app:srcCompat="@drawable/ic_edit" />

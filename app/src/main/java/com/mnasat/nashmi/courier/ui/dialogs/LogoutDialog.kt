@@ -36,7 +36,6 @@ class LogoutDialog : View.OnClickListener {
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(false);
         dialog?.setContentView(R.layout.logout_dialog)
-
         mListener = logoutDialogListener
 
         btnYes = dialog?.findViewById(R.id.btnYes)
