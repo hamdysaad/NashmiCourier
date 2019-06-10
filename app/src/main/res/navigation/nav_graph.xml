@@ -101,4 +101,10 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.contact_us.ContactUsFragment"
         android:label="fragment_contact_us"
         tools:layout="@layout/fragment_contact_us" />
+    <fragment
+        android:id="@+id/blanceFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment"
+        android:label="fragment_blance"
+        tools:layout="@layout/fragment_blance" />
+
 </navigation>

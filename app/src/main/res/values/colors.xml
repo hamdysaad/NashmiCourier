@@ -70,6 +70,7 @@
     <color name="mapboxPink">#ee4e8b</color>
     <color name="mapboxYellow">#d9d838</color>
     <color name="mapboxRed">#b43b71</color>
+    <color name="transparent_black">#FFF8F8F8</color>
 
   <color name="btn_change_status_container_color">#7f9b9b9b</color>
 </resources>

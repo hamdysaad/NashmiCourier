@@ -4,15 +4,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     >
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="2dp"
         android:layout_marginEnd="20dp"
         android:layout_marginStart="20dp"
         android:background="@color/platinum"
-        android:elevation="5dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -25,6 +25,7 @@
         android:layout_height="56dp"
         android:elevation="5dp"
         android:background="@drawable/blanced_fragment_header_bg"
+        app:layout_constraintBottom_toTopOf="@+id/rvBalance"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -33,8 +34,8 @@
             android:id="@+id/tvDate"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
             android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
             android:gravity="center"
             android:text="Date"
             android:textColor="@color/yellow_orange"
@@ -43,8 +44,7 @@
             app:layout_constraintEnd_toStartOf="@+id/tvOrders"
             app:layout_constraintHorizontal_weight="1"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tvOrders"
-            />
+            app:layout_constraintTop_toTopOf="@+id/tvOrders" />
 
         <TextView
             android:id="@+id/tvOrders"
@@ -62,8 +62,8 @@
             android:id="@+id/tvEarnings"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
             android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
             android:gravity="center"
             android:text="Earnings"
             android:textColor="@color/yellow_orange"
@@ -71,20 +71,16 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_weight="1"
             app:layout_constraintStart_toEndOf="@+id/tvOrders"
-            app:layout_constraintTop_toTopOf="@+id/tvOrders"
-
-
-             />
-
+            app:layout_constraintTop_toTopOf="@+id/tvOrders" />
 
     </android.support.constraint.ConstraintLayout>
 
     <android.support.v7.widget.RecyclerView
-        android:id="@+id/balanceList"
-        android:layout_width="match_parent"
+        android:id="@+id/rvBalance"
+        android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="-2dp"
         android:layout_marginBottom="8dp"
-        android:layout_marginTop="1dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

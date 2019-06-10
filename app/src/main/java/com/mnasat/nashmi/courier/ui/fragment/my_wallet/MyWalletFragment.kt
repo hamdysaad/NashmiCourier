@@ -24,7 +24,6 @@ class MyWalletFragment : Fragment(), MyWalletRecyclerAdapter.OnItemClickListener
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_my_wallet, container, false)
     }
 
@@ -36,8 +35,6 @@ class MyWalletFragment : Fragment(), MyWalletRecyclerAdapter.OnItemClickListener
         rvMyWallet.layoutManager = layoutManager
         rvMyWallet.setHasFixedSize(true)
         rvMyWallet.adapter = myWalletAdapter
-
-
     }
 
     override fun onResume() {

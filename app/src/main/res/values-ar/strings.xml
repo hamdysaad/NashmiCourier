@@ -189,6 +189,10 @@
     <string name="previous_orders">طلبات سابقة</string>
     <string name="received">تم توصيلها</string>
     <string name="reorder">اعادة الطلب</string>
+    <string name="my_balance">حسابى</string>
+    <string name="home">الرئيسية</string>
+
+
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

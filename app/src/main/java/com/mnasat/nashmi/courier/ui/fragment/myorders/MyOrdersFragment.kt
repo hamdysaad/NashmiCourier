@@ -3,21 +3,34 @@ package com.mnasat.nashmi.courier.ui.fragment.myorders
 
 import android.os.Bundle
 import android.support.v4.app.Fragment
+import android.support.v4.content.ContextCompat
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyOrdersRecyclerAdapter
 import com.mnasat.nashmi.courier.adapters.MyWalletRecyclerAdapter
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
 
 
-class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener {
+class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener, View.OnClickListener {
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.tvCurrentOrder ->{
+                activeAndDimmedBackground(tvCurrentOrder,tvPrevOrders)
+            }
+            R.id.tvPrevOrders ->{
+                activeAndDimmedBackground(tvPrevOrders,tvCurrentOrder)
+            }
+        }
+    }
 
-    override fun onClick(pos: Int) {
+    override fun onMyOrderItemClick(pos: Int) {
 
     }
 
@@ -26,19 +39,37 @@ class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_my_orders, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        tvCurrentOrder.setOnClickListener(this)
+        tvPrevOrders.setOnClickListener(this)
+
+        initOrdersList()
+    }
+
+    private fun initOrdersList() {
         layoutManager = LinearLayoutManager(activity)
-        myOrdersAdapter = MyOrdersRecyclerAdapter(activity!!,this)
+        myOrdersAdapter = MyOrdersRecyclerAdapter(activity!!, this)
         rvMyOrders.layoutManager = layoutManager
         rvMyOrders.setHasFixedSize(true)
         rvMyOrders.adapter = myOrdersAdapter
     }
 
+    private fun activeAndDimmedBackground(activeView: TextView, dimmedView: TextView) {
+        activeView.background = ContextCompat.getDrawable(activity!!, R.drawable.curved_yellow_bg)
+        activeView.setTextColor(ContextCompat.getColor(activity!!, R.color.white))
+        dimmedView.background = ContextCompat.getDrawable(activity!!, R.drawable.curved_white_bg)
+        dimmedView.setTextColor(ContextCompat.getColor(activity!!, R.color.outer_space))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+        (activity as MainActivity).setToolbarTitle(getString(R.string.my_orders))
+    }
 
 }

@@ -204,6 +204,8 @@
     <string name="previous_orders">Previous orders</string>
     <string name="received">received</string>
     <string name="reorder">Reorder</string>
+    <string name="my_balance">My balance</string>
+    <string name="home">Home</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

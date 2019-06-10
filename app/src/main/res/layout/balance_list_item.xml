@@ -3,18 +3,19 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_marginStart="15dp"
+    android:layout_marginEnd="15dp"
+    >
 
     <TextView
         android:id="@+id/tvDate"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/white"
         android:gravity="center"
         android:padding="10dp"
         android:text="12-26 Sep"
         android:textColor="@color/outerspace"
-
         app:layout_constraintBottom_toBottomOf="@+id/tvOrders"
         app:layout_constraintEnd_toStartOf="@+id/tvOrders"
         app:layout_constraintHorizontal_bias="0.5"
@@ -27,7 +28,7 @@
         android:id="@+id/tvOrders"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/platinum"
+        android:background="@color/transparent_black"
         android:gravity="center"
         android:padding="10dp"
         android:text="34"
@@ -44,7 +45,6 @@
         android:id="@+id/tvEarings"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/white"
         android:gravity="center"
         android:padding="10dp"
         android:text="457 SAR"
@@ -64,7 +64,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="0.1dp"
         android:elevation="1dp"
-        android:background="@color/platinum"
+        android:background="@color/manatee"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

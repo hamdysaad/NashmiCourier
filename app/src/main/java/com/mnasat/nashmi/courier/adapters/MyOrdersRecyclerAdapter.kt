@@ -23,7 +23,7 @@ import java.util.ArrayList
  * Created by shehab on 1/29/2018.
  */
 
-class MyOrdersRecyclerAdapter(/*ArrayList<News> newsList,*/mContext: Context, internal var onItemClickListener: OnItemClickListener)/*  this.newsList = newsList;
+class MyOrdersRecyclerAdapter(/*ArrayList<News> newsList,*/mContext: Context, internal var mListener: OnItemClickListener)/*  this.newsList = newsList;
         this.mContext = mContext;*/ : RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyOrdersRecyclerAdapter.ViewHolder {
@@ -34,7 +34,9 @@ class MyOrdersRecyclerAdapter(/*ArrayList<News> newsList,*/mContext: Context, in
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
+        holder.btnReOrder.setOnClickListener {
+            mListener.onMyOrderItemClick(position)
+        }
     }
 
     override fun getItemCount(): Int {
@@ -54,7 +56,6 @@ class MyOrdersRecyclerAdapter(/*ArrayList<News> newsList,*/mContext: Context, in
     }
 
     interface OnItemClickListener {
-        fun onClick(pos: Int)
-
+        fun onMyOrderItemClick(pos: Int)
     }
 }

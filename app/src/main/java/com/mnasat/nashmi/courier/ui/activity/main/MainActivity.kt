@@ -136,11 +136,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
     private fun prepareLoggedInMenuItems() {
         menuList.clear()
+        menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
         menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_help), R.drawable.ic_menu_3, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
-        menuList.add(MenuModel(getString(R.string.my_liver), R.drawable.ic_menu_5, "350 SAR"))
+        menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, "350 SAR"))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
         menuList.add(MenuModel(getString(R.string.mapbox), R.drawable.ic_menu_2, ""))
         val layoutManager = LinearLayoutManager(this)
@@ -151,25 +152,24 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
 
     override fun menuItemClicked(position: Int) {
         when (position) {
-            0 ->
+            0 -> {
+                if (navController!!.graph.startDestination != navController!!.currentDestination?.id)
+                    setFragmentDestination(R.id.pickupLocationFragment, null)
+            }
+            1 ->
                 setFragmentDestination(R.id.personalProfileFragment, null)
-            1 -> {
-
-
-            }
             2 ->
+                setFragmentDestination(R.id.myOrdersFragment, null)
+            3 ->
                 setFragmentDestination(R.id.helpFragment, null)
-            3 -> {
-//                setFragmentDestination(R.id.callUsFragment, null)
-            }
-            4 -> {
-                setFragmentDestination(R.id.myWalletFragment, null)
-            }
+            4 ->
+                setFragmentDestination(R.id.blanceFragment, null)
             5 ->
+                setFragmentDestination(R.id.myWalletFragment, null)
+            6 ->
                 setFragmentDestination(R.id.settingsFragment, null)
-            6 -> {
+            7 ->
                 startActivity(Intent(this, MapBoxActivity::class.java))
-            }
         }
         selectedItemPos = position
         menuList[oldPosition].isSelected = false
@@ -267,10 +267,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
         tvCustomToolbarText.text = title
     }
 
-    fun showOrHideNotificationButton(isShow: Boolean){
-        when{
+    fun showOrHideNotificationButton(isShow: Boolean) {
+        when {
             isShow -> ib_notification_main.visibility = View.VISIBLE
-            else   -> ib_notification_main.visibility = View.GONE
+            else -> ib_notification_main.visibility = View.GONE
         }
     }
 
