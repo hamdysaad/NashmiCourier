@@ -11,6 +11,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import dagger.Provides
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import com.mnasat.nashmi.courier.utilis.*
 import okhttp3.Dispatcher
@@ -71,7 +72,7 @@ class NetworkModule {
     fun retrofit(okHttpClient: OkHttpClient, gson: Gson, remoteConfig: FirebaseRemoteConfig, cacheExpiration: Long): Retrofit {
 
         var retrofitBuilder: Retrofit.Builder = Retrofit.Builder()
-                //                .baseUrl(ApiUrls.BASE_URL)
+//                                .baseUrl(ApiUrls.BASE_URL)
                 .baseUrl(remoteConfig.getString("BASE_URL"))
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())

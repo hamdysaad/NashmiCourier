@@ -7,5 +7,7 @@
         android:bottomRightRadius="27dp"
         android:topRightRadius="0dp"
         android:topLeftRadius="0dp"/>
+    <stroke android:width="0.5dp"
+        android:color="@color/platinum"/>
 
 </shape>

@@ -206,6 +206,7 @@
     <string name="reorder">Reorder</string>
     <string name="my_balance">My balance</string>
     <string name="home">Home</string>
+    <string name="_0_300">0/300</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

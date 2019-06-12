@@ -179,7 +179,7 @@
     <string name="make_a_complaint">ارفع شكوى</string>
     <string name="complains_suggestions">الشكاوي والاقتراحات</string>
     <string name="call_us">اتصل بنا</string>
-    <string name="complains">Complains</string>
+    <string name="complains">الشكاوى</string>
     <string name="suggestions">الاقتراحات</string>
     <string name="complain_address">العنوان</string>
     <string name="write_your_comment_here">اكتب تعليقك هنا</string>
@@ -191,6 +191,7 @@
     <string name="reorder">اعادة الطلب</string>
     <string name="my_balance">حسابى</string>
     <string name="home">الرئيسية</string>
+    <string name="_0_300">0/300</string>
 
 
     <string-array name="arr_order_steps">

@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.ui.fragment.help
 
+import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
+import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -11,25 +13,48 @@ import retrofit2.Response
 
 class HelpViewModel : ViewModel() {
     private var myJob: Job? = null
-    private var helpRepo = HelpRepo()
+    private var helpRepo = HelpRepo().instance
+    var suggestResponse = MutableLiveData<ComplainsResponse>()
+    var suggestStatusCode = MutableLiveData<Int>()
 
-    fun sendComplain(complainsModel: ComplainsModel){
+
+    fun sendComplain(complainsModel: ComplainsModel) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            val result = helpRepo.sendComplain(complainsModel, object : ResponseListener{
+            helpRepo?.sendComplain(complainsModel, object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
+                    suggestStatusCode.postValue(200)
+                    suggestResponse.postValue(response.body() as ComplainsResponse)
+                }
+                override fun onFailure(response: Response<*>) {
+                    suggestStatusCode.postValue(response.code())
+                    suggestResponse.postValue(response.body() as ComplainsResponse)
+                }
+                override fun onFailure() {
+                    suggestStatusCode.postValue(500)
+                }
+            })
+        }
+    }
 
 
+    fun sendSuggest(complainsModel: ComplainsModel) {
+        myJob = CoroutineScope(Dispatchers.IO).launch {
+            helpRepo?.sendSuggest(complainsModel, object : ResponseListener {
+                override fun onSuccess(response: Response<*>) {
+                    suggestStatusCode.postValue(200)
+                    suggestResponse.postValue(response.body() as ComplainsResponse)
                 }
 
                 override fun onFailure(response: Response<*>) {
-
+                    suggestStatusCode.postValue(response.code())
+                    suggestResponse.postValue(response.body() as ComplainsResponse)
                 }
 
                 override fun onFailure() {
-
+                    suggestStatusCode.postValue(500)
                 }
-
             })
+
 
         }
     }

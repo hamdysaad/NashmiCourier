@@ -6,7 +6,8 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit
 
 object ApiUrls {
 
-    const val BASE_URL = "http://stage.nashmi.co/"
+//    const val BASE_URL = "http://stage.nashmi.co/"
+    const val BASE_URL = "http://dev.nashmi.co/"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val SEARCH_AUTO_COMPLETE = "catalog/api/1.0/Store/autocomplete"
     const val FAQ = "notifications/api/1.0/FAQ/faqs"

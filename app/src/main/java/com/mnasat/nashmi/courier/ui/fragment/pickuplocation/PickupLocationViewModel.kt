@@ -32,6 +32,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
                 Log.d(TAG, "response.body() is DriverStatusResponse ")
                 driverStatusResponse = response.body() as DriverStatusResponse
                 driverStatusResponseLiveData.postValue(driverStatusResponse)
+                if (driverStatusResponse.response !=null)
                 isOnline.postValue(driverStatusResponse.response.isOnline)
             }
 
