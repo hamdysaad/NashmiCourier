@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
+import com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
@@ -30,7 +31,11 @@ import kotlinx.android.synthetic.main.nav_header_main.*
 import java.util.ArrayList
 
 
-open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
+open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,HelpFragment.OnHelpFragmentInteract {
+
+    override fun onHelpFragmentInteract() {
+        popUpFragment()
+    }
 
     companion object {
         var isUpdateLocationOn = false
@@ -133,6 +138,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback {
                 .build()
     }
 
+    private fun popUpFragment(){
+        navController?.popBackStack()
+    }
 
     private fun prepareLoggedInMenuItems() {
         menuList.clear()

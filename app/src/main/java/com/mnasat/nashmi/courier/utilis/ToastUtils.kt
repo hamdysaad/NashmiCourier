@@ -25,7 +25,7 @@ fun showSuccessToast(context: Activity) {
 fun showSuccessToast(context: Activity,message : String) {
     val inflater = context.layoutInflater
     val layout = inflater.inflate(R.layout.custom_toast_layout, null)
-    val toast = Toast(context.applicationContext)
+    val toast = Toast.makeText(context, message, Toast.LENGTH_SHORT)
     toast.setGravity(Gravity.FILL_HORIZONTAL or Gravity.BOTTOM, 10, 30)
     toast.setText(message)
     toast.duration = Toast.LENGTH_SHORT

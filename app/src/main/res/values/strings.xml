@@ -207,6 +207,8 @@
     <string name="my_balance">My balance</string>
     <string name="home">Home</string>
     <string name="_0_300">0/300</string>
+    <string name="minimum_required_characters_are_three">Minimum required characters are three</string>
+    <string name="minimum_required_characters_are_fiften">Minimum required characters are fiften</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

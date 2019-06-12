@@ -16,7 +16,7 @@ class HelpViewModel : ViewModel() {
     private var helpRepo = HelpRepo().instance
     var suggestResponse = MutableLiveData<ComplainsResponse>()
     var suggestStatusCode = MutableLiveData<Int>()
-
+    var complainResponse :ComplainsResponse? = null
 
     fun sendComplain(complainsModel: ComplainsModel) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
@@ -41,13 +41,19 @@ class HelpViewModel : ViewModel() {
         myJob = CoroutineScope(Dispatchers.IO).launch {
             helpRepo?.sendSuggest(complainsModel, object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
-                    suggestStatusCode.postValue(200)
-                    suggestResponse.postValue(response.body() as ComplainsResponse)
+                    complainResponse = response.body() as ComplainsResponse
+                    if (complainResponse !=null) {
+                        suggestResponse.postValue(response.body() as ComplainsResponse)
+                        suggestStatusCode.postValue(200)
+                    }
                 }
 
                 override fun onFailure(response: Response<*>) {
-                    suggestStatusCode.postValue(response.code())
-                    suggestResponse.postValue(response.body() as ComplainsResponse)
+                    complainResponse = response.body() as ComplainsResponse
+                    if (complainResponse !=null) {
+                        suggestStatusCode.postValue(response.code())
+                        suggestResponse.postValue(complainResponse)
+                    }
                 }
 
                 override fun onFailure() {

@@ -182,11 +182,10 @@
                 android:id="@+id/etComment"
                 android:layout_width="0dp"
                 android:layout_height="150dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="35dp"
                 android:background="@drawable/gainsboro_curved_borders"
                 android:gravity="start|top"
                 android:hint="@string/write_your_comment_here"
-                android:imeOptions="actionDone"
                 android:inputType="textMultiLine"
                 android:maxLines="10"
                 android:padding="10dp"
@@ -197,11 +196,25 @@
                 app:layout_constraintTop_toBottomOf="@+id/etComplainAddress" />
 
             <TextView
+                android:id="@+id/tvCommentError"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/minimum_required_characters_are_fiften"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:textColor="@color/jasper"
+                android:textSize="12sp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="@+id/etComment"
+                app:layout_constraintStart_toStartOf="@+id/etComment"
+                app:layout_constraintTop_toBottomOf="@+id/etComment"
+                 />
+            <TextView
                 android:id="@+id/tvNumber"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="15dp"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="25dp"
                 android:text="@string/_0_300"
                 app:layout_constraintStart_toStartOf="@+id/etComment"
                 app:layout_constraintTop_toBottomOf="@+id/etComment" />
@@ -212,7 +225,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="30dp"
                 android:background="@drawable/unactive_btn_rounded_bg"
-                android:enabled="false"
                 android:text="@string/btnSend"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
@@ -220,6 +232,21 @@
                 app:layout_constraintEnd_toEndOf="@+id/etComment"
                 app:layout_constraintHorizontal_bias="0.498"
                 app:layout_constraintStart_toStartOf="@+id/etComment" />
+
+            <TextView
+                android:id="@+id/tvTitleError"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/minimum_required_characters_are_three"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:textColor="@color/jasper"
+                android:textSize="12sp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="@+id/etComplainAddress"
+                app:layout_constraintStart_toStartOf="@+id/etComplainAddress"
+                app:layout_constraintTop_toBottomOf="@+id/etComplainAddress"
+                 />
         </android.support.constraint.ConstraintLayout>
 
     </android.support.constraint.ConstraintLayout>

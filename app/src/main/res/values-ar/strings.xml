@@ -192,6 +192,8 @@
     <string name="my_balance">حسابى</string>
     <string name="home">الرئيسية</string>
     <string name="_0_300">0/300</string>
+    <string name="minimum_required_characters_are_three">الحد الأدنى المطلوب من الأحرف ثلاثة</string>
+    <string name="minimum_required_characters_are_fiften">  الحد الأدنى المطلوب من الأحرف خمسة عشر</string>
 
 
     <string-array name="arr_order_steps">
