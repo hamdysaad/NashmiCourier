@@ -151,7 +151,7 @@ class SocketService : Service(), HubConnectionListener {
             val message = infoObject.get("message").asString
             Log.e(TAG, "errorType=$errorType")
             Log.e(TAG, "message=$message")
-            if (errorType == UNAUTHORIZED || errorType == DISALLOWED_OPERATION) {
+            if (errorType == UNAUTHORIZED /*|| errorType == DISALLOWED_OPERATION*/) {
                 if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
                     try {
                         syncRefreshToken()
