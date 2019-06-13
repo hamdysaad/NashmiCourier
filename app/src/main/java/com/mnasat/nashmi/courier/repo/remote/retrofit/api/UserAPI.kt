@@ -17,9 +17,9 @@ interface UserAPI {
             : Call<BaseResponse>
 
 
-    @GET("/identity/api/2.0/Account/profile")
+    /*@GET("/identity/api/2.0/Account/profile")
     fun getProfile(@Header("Authorization") authHeader: String)
-            : Call<ProfileResponse>
+            : Call<ProfileResponse>*/
 
     @POST("/identity/api/2.0/Account/profile")
     fun updateProfile(@Body profileInfo: ProfileResponse.ProfileInfo, @Header("Authorization") authHeader: String)

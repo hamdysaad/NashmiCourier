@@ -48,7 +48,7 @@ class CompleteProfileRepo {
                             if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
                                 return
                             } else {
-                                getRegions(responseListener)
+                              //  getRegions(responseListener)
                             }
                         } else {
                             responseListener.onFailure(response)

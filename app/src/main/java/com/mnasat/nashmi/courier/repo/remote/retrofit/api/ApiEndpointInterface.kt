@@ -10,10 +10,7 @@ import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.GOOGLE_MAPS_DIRECTIONS_API
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.*
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.FaqResponse
@@ -90,5 +87,8 @@ interface ApiEndpointInterface {
     fun suggest(@Body complainsModel: ComplainsModel): Deferred<Response<ComplainsResponse>>
 
 
+    @GET("/identity/api/2.0/Account/profile")
+    fun getProfile(/*@Header("Authorization") authHeader: String*/)
+            : Call<ProfileResponse>
 
 }

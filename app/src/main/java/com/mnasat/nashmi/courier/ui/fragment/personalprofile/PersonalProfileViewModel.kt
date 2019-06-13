@@ -4,6 +4,7 @@ import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
@@ -18,10 +19,8 @@ class PersonalProfileViewModel : ViewModel() {
     val responseMessage: MutableLiveData<String> = MutableLiveData()
 
     fun getUser(token: String) {
-
         //call Retrofit
-        val service = RetrofitClient.instance!!.create(UserAPI::class.java)
-        val call: Call<ProfileResponse> = service.getProfile("Bearer " + token)
+        val call: Call<ProfileResponse> = ApiManager().networkInterface.getProfile(/*"Bearer " + token*/)
         call.enqueue(object : Callback<ProfileResponse> {
             override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
                 responseMessage.value = t.toString()
@@ -32,8 +31,6 @@ class PersonalProfileViewModel : ViewModel() {
                     profileInfo.value = response.body()!!.response
                 }
             }
-
-
         })
     }
 
@@ -54,8 +51,6 @@ class PersonalProfileViewModel : ViewModel() {
                     } else {
                         responseMessage.value=response.message()
                     }
-
-
         })
     }
 }

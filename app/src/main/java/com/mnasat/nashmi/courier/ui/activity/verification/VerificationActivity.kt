@@ -53,6 +53,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     private var dialog: AlertDialog? = null
 
     internal var cTimer: CountDownTimer? = null
+    var verificationViewModel :VerificationViewModel? = null
 
 
     lateinit var rootView: View
@@ -69,6 +70,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         phoneNumber = intent.getStringExtra(PHONE_NUMBER)
         storedVerificationId = intent.getStringExtra(FIREBASE_VERIFICATION_ID)
 
+
+        verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
 
         user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
 
@@ -135,7 +138,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         btnVerify.setOnClickListener(this)
         btnEdit.setOnClickListener(this)
         tvResendVeri.setOnClickListener(this)
-
+        observeProfileInfo()
     }
 
 
@@ -189,8 +192,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
 
     private fun initLoginCallBacks() {
-
-
         callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
                 btnVerify.isEnabled = true
@@ -226,6 +227,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
+
     private fun signInWithPhoneAuthCredential(credential: PhoneAuthCredential, fragmentActivity: FragmentActivity, auth: FirebaseAuth) {
         auth.signInWithCredential(credential)
                 .addOnCompleteListener(fragmentActivity) { task ->
@@ -241,20 +243,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                                 FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
                             }
                             if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
-                                val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
-                                verificationViewModel.getUser(getTokenFromsharedPreference(applicationContext))
-                                verificationViewModel.profileInfo.observe(this, Observer {
-                                    user.name = it!!.fullName
-                                    user.gender = it.gender
-                                    user.profilePicturePath = it.profilePictureUrl
-                                    PrefsUtils.setUserInfo(user, applicationContext)
-                                    FastSave.getInstance().saveString(USER_NAME, it.fullName)
-                                    FastSave.getInstance().saveString(USER_EMAIL, it.email)
-                                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
-                                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
-                                    FastSave.getInstance().saveString(NATIONAL_ID_IMAGE, it.nationalIdImageUrl)
-                                    startCertainActivity(MainActivity::class.java)
-                                })
+                                verificationViewModel?.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
+
 
                             } else if (it.response.isComplete && !it.response.isActivated) {
                                 startCertainActivity(PendingActivity::class.java)
@@ -278,6 +268,21 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 }
     }
 
+
+    private fun observeProfileInfo(){
+        verificationViewModel?.profileInfo?.observe(this, Observer {
+            user.name = it!!.fullName
+            user.gender = it.gender
+            user.profilePicturePath = it.profilePictureUrl
+            PrefsUtils.setUserInfo(user, applicationContext)
+            FastSave.getInstance().saveString(USER_NAME, it.fullName)
+            FastSave.getInstance().saveString(USER_EMAIL, it.email)
+            FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
+            FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
+            FastSave.getInstance().saveString(NATIONAL_ID_IMAGE, it.nationalIdImageUrl)
+            startCertainActivity(MainActivity::class.java)
+        })
+    }
     fun startCertainActivity(cls: Class<*>) {
         val intent = Intent(this, cls)
         intent.putExtra(IS_FCM_TOKEN_SENT, isFCMTokenSent)
