@@ -59,7 +59,7 @@
         tools:layout="@layout/fragment_my_orders" />
     <fragment
         android:id="@+id/helpFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.suggest_complain.SuggestAndComplainFragment"
         android:label="@string/help"
         tools:layout="@layout/fragment_help" />
     <fragment

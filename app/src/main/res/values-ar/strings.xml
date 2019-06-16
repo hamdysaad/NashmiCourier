@@ -195,6 +195,9 @@
     <string name="minimum_required_characters_are_three">الحد الأدنى المطلوب من الأحرف ثلاثة</string>
     <string name="minimum_required_characters_are_fiften">  الحد الأدنى المطلوب من الأحرف خمسة عشر</string>
     <string name="faq">الأسئلة الشائعة</string>
+    <string name="location_information">معلومات الموقع</string>
+    <string name="legal">قانونى</string>
+    <string name="rate_app">قيم التطبيق</string>
 
 
     <string-array name="arr_order_steps">

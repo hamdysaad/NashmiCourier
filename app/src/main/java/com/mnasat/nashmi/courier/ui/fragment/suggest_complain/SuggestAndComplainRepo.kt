@@ -1,18 +1,18 @@
-package com.mnasat.nashmi.courier.ui.fragment.help
+package com.mnasat.nashmi.courier.ui.fragment.suggest_complain
 
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 
 
-class HelpRepo {
+class SuggestAndComplainRepo {
 
-    private var repository: HelpRepo? = null
+    private var repository: SuggestAndComplainRepo? = null
 
-    val instance: HelpRepo?
+    val instance: SuggestAndComplainRepo?
         get() {
             if (repository == null) {
-                repository = HelpRepo()
+                repository = SuggestAndComplainRepo()
             }
             return repository
         }

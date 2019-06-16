@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.fragment.help
+package com.mnasat.nashmi.courier.ui.fragment.suggest_complain
 
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
@@ -6,11 +6,9 @@ import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
 import android.support.v7.widget.LinearLayoutManager
-import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
 import android.widget.TextView
 import android.widget.Toast
 import com.jakewharton.rxbinding.widget.RxTextView
@@ -22,21 +20,21 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_help.*
 import rx.android.schedulers.AndroidSchedulers
-import android.app.Activity
 import android.content.Context
-import android.os.Handler
 
+const val COMPLAIN = 1
+const val SUGGEST = 2
 
-class HelpFragment : Fragment(), View.OnClickListener, OrderNumberAdapter.OrderNumberItemClickListener {
+class SuggestAndComplainFragment : Fragment(), View.OnClickListener, OrderNumberAdapter.OrderNumberItemClickListener {
 
     interface OnHelpFragmentInteract {
         fun onHelpFragmentInteract()
     }
 
     var ordersNumberList = ArrayList<OrderNumbersResponse>()
-    var type = 1  //1-->Complain
+    var type = COMPLAIN  //1-->Complain
     // 2--> Suggest
-    private lateinit var viewModel: HelpViewModel
+    private lateinit var viewModel: SuggestAndComplainViewModel
     private var modelRequest: ComplainsModel? = null
     private var mListener: OnHelpFragmentInteract? = null
 
@@ -66,7 +64,6 @@ class HelpFragment : Fragment(), View.OnClickListener, OrderNumberAdapter.OrderN
     override fun onResume() {
         super.onResume()
         if (isAdded) {
-          //  (activity as MainActivity).setMarginBetweenToolbarAndFrag()
             (activity as MainActivity).setToolbarTitle(getString(R.string.complains_suggestions))
             (activity as MainActivity).showOrHideNotificationButton(false)
         }
@@ -124,13 +121,12 @@ class HelpFragment : Fragment(), View.OnClickListener, OrderNumberAdapter.OrderN
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        viewModel = ViewModelProviders.of(this).get(HelpViewModel::class.java)
+        viewModel = ViewModelProviders.of(this).get(SuggestAndComplainViewModel::class.java)
 
         viewModel.suggestResponse.observe(this, Observer {
             if (it != null) {
                 progressBar.visibility = View.GONE
                 btnSend.isEnabled = false
-//                showSuccessToast(activity!!, it.message)
                 Toast.makeText(activity, it.message, Toast.LENGTH_SHORT).show()
                 mListener?.onHelpFragmentInteract()
             }
@@ -149,14 +145,14 @@ class HelpFragment : Fragment(), View.OnClickListener, OrderNumberAdapter.OrderN
                 }
             }
             R.id.tvComplain -> {
-                type = 1
+                type = COMPLAIN
                 if (orderNumbersContainer.visibility == View.GONE)
                     orderNumbersContainer.visibility = View.VISIBLE
                 activeAndDimmedBackground(tvComplain, tvSuggest)
                 clearText()
             }
             R.id.tvSuggest -> {
-                type = 2
+                type = SUGGEST
                 orderNumbersContainer.visibility = View.GONE
                 activeAndDimmedBackground(tvSuggest, tvComplain)
                 clearText()
@@ -165,7 +161,7 @@ class HelpFragment : Fragment(), View.OnClickListener, OrderNumberAdapter.OrderN
                 if (checkTextEntriesLength()) {
                     //complain
                     when (type) {
-                        1 -> {
+                        COMPLAIN -> {
 
                         }
                         //suggest

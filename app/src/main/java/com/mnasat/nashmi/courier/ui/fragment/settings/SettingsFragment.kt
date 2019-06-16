@@ -28,6 +28,7 @@ import com.firebase.ui.auth.AuthUI.getApplicationContext
 import android.view.animation.AnimationUtils.loadAnimation
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
+import com.mnasat.nashmi.courier.ui.activity.LegalActivity
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 
 
@@ -77,26 +78,18 @@ class SettingsFragment : Fragment() {
         }
 
 
+        RxView.clicks(tvLegal).subscribe {
+           if (isAdded){
+               startActivity(Intent(activity,LegalActivity::class.java))
+           }
+        }
 
-        RxView.clicks(tvTermsAndConditions).subscribe {
-            if (NetworkingUtils.isNetworkConnected) {
-                openWebViewActivity(remoteConfig.getString("DRIVER_TERMS"), activity!!.getString(R.string.terms_and_conditions), activity!!)
-                remoteConfig.fetch(cacheExpiration!!)
-                remoteConfig.activateFetched()
-            } else {
-                Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+        RxView.clicks(tvRateApp).subscribe {
+            if (isAdded){
+
             }
         }
 
-         RxView.clicks(tvPrivacyPolicy).subscribe {
-            if (NetworkingUtils.isNetworkConnected) {
-                openWebViewActivity(remoteConfig.getString("DRIVER_PRIVACY_URL"), activity!!.getString(R.string.privacy_policy), activity!!)
-                remoteConfig.fetch(cacheExpiration!!)
-                remoteConfig.activateFetched()
-            } else {
-                Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-            }
-        }
 
          RxView.clicks(aboutUsContainer).subscribe {
             openWebViewActivity(remoteConfig.getString("ABOUT"), activity!!.getString(R.string.about_us), activity!!)
@@ -146,7 +139,6 @@ class SettingsFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-//        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
     }
 
@@ -167,20 +159,14 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    /*override fun onStop() {
-        super.onStop()
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-    }*/
-
-
 
     fun runFadeAnimation(){
         if (isAdded) {
             val aniFade = AnimationUtils.loadAnimation(activity, R.anim.fade_in)
-            tvTermsAndConditions.startAnimation(aniFade)
+            tvLegal.startAnimation(aniFade)
             contactUsContainer.startAnimation(aniFade)
             questionsAndAnswersContainer.startAnimation(aniFade)
-            tvPrivacyPolicy.startAnimation(aniFade)
+//            tvPrivacyPolicy.startAnimation(aniFade)
             tvShareApp.startAnimation(aniFade)
             aboutUsContainer.startAnimation(aniFade)
             appLangContainer.startAnimation(aniFade)

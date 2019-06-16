@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.fragment.help
+package com.mnasat.nashmi.courier.ui.fragment.suggest_complain
 
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
@@ -11,9 +11,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
-class HelpViewModel : ViewModel() {
+class SuggestAndComplainViewModel : ViewModel() {
     private var myJob: Job? = null
-    private var helpRepo = HelpRepo().instance
+    private var helpRepo = SuggestAndComplainRepo().instance
     var suggestResponse = MutableLiveData<ComplainsResponse>()
     var suggestStatusCode = MutableLiveData<Int>()
     var complainResponse :ComplainsResponse? = null

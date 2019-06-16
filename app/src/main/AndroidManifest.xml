@@ -25,9 +25,11 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup"
         tools:targetApi="n">
-        <activity android:name=".ui.activity.CloseOrderActivity">
+        <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity">
 
         </activity>
+        <activity android:name=".ui.activity.LegalActivity"></activity>
+        <activity android:name=".ui.activity.CloseOrderActivity" />
         <activity android:name=".ui.activity.LocationPermissionActivity" />
 
         <uses-library
