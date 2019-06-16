@@ -62,7 +62,7 @@ class MapBoxActivity : AppCompatActivity(), OnMapReadyCallback/*, PermissionsLis
                 .builder()
                 .origin(origin)
                 .destination(destination)
-                .shouldSimulateRoute(true)
+                .shouldSimulateRoute(false)
                 .build()
 
         NavigationLauncher.startNavigation(this, options)

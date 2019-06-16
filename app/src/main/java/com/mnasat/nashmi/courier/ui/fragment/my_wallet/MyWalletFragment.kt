@@ -42,4 +42,9 @@ class MyWalletFragment : Fragment(), MyWalletRecyclerAdapter.OnItemClickListener
         (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.my_wallet))
     }
+
+    override fun onStop() {
+        super.onStop()
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+    }
 }

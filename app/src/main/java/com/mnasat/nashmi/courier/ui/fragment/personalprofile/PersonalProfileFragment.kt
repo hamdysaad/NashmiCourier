@@ -30,6 +30,7 @@ import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_complete_profile.*
@@ -363,6 +364,12 @@ class PersonalProfileFragment : Fragment(), RegionsCustomDialog.RegionsListener 
 
     fun isSameData(): Boolean {
         return (user.name == editedName && user.email == editedEmail && user.gender == editedGender)
+    }
+
+
+    override fun onStop() {
+        super.onStop()
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }
 
 }

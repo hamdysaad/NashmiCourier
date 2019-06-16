@@ -33,4 +33,8 @@ class CallUsFragment : Fragment() {
         (activity as MainActivity).setToolbarTitle(getString(R.string.call_us))
     }
 
+    override fun onStop() {
+        super.onStop()
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+    }
 }

@@ -199,6 +199,11 @@ class HelpFragment : Fragment(), View.OnClickListener, OrderNumberAdapter.OrderN
         etComment.setText("")
     }
 
+    override fun onStop() {
+        super.onStop()
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+    }
+
     override fun onOrderNumberItemClick(position: Int, orderNumbersResponse: OrderNumbersResponse) {
 
     }

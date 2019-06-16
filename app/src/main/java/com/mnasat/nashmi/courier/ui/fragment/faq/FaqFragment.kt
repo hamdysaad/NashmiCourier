@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.FaqExpandableAdapter
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.Question
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.Response
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import kotlinx.android.synthetic.main.fragment_faq.*
 
 
@@ -52,5 +53,21 @@ class FaqFragment : Fragment() {
             rv_faq.visibility = View.VISIBLE
         })
     }
+
+
+    override fun onResume() {
+        super.onResume()
+        if (isAdded) {
+            (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+            (activity as MainActivity).setToolbarTitle(getString(R.string.faq))
+            (activity as MainActivity).showOrHideNotificationButton(false)
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+    }
+
 
 }

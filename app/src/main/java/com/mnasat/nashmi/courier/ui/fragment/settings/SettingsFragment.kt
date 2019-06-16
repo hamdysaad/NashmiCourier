@@ -166,6 +166,10 @@ class SettingsFragment : Fragment() {
         }
     }
 
+    override fun onStop() {
+        super.onStop()
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+    }
 
     fun runFadeAnimation(){
         if (isAdded) {

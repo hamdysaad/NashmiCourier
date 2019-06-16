@@ -147,6 +147,7 @@ class ChatFragment : Fragment() {
         (activity as MainActivity).setMarginBetweenToolbarAndFrag()
     }
 
+
     override fun onDestroyView() {
         super.onDestroyView()
         if (activity != null)
