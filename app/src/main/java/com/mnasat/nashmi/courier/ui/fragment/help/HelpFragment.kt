@@ -34,7 +34,6 @@ class HelpFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.activity_suggest_and_comlplain, container, false)
-
         remoteConfig = initFireBaseRemoteConfig()
         val freshchatConfig = FreshchatConfig(getString(R.string.fresh_chat_app_id), getString(R.string.fresh_chat_key))
         Freshchat.getInstance(context!!.applicationContext).init(freshchatConfig)
@@ -106,5 +105,4 @@ class HelpFragment : Fragment() {
             throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
         }
     }
-
 }

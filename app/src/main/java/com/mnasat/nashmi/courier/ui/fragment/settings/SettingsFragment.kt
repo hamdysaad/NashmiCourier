@@ -30,8 +30,7 @@ import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import com.mnasat.nashmi.courier.ui.activity.LegalActivity
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
-
-
+import io.intercom.android.sdk.Intercom
 
 
 class SettingsFragment : Fragment() {
@@ -131,6 +130,7 @@ class SettingsFragment : Fragment() {
 
     fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
+            logoutFromIntercom()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             val restartApp = Intent(activity, LoginActivity::class.java)
@@ -145,6 +145,9 @@ class SettingsFragment : Fragment() {
         }
     }
 
+    fun logoutFromIntercom(){
+        Intercom.client().logout()
+    }
 
     fun runFadeAnimation(){
         if (isAdded) {

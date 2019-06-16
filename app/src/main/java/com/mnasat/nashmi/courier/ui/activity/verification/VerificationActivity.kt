@@ -31,6 +31,8 @@ import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
+import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.identity.Registration
 import kotlinx.android.synthetic.main.verification_layout.*
 
 class VerificationActivity : BaseActivity(), View.OnClickListener {
@@ -238,6 +240,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                         Log.d(TAG, "signInWithCredential:success")
                         model!!.observableLoginResponse.observe(this, Observer {
                             user.token = it!!.response.access_token
+                            registerIntercomUser(phoneNumber!!)
 //                            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
                             if (it.response.isComplete) {
                                 FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
@@ -268,6 +271,11 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 }
     }
 
+
+    private fun registerIntercomUser(userId : String){
+        val registration = Registration.create().withUserId(userId)
+        Intercom.client().registerIdentifiedUser(registration)
+    }
 
     private fun observeProfileInfo(){
         verificationViewModel?.profileInfo?.observe(this, Observer {
