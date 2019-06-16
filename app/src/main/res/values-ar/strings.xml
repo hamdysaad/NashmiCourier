@@ -199,6 +199,9 @@
     <string name="legal">قانونى</string>
     <string name="rate_app">قيم التطبيق</string>
     <string name="live_support">الدعم الفورى</string>
+    <string name="rate_your_nashmi">قيم النشمي الذي قام بخدمتك</string>
+    <string name="tell_us_your_feedback">أخبرنا عن ملاحظاتك</string>
+    <string name="write_your_notes_about_nashmi">اكتب ملاحظاتك ان وجدت عن النشمي الذي قام بخدمتك</string>
 
 
     <string-array name="arr_order_steps">
