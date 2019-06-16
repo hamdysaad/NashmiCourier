@@ -397,10 +397,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         super.onPause()
     }
 
-    override fun onStop() {
-        super.onStop()
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-    }
+
 
 
     private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {

@@ -66,7 +66,7 @@ class HelpFragment : Fragment(), View.OnClickListener, OrderNumberAdapter.OrderN
     override fun onResume() {
         super.onResume()
         if (isAdded) {
-            (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+          //  (activity as MainActivity).setMarginBetweenToolbarAndFrag()
             (activity as MainActivity).setToolbarTitle(getString(R.string.complains_suggestions))
             (activity as MainActivity).showOrHideNotificationButton(false)
         }
@@ -199,10 +199,7 @@ class HelpFragment : Fragment(), View.OnClickListener, OrderNumberAdapter.OrderN
         etComment.setText("")
     }
 
-    override fun onStop() {
-        super.onStop()
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-    }
+
 
     override fun onOrderNumberItemClick(position: Int, orderNumbersResponse: OrderNumbersResponse) {
 

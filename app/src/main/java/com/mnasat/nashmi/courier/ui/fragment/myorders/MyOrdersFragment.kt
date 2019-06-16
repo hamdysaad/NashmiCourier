@@ -68,13 +68,10 @@ class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener
 
     override fun onResume() {
         super.onResume()
-        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+       // (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.my_orders))
     }
 
-    override fun onStop() {
-        super.onStop()
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-    }
+
 
 }

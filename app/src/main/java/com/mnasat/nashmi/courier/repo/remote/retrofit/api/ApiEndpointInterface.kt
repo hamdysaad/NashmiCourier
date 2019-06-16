@@ -5,6 +5,7 @@ import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.model.direction.Direction
+import com.mnasat.nashmi.courier.model.fcm.FcmResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
@@ -40,7 +41,7 @@ interface ApiEndpointInterface {
     fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Observable<Response<DriverStatusResponse>>
 
     @POST(ApiUrls.UPDATE_FCM_TOKEN)
-    fun updateFcmToken(@Body fcmModel: FcmModel): Call<BaseResponse>
+    fun updateFcmToken(@Body fcmModel: FcmModel): Call<FcmResponse>
 
     @POST(ApiUrls.REFRESH_TOKEN)
     fun refreshToken(@Body refreshToken: RefreshTokenModel): Call<LoginResponse>

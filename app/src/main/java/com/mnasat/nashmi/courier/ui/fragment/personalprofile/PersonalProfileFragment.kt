@@ -367,9 +367,6 @@ class PersonalProfileFragment : Fragment(), RegionsCustomDialog.RegionsListener 
     }
 
 
-    override fun onStop() {
-        super.onStop()
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-    }
+
 
 }

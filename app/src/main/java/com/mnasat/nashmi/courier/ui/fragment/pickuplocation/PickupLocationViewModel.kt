@@ -7,6 +7,7 @@ import android.arch.lifecycle.MutableLiveData
 import android.util.Log
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.direction.Direction
+import com.mnasat.nashmi.courier.model.fcm.FcmResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
@@ -78,24 +79,23 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     val fcmTokenStatus = MutableLiveData<String>()
 
     fun updateFcmToken(fcmModel: FcmModel) {
-        val call: Call<BaseResponse> = ApiManager().networkInterface.updateFcmToken(fcmModel)
-        call.enqueue(object : Callback<BaseResponse> {
-            override fun onFailure(call: Call<BaseResponse>, t: Throwable) {
+        val call: Call<FcmResponse> = ApiManager().networkInterface.updateFcmToken(fcmModel)
+        call.enqueue(object : Callback<FcmResponse> {
+            override fun onFailure(call: Call<FcmResponse>, t: Throwable) {
                 t.printStackTrace()
                 fcmTokenStatus.value = t.toString()
 
             }
 
-            override fun onResponse(call: Call<BaseResponse>, response: Response<BaseResponse>) {
+            override fun onResponse(call: Call<FcmResponse>, response: Response<FcmResponse>) {
 
                 //https status error
                 if (!response.isSuccessful) {
                     return
                 }
                 //parse response
-                val fcmStatusResponse: BaseResponse = response.body()!!
+                val fcmStatusResponse: FcmResponse = response.body()!!
                 fcmTokenStatus.value = fcmStatusResponse.status
-
             }
         })
 

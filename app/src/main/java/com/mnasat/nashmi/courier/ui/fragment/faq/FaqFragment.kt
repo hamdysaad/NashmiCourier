@@ -55,19 +55,5 @@ class FaqFragment : Fragment() {
     }
 
 
-    override fun onResume() {
-        super.onResume()
-        if (isAdded) {
-            (activity as MainActivity).setMarginBetweenToolbarAndFrag()
-            (activity as MainActivity).setToolbarTitle(getString(R.string.faq))
-            (activity as MainActivity).showOrHideNotificationButton(false)
-        }
-    }
-
-    override fun onStop() {
-        super.onStop()
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-    }
-
 
 }

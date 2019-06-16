@@ -56,14 +56,9 @@ class BalanceFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.my_balance))
     }
 
-    override fun onStop() {
-        super.onStop()
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-    }
 
     companion object {
 
