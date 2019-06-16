@@ -22,7 +22,9 @@ import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
-import com.mnasat.nashmi.courier.ui.fragment.suggest_complain.SuggestAndComplainFragment
+import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
+import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
+import com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
@@ -30,10 +32,17 @@ import kotlinx.android.synthetic.main.nav_header_main.*
 import java.util.ArrayList
 
 
-open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,SuggestAndComplainFragment.OnHelpFragmentInteract {
+open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
+        HelpFragment.OnHelpFragmentInteract,
+        FaqFragment.OnFaqFragmentInteract {
+
+    override fun onFaqFragmentInteract() {
+        popUpFragment()
+
+    }
 
     override fun onHelpFragmentInteract() {
-        popUpFragment()
+        startActivity(Intent(this, SuggestAndComplainActivity::class.java))
     }
 
     companion object {
@@ -137,7 +146,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,Sugge
                 .build()
     }
 
-    private fun popUpFragment(){
+    private fun popUpFragment() {
         navController?.popBackStack()
     }
 
@@ -270,8 +279,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,Sugge
         ib_menu_main_fragment.isEnabled = isEnabled
     }
 
+
     fun setToolbarTitle(title: String) {
         tvCustomToolbarText.text = title
+    }
+
+    fun showOrHideToolbar(show: Boolean) {
+        if (show)
+            appToolbar.visibility = View.VISIBLE
+        else
+            appToolbar.visibility = View.GONE
+
     }
 
     fun showOrHideNotificationButton(isShow: Boolean) {

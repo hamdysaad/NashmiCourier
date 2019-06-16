@@ -35,7 +35,6 @@ import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 
 
 class SettingsFragment : Fragment() {
-    private lateinit var subscription: Subscription
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
@@ -68,8 +67,6 @@ class SettingsFragment : Fragment() {
 
             if (Locale.getDefault().language == "en") {
                 tvAppLangText.text = getString(R.string.english)
-                contactUsArrow.rotationY = 180f
-                questionsAndAnswersArrow.rotationY = 180f
                 aboutAppArrow.rotationY = 180f
                 appLangArrow.rotationY = 180f
             } else {
@@ -107,17 +104,6 @@ class SettingsFragment : Fragment() {
             }
         }
 
-         RxView.clicks(questionsAndAnswersContainer).subscribe {
-            if (activity != null) {
-                Navigation.findNavController(rootView).navigate(R.id.action_settingsFragment_to_faqFragment)
-            }
-        }
-
-        RxView.clicks(contactUsContainer).subscribe {
-            if (activity != null) {
-                Freshchat.showConversations(activity!!)
-            }
-        }
 
         RxView.clicks(logoutContainer).subscribe {
             if (NetworkingUtils.isNetworkConnected) {
@@ -164,9 +150,9 @@ class SettingsFragment : Fragment() {
         if (isAdded) {
             val aniFade = AnimationUtils.loadAnimation(activity, R.anim.fade_in)
             tvLegal.startAnimation(aniFade)
-            contactUsContainer.startAnimation(aniFade)
+          /*  contactUsContainer.startAnimation(aniFade)
             questionsAndAnswersContainer.startAnimation(aniFade)
-//            tvPrivacyPolicy.startAnimation(aniFade)
+            tvPrivacyPolicy.startAnimation(aniFade)*/
             tvShareApp.startAnimation(aniFade)
             aboutUsContainer.startAnimation(aniFade)
             appLangContainer.startAnimation(aniFade)

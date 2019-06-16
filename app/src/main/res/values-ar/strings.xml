@@ -198,6 +198,7 @@
     <string name="location_information">معلومات الموقع</string>
     <string name="legal">قانونى</string>
     <string name="rate_app">قيم التطبيق</string>
+    <string name="live_support">الدعم الفورى</string>
 
 
     <string-array name="arr_order_steps">

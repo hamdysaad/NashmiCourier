@@ -213,6 +213,7 @@
     <string name="location_information">Location information</string>
     <string name="legal">Legal</string>
     <string name="rate_app">Rate app</string>
+    <string name="live_support">Live support</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
