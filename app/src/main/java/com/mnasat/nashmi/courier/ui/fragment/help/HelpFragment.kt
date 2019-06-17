@@ -16,6 +16,8 @@ import com.freshchat.consumer.sdk.FreshchatConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
+import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.activity_suggest_and_comlplain.*
 import java.util.*
 
@@ -35,8 +37,6 @@ class HelpFragment : Fragment() {
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.activity_suggest_and_comlplain, container, false)
         remoteConfig = initFireBaseRemoteConfig()
-        val freshchatConfig = FreshchatConfig(getString(R.string.fresh_chat_app_id), getString(R.string.fresh_chat_key))
-        Freshchat.getInstance(context!!.applicationContext).init(freshchatConfig)
 
         return rootView
     }
@@ -50,16 +50,7 @@ class HelpFragment : Fragment() {
             questionsAndAnswersArrow.rotationY = 180f
         }
 
-        //Update user information
-        val user = Freshchat.getInstance(context!!.applicationContext).user
-        user
-                .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
-                .setEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
-                .setPhone(FastSave.getInstance().getString(USER_COUNTRY_CODE, "")
-                        , FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
-
-        Freshchat.getInstance(context!!.applicationContext).user = user
-
+        initIntercomUserData()
 
         RxView.clicks(questionsAndAnswersContainer).subscribe {
             if (activity != null) {
@@ -69,7 +60,7 @@ class HelpFragment : Fragment() {
 
         RxView.clicks(contactUsContainer).subscribe {
             if (activity != null) {
-                Freshchat.showConversations(activity!!)
+                Intercom.client().displayMessenger()
             }
         }
 
@@ -95,6 +86,21 @@ class HelpFragment : Fragment() {
             (activity as MainActivity).showOrHideToolbar(true)
 
         }
+    }
+
+    private fun initIntercomUserData(){
+        val userAttributes = UserAttributes.Builder()
+                .withName(FastSave.getInstance().getString(USER_NAME,""))
+                .withEmail(FastSave.getInstance().getString(USER_EMAIL,""))
+                .withPhone(FastSave.getInstance().getString(USER_PHONE_NUMBER,""))
+                .build()
+
+        val customUserAttributes = UserAttributes.Builder()
+                .withCustomAttribute(INTERCOM_ORDER_ID, FastSave.getInstance().getString(ORDER_ID,""))
+                .withCustomAttribute(INTERCOM_USER_TYPE, USER_TYPE)
+                .build()
+        Intercom.client().updateUser(userAttributes)
+        Intercom.client().updateUser(customUserAttributes)
     }
 
     override fun onAttach(activity: Context?) {

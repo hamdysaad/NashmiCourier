@@ -10,7 +10,7 @@ object ApiUrls {
     const val BASE_URL = "http://dev.nashmi.co/"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val SEARCH_AUTO_COMPLETE = "catalog/api/1.0/Store/autocomplete"
-    const val FAQ = "notifications/api/1.0/FAQ/faqs"
+    const val FAQ = "common/api/1.0/Faq/driver/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"
     const val UPDATE_FCM_TOKEN = "identity/api/2.0/Account/FcmToken"
     const val REFRESH_TOKEN = "identity/api/2.0/Account/RefreshToken"

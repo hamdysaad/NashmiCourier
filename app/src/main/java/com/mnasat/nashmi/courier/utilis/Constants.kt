@@ -68,6 +68,8 @@ var APP_LANGUAGE: String = "app_lang"
 var IS_FCM_TOKEN_SENT: String = "is_fcm_token_sent"
 var IS_SUSPENDED: String = "is_suspended"
 var ORDER_ID: String = "order_id"
+var INTERCOM_ORDER_ID: String = "OrderId"
+var INTERCOM_USER_TYPE: String = "UserType"
 var LOCATION: String = "location"
 
 

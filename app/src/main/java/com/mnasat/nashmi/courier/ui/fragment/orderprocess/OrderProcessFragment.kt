@@ -218,6 +218,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
                 status = it.response.order.orderStatus
                 updateOrderStatusModel.orderId = it.response.order.id
+                FastSave.getInstance().saveString(ORDER_ID,it.response.order.id)
                 step = status - 2
 
                 updateOrderStatusModel.status = status
