@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.ui.fragment.myorders
 
 
+import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
@@ -10,9 +12,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyOrdersRecyclerAdapter
 import com.mnasat.nashmi.courier.adapters.MyWalletRecyclerAdapter
+import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
@@ -36,9 +40,12 @@ class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener
 
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var myOrdersAdapter: MyOrdersRecyclerAdapter? = null
+    private lateinit var viewModel: MyOrdersViewModel
+    var myOrdersList = ArrayList<Response>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
+        myOrdersList.clear()
         return inflater.inflate(R.layout.fragment_my_orders, container, false)
     }
 
@@ -51,9 +58,42 @@ class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener
         initOrdersList()
     }
 
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        viewModel = ViewModelProviders.of(this).get(MyOrdersViewModel::class.java)
+        viewModel.getMyOrders()
+
+        viewModel.observedMyordersResponse.observe(this, Observer {
+            if (it == null || it.response == null) return@Observer
+            when {
+                it.response.size > 0 -> {
+                    myOrdersList.addAll(it.response)
+                    myOrdersAdapter?.notifyDataSetChanged()
+                }
+                else -> {
+                    if (isAdded) {
+                        noDataContainer.visibility = View.VISIBLE
+                        rvMyOrders.visibility = View.GONE
+                    }
+                }
+            }
+        })
+
+        viewModel.observeResponseMessage.observe(this, Observer{
+            if (it !=null)
+                Toast.makeText(activity,it, Toast.LENGTH_SHORT).show()
+        })
+
+        viewModel.suggestStatusCode.observe(this, Observer{
+            if (it !=null && (it == 400 || it == 500))
+                Toast.makeText(activity,getString(R.string.something_went_wrong),Toast.LENGTH_SHORT).show()
+        })
+    }
+
     private fun initOrdersList() {
         layoutManager = LinearLayoutManager(activity)
-        myOrdersAdapter = MyOrdersRecyclerAdapter(activity!!, this)
+        myOrdersAdapter = MyOrdersRecyclerAdapter(myOrdersList,activity!!, this)
         rvMyOrders.layoutManager = layoutManager
         rvMyOrders.setHasFixedSize(true)
         rvMyOrders.adapter = myOrdersAdapter
@@ -68,10 +108,6 @@ class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener
 
     override fun onResume() {
         super.onResume()
-       // (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.my_orders))
     }
-
-
-
 }

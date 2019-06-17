@@ -25,6 +25,7 @@ object ApiUrls {
     const val REGIONS = "location/api/1.0/Area/utilities"
     const val ORDERS_IDS = "ordering/api/1/Orders/GetOrdersIds"
     const val GOOGLE_MAPS_DIRECTIONS_API = "https://maps.googleapis.com/maps/api/"
+    const val MY_ORDERS = "ordering/api/1/Orders"
 
 
 }

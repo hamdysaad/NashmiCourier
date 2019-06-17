@@ -203,6 +203,7 @@
     <string name="tell_us_your_feedback">أخبرنا عن ملاحظاتك</string>
     <string name="write_your_notes_about_nashmi">اكتب ملاحظاتك ان وجدت عن النشمي الذي قام بخدمتك</string>
     <string name="no_orders_found">لا يوجد طلبات</string>
+    <string name="no_orders_avail">لا توجد طلبات حاليا</string>
 
 
     <string-array name="arr_order_steps">
