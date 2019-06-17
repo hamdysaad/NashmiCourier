@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.fcm.FcmResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
+import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.GOOGLE_MAPS_DIRECTIONS_API
@@ -86,6 +87,9 @@ interface ApiEndpointInterface {
 
     @POST(ApiUrls.SUGGEST)
     fun suggest(@Body complainsModel: ComplainsModel): Deferred<Response<ComplainsResponse>>
+
+    @GET(ApiUrls.ORDERS_IDS)
+    fun getOrdersId(): Deferred<Response<GetOrdersIdResponse>>
 
 
     @GET("/identity/api/2.0/Account/profile")

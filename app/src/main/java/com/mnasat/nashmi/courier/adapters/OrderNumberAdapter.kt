@@ -7,12 +7,13 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.order_numbers.OrderNumbersResponse
+import com.mnasat.nashmi.courier.model.orders_id.Response
 import kotlinx.android.synthetic.main.order_list_item.view.*
 
-class OrderNumberAdapter(var orderNumberList: List<OrderNumbersResponse>,var mListener :OrderNumberItemClickListener) : RecyclerView.Adapter<OrderNumberAdapter.ViewHolder>(){
+class OrderNumberAdapter(var orderNumberList: List<Response>, var mListener: OrderNumberItemClickListener) : RecyclerView.Adapter<OrderNumberAdapter.ViewHolder>() {
 
     interface OrderNumberItemClickListener {
-        fun onOrderNumberItemClick(position: Int, orderNumbersResponse: OrderNumbersResponse)
+        fun onOrderNumberItemClick(position: Int, orderDetails: Response)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -22,11 +23,12 @@ class OrderNumberAdapter(var orderNumberList: List<OrderNumbersResponse>,var mLi
 
 
     override fun onBindViewHolder(holder: OrderNumberAdapter.ViewHolder, position: Int) {
-//        holder.txtOrderName.text = orderNumberList[position].name
+        if (orderNumberList.isNotEmpty())
+            holder.txtOrderName.text = orderNumberList[position].orderNumber
     }
 
     override fun getItemCount(): Int {
-        return 5
+        return orderNumberList.size
     }
 
 
@@ -39,7 +41,7 @@ class OrderNumberAdapter(var orderNumberList: List<OrderNumbersResponse>,var mLi
         val txtOrderName: TextView = itemView.txtOrderName
 
         override fun onClick(v: View) {
-//           mListener.onOrderNumberItemClick(adapterPosition,orderNumberList[adapterPosition])
+            mListener.onOrderNumberItemClick(adapterPosition, orderNumberList[adapterPosition])
         }
     }
 }

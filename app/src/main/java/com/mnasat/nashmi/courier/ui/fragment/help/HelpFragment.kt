@@ -75,6 +75,8 @@ class HelpFragment : Fragment() {
                 makeCall(this.activity!!, "01113587336")
             }
         }
+
+
     }
 
 

@@ -50,21 +50,6 @@ public class FaqExpandableAdapter extends ExpandableRecyclerViewAdapter<FaqGroup
     @Override
     public void onBindGroupViewHolder(FaqGroupViewHolder holder, int flatPosition, ExpandableGroup group) {
         holder.setTitle(group);
-//        setAnimation(holder.itemView, flatPosition);
     }
-
-
-
-   /* private void setAnimation(View viewToAnimate, int position)
-    {
-        // If the bound view wasn't previously displayed on screen, it's animated
-        if (position > lastPosition)
-        {
-            Animation animation = AnimationUtils.loadAnimation(mContext, android.R.anim.slide_in_left);
-            viewToAnimate.startAnimation(animation);
-            lastPosition = position;
-        }
-    }*/
-
 
 }

@@ -216,6 +216,7 @@
     <string name="legal">Legal</string>
     <string name="rate_app">Rate app</string>
     <string name="live_support">Live support</string>
+    <string name="no_orders_found">No orders found</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

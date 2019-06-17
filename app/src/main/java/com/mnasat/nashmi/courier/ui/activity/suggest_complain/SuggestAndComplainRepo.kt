@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.fragment.suggest_complain
+package com.mnasat.nashmi.courier.ui.activity.suggest_complain
 
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
@@ -21,7 +21,7 @@ class SuggestAndComplainRepo {
         val result = ApiManager().networkInterface.complains(complainsModel).await()
         when {
             result.code() == 200 -> responseListener.onSuccess(result)
-            result.code() == 500 -> responseListener.onFailure()
+            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
             else -> responseListener.onFailure(result)
         }
     }
@@ -31,7 +31,16 @@ class SuggestAndComplainRepo {
         val result = ApiManager().networkInterface.suggest(complainsModel).await()
         when {
             result.code() == 200 -> responseListener.onSuccess(result)
-            result.code() == 500 -> responseListener.onFailure()
+            result.code() == 500 || result.code() == 400-> responseListener.onFailure()
+            else -> responseListener.onFailure(result)
+        }
+    }
+
+    suspend fun getOrdersIds(responseListener: ResponseListener) {
+        val result = ApiManager().networkInterface.getOrdersId().await()
+        when {
+            result.code() == 200 -> responseListener.onSuccess(result)
+            result.code() == 500 || result.code() == 400  -> responseListener.onFailure()
             else -> responseListener.onFailure(result)
         }
     }

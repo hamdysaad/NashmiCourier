@@ -14,7 +14,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderNumberAdapter
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.order_numbers.OrderNumbersResponse
-import com.mnasat.nashmi.courier.ui.fragment.suggest_complain.SuggestAndComplainViewModel
+import com.mnasat.nashmi.courier.model.orders_id.Response
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.fragment_help.*
@@ -23,12 +23,20 @@ import rx.android.schedulers.AndroidSchedulers
 const val COMPLAIN = 1
 const val SUGGEST = 2
 
-class SuggestAndComplainActivity : AppCompatActivity() ,View.OnClickListener, OrderNumberAdapter.OrderNumberItemClickListener{
-    var ordersNumberList = ArrayList<OrderNumbersResponse>()
-    var type = COMPLAIN  //1-->Complain
+class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, OrderNumberAdapter.OrderNumberItemClickListener {
+
+    override fun onOrderNumberItemClick(position: Int, orderDetails: Response) {
+        this.orderId = orderDetails.id
+        tvOrderNumber.text = orderDetails.orderNumber
+        hideList()
+    }
+
+    var ordersNumberList = ArrayList<Response>()
+    var type = COMPLAIN
     private lateinit var viewModel: SuggestAndComplainViewModel
     private var modelRequest: ComplainsModel? = null
-    // 2--> Suggest
+    private var orderId = ""
+    private var adapter:OrderNumberAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,14 +46,12 @@ class SuggestAndComplainActivity : AppCompatActivity() ,View.OnClickListener, Or
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_back))
         tvCustomToolbarText.text = getString(R.string.complains_suggestions)
 
-        rvOrders.setHasFixedSize(true)
-        rvOrders.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        rvOrders.adapter = OrderNumberAdapter(ordersNumberList, this)
-
+        initOrdersList()
         checkTextChanges(etComplainAddress)
         checkTextChanges(etComment)
 
         viewModel = ViewModelProviders.of(this).get(SuggestAndComplainViewModel::class.java)
+        //observer for both suggest and complain
         viewModel.suggestResponse.observe(this, Observer {
             if (it != null) {
                 progressBar.visibility = View.GONE
@@ -55,6 +61,35 @@ class SuggestAndComplainActivity : AppCompatActivity() ,View.OnClickListener, Or
             }
         })
 
+        val defaultTxtColor = tvOrderNumber.textColors
+        viewModel.observedOrdersIdResponse.observe(this, Observer {
+            if (it == null || it.response == null) return@Observer
+            when {
+                 it.response.size > 0 -> {
+                    ordersNumberList.addAll(it.response)
+                    adapter!!.notifyDataSetChanged()
+                    tvOrderNumber.setTextColor(defaultTxtColor)
+                    showList()
+                }
+                else -> {
+                    hideList()
+                    tvOrderNumber.text = getString(R.string.no_orders_found)
+                    tvOrderNumber.setTextColor(ContextCompat.getColor(this,R.color.jasper))
+                    Toast.makeText(this, getString(R.string.no_orders_found), Toast.LENGTH_SHORT).show()
+                }
+            }
+        })
+
+        viewModel.observeResponseMessage.observe(this, Observer{
+            if (it !=null)
+                Toast.makeText(this,it,Toast.LENGTH_SHORT).show()
+        })
+
+        viewModel.suggestStatusCode.observe(this, Observer{
+            if (it !=null && (it == 400 || it == 500))
+                Toast.makeText(this,getString(R.string.something_went_wrong),Toast.LENGTH_SHORT).show()
+        })
+
         orderNumbersContainer.setOnClickListener(this)
         tvComplain.setOnClickListener(this)
         tvSuggest.setOnClickListener(this)
@@ -62,10 +97,87 @@ class SuggestAndComplainActivity : AppCompatActivity() ,View.OnClickListener, Or
         ib_menu_main_fragment.setOnClickListener(this)
     }
 
+    private fun initOrdersList(){
+        rvOrders.setHasFixedSize(true)
+        rvOrders.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        adapter = OrderNumberAdapter(ordersNumberList, this)
+        rvOrders.adapter = adapter
+    }
+
+    private fun suggest() {
+        progressBar.visibility = View.VISIBLE
+        modelRequest = ComplainsModel()
+        modelRequest?.title = etComplainAddress.text.toString()
+        modelRequest?.description = etComment.text.toString()
+        viewModel.sendSuggest(modelRequest!!)
+    }
+
+    private fun getOrdersIds() {
+        viewModel.getOrdersIds()
+    }
+
+    private fun complain() {
+        progressBar.visibility = View.VISIBLE
+        modelRequest = ComplainsModel()
+        modelRequest?.title = etComplainAddress.text.toString()
+        modelRequest?.description = etComment.text.toString()
+        modelRequest?.orderId = orderId
+        viewModel.sendComplain(modelRequest!!)
+    }
+
+
+    override fun onClick(v: View?) {
+        when (v) {
+            ib_menu_main_fragment ->
+                finish()
+
+            orderNumbersContainer -> {
+                ordersNumberList.clear()
+                if (rvOrders.visibility == View.VISIBLE) {
+                    hideList()
+                } else {
+                    getOrdersIds()
+                }
+            }
+            tvComplain -> {
+                type = COMPLAIN
+                if (orderNumbersContainer.visibility == View.GONE)
+                    orderNumbersContainer.visibility = View.VISIBLE
+                activeAndDimmedBackground(tvComplain, tvSuggest)
+                clearText()
+            }
+            tvSuggest -> {
+                type = SUGGEST
+                orderNumbersContainer.visibility = View.GONE
+                activeAndDimmedBackground(tvSuggest, tvComplain)
+                clearText()
+            }
+            btnSend -> {
+                if (checkTextEntriesLength()) {
+                    when (type) {
+                        //complain
+                        COMPLAIN -> {
+                            if (NetworkingUtils.isNetworkConnected)
+                                complain()
+                            else
+                                Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                        }
+                        //suggest
+                        else -> if (NetworkingUtils.isNetworkConnected)
+                            suggest()
+                        else
+                            Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+    }
 
 
     private fun checkTextChanges(view: TextView) {
         RxTextView.textChanges(view).observeOn(AndroidSchedulers.mainThread()).subscribe {
+            if (rvOrders.visibility == View.VISIBLE) hideList()
+
             if (view.text.toString().isNotEmpty())
                 checkValidation()
 
@@ -102,59 +214,16 @@ class SuggestAndComplainActivity : AppCompatActivity() ,View.OnClickListener, Or
 
     }
 
-
-    override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.ib_menu_main_fragment ->
-                finish()
-
-            R.id.orderNumbersContainer -> {
-                if (rvOrders.visibility == View.VISIBLE) {
-                    rvOrders.visibility = View.GONE
-                    ivDownArrow.animate().rotation(360f).start()
-                } else {
-                    ivDownArrow.animate().rotation(180f).start()
-                    rvOrders.visibility = View.VISIBLE
-                }
-            }
-            R.id.tvComplain -> {
-                type = COMPLAIN
-                if (orderNumbersContainer.visibility == View.GONE)
-                    orderNumbersContainer.visibility = View.VISIBLE
-                activeAndDimmedBackground(tvComplain, tvSuggest)
-                clearText()
-            }
-            R.id.tvSuggest -> {
-                type = SUGGEST
-                orderNumbersContainer.visibility = View.GONE
-                activeAndDimmedBackground(tvSuggest, tvComplain)
-                clearText()
-            }
-            R.id.btnSend -> {
-                if (checkTextEntriesLength()) {
-                    //complain
-                    when (type) {
-                       COMPLAIN -> {
-
-                        }
-                        //suggest
-                        else -> if (NetworkingUtils.isNetworkConnected)
-                            suggest()
-                        else
-                            Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                    }
-                }
-            }
-        }
+    private fun hideList() {
+        rvOrders.visibility = View.GONE
+        ivDownArrow.animate().rotation(360f).start()
     }
 
-    private fun suggest() {
-        progressBar.visibility = View.VISIBLE
-        modelRequest = ComplainsModel()
-        modelRequest?.title = etComplainAddress.text.toString()
-        modelRequest?.description = etComment.text.toString()
-        viewModel.sendSuggest(modelRequest!!)
+    private fun showList(){
+        ivDownArrow.animate().rotation(180f).start()
+        rvOrders.visibility = View.VISIBLE
     }
+
 
     private fun activeAndDimmedBackground(activeView: TextView, dimmedView: TextView) {
         activeView.background = ContextCompat.getDrawable(this, R.drawable.curved_yellow_bg)
@@ -170,8 +239,5 @@ class SuggestAndComplainActivity : AppCompatActivity() ,View.OnClickListener, Or
 
 
 
-    override fun onOrderNumberItemClick(position: Int, orderNumbersResponse: OrderNumbersResponse) {
-
-    }
 
 }
