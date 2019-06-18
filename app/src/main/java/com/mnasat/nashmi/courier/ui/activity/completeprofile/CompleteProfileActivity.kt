@@ -18,9 +18,8 @@ import pl.tajchert.nammu.Nammu
 import android.graphics.Bitmap
 import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
-import com.bumptech.glide.Glide
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.City
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.City
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
@@ -74,7 +73,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
         model.getRegions()
         model.regionListResponse.observe(this, Observer {
-            regionList = it
+            if (it!=null)
+                regionList = it
         })
 
 

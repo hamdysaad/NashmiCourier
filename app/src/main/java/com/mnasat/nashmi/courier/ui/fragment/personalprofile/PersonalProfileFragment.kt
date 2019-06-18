@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.fragment.personalprofile
 
 
 import android.app.Activity
-import android.app.Activity.RESULT_OK
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.graphics.Bitmap
@@ -16,7 +15,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.*
 
 import pl.aprilapps.easyphotopicker.DefaultCallback
@@ -28,9 +26,8 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_complete_profile.*

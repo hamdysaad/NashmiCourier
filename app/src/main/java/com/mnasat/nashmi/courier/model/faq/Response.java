@@ -1,5 +1,5 @@
 
-package com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq;
+package com.mnasat.nashmi.courier.model.faq;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;

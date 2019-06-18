@@ -1,5 +1,5 @@
 
-package com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq;
+package com.mnasat.nashmi.courier.model.faq;
 
 import android.os.Parcel;
 import android.os.Parcelable;

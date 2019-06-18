@@ -1,13 +1,11 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
-import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.*
 import android.content.pm.PackageManager
-import android.graphics.Color
 import android.location.Location
 import android.location.LocationManager
 import android.os.Bundle
@@ -40,12 +38,11 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.google.maps.GeoApiContext
-import com.google.maps.android.PolyUtil
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.*
 import com.mnasat.nashmi.courier.ui.activity.LocationPermissionActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity

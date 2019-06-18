@@ -13,8 +13,8 @@ import android.view.View
 import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.FaqExpandableAdapter
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.Question
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.Response
+import com.mnasat.nashmi.courier.model.faq.Question
+import com.mnasat.nashmi.courier.model.faq.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.fragment_faq.*

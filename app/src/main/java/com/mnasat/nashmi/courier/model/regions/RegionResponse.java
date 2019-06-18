@@ -1,20 +1,32 @@
 
-package com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions;
+package com.mnasat.nashmi.courier.model.regions;
 
 import java.io.Serializable;
+import java.util.List;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class City implements Serializable
+public class RegionResponse implements Serializable
 {
-
     @SerializedName("id")
     @Expose
     private Integer id;
     @SerializedName("name")
     @Expose
     private String name;
-    private final static long serialVersionUID = -2943785778639831756L;
+    @SerializedName("cities")
+    @Expose
+    private List<RegionResponse> cities = null;
+
+    private final static long serialVersionUID = -3549011772433390371L;
+
+    public List<RegionResponse> getCities() {
+        return cities;
+    }
+
+    public void setCities(List<RegionResponse> cities) {
+        this.cities = cities;
+    }
 
     public Integer getId() {
         return id;

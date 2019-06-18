@@ -12,13 +12,13 @@ import com.mnasat.nashmi.courier.model.my_orders.MyOrdersResponse
 import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.GOOGLE_MAPS_DIRECTIONS_API
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.*
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.faq.FaqResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.faq.FaqResponse
+import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.Deferred
@@ -72,7 +72,7 @@ interface ApiEndpointInterface {
     fun getDriverActivationState(): Observable<Response<LoginResponse>>
 
     @GET(ApiUrls.REGIONS)
-    fun getRegions(): Observable<Response<List<RegionResponse>>>
+    fun getRegions(): Observable<Response<RegionsBaseResponse>>
 
     @GET("directions/json")
     fun getDirectionTo(

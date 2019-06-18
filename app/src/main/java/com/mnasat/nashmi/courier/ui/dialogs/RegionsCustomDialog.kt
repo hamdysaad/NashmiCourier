@@ -13,8 +13,8 @@ import com.jakewharton.rxbinding.widget.RxTextView
 
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.RegionsListAdapter
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.City
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.City
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 

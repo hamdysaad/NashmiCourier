@@ -9,7 +9,7 @@ import android.widget.Filterable
 import android.widget.TextView
 
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.utilis.region_custom_filter.RegionsCustomFilter
 import kotlinx.android.synthetic.main.regions_list_item.view.*
 import java.util.ArrayList

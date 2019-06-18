@@ -8,8 +8,8 @@ import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.direction.Step
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers

@@ -1,23 +1,24 @@
 
-package com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status;
+package com.mnasat.nashmi.courier.model.drivier_status;
 
 import java.io.Serializable;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class Response implements Serializable
+public class ChangeDriverStatusModel implements Serializable
 {
 
     @SerializedName("isOnline")
     @Expose
     private Boolean isOnline;
+
     @SerializedName("latitude")
     @Expose
-    private String latitude;
+    private Double latitude;
     @SerializedName("longitude")
     @Expose
-    private String longitude;
-    private final static long serialVersionUID = 8407556529993334448L;
+    private Double longitude;
+    private final static long serialVersionUID = 8434899089892831758L;
 
     public Boolean getIsOnline() {
         return isOnline;
@@ -27,20 +28,19 @@ public class Response implements Serializable
         this.isOnline = isOnline;
     }
 
-
-    public String getLatitude() {
+    public Double getLatitude() {
         return latitude;
     }
 
-    public void setLatitude(String latitude) {
+    public void setLatitude(Double latitude) {
         this.latitude = latitude;
     }
 
-    public String getLongitude() {
+    public Double getLongitude() {
         return longitude;
     }
 
-    public void setLongitude(String longitude) {
+    public void setLongitude(Double longitude) {
         this.longitude = longitude;
     }
 }

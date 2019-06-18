@@ -1,20 +1,13 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
-import android.arch.lifecycle.LiveData
-import android.arch.lifecycle.MutableLiveData
-import com.mnasat.nashmi.courier.model.direction.Direction
-import com.mnasat.nashmi.courier.model.direction.Step
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.GOOGLE_MAPS_DIRECTIONS_API
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
-import retrofit2.Call
-import retrofit2.Callback
 import retrofit2.Response
 
 class OrderProcessRepo {

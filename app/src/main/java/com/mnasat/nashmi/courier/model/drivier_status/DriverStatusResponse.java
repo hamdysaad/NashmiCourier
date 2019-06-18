@@ -1,5 +1,5 @@
 
-package com.mnasat.nashmi.courier.repo.remote.retrofit.dto.drivier_status;
+package com.mnasat.nashmi.courier.model.drivier_status;
 
 import java.io.Serializable;
 import com.google.gson.annotations.Expose;

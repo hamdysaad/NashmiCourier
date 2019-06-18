@@ -5,16 +5,11 @@ import android.arch.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.utilis.HTTP_400
-import com.mnasat.nashmi.courier.utilis.HTTP_401
+import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.disposables.Disposable
-import io.reactivex.observers.DisposableCompletableObserver
 import io.reactivex.observers.DisposableSingleObserver
 import io.reactivex.schedulers.Schedulers
 import retrofit2.Response

@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.utilis.region_custom_filter
 import android.widget.Filter
 
 import com.mnasat.nashmi.courier.adapters.RegionsListAdapter
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
 
 import java.util.ArrayList
 

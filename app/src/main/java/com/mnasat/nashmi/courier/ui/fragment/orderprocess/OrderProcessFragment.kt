@@ -220,7 +220,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
                 status = it.response.order.orderStatus
                 updateOrderStatusModel.orderId = it.response.order.id
-                FastSave.getInstance().saveString(ORDER_ID,it.response.order.id)
+                FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
                 step = status - 2
 
                 updateOrderStatusModel.status = status
@@ -247,10 +247,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
         model.listenOrderStatus()
 
-      /*  if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
-            orderState = FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java)
-            moveToNextStep(orderState.response.order.orderStatus)
-        }*/
+        /*  if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
+              orderState = FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java)
+              moveToNextStep(orderState.response.order.orderStatus)
+          }*/
 
 /*
         model.orderStatusResponse.observe(this, Observer {
@@ -294,12 +294,12 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             response = Parser.getClientDataFromJson(jsonString!!)
 
         } else {
-          /*  if (arguments?.getSerializable(DRIVER_STATE_OBEJCT) != null) {
-                response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
-                step_view_order_process.go(FastSave.getInstance()
-                        .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus
-                        , true)
-            }*/
+            /*  if (arguments?.getSerializable(DRIVER_STATE_OBEJCT) != null) {
+                  response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
+                  step_view_order_process.go(FastSave.getInstance()
+                          .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus
+                          , true)
+              }*/
         }
 
         userData = response
@@ -324,8 +324,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     private fun moveToNextStep(status: Int) {
 //        val statusIndex = status - 1
         step_view_order_process.go(status, true)
-        if (status != 4)
+        if (status != 4) {
             tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status].toString()
+            btnChangeStatus.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status].toString()
+        }
     }
 
     override fun onMapReady(googleMap: GoogleMap) {
@@ -368,7 +370,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
                 val options = RequestOptions()
                         .centerCrop()
-                        .override(100,100)
+                        .override(100, 100)
                 Glide
                         .with(activity)
                         .load(response.user.profilePictureUrl)
@@ -402,8 +404,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         easyWayLocation.endUpdates()
         super.onPause()
     }
-
-
 
 
     private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {

@@ -9,25 +9,16 @@ import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.utilis.*
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.net.SocketTimeoutException
 
-class CompleteProfileViewModel : ViewModel() ,ResponseListener{
-    override fun onFailure() {
+class CompleteProfileViewModel : ViewModel() {
 
-    }
-
-    override fun onSuccess(response: Response<*>) {
-        regionListResponse.postValue(response.body() as List<RegionResponse>)
-    }
-
-    override fun onFailure(response: Response<*>) {
-    }
 
     var repository :CompleteProfileRepo? =null
 
@@ -41,7 +32,20 @@ class CompleteProfileViewModel : ViewModel() ,ResponseListener{
     }
 
     fun getRegions(): MutableLiveData<List<RegionResponse>> {
-        repository!!.getRegions(this)
+        repository!!.getRegions(object :ResponseListener{
+            override fun onFailure() {
+
+            }
+
+            override fun onSuccess(response: Response<*>) {
+                var regionsBaseResponse = response.body() as RegionsBaseResponse
+                regionListResponse.postValue( regionsBaseResponse.response)
+            }
+
+            override fun onFailure(response: Response<*>) {
+
+            }
+        })
         return regionListResponse
     }
 

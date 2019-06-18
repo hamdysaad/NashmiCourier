@@ -3,9 +3,9 @@ package com.mnasat.nashmi.courier.ui.activity.completeprofile
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.utilis.IS_TOKEN_REFRESHED
-import io.reactivex.Observable
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -31,7 +31,7 @@ class CompleteProfileRepo {
         ApiManager().networkInterface.getRegions()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<List<RegionResponse>>> {
+                .subscribe(object : Observer<Response<RegionsBaseResponse>> {
                     override fun onComplete() {
 
                     }
@@ -40,7 +40,7 @@ class CompleteProfileRepo {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<List<RegionResponse>>) {
+                    override fun onNext(response: Response<RegionsBaseResponse>) {
                         val statusCode = response.code()
                         if (statusCode == 200) {
                             responseListener.onSuccess(response)

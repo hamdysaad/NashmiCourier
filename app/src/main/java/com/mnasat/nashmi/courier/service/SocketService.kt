@@ -67,9 +67,9 @@ class SocketService : Service(), HubConnectionListener {
     override fun onConnected() {
         Log.d("Socket Service", "connected")
         isSocketConnected = true
-        if (event != null && parameters != null) {
+        /*if (event != null && parameters != null) {
             sendMessage(event!!, parameters!!)
-        }
+        }*/
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
         updateDriverLocation()
@@ -155,7 +155,10 @@ class SocketService : Service(), HubConnectionListener {
                 if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
                     try {
                         syncRefreshToken()
-                        reconnect()
+                        if (event != null && parameters != null) {
+                            sendMessage(event!!, parameters!!)
+                        }
+//                        reconnect()
                     } catch (e: InterruptedException) {
                         e.printStackTrace()
                     }
