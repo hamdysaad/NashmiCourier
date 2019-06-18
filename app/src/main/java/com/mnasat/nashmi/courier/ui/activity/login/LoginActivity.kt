@@ -17,6 +17,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthProvider
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.service.SocketService
@@ -32,6 +33,8 @@ import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.sign_in_layout.*
+import org.json.JSONObject
+import java.util.*
 
 
 class LoginActivity : BaseActivity() {
@@ -48,12 +51,16 @@ class LoginActivity : BaseActivity() {
     var user: User = User()
     private var model: LoginViewModel? = null
 
+    private lateinit var remoteConfig: FirebaseRemoteConfig
+    private var driverTerms: String? = null
+    private var driverPrivacy: String? = null
+
 
     @SuppressLint("LogNotTimber")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.sign_in_layout)
-
+        remoteConfig = initFireBaseRemoteConfig()
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
         //init ViewModel
         btn_langauge.setOnClickListener {
@@ -145,8 +152,10 @@ class LoginActivity : BaseActivity() {
             }
 
         }
+
+        parseRemoteConfigStaticUrls()
         //set policy and terms text
-        customTextView(tv_terms_policy, this)
+        customTextView(tv_terms_policy, this,remoteConfig,driverTerms!!,driverPrivacy!!)
     }
 
     private fun changeLanguage() {
@@ -245,6 +254,23 @@ class LoginActivity : BaseActivity() {
                 startActivity(intent)
             }
         }
+    }
+
+    private fun parseRemoteConfigStaticUrls() {
+        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
+        val staticUrlsJsonObject = JSONObject(staticUrlsString)
+        when {
+            Locale.getDefault().language == "ar" -> {
+                driverTerms = staticUrlsJsonObject.get(DRIVER_TERMS_AR).toString()
+                driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_AR).toString()
+
+            }
+            else -> {
+                driverTerms = staticUrlsJsonObject.get(DRIVER_TERMS_EN).toString()
+                driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_EN).toString()
+            }
+        }
+        driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_EN).toString()
     }
 
 

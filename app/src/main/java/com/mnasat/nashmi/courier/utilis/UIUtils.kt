@@ -36,6 +36,7 @@ import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
@@ -65,8 +66,9 @@ fun disableFullScreen(activity: FragmentActivity?) {
 
 }
 
+
 /*concatenate text view to in inject it with clickable links*/
-fun customTextView(view: TextView, activity: Activity) {
+fun customTextView(view: TextView, activity: Activity,remoteConfig: FirebaseRemoteConfig,driverTerms: String,driverPrivacy: String) {
     val spanTxt = SpannableStringBuilder("")
     val txt1 = SpannableStringBuilder(activity.getString(R.string.i_agree_to_the))
     val txt2 = SpannableStringBuilder(activity.getString(R.string.terms_and_conditions))
@@ -78,7 +80,9 @@ fun customTextView(view: TextView, activity: Activity) {
     spanTxt.append(txt2)
     spanTxt.setSpan(object : ClickableSpan() {
         override fun onClick(widget: View) {
-            openWebViewActivity(TERMS_AND_CONDITIONS_URL, activity.getString(R.string.terms_and_conditions), activity)
+            openWebViewActivity(driverTerms, activity.getString(R.string.terms_and_conditions), activity)
+            remoteConfig.fetch(cacheExpiration!!)
+            remoteConfig.activateFetched()
         }
     }, spanTxt.length - txt2.length, spanTxt.length, 0)
     spanTxt.append(" ")
@@ -87,7 +91,9 @@ fun customTextView(view: TextView, activity: Activity) {
     spanTxt.append(txt4)
     spanTxt.setSpan(object : ClickableSpan() {
         override fun onClick(widget: View) {
-            openWebViewActivity(PRVACY_POLICY_URL, activity.getString(R.string.policy_of_privacy), activity)
+            openWebViewActivity(driverPrivacy, activity.getString(R.string.policy_of_privacy), activity)
+            remoteConfig.fetch(cacheExpiration!!)
+            remoteConfig.activateFetched()
         }
     }, spanTxt.length - txt4.length, spanTxt.length, 0)
     view.movementMethod = LinkMovementMethod.getInstance()
