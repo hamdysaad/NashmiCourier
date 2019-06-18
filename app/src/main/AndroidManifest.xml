@@ -27,12 +27,19 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup"
         tools:targetApi="n">
-        <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity">
+        <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity"
+            android:screenOrientation="portrait">
 
         </activity>
-        <activity android:name=".ui.activity.LegalActivity"></activity>
-        <activity android:name=".ui.activity.CloseOrderActivity" />
-        <activity android:name=".ui.activity.LocationPermissionActivity" />
+        <activity android:name=".ui.activity.LegalActivity"
+            android:screenOrientation="portrait"
+            ></activity>
+        <activity android:name=".ui.activity.CloseOrderActivity"
+            android:screenOrientation="portrait"
+            />
+        <activity android:name=".ui.activity.LocationPermissionActivity"
+            android:screenOrientation="portrait"
+            />
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -40,7 +47,9 @@
 
         <service android:name=".service.FetchAddressIntentService" />
 
-        <activity android:name=".ui.activity.splash.SplashActivity">
+        <activity android:name=".ui.activity.splash.SplashActivity"
+            android:screenOrientation="portrait"
+            >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -62,10 +71,14 @@
         </activity>
         <activity
             android:name=".ui.activity.login.LoginActivity"
-            android:label="Login" />
+            android:label="Login"
+            android:screenOrientation="portrait"
+            />
         <activity
             android:name=".utilis.WebViewActivity"
-            android:label="WebView">
+            android:label="WebView"
+            android:screenOrientation="portrait"
+            >
             <intent-filter>
                 <action android:name="android.intent.action.webviewactivity" />
 
@@ -82,6 +95,7 @@
         <activity android:name=".ui.activity.enablelocation.EnableLocationActivity" />
         <activity
             android:name=".ui.activity.pickuplocation.PickUpLocationActivity"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.activity.nointernetconnection.NoInternetConnection" />
@@ -93,6 +107,7 @@
         <activity android:name=".ui.activity.base.BaseActivity" />
         <activity
             android:name=".ui.activity.chat.ChatActivity"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.activity.verification.VerificationActivity" />
 
@@ -133,9 +148,11 @@
                 android:resource="@xml/freshchat_file_provider_paths" />
         </provider>
 
-        <activity android:name=".ui.activity.PendingActivity" />
+        <activity android:name=".ui.activity.PendingActivity"
+            android:screenOrientation="portrait"/>
         <activity android:name=".ui.activity.Test" />
-        <activity android:name=".ui.activity.mapbox.MapBoxActivity" />
+        <activity android:name=".ui.activity.mapbox.MapBoxActivity"
+            android:screenOrientation="portrait"/>
         <activity android:name=".ui.activity.mapbox.MapBoxNavigationActivity" />
         <activity android:name=".ui.activity.mapbox.EmbeddedNavigationActivity" />
         <activity android:name=".ui.activity.mapbox.MapBoxActivityTest" />

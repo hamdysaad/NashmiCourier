@@ -42,8 +42,7 @@ class SettingsFragment : Fragment() {
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_settings, container, false)
         remoteConfig = initFireBaseRemoteConfig()
-        val freshchatConfig = FreshchatConfig(getString(R.string.fresh_chat_app_id), getString(R.string.fresh_chat_key))
-        Freshchat.getInstance(context!!.applicationContext).init(freshchatConfig)
+
         model = SettingViewModel()
         return rootView
     }
@@ -62,7 +61,6 @@ class SettingsFragment : Fragment() {
                 .setPhone(FastSave.getInstance().getString(USER_COUNTRY_CODE, "")
                         , FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
 
-            Freshchat.getInstance(context!!.applicationContext).user = user
 
             if (Locale.getDefault().language == "en") {
                 tvAppLangText.text = getString(R.string.english)
