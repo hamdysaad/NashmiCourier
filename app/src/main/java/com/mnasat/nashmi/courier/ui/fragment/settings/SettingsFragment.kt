@@ -29,6 +29,7 @@ import android.view.animation.AnimationUtils.loadAnimation
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import com.mnasat.nashmi.courier.ui.activity.LegalActivity
+import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import io.intercom.android.sdk.Intercom
 
@@ -56,10 +57,10 @@ class SettingsFragment : Fragment() {
 
         activity?.runOnUiThread {
             user
-                .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
-                .setEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
-                .setPhone(FastSave.getInstance().getString(USER_COUNTRY_CODE, "")
-                        , FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
+                    .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
+                    .setEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
+                    .setPhone(FastSave.getInstance().getString(USER_COUNTRY_CODE, "")
+                            , FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
 
 
             if (Locale.getDefault().language == "en") {
@@ -73,28 +74,29 @@ class SettingsFragment : Fragment() {
 
 
         RxView.clicks(tvLegal).subscribe {
-           if (isAdded){
-               startActivity(Intent(activity,LegalActivity::class.java))
-           }
+            if (isAdded) {
+                startActivity(Intent(activity, LegalActivity::class.java))
+            }
         }
 
         RxView.clicks(tvRateApp).subscribe {
-            if (isAdded){
+            if (isAdded) {
 
             }
         }
 
 
-         RxView.clicks(aboutUsContainer).subscribe {
+        RxView.clicks(aboutUsContainer).subscribe {
             openWebViewActivity(remoteConfig.getString("ABOUT"), activity!!.getString(R.string.about_us), activity!!)
             remoteConfig.fetch(cacheExpiration!!)
             remoteConfig.activateFetched()
         }
 
-         RxView.clicks(appLangContainer).subscribe {
+        RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openChangeLangDialog(activity!!, activity!!.baseContext, this)
+                    val changeLanguageDialog = ChangeLanguageDialog()
+                    changeLanguageDialog.showDialog(activity!!, this)
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
@@ -105,14 +107,13 @@ class SettingsFragment : Fragment() {
         RxView.clicks(logoutContainer).subscribe {
             if (NetworkingUtils.isNetworkConnected) {
                 val logoutDialog = LogoutDialog()
-                logoutDialog.showDialog(activity!!,object:LogoutDialog.LogoutDialogListener{
+                logoutDialog.showDialog(activity!!, object : LogoutDialog.LogoutDialogListener {
                     override fun onLogout() {
                         model.logout()
                     }
                 })
-            }
-            else
-                Toast.makeText(activity,getString(R.string.no_internet),Toast.LENGTH_SHORT).show()
+            } else
+                Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
         }
         model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
@@ -143,17 +144,17 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    fun logoutFromIntercom(){
+    fun logoutFromIntercom() {
         Intercom.client().logout()
     }
 
-    fun runFadeAnimation(){
+    fun runFadeAnimation() {
         if (isAdded) {
             val aniFade = AnimationUtils.loadAnimation(activity, R.anim.fade_in)
             tvLegal.startAnimation(aniFade)
-          /*  contactUsContainer.startAnimation(aniFade)
-            questionsAndAnswersContainer.startAnimation(aniFade)
-            tvPrivacyPolicy.startAnimation(aniFade)*/
+            /*  contactUsContainer.startAnimation(aniFade)
+              questionsAndAnswersContainer.startAnimation(aniFade)
+              tvPrivacyPolicy.startAnimation(aniFade)*/
             tvShareApp.startAnimation(aniFade)
             aboutUsContainer.startAnimation(aniFade)
             appLangContainer.startAnimation(aniFade)

@@ -34,6 +34,7 @@ import android.util.Base64
 import android.util.LayoutDirection
 import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
+import android.widget.RadioButton
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
@@ -225,6 +226,11 @@ fun openChangeLangDialog(activity: Activity, context: Context, fragment: Fragmen
 }
 
 fun textColor(activeTxtView: TextView, dimmedTxtView: TextView, activity: Activity, @ColorRes activeColorId: Int, @ColorRes dimmedColorId: Int) {
+    activeTxtView.setTextColor(ContextCompat.getColor(activity, activeColorId))
+    dimmedTxtView.setTextColor(ContextCompat.getColor(activity, dimmedColorId))
+}
+
+fun textColor(activeTxtView: RadioButton, dimmedTxtView: RadioButton, activity: Activity, @ColorRes activeColorId: Int, @ColorRes dimmedColorId: Int) {
     activeTxtView.setTextColor(ContextCompat.getColor(activity, activeColorId))
     dimmedTxtView.setTextColor(ContextCompat.getColor(activity, dimmedColorId))
 }
