@@ -36,6 +36,8 @@ import com.akexorcist.googledirection.model.Direction
 import com.akexorcist.googledirection.model.Leg
 import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
@@ -363,11 +365,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
 
             if (response.user != null && response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty()) {
-                Picasso
+
+                val options = RequestOptions()
+                        .centerCrop()
+                        .override(100,100)
+                Glide
                         .with(activity)
                         .load(response.user.profilePictureUrl)
-                        .resize(100, 100)
-                        .centerCrop()
+                        .apply(options)
                         .into(iv_search_driver_loading)
             }
         }

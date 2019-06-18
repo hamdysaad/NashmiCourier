@@ -18,5 +18,22 @@
         <key>ABOUT</key>
         <value>https://mnasat.com/</value>
     </entry>
+
+
+    <entry>
+        <key>STATIC_URLS</key>
+        <value>{
+            "DRIVER_TERMS_EN": "https://nashmi.co",
+            "DRIVER_TERMS_AR": "https://nashmi.co",
+            "USER_TERMS_EN": "https://nashmi.co",
+            "USER_TERMS_AR": "https://nashmi.co",
+            "USER_PRIVACY_URL_EN": "https://nashmi.co",
+            "USER_PRIVACY_URL_AR": "https://nashmi.co",
+            "DRIVER_PRIVACY_URL_AR": "https://nashmi.co",
+            "DRIVER_PRIVACY_URL_EN": "https://nashmi.co",
+            "ABOUT_EN": "https://nashmi.co",
+            "ABOUT_AR": "https://nashmi.co"
+            }</value>
+    </entry>
 </defaultsMap>
     <!-- END xml_defaults -->
