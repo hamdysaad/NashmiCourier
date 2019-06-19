@@ -106,6 +106,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:fillViewport="true"
+                android:overScrollMode="ifContentScrolls"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -174,13 +175,25 @@
                         </android.support.v7.widget.RecyclerView>
 
                     </android.support.constraint.ConstraintLayout>
-
+                    <TextView
+                        android:id="@+id/tvOrderIdError"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:text="@string/please_select_order_id"
+                        android:textColor="@color/jasper"
+                        android:textSize="12sp"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toEndOf="@+id/orderNumbersContainer"
+                        app:layout_constraintStart_toStartOf="@+id/orderNumbersContainer"
+                        app:layout_constraintTop_toBottomOf="@+id/orderNumbersContainer" />
 
                     <EditText
                         android:id="@+id/etComplainAddress"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
+                        android:layout_marginTop="30dp"
                         android:background="@drawable/gainsboro_curved_borders"
                         android:hint="@string/complain_address"
                         android:inputType="textMultiLine"

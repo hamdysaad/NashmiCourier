@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment
@@ -78,10 +79,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val intent = intent
             if (intent != null) {
                 if (intent.getStringExtra(NOTIFICATION_DATA) != null) {
+//                    popUpFragment()
                     val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
                     val args = Bundle()
                     args.putString(NOTIFICATION_DATA, notificationData)
                     Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
+
                 } else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
                     isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
                 }
@@ -146,8 +149,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 .build()
     }
 
-    private fun popUpFragment() {
+     fun popUpFragment() {
         navController?.popBackStack()
+    }
+
+     fun popUpFragment(@IdRes fragment :Int){
+        navController?.popBackStack(fragment,false)
     }
 
     private fun prepareLoggedInMenuItems() {
@@ -225,10 +232,18 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         } else {
             val count = supportFragmentManager.backStackEntryCount
             if (count == 0) {
-                super.onBackPressed();
+                super.onBackPressed()
             } else {
                 supportFragmentManager.popBackStack();
             }
+            if (navController!!.graph.startDestination == navController!!.currentDestination?.id){
+                try {
+                    this.finishAffinity()
+                }catch (e:IllegalStateException){
+                    e.printStackTrace()
+                }
+            }
+
         }
     }
 

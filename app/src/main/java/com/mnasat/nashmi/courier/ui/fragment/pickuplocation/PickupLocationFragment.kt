@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.arch.lifecycle.Observer
@@ -51,6 +53,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
+import java.lang.ClassCastException
 import java.util.ArrayList
 
 
@@ -145,9 +148,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
 
             //Accept or reject order
-            acceptOrRejectUi()
-        }
 
+        }
+        acceptOrRejectUi()
         linear_layout_search_area.setOnClickListener {
             progress_bar_pickup_location.visibility = View.VISIBLE
             loadPlacePicker()
@@ -204,23 +207,62 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (activity != null) {
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
-                activity?.recreate()
+//                (activity as MainActivity).popUpFragment()
+//                activity?.finish()
+                disableBackButton(rootView,false,activity!!)
+                driverOnOrOffContainer.visibility = View.VISIBLE
+                btn_detect_location.visibility = View.VISIBLE
+                animateAcceptAndRejectToGone()
             }
         }
-
-
         mReceiver = FetchAddressResultReceiver(Handler())
+    }
+
+    private fun animateAcceptAndRejectToGone() {
+        slideDownAnimation(driver_new_order_footer)
+        slideUpAnimation(header)
+    }
+
+    private fun slideDownAnimation(view: View) {
+        view.animate()
+                .translationY(driver_new_order_footer.height.toFloat())
+                /*.alpha(0.0f)*/
+                .setListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        super.onAnimationEnd(animation)
+                        view.visibility = View.GONE
+
+                    }
+                })
+    }
+
+    private fun slideUpAnimation(view: View) {
+        header.animate()
+                .translationY(0 - header.height.toFloat())
+                /*.alpha(0.0f)*/
+                .setListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        super.onAnimationEnd(animation)
+                        header.visibility = View.GONE
+                    }
+                })
     }
 
     private fun acceptOrRejectUi() {
         if (jsonString != null) {
-            disableBackButton(rootView)
+            disableBackButton(rootView, true, activity!!)
             header?.visibility = View.VISIBLE
             driver_new_order_footer?.visibility = View.VISIBLE
             driverOnOrOffContainer?.visibility = View.GONE
             btn_detect_location?.visibility = View.GONE
             (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
-            response = Parser.getClientDataFromJson(jsonString!!)
+
+            try {
+                response = Parser.getClientDataFromJson(jsonString!!)
+            } catch (e: ClassCastException) {
+                e.printStackTrace()
+            }
+
             setUIData()
             if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
                 Handler().postDelayed({
@@ -234,6 +276,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
         }
     }
+
 
     private fun launchService() {
         if (NetworkingUtils.isNetworkConnected) {
@@ -254,7 +297,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             //for taking an object from service
             activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
             toggleBtnStatus = true
-
         } else {
             MainActivity.isUpdateLocationOn = false
             toggleBtnStatus = false
@@ -325,11 +367,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
     private fun setUIData() {
-        tvClientName.text = response.user.fullName
-        tvRating.text = response.user.rate.toString()
-        orderId = response.order.id
-        val clientProfilePic = response.user.profilePictureUrl
-        if (clientProfilePic.isNotEmpty()) {
+        tvClientName.text = response?.user?.fullName
+        tvRating.text = response?.user?.rate?.toString()
+        orderId = response?.order?.id
+        val clientProfilePic = response?.user?.profilePictureUrl
+        if (clientProfilePic != null && clientProfilePic.isNotEmpty()) {
             Picasso
                     .with(activity)
                     .load(clientProfilePic)
@@ -337,16 +379,18 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     .centerCrop()
                     .into(civClientImage)
         }
-        val pickupGeoLocation = response.order.pickupGeoLocation
-        val dropOffGeoLocation = response.order.dropOffGeoLocation
+        val pickupGeoLocation = response?.order?.pickupGeoLocation
+        val dropOffGeoLocation = response?.order?.dropOffGeoLocation
         tvPlaceName.text = pickupGeoLocation.toString()
         tvPlaceAddress.text = dropOffGeoLocation.toString()
         /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
          tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
          tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
          */
-        pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
-        dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+        if (response.order != null) {
+            pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
+            dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+        }
     }
 
 
@@ -458,9 +502,9 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         model.isOrderDismissed.observe(this, Observer {
             if (it != null && it == true) {
-                val intent = Intent(activity, MainActivity::class.java)
-                activity!!.finish()
-                activity!!.startActivity(intent)
+                /* val intent = Intent(activity, MainActivity::class.java)
+                 activity!!.finish()
+                 activity!!.startActivity(intent)*/
             }
         })
 
@@ -573,9 +617,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
 
-
     @SuppressLint("LogNotTimber")
-    fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng,activity: Activity,map: GoogleMap) {
+    fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng, activity: Activity, map: GoogleMap) {
         GoogleDirection.withServerKey(activity.getString(R.string.google_maps_server_key_for_directions))
                 .from(pickupLocation)
                 .to(dropOffLocation)

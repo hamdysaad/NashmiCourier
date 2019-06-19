@@ -17,32 +17,34 @@ object Parser {
         val order = Order()
         val pickupLocationObj = PickupLocation()
         val dropOffLocationObj = DropOffLocation()
+        var buyerInfo: JSONObject? = null
+        if (jsonObject?.isNull("buyerInfo") !=null)
+            buyerInfo = jsonObject.get("buyerInfo") as JSONObject
 
-        val buyerInfo: JSONObject = jsonObject!!.get("buyerInfo") as JSONObject
+        user.fullName = buyerInfo?.get("fullName").toString()
+        user.phoneNumber = buyerInfo?.get("phoneNumber").toString()
+        user.profilePictureUrl = buyerInfo?.get("profilePictureUrl").toString()
+        user.rate = buyerInfo?.get("rate")?.toString()?.toDouble()
 
-        user.fullName = buyerInfo.get("fullName").toString()
-        user.phoneNumber = buyerInfo.get("phoneNumber").toString()
-        user.profilePictureUrl = buyerInfo.get("profilePictureUrl").toString()
-        user.rate = buyerInfo.get("rate").toString().toDouble()
-
-
-        val pickupLocation :JSONObject = jsonObject.get("pickupLocation") as JSONObject
+        var pickupLocation: JSONObject? = null
+        if (jsonObject?.get("pickupLocation") != null)
+            pickupLocation = jsonObject.get("pickupLocation") as JSONObject
         val pickUpLong = pickupLocation?.get("longitude")
         val pickUpLat = pickupLocation?.get("latitude")
 
-        pickupLocationObj.latitude = pickUpLat.toString().toDouble()
-        pickupLocationObj.longitude = pickUpLong.toString().toDouble()
+        pickupLocationObj.latitude = pickUpLat?.toString()?.toDouble()
+        pickupLocationObj.longitude = pickUpLong?.toString()?.toDouble()
 
-        val dropOffLocation = jsonObject.get("dropOffLocation") as JSONObject
+        val dropOffLocation = jsonObject?.get("dropOffLocation") as JSONObject
         val dropOffLat = dropOffLocation?.get("latitude")
         val dropOffLong = dropOffLocation?.get("longitude")
-        dropOffLocationObj.latitude = dropOffLat.toString().toDouble()
-        dropOffLocationObj.longitude = dropOffLong.toString().toDouble()
+        dropOffLocationObj.latitude = dropOffLat?.toString()?.toDouble()
+        dropOffLocationObj.longitude = dropOffLong?.toString()?.toDouble()
 
-        val pickupGeoLocation = jsonObject.get("pickupGeoLocation")
-        val dropOffGeoLocation = jsonObject.get("dropOffGeoLocation")
+        val pickupGeoLocation = jsonObject?.get("pickupGeoLocation")
+        val dropOffGeoLocation = jsonObject?.get("dropOffGeoLocation")
 
-        val orderId = jsonObject.get("id").toString()
+        val orderId = jsonObject?.get("id").toString()
 
         order.pickupLocation = pickupLocationObj
         order.dropOffLocation = dropOffLocationObj

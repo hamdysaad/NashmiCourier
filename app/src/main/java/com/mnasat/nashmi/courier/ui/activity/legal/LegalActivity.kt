@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.activity
+package com.mnasat.nashmi.courier.ui.activity.legal
 
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
@@ -88,8 +88,6 @@ class LegalActivity : AppCompatActivity(), View.OnClickListener {
                 driverAbout = staticUrlsJsonObject.get(ABOUT_EN).toString()
             }
         }
-        driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_EN).toString()
-        driverAbout = staticUrlsJsonObject.get(ABOUT_EN).toString()
     }
 
 }

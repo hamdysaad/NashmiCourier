@@ -159,7 +159,7 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun changeLanguage() {
-        if (btn_langauge.text.toString() == "English") {
+        if (btn_langauge.text.toString() != "English") {
             LocaleUtils.setLocale(this@LoginActivity, LocaleUtils.ARABIC_LANG_CODE)
         } else {
             LocaleUtils.setLocale(this@LoginActivity, LocaleUtils.ENGLISH_LANG_CODE)

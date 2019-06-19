@@ -32,6 +32,7 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
         this.orderId = orderDetails.id
         tvOrderNumber.text = orderDetails.orderNumber
         hideList()
+        tvOrderIdError.visibility = View.GONE
     }
 
     var ordersNumberList = ArrayList<Response>()
@@ -40,6 +41,7 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
     private var modelRequest: ComplainsModel? = null
     private var orderId = ""
     private var adapter: OrderNumberAdapter? = null
+    private var isValied = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,6 +71,7 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
             if (it == null || it.response == null) return@Observer
             when {
                 it.response.size > 0 -> {
+                    tvOrderNumber.text = getString(R.string.order_number)
                     ordersNumberList.addAll(it.response)
                     adapter!!.notifyDataSetChanged()
                     tvOrderNumber.setTextColor(defaultTxtColor)
@@ -98,8 +101,12 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
             rootView.getWindowVisibleDisplayFrame(r)
             val heightDiff = rootView.rootView.height - (r.bottom - r.top)
             if (heightDiff > 150) {
-                dummyView.visibility = View.INVISIBLE
-                btnSend.visibility = View.INVISIBLE
+                if (rvOrders.visibility == View.VISIBLE) {
+                    dummyView.visibility = View.GONE
+                } else {
+                    dummyView.visibility = View.INVISIBLE
+                    btnSend.visibility = View.INVISIBLE
+                }
             } else {
                 dummyView.visibility = View.GONE
                 btnSend.visibility = View.VISIBLE
@@ -128,7 +135,10 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
     }
 
     private fun getOrdersIds() {
-        viewModel.getOrdersIds()
+        if (NetworkingUtils.isNetworkConnected)
+            viewModel.getOrdersIds()
+        else
+            Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
     }
 
     private fun complain() {
@@ -172,10 +182,14 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
                     when (type) {
                         //complain
                         COMPLAIN -> {
-                            if (NetworkingUtils.isNetworkConnected)
-                                complain()
-                            else
-                                Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                            if (isValied && orderId != "") {
+                                if (NetworkingUtils.isNetworkConnected)
+                                    complain()
+                                else
+                                    Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                            }else{
+                                tvOrderIdError.visibility = View.VISIBLE
+                            }
                         }
                         //suggest
                         else -> if (NetworkingUtils.isNetworkConnected)
@@ -208,8 +222,10 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
     private fun checkValidation() {
         if (etComplainAddress.text.toString().trim().length >= 3 && etComment.text.toString().trim().length >= 15) {
             btnSend.background = ContextCompat.getDrawable(this, R.drawable.accept_button_bg)
+            isValied = true
         } else {
             btnSend.background = ContextCompat.getDrawable(this, R.drawable.unactive_btn_rounded_bg)
+            isValied = false
         }
     }
 

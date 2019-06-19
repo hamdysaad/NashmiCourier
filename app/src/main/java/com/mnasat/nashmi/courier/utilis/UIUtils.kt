@@ -68,7 +68,7 @@ fun disableFullScreen(activity: FragmentActivity?) {
 
 
 /*concatenate text view to in inject it with clickable links*/
-fun customTextView(view: TextView, activity: Activity,remoteConfig: FirebaseRemoteConfig,driverTerms: String,driverPrivacy: String) {
+fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRemoteConfig, driverTerms: String, driverPrivacy: String) {
     val spanTxt = SpannableStringBuilder("")
     val txt1 = SpannableStringBuilder(activity.getString(R.string.i_agree_to_the))
     val txt2 = SpannableStringBuilder(activity.getString(R.string.terms_and_conditions))
@@ -269,13 +269,13 @@ fun restartApp(activity: Activity) {
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
     activity.finish()
     activity.startActivity(restartApp)
-    activity.overridePendingTransition(0,0)
+    activity.overridePendingTransition(0, 0)
 }
 
 fun restartApp(activity: Application) {
     val restartApp = Intent(activity, LoginActivity::class.java)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    restartApp.addFlags( Intent.FLAG_ACTIVITY_CLEAR_TOP)
+    restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
     FastSave.getInstance().clearSession()
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
@@ -314,25 +314,30 @@ fun setAppViewDirection(): Int {
 }
 
 
-fun disableBackButton(rootView : View){
+fun disableBackButton(rootView: View, isDisable: Boolean, activity: Activity) {
     rootView.isFocusableInTouchMode = true
     rootView.requestFocus()
     rootView.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
         if (event.action == KeyEvent.ACTION_DOWN) {
             if (keyCode == KeyEvent.KEYCODE_BACK) {
 
-                return@OnKeyListener true
+                if (isDisable)
+                    return@OnKeyListener isDisable
+                else {
+                    activity.onBackPressed()
+                    return@OnKeyListener false
+                }
             }
         }
         false
     })
 }
 
-fun startSettingsInstalledAppDetails(activity: Activity){
+fun startSettingsInstalledAppDetails(activity: Activity) {
     val intent = Intent()
     intent.action = Settings.ACTION_APPLICATION_DETAILS_SETTINGS
     intent.addCategory(Intent.CATEGORY_DEFAULT)
-    intent.data = Uri.parse("package:"+activity.packageName)
+    intent.data = Uri.parse("package:" + activity.packageName)
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
     intent.addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)

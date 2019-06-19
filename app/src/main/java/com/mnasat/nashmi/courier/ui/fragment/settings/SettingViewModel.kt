@@ -29,9 +29,7 @@ class SettingViewModel : ViewModel() {
                 .subscribeWith(object : DisposableSingleObserver<Response<Void>>() {
                     override fun onSuccess(response: Response<Void>) {
                         val statusCode = response.code()
-                        if (statusCode == 400 || statusCode == 401) {
-                            logout()
-                        } else if (statusCode == 200) {
+                         if (statusCode == 200) {
                             isLoggedOut.postValue(true)
                         } else {
                             isLoggedOut.postValue(false)
@@ -60,9 +58,7 @@ class SettingViewModel : ViewModel() {
                             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse.response.access_token)
                             FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse.response.refreshToken)
                         } else {
-                            count++
-                            if (count < 2)
-                                changeServerLanguage(request)
+                            changeLanguageStatus.postValue(loginResponse.status)
                         }
 
                     }

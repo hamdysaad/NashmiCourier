@@ -31,7 +31,7 @@
             android:screenOrientation="portrait">
 
         </activity>
-        <activity android:name=".ui.activity.LegalActivity"
+        <activity android:name=".ui.activity.legal.LegalActivity"
             android:screenOrientation="portrait"
             ></activity>
         <activity android:name=".ui.activity.CloseOrderActivity"

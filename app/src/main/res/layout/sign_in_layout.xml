@@ -46,7 +46,8 @@
             android:text="@string/change_langauge"
             android:textColor="@color/paynegrey"
             android:textSize="15sp"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
 
         <android.support.constraint.ConstraintLayout

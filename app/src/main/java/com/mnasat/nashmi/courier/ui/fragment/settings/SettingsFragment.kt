@@ -4,15 +4,12 @@ package com.mnasat.nashmi.courier.ui.fragment.settings
 import android.content.Intent
 import android.os.Bundle
 import android.support.v4.app.Fragment
-import android.support.v7.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.navigation.Navigation
 import com.appizona.yehiahd.fastsave.FastSave
 import com.freshchat.consumer.sdk.Freshchat
-import com.freshchat.consumer.sdk.FreshchatConfig
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
@@ -20,24 +17,22 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.fragment_settings.*
-import rx.Subscription
 import java.util.*
-import com.firebase.ui.auth.AuthUI.getApplicationContext
-import android.view.animation.AnimationUtils.loadAnimation
-import android.view.animation.Animation
 import android.view.animation.AnimationUtils
-import com.mnasat.nashmi.courier.ui.activity.LegalActivity
+import com.mnasat.nashmi.courier.ui.activity.legal.LegalActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import io.intercom.android.sdk.Intercom
+import org.json.JSONObject
 
 
 class SettingsFragment : Fragment() {
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
+    private var driverAbout: String? = null
+
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -54,7 +49,7 @@ class SettingsFragment : Fragment() {
         root.layoutDirection = setAppViewDirection()
         //Update user information
         val user = Freshchat.getInstance(context!!.applicationContext).user
-
+        parseRemoteConfigStaticUrls()
         activity?.runOnUiThread {
             user
                     .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
@@ -87,7 +82,7 @@ class SettingsFragment : Fragment() {
 
 
         RxView.clicks(aboutUsContainer).subscribe {
-            openWebViewActivity(remoteConfig.getString("ABOUT"), activity!!.getString(R.string.about_us), activity!!)
+            openWebViewActivity(driverAbout!!, activity!!.getString(R.string.about_us), activity!!)
             remoteConfig.fetch(cacheExpiration!!)
             remoteConfig.activateFetched()
         }
@@ -146,6 +141,20 @@ class SettingsFragment : Fragment() {
 
     fun logoutFromIntercom() {
         Intercom.client().logout()
+    }
+
+
+    private fun parseRemoteConfigStaticUrls() {
+        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
+        val staticUrlsJsonObject = JSONObject(staticUrlsString)
+        when {
+            Locale.getDefault().language == "ar" -> {
+                driverAbout = staticUrlsJsonObject.get(ABOUT_AR).toString()
+            }
+            else -> {
+                driverAbout = staticUrlsJsonObject.get(ABOUT_EN).toString()
+            }
+        }
     }
 
     fun runFadeAnimation() {

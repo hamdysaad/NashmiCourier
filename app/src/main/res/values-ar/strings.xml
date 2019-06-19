@@ -11,7 +11,7 @@
     <string name="done">تم</string>
 
     <string name="langauge_code">ar</string>
-    <string name="change_langauge">العربية</string>
+    <string name="change_langauge">English</string>
     <string name="app_name">نشمي</string>
     <string name="login_with_phone">التسجيل برقم الجوال</string>
     <string name="or">او</string>
@@ -205,6 +205,7 @@
     <string name="no_orders_found">لا يوجد طلبات</string>
     <string name="no_orders_avail">لا توجد طلبات حاليا</string>
     <string name="select_app_language">اختر لغة التطبيق</string>
+    <string name="please_select_order_id">اختر رقم الطلب</string>
 
 
     <string-array name="arr_order_steps">

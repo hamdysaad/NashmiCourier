@@ -18,7 +18,7 @@
     <string name="rate_your_nashmi">Rate nashmi who has served you</string>
     <string name="tell_us_your_feedback">Tell us  your feedback</string>
     <string name="langauge_code">en</string>
-    <string name="change_langauge">English</string>
+    <string name="change_langauge">العربية</string>
     <string name="login_with_phone">Login with phone</string>
     <string name="or">or</string>
     <string name="skip_without_login">Skip</string>
@@ -219,6 +219,7 @@
     <string name="no_orders_found">No orders found</string>
     <string name="no_orders_avail">There are no current orders</string>
     <string name="select_app_language">Select app language</string>
+    <string name="please_select_order_id">Please select order id</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

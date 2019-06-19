@@ -47,7 +47,8 @@ class LocationPermissionActivity : AppCompatActivity(), View.OnClickListener {
                         android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return
         } else {
-            startActivity(Intent(this, MainActivity::class.java))
+//            startActivity(Intent(this, MainActivity::class.java))
+            finish()
         }
     }
 
