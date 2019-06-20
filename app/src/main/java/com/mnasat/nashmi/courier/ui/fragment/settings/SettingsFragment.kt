@@ -1,7 +1,9 @@
 package com.mnasat.nashmi.courier.ui.fragment.settings
 
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.view.LayoutInflater
@@ -20,6 +22,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import java.util.*
 import android.view.animation.AnimationUtils
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.ui.activity.legal.LegalActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
@@ -76,7 +79,7 @@ class SettingsFragment : Fragment() {
 
         RxView.clicks(tvRateApp).subscribe {
             if (isAdded) {
-
+                goToMarket()
             }
         }
 
@@ -98,7 +101,6 @@ class SettingsFragment : Fragment() {
             }
         }
 
-
         RxView.clicks(logoutContainer).subscribe {
             if (NetworkingUtils.isNetworkConnected) {
                 val logoutDialog = LogoutDialog()
@@ -110,10 +112,41 @@ class SettingsFragment : Fragment() {
             } else
                 Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
         }
+
+        RxView.clicks(tvShareApp).subscribe {
+            shareApp()
+        }
+
         model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
         })
 //        runFadeAnimation()
+    }
+
+    private fun goToMarket() {
+        try {
+            val uri = Uri.parse("market://details?id=" + activity?.packageName + "")
+            val goMarket = Intent(Intent.ACTION_VIEW, uri)
+            startActivity(goMarket)
+        } catch (e: ActivityNotFoundException) {
+            val uri = Uri.parse("https://play.google.com/store/apps/details?id=" + activity?.packageName + "")
+            val goMarket = Intent(Intent.ACTION_VIEW, uri)
+            startActivity(goMarket)
+        }
+    }
+
+    private fun shareApp() {
+        try {
+            val shareIntent = Intent(Intent.ACTION_SEND)
+            shareIntent.type = "text/plain"
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
+            var shareMessage = "\nLet me recommend you this application\n\n"
+            shareMessage = shareMessage + "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID + "\n\n"
+            shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage)
+            startActivity(Intent.createChooser(shareIntent, "choose one"))
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     override fun onResume() {

@@ -80,7 +80,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val intent = intent
             if (intent != null) {
                 if (intent.getStringExtra(NOTIFICATION_DATA) != null) {
-//                    popUpFragment()
                     val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
                     val args = Bundle()
                     args.putString(NOTIFICATION_DATA, notificationData)
@@ -150,12 +149,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 .build()
     }
 
-     fun popUpFragment() {
+    private fun popUpFragment() {
         navController?.popBackStack()
-    }
-
-     fun popUpFragment(@IdRes fragment :Int){
-        navController?.popBackStack(fragment,false)
     }
 
     private fun prepareLoggedInMenuItems() {

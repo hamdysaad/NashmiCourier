@@ -157,7 +157,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         btn_detect_location.setOnClickListener {
-            detectLocation()
+            detectLocation(true)
         }
 
 
@@ -209,10 +209,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
 //                (activity as MainActivity).popUpFragment()
 //                activity?.finish()
-                disableBackButton(rootView,false,activity!!)
+                disableBackButton(rootView, false, activity!!)
                 driverOnOrOffContainer.visibility = View.VISIBLE
                 btn_detect_location.visibility = View.VISIBLE
                 animateAcceptAndRejectToGone()
+                map?.clear()
+                detectLocation(false)
             }
         }
         mReceiver = FetchAddressResultReceiver(Handler())
@@ -436,7 +438,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         //Changing the Map Type
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
         ivMask.visibility = View.GONE
-        detectLocation()
+        detectLocation(true)
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
@@ -539,7 +541,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (resultCode == Activity.RESULT_OK) {
                 if (map != null) {
-                    detectLocation()
+                    detectLocation(true)
                 }
             }
         }
@@ -602,14 +604,17 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
     @SuppressLint("MissingPermission")
-    private fun detectLocation() {
+    private fun detectLocation(animateCamera: Boolean) {
         if (activity != null && fusedLocationClient.lastLocation != null) {
             fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
                 // Got last known location. In some rare situations this can be null.
                 if (location != null) {
                     lastLocation = location
                     val currentLatLng = LatLng(location.latitude, location.longitude)
-                    map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                    if (animateCamera)
+                        map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                    else
+                        map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     placeMarkerOnMap(currentLatLng, 1, map!!, activity!!)
                 }
             }
