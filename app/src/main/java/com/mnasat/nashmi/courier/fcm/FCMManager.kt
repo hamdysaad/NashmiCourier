@@ -10,6 +10,7 @@ import com.google.firebase.iid.FirebaseInstanceId
 import com.google.firebase.messaging.FirebaseMessaging
 import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
 import com.mnasat.nashmi.courier.utilis.PrefsUtils
+import java.io.IOException
 import java.util.*
 
 object FCMManager {
@@ -72,7 +73,16 @@ object FCMManager {
             }
         }
 
+    }
 
+    fun deleteFCMToken() {
+        Thread(Runnable {
+            try {
+                FirebaseInstanceId.getInstance().deleteInstanceId()
+            } catch (e: IOException) {
+                e.printStackTrace()
+            }
+        }).start()
     }
 
 

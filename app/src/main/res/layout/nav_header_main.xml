@@ -24,7 +24,6 @@
             android:id="@+id/iv_profile_picture_menu"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginTop="30.0dp"
             android:contentDescription="@null"
             android:background="@color/colorPrimary"
             android:src="@drawable/ic_avatar"  />

@@ -23,6 +23,7 @@ import kotlinx.android.synthetic.main.fragment_settings.*
 import java.util.*
 import android.view.animation.AnimationUtils
 import com.mnasat.nashmi.courier.BuildConfig
+import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.legal.LegalActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
@@ -83,6 +84,10 @@ class SettingsFragment : Fragment() {
             }
         }
 
+        RxView.clicks(tvShareApp).subscribe {
+            shareApp()
+        }
+
 
         RxView.clicks(aboutUsContainer).subscribe {
             openWebViewActivity(driverAbout!!, activity!!.getString(R.string.about_us), activity!!)
@@ -113,9 +118,6 @@ class SettingsFragment : Fragment() {
                 Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
         }
 
-        RxView.clicks(tvShareApp).subscribe {
-            shareApp()
-        }
 
         model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
@@ -157,6 +159,7 @@ class SettingsFragment : Fragment() {
 
     fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
+            FCMManager.deleteFCMToken()
             logoutFromIntercom()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
@@ -172,7 +175,7 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    fun logoutFromIntercom() {
+    private fun logoutFromIntercom() {
         Intercom.client().logout()
     }
 

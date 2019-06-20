@@ -146,9 +146,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                     Log.d("PickupLocationFragment", it)
                 })
             }
-
             //Accept or reject order
-
         }
         acceptOrRejectUi()
         linear_layout_search_area.setOnClickListener {
@@ -207,8 +205,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (activity != null) {
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
-//                (activity as MainActivity).popUpFragment()
-//                activity?.finish()
                 disableBackButton(rootView, false, activity!!)
                 driverOnOrOffContainer.visibility = View.VISIBLE
                 btn_detect_location.visibility = View.VISIBLE
@@ -218,6 +214,19 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             }
         }
         mReceiver = FetchAddressResultReceiver(Handler())
+    }
+
+    private fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double, pickupLocationLng: Double,
+                                                dropoffLocationLat: Double, dropoffLocationLng: Double): Float {
+        val firstLocation = Location("")
+        firstLocation.latitude = pickupLocationLat
+        firstLocation.longitude = pickupLocationLng
+
+        val secondLocation = Location("")
+        secondLocation.latitude = dropoffLocationLat
+        secondLocation.longitude = dropoffLocationLng
+
+        return firstLocation.distanceTo(secondLocation) / 1000
     }
 
     private fun animateAcceptAndRejectToGone() {
@@ -385,6 +394,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         val dropOffGeoLocation = response?.order?.dropOffGeoLocation
         tvPlaceName.text = pickupGeoLocation.toString()
         tvPlaceAddress.text = dropOffGeoLocation.toString()
+        tvPlaceDistance.text = "" + calcDistanceBetweenTwoLocations(lastLocation!!.latitude, lastLocation!!.longitude
+                , response.order!!.pickupLocation.latitude, response.order.pickupLocation.longitude)
+
+        tvAddressDistance.text = "" + calcDistanceBetweenTwoLocations(response.order!!.pickupLocation.latitude, response.order.pickupLocation.longitude
+                , response.order!!.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+
         /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
          tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
          tvTotalDistance.text = "" + notificationData?.orderRequest?.cost

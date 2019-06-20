@@ -226,7 +226,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
-
             val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
             navHost?.let { navFragment ->
                 if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {

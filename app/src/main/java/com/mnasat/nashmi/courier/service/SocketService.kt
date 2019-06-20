@@ -33,6 +33,7 @@ class SocketService : Service(), HubConnectionListener {
         var connectionId: String = ""
         var isSocketConnected = false
         val SERVER_URL = "http://dev.nashmi.co/socket"
+//        val SERVER_URL = "http://192.168.43.96/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
