@@ -26,6 +26,7 @@ import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment
+import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
@@ -230,20 +231,21 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
-            val count = supportFragmentManager.backStackEntryCount
-            if (count == 0) {
-                super.onBackPressed()
-            } else {
-                supportFragmentManager.popBackStack();
-            }
-            if (navController!!.graph.startDestination == navController!!.currentDestination?.id){
-                try {
-                    this.finishAffinity()
-                }catch (e:IllegalStateException){
-                    e.printStackTrace()
+
+            val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
+            navHost?.let { navFragment ->
+                if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
+                    navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
+                        try {
+                            this.finishAffinity()
+                        } catch (e: IllegalStateException) {
+                            e.printStackTrace()
+                        }
+                    }
+                }else {
+                    super.onBackPressed()
                 }
             }
-
         }
     }
 

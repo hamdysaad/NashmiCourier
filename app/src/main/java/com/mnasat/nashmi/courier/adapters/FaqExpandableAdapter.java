@@ -48,4 +48,6 @@ public class FaqExpandableAdapter extends ExpandableRecyclerViewAdapter<FaqGroup
         holder.setTitle(group);
     }
 
+
+
 }
