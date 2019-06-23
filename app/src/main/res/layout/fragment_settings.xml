@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    >
+    android:orientation="vertical">
+
     <View
         android:id="@+id/emptyView"
         android:layout_width="match_parent"
         android:layout_height="56dp" />
-    <TextView
-        android:id="@+id/tvLegal"
+
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/legalContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
@@ -19,16 +21,35 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
-        android:drawableStart="@drawable/ic_setting_1"
         android:drawablePadding="10dp"
         android:paddingStart="10dp"
         android:paddingTop="10dp"
         android:paddingEnd="10dp"
-        android:paddingBottom="20dp"
-        android:text="@string/legal"
-        android:textColor="@color/dimgray" />
+        android:paddingBottom="10dp">
 
+        <ImageView
+            android:id="@+id/icon"
+            android:layout_width="23dp"
+            android:layout_height="23dp"
+            android:src="@drawable/ic_setting_1"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
+        <TextView
+            android:id="@+id/tvLegal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="5dp"
+            android:text="@string/legal"
+            android:textColor="@color/dimgray"
+            app:layout_constraintBottom_toBottomOf="@+id/icon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/icon"
+            app:layout_constraintTop_toTopOf="@+id/icon" />
+    </android.support.constraint.ConstraintLayout>
 
 
     <!--<TextView
@@ -47,21 +68,63 @@
         android:text="@string/privacy_policy"
         android:textColor="@color/dimgray" />-->
 
-    <TextView
-        android:id="@+id/tvShareApp"
+
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/shareContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
-        android:drawableStart="@drawable/ic_setting_5"
-        android:drawablePadding="15dp"
+        android:drawablePadding="10dp"
         android:paddingStart="10dp"
+        android:paddingTop="10dp"
         android:paddingEnd="10dp"
-        android:paddingBottom="20dp"
-        android:text="@string/share_app"
-        android:textColor="@color/dimgray" />
+        android:paddingBottom="10dp">
+
+        <ImageView
+            android:id="@+id/icon2"
+            android:layout_width="23dp"
+            android:layout_height="23dp"
+            android:src="@drawable/ic_setting_5"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvShareApp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="5dp"
+            android:text="@string/share_app"
+            android:textColor="@color/dimgray"
+            app:layout_constraintBottom_toBottomOf="@+id/icon2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/icon2"
+            app:layout_constraintTop_toTopOf="@+id/icon2" />
+    </android.support.constraint.ConstraintLayout>
+
+
+    <!--
+        <TextView
+            android:id="@+id/tvShareApp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/setting_items_bg"
+            android:drawableStart="@drawable/ic_setting_5"
+            android:drawablePadding="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="20dp"
+            android:text="@string/share_app"
+            android:textColor="@color/dimgray" />
+    -->
 
 
     <LinearLayout
@@ -77,12 +140,20 @@
         android:paddingEnd="10dp"
         android:paddingBottom="20dp">
 
+        <ImageView
+            android:layout_width="23dp"
+            android:layout_height="23dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginTop="3dp"
+            android:src="@drawable/ic_setting_6" />
+
         <TextView
             android:id="@+id/tvAboutUs"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="10dp"
             android:layout_weight="3"
-            android:drawableStart="@drawable/ic_setting_6"
             android:drawablePadding="10dp"
             android:text="@string/about_us"
             android:textColor="@color/dimgray" />
@@ -110,13 +181,18 @@
         android:paddingEnd="10dp"
         android:paddingBottom="20dp">
 
+        <ImageView
+            android:layout_width="23dp"
+            android:layout_height="23dp"
+            android:layout_marginTop="3dp"
+            android:src="@drawable/ic_setting_7" />
+
         <TextView
             android:id="@+id/tvLanguage"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
             android:layout_weight="2"
-            android:drawableStart="@drawable/ic_setting_7"
-            android:drawablePadding="10dp"
             android:text="@string/language"
             android:textColor="@color/dimgray" />
 
@@ -139,21 +215,39 @@
     </LinearLayout>
 
 
-    <TextView
-        android:id="@+id/tvRateApp"
+    <LinearLayout
+        android:id="@+id/rateContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
-        android:drawableStart="@drawable/ic_setting_5"
-        android:drawablePadding="15dp"
+        android:drawablePadding="10dp"
+        android:orientation="horizontal"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
-        android:paddingBottom="20dp"
-        android:text="@string/rate_app"
-        android:textColor="@color/dimgray" />
+        android:paddingBottom="20dp">
+
+        <ImageView
+            android:layout_width="23dp"
+            android:layout_height="23dp"
+            android:layout_marginTop="3dp"
+            android:src="@drawable/ic_setting_9"
+            />
+
+        <TextView
+            android:id="@+id/tvRateApp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="2"
+            android:drawablePadding="10dp"
+            android:text="@string/rate_app"
+            android:textColor="@color/dimgray"
+            />
+    </LinearLayout>
+
 
     <LinearLayout
         android:id="@+id/logoutContainer"
@@ -169,12 +263,18 @@
         android:paddingEnd="10dp"
         android:paddingBottom="20dp">
 
+        <ImageView
+            android:layout_width="23dp"
+            android:layout_height="23dp"
+            android:layout_marginTop="3dp"
+            android:src="@drawable/ic_setting_8" />
+
         <TextView
             android:id="@+id/tvLogout"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
             android:layout_weight="2"
-            android:drawableStart="@drawable/ic_setting_8"
             android:drawablePadding="10dp"
             android:text="@string/logout"
             android:textColor="@color/dimgray" />

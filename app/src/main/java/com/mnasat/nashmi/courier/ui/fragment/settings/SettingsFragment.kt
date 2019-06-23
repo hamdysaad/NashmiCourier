@@ -72,19 +72,19 @@ class SettingsFragment : Fragment() {
         }
 
 
-        RxView.clicks(tvLegal).subscribe {
+        RxView.clicks(legalContainer).subscribe {
             if (isAdded) {
                 startActivity(Intent(activity, LegalActivity::class.java))
             }
         }
 
-        RxView.clicks(tvRateApp).subscribe {
+        RxView.clicks(rateContainer).subscribe {
             if (isAdded) {
                 goToMarket()
             }
         }
 
-        RxView.clicks(tvShareApp).subscribe {
+        RxView.clicks(shareContainer).subscribe {
             shareApp()
         }
 
