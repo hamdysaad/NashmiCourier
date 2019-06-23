@@ -136,6 +136,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         if (isAdded)
             (activity as MainActivity).clearSelectedMenuItem()
 
+        model.listenToDeclineOrder()
+
         activity?.runOnUiThread {
             if (!MainActivity.isFcmSent) {
                 var updateFcmTokenModel = FcmModel()
@@ -205,6 +207,11 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             if (activity != null) {
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
+            }
+        }
+
+        model.declineOrderResponse.observe(this, Observer {
+            if (it != null) {
                 disableBackButton(rootView, false, activity!!)
                 driverOnOrOffContainer.visibility = View.VISIBLE
                 btn_detect_location.visibility = View.VISIBLE
@@ -212,21 +219,26 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
                 map?.clear()
                 detectLocation(false)
             }
-        }
+        })
+
         mReceiver = FetchAddressResultReceiver(Handler())
     }
 
-    private fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double, pickupLocationLng: Double,
-                                                dropoffLocationLat: Double, dropoffLocationLng: Double): Float {
+    private fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double?, pickupLocationLng: Double?,
+                                                dropoffLocationLat: Double?, dropoffLocationLng: Double?): Float {
         val firstLocation = Location("")
-        firstLocation.latitude = pickupLocationLat
-        firstLocation.longitude = pickupLocationLng
+        if (pickupLocationLat != null && pickupLocationLng != null && dropoffLocationLat != null && dropoffLocationLng != null) {
+            firstLocation.latitude = pickupLocationLat
+            firstLocation.longitude = pickupLocationLng
 
-        val secondLocation = Location("")
-        secondLocation.latitude = dropoffLocationLat
-        secondLocation.longitude = dropoffLocationLng
+            val secondLocation = Location("")
+            secondLocation.latitude = dropoffLocationLat
+            secondLocation.longitude = dropoffLocationLng
 
-        return firstLocation.distanceTo(secondLocation) / 1000
+            return firstLocation.distanceTo(secondLocation) / 1000
+        } else {
+            return 0.0f
+        }
     }
 
     private fun animateAcceptAndRejectToGone() {
@@ -394,11 +406,30 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         val dropOffGeoLocation = response?.order?.dropOffGeoLocation
         tvPlaceName.text = pickupGeoLocation.toString()
         tvPlaceAddress.text = dropOffGeoLocation.toString()
-        tvPlaceDistance.text = "" + calcDistanceBetweenTwoLocations(lastLocation!!.latitude, lastLocation!!.longitude
-                , response.order!!.pickupLocation.latitude, response.order.pickupLocation.longitude)
 
-        tvAddressDistance.text = "" + calcDistanceBetweenTwoLocations(response.order!!.pickupLocation.latitude, response.order.pickupLocation.longitude
-                , response.order!!.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+
+        Handler().postDelayed({
+            val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
+                    lastLocation?.latitude,
+                    lastLocation?.longitude,
+                    response.order?.pickupLocation?.latitude,
+                    response.order?.pickupLocation?.longitude
+            ), 5)
+
+
+            tvPlaceDistance.text = "" + calculatedPlaceDistance + "Km"
+
+            val calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
+                    response.order?.pickupLocation?.latitude,
+                    response.order?.pickupLocation?.longitude,
+                    response.order?.dropOffLocation?.latitude,
+                    response.order?.dropOffLocation?.longitude)
+                    , 5)
+
+            tvAddressDistance.text = "" + calculatedAddressDistance + "Km"
+
+        }, 1000)
+
 
         /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
          tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup

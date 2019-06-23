@@ -1,10 +1,12 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
+import android.annotation.SuppressLint
 import android.app.Application
 import android.arch.lifecycle.AndroidViewModel
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import android.util.Log
+import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.fcm.FcmResponse
@@ -13,6 +15,8 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.ORDER_DECLINED
+import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import retrofit2.Call
 import retrofit2.Callback
@@ -25,6 +29,10 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     var driverStatusResponseLiveData = MutableLiveData<DriverStatusResponse>()
     var pickupLocationRepo: PickupLocationRepo = PickupLocationRepo()
     var driverStatusResponse = DriverStatusResponse()
+    @SuppressLint("StaticFieldLeak")
+    val mSocketService = SocketService.instance
+    val declineOrderResponse = MutableLiveData<JsonObject>()
+
 
     init {
         pickupLocationRepo.getDriverStatus(object : ResponseListener {
@@ -98,6 +106,14 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
             }
         })
 
+    }
+
+
+    fun listenToDeclineOrder() {
+        mSocketService?.subscribe(ORDER_DECLINED, HubEventListener {
+            val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
+            declineOrderResponse.postValue(statusObject!!)
+        })
     }
 
 

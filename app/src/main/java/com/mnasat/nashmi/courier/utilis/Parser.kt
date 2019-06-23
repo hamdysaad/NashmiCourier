@@ -41,8 +41,11 @@ object Parser {
         dropOffLocationObj.latitude = dropOffLat?.toString()?.toDouble()
         dropOffLocationObj.longitude = dropOffLong?.toString()?.toDouble()
 
-        val pickupGeoLocation = jsonObject?.get("pickupGeoLocation")
-        val dropOffGeoLocation = jsonObject?.get("dropOffGeoLocation")
+        /*val pickupGeoLocation = jsonObject?.get("pickupGeoLocation")
+        val dropOffGeoLocation = jsonObject?.get("dropOffGeoLocation")*/
+
+        val pickupGeoLocation = jsonObject?.get("pickupLocationDetails")
+        val dropOffGeoLocation = jsonObject?.get("dropOffLocationDetails")
 
         val orderId = jsonObject?.get("id").toString()
 

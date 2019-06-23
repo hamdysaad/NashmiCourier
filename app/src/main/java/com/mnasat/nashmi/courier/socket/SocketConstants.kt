@@ -12,6 +12,7 @@ const val UPDATE_DRIVER_LOCATION = "UpdateDriverLocation"
 const val CONNECTION_INFO = "ConnectionInfo"
 const val UPDATE_ORDER_STATUS = "UpdateOrderStatus"
 const val ORDER_STATUS_UPDATED = "OrderStatusUpdated"
+const val ORDER_DECLINED = "OrderDeclined"
 
 //Tags
 const val SOCKET_TAG = "testSocket"

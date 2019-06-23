@@ -96,11 +96,13 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
                 Toast.makeText(this, getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show()
         })
 
+        //check keypad visibility
         rootView.viewTreeObserver.addOnGlobalLayoutListener {
             val r = Rect()
             rootView.getWindowVisibleDisplayFrame(r)
-            val heightDiff = rootView.rootView.height - (r.bottom - r.top)
-            if (heightDiff > 150) {
+            val screenHeight = rootView.rootView.height
+            val keypadHeight = screenHeight - r.bottom
+            if (keypadHeight > screenHeight * 0.15) {
                 if (rvOrders.visibility == View.VISIBLE) {
                     dummyView.visibility = View.GONE
                 } else {
