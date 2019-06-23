@@ -13,6 +13,8 @@ const val CONNECTION_INFO = "ConnectionInfo"
 const val UPDATE_ORDER_STATUS = "UpdateOrderStatus"
 const val ORDER_STATUS_UPDATED = "OrderStatusUpdated"
 const val ORDER_DECLINED = "OrderDeclined"
+const val ORDERED_DISMISSED = "DismissOrder"
+const val ORDERED_CANCELED = "OrderCanceled"
 
 //Tags
 const val SOCKET_TAG = "testSocket"

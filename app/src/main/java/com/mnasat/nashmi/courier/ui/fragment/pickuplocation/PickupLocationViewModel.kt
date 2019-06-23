@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.ORDERED_DISMISSED
 import com.mnasat.nashmi.courier.socket.ORDER_DECLINED
 import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
@@ -130,8 +131,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     var isOrderDismissedValue = false
 
     fun listenToOrderDismiss() {
-        SocketService.instance?.subscribe("DismissOrder", HubEventListener {
-
+        SocketService.instance?.subscribe(ORDERED_DISMISSED, HubEventListener {
             Log.d("PickupLocationViewModel", "" + it.arguments[0])
             if (it!!.arguments[0] != null) {
                 isOrderDismissedValue = true

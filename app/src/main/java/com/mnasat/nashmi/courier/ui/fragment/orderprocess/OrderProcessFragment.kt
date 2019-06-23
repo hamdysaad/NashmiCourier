@@ -67,16 +67,20 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
             moveToNextStep(step)
             if (step == 4) {
-                btnChangeStatus.isEnabled = false
-                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
-                FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
-                val mainActivityIntent = Intent(activity, MainActivity::class.java)
-                mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                activity!!.finish()
-                startActivity(mainActivityIntent)
+               finishOrder()
             }
         }
 
+    }
+
+    private fun finishOrder() {
+        btnChangeStatus.isEnabled = false
+        FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
+        FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
+        val mainActivityIntent = Intent(activity, MainActivity::class.java)
+        mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        activity!!.finish()
+        startActivity(mainActivityIntent)
     }
 
     override fun locationCancelled() {
@@ -186,8 +190,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
 
-
-
         rootView.shimmer_frame_driver_info.startShimmerAnimation()
         rootView.postDelayed({
             rootView.frame_driver_info_order_process.visibility = View.VISIBLE
@@ -196,7 +198,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
         }, 5000)
 
-        disableBackButton(rootView,true,activity!!)
+        disableBackButton(rootView, true, activity!!)
         (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
 
         return rootView
@@ -215,7 +217,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 
         mainActivityViewModel.getDriverState()
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
-            if (it != null) {
+            if (it != null && it.response != null) {
                 response = it.response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
                 status = it.response.order.orderStatus
@@ -246,6 +248,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
         }
         model.listenOrderStatus()
+        model.listenToOrderCanceled()
 
         /*  if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
               orderState = FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java)
@@ -283,6 +286,12 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 */
         model.step.observe(this, Observer {
 
+        })
+
+        model.isOrderCanceled.observe(this, Observer {
+            if (it !=null){
+                finishOrder()
+            }
         })
 
 /*
@@ -388,15 +397,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         } else
             easyWayLocation.beginUpdates()
 
-
-        /* if (FastSave.getInstance()
-                         .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null
-                         *//*.response
-                        .order
-                        .orderStatus != null*//*)
-            step_view_order_process.go(FastSave.getInstance()
-                    .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus
-                    , true)*/
     }
 
     override fun onPause() {

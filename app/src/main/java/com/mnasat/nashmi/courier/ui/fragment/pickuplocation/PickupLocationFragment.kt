@@ -212,12 +212,13 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         model.declineOrderResponse.observe(this, Observer {
             if (it != null) {
-                disableBackButton(rootView, false, activity!!)
+               /* disableBackButton(rootView, false, activity!!)
                 driverOnOrOffContainer.visibility = View.VISIBLE
                 btn_detect_location.visibility = View.VISIBLE
                 animateAcceptAndRejectToGone()
                 map?.clear()
-                detectLocation(false)
+                detectLocation(false)*/
+                dismissView()
             }
         })
 
@@ -549,10 +550,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         model.listenToOrderDismiss()
 
         model.isOrderDismissed.observe(this, Observer {
-            if (it != null && it == true) {
-                /* val intent = Intent(activity, MainActivity::class.java)
-                 activity!!.finish()
-                 activity!!.startActivity(intent)*/
+            if (it != null) {
+                dismissView()
             }
         })
 
@@ -575,6 +574,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
+    private fun dismissView(){
+        disableBackButton(rootView, false, activity!!)
+        driverOnOrOffContainer.visibility = View.VISIBLE
+        btn_detect_location.visibility = View.VISIBLE
+        animateAcceptAndRejectToGone()
+        map?.clear()
+        detectLocation(false)
+    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

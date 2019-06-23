@@ -8,6 +8,8 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.ORDERED_CANCELED
+import com.mnasat.nashmi.courier.socket.ORDERED_DISMISSED
 import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
@@ -15,6 +17,8 @@ import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 
 class OrderProcessViewModel : ViewModel() {
 
+    var isOrderCanceled = MutableLiveData<Boolean>()
+    val TAG = OrderProcessViewModel::class.java.simpleName
     var MLDOrderStatusResponse = MutableLiveData<GetOrderStatusResponse>()
     var getOrderStatusResponse : GetOrderStatusResponse? = null
     var orderProcessRepo = OrderProcessRepo()
@@ -49,6 +53,12 @@ class OrderProcessViewModel : ViewModel() {
     }
 
 
-
-
+    fun listenToOrderCanceled() {
+        SocketService.instance?.subscribe(ORDERED_CANCELED, HubEventListener {
+            Log.d(TAG, "" + it.arguments[0])
+            if (it!!.arguments[0] != null) {
+                isOrderCanceled.postValue(true)
+            }
+        })
+    }
 }
