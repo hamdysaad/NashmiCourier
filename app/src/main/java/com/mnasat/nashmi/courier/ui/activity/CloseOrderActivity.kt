@@ -23,7 +23,6 @@ import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
 
-
 const val USER_CURRENT_LOCATION_TYPE = 1
 
 class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
@@ -39,12 +38,6 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
 
     override fun onLocationChanged(location: Location?) {
         lastLocation = location
-        val latlng = LatLng(location!!.latitude, location.longitude)
-        if (myLocationMarker != null) myLocationMarker?.remove()
-        myLocationMarker = map?.addMarker(
-                MarkerOptions()
-                        .position(latlng)
-                        .icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin)))
         lastLocationLiveData.postValue(lastLocation)
     }
 
