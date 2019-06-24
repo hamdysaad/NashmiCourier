@@ -263,7 +263,6 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
         if (!locationUpdateState) {
             startLocationUpdates()
         }
-
         mReceiver!!.setReceiver(this)
 
     }
@@ -272,7 +271,6 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
         val builder = PlacePicker.IntentBuilder()
 
         try {
-
             val bundle: Bundle = ActivityOptionsCompat.makeCustomAnimation(baseContext, R.anim.slide_up_info, R.anim.slide_down_info).toBundle()!!;
             val intent: Intent = builder.build(this@PickUpLocationActivity)
             startActivityForResult(intent, PLACE_PICKER_REQUEST, bundle)
@@ -290,8 +288,6 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
             mReceiver = FetchAddressResultReceiver(Handler())
             mReceiver!!.setReceiver(this)
         }
-
-
     }
 
 
