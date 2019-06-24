@@ -53,6 +53,7 @@ const val NOTIFICATION_INTENT = "NOTIFICATION_INTENT"
 const val ORDER_DETAILS = "order_details"
 const val PENDING_INTENT_REQUEST_CODE = 5
 const val NOTIFICATION_DATA = "notification_data"
+
 var REQUESTED_ORDER_DETAILS = "requested_order_details"
 var DRIVER_STATE_OBEJCT = "driver_state_object"
 const val USER_NAME = "user_name"
@@ -82,5 +83,8 @@ const val TRUE: String = "true"
 
 @kotlin.jvm.JvmField
 var IS_PROFILE_COMPLETED: String = "is_profile_completed"
+const val REQUEST_NETWORK_PERMISSIONS = 1001
+const val REQUEST_CALL_PERMISSIONS = 1
+
 
 

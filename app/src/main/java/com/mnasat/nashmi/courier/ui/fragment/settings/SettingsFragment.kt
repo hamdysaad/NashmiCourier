@@ -175,9 +175,7 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    private fun logoutFromIntercom() {
-        Intercom.client().logout()
-    }
+
 
 
     private fun parseRemoteConfigStaticUrls() {

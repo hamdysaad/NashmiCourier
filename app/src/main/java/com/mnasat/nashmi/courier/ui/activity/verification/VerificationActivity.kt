@@ -272,10 +272,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     }
 
 
-    private fun registerIntercomUser(userId : String){
-        val registration = Registration.create().withUserId(userId)
-        Intercom.client().registerIdentifiedUser(registration)
-    }
 
     private fun observeProfileInfo(){
         verificationViewModel?.profileInfo?.observe(this, Observer {

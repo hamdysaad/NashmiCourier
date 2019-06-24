@@ -5,7 +5,6 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-
 import android.support.v7.widget.RecyclerView
 import android.view.Window
 import android.widget.Button
@@ -25,7 +24,6 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick {
     override fun onRadioButtonItemClick(position: Int) {
         reasonPosition = position
     }
-
 
     interface CancelOrderListener {
         fun cancelOrder(reasonId: Int)

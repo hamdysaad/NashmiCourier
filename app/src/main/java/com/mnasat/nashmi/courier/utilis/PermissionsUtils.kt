@@ -5,21 +5,34 @@ import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
 import android.support.v4.app.ActivityCompat
+import android.support.v4.content.ContextCompat
 
 fun hasLocationPermissions(context: Context): Boolean {
 
     return ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-    && ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            && ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 }
 
 
-fun checkNetworkPermission(activity : Activity){
+fun checkNetworkPermission(activity: Activity) {
     if (ActivityCompat.checkSelfPermission(
                     activity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
             && ActivityCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
         ActivityCompat.requestPermissions(activity,
-                arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION), 1001)
+                arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION), REQUEST_NETWORK_PERMISSIONS)
 
         return
     }
+}
+
+
+fun hasCallPermission(activity: Activity) :Boolean  {
+    if (ContextCompat.checkSelfPermission(activity,
+                    Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+        ActivityCompat.requestPermissions(activity,
+                arrayOf(Manifest.permission.CALL_PHONE),
+                REQUEST_CALL_PERMISSIONS)
+        return false
+    }
+    return true
 }

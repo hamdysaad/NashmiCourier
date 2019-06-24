@@ -287,19 +287,12 @@ fun restartApp(activity: Application) {
 
 fun makeCall(activity: Activity, phoneNumber: String) {
 
-    if (ContextCompat.checkSelfPermission(activity,
-                    Manifest.permission.CALL_PHONE)
-            != PackageManager.PERMISSION_GRANTED) {
-        val requestCode = 1
-        ActivityCompat.requestPermissions(activity,
-                arrayOf(Manifest.permission.CALL_PHONE),
-                requestCode)
-    } else {
+    if (hasCallPermission(activity)) {
         val intent = Intent(Intent.ACTION_CALL)
-
         intent.data = Uri.parse("tel:$phoneNumber")
-//        val intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:".plus(phoneNumber)))
         activity.startActivity(intent)
+    } else {
+       return
     }
 }
 

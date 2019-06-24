@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.ui.activity.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 
@@ -58,7 +59,7 @@ class ChatFragment : Fragment() {
         recyclerView = rootView.findViewById(R.id.recyclerChat)
         mAdapter = MessageAdapter(this.context!!, mMessages)
         recyclerView.adapter = mAdapter
-        recyclerView.layoutManager = LinearLayoutManager(activity,LinearLayoutManager.VERTICAL,false)
+        recyclerView.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.VERTICAL, false)
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
 //        (activity as AppCompatActivity).supportActionBar!!.elevation = 0F
         rootView.tvOwnerName.text = userData.fullName
@@ -93,7 +94,7 @@ class ChatFragment : Fragment() {
         model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
             mMessages.add(receivedMessage!!)
             mAdapter!!.notifyItemInserted(mMessages.size - 1)
-            Log.d("ChatFragment","Message sent")
+            Log.d("ChatFragment", "Message sent")
             //   recyclerView.postDelayed({
             recyclerView.smoothScrollToPosition(recyclerView.adapter!!.getItemCount() - 1)
             // }, 100)
@@ -112,6 +113,7 @@ class ChatFragment : Fragment() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
                     e!!.printStackTrace()
                 }
+
                 override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
                     val imagePath = imageFiles[0].absoluteFile.toString()
                     val base64Image = encodeToBase64(imagePath)
@@ -163,11 +165,16 @@ class ChatFragment : Fragment() {
         //init views using dialog.findViewById()
         val viewSelectImage = dialog.findViewById<View>(R.id.view__select_image_chat)
         val viewShareLocation = dialog.findViewById<View>(R.id.view__share_location_chat)
+        val issuingAnInvoice = dialog.findViewById<View>(R.id.IssuingAnInvoice)
 
         //actions
         viewSelectImage!!.setOnClickListener {
-//            openPickupImageDialog(this, this.context!!)
             openPickupImageDialog(this, activity!!)
+            dialog.dismiss()
+        }
+
+        issuingAnInvoice!!.setOnClickListener {
+            startActivity(Intent(activity, CloseOrderActivity::class.java))
             dialog.dismiss()
         }
 
