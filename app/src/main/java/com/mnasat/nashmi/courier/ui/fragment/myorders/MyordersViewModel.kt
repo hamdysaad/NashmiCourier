@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.myorders
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.my_orders.MyOrdersResponse
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersRepo
 import kotlinx.coroutines.CoroutineScope
@@ -49,6 +50,8 @@ class MyOrdersViewModel : ViewModel() {
 
         }
     }
+
+
 
     override fun onCleared() {
         super.onCleared()

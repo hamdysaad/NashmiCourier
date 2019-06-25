@@ -14,6 +14,9 @@ public class Response implements Serializable
     @SerializedName("user")
     @Expose
     private User user;
+
+    private boolean disableCancelOrder;
+
     private final static long serialVersionUID = -6406791333799998258L;
 
     public Order getOrder() {
@@ -32,4 +35,11 @@ public class Response implements Serializable
         this.user = user;
     }
 
+    public boolean isDisableCancelOrder() {
+        return disableCancelOrder;
+    }
+
+    public void setDisableCancelOrder(boolean disableCancelOrder) {
+        this.disableCancelOrder = disableCancelOrder;
+    }
 }

@@ -13,6 +13,7 @@ import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.utilis.CANCEL_ORDER
 import com.mnasat.nashmi.courier.utilis.ISSUING_INVOICE
 import com.mnasat.nashmi.courier.utilis.SELECT_IMAGE
 import com.mnasat.nashmi.courier.utilis.SHARE_LOCATION
@@ -36,8 +37,9 @@ class ChatActionsDialog : View.OnClickListener {
     private var viewSelectImage : LinearLayout? = null
     private var viewShareLocation : LinearLayout? = null
     private var issuingAnInvoice : LinearLayout? = null
+    private var cancelOrder : LinearLayout? = null
 
-    fun showDialog(activity: Activity, chatActionsListener: ChatActionsListener) {
+    fun showDialog(activity: Activity, chatActionsListener: ChatActionsListener,isDisableCancelOrder: Boolean) {
         dialog = Dialog(activity)
         context = activity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -48,8 +50,16 @@ class ChatActionsDialog : View.OnClickListener {
         viewSelectImage = dialog?.findViewById(R.id.view__select_image_chat)
         viewShareLocation = dialog?.findViewById(R.id.view__share_location_chat)
         issuingAnInvoice = dialog?.findViewById(R.id.IssuingAnInvoice)
+        cancelOrder = dialog?.findViewById(R.id.cancelOrder)
+
+
+        if (isDisableCancelOrder)
+            cancelOrder?.visibility = View.GONE
 
         viewSelectImage?.setOnClickListener(this)
+        viewShareLocation?.setOnClickListener(this)
+        issuingAnInvoice?.setOnClickListener(this)
+        cancelOrder?.setOnClickListener(this)
         ivClose?.setOnClickListener(this)
 
         val window = dialog?.window
@@ -75,6 +85,10 @@ class ChatActionsDialog : View.OnClickListener {
             }
             viewShareLocation ->{
                 mListener?.onChatActionsInteraction(SHARE_LOCATION)
+                dialog?.dismiss()
+            }
+            cancelOrder ->{
+                mListener?.onChatActionsInteraction(CANCEL_ORDER)
                 dialog?.dismiss()
             }
 

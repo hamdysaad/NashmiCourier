@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
-import com.mnasat.nashmi.courier.model.CancellationReasonsModel
+import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonsModel
 
 class CancellationReasonsAdapter(context: Context, reasons: List<CancellationReasonsModel>, mListener: OnRadiobuttonItemClick) : RadioAdapter<CancellationReasonsModel>(context, reasons, mListener) {
 

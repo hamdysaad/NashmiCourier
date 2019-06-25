@@ -5,9 +5,11 @@ import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import android.util.Log
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.DRIVER_CANCEL_ORDER
 import com.mnasat.nashmi.courier.socket.ORDERED_CANCELED
 import com.mnasat.nashmi.courier.socket.ORDERED_DISMISSED
 import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
@@ -60,5 +62,9 @@ class OrderProcessViewModel : ViewModel() {
                 isOrderCanceled.postValue(true)
             }
         })
+    }
+
+    fun sendCancelReason(request: CancelOrderModel) {
+        SocketService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
 }

@@ -89,6 +89,7 @@ const val REQUEST_CALL_PERMISSIONS = 1
 const val SELECT_IMAGE= 600
 const val ISSUING_INVOICE = 620
 const val SHARE_LOCATION = 630
+const val CANCEL_ORDER = 640
 
 
 

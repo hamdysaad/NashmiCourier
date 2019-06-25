@@ -15,6 +15,7 @@ const val ORDER_STATUS_UPDATED = "OrderStatusUpdated"
 const val ORDER_DECLINED = "OrderDeclined"
 const val ORDERED_DISMISSED = "DismissOrder"
 const val ORDERED_CANCELED = "OrderCanceled"
+const val DRIVER_CANCEL_ORDER = "DriverCancelOrder"
 
 //Tags
 const val SOCKET_TAG = "testSocket"

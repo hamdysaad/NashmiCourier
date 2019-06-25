@@ -11,7 +11,6 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.location.Location
 import android.os.Bundle
-import android.os.Handler
 import android.support.v4.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
@@ -42,6 +41,7 @@ import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.model.*
+import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -50,8 +50,8 @@ import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
+import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.utilis.*
-import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.fragment_order_process.*
 
 
@@ -66,6 +66,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
             moveToNextStep(step)
+            cancelOrderContainer.visibility = View.GONE
+            userData?.isDisableCancelOrder = true
             if (step == 4) {
                finishOrder()
             }
@@ -233,6 +235,18 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             }
         })
 
+        cancelOrderContainer.setOnClickListener {
+            val cancelOrderDialog = CancelOrderDialog()
+            cancelOrderDialog.showDialog(activity!!,object : CancelOrderDialog.CancelOrderListener{
+                override fun cancelOrder(reasonId: Int) {
+                    val cancelOrder = CancelOrderModel()
+                    cancelOrder.orderId = userData?.order?.id
+                    cancelOrder.cancellationReasonId = ""+reasonId
+                    model.sendCancelReason(cancelOrder)
+                    restartApp(activity!!)
+                }
+            })
+        }
 
         ib_chat_driver_order_process.setOnClickListener {
             if (SocketService.instance == null || SocketService.instance?.connection?.isConnected == false) {

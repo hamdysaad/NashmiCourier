@@ -17,6 +17,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.socket.MessageRequest
@@ -24,6 +25,7 @@ import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChatActionsDialog
+import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.utilis.*
 
 import kotlinx.android.synthetic.main.fragment_chat.*
@@ -55,6 +57,18 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
                     messageRequest.location!!.latitude = it!!.latitude
                     messageRequest.location!!.longitude = it.longitude
                     model.sendMessage(messageRequest)
+                })
+            }
+            CANCEL_ORDER -> {
+                val cancelOrderDialog = CancelOrderDialog()
+                cancelOrderDialog.showDialog(activity!!,object : CancelOrderDialog.CancelOrderListener{
+                    override fun cancelOrder(reasonId: Int) {
+                        val cancelOrder = CancelOrderModel()
+                        cancelOrder.orderId = user.order.id
+                        cancelOrder.cancellationReasonId = ""+reasonId
+                        model.sendCancelReason(cancelOrder)
+                        restartApp(activity!!)
+                    }
                 })
             }
         }
@@ -119,7 +133,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
             btnChatActions ->{
                 if (activity != null) {
                     val openChatActions = ChatActionsDialog()
-                    openChatActions.showDialog(activity!!, this)
+                    openChatActions.showDialog(activity!!, this,user.isDisableCancelOrder)
                 }
             }
             btn_send_message ->{
@@ -187,42 +201,4 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
             hideKeyboardFromFragment(activity!!, rootView)
     }
 
-    private fun openChatActionsDialoge() {
-        //create BottomSheetDialog
-        val dialogueView = layoutInflater.inflate(R.layout.bottom_sheet_chat_actions, null)
-        dialog = BottomSheetDialog(this.context!!)
-        dialog.setContentView(dialogueView)
-
-        //init views using dialog.findViewById()
-        val viewSelectImage = dialog.findViewById<View>(R.id.view__select_image_chat)
-        val viewShareLocation = dialog.findViewById<View>(R.id.view__share_location_chat)
-        val issuingAnInvoice = dialog.findViewById<View>(R.id.IssuingAnInvoice)
-
-        //actions
-        viewSelectImage!!.setOnClickListener {
-            openPickupImageDialog(this, activity!!)
-            dialog.dismiss()
-        }
-
-        issuingAnInvoice!!.setOnClickListener {
-            startActivity(Intent(activity, CloseOrderActivity::class.java))
-            dialog.dismiss()
-        }
-
-        viewShareLocation!!.setOnClickListener {
-            val locationUtils = LocationUtils()
-            locationUtils.getCurrentLatLng(activity!!)
-            locationUtils.currentLatLng.observe(this, android.arch.lifecycle.Observer {
-                val messageRequest = MessageRequest()
-                messageRequest.orderId = user.order.id
-                messageRequest.type = MessageResponse.LOCATION
-                messageRequest.location!!.latitude = it!!.latitude
-                messageRequest.location!!.longitude = it.longitude
-                model.sendMessage(messageRequest)
-            })
-            dialog.dismiss()
-        }
-
-        dialog.show()
-    }
 }

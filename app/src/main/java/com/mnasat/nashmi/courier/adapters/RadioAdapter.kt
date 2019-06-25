@@ -34,7 +34,7 @@ abstract class RadioAdapter<Any>(private val mContext: Context, var mItems: List
     inner class ViewHolder(inflate: View) : RecyclerView.ViewHolder(inflate) {
 
         var mRadio: RadioButton = inflate.findViewById(R.id.radio)
-        var mText: TextView = inflate.findViewById(R.id.text)
+        var mText: TextView = inflate.findViewById(R.id.txtReason)
 
         init {
             val clickListener = { v : View ->

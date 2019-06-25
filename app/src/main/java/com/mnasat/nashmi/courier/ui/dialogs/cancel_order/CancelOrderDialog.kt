@@ -1,0 +1,110 @@
+package com.mnasat.nashmi.courier.ui.dialogs.cancel_order
+
+import android.app.Dialog
+import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.support.v4.app.FragmentActivity
+import android.support.v7.widget.RecyclerView
+import android.view.Window
+import android.widget.Button
+import android.support.v7.widget.LinearLayoutManager
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.adapters.CancellationReasonsAdapter
+import com.mnasat.nashmi.courier.adapters.RadioAdapter
+import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonsModel
+import kotlin.collections.ArrayList
+
+
+/**
+ * Created by Shehab on 10/03/2018.
+ */
+
+class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListener {
+
+    override fun onRadioButtonItemClick(position: Int) {
+        reasonPosition = position
+    }
+
+    interface CancelOrderListener {
+        fun cancelOrder(reasonId: Int)
+    }
+
+    var reasonPosition = -1
+    var dialog: Dialog? = null
+    private var btnProcceed: Button? = null
+    private var btnCancel: Button? = null
+    private var ivClose: ImageView? = null
+    private var rvReasons: RecyclerView? = null
+    var context: Context? = null
+    var mListener: CancelOrderListener? = null
+    private var reasonsList: ArrayList<CancellationReasonsModel>? = null
+    private var cancellationReasonsAdapter: CancellationReasonsAdapter? = null
+
+    private lateinit var viewModel: CancellationReasonsViewModel
+
+    fun showDialog(activity: FragmentActivity, listener: CancelOrderListener) {
+        reasonsList = ArrayList()
+        dialog = Dialog(activity)
+        context = activity
+        dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog?.setContentView(R.layout.dialog_cancel_order)
+        dialog?.setCancelable(false)
+
+        viewModel = ViewModelProviders.of(activity).get(CancellationReasonsViewModel::class.java)
+        viewModel.getCancellationReasons()
+
+        mListener = listener
+        btnProcceed = dialog?.findViewById(R.id.btnProcceed)
+        btnCancel = dialog?.findViewById(R.id.btnCancel)
+        rvReasons = dialog?.findViewById(R.id.rvReasons)
+        ivClose = dialog?.findViewById(R.id.ivClose)
+
+        rvReasons?.layoutManager = LinearLayoutManager(context)
+        cancellationReasonsAdapter = CancellationReasonsAdapter(context!!, reasonsList!!, this)
+        rvReasons?.adapter = cancellationReasonsAdapter
+
+        viewModel.observedCancelReasonsResponse.observe(activity, Observer {
+            if (it != null) {
+                reasonsList?.addAll(it.response)
+                cancellationReasonsAdapter?.notifyDataSetChanged()
+            }
+        })
+
+        btnCancel?.setOnClickListener(this)
+        btnProcceed?.setOnClickListener(this)
+        ivClose?.setOnClickListener(this)
+
+        val window = dialog?.window
+        window?.setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        window?.setGravity(Gravity.BOTTOM)
+        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        window?.setWindowAnimations(R.style.DialogAnimation)
+        dialog?.show()
+    }
+
+    override fun onClick(v: View?) {
+        when (v) {
+            btnCancel -> {
+                dialog?.dismiss()
+            }
+            btnProcceed -> {
+                if (reasonsList != null)
+                    mListener?.cancelOrder(reasonsList!![reasonPosition].id)
+                dialog?.dismiss()
+            }
+            ivClose -> {
+                dialog?.dismiss()
+            }
+        }
+    }
+}

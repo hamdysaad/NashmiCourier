@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
@@ -96,8 +97,11 @@ interface ApiEndpointInterface {
     fun getMyOrders(): Deferred<Response<MyOrdersResponse>>
 
 
-    @GET("/identity/api/2.0/Account/profile")
-    fun getProfile(/*@Header("Authorization") authHeader: String*/)
+    @GET(ApiUrls.PROFILE)
+    fun getProfile()
             : Call<ProfileResponse>
+
+    @GET(ApiUrls.CANCELLATION_REASONS)
+    fun getCancellationReason(): Deferred<Response<CancellationReasonResponse>>
 
 }

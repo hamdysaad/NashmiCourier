@@ -3,11 +3,9 @@ package com.mnasat.nashmi.courier.ui.fragment.chat
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.service.SocketService
-import com.mnasat.nashmi.courier.socket.MessageRequest
-import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.socket.RECEIVE_MESSAGE
-import com.mnasat.nashmi.courier.socket.SEND_MESSAGE
+import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.utilis.Parser
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
@@ -19,7 +17,6 @@ class ChatViewModel : ViewModel() {
 
     fun sendMessage(request: MessageRequest) {
         request.connectionId = SocketService.connectionId
-
         SocketService.instance!!.sendMessage(SEND_MESSAGE, request)
     }
 
@@ -56,6 +53,11 @@ class ChatViewModel : ViewModel() {
 
         }
 
+    }
+
+
+    fun sendCancelReason(request: CancelOrderModel) {
+        SocketService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
 
 }
