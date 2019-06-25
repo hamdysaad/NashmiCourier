@@ -77,6 +77,7 @@ var LOCATION: String = "location"
 var HTTP_401: String = "HTTP 401 Unauthorized"
 var HTTP_400: String = "HTTP 400 Unauthorized"
 var ARG_COURIER: String = "arg_courier"
+var IS_FIRST_LOGIN: String = "is_first_login"
 const val FROM_COMPLETE_PROFILE: String = "from_complete_profile"
 const val TRUE: String = "true"
 
@@ -85,6 +86,11 @@ const val TRUE: String = "true"
 var IS_PROFILE_COMPLETED: String = "is_profile_completed"
 const val REQUEST_NETWORK_PERMISSIONS = 1001
 const val REQUEST_CALL_PERMISSIONS = 1
+const val SELECT_IMAGE= 600
+const val ISSUING_INVOICE = 620
+const val SHARE_LOCATION = 630
+
+
 
 
 

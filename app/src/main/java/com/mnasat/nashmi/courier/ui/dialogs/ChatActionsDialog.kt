@@ -3,15 +3,19 @@ package com.mnasat.nashmi.courier.ui.dialogs
 import android.app.Activity
 import android.app.Dialog
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.Button
 import android.widget.ImageView
+import android.widget.LinearLayout
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.utilis.ISSUING_INVOICE
+import com.mnasat.nashmi.courier.utilis.SELECT_IMAGE
+import com.mnasat.nashmi.courier.utilis.SHARE_LOCATION
 
 /**
  * Created by Shehab on 10/03/2018.
@@ -19,31 +23,33 @@ import com.mnasat.nashmi.courier.R
 
 class ChatActionsDialog : View.OnClickListener {
 
-    interface LogoutDialogListener {
-        fun onLogout()
+    interface ChatActionsListener {
+        fun onChatActionsInteraction(type: Int)
     }
 
-    var mListener: LogoutDialogListener? = null
+    var mListener: ChatActionsListener? = null
 
     internal var context: Context? = null
-    var dialog: Dialog? = null
-    var btnNo: Button? = null
-    var btnYes: Button? = null
-    var ivClose: ImageView? = null
+    private var dialog: Dialog? = null
 
-    fun showDialog(activity: Activity, logoutDialogListener: LogoutDialogListener) {
+    private  var ivClose: ImageView? = null
+    private var viewSelectImage : LinearLayout? = null
+    private var viewShareLocation : LinearLayout? = null
+    private var issuingAnInvoice : LinearLayout? = null
+
+    fun showDialog(activity: Activity, chatActionsListener: ChatActionsListener) {
         dialog = Dialog(activity)
+        context = activity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(false);
         dialog?.setContentView(R.layout.bottom_sheet_chat_actions)
-        mListener = logoutDialogListener
+        mListener = chatActionsListener
 
-        btnYes = dialog?.findViewById(R.id.btnYes)
-        btnNo = dialog?.findViewById(R.id.btnNo)
-        ivClose = dialog?.findViewById(R.id.ivClose)
+        viewSelectImage = dialog?.findViewById(R.id.view__select_image_chat)
+        viewShareLocation = dialog?.findViewById(R.id.view__share_location_chat)
+        issuingAnInvoice = dialog?.findViewById(R.id.IssuingAnInvoice)
 
-        btnNo?.setOnClickListener(this)
-        btnYes?.setOnClickListener(this)
+        viewSelectImage?.setOnClickListener(this)
         ivClose?.setOnClickListener(this)
 
         val window = dialog?.window
@@ -58,17 +64,20 @@ class ChatActionsDialog : View.OnClickListener {
     }
 
     override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.btnYes -> {
-                mListener?.onLogout()
+        when (v) {
+            viewSelectImage -> {
+                mListener?.onChatActionsInteraction(SELECT_IMAGE)
                 dialog?.dismiss()
             }
-            R.id.btnNo -> {
+            issuingAnInvoice ->{
+                mListener?.onChatActionsInteraction(ISSUING_INVOICE)
                 dialog?.dismiss()
             }
-            R.id.ivClose -> {
+            viewShareLocation ->{
+                mListener?.onChatActionsInteraction(SHARE_LOCATION)
                 dialog?.dismiss()
             }
+
         }
     }
 }

@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.dialogs.ChatActionsDialog
 import com.mnasat.nashmi.courier.utilis.*
 
 import kotlinx.android.synthetic.main.fragment_chat.*
@@ -33,9 +34,33 @@ import java.io.File
 import java.util.*
 
 
-class ChatFragment : Fragment() {
+class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnClickListener {
 
-    private lateinit var recyclerView: RecyclerView
+    override fun onChatActionsInteraction(type: Int) {
+
+        when (type) {
+            SELECT_IMAGE -> {
+                openPickupImageDialog(this, activity!!)
+            }
+            ISSUING_INVOICE -> {
+                startActivity(Intent(context, CloseOrderActivity::class.java))
+            }
+            SHARE_LOCATION -> {
+                val locationUtils = LocationUtils()
+                locationUtils.getCurrentLatLng(activity!!)
+                locationUtils.currentLatLng.observe(this, android.arch.lifecycle.Observer {
+                    val messageRequest = MessageRequest()
+                    messageRequest.orderId = user.order.id
+                    messageRequest.type = MessageResponse.LOCATION
+                    messageRequest.location!!.latitude = it!!.latitude
+                    messageRequest.location!!.longitude = it.longitude
+                    model.sendMessage(messageRequest)
+                })
+            }
+        }
+    }
+
+
     private var mAdapter: RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
     private lateinit var model: ChatViewModel
@@ -46,26 +71,18 @@ class ChatFragment : Fragment() {
     lateinit var rootView: View
 
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         //get order object from previous fragment
         if (arguments != null) {
             user = arguments!!.getSerializable(ARG_COURIER) as Response
             userData = user.user
         }
-
-        //init
+    }
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
+                              savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
-        recyclerView = rootView.findViewById(R.id.recyclerChat)
-        mAdapter = MessageAdapter(this.context!!, mMessages)
-        recyclerView.adapter = mAdapter
-        recyclerView.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.VERTICAL, false)
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
-//        (activity as AppCompatActivity).supportActionBar!!.elevation = 0F
-        rootView.tvOwnerName.text = userData.fullName
-        rootView.tvRate.text = userData.rate.toString()
-        msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerView)
-
 
         return rootView
     }
@@ -74,33 +91,47 @@ class ChatFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        rootView.btn_call_driver_chat_screen.setOnClickListener {
-            makeCall(this.activity!!, userData.phoneNumber)
-        }
-        btnChatActions.setOnClickListener {
-            openChatActionsDialoge()
-        }
-
-        rootView.btn_send_message.setOnClickListener {
-            val messageRequest = MessageRequest()
-            messageRequest.orderId = user.order.id
-            messageRequest.type = MessageResponse.TEXT
-            messageRequest.message = rootView.et_write_message_chat_screen.text.toString()
-            model.sendMessage(messageRequest)
-            rootView.et_write_message_chat_screen.setText("")
-        }
+        mAdapter = MessageAdapter(this.context!!, mMessages)
+        recyclerChat.adapter = mAdapter
+        recyclerChat.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.VERTICAL, false)
+        tvOwnerName.text = userData.fullName
+        tvRate.text = userData.rate.toString()
+        msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
+        btn_call_driver_chat_screen.setOnClickListener (this)
+        btnChatActions.setOnClickListener(this)
+        btn_send_message.setOnClickListener (this)
 
         model.listenReceiveMessage()
         model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
             mMessages.add(receivedMessage!!)
             mAdapter!!.notifyItemInserted(mMessages.size - 1)
             Log.d("ChatFragment", "Message sent")
-            //   recyclerView.postDelayed({
-            recyclerView.smoothScrollToPosition(recyclerView.adapter!!.getItemCount() - 1)
-            // }, 100)
+
+            recyclerChat.smoothScrollToPosition(recyclerChat.adapter!!.itemCount - 1)
         })
     }
 
+    override fun onClick(v: View?) {
+        when(v) {
+            btn_call_driver_chat_screen -> {
+                makeCall(this.activity!!, userData.phoneNumber)
+            }
+            btnChatActions ->{
+                if (activity != null) {
+                    val openChatActions = ChatActionsDialog()
+                    openChatActions.showDialog(activity!!, this)
+                }
+            }
+            btn_send_message ->{
+                val messageRequest = MessageRequest()
+                messageRequest.orderId = user.order.id
+                messageRequest.type = MessageResponse.TEXT
+                messageRequest.message = et_write_message_chat_screen.text.toString()
+                model.sendMessage(messageRequest)
+                et_write_message_chat_screen.setText("")
+            }
+        }
+    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
         if (resultCode != Activity.RESULT_OK) {

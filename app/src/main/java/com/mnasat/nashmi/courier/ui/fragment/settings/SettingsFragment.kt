@@ -27,7 +27,6 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.legal.LegalActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
-import io.intercom.android.sdk.Intercom
 import org.json.JSONObject
 
 
@@ -122,7 +121,7 @@ class SettingsFragment : Fragment() {
         model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
         })
-//        runFadeAnimation()
+
     }
 
     private fun goToMarket() {
@@ -156,13 +155,13 @@ class SettingsFragment : Fragment() {
         (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
     }
 
-
-    fun doLogout(isLoggedOut: Boolean) {
+    private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
             FCMManager.deleteFCMToken()
             logoutFromIntercom()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
+            FastSave.getInstance().saveBoolean(IS_FIRST_LOGIN,false)
             val restartApp = Intent(activity, LoginActivity::class.java)
             restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -174,8 +173,6 @@ class SettingsFragment : Fragment() {
             doToast(context!!, getString(R.string.failed_to_logout))
         }
     }
-
-
 
 
     private fun parseRemoteConfigStaticUrls() {
@@ -191,17 +188,4 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    fun runFadeAnimation() {
-        if (isAdded) {
-            val aniFade = AnimationUtils.loadAnimation(activity, R.anim.fade_in)
-            tvLegal.startAnimation(aniFade)
-            /*  contactUsContainer.startAnimation(aniFade)
-              questionsAndAnswersContainer.startAnimation(aniFade)
-              tvPrivacyPolicy.startAnimation(aniFade)*/
-            tvShareApp.startAnimation(aniFade)
-            aboutUsContainer.startAnimation(aniFade)
-            appLangContainer.startAnimation(aniFade)
-            logoutContainer.startAnimation(aniFade)
-        }
-    }
 }
