@@ -18,6 +18,8 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.faq.FaqResponse
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import io.reactivex.Observable
@@ -103,5 +105,8 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.CANCELLATION_REASONS)
     fun getCancellationReason(): Deferred<Response<CancellationReasonResponse>>
+
+    @POST(ApiUrls.RATE)
+    fun rateUser(@Body rateUserModel: RateUserModel): Deferred<Response<RateUserResponse>>
 
 }

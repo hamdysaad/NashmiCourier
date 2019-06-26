@@ -53,6 +53,7 @@ const val NOTIFICATION_INTENT = "NOTIFICATION_INTENT"
 const val ORDER_DETAILS = "order_details"
 const val PENDING_INTENT_REQUEST_CODE = 5
 const val NOTIFICATION_DATA = "notification_data"
+const val CLIENT_DATA = "cleint_data"
 
 var REQUESTED_ORDER_DETAILS = "requested_order_details"
 var DRIVER_STATE_OBEJCT = "driver_state_object"

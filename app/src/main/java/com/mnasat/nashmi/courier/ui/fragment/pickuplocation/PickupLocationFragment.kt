@@ -4,6 +4,7 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.*
@@ -53,13 +54,25 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
+import kotlinx.coroutines.*
 import java.lang.ClassCastException
 import java.util.ArrayList
+import kotlin.coroutines.CoroutineContext
 
 
-class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener, FetchAddressResultReceiver.Receiver {
+class PickupLocationFragment : Fragment()
+        , OnMapReadyCallback
+        , GoogleMap.OnMarkerClickListener
+        , FetchAddressResultReceiver.Receiver
+, CoroutineScope {
+
+
+    override val coroutineContext: CoroutineContext
+        get() = Dispatchers.Main + job
 
     private val TAG = PickupLocationFragment::class.java.simpleName
+    private lateinit var job: Job
+
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
     private var map: GoogleMap? = null
@@ -77,6 +90,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     var lastKnownLatLng: LatLng? = null
     var customServiceIntent: Intent? = null
     private var response = Response()
+    private var observeOrderDetails = MutableLiveData<Response>()
     var counter = 0
 
     companion object {
@@ -100,7 +114,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
 
     lateinit var rootView: View
-    var jsonString: String? = null
+    var clientData: String? = null
     var orderId: String? = null
     var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
     lateinit var ivMask: FrameLayout
@@ -113,13 +127,14 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         val mapFragment = this.childFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
         mapFragment.getMapAsync(this)
+        job = Job()
         ivMask = rootView.findViewById(R.id.ivMask)
         activity?.runOnUiThread {
             createLocationRequest()
         }
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
-        jsonString = arguments?.getString(NOTIFICATION_DATA)
+        clientData = arguments?.getString(NOTIFICATION_DATA)
 
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
         model.driverStatus.observe(this, Observer {
@@ -199,7 +214,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             acceptOrderModel.orderId = orderId
             SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
             val args = Bundle()
-            args.putString(LOCATION, jsonString)
+            args.putString(LOCATION, clientData)
             Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
         }
 
@@ -212,12 +227,12 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         model.declineOrderResponse.observe(this, Observer {
             if (it != null) {
-               /* disableBackButton(rootView, false, activity!!)
-                driverOnOrOffContainer.visibility = View.VISIBLE
-                btn_detect_location.visibility = View.VISIBLE
-                animateAcceptAndRejectToGone()
-                map?.clear()
-                detectLocation(false)*/
+                /* disableBackButton(rootView, false, activity!!)
+                 driverOnOrOffContainer.visibility = View.VISIBLE
+                 btn_detect_location.visibility = View.VISIBLE
+                 animateAcceptAndRejectToGone()
+                 map?.clear()
+                 detectLocation(false)*/
                 dismissView()
             }
         })
@@ -273,7 +288,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     }
 
     private fun acceptOrRejectUi() {
-        if (jsonString != null) {
+        if (clientData != null) {
             disableBackButton(rootView, true, activity!!)
             header?.visibility = View.VISIBLE
             driver_new_order_footer?.visibility = View.VISIBLE
@@ -282,12 +297,21 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
             (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
 
             try {
-                response = Parser.getClientDataFromJson(jsonString!!)
+                launch(Dispatchers.IO) {
+                    response = Parser.getClientDataFromJson(clientData!!)
+                    observeOrderDetails.postValue(response)
+                }
+
             } catch (e: ClassCastException) {
                 e.printStackTrace()
             }
 
-            setUIData()
+            observeOrderDetails.observe(this, Observer {
+                if (it!=null){
+                    setUIData()
+                }
+            })
+
             if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
                 Handler().postDelayed({
                     getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
@@ -376,7 +400,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
 
         //accept and reject ui condition
-        if (jsonString != null) {
+        if (clientData != null) {
 
             if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
                 Handler().postDelayed({
@@ -393,6 +417,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
     private fun setUIData() {
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
+        tvTotalCost.text = ""+response?.price
+        tvTotalDistance.text = ""+response?.distance
         orderId = response?.order?.id
         val clientProfilePic = response?.user?.profilePictureUrl
         if (clientProfilePic != null && clientProfilePic.isNotEmpty()) {
@@ -431,11 +457,6 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
         }, 1000)
 
-
-        /* tvTotalCost.text = "" + notificationData?.orderRequest?.cost
-         tvPlaceDistance.text = "" + notificationData?.orderRequest?.distanceToPickup
-         tvTotalDistance.text = "" + notificationData?.orderRequest?.cost
-         */
         if (response.order != null) {
             pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
             dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
@@ -513,6 +534,7 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
 
     override fun onDestroy() {
         super.onDestroy()
+        job.cancel()
         stopService()
     }
 
@@ -574,7 +596,8 @@ class PickupLocationFragment : Fragment(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
-    private fun dismissView(){
+    private fun dismissView() {
+        (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
         disableBackButton(rootView, false, activity!!)
         driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE

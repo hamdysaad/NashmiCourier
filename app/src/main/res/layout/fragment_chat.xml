@@ -9,6 +9,68 @@
     android:orientation="vertical">
 
     <android.support.constraint.ConstraintLayout
+        android:id="@+id/cl_header_chat"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/iv_bill_headr_chat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/transparent"
+            android:contentDescription="@null"
+            android:padding="15dp"
+            android:src="@drawable/ic_action_pill"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_store_name_header_chat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ستار باكس"
+            android:textColor="@color/outer_space"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toStartOf="@id/ib_back_haeder_chat"
+            app:layout_constraintStart_toEndOf="@id/iv_bill_headr_chat"
+            app:layout_constraintTop_toTopOf="@id/iv_bill_headr_chat" />
+
+        <TextView
+            android:id="@+id/tv_order_id_header_chat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nasmi #erwe3"
+            android:textColor="@color/manatee"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="@id/tv_store_name_header_chat"
+            app:layout_constraintStart_toStartOf="@id/tv_store_name_header_chat"
+            app:layout_constraintTop_toBottomOf="@id/tv_store_name_header_chat" />
+
+        <ImageButton
+            android:id="@+id/ib_back_haeder_chat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/transparent"
+            android:padding="15dp"
+            android:src="@drawable/ic_back"
+            app:layout_constraintBottom_toBottomOf="@id/iv_bill_headr_chat"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/iv_bill_headr_chat" />
+
+        <View
+            android:id="@+id/view_chat_header_seperator"
+            android:layout_width="0dp"
+            android:layout_height="0.5dp"
+            android:background="@color/grey_200"
+            android:visibility="visible"
+            app:layout_constraintStart_toEndOf="@id/iv_bill_headr_chat"
+            app:layout_constraintEnd_toStartOf="@id/ib_back_haeder_chat"
+            app:layout_constraintTop_toBottomOf="@id/iv_bill_headr_chat" />
+
+    </android.support.constraint.ConstraintLayout>
+
+    <android.support.constraint.ConstraintLayout
         android:id="@+id/info_constraintLayout_chat_screen"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -16,7 +78,7 @@
         android:padding="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/cl_header_chat">
 
         <ImageButton
             android:id="@+id/btn_call_driver_chat_screen"
@@ -35,12 +97,11 @@
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="90dp"
             android:elevation="12dp"
             app:cardCornerRadius="30dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/view_order_process_seperator">
+            app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:id="@+id/iv_search_driver_loading"
@@ -106,7 +167,6 @@
         android:id="@+id/recyclerChat"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_above="@id/line"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="8dp"
         android:scrollbarStyle="outsideOverlay"

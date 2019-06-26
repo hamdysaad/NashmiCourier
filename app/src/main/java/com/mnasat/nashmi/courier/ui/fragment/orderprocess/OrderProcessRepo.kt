@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
+import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -53,6 +55,16 @@ class OrderProcessRepo {
                 })
 
         return getOrderStatusResponse
+    }
+
+
+    suspend fun rateUser(rateUserModel: RateUserModel, responseListener: ResponseListener) {
+        val result = ApiManager().networkInterface.rateUser(rateUserModel).await()
+        when {
+            result.code() == 200 -> responseListener.onSuccess(result)
+            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+            else -> responseListener.onFailure(result)
+        }
     }
 
 

@@ -5,6 +5,7 @@ import android.app.Activity
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.support.design.widget.BottomSheetDialog
 import android.support.v4.app.Fragment
@@ -25,6 +26,7 @@ import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChatActionsDialog
+import com.mnasat.nashmi.courier.ui.dialogs.PutPriceDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.utilis.*
 
@@ -32,11 +34,17 @@ import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_chat.view.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
+import pl.tajchert.nammu.Nammu
 import java.io.File
 import java.util.*
 
 
-class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnClickListener {
+class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener{
+
+    fun onPutPriceInteraction() {
+        FROM_ISSUE_INVOICE = true
+        openPickupImageDialog(this, activity!!)
+    }
 
     override fun onChatActionsInteraction(type: Int) {
 
@@ -45,7 +53,13 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
                 openPickupImageDialog(this, activity!!)
             }
             ISSUING_INVOICE -> {
-                startActivity(Intent(context, CloseOrderActivity::class.java))
+                val issueInvoiceDialog = PutPriceDialog()
+                issueInvoiceDialog.showDialog(activity!!, object : PutPriceDialog.PutPriceListener {
+                    override fun onPutPriceInteraction() {
+
+                    }
+
+                })
             }
             SHARE_LOCATION -> {
                 val locationUtils = LocationUtils()
@@ -61,11 +75,11 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
             }
             CANCEL_ORDER -> {
                 val cancelOrderDialog = CancelOrderDialog()
-                cancelOrderDialog.showDialog(activity!!,object : CancelOrderDialog.CancelOrderListener{
+                cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
                     override fun cancelOrder(reasonId: Int) {
                         val cancelOrder = CancelOrderModel()
                         cancelOrder.orderId = user.order.id
-                        cancelOrder.cancellationReasonId = ""+reasonId
+                        cancelOrder.cancellationReasonId = "" + reasonId
                         model.sendCancelReason(cancelOrder)
                         restartApp(activity!!)
                     }
@@ -83,6 +97,8 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
     lateinit var dialog: BottomSheetDialog
     lateinit var msgHandler: MessageHandler
     lateinit var rootView: View
+    var FROM_ISSUE_INVOICE = false
+    var sendImageListener: SendImageToIssueInvoice? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -93,11 +109,13 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
             userData = user.user
         }
     }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
-
+        initImageChooser()
+        sendImageListener = activity!! as SendImageToIssueInvoice
         return rootView
     }
 
@@ -111,9 +129,10 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
         tvOwnerName.text = userData.fullName
         tvRate.text = userData.rate.toString()
         msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
-        btn_call_driver_chat_screen.setOnClickListener (this)
+        btn_call_driver_chat_screen.setOnClickListener(this)
         btnChatActions.setOnClickListener(this)
-        btn_send_message.setOnClickListener (this)
+        btn_send_message.setOnClickListener(this)
+        iv_bill_headr_chat.setOnClickListener(this)
 
         model.listenReceiveMessage()
         model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
@@ -125,18 +144,32 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
         })
     }
 
+
+    private fun initImageChooser() {
+        Nammu.init(activity)
+        askForWriteToExternalStoragePermission(activity!!)
+        EasyImage.configuration(activity!!)
+                .setImagesFolderName("Nashmi images")
+                .setCopyTakenPhotosToPublicGalleryAppFolder(true)
+                .setCopyPickedImagesToPublicGalleryAppFolder(true)
+                .setAllowMultiplePickInGallery(true)
+
+        EasyImage.openChooserWithGallery(activity, "Pick Image", 0)
+    }
+
+
     override fun onClick(v: View?) {
-        when(v) {
+        when (v) {
             btn_call_driver_chat_screen -> {
                 makeCall(this.activity!!, userData.phoneNumber)
             }
-            btnChatActions ->{
+            btnChatActions -> {
                 if (activity != null) {
                     val openChatActions = ChatActionsDialog()
-                    openChatActions.showDialog(activity!!, this,user.isDisableCancelOrder)
+                    openChatActions.showDialog(activity!!, this, user.isDisableCancelOrder)
                 }
             }
-            btn_send_message ->{
+            btn_send_message -> {
                 val messageRequest = MessageRequest()
                 messageRequest.orderId = user.order.id
                 messageRequest.type = MessageResponse.TEXT
@@ -144,8 +177,17 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
                 model.sendMessage(messageRequest)
                 et_write_message_chat_screen.setText("")
             }
+            iv_bill_headr_chat ->{
+                startActivity(Intent(context, CloseOrderActivity::class.java))
+            }
         }
     }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
         if (resultCode != Activity.RESULT_OK) {
@@ -163,11 +205,21 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
                     val imagePath = imageFiles[0].absoluteFile.toString()
                     val base64Image = encodeToBase64(imagePath)
 
-                    val req = MessageRequest()
-                    req.orderId = user.order.id
-                    req.imageBase64 = base64Image!!
-                    req.type = MessageResponse.IMAGE
-                    model.sendMessage(req)
+
+
+                    when {
+                        !FROM_ISSUE_INVOICE -> {
+                            val req = MessageRequest()
+                            req.orderId = user.order.id
+                            req.imageBase64 = base64Image!!
+                            req.type = MessageResponse.IMAGE
+                            model.sendMessage(req)
+                        }
+                        else -> if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                            sendImageListener?.imageBitmapData(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
+                            FROM_ISSUE_INVOICE = false
+                        }
+                    }
                 }
             })
         }
@@ -180,11 +232,19 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
                 return
             }
 
-            val req = MessageRequest()
-            req.orderId = user.order.id
-            req.imageBase64 = encodeBitmapToBase64(bitmap)!!
-            req.type = MessageResponse.IMAGE
-            model.sendMessage(req)
+            when {
+                !FROM_ISSUE_INVOICE -> {
+                    val req = MessageRequest()
+                    req.orderId = user.order.id
+                    req.imageBase64 = encodeBitmapToBase64(bitmap)!!
+                    req.type = MessageResponse.IMAGE
+                    model.sendMessage(req)
+                }
+                else -> {
+                    sendImageListener?.imageBitmapData(bitmap)
+                    FROM_ISSUE_INVOICE = false
+                }
+            }
         }
 
     }
@@ -199,6 +259,10 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener,View.OnCl
         super.onDestroyView()
         if (activity != null)
             hideKeyboardFromFragment(activity!!, rootView)
+    }
+
+    interface SendImageToIssueInvoice {
+        fun imageBitmapData(image: Bitmap)
     }
 
 }

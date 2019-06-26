@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 import android.Manifest
 import android.animation.ValueAnimator
+import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
@@ -45,18 +46,27 @@ import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.rate.RateInfo
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.model.rate.RatingDetailsDto
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
+import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
+import kotlinx.coroutines.*
+import kotlin.coroutines.CoroutineContext
 
 
-class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener {
-
+class OrderProcessFragment : Fragment(), OnMapReadyCallback,
+        Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
+, CoroutineScope {
+    override val coroutineContext: CoroutineContext
+        get() = Dispatchers.Main + job
     override fun changeStatus(id: Int) {
         if (id == 1) {
             Log.d(TAG, "step " + step)
@@ -68,9 +78,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             moveToNextStep(step)
             cancelOrderContainer.visibility = View.GONE
             userData?.isDisableCancelOrder = true
-            if (step == 4) {
-               finishOrder()
-            }
+            orderStatus.postValue(step)
+            /*if (step == 4) {
+                finishOrder()
+            }*/
         }
 
     }
@@ -79,6 +90,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         btnChangeStatus.isEnabled = false
         FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
         FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
+        FastSave.getInstance().deleteValue(CLIENT_DATA)
         val mainActivityIntent = Intent(activity, MainActivity::class.java)
         mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         activity!!.finish()
@@ -137,6 +149,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     }
 
     private val TAG = OrderProcessFragment::class.java.simpleName
+
+    private lateinit var job: Job
     private lateinit var map: GoogleMap
     private lateinit var model: OrderProcessViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
@@ -144,11 +158,12 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
     lateinit var easyWayLocation: EasyWayLocation
     private var lati: Double? = null
     private var longi: Double? = null
-    var jsonString: String? = null
+    var clientData: String? = null
     var orderId: String? = null
     var step = 1
     var status = 0
     private lateinit var orderState: GetDriverOrderStatesResponse
+    private var orderStatus = MutableLiveData<Int>()
 
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
@@ -180,10 +195,12 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         rootView = inflater.inflate(R.layout.fragment_order_process, null)
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
+        job = Job()
+
         ivMask = rootView.findViewById(R.id.ivMask)
         (activity as MainActivity).showOrHideToolbarButtonsButton(false)
 
-        jsonString = arguments?.getString(LOCATION)
+        clientData = arguments?.getString(LOCATION)
 
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
@@ -222,8 +239,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             if (it != null && it.response != null) {
                 response = it.response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
+
+
                 status = it.response.order.orderStatus
+
+                orderId = it.response.order.id
                 updateOrderStatusModel.orderId = it.response.order.id
+
                 FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
                 step = status - 2
 
@@ -235,13 +257,30 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
             }
         })
 
+
+        orderStatus.observe(this, Observer {
+            if (it != null && it == 4) {
+                RateDialog().showDialog(context!!, object : RateDialog.RateDialogListener {
+                    override fun onSendRate(rateInfo: RateInfo) {
+                        callRateUser(rateInfo)
+                    }
+                })
+            }
+        })
+
+        model.observerRateResponse.observe(this, Observer {
+            if (it !=null && it.response){
+                finishOrder()
+            }
+        })
+
         cancelOrderContainer.setOnClickListener {
             val cancelOrderDialog = CancelOrderDialog()
-            cancelOrderDialog.showDialog(activity!!,object : CancelOrderDialog.CancelOrderListener{
+            cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
                 override fun cancelOrder(reasonId: Int) {
                     val cancelOrder = CancelOrderModel()
                     cancelOrder.orderId = userData?.order?.id
-                    cancelOrder.cancellationReasonId = ""+reasonId
+                    cancelOrder.cancellationReasonId = "" + reasonId
                     model.sendCancelReason(cancelOrder)
                     restartApp(activity!!)
                 }
@@ -303,7 +342,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         })
 
         model.isOrderCanceled.observe(this, Observer {
-            if (it !=null){
+            if (it != null) {
                 finishOrder()
             }
         })
@@ -313,9 +352,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
 */
 
 
-        if (jsonString != null) {
-            response = Parser.getClientDataFromJson(jsonString!!)
-
+        if (clientData != null) {
+            launch(Dispatchers.IO) {
+                response = Parser.getClientDataFromJson(clientData!!)
+                FastSave.getInstance().saveObject(CLIENT_DATA, response)
+            }
         } else {
             /*  if (arguments?.getSerializable(DRIVER_STATE_OBEJCT) != null) {
                   response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
@@ -343,6 +384,18 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
         }
     }
 
+    private fun callRateUser(rateInfo: RateInfo){
+        val rateUserModel = RateUserModel()
+        val ratingDetail = RatingDetailsDto()
+        val ratingDetailsDto: ArrayList<RatingDetailsDto> = ArrayList()
+
+        ratingDetail.rateValue = rateInfo.rate
+        ratingDetail.comment = rateInfo.notes
+        ratingDetailsDto.add(ratingDetail)
+        rateUserModel.orderId = orderId
+        rateUserModel.ratingDetailsDto = ratingDetailsDto
+        model.rateUser(rateUserModel)
+    }
 
     private fun moveToNextStep(status: Int) {
 //        val statusIndex = status - 1
@@ -457,6 +510,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback, Listener, ChangeDri
                     }
 
                 })
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        job.cancel()
     }
 
     private fun drawPolyline(oldLocationLat: Double, oldLocationLong: Double, newLocationLat: Double, newLocationLong: Double) {

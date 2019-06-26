@@ -50,7 +50,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="15dp"
-            android:text="عزيز محمد"
+            tools:text="عزيز محمد"
             android:textColor="@color/paynegrey"
             android:textSize="15sp"
             app:layout_constraintEnd_toStartOf="@+id/civClientImage"
@@ -123,7 +123,7 @@
             android:id="@+id/tvTotalDistance"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="2.5Km"
+            tools:text="2.5Km"
             android:textColor="@color/ashgrey"
             app:layout_constraintBottom_toTopOf="@+id/guideline2"
             app:layout_constraintEnd_toEndOf="@+id/textView12" />
@@ -149,7 +149,7 @@
             android:id="@+id/tvTotalCost"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="35 ريال"
+            tools:text="35 ريال"
             android:textColor="@color/ashgrey"
             app:layout_constraintBottom_toTopOf="@+id/guideline2"
             app:layout_constraintEnd_toEndOf="@+id/textView13" />

@@ -17,7 +17,6 @@ public class Test extends AppCompatActivity {
         setContentView(R.layout.activity_test);
 
 
-
     }
 
 

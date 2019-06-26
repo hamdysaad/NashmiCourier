@@ -2,6 +2,8 @@
 package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
 
 import java.io.Serializable;
+import java.util.List;
+
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
@@ -14,6 +16,16 @@ public class Response implements Serializable
     @SerializedName("user")
     @Expose
     private User user;
+    @SerializedName("items")
+    @Expose
+    private List<Item> items = null;
+
+    @SerializedName("distance")
+    @Expose
+    private Double distance;
+    @SerializedName("price")
+    @Expose
+    private Double price;
 
     private boolean disableCancelOrder;
 
@@ -41,5 +53,29 @@ public class Response implements Serializable
 
     public void setDisableCancelOrder(boolean disableCancelOrder) {
         this.disableCancelOrder = disableCancelOrder;
+    }
+
+    public List<Item> getItems() {
+        return items;
+    }
+
+    public void setItems(List<Item> items) {
+        this.items = items;
+    }
+
+    public Double getDistance() {
+        return distance;
+    }
+
+    public void setDistance(Double distance) {
+        this.distance = distance;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
     }
 }

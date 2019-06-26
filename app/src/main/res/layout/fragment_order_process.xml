@@ -174,7 +174,7 @@
                 android:layout_width="50dp"
                 android:layout_height="50dp"
                 android:background="@drawable/phone_oval"
-                android:paddingBottom="5dp"
+                android:paddingBottom="7dp"
                 android:src="@drawable/ic_phone"
                 app:layout_constraintBottom_toBottomOf="@id/cardview_driver_image_process_order"
                 app:layout_constraintEnd_toStartOf="@id/ib_chat_driver_order_process"

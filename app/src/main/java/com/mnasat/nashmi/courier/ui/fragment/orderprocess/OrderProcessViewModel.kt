@@ -5,8 +5,11 @@ import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import android.util.Log
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.DRIVER_CANCEL_ORDER
@@ -15,16 +18,27 @@ import com.mnasat.nashmi.courier.socket.ORDERED_DISMISSED
 import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import retrofit2.Response
 
 
 class OrderProcessViewModel : ViewModel() {
+    val TAG = OrderProcessViewModel::class.java.simpleName
 
     var isOrderCanceled = MutableLiveData<Boolean>()
-    val TAG = OrderProcessViewModel::class.java.simpleName
     var MLDOrderStatusResponse = MutableLiveData<GetOrderStatusResponse>()
     var getOrderStatusResponse : GetOrderStatusResponse? = null
     var orderProcessRepo = OrderProcessRepo()
     val orderStatusResponse = MutableLiveData<JsonObject>()
+
+    private var myJob: Job? = null
+    var observerRateResponse = MutableLiveData<RateUserResponse>()
+    private var rateUserResponse: RateUserResponse? = null
+    var rateStatusCode = MutableLiveData<Int>()
+
 
     @SuppressLint("StaticFieldLeak")
     val mSocketService = SocketService.instance
@@ -66,5 +80,35 @@ class OrderProcessViewModel : ViewModel() {
 
     fun sendCancelReason(request: CancelOrderModel) {
         SocketService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
+    }
+
+
+    fun rateUser(rateUserModel: RateUserModel) {
+        myJob = CoroutineScope(Dispatchers.IO).launch {
+            orderProcessRepo?.rateUser(rateUserModel, object : ResponseListener {
+                override fun onSuccess(response: Response<*>) {
+                    rateUserResponse = response.body() as RateUserResponse
+                    observerRateResponse.postValue(rateUserResponse)
+                }
+
+                override fun onFailure(response: Response<*>) {
+                    if (response.body() !=null){
+                        rateUserResponse = response.body() as RateUserResponse
+                        observerRateResponse.postValue(rateUserResponse)
+
+                    }else{
+                        rateStatusCode.postValue(response.code())
+                        if (response.code() != 401){
+                            observerRateResponse.postValue(rateUserResponse)
+                        }
+                    }
+
+                }
+
+                override fun onFailure() {
+                    rateStatusCode.postValue(500)
+                }
+            })
+        }
     }
 }

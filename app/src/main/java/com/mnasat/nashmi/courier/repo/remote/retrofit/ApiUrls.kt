@@ -28,6 +28,7 @@ object ApiUrls {
     const val MY_ORDERS = "ordering/api/1/Orders"
     const val PROFILE = "identity/api/2.0/Account/profile"
     const val CANCELLATION_REASONS = "ordering/api/1.0/CancellationReason/CancelationReasons"
+    const val RATE = "rating/api/1/OrderRating/orderrate"
 
 
 }

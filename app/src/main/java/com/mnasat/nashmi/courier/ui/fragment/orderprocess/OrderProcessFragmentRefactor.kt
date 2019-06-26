@@ -48,6 +48,9 @@ import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.fragment_order_process.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
 
 class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDriverStatusCustomDialog.ChangeStatusListener
@@ -333,7 +336,12 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
 
 
         if (jsonString != null) {
-            response = Parser.getClientDataFromJson(jsonString!!)
+          /*  response = Parser.getClientDataFromJson(jsonString!!)*/
+
+            GlobalScope.launch(Dispatchers.Main) {
+                response = Parser.getClientDataFromJson(jsonString!!)
+                FastSave.getInstance().saveObject(CLIENT_DATA, response)
+            }
 
         } else {
             if (arguments?.getSerializable(DRIVER_STATE_OBEJCT) != null) {
