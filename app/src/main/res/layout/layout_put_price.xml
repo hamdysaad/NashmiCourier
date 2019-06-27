@@ -1,87 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
 <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@drawable/logout_background">
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
 
-    <TextView
-        android:id="@+id/textView25"
-        android:layout_width="wrap_content"
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="@string/set_a_price_for_the_order"
-        android:textSize="14sp"
-        android:textColor="@color/outer_space"
+        android:background="@drawable/logout_background"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toStartOf="parent">
 
-    <EditText
-        android:id="@+id/etPrice"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="30dp"
-        android:ems="10"
-        android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-        android:textColor="@color/outer_space"
-        android:inputType="textPersonName"
-        android:hint="@string/price"
-        android:background="@drawable/gray_border_bg"
-        android:padding="10dp"
-        android:gravity="start|center"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView25" />
+        <TextView
+            android:id="@+id/textView25"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/set_a_price_for_the_order"
+            android:textColor="@color/outer_space"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/etPrice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="30dp"
+            android:background="@drawable/gray_border_bg"
+            android:digits="0123456789"
+            android:ems="10"
+            android:gravity="start|center"
+            android:hint="@string/sar"
+            android:inputType="number"
+            android:padding="10dp"
+            android:textColor="@color/outer_space"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView25" />
 
 
-    <FrameLayout
-        android:id="@+id/uploadPhoto"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="22dp"
-        android:layout_marginEnd="30dp"
-        android:background="@drawable/ic_image_upload"
-        app:layout_constraintEnd_toEndOf="@+id/etPrice"
-        app:layout_constraintTop_toBottomOf="@+id/etPrice">
+        <FrameLayout
+            android:id="@+id/uploadPhoto"
+            android:layout_width="102.0dp"
+            android:layout_height="68.0dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="30dp"
+            android:background="@drawable/ic_image_upload"
+            app:layout_constraintEnd_toEndOf="@+id/etPrice"
+            app:layout_constraintTop_toBottomOf="@+id/etPrice">
 
+
+            <ImageView
+                android:id="@+id/ivImage"
+                android:layout_width="102.0dp"
+                android:layout_height="68.0dp"
+                android:scaleType="centerCrop" />
+
+
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/textView26"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="37dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:text="@string/you_can_upload_a_photo_of_the_invoice"
+            app:layout_constraintEnd_toStartOf="@+id/uploadPhoto"
+            app:layout_constraintStart_toStartOf="@+id/etPrice"
+            app:layout_constraintTop_toTopOf="@+id/uploadPhoto" />
+
+        <Button
+            android:id="@+id/btnSend"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="28dp"
+            android:background="@drawable/unactive_btn_rounded_bg"
+            android:text="@string/btnSend"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/etPrice"
+            app:layout_constraintStart_toStartOf="@+id/etPrice"
+            app:layout_constraintTop_toBottomOf="@+id/uploadPhoto" />
 
         <ImageView
-            android:id="@+id/ivImage"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            />
+            android:id="@+id/ivClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp"
+            android:padding="10dp"
+            app:layout_constraintBottom_toTopOf="@+id/etPrice"
+            app:layout_constraintStart_toStartOf="@+id/etPrice"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_close_bg_gray" />
+    </android.support.constraint.ConstraintLayout>
 
 
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/textView26"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="37dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:text="@string/you_can_upload_a_photo_of_the_invoice"
-        app:layout_constraintEnd_toStartOf="@+id/uploadPhoto"
-        app:layout_constraintStart_toStartOf="@+id/etPrice"
-        app:layout_constraintTop_toTopOf="@+id/uploadPhoto" />
-
-    <Button
-        android:id="@+id/btnSend"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
-        android:layout_marginBottom="25dp"
-        android:background="@drawable/unactive_btn_rounded_bg"
-        android:text="@string/send"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/etPrice"
-        app:layout_constraintStart_toStartOf="@+id/etPrice"
-        app:layout_constraintTop_toBottomOf="@+id/uploadPhoto" />
 </android.support.constraint.ConstraintLayout>

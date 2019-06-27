@@ -210,6 +210,8 @@
     <string name="price">Price</string>
     <string name="you_can_upload_a_photo_of_the_invoice">You can upload a photo of the invoice</string>
     <string name="order_details">تفاصيل الطلب</string>
+    <string name="thank_you_for_rating">تم التقييم بنجاح</string>
+    <string name="sar">ريال</string>
 
 
     <string-array name="arr_order_steps">

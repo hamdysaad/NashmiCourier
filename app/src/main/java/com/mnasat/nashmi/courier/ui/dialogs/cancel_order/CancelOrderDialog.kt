@@ -50,6 +50,7 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
     private lateinit var viewModel: CancellationReasonsViewModel
 
     fun showDialog(activity: FragmentActivity, listener: CancelOrderListener) {
+
         reasonsList = ArrayList()
         dialog = Dialog(activity)
         context = activity
@@ -72,6 +73,7 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
 
         viewModel.observedCancelReasonsResponse.observe(activity, Observer {
             if (it != null) {
+                reasonsList?.clear()
                 reasonsList?.addAll(it.response)
                 cancellationReasonsAdapter?.notifyDataSetChanged()
             }
@@ -95,11 +97,13 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
     override fun onClick(v: View?) {
         when (v) {
             btnCancel -> {
+
                 dialog?.dismiss()
             }
             btnProcceed -> {
                 if (reasonsList != null)
                     mListener?.cancelOrder(reasonsList!![reasonPosition].id)
+
                 dialog?.dismiss()
             }
             ivClose -> {

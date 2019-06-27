@@ -1,0 +1,161 @@
+package com.mnasat.nashmi.courier.ui.fragment.put_price
+
+import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.os.Bundle
+import android.support.v4.app.Fragment
+import android.support.v4.content.ContextCompat
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import com.appizona.yehiahd.fastsave.FastSave
+import com.jakewharton.rxbinding.widget.RxTextView
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
+import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import com.mnasat.nashmi.courier.utilis.encodeToBase64
+import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.layout_put_price.*
+import pl.aprilapps.easyphotopicker.DefaultCallback
+import pl.aprilapps.easyphotopicker.EasyImage
+import rx.android.schedulers.AndroidSchedulers
+import java.io.File
+
+private const val ARG_PARAM1 = "param1"
+private const val ARG_PARAM2 = "param2"
+
+class PutPriceFragment : Fragment(), View.OnClickListener {
+
+    private var param1: String? = null
+    private var param2: String? = null
+
+    internal var context: Context? = null
+    private lateinit var model: IssueInvoiceViewModel
+    var issueInvoiceModel = IssueInvoiceModel()
+    var base64Image: String? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        arguments?.let {
+            param1 = it.getString(ARG_PARAM1)
+            param2 = it.getString(ARG_PARAM2)
+        }
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
+                              savedInstanceState: Bundle?): View? {
+        return inflater.inflate(R.layout.layout_put_price, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        RxTextView.textChanges(etPrice).observeOn(AndroidSchedulers.mainThread()).subscribe {
+            if (etPrice.text.toString().isNotEmpty()){
+                btnSend.isEnabled = true
+                btnSend.background = ContextCompat.getDrawable(activity!!,R.drawable.active_btn_rounded_bg)
+            }else{
+                btnSend.isEnabled = false
+                btnSend.background = ContextCompat.getDrawable(activity!!,R.drawable.unactive_btn_rounded_bg)
+            }
+        }
+
+        btnSend.isEnabled = false
+        btnSend?.setOnClickListener(this)
+        uploadPhoto?.setOnClickListener(this)
+        ivClose?.setOnClickListener(this)
+    }
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        model = ViewModelProviders.of(this).get(IssueInvoiceViewModel::class.java)
+    }
+
+    override fun onClick(v: View?) {
+        when (v) {
+            btnSend -> {
+                sendIssueInvoice()
+                (activity as MainActivity).removeFragment(this)
+            }
+
+            uploadPhoto -> {
+                initImageChooser()
+            }
+            ivClose -> {
+                (activity as MainActivity).removeFragment(this)
+            }
+        }
+    }
+
+    private fun sendIssueInvoice() {
+        issueInvoiceModel.invoicePrice = etPrice.text.toString().toInt()
+        issueInvoiceModel.invoicePicture = base64Image
+        issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+        model.sendIssueInvoice(ISSUE_INVOICE, issueInvoiceModel)
+    }
+
+    fun imageBitmapData(image: Bitmap) {
+        ivImage?.setImageBitmap(image)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (isAdded) {
+            (activity as MainActivity).removeFragment(this)
+        }
+    }
+
+    private fun initImageChooser() {
+
+        EasyImage.configuration(activity!!)
+                .setImagesFolderName("Nashmi images")
+                .setCopyTakenPhotosToPublicGalleryAppFolder(true)
+                .setCopyPickedImagesToPublicGalleryAppFolder(true)
+                .setAllowMultiplePickInGallery(false)
+
+        EasyImage.openChooserWithGallery(this, "Pick Image", 0)
+    }
+
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        handleEasyImageResult(requestCode, resultCode, data)
+    }
+
+
+    private fun handleEasyImageResult(requestCode: Int, resultCode: Int, intent: Intent?) {
+        EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
+            override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
+                e!!.printStackTrace()
+            }
+
+            override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
+                val imagePath = imageFiles[0].absoluteFile.toString()
+                base64Image = encodeToBase64(imagePath)
+
+                if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+//                    imageBitmapData(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
+                    Picasso.with(context).load(imageFiles[0].absoluteFile).into(ivImage);
+                }
+
+            }
+        })
+    }
+
+    companion object {
+        @JvmStatic
+        fun newInstance(/*param1: String, param2: String*/) =
+                PutPriceFragment().apply {
+                    /* arguments = Bundle().apply {
+                         putString(ARG_PARAM1, param1)
+                         putString(ARG_PARAM2, param2)
+                     }*/
+                }
+    }
+}

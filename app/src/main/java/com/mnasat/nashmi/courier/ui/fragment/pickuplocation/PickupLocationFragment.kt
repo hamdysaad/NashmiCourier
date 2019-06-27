@@ -68,10 +68,10 @@ class PickupLocationFragment : Fragment()
 
 
     override val coroutineContext: CoroutineContext
-        get() = Dispatchers.Main + job
+        get() = Dispatchers.Main + job!!
 
     private val TAG = PickupLocationFragment::class.java.simpleName
-    private lateinit var job: Job
+    private var job: Job? =null
 
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
@@ -420,6 +420,7 @@ class PickupLocationFragment : Fragment()
         tvTotalCost.text = ""+response?.price
         tvTotalDistance.text = ""+response?.distance
         orderId = response?.order?.id
+        FastSave.getInstance().saveString(ORDER_ID,orderId)
         val clientProfilePic = response?.user?.profilePictureUrl
         if (clientProfilePic != null && clientProfilePic.isNotEmpty()) {
             Picasso
@@ -534,7 +535,7 @@ class PickupLocationFragment : Fragment()
 
     override fun onDestroy() {
         super.onDestroy()
-        job.cancel()
+        job?.cancel()
         stopService()
     }
 
@@ -549,7 +550,9 @@ class PickupLocationFragment : Fragment()
         model.isOnline.observe(this, Observer {
             if (it != null && it == true) {
                 toggleSwitch.isOn = true
-                launchService()
+                Handler().postDelayed({
+                    launchService()
+                },1500)
             }
         })
 

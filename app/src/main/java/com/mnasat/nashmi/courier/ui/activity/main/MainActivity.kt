@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.support.annotation.IdRes
 import android.support.constraint.ConstraintLayout
 import android.support.design.widget.NavigationView
+import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
 import android.support.v4.view.GravityCompat
 import android.support.v4.widget.DrawerLayout
@@ -24,6 +25,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
+import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
@@ -36,11 +38,15 @@ import java.util.ArrayList
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         HelpFragment.OnHelpFragmentInteract,
-        FaqFragment.OnFaqFragmentInteract {
+        FaqFragment.OnFaqFragmentInteract,
+        ChatFragment.OnChatFragmentInteract {
+
+    override fun onChatFragmentInteract() {
+        popUpFragment()
+    }
 
     override fun onFaqFragmentInteract() {
         popUpFragment()
-
     }
 
     override fun onHelpFragmentInteract() {
@@ -114,6 +120,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
             }
         }
+    }
+
+
+    fun addFragment(fragment: Fragment) {
+        normalFragContainer.visibility = View.VISIBLE
+        supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, fragment).addToBackStack("").commit()
+    }
+
+    fun removeFragment(fragment: Fragment) {
+        normalFragContainer.visibility = View.GONE
+        supportFragmentManager.beginTransaction().remove(fragment).addToBackStack("").commit()
     }
 
     private fun initSideMenuAnimation() {
@@ -226,19 +243,26 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
-            val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
-            navHost?.let { navFragment ->
-                if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
-                    navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
-                        try {
-                            this.finishAffinity()
-                        } catch (e: IllegalStateException) {
-                            e.printStackTrace()
+            val count = supportFragmentManager.backStackEntryCount
+            if (count == 0) {
+                super.onBackPressed()
+                //additional code
+                val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
+                navHost?.let { navFragment ->
+                    if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
+                        navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
+                            try {
+                                this.finishAffinity()
+                            } catch (e: IllegalStateException) {
+                                e.printStackTrace()
+                            }
                         }
+                    } else {
+                        super.onBackPressed()
                     }
-                }else {
-                    super.onBackPressed()
                 }
+            }else{
+                supportFragmentManager.popBackStack()
             }
         }
     }
@@ -261,7 +285,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
-    fun initializeMapBox() {
+    private fun initializeMapBox() {
         var mapBoxIntent = Intent(this@MainActivity, MapBoxActivity::class.java)
     }
 

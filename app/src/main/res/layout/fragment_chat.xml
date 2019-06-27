@@ -12,6 +12,11 @@
         android:id="@+id/cl_header_chat"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="9dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageButton
@@ -22,8 +27,12 @@
             android:contentDescription="@null"
             android:padding="15dp"
             android:src="@drawable/ic_action_pill"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintBottom_toBottomOf="@id/iv_bill_headr_chat"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/iv_bill_headr_chat"
+
+
+            />
 
         <TextView
             android:id="@+id/tv_store_name_header_chat"
@@ -34,7 +43,7 @@
             android:textSize="18sp"
             app:layout_constraintEnd_toStartOf="@id/ib_back_haeder_chat"
             app:layout_constraintStart_toEndOf="@id/iv_bill_headr_chat"
-            app:layout_constraintTop_toTopOf="@id/iv_bill_headr_chat" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/tv_order_id_header_chat"
@@ -54,9 +63,8 @@
             android:background="@color/transparent"
             android:padding="15dp"
             android:src="@drawable/ic_back"
-            app:layout_constraintBottom_toBottomOf="@id/iv_bill_headr_chat"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/iv_bill_headr_chat" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <View
             android:id="@+id/view_chat_header_seperator"
@@ -64,8 +72,8 @@
             android:layout_height="0.5dp"
             android:background="@color/grey_200"
             android:visibility="visible"
-            app:layout_constraintStart_toEndOf="@id/iv_bill_headr_chat"
             app:layout_constraintEnd_toStartOf="@id/ib_back_haeder_chat"
+            app:layout_constraintStart_toEndOf="@id/iv_bill_headr_chat"
             app:layout_constraintTop_toBottomOf="@id/iv_bill_headr_chat" />
 
     </android.support.constraint.ConstraintLayout>

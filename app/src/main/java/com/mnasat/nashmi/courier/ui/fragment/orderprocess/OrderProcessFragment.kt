@@ -64,9 +64,10 @@ import kotlin.coroutines.CoroutineContext
 
 class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
-, CoroutineScope {
+        , CoroutineScope {
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job
+
     override fun changeStatus(id: Int) {
         if (id == 1) {
             Log.d(TAG, "step " + step)
@@ -90,6 +91,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         btnChangeStatus.isEnabled = false
         FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
         FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
+        FastSave.getInstance().deleteValue(ORDER_ID)
         FastSave.getInstance().deleteValue(CLIENT_DATA)
         val mainActivityIntent = Intent(activity, MainActivity::class.java)
         mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -103,15 +105,16 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
     override fun locationOn() {
 
-        if (hasLocationPermissions(activity!!)) {
-            ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
-        } else {
-            easyWayLocation.beginUpdates()
-            oldLocationLat = easyWayLocation.latitude
-            oldLocationLong = easyWayLocation.longitude
+        if (isAdded) {
+            if (hasLocationPermissions(activity!!)) {
+                ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
+            } else {
+                easyWayLocation.beginUpdates()
+                oldLocationLat = easyWayLocation.latitude
+                oldLocationLong = easyWayLocation.longitude
 
+            }
         }
-
     }
 
     override fun onPositionChanged() {
@@ -244,6 +247,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 status = it.response.order.orderStatus
 
                 orderId = it.response.order.id
+                if (orderId == null){
+                    orderId = FastSave.getInstance().getString(ORDER_ID,"")
+                }
                 updateOrderStatusModel.orderId = it.response.order.id
 
                 FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
@@ -268,18 +274,21 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             }
         })
 
-        model.observerRateResponse.observe(this, Observer {
-            if (it !=null && it.response){
+       /* model.observerRateResponse.observe(this, Observer {
+            if (it != null && it.response) {
                 finishOrder()
             }
-        })
+        })*/
 
-        cancelOrderContainer.setOnClickListener {
+        btn_cancel_order_order_process.setOnClickListener {
             val cancelOrderDialog = CancelOrderDialog()
             cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
                 override fun cancelOrder(reasonId: Int) {
                     val cancelOrder = CancelOrderModel()
-                    cancelOrder.orderId = userData?.order?.id
+                    if (orderId != null)
+                        cancelOrder.orderId = orderId
+                    else
+                        cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                     cancelOrder.cancellationReasonId = "" + reasonId
                     model.sendCancelReason(cancelOrder)
                     restartApp(activity!!)
@@ -303,10 +312,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         model.listenOrderStatus()
         model.listenToOrderCanceled()
 
-        /*  if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
-              orderState = FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java)
-              moveToNextStep(orderState.response.order.orderStatus)
-          }*/
+
 
 /*
         model.orderStatusResponse.observe(this, Observer {
@@ -341,21 +347,36 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
         })
 
+        model.rateStatusCode.observe(this, Observer {
+            if (it ==null)
+                return@Observer
+
+            showSuccessToast(activity!!,getString(R.string.thank_you_for_rating))
+            RateDialog().dismissRateDialog()
+            when (it) {
+                SUCCESS -> finishOrder()
+                else -> finishOrder()
+            }
+        })
+
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
                 finishOrder()
             }
         })
 
-/*
         step_view_order_process.go(1, true)
-*/
+        btnChangeStatus.text = context!!.resources.getStringArray(R.array.arr_order_steps)[0].toString()
+
 
 
         if (clientData != null) {
             launch(Dispatchers.IO) {
                 response = Parser.getClientDataFromJson(clientData!!)
                 FastSave.getInstance().saveObject(CLIENT_DATA, response)
+                userData = response
+                args = Bundle()
+                args?.putSerializable(ARG_COURIER, userData)
             }
         } else {
             /*  if (arguments?.getSerializable(DRIVER_STATE_OBEJCT) != null) {
@@ -365,10 +386,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                           , true)
               }*/
         }
-
-        userData = response
-        args = Bundle()
-        args?.putSerializable(ARG_COURIER, userData)
 
         setUiData()
 
@@ -384,7 +401,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         }
     }
 
-    private fun callRateUser(rateInfo: RateInfo){
+    private fun callRateUser(rateInfo: RateInfo) {
         val rateUserModel = RateUserModel()
         val ratingDetail = RatingDetailsDto()
         val ratingDetailsDto: ArrayList<RatingDetailsDto> = ArrayList()
@@ -434,7 +451,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
          }, 3000)*/
     }
 
-    fun setUiData() {
+   private fun setUiData() {
         if (response.order != null) {
             updateOrderStatusModel.orderId = response.order.id
             clientName = response.user.fullName

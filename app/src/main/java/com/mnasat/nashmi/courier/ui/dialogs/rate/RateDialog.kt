@@ -19,6 +19,10 @@ import kotlinx.android.synthetic.main.dialog_rate.*
 
 class RateDialog {
 
+    interface RateDialogListener {
+        fun onSendRate(rateInfo: RateInfo)
+    }
+
     lateinit var dialog: Dialog
     lateinit var rateInfo: RateInfo
     private lateinit var btnSend: Button
@@ -62,11 +66,12 @@ class RateDialog {
         window?.setWindowAnimations(R.style.DialogAnimation)
         dialog.show()
 
+    }
 
+    fun dismissRateDialog(){
+        dialog.dismiss()
     }
 
 
-    interface RateDialogListener {
-        fun onSendRate(rateInfo: RateInfo)
-    }
+
 }

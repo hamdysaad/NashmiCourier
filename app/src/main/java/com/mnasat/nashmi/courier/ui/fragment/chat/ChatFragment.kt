@@ -3,9 +3,9 @@ package com.mnasat.nashmi.courier.ui.fragment.chat
 
 import android.app.Activity
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.support.design.widget.BottomSheetDialog
 import android.support.v4.app.Fragment
@@ -26,12 +26,10 @@ import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChatActionsDialog
-import com.mnasat.nashmi.courier.ui.dialogs.PutPriceDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
+import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
-
 import kotlinx.android.synthetic.main.fragment_chat.*
-import kotlinx.android.synthetic.main.fragment_chat.view.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
@@ -39,11 +37,10 @@ import java.io.File
 import java.util.*
 
 
-class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener{
+class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener {
 
-    fun onPutPriceInteraction() {
-        FROM_ISSUE_INVOICE = true
-        openPickupImageDialog(this, activity!!)
+    interface OnChatFragmentInteract {
+        fun onChatFragmentInteract()
     }
 
     override fun onChatActionsInteraction(type: Int) {
@@ -53,13 +50,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                 openPickupImageDialog(this, activity!!)
             }
             ISSUING_INVOICE -> {
-                val issueInvoiceDialog = PutPriceDialog()
-                issueInvoiceDialog.showDialog(activity!!, object : PutPriceDialog.PutPriceListener {
-                    override fun onPutPriceInteraction() {
-
-                    }
-
-                })
+                (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
             }
             SHARE_LOCATION -> {
                 val locationUtils = LocationUtils()
@@ -99,6 +90,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
     lateinit var rootView: View
     var FROM_ISSUE_INVOICE = false
     var sendImageListener: SendImageToIssueInvoice? = null
+    private var mListener: OnChatFragmentInteract? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -114,8 +106,6 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
-        initImageChooser()
-        sendImageListener = activity!! as SendImageToIssueInvoice
         return rootView
     }
 
@@ -133,6 +123,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         btnChatActions.setOnClickListener(this)
         btn_send_message.setOnClickListener(this)
         iv_bill_headr_chat.setOnClickListener(this)
+        ib_back_haeder_chat.setOnClickListener(this)
 
         model.listenReceiveMessage()
         model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
@@ -142,19 +133,6 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
 
             recyclerChat.smoothScrollToPosition(recyclerChat.adapter!!.itemCount - 1)
         })
-    }
-
-
-    private fun initImageChooser() {
-        Nammu.init(activity)
-        askForWriteToExternalStoragePermission(activity!!)
-        EasyImage.configuration(activity!!)
-                .setImagesFolderName("Nashmi images")
-                .setCopyTakenPhotosToPublicGalleryAppFolder(true)
-                .setCopyPickedImagesToPublicGalleryAppFolder(true)
-                .setAllowMultiplePickInGallery(true)
-
-        EasyImage.openChooserWithGallery(activity, "Pick Image", 0)
     }
 
 
@@ -177,9 +155,21 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                 model.sendMessage(messageRequest)
                 et_write_message_chat_screen.setText("")
             }
-            iv_bill_headr_chat ->{
+            iv_bill_headr_chat -> {
                 startActivity(Intent(context, CloseOrderActivity::class.java))
             }
+            ib_back_haeder_chat ->{
+                mListener?.onChatFragmentInteract()
+            }
+        }
+    }
+
+    override fun onAttach(activity: Context?) {
+        super.onAttach(activity)
+        try {
+            mListener = activity as OnChatFragmentInteract?
+        } catch (e: ClassCastException) {
+            throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
         }
     }
 
@@ -205,21 +195,11 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                     val imagePath = imageFiles[0].absoluteFile.toString()
                     val base64Image = encodeToBase64(imagePath)
 
-
-
-                    when {
-                        !FROM_ISSUE_INVOICE -> {
-                            val req = MessageRequest()
-                            req.orderId = user.order.id
-                            req.imageBase64 = base64Image!!
-                            req.type = MessageResponse.IMAGE
-                            model.sendMessage(req)
-                        }
-                        else -> if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
-                            sendImageListener?.imageBitmapData(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
-                            FROM_ISSUE_INVOICE = false
-                        }
-                    }
+                    val req = MessageRequest()
+                    req.orderId = user.order.id
+                    req.imageBase64 = base64Image!!
+                    req.type = MessageResponse.IMAGE
+                    model.sendMessage(req)
                 }
             })
         }
@@ -246,19 +226,26 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                 }
             }
         }
-
     }
+
 
     override fun onResume() {
         super.onResume()
-        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+        (activity as MainActivity).showOrHideToolbar(false)
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }
 
+    override fun onStop() {
+        super.onStop()
+        (activity as MainActivity).showOrHideToolbar(true)
+//        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        if (activity != null)
+        if (activity != null) {
             hideKeyboardFromFragment(activity!!, rootView)
+        }
     }
 
     interface SendImageToIssueInvoice {

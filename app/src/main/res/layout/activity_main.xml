@@ -45,6 +45,15 @@
                     android:layout_height="match_parent"
                     app:defaultNavHost="true"
                     app:navGraph="@navigation/nav_graph" />
+
+                <FrameLayout
+                    android:id="@+id/normalFragContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/transparent_black_">
+
+                </FrameLayout>
             </FrameLayout>
         </LinearLayout>
 

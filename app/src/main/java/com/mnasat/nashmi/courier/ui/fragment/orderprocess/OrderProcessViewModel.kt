@@ -89,6 +89,8 @@ class OrderProcessViewModel : ViewModel() {
                 override fun onSuccess(response: Response<*>) {
                     rateUserResponse = response.body() as RateUserResponse
                     observerRateResponse.postValue(rateUserResponse)
+                    rateStatusCode.postValue(200)
+
                 }
 
                 override fun onFailure(response: Response<*>) {
@@ -102,7 +104,7 @@ class OrderProcessViewModel : ViewModel() {
                             observerRateResponse.postValue(rateUserResponse)
                         }
                     }
-
+                    rateStatusCode.postValue(response.code())
                 }
 
                 override fun onFailure() {
