@@ -28,6 +28,7 @@ import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplain
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment
+import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
@@ -39,10 +40,25 @@ import java.util.ArrayList
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         HelpFragment.OnHelpFragmentInteract,
         FaqFragment.OnFaqFragmentInteract,
-        ChatFragment.OnChatFragmentInteract {
+        ChatFragment.OnChatFragmentInteract,
+        OrderProcessFragment.OnOrderProcessFragmentInteract {
 
-    override fun onChatFragmentInteract() {
-        popUpFragment()
+    override fun onOrderProcessFragmentInteract() {
+        /*  popUpFragment()
+          isOrderFinished = true*/
+    }
+
+    override fun onChatFragmentInteract(type: Int) {
+        when (type) {
+            BACK -> {
+                popUpFragment()
+            }
+            MAKE_COMPLAINT -> {
+                startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
+                        .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
+            }
+        }
+
     }
 
     override fun onFaqFragmentInteract() {
@@ -56,6 +72,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     companion object {
         var isUpdateLocationOn = false
         var isFcmSent = false
+        var isOrderFinished = false
     }
 
     lateinit var navOptions: NavOptions
@@ -261,7 +278,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         super.onBackPressed()
                     }
                 }
-            }else{
+            } else {
                 supportFragmentManager.popBackStack()
             }
         }

@@ -32,7 +32,8 @@ class SocketService : Service(), HubConnectionListener {
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
-        val SERVER_URL = "http://dev.nashmi.co/socket"
+//        val SERVER_URL = "http://dev.nashmi.co/socket"
+        val SERVER_URL = "http://stage.nashmi.co/socket"
 //        val SERVER_URL = "http://192.168.43.96/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
@@ -56,12 +57,10 @@ class SocketService : Service(), HubConnectionListener {
         this.event = event
         this.parameters = parameters
         try {
-
             connection?.invoke(this.event, this.parameters)
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
-
         }
     }
 

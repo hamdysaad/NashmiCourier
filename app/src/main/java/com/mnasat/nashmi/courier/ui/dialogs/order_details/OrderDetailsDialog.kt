@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.dialogs
+package com.mnasat.nashmi.courier.ui.dialogs.order_details
 
 import android.app.Dialog
 import android.content.Context
@@ -14,6 +14,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import kotlin.collections.ArrayList
 
@@ -38,7 +39,7 @@ class OrderDetailsDialog : View.OnClickListener, OrderDetailsAdapter.OnItemClick
     private var reasonsList: ArrayList<Response>? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
 
-    fun showDialog(activity: FragmentActivity, listener: OrderDetailsListener) {
+    fun showDialog(activity: FragmentActivity,items : ArrayList<Item>, listener: OrderDetailsListener) {
         reasonsList = ArrayList()
         dialog = Dialog(activity)
         context = activity
@@ -51,7 +52,7 @@ class OrderDetailsDialog : View.OnClickListener, OrderDetailsAdapter.OnItemClick
         ivClose = dialog?.findViewById(R.id.ivClose)
 
         rvDetails?.layoutManager = LinearLayoutManager(context)
-        orderDetailsAdapter = OrderDetailsAdapter(reasonsList!!, context!!, this)
+        orderDetailsAdapter = OrderDetailsAdapter(items, context!!, this)
         rvDetails?.adapter = orderDetailsAdapter
 
 

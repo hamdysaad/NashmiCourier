@@ -212,6 +212,8 @@
     <string name="order_details">تفاصيل الطلب</string>
     <string name="thank_you_for_rating">تم التقييم بنجاح</string>
     <string name="sar">ريال</string>
+    <string name="mapbox_">MapBox</string>
+    <string name="google_map">Google map</string>
 
 
     <string-array name="arr_order_steps">

@@ -11,6 +11,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.location.Location
+import android.net.Uri
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.util.Log
@@ -53,6 +54,7 @@ import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusMode
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
@@ -65,6 +67,12 @@ import kotlin.coroutines.CoroutineContext
 class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
         , CoroutineScope {
+
+
+    interface OnOrderProcessFragmentInteract {
+        fun onOrderProcessFragmentInteract()
+    }
+
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job
 
@@ -97,6 +105,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         activity!!.finish()
         startActivity(mainActivityIntent)
+//        mListener?.onOrderProcessFragmentInteract()
     }
 
     override fun locationCancelled() {
@@ -168,6 +177,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     private lateinit var orderState: GetDriverOrderStatesResponse
     private var orderStatus = MutableLiveData<Int>()
 
+    private var mListener: OnOrderProcessFragmentInteract? = null
+
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
     var newLocationLat: Double? = null
@@ -236,6 +247,47 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
         }
 
+        tvMapbox.setOnClickListener {
+            when {
+                step < 2 ->
+
+                startActivity(Intent(activity, MapBoxActivity::class.java)
+                        .putExtra(CURRENT_LAT, oldLocationLat)
+                        .putExtra(CURRENT_LNG, oldLocationLong)
+                        .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
+                        .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                )
+                else ->
+                    startActivity(Intent(activity, MapBoxActivity::class.java)
+                            .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
+                            .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                            .putExtra(DROPOFF_LAT, response?.order.dropOffLocation.latitude)
+                            .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
+                    )
+            }
+
+        }
+
+        tvGoogleMap.setOnClickListener {
+            when {
+                step < 2 -> {
+
+                    loadNavigationView("" + oldLocationLat,
+                            "" +oldLocationLong,
+                            "" + response?.order.pickupLocation.latitude,
+                            "" + response?.order.pickupLocation.longitude
+                    )
+                }
+                else ->{
+                    loadNavigationView("" + response?.order.pickupLocation.latitude,
+                            "" + response?.order.pickupLocation.longitude,
+                            "" + response?.order.dropOffLocation.latitude,
+                            "" + response?.order.dropOffLocation.longitude
+                    )
+                }
+            }
+        }
+
 
         mainActivityViewModel.getDriverState()
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
@@ -247,8 +299,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 status = it.response.order.orderStatus
 
                 orderId = it.response.order.id
-                if (orderId == null){
-                    orderId = FastSave.getInstance().getString(ORDER_ID,"")
+                if (orderId == null) {
+                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
                 updateOrderStatusModel.orderId = it.response.order.id
 
@@ -274,11 +326,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             }
         })
 
-       /* model.observerRateResponse.observe(this, Observer {
-            if (it != null && it.response) {
-                finishOrder()
-            }
-        })*/
+        /* model.observerRateResponse.observe(this, Observer {
+             if (it != null && it.response) {
+                 finishOrder()
+             }
+         })*/
 
         btn_cancel_order_order_process.setOnClickListener {
             val cancelOrderDialog = CancelOrderDialog()
@@ -291,7 +343,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                         cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                     cancelOrder.cancellationReasonId = "" + reasonId
                     model.sendCancelReason(cancelOrder)
-                    restartApp(activity!!)
+//                    restartApp(activity!!)
+                    mListener?.onOrderProcessFragmentInteract()
                 }
             })
         }
@@ -311,7 +364,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         }
         model.listenOrderStatus()
         model.listenToOrderCanceled()
-
 
 
 /*
@@ -348,10 +400,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         })
 
         model.rateStatusCode.observe(this, Observer {
-            if (it ==null)
+            if (it == null)
                 return@Observer
 
-            showSuccessToast(activity!!,getString(R.string.thank_you_for_rating))
+            showSuccessToast(activity!!, getString(R.string.thank_you_for_rating))
             RateDialog().dismissRateDialog()
             when (it) {
                 SUCCESS -> finishOrder()
@@ -365,7 +417,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             }
         })
 
-        step_view_order_process.go(1, true)
+//        step_view_order_process.go(1, true)
+        step_view_order_process.go(step, true)
         btnChangeStatus.text = context!!.resources.getStringArray(R.array.arr_order_steps)[0].toString()
 
 
@@ -398,6 +451,26 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         ib_call_driver_order_process.setOnClickListener {
             if (clientPhoneNumber != null)
                 makeCall(this.activity!!, "" + clientPhoneNumber)
+        }
+    }
+
+    fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String) {
+        val uri = """http://maps.google.com/maps?saddr=$sourceLat,$sourceLng&daddr=$destinationLat,$destinationLng"""
+        val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
+        mapIntent.setPackage("com.google.android.apps.maps")
+        if (mapIntent.resolveActivity(activity!!.packageManager) != null) {
+            mapIntent.setClassName("com.google.android.apps.maps", "com.google.android.maps.MapsActivity")
+            startActivity(mapIntent)
+        }
+    }
+
+
+    override fun onAttach(activity: Context?) {
+        super.onAttach(activity)
+        try {
+            mListener = activity as OnOrderProcessFragmentInteract?
+        } catch (e: ClassCastException) {
+            throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
         }
     }
 
@@ -451,7 +524,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
          }, 3000)*/
     }
 
-   private fun setUiData() {
+    private fun setUiData() {
         if (response.order != null) {
             updateOrderStatusModel.orderId = response.order.id
             clientName = response.user.fullName

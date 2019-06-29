@@ -64,14 +64,14 @@ class PickupLocationFragment : Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , FetchAddressResultReceiver.Receiver
-, CoroutineScope {
+        , CoroutineScope {
 
 
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
     private val TAG = PickupLocationFragment::class.java.simpleName
-    private var job: Job? =null
+    private var job: Job? = null
 
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
@@ -145,6 +145,7 @@ class PickupLocationFragment : Fragment()
         return rootView
     }
 
+
     @SuppressLint("LogNotTimber")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -216,6 +217,7 @@ class PickupLocationFragment : Fragment()
             val args = Bundle()
             args.putString(LOCATION, clientData)
             Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+            dismissView()
         }
 
         btnReject.setOnClickListener {
@@ -264,25 +266,26 @@ class PickupLocationFragment : Fragment()
 
     private fun slideDownAnimation(view: View) {
         view.animate()
-                .translationY(driver_new_order_footer.height.toFloat())
+                .translationY(view.height.toFloat())
                 /*.alpha(0.0f)*/
                 .setListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
                         super.onAnimationEnd(animation)
-                        view.visibility = View.GONE
-
+                        if (view != null)
+                            view.visibility = View.GONE
                     }
                 })
     }
 
     private fun slideUpAnimation(view: View) {
-        header.animate()
-                .translationY(0 - header.height.toFloat())
+        view.animate()
+                .translationY(0 - view.height.toFloat())
                 /*.alpha(0.0f)*/
                 .setListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
                         super.onAnimationEnd(animation)
-                        header.visibility = View.GONE
+                        if (view != null)
+                            view.visibility = View.GONE
                     }
                 })
     }
@@ -307,7 +310,7 @@ class PickupLocationFragment : Fragment()
             }
 
             observeOrderDetails.observe(this, Observer {
-                if (it!=null){
+                if (it != null) {
                     setUIData()
                 }
             })
@@ -417,10 +420,10 @@ class PickupLocationFragment : Fragment()
     private fun setUIData() {
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
-        tvTotalCost.text = ""+response?.price
-        tvTotalDistance.text = ""+response?.distance
+        tvTotalCost.text = "" + response?.price
+        tvTotalDistance.text = "" + response?.distance
         orderId = response?.order?.id
-        FastSave.getInstance().saveString(ORDER_ID,orderId)
+        FastSave.getInstance().saveString(ORDER_ID, orderId)
         val clientProfilePic = response?.user?.profilePictureUrl
         if (clientProfilePic != null && clientProfilePic.isNotEmpty()) {
             Picasso
@@ -531,6 +534,7 @@ class PickupLocationFragment : Fragment()
     override fun onStop() {
         super.onStop()
         fusedLocationClient.removeLocationUpdates(locationCallback)
+
     }
 
     override fun onDestroy() {
@@ -545,14 +549,18 @@ class PickupLocationFragment : Fragment()
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
         (activity as MainActivity).showOrHideNotificationButton(true)
-
+       /* if (MainActivity.isOrderFinished)
+            if (header != null && driver_new_order_footer != null && header.visibility == View.VISIBLE && driver_new_order_footer.visibility == View.VISIBLE) {
+                header.visibility = View.GONE
+                driver_new_order_footer.visibility = View.GONE
+            }*/
 
         model.isOnline.observe(this, Observer {
             if (it != null && it == true) {
                 toggleSwitch.isOn = true
                 Handler().postDelayed({
                     launchService()
-                },1500)
+                }, 1500)
             }
         })
 

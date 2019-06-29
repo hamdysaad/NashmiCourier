@@ -64,6 +64,12 @@ const val USER_COUNTRY_CODE = "phone_country_code"
  var NATIONAL_ID_IMAGE = "user_phone_number"
 const val REFRESH_TOKEN = "refresh_token"
 const val LANGUAGE_CHANGED = "language_changed"
+const val PICKUP_LAT = "pickup_lat"
+const val PICKUP_LNG = "pickup_lng"
+const val DROPOFF_LAT = "dropoff_lat"
+const val DROPOFF_LNG = "dropoff_lng"
+const val CURRENT_LAT = "current_lat"
+const val CURRENT_LNG = "current_lng"
 
 
 var APP_LANGUAGE: String = "app_lang"
@@ -73,6 +79,8 @@ var ORDER_ID: String = "order_id"
 var INTERCOM_ORDER_ID: String = "OrderId"
 var INTERCOM_USER_TYPE: String = "UserType"
 var LOCATION: String = "location"
+var MAKE_COMPLAINT_BUNDLE: String = "make_complaint_bundle"
+var FROM_CHAT_ACTIONS: String = "from_chat_actions"
 
 
 var HTTP_401: String = "HTTP 401 Unauthorized"
@@ -91,6 +99,9 @@ const val SELECT_IMAGE= 600
 const val ISSUING_INVOICE = 620
 const val SHARE_LOCATION = 630
 const val CANCEL_ORDER = 640
+const val MAKE_COMPLAINT = 650
+const val BACK = 660
+const val CURRENT_ORDER_DETAILS = 670
 
 
 

@@ -17,9 +17,7 @@ import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.encodeToBase64
+import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.layout_put_price.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
@@ -56,20 +54,23 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        RxTextView.textChanges(etPrice).observeOn(AndroidSchedulers.mainThread()).subscribe {
-            if (etPrice.text.toString().isNotEmpty()){
-                btnSend.isEnabled = true
-                btnSend.background = ContextCompat.getDrawable(activity!!,R.drawable.active_btn_rounded_bg)
-            }else{
-                btnSend.isEnabled = false
-                btnSend.background = ContextCompat.getDrawable(activity!!,R.drawable.unactive_btn_rounded_bg)
+        if (isAdded) {
+            keyboardAdjustResize(activity!!)
+            RxTextView.textChanges(etPrice).observeOn(AndroidSchedulers.mainThread()).subscribe {
+                if (etPrice.text.toString().isNotEmpty()) {
+                    btnSend.isEnabled = true
+                    btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
+                } else {
+                    btnSend.isEnabled = false
+                    btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.unactive_btn_rounded_bg)
+                }
             }
-        }
 
-        btnSend.isEnabled = false
-        btnSend?.setOnClickListener(this)
-        uploadPhoto?.setOnClickListener(this)
-        ivClose?.setOnClickListener(this)
+            btnSend.isEnabled = false
+            btnSend?.setOnClickListener(this)
+            uploadPhoto?.setOnClickListener(this)
+            ivClose?.setOnClickListener(this)
+        }
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -102,6 +103,11 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     fun imageBitmapData(image: Bitmap) {
         ivImage?.setImageBitmap(image)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        keyboardAdjustNothing(activity!!)
     }
 
     override fun onDestroy() {

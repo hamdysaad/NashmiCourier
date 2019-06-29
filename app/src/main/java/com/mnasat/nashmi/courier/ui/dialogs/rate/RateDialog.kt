@@ -23,7 +23,7 @@ class RateDialog {
         fun onSendRate(rateInfo: RateInfo)
     }
 
-    lateinit var dialog: Dialog
+    var dialog: Dialog? = null
     lateinit var rateInfo: RateInfo
     private lateinit var btnSend: Button
     private lateinit var mListener: RateDialogListener
@@ -32,31 +32,31 @@ class RateDialog {
     fun showDialog(context: Context, listener: RateDialogListener) {
 
         dialog = Dialog(context)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(false)
-        dialog.setContentView(R.layout.dialog_rate)
+        dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog?.setCancelable(false)
+        dialog?.setContentView(R.layout.dialog_rate)
 
         rateInfo = RateInfo()
 
         mListener = listener
-        btnSend = dialog.findViewById(R.id.btn_send_rate)
+        btnSend = dialog!!.findViewById(R.id.btn_send_rate)
         btnSend.setOnClickListener {
-            rateInfo.notes = dialog.et_notes_rate.text.toString()
-            rateInfo.rate = dialog.rateBar_rate.rating
+            rateInfo.notes = dialog!!.et_notes_rate.text.toString()
+            rateInfo.rate = dialog!!.rateBar_rate.rating
             mListener.onSendRate(rateInfo)
-            dialog.dismiss()
+            dialog?.dismiss()
         }
 
-        dialog.rateBar_rate.setOnRatingBarChangeListener { ratingBar, rating, fromUser ->
-            dialog.btn_send_rate.isEnabled = rating > 0f
+        dialog!!.rateBar_rate.setOnRatingBarChangeListener { ratingBar, rating, fromUser ->
+            dialog!!.btn_send_rate.isEnabled = rating > 0f
         }
 
         val orderState = FastSave.getInstance().getObject(CLIENT_DATA, Response::class.java)
-        dialog.tv_driver_name_rate.text = orderState.user.fullName
-        Glide.with(context).load(orderState.user.profilePictureUrl).into(dialog.iv_driver_image_rate)
+        dialog?.tv_driver_name_rate?.text = orderState.user.fullName
+        Glide.with(context).load(orderState.user.profilePictureUrl).into(dialog?.iv_driver_image_rate)
 
 
-        val window = dialog.window
+        val window = dialog?.window
         window?.setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -64,12 +64,12 @@ class RateDialog {
         window?.setGravity(Gravity.BOTTOM)
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimation)
-        dialog.show()
+        dialog?.show()
 
     }
 
     fun dismissRateDialog(){
-        dialog.dismiss()
+        dialog?.dismiss()
     }
 
 

@@ -38,6 +38,7 @@
     </FrameLayout>
 
     <android.support.constraint.ConstraintLayout
+        android:id="@+id/constraintLayout9"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="21dp"
@@ -351,5 +352,29 @@
             app:layout_constraintTop_toTopOf="@+id/btn_cancel_order_order_process" />
     </android.support.constraint.ConstraintLayout>
 
+
+    <TextView
+        android:id="@+id/tvMapbox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginBottom="15dp"
+        android:text="@string/mapbox_"
+        android:textColor="@color/yellow_orange"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
+        app:layout_constraintStart_toStartOf="@+id/constraintLayout9" />
+
+
+    <TextView
+        android:id="@+id/tvGoogleMap"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="15dp"
+        android:text="@string/google_map"
+        android:textColor="@color/yellow_orange"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/tvMapbox"
+        app:layout_constraintStart_toStartOf="@+id/tvMapbox" />
 
 </android.support.constraint.ConstraintLayout>

@@ -18,6 +18,7 @@ import android.location.LocationListener
 import android.view.View
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
@@ -61,6 +62,7 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
     private val lastLocationLiveData = MutableLiveData<Location>()
     private var myLocationMarker: Marker? = null
     private var map: GoogleMap? = null
+    private var user: Response? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,6 +74,12 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
         lastLocationLiveData.observe(this, Observer {
             detectLocation(false)
         })
+
+        val userDataIntent = intent
+        if (userDataIntent !=null)
+        {
+            user = userDataIntent.getSerializableExtra(ARG_COURIER) as Response
+        }
 
         mapFragment.getMapAsync(this)
         ibCall.setOnClickListener(this)
@@ -87,6 +95,17 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
         locationProvider = locationManager?.getBestProvider(Criteria(), false)
         locationManager?.requestLocationUpdates(locationProvider, 1, 10f, this)
         lastLocation = locationManager!!.getLastKnownLocation(locationProvider)
+    }
+
+    private fun setUserData(){
+        if (user !=null) {
+            tvName.text = user!!.user.fullName
+            tvRating.text = user!!.user.rate.toString()
+            tvPickUp.text = user!!.order.pickupLocationDetails
+            tvDestination.text = user!!.order.dropOffLocationDetails
+
+
+        }
     }
 
     private fun initMap() {

@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.activity.suggest_complain
 
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Intent
 import android.graphics.Rect
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
@@ -12,13 +13,17 @@ import android.view.View
 import android.view.ViewTreeObserver
 import android.widget.TextView
 import android.widget.Toast
+import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderNumberAdapter
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.order_numbers.OrderNumbersResponse
 import com.mnasat.nashmi.courier.model.orders_id.Response
+import com.mnasat.nashmi.courier.utilis.FROM_CHAT_ACTIONS
+import com.mnasat.nashmi.courier.utilis.MAKE_COMPLAINT_BUNDLE
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.fragment_help.*
 import rx.android.schedulers.AndroidSchedulers
@@ -42,6 +47,7 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
     private var orderId = ""
     private var adapter: OrderNumberAdapter? = null
     private var isValied = false
+    private var chatActionsIntent: Intent? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,7 +57,16 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_back))
         tvCustomToolbarText.text = getString(R.string.complains_suggestions)
 
+
+
         initOrdersList()
+
+        chatActionsIntent = intent
+        if (chatActionsIntent?.getStringExtra(MAKE_COMPLAINT_BUNDLE) == FROM_CHAT_ACTIONS){
+            rvOrders.visibility = View.GONE
+            orderNumbersContainer.visibility = View.GONE
+            orderId = FastSave.getInstance().getString(ORDER_ID, "")
+        }
         checkTextChanges(etComplainAddress)
         checkTextChanges(etComment)
 

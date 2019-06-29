@@ -13,10 +13,7 @@ import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.utilis.CANCEL_ORDER
-import com.mnasat.nashmi.courier.utilis.ISSUING_INVOICE
-import com.mnasat.nashmi.courier.utilis.SELECT_IMAGE
-import com.mnasat.nashmi.courier.utilis.SHARE_LOCATION
+import com.mnasat.nashmi.courier.utilis.*
 
 /**
  * Created by Shehab on 10/03/2018.
@@ -29,15 +26,15 @@ class ChatActionsDialog : View.OnClickListener {
     }
 
     var mListener: ChatActionsListener? = null
-
     internal var context: Context? = null
     private var dialog: Dialog? = null
-
     private  var ivClose: ImageView? = null
     private var viewSelectImage : LinearLayout? = null
     private var viewShareLocation : LinearLayout? = null
     private var issuingAnInvoice : LinearLayout? = null
     private var cancelOrder : LinearLayout? = null
+    private var makeAComplaint : LinearLayout? = null
+    private var orderDetails : LinearLayout? = null
 
     fun showDialog(activity: Activity, chatActionsListener: ChatActionsListener,isDisableCancelOrder: Boolean) {
         dialog = Dialog(activity)
@@ -51,6 +48,8 @@ class ChatActionsDialog : View.OnClickListener {
         viewShareLocation = dialog?.findViewById(R.id.view__share_location_chat)
         issuingAnInvoice = dialog?.findViewById(R.id.IssuingAnInvoice)
         cancelOrder = dialog?.findViewById(R.id.cancelOrder)
+        makeAComplaint = dialog?.findViewById(R.id.makeAComplaint)
+        orderDetails = dialog?.findViewById(R.id.orderDetails)
 
 
         if (isDisableCancelOrder)
@@ -61,6 +60,7 @@ class ChatActionsDialog : View.OnClickListener {
         issuingAnInvoice?.setOnClickListener(this)
         cancelOrder?.setOnClickListener(this)
         ivClose?.setOnClickListener(this)
+        orderDetails?.setOnClickListener(this)
 
         val window = dialog?.window
         window?.setLayout(
@@ -89,6 +89,14 @@ class ChatActionsDialog : View.OnClickListener {
             }
             cancelOrder ->{
                 mListener?.onChatActionsInteraction(CANCEL_ORDER)
+                dialog?.dismiss()
+            }
+            makeAComplaint ->{
+                mListener?.onChatActionsInteraction(MAKE_COMPLAINT)
+                dialog?.dismiss()
+            }
+            orderDetails -> {
+                mListener?.onChatActionsInteraction(CURRENT_ORDER_DETAILS)
                 dialog?.dismiss()
             }
 

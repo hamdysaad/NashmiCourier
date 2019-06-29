@@ -55,6 +55,7 @@
 
 
 
+
         <LinearLayout
             android:id="@+id/view__select_image_chat"
             android:layout_width="match_parent"
@@ -77,6 +78,44 @@
                 android:layout_weight="0.8"
                 android:paddingBottom="5dp"
                 android:text="@string/select_image"
+                android:textColor="@color/trolleygrey"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="50dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/platinum" />
+
+        <LinearLayout
+            android:id="@+id/orderDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivOrderDetails"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.2"
+                android:contentDescription="@null"
+                android:paddingTop="5dp"
+                android:src="@drawable/ic_action_inovice" />
+
+            <TextView
+                android:id="@+id/tvOrderDetails"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.8"
+                android:paddingBottom="5dp"
+                android:text="@string/order_details"
                 android:textColor="@color/trolleygrey"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -142,7 +181,7 @@
 
 
         <LinearLayout
-            android:id="@+id/MakeAComplaint"
+            android:id="@+id/makeAComplaint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">

@@ -17,8 +17,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.socket.MessageRequest
@@ -27,6 +29,7 @@ import com.mnasat.nashmi.courier.ui.activity.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChatActionsDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
+import com.mnasat.nashmi.courier.ui.dialogs.order_details.OrderDetailsDialog
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_chat.*
@@ -35,12 +38,13 @@ import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
 import java.io.File
 import java.util.*
+import kotlin.collections.ArrayList
 
 
 class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener {
 
     interface OnChatFragmentInteract {
-        fun onChatFragmentInteract()
+        fun onChatFragmentInteract(type: Int)
     }
 
     override fun onChatActionsInteraction(type: Int) {
@@ -76,6 +80,19 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                     }
                 })
             }
+            MAKE_COMPLAINT -> {
+                mListener?.onChatFragmentInteract(MAKE_COMPLAINT)
+            }
+            CURRENT_ORDER_DETAILS ->{
+                val orderDetailsDialog = OrderDetailsDialog()
+                orderDetailsDialog.showDialog(activity!!, user.items as ArrayList<Item>,object : OrderDetailsDialog.OrderDetailsListener {
+
+                    override fun onOrderDetailsInteraction(reasonId: Int) {
+
+                    }
+
+                })
+            }
         }
     }
 
@@ -91,7 +108,6 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
     var FROM_ISSUE_INVOICE = false
     var sendImageListener: SendImageToIssueInvoice? = null
     private var mListener: OnChatFragmentInteract? = null
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -156,10 +172,11 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                 et_write_message_chat_screen.setText("")
             }
             iv_bill_headr_chat -> {
-                startActivity(Intent(context, CloseOrderActivity::class.java))
+                startActivity(Intent(context, CloseOrderActivity::class.java)
+                        .putExtra(ARG_COURIER,user))
             }
-            ib_back_haeder_chat ->{
-                mListener?.onChatFragmentInteract()
+            ib_back_haeder_chat -> {
+                mListener?.onChatFragmentInteract(BACK)
             }
         }
     }

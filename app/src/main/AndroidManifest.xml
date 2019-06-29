@@ -35,11 +35,7 @@
             android:screenOrientation="portrait"
             ></activity>
 
-        <activity android:name=".ui.dialogs.PutPriceDialog$SingletonActivity"
-            android:screenOrientation="portrait"
-            >
 
-        </activity>
         <activity android:name=".ui.activity.CloseOrderActivity"
             android:screenOrientation="portrait"
             />

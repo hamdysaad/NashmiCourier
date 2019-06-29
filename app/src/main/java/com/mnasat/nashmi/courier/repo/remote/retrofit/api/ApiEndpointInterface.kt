@@ -109,4 +109,6 @@ interface ApiEndpointInterface {
     @POST(ApiUrls.RATE)
     fun rateUser(@Body rateUserModel: RateUserModel): Deferred<Response<RateUserResponse>>
 
+
+
 }

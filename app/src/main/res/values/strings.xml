@@ -226,6 +226,8 @@
     <string name="order_details">Order details</string>
     <string name="thank_you_for_rating">Thank you for rating</string>
     <string name="sar">SAR</string>
+    <string name="mapbox_">MapBox</string>
+    <string name="google_map">Google map</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>
