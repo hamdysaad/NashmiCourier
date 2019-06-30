@@ -101,11 +101,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
         FastSave.getInstance().deleteValue(ORDER_ID)
         FastSave.getInstance().deleteValue(CLIENT_DATA)
+        FastSave.getInstance().deleteValue(DELIVERY_FEE)
         val mainActivityIntent = Intent(activity, MainActivity::class.java)
         mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         activity!!.finish()
         startActivity(mainActivityIntent)
-//        mListener?.onOrderProcessFragmentInteract()
     }
 
     override fun locationCancelled() {
@@ -318,7 +318,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
         orderStatus.observe(this, Observer {
             if (it != null && it == 4) {
-                RateDialog().showDialog(context!!, object : RateDialog.RateDialogListener {
+                RateDialog().showDialog(activity!!, object : RateDialog.RateDialogListener {
                     override fun onSendRate(rateInfo: RateInfo) {
                         callRateUser(rateInfo)
                     }
@@ -359,6 +359,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
                 activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
             }
+            userData?.stepNumber = step
             args!!.putSerializable(ARG_COURIER, userData)
             Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
         }
@@ -404,7 +405,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 return@Observer
 
             showSuccessToast(activity!!, getString(R.string.thank_you_for_rating))
-            RateDialog().dismissRateDialog()
+//            RateDialog().dismissRateDialog()
             when (it) {
                 SUCCESS -> finishOrder()
                 else -> finishOrder()
@@ -553,6 +554,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
         } else
             easyWayLocation.beginUpdates()
+
+        if (step >=2)
+            cancelOrderContainer.visibility = View.GONE
 
     }
 

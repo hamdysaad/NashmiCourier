@@ -560,7 +560,7 @@ class PickupLocationFragment : Fragment()
                 toggleSwitch.isOn = true
                 Handler().postDelayed({
                     launchService()
-                }, 1500)
+                }, 2000)
             }
         })
 

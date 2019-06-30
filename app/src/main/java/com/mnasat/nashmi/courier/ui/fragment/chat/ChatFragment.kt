@@ -51,7 +51,11 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
 
         when (type) {
             SELECT_IMAGE -> {
-                openPickupImageDialog(this, activity!!)
+                if (NetworkingUtils.isNetworkConnected)
+                    openPickupImageDialog(this, activity!!)
+                else
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
             }
             ISSUING_INVOICE -> {
                 (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
@@ -83,9 +87,9 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
             MAKE_COMPLAINT -> {
                 mListener?.onChatFragmentInteract(MAKE_COMPLAINT)
             }
-            CURRENT_ORDER_DETAILS ->{
+            CURRENT_ORDER_DETAILS -> {
                 val orderDetailsDialog = OrderDetailsDialog()
-                orderDetailsDialog.showDialog(activity!!, user.items as ArrayList<Item>,object : OrderDetailsDialog.OrderDetailsListener {
+                orderDetailsDialog.showDialog(activity!!, user.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
 
                     override fun onOrderDetailsInteraction(reasonId: Int) {
 
@@ -122,6 +126,8 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
+
+        disableBackButton(rootView, true, activity!!)
         return rootView
     }
 
@@ -160,20 +166,24 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
             btnChatActions -> {
                 if (activity != null) {
                     val openChatActions = ChatActionsDialog()
-                    openChatActions.showDialog(activity!!, this, user.isDisableCancelOrder)
+                    openChatActions.showDialog(activity!!, this, user.isDisableCancelOrder, user.stepNumber)
                 }
             }
             btn_send_message -> {
-                val messageRequest = MessageRequest()
-                messageRequest.orderId = user.order.id
-                messageRequest.type = MessageResponse.TEXT
-                messageRequest.message = et_write_message_chat_screen.text.toString()
-                model.sendMessage(messageRequest)
-                et_write_message_chat_screen.setText("")
+                if (NetworkingUtils.isNetworkConnected) {
+                    val messageRequest = MessageRequest()
+                    messageRequest.orderId = user.order.id
+                    messageRequest.type = MessageResponse.TEXT
+                    messageRequest.message = et_write_message_chat_screen.text.toString()
+                    model.sendMessage(messageRequest)
+                    et_write_message_chat_screen.setText("")
+                } else {
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                }
             }
             iv_bill_headr_chat -> {
                 startActivity(Intent(context, CloseOrderActivity::class.java)
-                        .putExtra(ARG_COURIER,user))
+                        .putExtra(ARG_COURIER, user))
             }
             ib_back_haeder_chat -> {
                 mListener?.onChatFragmentInteract(BACK)
@@ -212,11 +222,15 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                     val imagePath = imageFiles[0].absoluteFile.toString()
                     val base64Image = encodeToBase64(imagePath)
 
-                    val req = MessageRequest()
-                    req.orderId = user.order.id
-                    req.imageBase64 = base64Image!!
-                    req.type = MessageResponse.IMAGE
-                    model.sendMessage(req)
+                    if (NetworkingUtils.isNetworkConnected) {
+                        val req = MessageRequest()
+                        req.orderId = user.order.id
+                        req.imageBase64 = base64Image!!
+                        req.type = MessageResponse.IMAGE
+                        model.sendMessage(req)
+                    } else {
+                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    }
                 }
             })
         }
@@ -229,25 +243,31 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                 return
             }
 
-            when {
+            if (NetworkingUtils.isNetworkConnected) {
+                val req = MessageRequest()
+                req.orderId = user.order.id
+                req.imageBase64 = encodeBitmapToBase64(bitmap)!!
+                req.type = MessageResponse.IMAGE
+                model.sendMessage(req)
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            }
+           /* when {
                 !FROM_ISSUE_INVOICE -> {
-                    val req = MessageRequest()
-                    req.orderId = user.order.id
-                    req.imageBase64 = encodeBitmapToBase64(bitmap)!!
-                    req.type = MessageResponse.IMAGE
-                    model.sendMessage(req)
+
                 }
                 else -> {
                     sendImageListener?.imageBitmapData(bitmap)
                     FROM_ISSUE_INVOICE = false
                 }
-            }
+            }*/
         }
     }
 
 
     override fun onResume() {
         super.onResume()
+        keyboardAdjustResize(activity!!)
         (activity as MainActivity).showOrHideToolbar(false)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }

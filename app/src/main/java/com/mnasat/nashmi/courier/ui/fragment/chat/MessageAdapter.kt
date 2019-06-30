@@ -14,7 +14,7 @@ import com.mnasat.nashmi.courier.utilis.setImage
 
 class MessageAdapter(private val context: Context, private val mMessages: List<Message>) : RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
     var messageType: Int = 0
-    var chatImageURL = "http://dev.nashmi.co/ordering/"
+    var chatImageURL = "http://stage.nashmi.co/ordering/"
 
     override
     fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {

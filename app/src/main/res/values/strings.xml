@@ -99,8 +99,8 @@
     <string name="id_number">Id number</string>
     <string name="identity_photo">Identity photo</string>
     <string name="incorrect_phone_number">Incorrect phone number</string>
-    <string name="verififcation_code">Verification code</string>
-    <string name="enter_verification_code">Enter the verification code for the message you will receive on your phone</string>
+    <string name="verififcation_code">Confirm code</string>
+    <string name="enter_verification_code">Enter confirmation code from your phone</string>
     <string name="verification_code_entered_is_invalid">The verification code entered was invalid</string>
     <string name="connected">Connected</string>
     <string name="not_connected">Not connected</string>
@@ -152,7 +152,7 @@
     <string name="delivery_cost_35">Delivery cost 35 SAR</string>
     <string name="azez_mohamed">Azez Mohamed</string>
     <string name="_4_9">4.9</string>
-    <string name="done">DONE</string>
+    <string name="done">Done</string>
 
     <string name="on_way_to_client">On way to client</string>
     <string name="aziz_mohamed">Aziz Mohamed</string>
@@ -160,7 +160,7 @@
     <string name="change_status">Change the status of the way to the customer</string>
     <string name="wrong">Something went wrong</string>
     <string name="cancel_order">Cancel order</string>
-    <string name="processed">Processed</string>
+    <string name="processed">Proceed</string>
     <string name="order_accepted">Order Accepted</string>
 
     <string name="logout">Logout</string>
@@ -228,6 +228,8 @@
     <string name="sar">SAR</string>
     <string name="mapbox_">MapBox</string>
     <string name="google_map">Google map</string>
+    <string name="sum">Sum</string>
+    <string name="products">Products</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

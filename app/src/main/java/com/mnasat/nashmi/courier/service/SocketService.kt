@@ -85,7 +85,7 @@ class SocketService : Service(), HubConnectionListener {
         isSocketConnected = false
         Log.d("Socket Service", "disconnected")
 //        subscribeSocketError()
-        thread?.interrupt()
+//        thread?.interrupt()
     }
 
     override fun onError(exception: Exception?) {
@@ -125,8 +125,9 @@ class SocketService : Service(), HubConnectionListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
 
-        val connect = ConnectSocket()
-        Thread(connect).start()
+        /*val connect = ConnectSocket()
+        Thread(connect).start()*/
+        connection!!.connect()
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
 
@@ -178,7 +179,7 @@ class SocketService : Service(), HubConnectionListener {
     fun reconnect() {
         Log.e(SOCKET_TAG, "reconnect")
         isSocketConnected = false
-        doConnectSocket()
+//        doConnectSocket()
     }
 
     private fun doConnectSocket() {

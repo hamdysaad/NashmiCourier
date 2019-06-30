@@ -28,19 +28,19 @@ class ChatActionsDialog : View.OnClickListener {
     var mListener: ChatActionsListener? = null
     internal var context: Context? = null
     private var dialog: Dialog? = null
-    private  var ivClose: ImageView? = null
-    private var viewSelectImage : LinearLayout? = null
-    private var viewShareLocation : LinearLayout? = null
-    private var issuingAnInvoice : LinearLayout? = null
-    private var cancelOrder : LinearLayout? = null
-    private var makeAComplaint : LinearLayout? = null
-    private var orderDetails : LinearLayout? = null
+    private var ivClose: ImageView? = null
+    private var viewSelectImage: LinearLayout? = null
+    private var viewShareLocation: LinearLayout? = null
+    private var issuingAnInvoice: LinearLayout? = null
+    private var cancelOrder: LinearLayout? = null
+    private var makeAComplaint: LinearLayout? = null
+    private var orderDetails: LinearLayout? = null
 
-    fun showDialog(activity: Activity, chatActionsListener: ChatActionsListener,isDisableCancelOrder: Boolean) {
+    fun showDialog(activity: Activity, chatActionsListener: ChatActionsListener, isDisableCancelOrder: Boolean, stepNumber: Int) {
         dialog = Dialog(activity)
         context = activity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog?.setCancelable(false);
+        dialog?.setCancelable(true)
         dialog?.setContentView(R.layout.bottom_sheet_chat_actions)
         mListener = chatActionsListener
 
@@ -51,6 +51,9 @@ class ChatActionsDialog : View.OnClickListener {
         makeAComplaint = dialog?.findViewById(R.id.makeAComplaint)
         orderDetails = dialog?.findViewById(R.id.orderDetails)
 
+
+        if (stepNumber >= 2)
+            cancelOrder?.visibility = View.GONE
 
         if (isDisableCancelOrder)
             cancelOrder?.visibility = View.GONE
@@ -66,7 +69,7 @@ class ChatActionsDialog : View.OnClickListener {
         window?.setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
-                )
+        )
         window?.setGravity(Gravity.BOTTOM)
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimation)
@@ -79,19 +82,19 @@ class ChatActionsDialog : View.OnClickListener {
                 mListener?.onChatActionsInteraction(SELECT_IMAGE)
                 dialog?.dismiss()
             }
-            issuingAnInvoice ->{
+            issuingAnInvoice -> {
                 mListener?.onChatActionsInteraction(ISSUING_INVOICE)
                 dialog?.dismiss()
             }
-            viewShareLocation ->{
+            viewShareLocation -> {
                 mListener?.onChatActionsInteraction(SHARE_LOCATION)
                 dialog?.dismiss()
             }
-            cancelOrder ->{
+            cancelOrder -> {
                 mListener?.onChatActionsInteraction(CANCEL_ORDER)
                 dialog?.dismiss()
             }
-            makeAComplaint ->{
+            makeAComplaint -> {
                 mListener?.onChatActionsInteraction(MAKE_COMPLAINT)
                 dialog?.dismiss()
             }

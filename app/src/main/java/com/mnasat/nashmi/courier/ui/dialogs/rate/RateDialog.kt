@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.dialogs.rate
 
+import android.app.Activity
 import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
@@ -29,7 +30,7 @@ class RateDialog {
     private lateinit var mListener: RateDialogListener
 
 
-    fun showDialog(context: Context, listener: RateDialogListener) {
+    fun showDialog(context: Activity, listener: RateDialogListener) {
 
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)

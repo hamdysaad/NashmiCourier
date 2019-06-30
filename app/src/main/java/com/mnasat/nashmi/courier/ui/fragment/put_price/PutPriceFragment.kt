@@ -101,6 +101,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         issueInvoiceModel.invoicePrice = etPrice.text.toString().toInt()
         issueInvoiceModel.invoicePicture = base64Image
         issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+        FastSave.getInstance().saveString(DELIVERY_FEE,etPrice.text.toString())
         model.sendIssueInvoice(ISSUE_INVOICE, issueInvoiceModel)
     }
 

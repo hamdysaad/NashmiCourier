@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity
 
-import android.arch.lifecycle.LiveData
+import android.annotation.SuppressLint
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.Observer
 import android.content.Context
@@ -10,14 +10,15 @@ import android.os.Bundle
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.Marker
-import com.google.android.gms.maps.model.MarkerOptions
 import android.location.LocationListener
+import android.support.v7.widget.LinearLayoutManager
 import android.view.View
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.*
@@ -27,7 +28,10 @@ import kotlinx.android.synthetic.main.close_order_toolbar.*
 const val USER_CURRENT_LOCATION_TYPE = 1
 
 class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
-        , LocationListener, View.OnClickListener {
+        , LocationListener, View.OnClickListener, OrderDetailsAdapter.OnItemClickListener {
+    override fun onOrderDetailsItemClick(pos: Int) {
+
+    }
 
     override fun onClick(v: View?) {
         when (v) {
@@ -60,9 +64,9 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
     private var locationProvider: String? = null
     private var lastLocation: Location? = null
     private val lastLocationLiveData = MutableLiveData<Location>()
-    private var myLocationMarker: Marker? = null
     private var map: GoogleMap? = null
     private var user: Response? = null
+    private var orderDetailsAdapter: OrderDetailsAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,9 +80,9 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
         })
 
         val userDataIntent = intent
-        if (userDataIntent !=null)
-        {
+        if (userDataIntent != null) {
             user = userDataIntent.getSerializableExtra(ARG_COURIER) as Response
+            setUserData()
         }
 
         mapFragment.getMapAsync(this)
@@ -97,14 +101,28 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
         lastLocation = locationManager!!.getLastKnownLocation(locationProvider)
     }
 
-    private fun setUserData(){
-        if (user !=null) {
+    private fun initListItems(items: ArrayList<Item>) {
+        itemsList?.layoutManager = LinearLayoutManager(this)
+        orderDetailsAdapter = OrderDetailsAdapter(items, this, this)
+        itemsList?.adapter = orderDetailsAdapter
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun setUserData() {
+        if (user != null) {
+
             tvName.text = user!!.user.fullName
             tvRating.text = user!!.user.rate.toString()
-            tvPickUp.text = user!!.order.pickupLocationDetails
-            tvDestination.text = user!!.order.dropOffLocationDetails
-
-
+            tvPickUp.text = user!!.order.pickupGeoLocation
+            tvDestination.text = user!!.order.dropOffGeoLocation
+            tvPickUpLocationDistance.text = user!!.distance.toString() + " " + getString(R.string.sar)
+            tvDeliveryFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
+            tvOrderFees.text = user!!.price.toString() + " " + getString(R.string.sar)
+            if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
+                tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
+            if (user!!.items != null) {
+                initListItems(user!!.items as ArrayList<Item>)
+            }
         }
     }
 
@@ -132,7 +150,8 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
                 onMapReady(map)
             }
             REQUEST_CALL_PERMISSIONS -> if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                makeCall(this, "01113587336")
+                if (user?.user?.phoneNumber != null)
+                    makeCall(this, user?.user?.phoneNumber.toString())
             }
         }
     }

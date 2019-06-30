@@ -214,6 +214,8 @@
     <string name="sar">ريال</string>
     <string name="mapbox_">MapBox</string>
     <string name="google_map">Google map</string>
+    <string name="sum">المجموع</string>
+    <string name="products">المنتجات</string>
 
 
     <string-array name="arr_order_steps">

@@ -27,6 +27,8 @@ public class Response implements Serializable
     @Expose
     private Double price;
 
+    private int stepNumber;
+
     private boolean disableCancelOrder;
 
     private final static long serialVersionUID = -6406791333799998258L;
@@ -57,6 +59,14 @@ public class Response implements Serializable
 
     public List<Item> getItems() {
         return items;
+    }
+
+    public int getStepNumber() {
+        return stepNumber;
+    }
+
+    public void setStepNumber(int stepNumber) {
+        this.stepNumber = stepNumber;
     }
 
     public void setItems(List<Item> items) {
