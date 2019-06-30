@@ -7,6 +7,7 @@ import android.support.annotation.IdRes
 import android.support.constraint.ConstraintLayout
 import android.support.design.widget.NavigationView
 import android.support.v4.app.Fragment
+import android.support.v4.app.FragmentManager
 import android.support.v4.content.ContextCompat
 import android.support.v4.view.GravityCompat
 import android.support.v4.widget.DrawerLayout
@@ -30,6 +31,7 @@ import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
+import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
@@ -85,11 +87,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var oldPosition: Int = 0
     private var selectedItemPos: Int = 0
     var language = ""
+    var fragmentManger: FragmentManager? = null
+    var currentFragment: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        fragmentManger = supportFragmentManager
         cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
         initializeMapBox()
         runOnUiThread {
@@ -121,6 +126,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 drawerLayout.openDrawer(GravityCompat.START)
         }
     }
+
 
     private fun initSideMenuDirectionAndBg() {
         drawer_layout.layoutDirection = setAppViewDirection()
@@ -196,7 +202,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, "350 SAR"))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
-        menuList.add(MenuModel(getString(R.string.mapbox), R.drawable.ic_menu_2, ""))
+
         val layoutManager = LinearLayoutManager(this)
         menuRv.layoutManager = layoutManager
         menuRv.setHasFixedSize(true)
@@ -221,8 +227,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 setFragmentDestination(R.id.myWalletFragment, null)
             6 ->
                 setFragmentDestination(R.id.settingsFragment, null)
-            7 ->
-                startActivity(Intent(this, MapBoxActivity::class.java))
+
         }
         selectedItemPos = position
         menuList[oldPosition].isSelected = false
@@ -259,7 +264,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onBackPressed() {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
-        } else {
+        }
+
+        else {
             val count = supportFragmentManager.backStackEntryCount
             if (count == 0) {
                 super.onBackPressed()
@@ -329,6 +336,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     fun enableOrDisableToolbarMenuButton(isEnabled: Boolean) {
         ib_menu_main_fragment.isEnabled = isEnabled
+        when {
+            isEnabled -> drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+            else -> drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+        }
     }
 
 

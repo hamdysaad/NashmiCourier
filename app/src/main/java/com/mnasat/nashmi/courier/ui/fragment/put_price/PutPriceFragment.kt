@@ -24,6 +24,9 @@ import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import rx.android.schedulers.AndroidSchedulers
 import java.io.File
+import android.view.KeyEvent.KEYCODE_BACK
+import android.view.KeyEvent
+
 
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
@@ -152,6 +155,22 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
             }
         })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        initOnBackPressed()
+    }
+
+    private fun initOnBackPressed(){
+        view!!.isFocusableInTouchMode = true
+        view!!.requestFocus()
+        view!!.setOnKeyListener { v, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_UP && keyCode == KEYCODE_BACK) {
+                (activity as MainActivity).removeFragment(this@PutPriceFragment)
+                true
+            } else false
+        }
     }
 
     companion object {
