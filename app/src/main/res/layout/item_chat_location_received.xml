@@ -10,7 +10,7 @@
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:scaleType="fitXY"
-        android:src="@drawable/ic_location"
+        android:src="@drawable/icon_share_location"
         android:paddingStart="5dp"
         android:paddingEnd="5dp"
         android:layout_marginStart="5dp"

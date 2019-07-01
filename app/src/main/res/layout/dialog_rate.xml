@@ -3,8 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/transparent">
-
 
 
     <ImageView
@@ -41,7 +41,7 @@
         android:id="@+id/tv_driver_name_rate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="عزيز محمد"
+        tools:text="عزيز محمد"
         android:textColor="@color/manatee"
         android:textSize="14.5sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -127,7 +127,7 @@
         android:layout_marginBottom="30dp"
         android:background="@drawable/button_selector_confirm_location"
         android:enabled="false"
-        android:text="@string/send"
+        android:text="@string/btnSend"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14.5sp"

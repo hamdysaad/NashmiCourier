@@ -84,7 +84,7 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
             user = userDataIntent.getSerializableExtra(ARG_COURIER) as Response
             setUserData()
         }
-
+        headerContainer.requestFocus()
         mapFragment.getMapAsync(this)
         ibCall.setOnClickListener(this)
         btnCloseOrder.setOnClickListener(this)
@@ -115,9 +115,11 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
             tvRating.text = user!!.user.rate.toString()
             tvPickUp.text = user!!.order.pickupGeoLocation
             tvDestination.text = user!!.order.dropOffGeoLocation
-            tvPickUpLocationDistance.text = user!!.distance.toString() + " " + getString(R.string.sar)
-            tvDeliveryFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
-            tvOrderFees.text = user!!.price.toString() + " " + getString(R.string.sar)
+
+            val calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
+            tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
+            tvDeliveryFees.text = user!!.price.toString() + " " + getString(R.string.sar)
+            tvOrderFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
             if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
                 tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
             if (user!!.items != null) {

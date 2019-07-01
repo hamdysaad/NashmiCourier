@@ -157,11 +157,13 @@ class SettingsFragment : Fragment() {
 
     private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
+            val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
             FCMManager.deleteFCMToken()
             logoutFromIntercom()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             FastSave.getInstance().saveBoolean(IS_FIRST_LOGIN,false)
+            FastSave.getInstance().saveString(FIREBASE_TOKEN,fcmToken)
             val restartApp = Intent(activity, LoginActivity::class.java)
             restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP

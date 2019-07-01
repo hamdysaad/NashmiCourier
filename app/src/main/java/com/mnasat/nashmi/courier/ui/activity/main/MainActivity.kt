@@ -1,8 +1,11 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
 import android.arch.lifecycle.Observer
+import android.content.Context
 import android.content.Intent
+import android.location.Location
 import android.os.Bundle
+import android.os.Handler
 import android.support.annotation.IdRes
 import android.support.constraint.ConstraintLayout
 import android.support.design.widget.NavigationView
@@ -15,6 +18,7 @@ import android.support.v7.app.ActionBarDrawerToggle
 import android.support.v7.widget.LinearLayoutManager
 import android.view.View
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
@@ -22,16 +26,15 @@ import androidx.navigation.ui.NavigationUI
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
+import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
-import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
@@ -43,11 +46,21 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         HelpFragment.OnHelpFragmentInteract,
         FaqFragment.OnFaqFragmentInteract,
         ChatFragment.OnChatFragmentInteract,
-        OrderProcessFragment.OnOrderProcessFragmentInteract {
+        OrderProcessFragment.OnOrderProcessFragmentInteract,
+        PickupLocationFragment.OnPickupLocationFragmentInteract {
+
+    override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
+        this.lastLocation = lastLocation
+        if (isOnline) {
+            Handler().postDelayed({ launchService() }, 2000)
+        } else {
+            stopService()
+        }
+
+    }
 
     override fun onOrderProcessFragmentInteract() {
-        /*  popUpFragment()
-          isOrderFinished = true*/
+        restartOrderCycle()
     }
 
     override fun onChatFragmentInteract(type: Int) {
@@ -58,6 +71,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             MAKE_COMPLAINT -> {
                 startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
                         .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
+            }
+            CANCEL_ORDER ->{
+             restartOrderCycle()
             }
         }
 
@@ -89,6 +105,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var language = ""
     var fragmentManger: FragmentManager? = null
     var currentFragment: String? = null
+    var socketServiceIntent: Intent? = null
+    private var lastLocation: Location? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -145,6 +163,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
+    private fun restartOrderCycle(){
+        popUpFragment()
+        popUpFragment()
+        enableOrDisableToolbarMenuButton(true)
+        showOrHideToolbarButtonsButton(true)
+    }
 
     fun addFragment(fragment: Fragment) {
         normalFragContainer.visibility = View.VISIBLE
@@ -191,6 +215,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun popUpFragment() {
         navController?.popBackStack()
+
     }
 
     private fun prepareLoggedInMenuItems() {
@@ -264,9 +289,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onBackPressed() {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
-        }
-
-        else {
+        } else {
             val count = supportFragmentManager.backStackEntryCount
             if (count == 0) {
                 super.onBackPressed()
@@ -287,6 +310,53 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             } else {
                 supportFragmentManager.popBackStack()
+            }
+        }
+    }
+
+
+    private fun launchService() {
+        if (NetworkingUtils.isNetworkConnected) {
+            socketServiceIntent = Intent(this, SocketService::class.java)
+            val b = Bundle()
+            when {
+                lastLocation != null -> {
+                    b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
+                    b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
+                }
+                /*else -> {
+                    b.putDouble(USER_CURRENT_LAT, lastKnownLatLng!!.latitude)
+                    b.putDouble(USER_CURRENT_LONG, lastKnownLatLng!!.longitude)
+                }*/
+            }
+            socketServiceIntent!!.putExtras(b)
+            ContextCompat.startForegroundService(this!!.baseContext, socketServiceIntent!!)
+            //for taking an object from service
+            bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
+
+        } else {
+            isUpdateLocationOn = false
+        }
+    }
+
+
+    private fun stopService() {
+        isUpdateLocationOn = false
+        if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
+            SocketService.instance?.connection?.disconnect()
+            SocketService.instance?.disConnectSocket()
+        }
+        if (SocketService.isSocketConnected) {
+            try {
+                val intent = Intent(this, SocketService::class.java)
+                stopService(intent)
+                unbindService(SocketService.mConnection)
+            } catch (e: RuntimeException) {
+                e.printStackTrace()
+            } catch (e: IllegalArgumentException) {
+                e.printStackTrace()
+            } catch (e: NullPointerException) {
+                e.printStackTrace()
             }
         }
     }
@@ -362,6 +432,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        stopService()
+    }
 }
 
 

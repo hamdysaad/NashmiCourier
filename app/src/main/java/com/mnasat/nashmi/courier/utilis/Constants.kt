@@ -70,6 +70,7 @@ const val DROPOFF_LAT = "dropoff_lat"
 const val DROPOFF_LNG = "dropoff_lng"
 const val CURRENT_LAT = "current_lat"
 const val CURRENT_LNG = "current_lng"
+const val ORDER_NUMBER = "order_number"
 
 
 var APP_LANGUAGE: String = "app_lang"
@@ -103,6 +104,7 @@ const val CANCEL_ORDER = 640
 const val MAKE_COMPLAINT = 650
 const val BACK = 660
 const val CURRENT_ORDER_DETAILS = 670
+const val IS_ISSUE_INVOICED = "is_issue_invoiced"
 
 
 

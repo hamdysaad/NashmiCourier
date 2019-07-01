@@ -6,6 +6,7 @@ import android.arch.lifecycle.AndroidViewModel
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import android.util.Log
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.direction.Direction
@@ -18,6 +19,7 @@ import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ORDERED_DISMISSED
 import com.mnasat.nashmi.courier.socket.ORDER_DECLINED
 import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
+import com.mnasat.nashmi.courier.utilis.*
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import retrofit2.Call
 import retrofit2.Callback
@@ -33,6 +35,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     @SuppressLint("StaticFieldLeak")
     val mSocketService = SocketService.instance
     val declineOrderResponse = MutableLiveData<JsonObject>()
+    val socketErrorType = MutableLiveData<Int>()
 
 
     init {
@@ -109,6 +112,19 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
     }
 
+     fun subscribeSocketError() {
+        val eventListener = HubEventListener {
+            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val errorType = infoObject!!.get("errorType").asInt
+            val message = infoObject.get("message").asString
+            Log.e(TAG, "errorType=$errorType")
+            Log.e(TAG, "message=$message")
+            if (errorType == DISALLOWED_OPERATION) {
+                socketErrorType.postValue(errorType)
+            }
+        }
+        mSocketService?.subscribe(SOCKET_ERROR, eventListener)
+    }
 
     fun listenToDeclineOrder() {
         mSocketService?.subscribe(ORDER_DECLINED, HubEventListener {

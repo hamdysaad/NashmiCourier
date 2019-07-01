@@ -15,6 +15,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.CancellationReasonsAdapter
 import com.mnasat.nashmi.courier.adapters.RadioAdapter
@@ -102,9 +103,13 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
             }
             btnProcceed -> {
                 if (reasonsList != null)
-                    mListener?.cancelOrder(reasonsList!![reasonPosition].id)
+                    try {
+                        mListener?.cancelOrder(reasonsList!![reasonPosition].id)
+                        dialog?.dismiss()
+                    }catch (e: ArrayIndexOutOfBoundsException){
+                        Toast.makeText(context,context!!.getString(R.string.please_select_reason),Toast.LENGTH_SHORT).show()
+                    }
 
-                dialog?.dismiss()
             }
             ivClose -> {
                 dialog?.dismiss()

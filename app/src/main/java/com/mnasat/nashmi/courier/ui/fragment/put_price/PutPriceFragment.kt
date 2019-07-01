@@ -7,8 +7,6 @@ import android.graphics.Bitmap
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -49,9 +47,11 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    var v: View? =null
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.layout_put_price, container, false)
+        v = inflater.inflate(R.layout.layout_put_price, container, false)
+        return v
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -101,8 +101,9 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         issueInvoiceModel.invoicePrice = etPrice.text.toString().toInt()
         issueInvoiceModel.invoicePicture = base64Image
         issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-        FastSave.getInstance().saveString(DELIVERY_FEE,etPrice.text.toString())
+        FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
         model.sendIssueInvoice(ISSUE_INVOICE, issueInvoiceModel)
+        FastSave.getInstance().saveString(IS_ISSUE_INVOICED, TRUE)
     }
 
     fun imageBitmapData(image: Bitmap) {
@@ -111,18 +112,20 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     override fun onStop() {
         super.onStop()
-        keyboardAdjustNothing(activity!!)
+//        keyboardAdjustNothing(activity!!)
+        hideKeyboardFromFragment(activity!!,v!!)
+        keyboardAdjustResize(activity!!)
     }
 
     override fun onDestroy() {
         super.onDestroy()
         if (isAdded) {
+
             (activity as MainActivity).removeFragment(this)
         }
     }
 
     private fun initImageChooser() {
-
         EasyImage.configuration(activity!!)
                 .setImagesFolderName("Nashmi images")
                 .setCopyTakenPhotosToPublicGalleryAppFolder(true)
@@ -163,7 +166,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         initOnBackPressed()
     }
 
-    private fun initOnBackPressed(){
+    private fun initOnBackPressed() {
         view!!.isFocusableInTouchMode = true
         view!!.requestFocus()
         view!!.setOnKeyListener { v, keyCode, event ->

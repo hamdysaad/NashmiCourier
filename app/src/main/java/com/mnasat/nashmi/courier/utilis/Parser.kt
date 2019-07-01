@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.utilis
 
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
@@ -88,7 +89,9 @@ object Parser {
            val distance = jsonObject.getDouble("distance")
            response.distance = distance
 
-
+           val orderNumber = jsonObject?.get("orderNumber").toString()
+           response.orderNumber = orderNumber
+           FastSave.getInstance().saveString(ORDER_NUMBER,orderNumber)
            it.resume(response)
 //           return response
        }

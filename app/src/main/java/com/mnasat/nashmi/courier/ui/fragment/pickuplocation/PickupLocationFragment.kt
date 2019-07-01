@@ -99,6 +99,9 @@ class PickupLocationFragment : Fragment()
         private const val PLACE_PICKER_REQUEST = 3
     }
 
+    interface OnPickupLocationFragmentInteract {
+        fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -118,6 +121,8 @@ class PickupLocationFragment : Fragment()
     var orderId: String? = null
     var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
     lateinit var ivMask: FrameLayout
+    private var mListener: OnPickupLocationFragmentInteract? = null
+
 
     @SuppressLint("LogNotTimber")
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -141,7 +146,7 @@ class PickupLocationFragment : Fragment()
             if (it != null)
                 Log.d("PickupLocationFragment", it)
         })
-
+        model.subscribeSocketError()
         return rootView
     }
 
@@ -188,7 +193,8 @@ class PickupLocationFragment : Fragment()
                 enableToggleSwitch()
             else {
                 disableToggleSwitch()
-                stopService()
+                mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
+                toggleBtnStatus = false
             }
             Handler().postDelayed({
                 if (toggleSwitch != null) {
@@ -199,7 +205,25 @@ class PickupLocationFragment : Fragment()
         }
 
 
-
+        model.isOnline.observe(this, Observer {
+            if (it != null && it == true) {
+                toggleSwitch.isOn = true
+                if (NetworkingUtils.isNetworkConnected) {
+                    if (lastLocation != null) {
+                        mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
+                    } else {
+                        val lastKnownLocation = Location("")
+                        lastKnownLocation.latitude = lastKnownLatLng!!.latitude
+                        lastKnownLocation.longitude = lastKnownLatLng!!.longitude
+                        mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
+                    }
+                    toggleBtnStatus = true
+                } else {
+                    toggleBtnStatus = false
+                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
+            }
+        })
 
         model.driverStatusResponseLiveData.observe(this, Observer {
             val lat = it?.response?.latitude
@@ -227,17 +251,9 @@ class PickupLocationFragment : Fragment()
             }
         }
 
-        model.declineOrderResponse.observe(this, Observer {
-            if (it != null) {
-                /* disableBackButton(rootView, false, activity!!)
-                 driverOnOrOffContainer.visibility = View.VISIBLE
-                 btn_detect_location.visibility = View.VISIBLE
-                 animateAcceptAndRejectToGone()
-                 map?.clear()
-                 detectLocation(false)*/
-                dismissView()
-            }
-        })
+
+
+
 
         mReceiver = FetchAddressResultReceiver(Handler())
     }
@@ -329,55 +345,6 @@ class PickupLocationFragment : Fragment()
     }
 
 
-    private fun launchService() {
-        if (NetworkingUtils.isNetworkConnected) {
-            customServiceIntent = Intent(activity, SocketService::class.java)
-            val b = Bundle()
-            when {
-                lastLocation != null -> {
-                    b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
-                    b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-                }
-                else -> {
-                    b.putDouble(USER_CURRENT_LAT, lastKnownLatLng!!.latitude)
-                    b.putDouble(USER_CURRENT_LONG, lastKnownLatLng!!.longitude)
-                }
-            }
-            customServiceIntent!!.putExtras(b)
-            ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent!!)
-            //for taking an object from service
-            activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-            toggleBtnStatus = true
-        } else {
-            MainActivity.isUpdateLocationOn = false
-            toggleBtnStatus = false
-            Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-        }
-    }
-
-
-    private fun stopService() {
-        toggleBtnStatus = false
-        MainActivity.isUpdateLocationOn = false
-        if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
-            SocketService.instance?.connection?.disconnect()
-            SocketService.instance?.disConnectSocket()
-        }
-        if (SocketService.isSocketConnected) {
-            try {
-                val intent = Intent(activity, SocketService::class.java)
-                activity!!.stopService(intent)
-                activity!!.unbindService(SocketService.mConnection)
-            } catch (e: RuntimeException) {
-                e.printStackTrace()
-            } catch (e: IllegalArgumentException) {
-                e.printStackTrace()
-            } catch (e: NullPointerException) {
-                e.printStackTrace()
-            }
-        }
-    }
-
     private fun enableToggleSwitch() {
         toggleSwitch.isEnabled = false
         toggleSwitch.colorDisabled = activity!!.resources.getColor(R.color.colorAccent)
@@ -435,8 +402,8 @@ class PickupLocationFragment : Fragment()
         }
         val pickupGeoLocation = response?.order?.pickupGeoLocation
         val dropOffGeoLocation = response?.order?.dropOffGeoLocation
-        tvPlaceName.text = pickupGeoLocation.toString()
-        tvPlaceAddress.text = dropOffGeoLocation.toString()
+        tvPlaceName?.text = pickupGeoLocation.toString()
+        tvPlaceAddress?.text = dropOffGeoLocation.toString()
 
 
         Handler().postDelayed({
@@ -448,7 +415,7 @@ class PickupLocationFragment : Fragment()
             ), 5)
 
 
-            tvPlaceDistance.text = "" + calculatedPlaceDistance + "Km"
+            tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
 
             val calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
                     response.order?.pickupLocation?.latitude,
@@ -457,7 +424,7 @@ class PickupLocationFragment : Fragment()
                     response.order?.dropOffLocation?.longitude)
                     , 5)
 
-            tvAddressDistance.text = "" + calculatedAddressDistance + "Km"
+            tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
 
         }, 1000)
 
@@ -524,6 +491,16 @@ class PickupLocationFragment : Fragment()
         }
     }
 
+
+    override fun onAttach(activity: Context?) {
+        super.onAttach(activity)
+        try {
+            mListener = activity as OnPickupLocationFragmentInteract?
+        } catch (e: ClassCastException) {
+            throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
+        }
+    }
+
     override fun onPause() {
         super.onPause()
         activity!!.unregisterReceiver(gpsReceiver)
@@ -540,7 +517,7 @@ class PickupLocationFragment : Fragment()
     override fun onDestroy() {
         super.onDestroy()
         job?.cancel()
-        stopService()
+
     }
 
     override fun onResume() {
@@ -549,20 +526,21 @@ class PickupLocationFragment : Fragment()
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
         (activity as MainActivity).showOrHideNotificationButton(true)
-       /* if (MainActivity.isOrderFinished)
-            if (header != null && driver_new_order_footer != null && header.visibility == View.VISIBLE && driver_new_order_footer.visibility == View.VISIBLE) {
-                header.visibility = View.GONE
-                driver_new_order_footer.visibility = View.GONE
-            }*/
 
-        model.isOnline.observe(this, Observer {
-            if (it != null && it == true) {
-                toggleSwitch.isOn = true
-                Handler().postDelayed({
-                    launchService()
-                }, 2000)
-            }
-        })
+
+        if (isAdded) {
+            model.declineOrderResponse.observe(this, Observer {
+                if (it != null) {
+                    dismissView()
+                }
+            })
+
+            model.socketErrorType.observe(this, Observer {
+                if (it != null && it == DISALLOWED_OPERATION) {
+                    dismissView()
+                }
+            })
+        }
 
         activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
 

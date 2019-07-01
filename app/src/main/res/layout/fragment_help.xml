@@ -10,7 +10,7 @@
 
     <include
         android:id="@+id/appToolbar"
-        layout="@layout/custom_toolbar" />
+        layout="@layout/suggest_complain_toolbar" />
 
 
     <android.support.constraint.ConstraintLayout

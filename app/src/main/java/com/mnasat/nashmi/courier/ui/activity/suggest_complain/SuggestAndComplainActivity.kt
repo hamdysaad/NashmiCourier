@@ -20,12 +20,13 @@ import com.mnasat.nashmi.courier.adapters.OrderNumberAdapter
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.order_numbers.OrderNumbersResponse
 import com.mnasat.nashmi.courier.model.orders_id.Response
-import com.mnasat.nashmi.courier.utilis.FROM_CHAT_ACTIONS
-import com.mnasat.nashmi.courier.utilis.MAKE_COMPLAINT_BUNDLE
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
+import kotlinx.android.synthetic.main.custom_toolbar.ib_menu_main_fragment
+import kotlinx.android.synthetic.main.custom_toolbar.ib_notification_main
+import kotlinx.android.synthetic.main.custom_toolbar.tvCustomToolbarText
 import kotlinx.android.synthetic.main.fragment_help.*
+import kotlinx.android.synthetic.main.suggest_complain_toolbar.*
 import rx.android.schedulers.AndroidSchedulers
 
 const val COMPLAIN = 1
@@ -66,6 +67,8 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
             rvOrders.visibility = View.GONE
             orderNumbersContainer.visibility = View.GONE
             orderId = FastSave.getInstance().getString(ORDER_ID, "")
+            orderNumber.visibility = View.VISIBLE
+            orderNumber.text = FastSave.getInstance().getString(ORDER_NUMBER,"")
         }
         checkTextChanges(etComplainAddress)
         checkTextChanges(etComment)

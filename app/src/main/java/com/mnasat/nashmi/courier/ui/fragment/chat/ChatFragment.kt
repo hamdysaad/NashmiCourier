@@ -80,7 +80,8 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                         cancelOrder.orderId = user.order.id
                         cancelOrder.cancellationReasonId = "" + reasonId
                         model.sendCancelReason(cancelOrder)
-                        restartApp(activity!!)
+                        mListener?.onChatFragmentInteract(CANCEL_ORDER)
+//                        restartApp(activity!!)
                     }
                 })
             }
@@ -145,7 +146,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         btnChatActions.setOnClickListener(this)
         btn_send_message.setOnClickListener(this)
         iv_bill_headr_chat.setOnClickListener(this)
-        ib_back_haeder_chat.setOnClickListener(this)
+        btnLocation.setOnClickListener(this)
 
         model.listenReceiveMessage()
         model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
@@ -185,7 +186,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                 startActivity(Intent(context, CloseOrderActivity::class.java)
                         .putExtra(ARG_COURIER, user))
             }
-            ib_back_haeder_chat -> {
+            btnLocation -> {
                 mListener?.onChatFragmentInteract(BACK)
             }
         }

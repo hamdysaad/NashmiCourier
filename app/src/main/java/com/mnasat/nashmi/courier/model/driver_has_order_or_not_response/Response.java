@@ -27,6 +27,10 @@ public class Response implements Serializable
     @Expose
     private Double price;
 
+    @SerializedName("orderNumber")
+    @Expose
+    private String orderNumber;
+
     private int stepNumber;
 
     private boolean disableCancelOrder;
@@ -55,6 +59,14 @@ public class Response implements Serializable
 
     public void setDisableCancelOrder(boolean disableCancelOrder) {
         this.disableCancelOrder = disableCancelOrder;
+    }
+
+    public String getOrderNumber() {
+        return orderNumber;
+    }
+
+    public void setOrderNumber(String orderNumber) {
+        this.orderNumber = orderNumber;
     }
 
     public List<Item> getItems() {

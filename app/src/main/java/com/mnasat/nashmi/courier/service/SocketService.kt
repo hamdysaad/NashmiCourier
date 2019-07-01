@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.service
 
 import android.app.*
+import android.arch.lifecycle.MutableLiveData
 import android.content.Intent
 import android.util.Log
 import android.os.*
@@ -18,6 +19,7 @@ import retrofit2.Response
 import java.lang.Exception
 
 class SocketService : Service(), HubConnectionListener {
+    private var isServiceFinished: Boolean = false
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
     var mainActivity: MainActivity? = null
@@ -32,9 +34,9 @@ class SocketService : Service(), HubConnectionListener {
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
-//        val SERVER_URL = "http://dev.nashmi.co/socket"
+        //        val SERVER_URL = "http://dev.nashmi.co/socket"
         val SERVER_URL = "http://stage.nashmi.co/socket"
-//        val SERVER_URL = "http://192.168.43.96/socket"
+        //        val SERVER_URL = "http://192.168.43.96/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
@@ -61,6 +63,9 @@ class SocketService : Service(), HubConnectionListener {
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
+            if (!isServiceFinished){
+                connection?.connect()
+            }
         }
     }
 
@@ -86,6 +91,10 @@ class SocketService : Service(), HubConnectionListener {
         Log.d("Socket Service", "disconnected")
 //        subscribeSocketError()
 //        thread?.interrupt()
+
+        if (!isServiceFinished){
+            connection?.connect()
+        }
     }
 
     override fun onError(exception: Exception?) {
@@ -197,11 +206,13 @@ class SocketService : Service(), HubConnectionListener {
         val receiveMessageListner = HubEventListener {
             val jsonData = it!!.arguments[0]
             val jsonObject: JsonObject? = jsonData.asJsonObject
+            Log.d(TAG,"Order received")
             var mainActivityIntent = Intent(this, MainActivity::class.java)
             mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
             mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             startActivity(mainActivityIntent)
         }
+
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
 
@@ -230,6 +241,7 @@ class SocketService : Service(), HubConnectionListener {
 
     override fun onDestroy() {
         super.onDestroy()
+        isServiceFinished = true
         if (connection != null) {
             try {
                 if (isSocketConnected) {

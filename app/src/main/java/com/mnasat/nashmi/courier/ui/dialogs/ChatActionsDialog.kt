@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.*
 
@@ -35,6 +36,8 @@ class ChatActionsDialog : View.OnClickListener {
     private var cancelOrder: LinearLayout? = null
     private var makeAComplaint: LinearLayout? = null
     private var orderDetails: LinearLayout? = null
+    private var cancelOrderLine: View? = null
+    private var issue_invoice_line: View? = null
 
     fun showDialog(activity: Activity, chatActionsListener: ChatActionsListener, isDisableCancelOrder: Boolean, stepNumber: Int) {
         dialog = Dialog(activity)
@@ -50,13 +53,23 @@ class ChatActionsDialog : View.OnClickListener {
         cancelOrder = dialog?.findViewById(R.id.cancelOrder)
         makeAComplaint = dialog?.findViewById(R.id.makeAComplaint)
         orderDetails = dialog?.findViewById(R.id.orderDetails)
+        cancelOrderLine = dialog?.findViewById(R.id.cancelOrderLine)
+        issue_invoice_line = dialog?.findViewById(R.id.issue_invoice_line)
 
+        if (FastSave.getInstance().getString(IS_ISSUE_INVOICED,"") != ""){
+            issuingAnInvoice?.visibility = View.GONE
+            issue_invoice_line?.visibility = View.GONE
+        }
 
-        if (stepNumber >= 2)
+        if (stepNumber >= 2) {
             cancelOrder?.visibility = View.GONE
+            cancelOrderLine?.visibility = View.GONE
+        }
 
-        if (isDisableCancelOrder)
+        if (isDisableCancelOrder) {
             cancelOrder?.visibility = View.GONE
+            cancelOrderLine?.visibility = View.GONE
+        }
 
         viewSelectImage?.setOnClickListener(this)
         viewShareLocation?.setOnClickListener(this)
@@ -64,6 +77,7 @@ class ChatActionsDialog : View.OnClickListener {
         cancelOrder?.setOnClickListener(this)
         ivClose?.setOnClickListener(this)
         orderDetails?.setOnClickListener(this)
+        makeAComplaint?.setOnClickListener(this)
 
         val window = dialog?.window
         window?.setLayout(

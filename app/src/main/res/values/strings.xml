@@ -153,6 +153,7 @@
     <string name="azez_mohamed">Azez Mohamed</string>
     <string name="_4_9">4.9</string>
     <string name="done">Done</string>
+    <string name="km">Km</string>
 
     <string name="on_way_to_client">On way to client</string>
     <string name="aziz_mohamed">Aziz Mohamed</string>
@@ -230,6 +231,8 @@
     <string name="google_map">Google map</string>
     <string name="sum">Sum</string>
     <string name="products">Products</string>
+    <string name="please_select_reason">Please select reason</string>
+    <string name="order_items">Order items</string>
 
     <string-array name="arr_order_steps">
         <item>Order Accepted</item>

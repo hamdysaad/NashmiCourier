@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="20dp"
-        android:text="@string/order_details"
+        android:text="@string/order_items"
         android:textColor="@color/yellow_orange"
         android:textSize="18sp"
         app:layout_constraintEnd_toEndOf="parent"

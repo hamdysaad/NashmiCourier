@@ -80,7 +80,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         if (id == 1) {
             Log.d(TAG, "step " + step)
             updateOrderStatusModel.status = step + 2
-            updateOrderStatusModel.orderId = response.order.id
+            updateOrderStatusModel.orderId = response?.order?.id
             Log.d(TAG, "Status " + updateOrderStatusModel.status)
             Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
@@ -96,16 +96,15 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     }
 
     private fun finishOrder() {
+        rateDialog.dismissRateDialog()
         btnChangeStatus.isEnabled = false
         FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
         FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
         FastSave.getInstance().deleteValue(ORDER_ID)
         FastSave.getInstance().deleteValue(CLIENT_DATA)
         FastSave.getInstance().deleteValue(DELIVERY_FEE)
-        val mainActivityIntent = Intent(activity, MainActivity::class.java)
-        mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        activity!!.finish()
-        startActivity(mainActivityIntent)
+        FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
+        FastSave.getInstance().deleteValue(ORDER_NUMBER)
     }
 
     override fun locationCancelled() {
@@ -202,6 +201,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     var args: Bundle? = null
     lateinit var rootView: View
     lateinit var ivMask: FrameLayout
+    var rateDialog = RateDialog()
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -251,12 +251,12 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             when {
                 step < 2 ->
 
-                startActivity(Intent(activity, MapBoxActivity::class.java)
-                        .putExtra(CURRENT_LAT, oldLocationLat)
-                        .putExtra(CURRENT_LNG, oldLocationLong)
-                        .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
-                        .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
-                )
+                    startActivity(Intent(activity, MapBoxActivity::class.java)
+                            .putExtra(CURRENT_LAT, oldLocationLat)
+                            .putExtra(CURRENT_LNG, oldLocationLong)
+                            .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
+                            .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                    )
                 else ->
                     startActivity(Intent(activity, MapBoxActivity::class.java)
                             .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
@@ -318,8 +318,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
         orderStatus.observe(this, Observer {
             if (it != null && it == 4) {
-                RateDialog().showDialog(activity!!, object : RateDialog.RateDialogListener {
+
+                rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
                     override fun onSendRate(rateInfo: RateInfo) {
+                        rateDialog.dismissRateDialog()
                         callRateUser(rateInfo)
                     }
                 })
@@ -403,22 +405,26 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         model.rateStatusCode.observe(this, Observer {
             if (it == null)
                 return@Observer
-
             showSuccessToast(activity!!, getString(R.string.thank_you_for_rating))
-//            RateDialog().dismissRateDialog()
+
             when (it) {
-                SUCCESS -> finishOrder()
-                else -> finishOrder()
+                SUCCESS -> {
+                    finishOrder()
+                    mListener?.onOrderProcessFragmentInteract()
+                }
+                else -> {
+                    finishOrder()
+                    mListener?.onOrderProcessFragmentInteract()
+                }
             }
         })
 
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
-                finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
             }
         })
 
-//        step_view_order_process.go(1, true)
         step_view_order_process.go(step, true)
         btnChangeStatus.text = context!!.resources.getStringArray(R.array.arr_order_steps)[0].toString()
 
@@ -525,8 +531,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
          }, 3000)*/
     }
 
+
+
     private fun setUiData() {
-        if (response.order != null) {
+        if (response.order != null && response.user !=null) {
             updateOrderStatusModel.orderId = response.order.id
             clientName = response.user.fullName
             clientPhoneNumber = response.user.phoneNumber
