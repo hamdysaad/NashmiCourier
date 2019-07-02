@@ -88,9 +88,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             cancelOrderContainer.visibility = View.GONE
             userData?.isDisableCancelOrder = true
             orderStatus.postValue(step)
-            /*if (step == 4) {
-                finishOrder()
-            }*/
+
         }
 
     }
@@ -234,6 +232,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         disableBackButton(rootView, true, activity!!)
         (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
 
+
         return rootView
     }
 
@@ -317,14 +316,20 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
 
         orderStatus.observe(this, Observer {
-            if (it != null && it == 4) {
+            if (it !=null) {
+                if (it >=2){
+                    cancelOrderContainer.visibility = View.GONE
+                }
+                if (it == 4) {
 
-                rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
-                    override fun onSendRate(rateInfo: RateInfo) {
-                        rateDialog.dismissRateDialog()
-                        callRateUser(rateInfo)
-                    }
-                })
+                    rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
+                        override fun onSendRate(rateInfo: RateInfo) {
+                            rateDialog.dismissRateDialog()
+                            callRateUser(rateInfo)
+                        }
+                    })
+                }
+
             }
         })
 
@@ -497,9 +502,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     private fun moveToNextStep(status: Int) {
 //        val statusIndex = status - 1
         step_view_order_process.go(status, true)
-        if (status != 4) {
-            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status].toString()
-            btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status].toString()
+        if (status < 5) {
+            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status-1].toString()
+            btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status-1].toString()
         }
     }
 
@@ -538,6 +543,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             updateOrderStatusModel.orderId = response.order.id
             clientName = response.user.fullName
             clientPhoneNumber = response.user.phoneNumber
+            Log.d(TAG,clientPhoneNumber)
             pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
             dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
 

@@ -235,6 +235,16 @@
     <string name="order_items">Order items</string>
     <string name="are_you_sure_you_want_to_change_the_status">Are you sure you want to change the status?</string>
     <string name="confirmation_message">Confirmation message</string>
+    <string name="tutorial_header_1">Earn in your spare time</string>
+    <string name="tutorial_body_1">Switch your status from (offline) to offline without having to close the application</string>
+    <string name="tutorial_header_2">Delivery without commission</string>
+    <string name="tutorial_body_2">Received full refund without commission deduction</string>
+    <string name="tutorial_header_3">Tracking maps</string>
+    <string name="tutorial_body_3">Track the store\'s location and place of delivery via Google Maps</string>
+    <string name="tutorial_header_4">Follow your request</string>
+    <string name="tutorial_body_4">Continue on the map and continue with it</string>
+    <string name="tutorial_header_5">We are here to serve you!</string>
+    <string name="tutorial_body_5">If you encounter any problem, contact technical support by phone. Technical application is available 24/7</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

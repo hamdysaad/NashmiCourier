@@ -55,7 +55,7 @@ class SocketService : Service(), HubConnectionListener {
         connection?.subscribeToEvent(event, eventListener)
     }
 
-    fun sendMessage(event: String, parameters: Any) {
+    fun sendMessage(event: String?, parameters: Any?) {
         this.event = event
         this.parameters = parameters
         try {
@@ -75,6 +75,7 @@ class SocketService : Service(), HubConnectionListener {
         /*if (event != null && parameters != null) {
             sendMessage(event!!, parameters!!)
         }*/
+        sendMessage(event,parameters)
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
         updateDriverLocation()

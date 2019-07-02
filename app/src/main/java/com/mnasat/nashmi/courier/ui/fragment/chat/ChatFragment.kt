@@ -82,7 +82,6 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                         cancelOrder.cancellationReasonId = "" + reasonId
                         model.sendCancelReason(cancelOrder)
                         mListener?.onChatFragmentInteract(CANCEL_ORDER)
-//                        restartApp(activity!!)
                     }
                 })
             }
@@ -107,7 +106,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
     private val mMessages = ArrayList<Message>()
     private lateinit var model: ChatViewModel
     private lateinit var user: Response
-    private lateinit var userData: User
+    private var userData: User? = null
     lateinit var dialog: BottomSheetDialog
     lateinit var msgHandler: MessageHandler
     lateinit var rootView: View
@@ -141,8 +140,10 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         mAdapter = MessageAdapter(this.context!!, mMessages)
         recyclerChat.adapter = mAdapter
         recyclerChat.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.VERTICAL, false)
-        tvOwnerName.text = userData.fullName
-        tvRate.text = userData.rate.toString()
+        if (userData != null) {
+            tvOwnerName.text = userData!!.fullName
+            tvRate.text = userData!!.rate?.toString()
+        }
         msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
         btn_call_driver_chat_screen.setOnClickListener(this)
         btnChatActions.setOnClickListener(this)
@@ -164,7 +165,8 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
     override fun onClick(v: View?) {
         when (v) {
             btn_call_driver_chat_screen -> {
-                makeCall(this.activity!!, userData.phoneNumber)
+                if (userData != null)
+                    makeCall(this.activity!!, userData!!.phoneNumber)
             }
             btnChatActions -> {
                 if (activity != null) {
@@ -194,16 +196,6 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         }
     }
 
-    private fun initOnBackPressed() {
-        view!!.isFocusableInTouchMode = true
-        view!!.requestFocus()
-        view!!.setOnKeyListener { v, keyCode, event ->
-            if (event.action == KeyEvent.ACTION_UP && keyCode == KeyEvent.KEYCODE_BACK) {
-                mListener?.onChatFragmentInteract(BACK)
-                true
-            } else false
-        }
-    }
 
     override fun onAttach(activity: Context?) {
         super.onAttach(activity)
@@ -226,7 +218,8 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         }
         super.onActivityResult(requestCode, resultCode, intent)
 
-        if (requestCode == RC_OPEN_CAMERA) {
+//        if (requestCode == RC_OPEN_CAMERA) {
+        if (requestCode == EASY_IMAGE_OPEN_CAMERA) {
             EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
                     e!!.printStackTrace()
@@ -266,15 +259,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
             } else {
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
-            /* when {
-                 !FROM_ISSUE_INVOICE -> {
 
-                 }
-                 else -> {
-                     sendImageListener?.imageBitmapData(bitmap)
-                     FROM_ISSUE_INVOICE = false
-                 }
-             }*/
         }
     }
 
@@ -297,6 +282,18 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         super.onDestroyView()
         if (activity != null) {
             hideKeyboardFromFragment(activity!!, rootView)
+        }
+    }
+
+
+    private fun initOnBackPressed() {
+        view!!.isFocusableInTouchMode = true
+        view!!.requestFocus()
+        view!!.setOnKeyListener { v, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_UP && keyCode == KeyEvent.KEYCODE_BACK) {
+                mListener?.onChatFragmentInteract(BACK)
+                true
+            } else false
         }
     }
 

@@ -83,27 +83,27 @@ class TutorialFragment : BaseFragment() {
         // prepare data
         val scr1 = PaperOnboardingPage(
                 getString(R.string.tutorial_header_1), getString(R.string.tutorial_body_1),
-                Color.parseColor("#faaf3b"), R.drawable.ic_tutorial_1, R.drawable.ic_small_tutorial_1
+                Color.parseColor("#faaf3b"), R.drawable.s_11, R.drawable.s_12
         )
 
         val scr2 = PaperOnboardingPage(
                 getString(R.string.tutorial_header_2), getString(R.string.tutorial_body_2),
-                Color.parseColor("#333333"), R.drawable.ic_tutorial_2, R.drawable.ic_small_tutorial_2
+                Color.parseColor("#333333"), R.drawable.group_649, R.drawable.money
         )
 
         val scr3 = PaperOnboardingPage(
                 getString(R.string.tutorial_header_3), getString(R.string.tutorial_body_3),
-                Color.parseColor("#faaf3b"), R.drawable.ic_tutorial_3, R.drawable.ic_small_tutorial_3
+                Color.parseColor("#faaf3b"), R.drawable.s_3, R.drawable.group_624
         )
 
         val scr4 = PaperOnboardingPage(
                 getString(R.string.tutorial_header_4), getString(R.string.tutorial_body_4),
-                Color.parseColor("#333333"), R.drawable.ic_tutorial_4, R.drawable.ic_small_tutorial_4
+                Color.parseColor("#333333"), R.drawable.group_637, R.drawable._45944
         )
 
         val scr5 = PaperOnboardingPage(
                 getString(R.string.tutorial_header_5), getString(R.string.tutorial_body_5),
-                Color.parseColor("#faaf3b"), R.drawable.ic_tutorial_5, R.drawable.ic_small_tutorial_5
+                Color.parseColor("#faaf3b"), R.drawable.s_5, R.drawable.group_626
         )
 
 

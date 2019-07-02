@@ -4,6 +4,7 @@ package com.mnasat.nashmi.courier.utilis
 //request code send from login Activity to firebase Activity
 const val RC_FIREBASE_SIGN_IN: Int = 123
 const val RC_OPEN_CAMERA: Int = 101
+const val EASY_IMAGE_OPEN_CAMERA: Int = 9068
 const val RC_OPEN_GALLERY: Int = 1
 const val TERMS_AND_CONDITIONS_URL: String = "https://www.mnasat.com/"
 const val PRVACY_POLICY_URL: String = "https://www.mnasat.com/"

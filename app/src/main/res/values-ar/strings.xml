@@ -220,6 +220,16 @@
     <string name="order_items">منتجات</string>
     <string name="are_you_sure_you_want_to_change_the_status">هل انت متاكد من تغيير الحالة؟</string>
     <string name="confirmation_message">رسالة تاكيد</string>
+    <string name="tutorial_header_1">اكسب في وقت فراغك</string>
+    <string name="tutorial_body_1">حول حالتك من (غير متصل) الي (متصل)دون الحاجه لإغلاق التطبيق</string>
+    <string name="tutorial_header_2">توصيل بدون عمولة</string>
+    <string name="tutorial_body_2">استلم كامل المبلغ دون خصم عمولة</string>
+    <string name="tutorial_header_3">تتبع الخرائط</string>
+    <string name="tutorial_body_3">تتبع موقع المتجر ومكان التوصيل عبر خرائط القوقل ماب</string>
+    <string name="tutorial_header_4">تابع طلبك</string>
+    <string name="tutorial_body_4">تابع النشمي على الخريطة وتواصل معه</string>
+    <string name="tutorial_header_5">نحن هنا لخدمتك!</string>
+    <string name="tutorial_body_5">ان واجهتك أي مشكلة تواصل مع الدعم الفني هاتفياًوعبر التطبيق الفني متاحين 24 ساعة طوال الأسبوع</string>
 
 
     <string-array name="arr_order_steps">
