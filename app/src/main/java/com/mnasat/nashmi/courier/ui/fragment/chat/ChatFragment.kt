@@ -13,6 +13,7 @@ import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.util.Log
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -119,7 +120,8 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         //get order object from previous fragment
         if (arguments != null) {
             user = arguments!!.getSerializable(ARG_COURIER) as Response
-            userData = user.user
+            if (user.user != null)
+                userData = user.user
         }
     }
 
@@ -192,6 +194,17 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         }
     }
 
+    private fun initOnBackPressed() {
+        view!!.isFocusableInTouchMode = true
+        view!!.requestFocus()
+        view!!.setOnKeyListener { v, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_UP && keyCode == KeyEvent.KEYCODE_BACK) {
+                mListener?.onChatFragmentInteract(BACK)
+                true
+            } else false
+        }
+    }
+
     override fun onAttach(activity: Context?) {
         super.onAttach(activity)
         try {
@@ -253,15 +266,15 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
             } else {
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
-           /* when {
-                !FROM_ISSUE_INVOICE -> {
+            /* when {
+                 !FROM_ISSUE_INVOICE -> {
 
-                }
-                else -> {
-                    sendImageListener?.imageBitmapData(bitmap)
-                    FROM_ISSUE_INVOICE = false
-                }
-            }*/
+                 }
+                 else -> {
+                     sendImageListener?.imageBitmapData(bitmap)
+                     FROM_ISSUE_INVOICE = false
+                 }
+             }*/
         }
     }
 
@@ -269,6 +282,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
     override fun onResume() {
         super.onResume()
         keyboardAdjustResize(activity!!)
+        initOnBackPressed()
         (activity as MainActivity).showOrHideToolbar(false)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }

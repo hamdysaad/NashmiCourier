@@ -218,13 +218,22 @@
     <string name="products">المنتجات</string>
     <string name="please_select_reason">من فضلك اختر سبب</string>
     <string name="order_items">منتجات</string>
+    <string name="are_you_sure_you_want_to_change_the_status">هل انت متاكد من تغيير الحالة؟</string>
+    <string name="confirmation_message">رسالة تاكيد</string>
 
 
     <string-array name="arr_order_steps">
-        <item>Order Accepted</item>
-        <item>Picking up the order</item>
-        <item>On the way</item>
-        <item>Completing delivery</item>
+        <item>تم قبول الطلب</item>
+        <item>التقاط الطلب</item>
+        <item>فى الطريق</item>
+        <item>اكتمل التسليم</item>
+    </string-array>
+
+    <string-array name="btn_arr_order_steps">
+        <item>تغيير الحالة الى التقاط الطلب</item>
+        <item>تغيير الحالة الى فى الطريق</item>
+        <item>تغيير الحالة الى اكتمل التسليم</item>
+        <item>اكتمل التسليم</item>
     </string-array>
 
 </resources>

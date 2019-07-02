@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="300.25dp"
-    android:layout_height="200.5dp"
+    android:layout_height="180.5dp"
     android:background="@drawable/order_status_backgoround">
 
 
@@ -11,15 +11,17 @@
         android:id="@+id/tvChangeStatus"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="23dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
         android:gravity="center_horizontal"
-        android:text="@string/change_status"
+        android:text="@string/are_you_sure_you_want_to_change_the_status"
         android:textColor="@color/onyx"
         android:textSize="12.5sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="@+id/cLProcessed"
-        app:layout_constraintStart_toStartOf="@+id/cLProcessed"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView29" />
 
     <android.support.constraint.ConstraintLayout
         android:id="@+id/cLCancelOrder"
@@ -69,12 +71,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
             android:layout_marginEnd="5dp"
-            android:text="@string/processed"
             android:gravity="center"
+            android:paddingTop="3dp"
+            android:paddingBottom="8dp"
+            android:text="@string/processed"
             android:textColor="@color/yellow_orange"
             android:textSize="14.25sp"
-            android:paddingBottom="8dp"
-            android:paddingTop="3dp"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
@@ -84,18 +87,47 @@
 
     <Button
         android:id="@+id/btnDone"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="40dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="8dp"
         android:layout_marginBottom="18dp"
         android:background="@drawable/active_btn_rounded_bg"
-        android:text="@string/done"
+        android:text="@string/yes"
+        android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14.5sp"
-        android:textAllCaps="false"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/cLProcessed"
-        app:layout_constraintStart_toStartOf="@+id/cLProcessed"
+        app:layout_constraintEnd_toEndOf="@+id/tvChangeStatus"
+        app:layout_constraintStart_toEndOf="@+id/btnNo"
         app:layout_constraintTop_toBottomOf="@+id/cLProcessed" />
+
+    <TextView
+        android:id="@+id/textView29"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/confirmation_message"
+        android:textColor="@color/yellow_orange"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnNo"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/unactive_btn_rounded_bg"
+        android:text="@string/no"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toBottomOf="@+id/btnDone"
+        app:layout_constraintEnd_toStartOf="@+id/btnDone"
+        app:layout_constraintStart_toStartOf="@+id/tvChangeStatus"
+        app:layout_constraintTop_toTopOf="@+id/btnDone" />
 
 </android.support.constraint.ConstraintLayout>

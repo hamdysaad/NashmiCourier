@@ -262,6 +262,15 @@ dependencies {
 
     //intercom
     implementation 'io.intercom.android:intercom-sdk-base:5.+'
+
+
+    //tutorial
+    implementation 'com.ramotion.paperonboarding:paper-onboarding:1.1.1'
+
+    //animation
+    implementation 'bg.devlabs.transitioner:transitioner:1.3'
+    implementation 'com.daimajia.easing:library:2.0@aar'
+    implementation 'com.daimajia.androidanimations:library:2.3@aar'
 }
 repositories {
     mavenCentral()

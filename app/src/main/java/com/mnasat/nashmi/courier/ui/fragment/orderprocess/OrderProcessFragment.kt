@@ -362,7 +362,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
             }
             userData?.stepNumber = step
-            args!!.putSerializable(ARG_COURIER, userData)
+            args?.putSerializable(ARG_COURIER, userData)
             Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
         }
         model.listenOrderStatus()
@@ -426,7 +426,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         })
 
         step_view_order_process.go(step, true)
-        btnChangeStatus.text = context!!.resources.getStringArray(R.array.arr_order_steps)[0].toString()
+        btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()
 
 
 
@@ -490,7 +490,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         ratingDetail.comment = rateInfo.notes
         ratingDetailsDto.add(ratingDetail)
         rateUserModel.orderId = orderId
-        rateUserModel.ratingDetailsDto = ratingDetailsDto
+//        rateUserModel.ratingDetailsDto = ratingDetailsDto
         model.rateUser(rateUserModel)
     }
 
@@ -499,7 +499,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         step_view_order_process.go(status, true)
         if (status != 4) {
             tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status].toString()
-            btnChangeStatus.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status].toString()
+            btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status].toString()
         }
     }
 

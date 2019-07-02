@@ -388,7 +388,8 @@ class PickupLocationFragment : Fragment()
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
         tvTotalCost.text = "" + response?.price
-        tvTotalDistance.text = "" + response?.distance
+        val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
+        tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
         orderId = response?.order?.id
         FastSave.getInstance().saveString(ORDER_ID, orderId)
         val clientProfilePic = response?.user?.profilePictureUrl
@@ -412,7 +413,7 @@ class PickupLocationFragment : Fragment()
                     lastLocation?.longitude,
                     response.order?.pickupLocation?.latitude,
                     response.order?.pickupLocation?.longitude
-            ), 5)
+            ), 1)
 
 
             tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
@@ -422,7 +423,7 @@ class PickupLocationFragment : Fragment()
                     response.order?.pickupLocation?.longitude,
                     response.order?.dropOffLocation?.latitude,
                     response.order?.dropOffLocation?.longitude)
-                    , 5)
+                    , 1)
 
             tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
 
@@ -570,9 +571,9 @@ class PickupLocationFragment : Fragment()
             mainActivityViewModel.getDriverState()
             mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
                 if (it != null) {
-                    val args = Bundle()
-                    args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                    Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+                    /*  val args = Bundle()
+                      args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
+                      Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
                 }
             })
         }

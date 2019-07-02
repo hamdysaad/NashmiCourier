@@ -92,8 +92,9 @@ class SocketService : Service(), HubConnectionListener {
 //        subscribeSocketError()
 //        thread?.interrupt()
 
-        if (!isServiceFinished){
-            connection?.connect()
+        if (!isServiceFinished && !isSocketConnected){
+            Thread.sleep(3000)
+            doConnectSocket()
         }
     }
 
@@ -193,11 +194,10 @@ class SocketService : Service(), HubConnectionListener {
 
     private fun doConnectSocket() {
         if (!isSocketConnected) {
-            SystemClock.sleep(2000)
+//            SystemClock.sleep(2000)
             TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
             connection = WebSocketHubConnectionP2(SERVER_URL,TOKEN)
-            val connect = ConnectSocket()
-            Thread(connect).start()
+            connection!!.connect()
             connection?.addListener(this)
         }
     }

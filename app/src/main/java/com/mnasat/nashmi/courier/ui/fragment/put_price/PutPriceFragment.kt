@@ -112,7 +112,6 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     override fun onStop() {
         super.onStop()
-//        keyboardAdjustNothing(activity!!)
         hideKeyboardFromFragment(activity!!,v!!)
         keyboardAdjustResize(activity!!)
     }

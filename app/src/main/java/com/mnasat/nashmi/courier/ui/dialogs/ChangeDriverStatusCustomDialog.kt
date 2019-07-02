@@ -31,6 +31,7 @@ class ChangeDriverStatusCustomDialog {
     private var cLCancelOrder: ConstraintLayout? = null
     private var cLProcessed: ConstraintLayout? = null
     private var btnDone: Button? = null
+    private var btnNo: Button? = null
     var changeStatusListener: ChangeStatusListener? = null
 
     var context: Context? = null
@@ -50,21 +51,12 @@ class ChangeDriverStatusCustomDialog {
         cLCancelOrder = dialog?.findViewById(R.id.cLCancelOrder)
         cLProcessed = dialog?.findViewById(R.id.cLProcessed)
         btnDone = dialog?.findViewById(R.id.btnDone)
+        btnNo = dialog?.findViewById(R.id.btnNo)
 
 
-        cLCancelOrder!!.setOnClickListener {
-            id = 0
-            tvCancelOrder?.setTextColor(ContextCompat.getColor(context!!,R.color.selectiveyellow))
-            tvProcessed?.setTextColor(ContextCompat.getColor(context!!,R.color.darkjunglegreen))
 
-        }
-
-
-        cLProcessed!!.setOnClickListener {
-            id = 1
-            tvProcessed?.setTextColor(ContextCompat.getColor(context!!,R.color.yellow_orange))
-            tvCancelOrder?.setTextColor(ContextCompat.getColor(context!!,R.color.darkjunglegreen))
-
+        btnNo?.setOnClickListener {
+            dialog!!.dismiss()
         }
 
 

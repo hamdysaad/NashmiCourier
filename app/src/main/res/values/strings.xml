@@ -233,12 +233,21 @@
     <string name="products">Products</string>
     <string name="please_select_reason">Please select reason</string>
     <string name="order_items">Order items</string>
+    <string name="are_you_sure_you_want_to_change_the_status">Are you sure you want to change the status?</string>
+    <string name="confirmation_message">Confirmation message</string>
 
-    <string-array name="arr_order_steps">
+    <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>
         <item>On the way</item>
-        <item>Completing delivery</item>
+        <item>Completed delivery</item>
+    </string-array>
+
+    <string-array name="btn_arr_order_steps">
+        <item>Change status to picking up order</item>
+        <item>Change status to on the way</item>
+        <item>Change status to completing delivery</item>
+        <item>Completed delivery</item>
     </string-array>
 
 </resources>

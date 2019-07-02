@@ -25,9 +25,9 @@ class MainActivityRepo {
                         if (responseDriver.code() == 200) {
                             driverStateResponse = responseDriver.body() as GetDriverOrderStatesResponse
                             mLDDriverStateResponse.postValue(driverStateResponse)
-                        }else if(responseDriver.code() == 400 || responseDriver.code() == 401){
+                        }/*else if(responseDriver.code() == 400 || responseDriver.code() == 401){
                             getDriverStates()
-                        }
+                        }*/
                     }
 
                     override fun onError(e: Throwable) {

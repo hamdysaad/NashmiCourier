@@ -164,7 +164,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun restartOrderCycle(){
-        popUpFragment()
+        navigateToHome()
         popUpFragment()
         enableOrDisableToolbarMenuButton(true)
         showOrHideToolbarButtonsButton(true)
@@ -211,6 +211,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 .setPopEnterAnim(R.anim.anim_slide_in_from_left)
                 .setPopExitAnim(R.anim.anim_slide_out_from_left)
                 .build()
+    }
+
+    private fun navigateToHome(){
+        navController?.popBackStack(R.id.pickupLocationFragment,false)
     }
 
     private fun popUpFragment() {
@@ -290,10 +294,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
-            val count = supportFragmentManager.backStackEntryCount
-            if (count == 0) {
-                super.onBackPressed()
-                //additional code
+                //if back pressed from home fragment then finish
                 val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
                 navHost?.let { navFragment ->
                     if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
@@ -308,9 +309,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         super.onBackPressed()
                     }
                 }
-            } else {
-                supportFragmentManager.popBackStack()
-            }
         }
     }
 
