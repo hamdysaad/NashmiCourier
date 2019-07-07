@@ -27,6 +27,7 @@ class SocketService : Service(), HubConnectionListener {
     private var event: String? = null
     private var parameters: Any? = null
     val SOCKET_TAG = "testSocket"
+    var isFirstLaunch: Int = 0
     var isServiceTokenRefreshed = false
     private var socketServiceRepo: SocketServiceRepo = SocketServiceRepo()
 
@@ -63,7 +64,7 @@ class SocketService : Service(), HubConnectionListener {
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
-            if (!isServiceFinished){
+            if (!isServiceFinished) {
                 connection?.connect()
             }
         }
@@ -72,13 +73,15 @@ class SocketService : Service(), HubConnectionListener {
     override fun onConnected() {
         Log.d("Socket Service", "connected")
         isSocketConnected = true
+        isFirstLaunch++
         /*if (event != null && parameters != null) {
             sendMessage(event!!, parameters!!)
         }*/
-        sendMessage(event,parameters)
+        sendMessage(event, parameters)
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
-        updateDriverLocation()
+        if ( isFirstLaunch<2)
+            updateDriverLocation()
 
         thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
         thread?.start()
@@ -93,7 +96,7 @@ class SocketService : Service(), HubConnectionListener {
 //        subscribeSocketError()
 //        thread?.interrupt()
 
-        if (!isServiceFinished && !isSocketConnected){
+        if (!isServiceFinished && !isSocketConnected) {
             Thread.sleep(3000)
             doConnectSocket()
         }
@@ -135,7 +138,7 @@ class SocketService : Service(), HubConnectionListener {
         val b = intent?.extras
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
-
+        isFirstLaunch = 0
         /*val connect = ConnectSocket()
         Thread(connect).start()*/
         connection!!.connect()
@@ -197,7 +200,7 @@ class SocketService : Service(), HubConnectionListener {
         if (!isSocketConnected) {
 //            SystemClock.sleep(2000)
             TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
-            connection = WebSocketHubConnectionP2(SERVER_URL,TOKEN)
+            connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             connection!!.connect()
             connection?.addListener(this)
         }
@@ -207,7 +210,7 @@ class SocketService : Service(), HubConnectionListener {
         val receiveMessageListner = HubEventListener {
             val jsonData = it!!.arguments[0]
             val jsonObject: JsonObject? = jsonData.asJsonObject
-            Log.d(TAG,"Order received")
+            Log.d(TAG, "Order received")
             var mainActivityIntent = Intent(this, MainActivity::class.java)
             mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
             mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK

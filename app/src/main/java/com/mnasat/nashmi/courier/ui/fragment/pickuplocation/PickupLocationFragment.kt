@@ -236,6 +236,7 @@ class PickupLocationFragment : Fragment()
         })
 
         btnAccept.setOnClickListener {
+            model.subscribeSocketError()
             acceptOrderModel.orderId = orderId
             SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
             val args = Bundle()
@@ -246,6 +247,7 @@ class PickupLocationFragment : Fragment()
 
         btnReject.setOnClickListener {
             if (activity != null) {
+                model.subscribeSocketError()
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
             }

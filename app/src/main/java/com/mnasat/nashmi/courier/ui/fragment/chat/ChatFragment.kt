@@ -110,6 +110,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
     lateinit var dialog: BottomSheetDialog
     lateinit var msgHandler: MessageHandler
     lateinit var rootView: View
+    private val TAG = ChatFragment::class.java.simpleName
     var FROM_ISSUE_INVOICE = false
     var sendImageListener: SendImageToIssueInvoice? = null
     private var mListener: OnChatFragmentInteract? = null
@@ -153,6 +154,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
 
         model.listenReceiveMessage()
         model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
+            Log.d(TAG, "" + receivedMessage)
             mMessages.add(receivedMessage!!)
             mAdapter!!.notifyItemInserted(mMessages.size - 1)
             Log.d("ChatFragment", "Message sent")
@@ -218,8 +220,29 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         }
         super.onActivityResult(requestCode, resultCode, intent)
 
-//        if (requestCode == RC_OPEN_CAMERA) {
-        if (requestCode == EASY_IMAGE_OPEN_CAMERA) {
+
+
+        if (requestCode == RC_OPEN_GALLERY) {
+            var bitmap: Bitmap? = null
+            bitmap = getSelectedImageFromGallery(this.activity!!, intent)
+            if (bitmap == null) {
+                Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            if (NetworkingUtils.isNetworkConnected) {
+                val req = MessageRequest()
+                req.orderId = user.order.id
+                req.imageBase64 = encodeBitmapToBase64(bitmap)!!
+                req.type = MessageResponse.IMAGE
+                model.sendMessage(req)
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            }
+
+        }
+
+        /*if (requestCode == RC_OPEN_CAMERA)*/ else {
             EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
                     e!!.printStackTrace()
@@ -240,26 +263,6 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                     }
                 }
             })
-        }
-
-        if (requestCode == RC_OPEN_GALLERY) {
-            var bitmap: Bitmap? = null
-            bitmap = getSelectedImageFromGallery(this.activity!!, intent)
-            if (bitmap == null) {
-                Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
-                return
-            }
-
-            if (NetworkingUtils.isNetworkConnected) {
-                val req = MessageRequest()
-                req.orderId = user.order.id
-                req.imageBase64 = encodeBitmapToBase64(bitmap)!!
-                req.type = MessageResponse.IMAGE
-                model.sendMessage(req)
-            } else {
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-
         }
     }
 

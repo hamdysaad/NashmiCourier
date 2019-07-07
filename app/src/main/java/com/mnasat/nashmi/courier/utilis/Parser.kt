@@ -25,7 +25,7 @@ object Parser {
            val pickupLocationObj = PickupLocation()
            val dropOffLocationObj = DropOffLocation()
            var buyerInfo: JSONObject? = null
-           if (jsonObject?.isNull("buyerInfo") != null)
+           if (jsonObject != null && !jsonObject.isNull("buyerInfo"))
                buyerInfo = jsonObject.get("buyerInfo") as JSONObject
            user.fullName = buyerInfo?.getString("fullName")
            user.phoneNumber = buyerInfo?.getString("phoneNumber").toString()
