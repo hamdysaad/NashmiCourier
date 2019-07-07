@@ -1,4 +1,5 @@
 package com.mnasat.nashmi.courier.ui.activity.splash
+
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
@@ -24,6 +25,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import io.fabric.sdk.android.Fabric
 import com.google.firebase.perf.FirebasePerformance
+import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import org.json.JSONObject
 import org.jsoup.Jsoup
 import java.io.IOException
@@ -38,10 +40,11 @@ import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 import kotlinx.android.synthetic.main.activity_splash.*
 import kotlinx.android.synthetic.main.force_update_view.*
 
-class SplashActivity : BaseActivity(),View.OnClickListener {
+class SplashActivity : BaseActivity(), View.OnClickListener {
     companion object {
     }
-    private  var mainIntent: Intent? = null
+
+    private var mainIntent: Intent? = null
     private var SPLASH_DISPLAY_LENGTH = 2500
     private var mTask: ForceUpdateAsync? = null
     private lateinit var currentVersion: String
@@ -64,13 +67,13 @@ class SplashActivity : BaseActivity(),View.OnClickListener {
 
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         getCurrentVersion()
-        btnUpdate?.setOnClickListener (this)
-        btnRetry?.setOnClickListener (this)
+        btnUpdate?.setOnClickListener(this)
+        btnRetry?.setOnClickListener(this)
     }
 
     override fun onClick(v: View?) {
-        when(v?.id){
-            R.id.btnRetry ->{
+        when (v?.id) {
+            R.id.btnRetry -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     startActivity(Intent(this@SplashActivity, SplashActivity::class.java))
                     finish()
@@ -78,7 +81,7 @@ class SplashActivity : BaseActivity(),View.OnClickListener {
                     showErrorToast(this, getString(R.string.no_internet_connection))
                 }
             }
-            R.id.btnUpdate ->{
+            R.id.btnUpdate -> {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
             }
         }
@@ -93,7 +96,7 @@ class SplashActivity : BaseActivity(),View.OnClickListener {
 
     private fun observeDriverActivationState() {
         if (NetworkingUtils.isNetworkConnected) {
-            viewModel.getDriverActivationState().observe(this,Observer { driverStatusResponse ->
+            viewModel.getDriverActivationState().observe(this, Observer { driverStatusResponse ->
                 if (driverStatusResponse != null) {
                     val isCompleted: Boolean
                     val isActivated = driverStatusResponse!!.response.isActivated
@@ -128,18 +131,25 @@ class SplashActivity : BaseActivity(),View.OnClickListener {
                             }
                         }
                     } else {
-                        Handler().postDelayed({ restartApp(application) }, 2500)
+                        Handler().postDelayed({
+                            restartApp(application)
+                            finish()
+                        }, SPLASH_DISPLAY_LENGTH.toLong())
+
                     }
                 } else {
-                    Handler().postDelayed({ restartApp(application) }, 2500)
+                    Handler().postDelayed({
+                        restartApp(application)
+                        finish()
+                    }, SPLASH_DISPLAY_LENGTH.toLong())
                 }
             })
-            viewModel.statusCode.observe(this, Observer{ integer ->
+            viewModel.statusCode.observe(this, Observer { integer ->
                 if (integer != null && (integer == 401 || integer == 500)) {
                     Handler().postDelayed({
                         startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
                         finish()
-                    }, 2500)
+                    }, SPLASH_DISPLAY_LENGTH.toLong())
                 }
             })
         } else {
@@ -154,8 +164,9 @@ class SplashActivity : BaseActivity(),View.OnClickListener {
         Handler().postDelayed({
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != null && FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
                 mainIntent = Intent(this@SplashActivity, MainActivity::class.java)
-             else
+            else {
                 mainIntent = Intent(this@SplashActivity, LoginActivity::class.java)
+            }
 
             startActivity(mainIntent)
             finish()
@@ -195,6 +206,7 @@ class SplashActivity : BaseActivity(),View.OnClickListener {
             }
             return JSONObject()
         }
+
         override fun onPostExecute(jsonObject: JSONObject) {
             if (latestVersion != null) {
                 if (!currentVersion.equals(latestVersion!!, ignoreCase = true)) {
@@ -214,9 +226,15 @@ class SplashActivity : BaseActivity(),View.OnClickListener {
     }
 
     private fun checkValidation() {
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
+        val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+        val isFirstLogin = FastSave.getInstance().getString(IS_FIRST_LOGIN, "")
+
+        if (userAccessToken.isNotEmpty())
             observeDriverActivationState()
-        else {
+       /* else if (userAccessToken.isEmpty() && isFirstLogin.isEmpty()) {
+            startActivity(Intent(this, TutorialActivity::class.java))
+            finish()
+        }*/ else {
             startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
             finish()
         }

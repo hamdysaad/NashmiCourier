@@ -5,7 +5,9 @@ import android.app.Activity
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Bitmap
+import android.net.ConnectivityManager
 import android.os.Bundle
 import android.support.design.widget.BottomSheetDialog
 import android.support.v4.app.Fragment
@@ -24,6 +26,7 @@ import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
+import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.CloseOrderActivity
@@ -114,6 +117,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
     var FROM_ISSUE_INVOICE = false
     var sendImageListener: SendImageToIssueInvoice? = null
     private var mListener: OnChatFragmentInteract? = null
+    private lateinit var connectivityReceiver: SocketConnectivityReceiver
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -129,8 +133,9 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
-
         disableBackButton(rootView, true, activity!!)
+        connectivityReceiver = SocketConnectivityReceiver()
+
         return rootView
     }
 
@@ -142,6 +147,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         recyclerChat.adapter = mAdapter
         recyclerChat.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.VERTICAL, false)
         if (userData != null) {
+            tv_order_id_header_chat.text = FastSave.getInstance().getString(ORDER_NUMBER,"")
             tvOwnerName.text = userData!!.fullName
             tvRate.text = userData!!.rate?.toString()
         }
@@ -152,7 +158,9 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         iv_bill_headr_chat.setOnClickListener(this)
         btnLocation.setOnClickListener(this)
 
-        model.listenReceiveMessage()
+        model.getChat()
+
+//        model.listenReceiveMessage()
         model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
             Log.d(TAG, "" + receivedMessage)
             mMessages.add(receivedMessage!!)
@@ -161,6 +169,21 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
 
             recyclerChat.smoothScrollToPosition(recyclerChat.adapter!!.itemCount - 1)
         })
+
+
+        model.getAllMesseges.observe(this, android.arch.lifecycle.Observer { messages ->
+            for (message in messages!!) {
+                mMessages.add(message)
+                mAdapter!!.notifyItemInserted(mMessages.size - 1)
+                recyclerChat.smoothScrollToPosition(recyclerChat.adapter!!.itemCount - 1)
+            }
+        })
+
+        model.getChatErrorMessage.observe(this, android.arch.lifecycle.Observer {
+            doToast(context!!, it!!)
+        })
+
+        reListenOnReceiveMessage()
     }
 
 
@@ -283,7 +306,9 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
 
     override fun onDestroyView() {
         super.onDestroyView()
+
         if (activity != null) {
+            activity!!.unregisterReceiver(connectivityReceiver)
             hideKeyboardFromFragment(activity!!, rootView)
         }
     }
@@ -304,4 +329,15 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         fun imageBitmapData(image: Bitmap)
     }
 
+    fun reListenOnReceiveMessage() {
+        //listen on internet connectivity
+        val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
+        activity!!.registerReceiver(connectivityReceiver, filter)
+        connectivityReceiver.isConnect.observe(this, android.arch.lifecycle.Observer {
+            if (!it!!) {
+                model.listenReceiveMessage()
+            }
+        })
+
+    }
 }

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
+import com.mnasat.nashmi.courier.model.chat.GetChatResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
@@ -110,5 +111,7 @@ interface ApiEndpointInterface {
     fun rateUser(@Body rateUserModel: RateUserModel): Deferred<Response<RateUserResponse>>
 
 
+    @GET(ApiUrls.CHAT)
+    fun getChats(@Query("orderId") orderId: String): Deferred<Response<GetChatResponse>>
 
 }

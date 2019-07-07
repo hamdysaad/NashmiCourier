@@ -1,3 +1,4 @@
+/*
 package com.mnasat.nashmi.courier.ui.fragment.help
 
 import android.os.Bundle
@@ -50,13 +51,17 @@ class HelpFragment : Fragment() {
             contactUsArrow.rotationY = 180f
             questionsAndAnswersArrow.rotationY = 180f
         }
-        initIntercomUserData()
+        */
+/*initIntercomUserData()*//*
 
-        RxView.clicks(questionsAndAnswersContainer).subscribe {
+
+       */
+/* RxView.clicks(questionsAndAnswersContainer).subscribe {
             if (activity != null) {
                 Navigation.findNavController(rootView).navigate(R.id.action_settingsFragment_to_faqFragment)
             }
-        }
+        }*//*
+
 
         RxView.clicks(contactUsContainer).subscribe {
             if (activity != null) {
@@ -70,13 +75,15 @@ class HelpFragment : Fragment() {
             }
         }
 
-        RxView.clicks(tvCallUs).subscribe {
+      */
+/*  RxView.clicks(tvCallUs).subscribe {
             if (activity != null) {
                 makeCall(this.activity!!, callUs!!)
                 remoteConfig.fetch(cacheExpiration!!)
                 remoteConfig.activateFetched()
             }
-        }
+        }*//*
+
     }
 
     private fun parseRemoteConfigStaticUrls() {
@@ -95,7 +102,8 @@ class HelpFragment : Fragment() {
         }
     }
 
-    private fun initIntercomUserData() {
+ */
+/*   private fun initIntercomUserData() {
         val userAttributes = UserAttributes.Builder()
                 .withName(FastSave.getInstance().getString(USER_NAME, ""))
                 .withEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
@@ -108,7 +116,8 @@ class HelpFragment : Fragment() {
                 .build()
         Intercom.client().updateUser(userAttributes)
         Intercom.client().updateUser(customUserAttributes)
-    }
+    }*//*
+
 
     override fun onAttach(activity: Context?) {
         super.onAttach(activity)
@@ -119,3 +128,4 @@ class HelpFragment : Fragment() {
         }
     }
 }
+*/

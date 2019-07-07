@@ -32,10 +32,9 @@ class RateDialog {
     private var tvName : TextView? = null
 
     fun showDialog(context: Activity, listener: RateDialogListener) {
-
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog?.setCancelable(false)
+        dialog?.setCancelable(true)
         dialog?.setContentView(R.layout.dialog_rate)
         rateInfo = RateInfo()
         mListener = listener

@@ -1,4 +1,3 @@
-/*
 package com.mnasat.nashmi.courier.ui.activity.tutorial
 
 
@@ -14,7 +13,6 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 
 import com.ramotion.paperonboarding.PaperOnboardingFragment
@@ -28,6 +26,8 @@ class TutorialFragment : BaseFragment() {
             inflater: LayoutInflater, container: ViewGroup?,
             savedInstanceState: Bundle?
     ): View? {
+
+
         // Inflate the layout for this fragment
         val onBoardingFragment = PaperOnboardingFragment.newInstance(getDataForOnboarding())
 
@@ -40,7 +40,7 @@ class TutorialFragment : BaseFragment() {
 
         onBoardingFragment.setOnChangeListener { x, index ->
 
-            if (index == 4) {
+            if (index == 1) {
                 YoYo.with(Techniques.ZoomInUp).onStart { btn_star_no_tutorial.visibility = View.VISIBLE }.duration(1000).playOn(btn_star_no_tutorial)
             } else {
                 btn_star_no_tutorial.visibility = View.GONE
@@ -60,12 +60,12 @@ class TutorialFragment : BaseFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         btn_star_no_tutorial.bringToFront()
-        btn_star_no_tutorial.text = if (activity is TutorialActivity) "ابدا الان" else "انهاء"
+//        btn_star_no_tutorial.text = if (activity is TutorialActivity) "ابدا الان" else "انهاء"
 
 
-        btn_star_no_tutorial.setOnClickListener {
+       /* btn_star_no_tutorial.setOnClickListener {
             finishTutorial()
-        }
+        }*/
     }
 
     private fun finishTutorial() {
@@ -106,7 +106,6 @@ class TutorialFragment : BaseFragment() {
                 Color.parseColor("#faaf3b"), R.drawable.s_5, R.drawable.group_626
         )
 
-
         val elements = ArrayList<PaperOnboardingPage>()
         elements.add(scr1)
         elements.add(scr2)
@@ -116,4 +115,3 @@ class TutorialFragment : BaseFragment() {
         return elements
     }
 }
-*/

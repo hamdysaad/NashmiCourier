@@ -27,14 +27,20 @@ class Message private constructor() {
     }
 
     companion object {
+        val RECEIVER_CONST = 4
 
-        val TYPE_TEXT_SENT = 0
-        val TYPE_TEXT_RECEIVED = 1
-        val TYPE_LOG = 2
-        val TYPE_ACTION = 3
-        val TYPE_IMAGE_RECEIVED = 4
-        val TYPE_IMAGE_SEND = 5
-        val TYPE_LOCATION_SEND = 6
-        val TYPE_LOCATION_RECEIVED = 7
+        val TYPE_TEXT_SENT = 1
+        val TYPE_IMAGE_SEND = 2
+        val TYPE_LOCATION_SEND = 3
+
+        val TYPE_TEXT_RECEIVED = TYPE_TEXT_SENT * RECEIVER_CONST
+        val TYPE_IMAGE_RECEIVED = TYPE_IMAGE_SEND * RECEIVER_CONST
+        val TYPE_LOCATION_RECEIVED = TYPE_LOCATION_SEND * RECEIVER_CONST
+
+        val TYPE_LOG = 7
+        val TYPE_ACTION = 8
+
+
+
     }
 }

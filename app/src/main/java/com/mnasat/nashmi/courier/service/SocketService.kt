@@ -1,7 +1,9 @@
 package com.mnasat.nashmi.courier.service
 
 import android.app.*
+import android.arch.lifecycle.LifecycleService
 import android.arch.lifecycle.MutableLiveData
+import android.arch.lifecycle.Observer
 import android.content.Intent
 import android.util.Log
 import android.os.*
@@ -10,15 +12,18 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import android.content.ComponentName
+import android.content.IntentFilter
 import android.content.ServiceConnection
+import android.net.ConnectivityManager
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 import retrofit2.Response
 import java.lang.Exception
 
-class SocketService : Service(), HubConnectionListener {
+class SocketService : LifecycleService(), HubConnectionListener {
     private var isServiceFinished: Boolean = false
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
@@ -30,7 +35,7 @@ class SocketService : Service(), HubConnectionListener {
     var isFirstLaunch: Int = 0
     var isServiceTokenRefreshed = false
     private var socketServiceRepo: SocketServiceRepo = SocketServiceRepo()
-
+    private lateinit var connectivityReceiver: SocketConnectivityReceiver
 
     companion object {
         var connectionId: String = ""
@@ -77,10 +82,11 @@ class SocketService : Service(), HubConnectionListener {
         /*if (event != null && parameters != null) {
             sendMessage(event!!, parameters!!)
         }*/
-        sendMessage(event, parameters)
+        if (event != null && parameters != null)
+            sendMessage(event, parameters)
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
-        if ( isFirstLaunch<2)
+        if (isFirstLaunch < 2)
             updateDriverLocation()
 
         thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
@@ -145,6 +151,14 @@ class SocketService : Service(), HubConnectionListener {
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
 
+        //listen on internet connectivity
+        val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
+        registerReceiver(connectivityReceiver, filter)
+        connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
+            if (!isConnect!!) {
+                doConnectSocket()
+            }
+        })
         connection?.addListener(this)
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
@@ -189,20 +203,14 @@ class SocketService : Service(), HubConnectionListener {
     }
 
 
-    @Synchronized
-    fun reconnect() {
-        Log.e(SOCKET_TAG, "reconnect")
-        isSocketConnected = false
-//        doConnectSocket()
-    }
-
     private fun doConnectSocket() {
         if (!isSocketConnected) {
-//            SystemClock.sleep(2000)
+            Thread.sleep(2000)
             TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             connection!!.connect()
             connection?.addListener(this)
+            subscribeSocketError()
         }
     }
 
@@ -233,7 +241,7 @@ class SocketService : Service(), HubConnectionListener {
     override fun onCreate() {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
-
+        connectivityReceiver = SocketConnectivityReceiver()
     }
 
     fun disConnectSocket() {
@@ -246,6 +254,7 @@ class SocketService : Service(), HubConnectionListener {
     override fun onDestroy() {
         super.onDestroy()
         isServiceFinished = true
+        unregisterReceiver(connectivityReceiver)
         if (connection != null) {
             try {
                 if (isSocketConnected) {

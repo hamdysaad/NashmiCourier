@@ -15,10 +15,10 @@ class TutorialActivity : BaseActivity() {
         enableFullScreen(this)
         setContentView(R.layout.activity_tutorial)
 
-      /*  supportFragmentManager.beginTransaction()
+        supportFragmentManager.beginTransaction()
                 .replace(R.id.nav_host_fragment_tutorial, TutorialFragment())
                 .addToBackStack(null)
-                .commit()*/
+                .commit()
     }
 
     override fun onBackPressed() {

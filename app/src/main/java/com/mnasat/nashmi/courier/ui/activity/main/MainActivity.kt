@@ -23,6 +23,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
+import com.appizona.yehiahd.fastsave.FastSave
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
@@ -32,22 +34,30 @@ import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
-import com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
+import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.utilis.*
+import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.nav_header_main.*
+import org.json.JSONObject
 import java.util.ArrayList
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
-        HelpFragment.OnHelpFragmentInteract,
+        SettingsFragment.OnSettingsFragmentInteract,
         FaqFragment.OnFaqFragmentInteract,
         ChatFragment.OnChatFragmentInteract,
         OrderProcessFragment.OnOrderProcessFragmentInteract,
         PickupLocationFragment.OnPickupLocationFragmentInteract {
+
+
+    override fun onSettingsFragmentInteract() {
+        startActivity(Intent(this, SuggestAndComplainActivity::class.java))
+    }
 
     override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
         this.lastLocation = lastLocation
@@ -83,9 +93,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         popUpFragment()
     }
 
-    override fun onHelpFragmentInteract() {
+   /* override fun onHelpFragmentInteract() {
         startActivity(Intent(this, SuggestAndComplainActivity::class.java))
-    }
+    }*/
 
     companion object {
         var isUpdateLocationOn = false
@@ -107,11 +117,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var currentFragment: String? = null
     var socketServiceIntent: Intent? = null
     private var lastLocation: Location? = null
+    private var callUs: String? = null
+    private lateinit var remoteConfig: FirebaseRemoteConfig
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
+        remoteConfig = initFireBaseRemoteConfig()
+        parseRemoteConfigStaticUrls()
+        initIntercomUserData()
         fragmentManger = supportFragmentManager
         cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
         initializeMapBox()
@@ -227,7 +242,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
         menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
-        menuList.add(MenuModel(getString(R.string.menu_help), R.drawable.ic_menu_3, ""))
+//        menuList.add(MenuModel(getString(R.string.menu_help), R.drawable.ic_menu_3, ""))
+        menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
+        menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, "350 SAR"))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
@@ -249,12 +266,18 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             2 ->
                 setFragmentDestination(R.id.myOrdersFragment, null)
             3 ->
-                setFragmentDestination(R.id.helpFragment, null)
-            4 ->
-                setFragmentDestination(R.id.blanceFragment, null)
+//                setFragmentDestination(R.id.helpFragment, null)
+                Intercom.client().displayMessenger()
+            4 ->{
+                makeCall(this, callUs!!)
+                remoteConfig.fetch(cacheExpiration!!)
+                remoteConfig.activateFetched()
+            }
             5 ->
-                setFragmentDestination(R.id.myWalletFragment, null)
+                setFragmentDestination(R.id.blanceFragment, null)
             6 ->
+                setFragmentDestination(R.id.myWalletFragment, null)
+            7 ->
                 setFragmentDestination(R.id.settingsFragment, null)
 
         }
@@ -288,6 +311,27 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navigationView = findViewById(R.id.nav_view)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         NavigationUI.setupWithNavController(navigationView, navController!!)
+    }
+
+    private fun parseRemoteConfigStaticUrls() {
+        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
+        val staticUrlsJsonObject = JSONObject(staticUrlsString)
+        callUs = staticUrlsJsonObject.get(CALL_US).toString()
+    }
+
+    private fun initIntercomUserData() {
+        val userAttributes = UserAttributes.Builder()
+                .withName(FastSave.getInstance().getString(USER_NAME, ""))
+                .withEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
+                .withPhone(FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
+                .build()
+
+        val customUserAttributes = UserAttributes.Builder()
+                .withCustomAttribute(INTERCOM_ORDER_ID, FastSave.getInstance().getString(ORDER_ID, ""))
+                .withCustomAttribute(INTERCOM_USER_TYPE, USER_TYPE)
+                .build()
+        Intercom.client().updateUser(userAttributes)
+        Intercom.client().updateUser(customUserAttributes)
     }
 
     override fun onBackPressed() {

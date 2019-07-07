@@ -86,6 +86,11 @@ class FaqFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    override fun onStop() {
+        super.onStop()
+        (activity as MainActivity).showOrHideToolbar(true)
+        (activity as MainActivity).showOrHideNotificationButton(true)
+    }
 
     override fun onAttach(activity: Context?) {
         super.onAttach(activity)

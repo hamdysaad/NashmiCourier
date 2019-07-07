@@ -2,18 +2,29 @@ package com.mnasat.nashmi.courier.ui.fragment.chat
 
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.*
+import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.RECEIVER_CONST
+import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.utilis.SUCCESS
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
+import kotlinx.coroutines.*
+
+private var myJob: Job? = null
 
 class ChatViewModel : ViewModel() {
 
     val messageResponse = MutableLiveData<JsonObject>()
     val receivedMessage = MutableLiveData<Message>()
+    val getAllMesseges = MutableLiveData<MutableList<Message>>()
+    val getChatErrorMessage = MutableLiveData<String>()
+    private var orderId: String = ""
 
     fun sendMessage(request: MessageRequest) {
         request.connectionId = SocketService.connectionId
@@ -30,6 +41,53 @@ class ChatViewModel : ViewModel() {
             })
         }
     }
+
+
+    fun getChat() {
+        orderId = FastSave.getInstance().getString(ORDER_ID,"")
+        myJob = CoroutineScope(Dispatchers.IO).launch {
+            val orderId = orderId
+            val response = ApiManager().networkInterface.getChats(orderId).await()
+
+            if (response.code() != SUCCESS) {
+                getChatErrorMessage.postValue(response.message().plus(response.code()))
+                return@launch
+            }
+
+            val messageItems = response.body()!!.response
+            val messages = mutableListOf<Message>()
+            for (item in messageItems) {
+                try {
+                    var messageType = item.type
+                    var messageBody: Any? = null
+
+                    if (!item.isDriver)
+                        messageType = item.type * RECEIVER_CONST
+
+                    when (item.type) {
+                        Message.TYPE_TEXT_SENT -> {
+                            messageBody = item.message
+                        }
+                        Message.TYPE_IMAGE_SEND -> {
+                            messageBody = item.imageUrl
+                        }
+                        Message.TYPE_LOCATION_SEND -> {
+                            messageBody = item.location
+                        }
+                    }
+
+                    val message = Message.Builder(messageType).message(messageBody!!).build()
+                    messages.add(message)
+                } catch (e: Exception) {
+                }
+
+            }
+            getAllMesseges.postValue(messages)
+
+
+        }
+    }
+
 
     private fun handleReceivedMessage(msgResponse: MessageResponse) {
         if (msgResponse.message == "")
@@ -56,8 +114,16 @@ class ChatViewModel : ViewModel() {
     }
 
 
+
+
+
     fun sendCancelReason(request: CancelOrderModel) {
         SocketService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
 
+
+    override fun onCleared() {
+        super.onCleared()
+        myJob?.cancel()
+    }
 }

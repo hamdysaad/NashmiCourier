@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.settings
 
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -22,19 +23,29 @@ import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import java.util.*
 import android.view.animation.AnimationUtils
+import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.legal.LegalActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
+import kotlinx.android.synthetic.main.activity_suggest_and_comlplain.*
+import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersArrow
+import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersContainer
 import org.json.JSONObject
 
 
 class SettingsFragment : Fragment() {
+
+    interface OnSettingsFragmentInteract {
+        fun onSettingsFragmentInteract()
+    }
+
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
     private var driverAbout: String? = null
+    private var mListener: OnSettingsFragmentInteract? = null
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -65,6 +76,7 @@ class SettingsFragment : Fragment() {
                 tvAppLangText.text = getString(R.string.english)
                 aboutAppArrow.rotationY = 180f
                 appLangArrow.rotationY = 180f
+                questionsAndAnswersArrow.rotationY = 180f
             } else {
                 tvAppLangText.text = getString(R.string.arabic)
             }
@@ -83,10 +95,21 @@ class SettingsFragment : Fragment() {
             }
         }
 
+        RxView.clicks(tvSuggestAndComplain).subscribe {
+            if (isAdded) {
+                mListener?.onSettingsFragmentInteract()
+            }
+        }
+
         RxView.clicks(shareContainer).subscribe {
             shareApp()
         }
 
+        RxView.clicks(questionsAndAnswersContainer).subscribe {
+            if (activity != null) {
+                Navigation.findNavController(rootView).navigate(R.id.action_settingsFragment_to_faqFragment)
+            }
+        }
 
         RxView.clicks(aboutUsContainer).subscribe {
             openWebViewActivity(driverAbout!!, activity!!.getString(R.string.about_us), activity!!)
@@ -153,6 +176,17 @@ class SettingsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
+        (activity as MainActivity).showOrHideNotificationButton(false)
+        (activity as MainActivity).showOrHideToolbar(true)
+    }
+
+    override fun onAttach(activity: Context?) {
+        super.onAttach(activity)
+        try {
+            mListener = activity as OnSettingsFragmentInteract?
+        } catch (e: ClassCastException) {
+            throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
+        }
     }
 
     private fun doLogout(isLoggedOut: Boolean) {
@@ -162,7 +196,7 @@ class SettingsFragment : Fragment() {
             logoutFromIntercom()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
-            FastSave.getInstance().saveBoolean(IS_FIRST_LOGIN,false)
+            FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
             FastSave.getInstance().saveString(FIREBASE_TOKEN,fcmToken)
             val restartApp = Intent(activity, LoginActivity::class.java)
             restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK

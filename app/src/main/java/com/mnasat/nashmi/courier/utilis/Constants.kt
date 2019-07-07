@@ -63,6 +63,7 @@ const val USER_EMAIL = "user_email"
 const val USER_COUNTRY_CODE = "phone_country_code"
  var USER_PHONE_NUMBER = "user_phone_number"
  var NATIONAL_ID_IMAGE = "user_phone_number"
+ var IS_FIRST_INSTALL = "is_first_install"
 const val REFRESH_TOKEN = "refresh_token"
 const val LANGUAGE_CHANGED = "language_changed"
 const val PICKUP_LAT = "pickup_lat"
@@ -92,6 +93,7 @@ var ARG_COURIER: String = "arg_courier"
 var IS_FIRST_LOGIN: String = "is_first_login"
 const val FROM_COMPLETE_PROFILE: String = "from_complete_profile"
 const val TRUE: String = "true"
+const val FALSE: String = "false"
 
 
 @kotlin.jvm.JvmField
