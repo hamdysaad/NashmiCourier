@@ -1,8 +1,7 @@
 package com.mnasat.nashmi.courier.service
 
 import android.app.*
-import android.arch.lifecycle.LifecycleService
-import android.arch.lifecycle.Observer
+import android.arch.lifecycle.MutableLiveData
 import android.content.Intent
 import android.util.Log
 import android.os.*
@@ -11,19 +10,15 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import android.content.ComponentName
-import android.content.IntentFilter
 import android.content.ServiceConnection
-import android.net.ConnectivityManager
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
+import com.mnasat.nashmi.courier.ResponseListener
 import com.smartarmenia.dotnetcoresignalrclientjava.*
+import retrofit2.Response
 import java.lang.Exception
-import android.support.v4.content.LocalBroadcastManager
 
-
-class SocketService : LifecycleService(), HubConnectionListener {
-
+class SocketService : Service(), HubConnectionListener {
     private var isServiceFinished: Boolean = false
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
@@ -35,7 +30,7 @@ class SocketService : LifecycleService(), HubConnectionListener {
     var isFirstLaunch: Int = 0
     var isServiceTokenRefreshed = false
     private var socketServiceRepo: SocketServiceRepo = SocketServiceRepo()
-    private lateinit var connectivityReceiver: SocketConnectivityReceiver
+
 
     companion object {
         var connectionId: String = ""
@@ -82,11 +77,10 @@ class SocketService : LifecycleService(), HubConnectionListener {
         /*if (event != null && parameters != null) {
             sendMessage(event!!, parameters!!)
         }*/
-        if (event != null && parameters != null)
-            sendMessage(event, parameters)
+        sendMessage(event, parameters)
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
-        if (isFirstLaunch < 2)
+        if ( isFirstLaunch<2)
             updateDriverLocation()
 
         thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
@@ -103,12 +97,8 @@ class SocketService : LifecycleService(), HubConnectionListener {
 //        thread?.interrupt()
 
         if (!isServiceFinished && !isSocketConnected) {
-            try {
-                Thread.sleep(3000)
-                doConnectSocket()
-            }catch (e: InterruptedException){
-
-            }
+            Thread.sleep(3000)
+            doConnectSocket()
         }
     }
 
@@ -152,19 +142,9 @@ class SocketService : LifecycleService(), HubConnectionListener {
         /*val connect = ConnectSocket()
         Thread(connect).start()*/
         connection!!.connect()
-
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
 
-        //listen on internet connectivity
-        val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
-        registerReceiver(connectivityReceiver, filter)
-        connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
-            Thread.sleep(2000)
-            if (!isConnect!! && !isSocketConnected) {
-               doConnectSocket()
-            }
-        })
         connection?.addListener(this)
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
@@ -209,14 +189,20 @@ class SocketService : LifecycleService(), HubConnectionListener {
     }
 
 
+    @Synchronized
+    fun reconnect() {
+        Log.e(SOCKET_TAG, "reconnect")
+        isSocketConnected = false
+//        doConnectSocket()
+    }
+
     private fun doConnectSocket() {
         if (!isSocketConnected) {
-            Thread.sleep(2000)
+//            SystemClock.sleep(2000)
             TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             connection!!.connect()
             connection?.addListener(this)
-            subscribeSocketError()
         }
     }
 
@@ -225,17 +211,13 @@ class SocketService : LifecycleService(), HubConnectionListener {
             val jsonData = it!!.arguments[0]
             val jsonObject: JsonObject? = jsonData.asJsonObject
             Log.d(TAG, "Order received")
-            onOrderReceived(jsonObject.toString())
+            var mainActivityIntent = Intent(this, MainActivity::class.java)
+            mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
+            mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            startActivity(mainActivityIntent)
         }
 
         subscribe(RECEIVED_ORDER, receiveMessageListner)
-    }
-
-
-    private fun onOrderReceived(orderDetails : String) {
-        val mainActivityIntent = Intent(ORDER_DETAILS)
-        mainActivityIntent.putExtra(NOTIFICATION_DATA, orderDetails)
-        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
     private fun subscribeToConnectionInfo() {
@@ -251,7 +233,7 @@ class SocketService : LifecycleService(), HubConnectionListener {
     override fun onCreate() {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
-        connectivityReceiver = SocketConnectivityReceiver()
+
     }
 
     fun disConnectSocket() {
@@ -264,7 +246,6 @@ class SocketService : LifecycleService(), HubConnectionListener {
     override fun onDestroy() {
         super.onDestroy()
         isServiceFinished = true
-        unregisterReceiver(connectivityReceiver)
         if (connection != null) {
             try {
                 if (isSocketConnected) {
