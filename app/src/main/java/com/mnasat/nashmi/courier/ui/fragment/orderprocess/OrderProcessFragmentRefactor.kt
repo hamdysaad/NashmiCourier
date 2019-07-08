@@ -211,7 +211,7 @@ class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDrive
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
-        mainActivityViewModel.getDriverState()
+//        mainActivityViewModel.getDriverState()
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
             if (it != null) {
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)

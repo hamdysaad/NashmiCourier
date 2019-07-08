@@ -152,11 +152,13 @@ class SocketService : LifecycleService(), HubConnectionListener {
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
 
         //listen on internet connectivity
+
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
-            if (!isConnect!!) {
-                doConnectSocket()
+            Thread.sleep(2000)
+            if (!isConnect!! && !isSocketConnected) {
+               doConnectSocket()
             }
         })
         connection?.addListener(this)

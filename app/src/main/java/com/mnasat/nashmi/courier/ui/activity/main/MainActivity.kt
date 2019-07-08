@@ -43,8 +43,13 @@ import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.nav_header_main.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.util.ArrayList
+import kotlin.coroutines.CoroutineContext
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -52,7 +57,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         FaqFragment.OnFaqFragmentInteract,
         ChatFragment.OnChatFragmentInteract,
         OrderProcessFragment.OnOrderProcessFragmentInteract,
-        PickupLocationFragment.OnPickupLocationFragmentInteract {
+        PickupLocationFragment.OnPickupLocationFragmentInteract ,
+        CoroutineScope {
+
+    override val coroutineContext: CoroutineContext
+        get() = Dispatchers.Main + job!!
+
+
+
+
 
 
     override fun onSettingsFragmentInteract() {
@@ -66,7 +79,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         } else {
             stopService()
         }
+    }
 
+    override fun onOrderAccepted(orderDetails : Bundle) {
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, orderDetails)
     }
 
     override fun onOrderProcessFragmentInteract() {
@@ -103,6 +119,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isOrderFinished = false
     }
 
+
+    private var job: Job? = null
     lateinit var navOptions: NavOptions
     var navController: NavController? = null
     lateinit var drawerLayout: DrawerLayout
@@ -124,18 +142,23 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        remoteConfig = initFireBaseRemoteConfig()
-        parseRemoteConfigStaticUrls()
-        initIntercomUserData()
+        job = Job()
+
+        launch(Dispatchers.IO) {
+            remoteConfig = initFireBaseRemoteConfig()
+            parseRemoteConfigStaticUrls()
+            initIntercomUserData()
+            initializeMapBox()
+            initNavOptions()
+        }
+
         fragmentManger = supportFragmentManager
         cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
-        initializeMapBox()
         runOnUiThread {
             initSideMenuDirectionAndBg()
             setupNavigation()
             customizeSideMenu()
             initSideMenuAnimation()
-            initNavOptions()
             prepareLoggedInMenuItems()
 
             val intent = intent
@@ -234,20 +257,21 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun popUpFragment() {
         navController?.popBackStack()
-
     }
 
     private fun prepareLoggedInMenuItems() {
-        menuList.clear()
-        menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
-        menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
-        menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
+        launch(Dispatchers.IO) {
+            menuList.clear()
+            menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
+            menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
+            menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
 //        menuList.add(MenuModel(getString(R.string.menu_help), R.drawable.ic_menu_3, ""))
-        menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
-        menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
-        menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
-        menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, "350 SAR"))
-        menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
+            menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
+            menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
+            menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
+            menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, "350 SAR"))
+            menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
+        }
 
         val layoutManager = LinearLayoutManager(this)
         menuRv.layoutManager = layoutManager
@@ -477,6 +501,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onDestroy() {
         super.onDestroy()
         stopService()
+        job?.cancel()
     }
 }
 

@@ -230,6 +230,7 @@
     <string name="tutorial_body_4">تابع النشمي على الخريطة وتواصل معه</string>
     <string name="tutorial_header_5">نحن هنا لخدمتك!</string>
     <string name="tutorial_body_5">ان واجهتك أي مشكلة تواصل مع الدعم الفني هاتفياًوعبر التطبيق الفني متاحين 24 ساعة طوال الأسبوع</string>
+    <string name="operation_not_allowed">غير مسموح بهذه العملية</string>
 
 
     <string-array name="arr_order_steps">

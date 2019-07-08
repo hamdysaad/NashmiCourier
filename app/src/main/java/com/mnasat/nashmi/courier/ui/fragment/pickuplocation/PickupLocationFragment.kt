@@ -56,6 +56,7 @@ import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.coroutines.*
 import java.lang.ClassCastException
+import java.math.BigDecimal
 import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
@@ -101,6 +102,7 @@ class PickupLocationFragment : Fragment()
 
     interface OnPickupLocationFragmentInteract {
         fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location)
+        fun onOrderAccepted(orderDetails : Bundle)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -134,9 +136,11 @@ class PickupLocationFragment : Fragment()
         mapFragment.getMapAsync(this)
         job = Job()
         ivMask = rootView.findViewById(R.id.ivMask)
-        activity?.runOnUiThread {
+
+        launch(Dispatchers.IO) {
             createLocationRequest()
         }
+
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
         clientData = arguments?.getString(NOTIFICATION_DATA)
@@ -236,26 +240,25 @@ class PickupLocationFragment : Fragment()
         })
 
         btnAccept.setOnClickListener {
-            model.subscribeSocketError()
-            acceptOrderModel.orderId = orderId
-            SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
-            val args = Bundle()
-            args.putString(LOCATION, clientData)
-            Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
-            dismissView()
+
+            launch(Dispatchers.IO) {
+                acceptOrderModel.orderId = orderId
+                SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
+                val args = Bundle()
+                args.putSerializable(LOCATION, response)
+                mListener?.onOrderAccepted(args)
+            }
+//            Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+
         }
 
         btnReject.setOnClickListener {
             if (activity != null) {
-                model.subscribeSocketError()
+                btnReject.isEnabled = false
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
             }
         }
-
-
-
-
 
         mReceiver = FetchAddressResultReceiver(Handler())
     }
@@ -410,23 +413,26 @@ class PickupLocationFragment : Fragment()
 
 
         Handler().postDelayed({
-            val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
-                    lastLocation?.latitude,
-                    lastLocation?.longitude,
-                    response.order?.pickupLocation?.latitude,
-                    response.order?.pickupLocation?.longitude
-            ), 1)
+            var calculatedDistance : BigDecimal? = null
+            var calculatedAddressDistance : BigDecimal? = null
 
+            launch(Dispatchers.IO) {
+                calculatedDistance = round(calcDistanceBetweenTwoLocations(
+                        lastLocation?.latitude,
+                        lastLocation?.longitude,
+                        response.order?.pickupLocation?.latitude,
+                        response.order?.pickupLocation?.longitude
+                ), 1)
 
-            tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
+                calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
+                        response.order?.pickupLocation?.latitude,
+                        response.order?.pickupLocation?.longitude,
+                        response.order?.dropOffLocation?.latitude,
+                        response.order?.dropOffLocation?.longitude)
+                        , 1)
+            }
 
-            val calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
-                    response.order?.pickupLocation?.latitude,
-                    response.order?.pickupLocation?.longitude,
-                    response.order?.dropOffLocation?.latitude,
-                    response.order?.dropOffLocation?.longitude)
-                    , 1)
-
+            tvPlaceDistance?.text = "" + calculatedDistance + "Km"
             tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
 
         }, 1000)
@@ -561,7 +567,10 @@ class PickupLocationFragment : Fragment()
 
 
         mReceiver!!.setReceiver(this)
-        model.listenToOrderDismiss()
+        launch(Dispatchers.IO){
+            model.listenToOrderDismiss()
+        }
+
 
         model.isOrderDismissed.observe(this, Observer {
             if (it != null) {
@@ -570,12 +579,12 @@ class PickupLocationFragment : Fragment()
         })
 
         if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
-            mainActivityViewModel.getDriverState()
+//            mainActivityViewModel.getDriverState()
             mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
                 if (it != null) {
-                    /*  val args = Bundle()
+                      val args = Bundle()
                       args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                      Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
+                      Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
                 }
             })
         }

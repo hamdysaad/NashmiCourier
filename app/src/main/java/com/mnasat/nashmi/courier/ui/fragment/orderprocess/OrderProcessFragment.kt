@@ -29,6 +29,7 @@ import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
@@ -74,7 +75,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     }
 
     override val coroutineContext: CoroutineContext
-        get() = Dispatchers.Main + job
+        get() = Dispatchers.Main + job!!
 
     override fun changeStatus(id: Int) {
         if (id == 1) {
@@ -159,7 +160,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
     private val TAG = OrderProcessFragment::class.java.simpleName
 
-    private lateinit var job: Job
+    private var job: Job? = null
     private lateinit var map: GoogleMap
     private lateinit var model: OrderProcessViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
@@ -187,6 +188,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     var pickupItemLocation: LatLng? = null
     var dropOffItemLocation: LatLng? = null
     var mapMarker: Marker? = null
+    private var observeOrderDetails = MutableLiveData<Response>()
 
     private var orderStatusResponse = GetDriverOrderStatesResponse()
     private var orderStatusDriverObj = Order()
@@ -194,6 +196,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     var directionPositionListClone: ArrayList<LatLng>? = null
 
     var clientName: String? = null
+    var orderPrice: String? = null
 
     var userData: Response? = null
     var args: Bundle? = null
@@ -210,9 +213,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         job = Job()
 
         ivMask = rootView.findViewById(R.id.ivMask)
-        (activity as MainActivity).showOrHideToolbarButtonsButton(false)
-
-        clientData = arguments?.getString(LOCATION)
+        launch(Dispatchers.Main) {
+            disableBackButton(rootView, true, activity!!)
+            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
+            (activity as MainActivity).showOrHideToolbarButtonsButton(false)
+        }
+//        clientData = arguments?.getString(LOCATION)
+        response = arguments?.getSerializable(LOCATION) as Response
 
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
@@ -229,8 +236,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
         }, 5000)
 
-        disableBackButton(rootView, true, activity!!)
-        (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
 
 
         return rootView
@@ -243,9 +248,16 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             step++
             val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
             changeDriverStatusCustomDialog.showDialog(activity!!, this)
+            model.subscribeSocketError()
 
         }
 
+        model.socketErrorType.observe(this, Observer {
+            if (it != null && it == DISALLOWED_OPERATION) {
+                Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
+                finishOrder()
+            }
+        })
         tvMapbox.setOnClickListener {
             when {
                 step < 2 ->
@@ -272,12 +284,12 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 step < 2 -> {
 
                     loadNavigationView("" + oldLocationLat,
-                            "" +oldLocationLong,
+                            "" + oldLocationLong,
                             "" + response?.order.pickupLocation.latitude,
                             "" + response?.order.pickupLocation.longitude
                     )
                 }
-                else ->{
+                else -> {
                     loadNavigationView("" + response?.order.pickupLocation.latitude,
                             "" + response?.order.pickupLocation.longitude,
                             "" + response?.order.dropOffLocation.latitude,
@@ -288,43 +300,36 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         }
 
 
-        mainActivityViewModel.getDriverState()
+//        mainActivityViewModel.getDriverState()
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
             if (it != null && it.response != null) {
                 response = it.response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
-
-
                 status = it.response.order.orderStatus
-
                 orderId = it.response.order.id
                 if (orderId == null) {
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
                 updateOrderStatusModel.orderId = it.response.order.id
-
                 FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
                 step = status - 2
-
                 updateOrderStatusModel.status = status
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-
                 step_view_order_process.go(step, true)
             }
         })
 
 
         orderStatus.observe(this, Observer {
-            if (it !=null) {
-                if (it >=2){
+            if (it != null) {
+                if (it >= 2) {
                     cancelOrderContainer.visibility = View.GONE
                 }
                 if (it == 4) {
-
                     rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
                         override fun onSendRate(rateInfo: RateInfo) {
-                            rateDialog.dismissRateDialog()
+//                            rateDialog.dismissRateDialog()
                             callRateUser(rateInfo)
                         }
                     })
@@ -370,8 +375,11 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             args?.putSerializable(ARG_COURIER, userData)
             Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
         }
-        model.listenOrderStatus()
-        model.listenToOrderCanceled()
+
+        launch(Dispatchers.IO) {
+            model.listenOrderStatus()
+            model.listenToOrderCanceled()
+        }
 
 
 /*
@@ -434,31 +442,28 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()
 
 
-
-        if (clientData != null) {
-            launch(Dispatchers.IO) {
-                response = Parser.getClientDataFromJson(clientData!!)
-                FastSave.getInstance().saveObject(CLIENT_DATA, response)
-                userData = response
-                args = Bundle()
-                args?.putSerializable(ARG_COURIER, userData)
-            }
-        } else {
-            /*  if (arguments?.getSerializable(DRIVER_STATE_OBEJCT) != null) {
-                  response = arguments?.getSerializable(DRIVER_STATE_OBEJCT) as Response
-                  step_view_order_process.go(FastSave.getInstance()
-                          .getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java).response.order.orderStatus
-                          , true)
-              }*/
+        launch(Dispatchers.IO) {
+            FastSave.getInstance().saveObject(CLIENT_DATA, response)
+            userData = response
+            args = Bundle()
+            args?.putSerializable(ARG_COURIER, userData)
+            observeOrderDetails.postValue(response)
         }
 
-        setUiData()
+        /*observeOrderDetails.observe(this, Observer {
+            if (it != null) {
+                setUiData()
+            }
+        })*/
+        launch(Dispatchers.Main) {
+            setUiData()
+            val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
+            tv_order_number_order_process.text = orderNumber
+            tv_driver_name_process_order.text = clientName
+            tv_order_cost_driver_process.text = orderPrice.plus(getString(R.string.sar))
+        }
 
         //order number
-        var orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
-        tv_order_number_order_process.text = orderNumber
-        tv_driver_name_process_order.text = clientName
-
 
         ib_call_driver_order_process.setOnClickListener {
             if (clientPhoneNumber != null)
@@ -503,8 +508,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 //        val statusIndex = status - 1
         step_view_order_process.go(status, true)
         if (status < 5) {
-            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status-1].toString()
-            btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status-1].toString()
+            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status - 1].toString()
+            btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status - 1].toString()
         }
     }
 
@@ -525,9 +530,12 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         oldLocationLat = easyWayLocation.latitude
         oldLocationLong = easyWayLocation.longitude
 
-        if (mGeoApiContext == null) {
-            mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
+        launch(Dispatchers.IO) {
+            if (mGeoApiContext == null) {
+                mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
+            }
         }
+
         ivMask.visibility = View.GONE
 
 
@@ -537,13 +545,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     }
 
 
-
     private fun setUiData() {
-        if (response.order != null && response.user !=null) {
+        if (response.order != null && response.user != null) {
             updateOrderStatusModel.orderId = response.order.id
             clientName = response.user.fullName
             clientPhoneNumber = response.user.phoneNumber
-            Log.d(TAG,clientPhoneNumber)
+            orderPrice = response.price.toString()
+            Log.d(TAG, clientPhoneNumber)
             pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
             dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
 
@@ -569,7 +577,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         } else
             easyWayLocation.beginUpdates()
 
-        if (step >=2)
+        if (step >= 2)
             cancelOrderContainer.visibility = View.GONE
 
     }
@@ -622,7 +630,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
     override fun onDestroy() {
         super.onDestroy()
-        job.cancel()
+        job?.cancel()
     }
 
     private fun drawPolyline(oldLocationLat: Double, oldLocationLong: Double, newLocationLat: Double, newLocationLong: Double) {

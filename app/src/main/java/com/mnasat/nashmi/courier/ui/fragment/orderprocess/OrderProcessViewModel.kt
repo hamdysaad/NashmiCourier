@@ -16,6 +16,8 @@ import com.mnasat.nashmi.courier.socket.DRIVER_CANCEL_ORDER
 import com.mnasat.nashmi.courier.socket.ORDERED_CANCELED
 import com.mnasat.nashmi.courier.socket.ORDERED_DISMISSED
 import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
+import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
+import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.CoroutineScope
@@ -38,6 +40,7 @@ class OrderProcessViewModel : ViewModel() {
     var observerRateResponse = MutableLiveData<RateUserResponse>()
     private var rateUserResponse: RateUserResponse? = null
     var rateStatusCode = MutableLiveData<Int>()
+    val socketErrorType = MutableLiveData<Int>()
 
 
     @SuppressLint("StaticFieldLeak")
@@ -112,6 +115,21 @@ class OrderProcessViewModel : ViewModel() {
                 }
             })
         }
+    }
+
+
+    fun subscribeSocketError() {
+        val eventListener = HubEventListener {
+            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val errorType = infoObject!!.get("errorType").asInt
+            val message = infoObject.get("message").asString
+            Log.e(TAG, "errorType=$errorType")
+            Log.e(TAG, "message=$message")
+            if (errorType == DISALLOWED_OPERATION) {
+                socketErrorType.postValue(errorType)
+            }
+        }
+        mSocketService?.subscribe(SOCKET_ERROR, eventListener)
     }
 
     override fun onCleared() {

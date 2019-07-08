@@ -73,7 +73,7 @@ class RateDialog {
     }
 
     fun dismissRateDialog(){
-        dialog!!.dismiss()
+        dialog?.dismiss()
     }
 
 

@@ -245,6 +245,7 @@
     <string name="tutorial_body_4">Continue on the map and continue with it</string>
     <string name="tutorial_header_5">We are here to serve you!</string>
     <string name="tutorial_body_5">If you encounter any problem, contact technical support by phone. Technical application is available 24/7</string>
+    <string name="operation_not_allowed">Operation is not allowed</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
