@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
 import android.arch.lifecycle.Observer
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.location.Location
 import android.os.Bundle
 import android.os.Handler
@@ -12,13 +14,13 @@ import android.support.design.widget.NavigationView
 import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.content.ContextCompat
+import android.support.v4.content.LocalBroadcastManager
 import android.support.v4.view.GravityCompat
 import android.support.v4.widget.DrawerLayout
 import android.support.v7.app.ActionBarDrawerToggle
 import android.support.v7.widget.LinearLayoutManager
 import android.view.View
 import android.widget.ImageView
-import android.widget.Toast
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
@@ -57,15 +59,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         FaqFragment.OnFaqFragmentInteract,
         ChatFragment.OnChatFragmentInteract,
         OrderProcessFragment.OnOrderProcessFragmentInteract,
-        PickupLocationFragment.OnPickupLocationFragmentInteract ,
+        PickupLocationFragment.OnPickupLocationFragmentInteract,
         CoroutineScope {
+
 
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
-
-
-
-
 
 
     override fun onSettingsFragmentInteract() {
@@ -81,8 +80,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    override fun onOrderAccepted(orderDetails : Bundle) {
+    override fun onOrderAccepted(orderDetails: Bundle) {
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, orderDetails)
+    }
+
+    override fun onOrderRejected() {
+        popUpFragment()
     }
 
     override fun onOrderProcessFragmentInteract() {
@@ -98,8 +101,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
                         .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
             }
-            CANCEL_ORDER ->{
-             restartOrderCycle()
+            CANCEL_ORDER -> {
+                restartOrderCycle()
             }
         }
 
@@ -109,14 +112,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         popUpFragment()
     }
 
-   /* override fun onHelpFragmentInteract() {
-        startActivity(Intent(this, SuggestAndComplainActivity::class.java))
-    }*/
+    /* override fun onHelpFragmentInteract() {
+         startActivity(Intent(this, SuggestAndComplainActivity::class.java))
+     }*/
 
     companion object {
         var isUpdateLocationOn = false
         var isFcmSent = false
-        var isOrderFinished = false
     }
 
 
@@ -163,13 +165,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             val intent = intent
             if (intent != null) {
-                if (intent.getStringExtra(NOTIFICATION_DATA) != null) {
-                    val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
-                    val args = Bundle()
-                    args.putString(NOTIFICATION_DATA, notificationData)
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
+                /* if (intent.getStringExtra(NOTIFICATION_DATA) != null) {
+                     val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
+                     val args = Bundle()
+                     args.putString(NOTIFICATION_DATA, notificationData)
+                     Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
 
-                } else if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
+                 } else*/ if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
                     isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
                 }
             }
@@ -183,6 +185,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        LocalBroadcastManager.getInstance(this).registerReceiver(
+                mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
+    }
+
+    private val mSocketOrderReceived = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
+            val args = Bundle()
+            args.putString(NOTIFICATION_DATA, orderDetails)
+            Navigation.findNavController(this@MainActivity, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
+        }
+    }
 
     private fun initSideMenuDirectionAndBg() {
         drawer_layout.layoutDirection = setAppViewDirection()
@@ -201,7 +217,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    private fun restartOrderCycle(){
+    override fun onPause() {
+        super.onPause()
+        try {
+            unregisterReceiver(mSocketOrderReceived)
+        } catch (e: RuntimeException) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun restartOrderCycle() {
         navigateToHome()
         popUpFragment()
         enableOrDisableToolbarMenuButton(true)
@@ -251,8 +276,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 .build()
     }
 
-    private fun navigateToHome(){
-        navController?.popBackStack(R.id.pickupLocationFragment,false)
+    private fun navigateToHome() {
+        navController?.popBackStack(R.id.pickupLocationFragment, false)
     }
 
     private fun popUpFragment() {
@@ -292,7 +317,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             3 ->
 //                setFragmentDestination(R.id.helpFragment, null)
                 Intercom.client().displayMessenger()
-            4 ->{
+            4 -> {
                 makeCall(this, callUs!!)
                 remoteConfig.fetch(cacheExpiration!!)
                 remoteConfig.activateFetched()
@@ -362,21 +387,21 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
-                //if back pressed from home fragment then finish
-                val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
-                navHost?.let { navFragment ->
-                    if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
-                        navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
-                            try {
-                                this.finishAffinity()
-                            } catch (e: IllegalStateException) {
-                                e.printStackTrace()
-                            }
+            //if back pressed from home fragment then finish
+            val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
+            navHost?.let { navFragment ->
+                if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
+                    navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
+                        try {
+                            this.finishAffinity()
+                        } catch (e: IllegalStateException) {
+                            e.printStackTrace()
                         }
-                    } else {
-                        super.onBackPressed()
                     }
+                } else {
+                    super.onBackPressed()
                 }
+            }
         }
     }
 

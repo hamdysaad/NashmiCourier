@@ -7,6 +7,8 @@
     android:focusableInTouchMode="true">
 
 
+
+
     <android.support.constraint.ConstraintLayout
         android:id="@+id/constraintLayout3"
         android:layout_width="match_parent"
@@ -68,12 +70,12 @@
                 android:layout_marginEnd="6dp"
                 android:layout_marginBottom="8dp"
                 android:maxLines="1"
-                tools:text="ماكدونالدز الرياض"
                 android:textColor="@color/outer_space"
                 app:layout_constraintBottom_toBottomOf="@+id/view"
                 app:layout_constraintEnd_toStartOf="@+id/view"
                 app:layout_constraintStart_toEndOf="@+id/tvPlaceDistance"
-                app:layout_constraintTop_toTopOf="@+id/view" />
+                app:layout_constraintTop_toTopOf="@+id/view"
+                tools:text="ماكدونالدز الرياض" />
 
             <TextView
                 android:id="@+id/tvPlaceDistance"
@@ -82,11 +84,11 @@
                 android:layout_marginStart="25dp"
                 android:drawableStart="@drawable/ic_location_pin"
                 android:drawablePadding="5dp"
-                tools:text="2.5Km"
                 android:textColor="@color/ashgrey"
                 app:layout_constraintBottom_toBottomOf="@+id/tvPlaceName"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvPlaceName" />
+                app:layout_constraintTop_toTopOf="@+id/tvPlaceName"
+                tools:text="2.5Km" />
 
             <View
                 android:id="@+id/viewDimmed"
@@ -106,12 +108,12 @@
                 android:layout_marginEnd="6dp"
                 android:layout_marginBottom="8dp"
                 android:maxLines="1"
-                tools:text="852 Haley Walks"
                 android:textColor="@color/outer_space"
                 app:layout_constraintBottom_toBottomOf="@+id/viewDimmed"
                 app:layout_constraintEnd_toStartOf="@+id/viewDimmed"
                 app:layout_constraintStart_toEndOf="@+id/tvAddressDistance"
-                app:layout_constraintTop_toTopOf="@+id/viewDimmed" />
+                app:layout_constraintTop_toTopOf="@+id/viewDimmed"
+                tools:text="852 Haley Walks" />
 
 
             <TextView
@@ -121,11 +123,11 @@
                 android:layout_marginStart="25dp"
                 android:drawableStart="@drawable/ic_location_pin"
                 android:drawablePadding="5dp"
-                tools:text="2.5Km"
                 android:textColor="@color/ashgrey"
                 app:layout_constraintBottom_toBottomOf="@+id/tvPlaceAddress"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvPlaceAddress" />
+                app:layout_constraintTop_toTopOf="@+id/tvPlaceAddress"
+                tools:text="2.5Km" />
 
 
         </android.support.constraint.ConstraintLayout>
@@ -325,4 +327,17 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:elevation="1dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.50" />
 </android.support.constraint.ConstraintLayout>

@@ -450,20 +450,19 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             observeOrderDetails.postValue(response)
         }
 
-        /*observeOrderDetails.observe(this, Observer {
+        observeOrderDetails.observe(this, Observer {
             if (it != null) {
                 setUiData()
             }
-        })*/
+        })
         launch(Dispatchers.Main) {
-            setUiData()
+//            setUiData()
             val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
             tv_order_number_order_process.text = orderNumber
             tv_driver_name_process_order.text = clientName
             tv_order_cost_driver_process.text = orderPrice.plus(getString(R.string.sar))
         }
 
-        //order number
 
         ib_call_driver_order_process.setOnClickListener {
             if (clientPhoneNumber != null)

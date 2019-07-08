@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.service
 
 import android.app.*
 import android.arch.lifecycle.LifecycleService
-import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.Observer
 import android.content.Intent
 import android.util.Log
@@ -17,13 +16,14 @@ import android.content.ServiceConnection
 import android.net.ConnectivityManager
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import com.smartarmenia.dotnetcoresignalrclientjava.*
-import retrofit2.Response
 import java.lang.Exception
+import android.support.v4.content.LocalBroadcastManager
+
 
 class SocketService : LifecycleService(), HubConnectionListener {
+
     private var isServiceFinished: Boolean = false
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
@@ -103,8 +103,12 @@ class SocketService : LifecycleService(), HubConnectionListener {
 //        thread?.interrupt()
 
         if (!isServiceFinished && !isSocketConnected) {
-            Thread.sleep(3000)
-            doConnectSocket()
+            try {
+                Thread.sleep(3000)
+                doConnectSocket()
+            }catch (e: InterruptedException){
+
+            }
         }
     }
 
@@ -148,11 +152,11 @@ class SocketService : LifecycleService(), HubConnectionListener {
         /*val connect = ConnectSocket()
         Thread(connect).start()*/
         connection!!.connect()
+
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
 
         //listen on internet connectivity
-
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
@@ -221,13 +225,17 @@ class SocketService : LifecycleService(), HubConnectionListener {
             val jsonData = it!!.arguments[0]
             val jsonObject: JsonObject? = jsonData.asJsonObject
             Log.d(TAG, "Order received")
-            var mainActivityIntent = Intent(this, MainActivity::class.java)
-            mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
-            mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            startActivity(mainActivityIntent)
+            onOrderReceived(jsonObject.toString())
         }
 
         subscribe(RECEIVED_ORDER, receiveMessageListner)
+    }
+
+
+    private fun onOrderReceived(orderDetails : String) {
+        val mainActivityIntent = Intent(ORDER_DETAILS)
+        mainActivityIntent.putExtra(NOTIFICATION_DATA, orderDetails)
+        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
     private fun subscribeToConnectionInfo() {
