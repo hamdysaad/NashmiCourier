@@ -22,8 +22,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import java.util.*
-import android.view.animation.AnimationUtils
-import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.legal.LegalActivity
@@ -38,7 +36,7 @@ import org.json.JSONObject
 class SettingsFragment : Fragment() {
 
     interface OnSettingsFragmentInteract {
-        fun onSettingsFragmentInteract()
+        fun onSettingsFragmentInteract(type: String)
     }
 
     private lateinit var remoteConfig: FirebaseRemoteConfig
@@ -97,7 +95,7 @@ class SettingsFragment : Fragment() {
 
         RxView.clicks(tvSuggestAndComplain).subscribe {
             if (isAdded) {
-                mListener?.onSettingsFragmentInteract()
+                mListener?.onSettingsFragmentInteract("")
             }
         }
 
@@ -107,7 +105,7 @@ class SettingsFragment : Fragment() {
 
         RxView.clicks(questionsAndAnswersContainer).subscribe {
             if (activity != null) {
-                Navigation.findNavController(rootView).navigate(R.id.action_settingsFragment_to_faqFragment)
+                mListener?.onSettingsFragmentInteract(NAVIGATE_TO_FAQ)
             }
         }
 
@@ -191,13 +189,13 @@ class SettingsFragment : Fragment() {
 
     private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
-            val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
+            val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
             FCMManager.deleteFCMToken()
             logoutFromIntercom()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-            FastSave.getInstance().saveString(FIREBASE_TOKEN,fcmToken)
+            FastSave.getInstance().saveString(FIREBASE_TOKEN, fcmToken)
             val restartApp = Intent(activity, LoginActivity::class.java)
             restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP

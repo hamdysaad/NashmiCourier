@@ -70,8 +70,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         get() = Dispatchers.Main + job!!
 
 
-    override fun onSettingsFragmentInteract() {
-        startActivity(Intent(this, SuggestAndComplainActivity::class.java))
+    override fun onSettingsFragmentInteract(type: String) {
+        if (type == NAVIGATE_TO_FAQ) {
+            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.faqFragment, null)
+        } else
+            startActivity(Intent(this, SuggestAndComplainActivity::class.java))
     }
 
     override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
@@ -91,9 +94,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, orderDetails)
     }
 
-    override fun onOrderRejected() {
-        popUpFragment()
-    }
 
     override fun onOrderProcessFragmentInteract() {
         restartOrderCycle()
