@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import android.content.ComponentName
 import android.content.ServiceConnection
+import android.support.v4.content.LocalBroadcastManager
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.ResponseListener
@@ -189,6 +190,9 @@ class SocketService : Service(), HubConnectionListener {
     }
 
 
+
+
+
     @Synchronized
     fun reconnect() {
         Log.e(SOCKET_TAG, "reconnect")
@@ -211,14 +215,22 @@ class SocketService : Service(), HubConnectionListener {
             val jsonData = it!!.arguments[0]
             val jsonObject: JsonObject? = jsonData.asJsonObject
             Log.d(TAG, "Order received")
-            var mainActivityIntent = Intent(this, MainActivity::class.java)
+           /* var mainActivityIntent = Intent(this, MainActivity::class.java)
             mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
             mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            startActivity(mainActivityIntent)
+            startActivity(mainActivityIntent)*/
+            onOrderReceived(jsonObject.toString())
         }
 
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
+
+    private fun onOrderReceived(orderDetails : String) {
+        val mainActivityIntent = Intent(ORDER_DETAILS)
+        mainActivityIntent.putExtra(NOTIFICATION_DATA, orderDetails)
+        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+    }
+
 
     private fun subscribeToConnectionInfo() {
         val connectionListner = HubEventListener {
