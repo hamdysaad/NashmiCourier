@@ -167,6 +167,9 @@ class PickupLocationFragment : Fragment()
                 model.updateFcmToken(updateFcmTokenModel)
                 model.fcmTokenStatus.observe(this, Observer {
                     Log.d("PickupLocationFragment", it)
+                    if (it != null && it == STATUS_SUCCESS){
+                        MainActivity.isFcmSent = true
+                    }
                 })
             }
             //Accept or reject order
@@ -252,10 +255,6 @@ class PickupLocationFragment : Fragment()
                 SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
             }
         }
-
-
-
-
 
         mReceiver = FetchAddressResultReceiver(Handler())
     }
