@@ -19,6 +19,7 @@ import android.support.v4.view.GravityCompat
 import android.support.v4.widget.DrawerLayout
 import android.support.v7.app.ActionBarDrawerToggle
 import android.support.v7.widget.LinearLayoutManager
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import androidx.navigation.NavController
@@ -27,6 +28,7 @@ import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
@@ -34,6 +36,7 @@ import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
+import com.mnasat.nashmi.courier.ui.fragment.AccOrRejOrderFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
@@ -48,7 +51,6 @@ import kotlinx.android.synthetic.main.nav_header_main.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
@@ -60,6 +62,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ChatFragment.OnChatFragmentInteract,
         OrderProcessFragment.OnOrderProcessFragmentInteract,
         PickupLocationFragment.OnPickupLocationFragmentInteract,
+        AccOrRejOrderFragment.OnAccOrRejOrderFragmentListener,
         CoroutineScope {
 
 
@@ -78,6 +81,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         } else {
             stopService()
         }
+    }
+
+    override fun onAccOrRejOrderFragmentInteraction() {
+        popUpFragment()
     }
 
     override fun onOrderAccepted(orderDetails: Bundle) {
@@ -122,6 +129,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
+    private var TAG = MainActivity::class.java.simpleName
     private var job: Job? = null
     lateinit var navOptions: NavOptions
     var navController: NavController? = null
@@ -139,29 +147,29 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var lastLocation: Location? = null
     private var callUs: String? = null
     private lateinit var remoteConfig: FirebaseRemoteConfig
-
+    private var mListener: MainActivityListener? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         job = Job()
 
-        launch(Dispatchers.IO) {
-            remoteConfig = initFireBaseRemoteConfig()
-            parseRemoteConfigStaticUrls()
-            initIntercomUserData()
-            initializeMapBox()
-            initNavOptions()
-        }
+        remoteConfig = initFireBaseRemoteConfig()
+        parseRemoteConfigStaticUrls()
+        initIntercomUserData()
+        initializeMapBox()
+        initNavOptions()
 
         fragmentManger = supportFragmentManager
         cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
+
         runOnUiThread {
             initSideMenuDirectionAndBg()
             setupNavigation()
             customizeSideMenu()
             initSideMenuAnimation()
             prepareLoggedInMenuItems()
+
 
             val intent = intent
             if (intent != null) {
@@ -175,8 +183,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
                 }
             }
-        }
 
+        }
         ib_menu_main_fragment.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
                 drawerLayout.closeDrawer(GravityCompat.START)
@@ -194,9 +202,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
+            Log.d(TAG, "Received Order")
+//            mListener?.onMainActivityInteract(orderDetails)
             val args = Bundle()
             args.putString(NOTIFICATION_DATA, orderDetails)
-            Navigation.findNavController(this@MainActivity, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
+            Navigation.findNavController(this@MainActivity, R.id.my_nav_host_fragment).navigate(R.id.acceptOrRejectFragment, args)
         }
     }
 
@@ -285,18 +295,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun prepareLoggedInMenuItems() {
-        launch(Dispatchers.IO) {
-            menuList.clear()
-            menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
-            menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
-            menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
+        menuList.clear()
+        menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
+        menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
+        menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
 //        menuList.add(MenuModel(getString(R.string.menu_help), R.drawable.ic_menu_3, ""))
-            menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
-            menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
-            menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
-            menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, "350 SAR"))
-            menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
-        }
+        menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
+        menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
+        menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
+        menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, "350 SAR"))
+        menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
+
 
         val layoutManager = LinearLayoutManager(this)
         menuRv.layoutManager = layoutManager

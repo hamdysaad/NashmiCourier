@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="assetNames">
+    <option name="mapping">
+      <map>
+        <entry key="ic_cancel" value="ic_white_cancel" />
+        <entry key="ic_close" value="ic_close_bg_gray" />
+        <entry key="ic_location_pin" value="ic_location" />
+        <entry key="s_11" value="s_5" />
+      </map>
+    </option>
+  </component>
+</project>

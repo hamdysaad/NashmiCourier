@@ -41,6 +41,7 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.google.maps.GeoApiContext
+import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -65,15 +66,20 @@ class PickupLocationFragment : Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , FetchAddressResultReceiver.Receiver
-        , CoroutineScope {
+        , CoroutineScope
+        , MainActivityListener {
+
+    override fun onMainActivityInteract(orderDetails: String) {
+        Log.d(TAG, "Received Order")
+        acceptOrRejectUi(orderDetails)
+    }
 
 
     override val coroutineContext: CoroutineContext
-        get() = Dispatchers.Main + job!!
+        get() = Dispatchers.IO + Job()
 
     private val TAG = PickupLocationFragment::class.java.simpleName
-    private var job: Job? = null
-
+    private var job: Job? = Job()
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
     private var map: GoogleMap? = null
@@ -95,14 +101,25 @@ class PickupLocationFragment : Fragment()
     var counter = 0
 
     companion object {
+        private var instance: PickupLocationFragment? = null;
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
         const val REQUEST_CHECK_SETTINGS = 2
         private const val PLACE_PICKER_REQUEST = 3
+
+
+        @JvmStatic
+        fun newInstance(): PickupLocationFragment {
+            if (instance == null) {
+                instance = PickupLocationFragment()
+            }
+            return instance!!
+        }
+
     }
 
     interface OnPickupLocationFragmentInteract {
         fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location)
-        fun onOrderAccepted(orderDetails: Bundle)
+//        fun onOrderAccepted(orderDetails: Bundle)
         fun onOrderRejected()
     }
 
@@ -110,25 +127,21 @@ class PickupLocationFragment : Fragment()
         super.onCreate(savedInstanceState)
         job = Job()
 
-        launch(Dispatchers.IO) {
-            fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity!!)
-            locationCallback = object : LocationCallback() {
-                override fun onLocationResult(p0: LocationResult) {
-                    super.onLocationResult(p0)
-                    lastLocation = p0.lastLocation
-                }
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity!!)
+        locationCallback = object : LocationCallback() {
+            override fun onLocationResult(p0: LocationResult) {
+                super.onLocationResult(p0)
+                lastLocation = p0.lastLocation
             }
         }
     }
 
-
-    lateinit var rootView: View
+    var rootView: View? = null
     var clientData: String? = null
     var orderId: String? = null
     var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
     lateinit var ivMask: FrameLayout
     private var mListener: OnPickupLocationFragmentInteract? = null
-
 
     @SuppressLint("LogNotTimber")
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -138,11 +151,8 @@ class PickupLocationFragment : Fragment()
         val mapFragment = this.childFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
         mapFragment.getMapAsync(this)
-        ivMask = rootView.findViewById(R.id.ivMask)
-
-        launch(Dispatchers.IO) {
-            createLocationRequest()
-        }
+        ivMask = rootView!!.findViewById(R.id.ivMask)
+        createLocationRequest()
 
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
@@ -153,9 +163,9 @@ class PickupLocationFragment : Fragment()
             if (it != null)
                 Log.d("PickupLocationFragment", it)
         })
-        launch(Dispatchers.IO) {
-            model.subscribeSocketError()
-        }
+//        launch {
+        model.subscribeSocketError()
+//        }
         return rootView
     }
 
@@ -166,16 +176,16 @@ class PickupLocationFragment : Fragment()
         if (isAdded)
             (activity as MainActivity).clearSelectedMenuItem()
 
-        launch(Dispatchers.IO) {
-            model.listenToDeclineOrder()
+//        launch {
+        model.listenToDeclineOrder()
 
-            if (!MainActivity.isFcmSent) {
-                var updateFcmTokenModel = FcmModel()
-                updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-                Log.d(TAG, "Firebase token: " + FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
-                model.updateFcmToken(updateFcmTokenModel)
-            }
+        if (!MainActivity.isFcmSent) {
+            var updateFcmTokenModel = FcmModel()
+            updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
+            Log.d(TAG, "Firebase token: " + FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
+            model.updateFcmToken(updateFcmTokenModel)
         }
+//        }
 
 
         model.fcmTokenStatus.observe(this, Observer {
@@ -183,7 +193,7 @@ class PickupLocationFragment : Fragment()
         })
 
         //Accept or reject order
-        acceptOrRejectUi()
+//        acceptOrRejectUi()
 
         btn_detect_location.setOnClickListener {
             detectLocation(true)
@@ -246,22 +256,22 @@ class PickupLocationFragment : Fragment()
         btnAccept.setOnClickListener {
             dismissView()
             btnAccept.isEnabled = false
-            launch(Dispatchers.IO) {
-                acceptOrderModel.orderId = orderId
-                SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
-                val args = Bundle()
-                args.putSerializable(LOCATION, response)
-                mListener?.onOrderAccepted(args)
-            }
+//            launch {
+            acceptOrderModel.orderId = orderId
+            SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
+            val args = Bundle()
+            args.putSerializable(LOCATION, response)
+//            mListener?.onOrderAccepted(args)
+//            }
             btnAccept.isEnabled = true
         }
 
         btnReject.setOnClickListener {
             if (activity != null) {
-                launch(Dispatchers.IO) {
-                    acceptOrderModel.orderId = orderId
-                    SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
-                }
+//                launch {
+                acceptOrderModel.orderId = orderId
+                SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
+//                }
             }
         }
     }
@@ -314,44 +324,46 @@ class PickupLocationFragment : Fragment()
                 })
     }
 
-    private fun acceptOrRejectUi() {
-        if (clientData != null) {
-            activity?.runOnUiThread(Runnable {
-                disableBackButton(rootView, true, activity!!)
-                header?.visibility = View.VISIBLE
-                driver_new_order_footer?.visibility = View.VISIBLE
-                driverOnOrOffContainer?.visibility = View.GONE
-                btn_detect_location?.visibility = View.GONE
-                (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
-            })
+    private fun acceptOrRejectUi(orderDetails: String) {
+//        if (clientData != null) {
 
-            try {
-                launch(Dispatchers.IO) {
-                    response = Parser.getClientDataFromJson(clientData!!)
-                    observeOrderDetails.postValue(response)
-                }
+        disableBackButton(rootView!!, true, activity!!)
+        header?.visibility = View.VISIBLE
+        driver_new_order_footer?.visibility = View.VISIBLE
+        driverOnOrOffContainer?.visibility = View.GONE
+        btn_detect_location?.visibility = View.GONE
+        (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
 
-            } catch (e: ClassCastException) {
-                e.printStackTrace()
+        try {
+            job = launch(Dispatchers.IO) {
+                //                    response = Parser.getClientDataFromJson(clientData!!)
+                response = Parser.getClientDataFromJson(orderDetails)
+                observeOrderDetails.postValue(response)
             }
 
-            observeOrderDetails.observe(this, Observer {
-                if (it != null) {
-                    setUIData()
-                }
-            })
-
-            if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
-                Handler().postDelayed({
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
-                }, 200)
-
-            } else {
-                isMapInitialized = false
-            }
-        } else {
-            (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
+        } catch (e: ClassCastException) {
+            e.printStackTrace()
         }
+
+        observeOrderDetails.observe(this, Observer {
+            if (it != null) {
+                setUIData()
+            }
+        })
+
+        if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
+            Handler().postDelayed({
+                getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
+            }, 200)
+
+        } else {
+            isMapInitialized = false
+        }
+
+
+        /*} else {
+            (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
+        }*/
     }
 
 
@@ -376,9 +388,9 @@ class PickupLocationFragment : Fragment()
         setUpMap()
 
         if (mGeoApiContext == null) {
-            launch(Dispatchers.IO) {
-                mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
-            }
+//            launch {
+            mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
+//            }
         }
 
         //accept and reject ui condition
@@ -423,21 +435,21 @@ class PickupLocationFragment : Fragment()
             var calculatedDistance: BigDecimal? = null
             var calculatedAddressDistance: BigDecimal? = null
 
-            launch(Dispatchers.IO) {
-                calculatedDistance = round(calcDistanceBetweenTwoLocations(
-                        lastLocation?.latitude,
-                        lastLocation?.longitude,
-                        response.order?.pickupLocation?.latitude,
-                        response.order?.pickupLocation?.longitude
-                ), 1)
+//            launch {
+            calculatedDistance = round(calcDistanceBetweenTwoLocations(
+                    lastLocation?.latitude,
+                    lastLocation?.longitude,
+                    response.order?.pickupLocation?.latitude,
+                    response.order?.pickupLocation?.longitude
+            ), 1)
 
-                calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
-                        response.order?.pickupLocation?.latitude,
-                        response.order?.pickupLocation?.longitude,
-                        response.order?.dropOffLocation?.latitude,
-                        response.order?.dropOffLocation?.longitude)
-                        , 1)
-            }
+            calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
+                    response.order?.pickupLocation?.latitude,
+                    response.order?.pickupLocation?.longitude,
+                    response.order?.dropOffLocation?.latitude,
+                    response.order?.dropOffLocation?.longitude)
+                    , 1)
+//            }
 
             tvPlaceDistance?.text = "" + calculatedDistance + "Km"
             tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
@@ -576,9 +588,9 @@ class PickupLocationFragment : Fragment()
 
 
 //        mReceiver!!.setReceiver(this)
-        launch(Dispatchers.IO) {
-            model.listenToOrderDismiss()
-        }
+//        launch {
+        model.listenToOrderDismiss()
+//        }
 
 
         model.isOrderDismissed.observe(this, Observer {
@@ -593,7 +605,7 @@ class PickupLocationFragment : Fragment()
                 if (it != null) {
                     val args = Bundle()
                     args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                    Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+                    Navigation.findNavController(rootView!!).navigate(R.id.orderProcessFragment, args)
                 }
             })
         }
@@ -614,7 +626,7 @@ class PickupLocationFragment : Fragment()
         animateAcceptAndRejectToGone()
         Handler().postDelayed({
             (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
-            disableBackButton(rootView, false, activity!!)
+            disableBackButton(rootView!!, false, activity!!)
         }, 1000)
     }
 
