@@ -41,6 +41,7 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.google.maps.GeoApiContext
+import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -64,7 +65,10 @@ class PickupLocationFragment : Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , FetchAddressResultReceiver.Receiver
-        , CoroutineScope {
+        , CoroutineScope
+         {
+
+
 
 
     override val coroutineContext: CoroutineContext
@@ -139,7 +143,7 @@ class PickupLocationFragment : Fragment()
         }
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
-        clientData = arguments?.getString(NOTIFICATION_DATA)
+//        clientData = arguments?.getString(NOTIFICATION_DATA)
 
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
         model.driverStatus.observe(this, Observer {
@@ -159,15 +163,22 @@ class PickupLocationFragment : Fragment()
 
         model.listenToDeclineOrder()
 
+        (activity as MainActivity).passOrderDetails(object:MainActivityListener{
+
+            override fun onMainActivityInteract(orderDetails: String) {
+                clientData = orderDetails
+                acceptOrRejectUi()
+            }
+        })
         activity?.runOnUiThread {
             if (!MainActivity.isFcmSent) {
-                var updateFcmTokenModel = FcmModel()
+                val updateFcmTokenModel = FcmModel()
                 updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                 Log.d(TAG, "Firebase token: " + FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
                 model.updateFcmToken(updateFcmTokenModel)
                 model.fcmTokenStatus.observe(this, Observer {
                     Log.d("PickupLocationFragment", it)
-                    if (it != null && it == STATUS_SUCCESS){
+                    if (it != null && it == STATUS_SUCCESS) {
                         MainActivity.isFcmSent = true
                     }
                 })

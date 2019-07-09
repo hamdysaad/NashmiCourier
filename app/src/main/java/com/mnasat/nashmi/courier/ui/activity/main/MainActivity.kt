@@ -193,6 +193,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
+    fun passOrderDetails(mListener :MainActivityListener){
+        this.mListener = mListener
+    }
+
     override fun onResume() {
         super.onResume()
         LocalBroadcastManager.getInstance(this).registerReceiver(
@@ -203,10 +207,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         override fun onReceive(context: Context, intent: Intent) {
             val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
             Log.d(TAG, "Received Order")
-//            mListener?.onMainActivityInteract(orderDetails)
-            val args = Bundle()
+            mListener?.onMainActivityInteract(orderDetails)
+          /*  val args = Bundle()
             args.putString(NOTIFICATION_DATA, orderDetails)
-            Navigation.findNavController(this@MainActivity, R.id.my_nav_host_fragment).navigate(R.id.acceptOrRejectFragment, args)
+            Navigation.findNavController(this@MainActivity, R.id.my_nav_host_fragment).navigate(R.id.acceptOrRejectFragment, args)*/
         }
     }
 
