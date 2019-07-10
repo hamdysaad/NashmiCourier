@@ -436,6 +436,7 @@ class PickupLocationFragment : Fragment()
             }
             btnReject -> {
                 if (activity != null) {
+                    clientData = null
                     model.subscribeSocketError()
                     acceptOrderModel.orderId = orderId
                     SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
