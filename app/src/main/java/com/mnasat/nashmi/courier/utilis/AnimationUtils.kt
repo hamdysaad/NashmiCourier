@@ -54,3 +54,31 @@ fun View.slideDown(duration: Int = 500) {
     animate.fillAfter = true
     this.startAnimation(animate)
 }
+
+
+
+
+private fun slideUpAnimation(view: View) {
+    view.animate()
+            .translationY(0 - view.height.toFloat())
+            /*.alpha(0.0f)*/
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    super.onAnimationEnd(animation)
+                    if (view != null)
+                        view.visibility = View.GONE
+                }
+            })
+}
+
+private fun slideUpAnimation(view: View, viewHeight: Float) {
+    view.animate()
+            .translationY(0 - viewHeight)
+            /*.alpha(0.0f)*/
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    super.onAnimationEnd(animation)
+
+                }
+            })
+}

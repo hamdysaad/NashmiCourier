@@ -16,7 +16,6 @@ import android.os.Handler
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.ActivityOptionsCompat
 import android.support.v4.app.Fragment
-import android.support.v4.content.ContextCompat
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -24,13 +23,14 @@ import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.widget.FrameLayout
 import android.widget.Toast
-import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction
 import com.akexorcist.googledirection.model.Leg
 import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
+import com.github.angads25.toggle.interfaces.OnToggledListener
+import com.github.angads25.toggle.model.ToggleableView
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException
 import com.google.android.gms.common.GooglePlayServicesRepairableException
 import com.google.android.gms.common.api.ResolvableApiException
@@ -66,23 +66,29 @@ class PickupLocationFragment : Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , FetchAddressResultReceiver.Receiver
-        , CoroutineScope, MainActivityListener {
+        , CoroutineScope, MainActivityListener
+        , View.OnClickListener, OnToggledListener {
+
+    interface OnPickupLocationFragmentInteract {
+        fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location)
+        fun onOrderAccepted(orderDetails: Response)
+    }
 
 
-    override fun onMainActivityInteract(orderDetails: String){
+
+    override fun onMainActivityInteract(orderDetails: String) {
         clientData = orderDetails
         acceptOrRejectUi()
         model.listenToDeclineOrder()
         model.listenToOrderDismiss()
     }
 
-
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
+
     private val TAG = PickupLocationFragment::class.java.simpleName
     private var job: Job? = null
-
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
     private var map: GoogleMap? = null
@@ -102,8 +108,13 @@ class PickupLocationFragment : Fragment()
     private var response = Response()
     private var observeOrderDetails = MutableLiveData<Response>()
     var counter = 0
-
     var footerHeight = 0.0f
+    lateinit var rootView: View
+    var clientData: String? = null
+    var orderId: String? = null
+    var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
+    lateinit var ivMask: FrameLayout
+    private var mListener: OnPickupLocationFragmentInteract? = null
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -111,10 +122,7 @@ class PickupLocationFragment : Fragment()
         private const val PLACE_PICKER_REQUEST = 3
     }
 
-    interface OnPickupLocationFragmentInteract {
-        fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location)
-        fun onOrderAccepted(orderDetails: Response)
-    }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -127,14 +135,6 @@ class PickupLocationFragment : Fragment()
             }
         }
     }
-
-
-    lateinit var rootView: View
-    var clientData: String? = null
-    var orderId: String? = null
-    var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
-    lateinit var ivMask: FrameLayout
-    private var mListener: OnPickupLocationFragmentInteract? = null
 
 
     @SuppressLint("LogNotTimber")
@@ -150,29 +150,32 @@ class PickupLocationFragment : Fragment()
         activity?.runOnUiThread {
             createLocationRequest()
         }
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-
-
-        model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
-        model.driverStatus.observe(this, Observer {
-            if (it != null)
-                Log.d("PickupLocationFragment", it)
-        })
-        model.subscribeSocketError()
         return rootView
     }
-
 
     @SuppressLint("LogNotTimber")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (isAdded)
-            (activity as MainActivity).clearSelectedMenuItem()
-
-        model.listenToDeclineOrder()
+        if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
         (activity as MainActivity).passOrderDetails(this)
+        acceptOrRejectUi()
 
+        linear_layout_search_area.setOnClickListener(this)
+        btn_detect_location.setOnClickListener(this)
+        btnAccept.setOnClickListener(this)
+        btnReject.setOnClickListener(this)
+        toggleSwitch.setOnToggledListener(this)
+
+        mReceiver = FetchAddressResultReceiver(Handler())
+    }
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+        model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
+        model.subscribeSocketError()
 
         activity?.runOnUiThread {
             if (!MainActivity.isFcmSent) {
@@ -187,41 +190,15 @@ class PickupLocationFragment : Fragment()
                     }
                 })
             }
-            //Accept or reject order
-        }
-        acceptOrRejectUi()
-        linear_layout_search_area.setOnClickListener {
-            progress_bar_pickup_location.visibility = View.VISIBLE
-            loadPlacePicker()
         }
 
-        btn_detect_location.setOnClickListener {
-            detectLocation(true)
-        }
+        model.listenToDeclineOrder()
+        model.listenToOrderDismiss()
 
-
-        toggleSwitch.setOnToggledListener { toggleableView, isOn ->
-            val driverStatusModel = ChangeDriverStatusModel()
-            driverStatusModel.isOnline = isOn
-            driverStatusModel.latitude = lastLocation?.latitude
-            driverStatusModel.longitude = lastLocation?.longitude
-            model.changeDriverStatus(driverStatusModel)
-
-            if (isOn)
-                enableToggleSwitch()
-            else {
-                disableToggleSwitch()
-                mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
-                toggleBtnStatus = false
-            }
-            Handler().postDelayed({
-                if (toggleSwitch != null) {
-                    toggleSwitch.isEnabled = true
-                    toggleSwitch.isOn = toggleBtnStatus
-                }
-            }, 2000)
-        }
-
+        model.driverStatus.observe(this, Observer {
+            if (it != null)
+                Log.d("PickupLocationFragment", it)
+        })
 
         model.isOnline.observe(this, Observer {
             if (it != null && it == true) {
@@ -253,26 +230,61 @@ class PickupLocationFragment : Fragment()
         model.driverMessage.observe(this, Observer {
         })
 
-        btnAccept.setOnClickListener {
-            dismissView()
-            acceptOrderModel.orderId = orderId
-            SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
-            model.subscribeSocketError()
-            mListener?.onOrderAccepted(response)
-            clientData = null
+        if (isAdded) {
+            model.declineOrderResponse.observe(this, Observer {
+                if (it != null) {
+                    dismissView()
+                }
+            })
+
+            model.socketErrorType.observe(this, Observer {
+                if (it != null && it == DISALLOWED_OPERATION) {
+                    dismissView()
+                }
+            })
         }
 
-        btnReject.setOnClickListener {
-            if (activity != null) {
-                model.subscribeSocketError()
-                acceptOrderModel.orderId = orderId
-                SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
+        model.isOrderDismissed.observe(this, Observer {
+            if (it != null) {
                 dismissView()
             }
+        })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
+        (activity as MainActivity).showOrHideNotificationButton(true)
+        activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
+
+        if (!locationUpdateState) {
+            startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
+        }
+        if (MainActivity.isUpdateLocationOn) {
+            toggleSwitch.isOn = true
         }
 
-        mReceiver = FetchAddressResultReceiver(Handler())
+        if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
+            setUpMap()
+        }
+        // counter = 0
+
+        mReceiver!!.setReceiver(this)
+
+        if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
+            mainActivityViewModel.getDriverState()
+            mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
+                if (it != null) {
+                    /*  val args = Bundle()
+                      args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
+                      Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
+                }
+            })
+        }
     }
+
 
     private fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double?, pickupLocationLng: Double?,
                                                 dropoffLocationLat: Double?, dropoffLocationLng: Double?): Float {
@@ -294,49 +306,8 @@ class PickupLocationFragment : Fragment()
     private fun animateAcceptAndRejectToGone() {
 //        slideDownAnimation(driver_new_order_footer)
 //        slideUpAnimation(header)
-
         driver_new_order_footer.visibility = View.GONE
         header.visibility = View.GONE
-    }
-
-    private fun slideDownAnimation(view: View) {
-        footerHeight = view.height.toFloat()
-        view.animate()
-                .translationY(view.height.toFloat())
-                /*.alpha(0.0f)*/
-                .setListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(animation: Animator) {
-                        super.onAnimationEnd(animation)
-                        if (view != null) {
-                            view.visibility = View.GONE
-                        }
-                    }
-                })
-    }
-
-    private fun slideUpAnimation(view: View) {
-        view.animate()
-                .translationY(0 - view.height.toFloat())
-                /*.alpha(0.0f)*/
-                .setListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(animation: Animator) {
-                        super.onAnimationEnd(animation)
-                        if (view != null)
-                            view.visibility = View.GONE
-                    }
-                })
-    }
-
-    private fun slideUpAnimation(view: View, viewHeight: Float) {
-        view.animate()
-                .translationY(0 - viewHeight)
-                /*.alpha(0.0f)*/
-                .setListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(animation: Animator) {
-                        super.onAnimationEnd(animation)
-
-                    }
-                })
     }
 
 
@@ -383,7 +354,6 @@ class PickupLocationFragment : Fragment()
         }
     }
 
-
     private fun enableToggleSwitch() {
         toggleSwitch.isEnabled = false
         toggleSwitch.colorDisabled = activity!!.resources.getColor(R.color.colorAccent)
@@ -407,7 +377,6 @@ class PickupLocationFragment : Fragment()
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
-
         //accept and reject ui condition
         if (clientData != null) {
 
@@ -420,7 +389,56 @@ class PickupLocationFragment : Fragment()
                 isMapInitialized = false
             }
         }
+    }
 
+    override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
+        val driverStatusModel = ChangeDriverStatusModel()
+        driverStatusModel.isOnline = isOn
+        driverStatusModel.latitude = lastLocation?.latitude
+        driverStatusModel.longitude = lastLocation?.longitude
+        model.changeDriverStatus(driverStatusModel)
+
+        if (isOn)
+            enableToggleSwitch()
+        else {
+            disableToggleSwitch()
+            mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
+            toggleBtnStatus = false
+        }
+        Handler().postDelayed({
+            if (toggleSwitch != null) {
+                toggleSwitch.isEnabled = true
+                toggleSwitch.isOn = toggleBtnStatus
+            }
+        }, 2000)
+    }
+
+    override fun onClick(v: View?) {
+        when(v){
+            linear_layout_search_area ->{
+                progress_bar_pickup_location.visibility = View.VISIBLE
+                loadPlacePicker()
+            }
+            btn_detect_location ->{
+                detectLocation(true)
+            }
+            btnAccept ->{
+                dismissView()
+                acceptOrderModel.orderId = orderId
+                SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
+                model.subscribeSocketError()
+                mListener?.onOrderAccepted(response)
+                clientData = null
+            }
+            btnReject ->{
+                if (activity != null) {
+                    model.subscribeSocketError()
+                    acceptOrderModel.orderId = orderId
+                    SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
+                    dismissView()
+                }
+            }
+        }
     }
 
     private fun setUIData() {
@@ -514,7 +532,6 @@ class PickupLocationFragment : Fragment()
             return
         }
         map?.isMyLocationEnabled = false
-        //Changing the Map Type
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
         ivMask.visibility = View.GONE
         detectLocation(true)
@@ -530,7 +547,6 @@ class PickupLocationFragment : Fragment()
                 }
         }
     }
-
 
     override fun onAttach(activity: Context?) {
         super.onAttach(activity)
@@ -551,71 +567,11 @@ class PickupLocationFragment : Fragment()
     override fun onStop() {
         super.onStop()
         fusedLocationClient.removeLocationUpdates(locationCallback)
-
     }
 
     override fun onDestroy() {
         super.onDestroy()
         job?.cancel()
-
-    }
-
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-        (activity as MainActivity).showOrHideNotificationButton(true)
-
-
-        if (isAdded) {
-            model.declineOrderResponse.observe(this, Observer {
-                if (it != null) {
-                    dismissView()
-                }
-            })
-
-            model.socketErrorType.observe(this, Observer {
-                if (it != null && it == DISALLOWED_OPERATION) {
-                    dismissView()
-                }
-            })
-        }
-
-        activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
-
-        if (!locationUpdateState) {
-            startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
-        }
-        if (MainActivity.isUpdateLocationOn) {
-            toggleSwitch.isOn = true
-        }
-
-        if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
-            setUpMap()
-        }
-        // counter = 0
-
-
-        mReceiver!!.setReceiver(this)
-        model.listenToOrderDismiss()
-
-        model.isOrderDismissed.observe(this, Observer {
-            if (it != null) {
-                dismissView()
-            }
-        })
-
-        if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
-            mainActivityViewModel.getDriverState()
-            mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
-                if (it != null) {
-                    /*  val args = Bundle()
-                      args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                      Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
-                }
-            })
-        }
     }
 
     override fun onReceiveResult(resultCode: Int, resultData: Bundle) {
@@ -726,7 +682,6 @@ class PickupLocationFragment : Fragment()
         }
     }
 
-
     @SuppressLint("LogNotTimber")
     fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng, activity: Activity, map: GoogleMap) {
         GoogleDirection.withServerKey(activity.getString(R.string.google_maps_server_key_for_directions))
@@ -752,6 +707,21 @@ class PickupLocationFragment : Fragment()
                     override fun onDirectionFailure(t: Throwable) {
                         // Do something
                         Log.d("PickupLocation fragment", "" + t.localizedMessage)
+                    }
+                })
+    }
+
+    private fun slideDownAnimation(view: View) {
+        footerHeight = view.height.toFloat()
+        view.animate()
+                .translationY(view.height.toFloat())
+                /*.alpha(0.0f)*/
+                .setListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        super.onAnimationEnd(animation)
+                        if (view != null) {
+                            view.visibility = View.GONE
+                        }
                     }
                 })
     }
