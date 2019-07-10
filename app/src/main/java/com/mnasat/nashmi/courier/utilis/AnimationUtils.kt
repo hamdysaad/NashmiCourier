@@ -39,9 +39,10 @@ fun runFadeAnimation(activity: Activity,vararg views:View) {
 }
 
 
-fun View.slideUp(duration: Int = 500,activity: Activity,viewHeight : Float) {
+fun View.slideUp(duration: Int = 500/*,activity: Activity,viewHeight : Float*/) {
     visibility = View.VISIBLE
-    val animate = TranslateAnimation(0f, 0f, viewHeight, 0f)
+//    val animate = TranslateAnimation(0f, 0f, viewHeight, 0f)
+    val animate = TranslateAnimation(0f, 0f, height.toFloat(), 0f)
     animate.duration = duration.toLong()
     animate.fillAfter = true
     this.startAnimation(animate)
@@ -53,20 +54,25 @@ fun View.slideDown(duration: Int = 500) {
     animate.duration = duration.toLong()
     animate.fillAfter = true
     this.startAnimation(animate)
+    visibility = View.GONE
 }
 
 
 
 
-private fun slideUpAnimation(view: View) {
+ fun slideUpAnimation(view: View) {
+     var viewHeight = view.height.toFloat()
     view.animate()
             .translationY(0 - view.height.toFloat())
             /*.alpha(0.0f)*/
             .setListener(object : AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: Animator) {
                     super.onAnimationEnd(animation)
-                    if (view != null)
+                    if (view != null) {
                         view.visibility = View.GONE
+                        view.animate()
+                                .translationY(viewHeight)
+                    }
                 }
             })
 }

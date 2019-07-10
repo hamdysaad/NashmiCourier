@@ -75,7 +75,6 @@ class PickupLocationFragment : Fragment()
     }
 
 
-
     override fun onMainActivityInteract(orderDetails: String) {
         clientData = orderDetails
         acceptOrRejectUi()
@@ -123,7 +122,6 @@ class PickupLocationFragment : Fragment()
     }
 
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -137,14 +135,15 @@ class PickupLocationFragment : Fragment()
     }
 
 
+    var mapFragment : SupportMapFragment? = null
     @SuppressLint("LogNotTimber")
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.activity_pick_up_location, container, false)
 
-        val mapFragment = this.childFragmentManager
+        mapFragment = this.childFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
-        mapFragment.getMapAsync(this)
+        mapFragment!!.getMapAsync(this)
         job = Job()
         ivMask = rootView.findViewById(R.id.ivMask)
         activity?.runOnUiThread {
@@ -304,10 +303,16 @@ class PickupLocationFragment : Fragment()
     }
 
     private fun animateAcceptAndRejectToGone() {
-//        slideDownAnimation(driver_new_order_footer)
-//        slideUpAnimation(header)
-        driver_new_order_footer.visibility = View.GONE
+
+        /*
+        */
+        /*slideUpAnimation(header)
+        driver_new_order_footer.slideDown()
+        */
         header.visibility = View.GONE
+        driver_new_order_footer.visibility = View.GONE
+        /* slideDownAnimation(driver_new_order_footer)
+         slideUpAnimation(header)*/
     }
 
 
@@ -315,14 +320,13 @@ class PickupLocationFragment : Fragment()
         if (clientData != null) {
             disableBackButton(rootView, true, activity!!)
             map?.clear()
-            detectLocation(true)
-//            header.slideDown()
+//            slideDownAnimation(header)
+            /*header.slideDown()*/
             header?.visibility = View.VISIBLE
             driver_new_order_footer?.visibility = View.VISIBLE
-//            driver_new_order_footer.slideUp(500,activity!!,footerHeight)
-//            driver_new_order_footer.slideUp(500,activity!!)
             driverOnOrOffContainer?.visibility = View.GONE
             btn_detect_location?.visibility = View.GONE
+//            driver_new_order_footer.slideUp()
             (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
 
             try {
@@ -414,15 +418,15 @@ class PickupLocationFragment : Fragment()
     }
 
     override fun onClick(v: View?) {
-        when(v){
-            linear_layout_search_area ->{
+        when (v) {
+            linear_layout_search_area -> {
                 progress_bar_pickup_location.visibility = View.VISIBLE
                 loadPlacePicker()
             }
-            btn_detect_location ->{
+            btn_detect_location -> {
                 detectLocation(true)
             }
-            btnAccept ->{
+            btnAccept -> {
                 dismissView()
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
@@ -430,7 +434,7 @@ class PickupLocationFragment : Fragment()
                 mListener?.onOrderAccepted(response)
                 clientData = null
             }
-            btnReject ->{
+            btnReject -> {
                 if (activity != null) {
                     model.subscribeSocketError()
                     acceptOrderModel.orderId = orderId
@@ -712,6 +716,7 @@ class PickupLocationFragment : Fragment()
     }
 
     private fun slideDownAnimation(view: View) {
+        view.visibility = View.VISIBLE
         footerHeight = view.height.toFloat()
         view.animate()
                 .translationY(view.height.toFloat())
@@ -721,6 +726,7 @@ class PickupLocationFragment : Fragment()
                         super.onAnimationEnd(animation)
                         if (view != null) {
                             view.visibility = View.GONE
+                            view.animate().translationY(0 - footerHeight)
                         }
                     }
                 })
