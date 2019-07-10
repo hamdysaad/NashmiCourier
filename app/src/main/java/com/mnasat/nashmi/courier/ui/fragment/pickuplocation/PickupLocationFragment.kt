@@ -21,6 +21,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AnimationUtils
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.navigation.Navigation
@@ -65,10 +66,15 @@ class PickupLocationFragment : Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , FetchAddressResultReceiver.Receiver
-        , CoroutineScope
-         {
+        , CoroutineScope, MainActivityListener {
 
 
+    override fun onMainActivityInteract(orderDetails: String) {
+        clientData = orderDetails
+        acceptOrRejectUi()
+        model.listenToDeclineOrder()
+        model.listenToOrderDismiss()
+    }
 
 
     override val coroutineContext: CoroutineContext
@@ -96,6 +102,8 @@ class PickupLocationFragment : Fragment()
     private var response = Response()
     private var observeOrderDetails = MutableLiveData<Response>()
     var counter = 0
+
+    var footerHeight =0.0f
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -163,13 +171,9 @@ class PickupLocationFragment : Fragment()
 
         model.listenToDeclineOrder()
 
-        (activity as MainActivity).passOrderDetails(object:MainActivityListener{
 
-            override fun onMainActivityInteract(orderDetails: String) {
-                clientData = orderDetails
-                acceptOrRejectUi()
-            }
-        })
+
+        (activity as MainActivity).passOrderDetails(this)
         activity?.runOnUiThread {
             if (!MainActivity.isFcmSent) {
                 val updateFcmTokenModel = FcmModel()
@@ -264,6 +268,7 @@ class PickupLocationFragment : Fragment()
                 model.subscribeSocketError()
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
+                dismissView()
             }
         }
 
@@ -288,19 +293,23 @@ class PickupLocationFragment : Fragment()
     }
 
     private fun animateAcceptAndRejectToGone() {
-        slideDownAnimation(driver_new_order_footer)
+//        slideDownAnimation(driver_new_order_footer)
+        driver_new_order_footer.visibility = View.GONE
         slideUpAnimation(header)
     }
 
     private fun slideDownAnimation(view: View) {
+        footerHeight = view.height.toFloat()
         view.animate()
                 .translationY(view.height.toFloat())
                 /*.alpha(0.0f)*/
                 .setListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
                         super.onAnimationEnd(animation)
-                        if (view != null)
+                        if (view != null) {
                             view.visibility = View.GONE
+//                            view.slideUp(500,activity!!,footerHeight)
+                        }
                     }
                 })
     }
@@ -318,11 +327,28 @@ class PickupLocationFragment : Fragment()
                 })
     }
 
+    private fun slideUpAnimation(view: View,viewHeight: Float) {
+        view.animate()
+                .translationY(0 - viewHeight)
+                /*.alpha(0.0f)*/
+                .setListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        super.onAnimationEnd(animation)
+
+                    }
+                })
+    }
+
+
     private fun acceptOrRejectUi() {
         if (clientData != null) {
             disableBackButton(rootView, true, activity!!)
-            header?.visibility = View.VISIBLE
+            map?.clear()
+            detectLocation(true)
+            header.slideDown()
             driver_new_order_footer?.visibility = View.VISIBLE
+//            driver_new_order_footer.slideUp(500,activity!!,footerHeight)
+//            driver_new_order_footer.slideUp(500,activity!!)
             driverOnOrOffContainer?.visibility = View.GONE
             btn_detect_location?.visibility = View.GONE
             (activity as MainActivity).enableOrDisableToolbarMenuButton(false)

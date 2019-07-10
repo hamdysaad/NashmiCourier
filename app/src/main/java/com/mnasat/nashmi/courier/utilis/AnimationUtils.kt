@@ -1,11 +1,17 @@
 package com.mnasat.nashmi.courier.utilis
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.view.View
 import android.view.animation.AnimationUtils
+import android.view.animation.TranslateAnimation
 import com.mnasat.nashmi.courier.R
+import android.view.animation.Animation
+
+
 
 fun flipRootView(view: View, applicationContext: Context, duration: Long) {
     val scale = applicationContext.resources.displayMetrics.density
@@ -30,4 +36,21 @@ fun runFadeAnimation(activity: Activity,vararg views:View) {
     for (view in views) {
         view.startAnimation(aniFade)
     }
+}
+
+
+fun View.slideUp(duration: Int = 500,activity: Activity,viewHeight : Float) {
+    visibility = View.VISIBLE
+    val animate = TranslateAnimation(0f, 0f, viewHeight, 0f)
+    animate.duration = duration.toLong()
+    animate.fillAfter = true
+    this.startAnimation(animate)
+}
+
+fun View.slideDown(duration: Int = 500) {
+    visibility = View.VISIBLE
+    val animate = TranslateAnimation(0f, 0f, 0f, height.toFloat())
+    animate.duration = duration.toLong()
+    animate.fillAfter = true
+    this.startAnimation(animate)
 }
