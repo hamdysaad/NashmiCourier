@@ -69,7 +69,7 @@ class PickupLocationFragment : Fragment()
         , CoroutineScope, MainActivityListener {
 
 
-    override fun onMainActivityInteract(orderDetails: String) {
+    override fun onMainActivityInteract(orderDetails: String){
         clientData = orderDetails
         acceptOrRejectUi()
         model.listenToDeclineOrder()
@@ -103,7 +103,7 @@ class PickupLocationFragment : Fragment()
     private var observeOrderDetails = MutableLiveData<Response>()
     var counter = 0
 
-    var footerHeight =0.0f
+    var footerHeight = 0.0f
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -113,6 +113,7 @@ class PickupLocationFragment : Fragment()
 
     interface OnPickupLocationFragmentInteract {
         fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location)
+        fun onOrderAccepted(orderDetails: Response)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -151,7 +152,6 @@ class PickupLocationFragment : Fragment()
         }
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
-//        clientData = arguments?.getString(NOTIFICATION_DATA)
 
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
         model.driverStatus.observe(this, Observer {
@@ -171,9 +171,9 @@ class PickupLocationFragment : Fragment()
 
         model.listenToDeclineOrder()
 
-
-
         (activity as MainActivity).passOrderDetails(this)
+
+
         activity?.runOnUiThread {
             if (!MainActivity.isFcmSent) {
                 val updateFcmTokenModel = FcmModel()
@@ -254,13 +254,12 @@ class PickupLocationFragment : Fragment()
         })
 
         btnAccept.setOnClickListener {
-            model.subscribeSocketError()
+            dismissView()
             acceptOrderModel.orderId = orderId
             SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
-            val args = Bundle()
-            args.putString(LOCATION, clientData)
-            Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
-            dismissView()
+            model.subscribeSocketError()
+            mListener?.onOrderAccepted(response)
+            clientData = null
         }
 
         btnReject.setOnClickListener {
@@ -294,8 +293,10 @@ class PickupLocationFragment : Fragment()
 
     private fun animateAcceptAndRejectToGone() {
 //        slideDownAnimation(driver_new_order_footer)
+//        slideUpAnimation(header)
+
         driver_new_order_footer.visibility = View.GONE
-        slideUpAnimation(header)
+        header.visibility = View.GONE
     }
 
     private fun slideDownAnimation(view: View) {
@@ -308,7 +309,6 @@ class PickupLocationFragment : Fragment()
                         super.onAnimationEnd(animation)
                         if (view != null) {
                             view.visibility = View.GONE
-//                            view.slideUp(500,activity!!,footerHeight)
                         }
                     }
                 })
@@ -327,7 +327,7 @@ class PickupLocationFragment : Fragment()
                 })
     }
 
-    private fun slideUpAnimation(view: View,viewHeight: Float) {
+    private fun slideUpAnimation(view: View, viewHeight: Float) {
         view.animate()
                 .translationY(0 - viewHeight)
                 /*.alpha(0.0f)*/
@@ -345,7 +345,8 @@ class PickupLocationFragment : Fragment()
             disableBackButton(rootView, true, activity!!)
             map?.clear()
             detectLocation(true)
-            header.slideDown()
+//            header.slideDown()
+            header?.visibility = View.VISIBLE
             driver_new_order_footer?.visibility = View.VISIBLE
 //            driver_new_order_footer.slideUp(500,activity!!,footerHeight)
 //            driver_new_order_footer.slideUp(500,activity!!)

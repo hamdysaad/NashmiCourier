@@ -34,6 +34,7 @@ const val PHONE_NUMBER: String = "phone_number"
 const val FIREBASE_VERIFICATION_ID: String = "firebase_verification_id"
 
 const val RESEND_TOKEN: String = "resend_token"
+const val RESTART_CYCLE: String = "restart_cycle"
 const val CAMERA_PERMISSION: Int = 555
 const val REQUEST = 112
 const val USER_ACCESS_TOKEN = "user_access_token"

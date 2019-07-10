@@ -31,6 +31,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -62,8 +63,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ChatFragment.OnChatFragmentInteract,
         OrderProcessFragment.OnOrderProcessFragmentInteract,
         PickupLocationFragment.OnPickupLocationFragmentInteract,
-        AccOrRejOrderFragment.OnAccOrRejOrderFragmentListener,
         CoroutineScope {
+
 
 
     override val coroutineContext: CoroutineContext
@@ -85,14 +86,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             stopService()
         }
     }
-
-    override fun onAccOrRejOrderFragmentInteraction() {
-        popUpFragment()
+    override fun onOrderAccepted(orderDetails: Response) {
+        val args = Bundle()
+        args.putSerializable(LOCATION, orderDetails)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args)
     }
 
-    override fun onOrderAccepted(orderDetails: Bundle) {
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, orderDetails)
-    }
 
 
     override fun onOrderProcessFragmentInteract() {

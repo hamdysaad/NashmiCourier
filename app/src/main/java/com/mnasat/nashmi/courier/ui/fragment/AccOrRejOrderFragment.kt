@@ -196,11 +196,11 @@ class AccOrRejOrderFragment : Fragment(), OnMapReadyCallback
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        if (context is OnAccOrRejOrderFragmentListener) {
+       /* if (context is OnAccOrRejOrderFragmentListener) {
             listener = context
         } else {
             throw RuntimeException(context.toString() + " must implement OnFragmentInteractionListener")
-        }
+        }*/
     }
 
     override fun onDetach() {

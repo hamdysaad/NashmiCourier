@@ -220,7 +220,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         }
 //        clientData = arguments?.getString(LOCATION)
         response = arguments?.getSerializable(LOCATION) as Response
-
+        observeOrderDetails.postValue(response)
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
 
@@ -355,7 +355,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                         cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                     cancelOrder.cancellationReasonId = "" + reasonId
                     model.sendCancelReason(cancelOrder)
-//                    restartApp(activity!!)
                     mListener?.onOrderProcessFragmentInteract()
                 }
             })
@@ -447,7 +446,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             userData = response
             args = Bundle()
             args?.putSerializable(ARG_COURIER, userData)
-            observeOrderDetails.postValue(response)
+
         }
 
         observeOrderDetails.observe(this, Observer {
