@@ -375,10 +375,13 @@ class PickupLocationFragment : Fragment()
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
         val driverStatusModel = ChangeDriverStatusModel()
-        driverStatusModel.isOnline = isOn
-        driverStatusModel.latitude = lastLocation?.latitude
-        driverStatusModel.longitude = lastLocation?.longitude
-        model.changeDriverStatus(driverStatusModel)
+        driverStatusModel.let {
+                    it.isOnline = isOn
+                    it.latitude = lastLocation?.latitude
+                    it.longitude = lastLocation?.longitude
+                }.apply {
+                    model.changeDriverStatus(driverStatusModel)
+                }
 
         if (isOn)
             enableToggleSwitch()

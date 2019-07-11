@@ -172,13 +172,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             val intent = intent
             if (intent != null) {
-                /* if (intent.getStringExtra(NOTIFICATION_DATA) != null) {
-                     val notificationData = intent.getStringExtra(NOTIFICATION_DATA)
-                     val args = Bundle()
-                     args.putString(NOTIFICATION_DATA, notificationData)
-                     Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, args)
-
-                 } else*/ if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
+                if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
                     isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
                 }
             }
@@ -207,9 +201,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
             Log.d(TAG, "Received Order")
             mListener?.onMainActivityInteract(orderDetails)
-          /*  val args = Bundle()
-            args.putString(NOTIFICATION_DATA, orderDetails)
-            Navigation.findNavController(this@MainActivity, R.id.my_nav_host_fragment).navigate(R.id.acceptOrRejectFragment, args)*/
         }
     }
 
@@ -302,7 +293,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
         menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
-//        menuList.add(MenuModel(getString(R.string.menu_help), R.drawable.ic_menu_3, ""))
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
@@ -327,7 +317,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             2 ->
                 setFragmentDestination(R.id.myOrdersFragment, null)
             3 ->
-//                setFragmentDestination(R.id.helpFragment, null)
                 Intercom.client().displayMessenger()
             4 -> {
                 makeCall(this, callUs!!)
@@ -427,10 +416,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
                     b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
                 }
-                /*else -> {
-                    b.putDouble(USER_CURRENT_LAT, lastKnownLatLng!!.latitude)
-                    b.putDouble(USER_CURRENT_LONG, lastKnownLatLng!!.longitude)
-                }*/
+
             }
             socketServiceIntent!!.putExtras(b)
             ContextCompat.startForegroundService(this!!.baseContext, socketServiceIntent!!)
