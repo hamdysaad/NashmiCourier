@@ -1,0 +1,27 @@
+package com.mnasat.nashmi.courier.ui.fragment.balance
+
+import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+
+class BalanceRepo {
+
+
+    private var repository: BalanceRepo? = null
+
+    val instance: BalanceRepo?
+        get() {
+            if (repository == null) {
+                repository = BalanceRepo()
+            }
+            return repository
+        }
+
+    suspend fun getOrdersPerYear(currentYear : String, responseListener: ResponseListener) {
+        val result = ApiManager().networkInterface.getOrdersPerYear(currentYear).await()
+        when {
+            result.code() == 200 -> responseListener.onSuccess(result)
+            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+            else -> responseListener.onFailure(result)
+        }
+    }
+}

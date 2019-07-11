@@ -7,11 +7,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.orders_per_year.Response
 
 import java.util.ArrayList
 
 
-class BalanceAdapter(private val mContext: Context,var list: ArrayList<String>) : RecyclerView.Adapter<BalanceAdapter.ViewHolder>() {
+class BalanceAdapter(private val mContext: Context,var list: ArrayList<Response>,var mListener:OnItemClickListener) : RecyclerView.Adapter<BalanceAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -20,24 +21,24 @@ class BalanceAdapter(private val mContext: Context,var list: ArrayList<String>) 
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
-
+        holder.tvDate.text = list[position].date
+        holder.tvEarings.text = list[position].profits.toString()
+                .plus(" ")
+                .plus(mContext.getString(R.string.sar))
+        holder.tvOrders.text = list[position].orders.toString()
     }
 
     override fun getItemCount(): Int {
-        return 5
+        return list.size
     }
-
 
     interface OnItemClickListener {
         fun onItemClick(view: View, adapterPosition: Int)
     }
 
-
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         internal var tvOrders: TextView = itemView.findViewById(R.id.tvOrders)
         internal var tvDate: TextView = itemView.findViewById(R.id.tvDate)
         internal var tvEarings: TextView = itemView.findViewById(R.id.tvEarings)
-
     }
 }

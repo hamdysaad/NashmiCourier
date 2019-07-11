@@ -100,16 +100,18 @@ fun slideUpAnimation(view: View, viewHeight: Float) {
 
 
 
-fun showViewWithSlideUp(view: View){
-    view.visibility = View.VISIBLE
-    val animate = TranslateAnimation(
-            0f,
-            0f,
-            view.height.toFloat(),
-            0f)
-    animate.duration = 500
-    animate.fillAfter = false
-    view.startAnimation(animate)
+fun showViewWithSlideUp(view: View?){
+    if (view != null) {
+        view.visibility = View.VISIBLE
+        val animate = TranslateAnimation(
+                0f,
+                0f,
+                view.height.toFloat(),
+                0f)
+        animate.duration = 500
+        animate.fillAfter = false
+        view.startAnimation(animate)
+    }
 }
 
 fun hideViewWithSlideUp(view: View){

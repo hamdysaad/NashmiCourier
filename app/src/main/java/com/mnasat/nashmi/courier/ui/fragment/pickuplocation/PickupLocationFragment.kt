@@ -322,7 +322,7 @@ class PickupLocationFragment : Fragment()
             showViewWithSlideUp(driver_new_order_footer)
             driverOnOrOffContainer?.visibility = View.GONE
             btn_detect_location?.visibility = View.GONE
-            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
+//            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
             try {
                 launch(Dispatchers.IO) {
                     response = Parser.getClientDataFromJson(clientData!!)

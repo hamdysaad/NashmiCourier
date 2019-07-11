@@ -9,10 +9,8 @@ import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.support.annotation.IdRes
-import android.support.constraint.ConstraintLayout
 import android.support.design.widget.NavigationView
 import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
 import android.support.v4.content.ContextCompat
 import android.support.v4.content.LocalBroadcastManager
 import android.support.v4.view.GravityCompat
@@ -37,7 +35,6 @@ import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
-import com.mnasat.nashmi.courier.ui.fragment.AccOrRejOrderFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
@@ -65,8 +62,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         PickupLocationFragment.OnPickupLocationFragmentInteract,
         CoroutineScope {
 
-
-
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
@@ -92,8 +87,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args)
     }
 
-
-
     override fun onOrderProcessFragmentInteract() {
         restartOrderCycle()
     }
@@ -118,10 +111,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         popUpFragment()
     }
 
-    /* override fun onHelpFragmentInteract() {
-         startActivity(Intent(this, SuggestAndComplainActivity::class.java))
-     }*/
-
     companion object {
         var isUpdateLocationOn = false
         var isFcmSent = false
@@ -134,14 +123,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var navController: NavController? = null
     lateinit var drawerLayout: DrawerLayout
     lateinit var navigationView: NavigationView
-    var cl_custom_header_main: ConstraintLayout? = null
     internal var menuList = ArrayList<MenuModel>()
     lateinit var mDrawerToggle: ActionBarDrawerToggle
     private var oldPosition: Int = 0
     private var selectedItemPos: Int = 0
     var language = ""
-    var fragmentManger: FragmentManager? = null
-    var currentFragment: String? = null
     var socketServiceIntent: Intent? = null
     private var lastLocation: Location? = null
     private var callUs: String? = null
@@ -159,9 +145,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         initializeMapBox()
         initNavOptions()
 
-        fragmentManger = supportFragmentManager
-        cl_custom_header_main = appToolbar.findViewById(R.id.cl_custom_header_main)
-
         runOnUiThread {
             initSideMenuDirectionAndBg()
             setupNavigation()
@@ -169,14 +152,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             initSideMenuAnimation()
             prepareLoggedInMenuItems()
 
-
             val intent = intent
             if (intent != null) {
                 if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
                     isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
                 }
             }
-
         }
         ib_menu_main_fragment.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
@@ -250,11 +231,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun initSideMenuAnimation() {
         mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
             override fun onDrawerClosed(view: View) {
-
             }
-
             override fun onDrawerOpened(drawerView: View) {
-
             }
 
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
@@ -416,7 +394,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
                     b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
                 }
-
             }
             socketServiceIntent!!.putExtras(b)
             ContextCompat.startForegroundService(this!!.baseContext, socketServiceIntent!!)
