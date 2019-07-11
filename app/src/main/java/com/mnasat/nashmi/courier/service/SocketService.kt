@@ -106,6 +106,11 @@ class SocketService : Service(), HubConnectionListener {
     override fun onError(exception: Exception?) {
         Log.e(TAG, "Socket Exception Error")
         exception!!.printStackTrace()
+        isSocketConnected = false
+        if (!isServiceFinished && !isSocketConnected) {
+            Thread.sleep(3000)
+            doConnectSocket()
+        }
     }
 
     internal inner class ConnectSocket : Runnable {

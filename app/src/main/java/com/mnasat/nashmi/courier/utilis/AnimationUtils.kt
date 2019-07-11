@@ -10,6 +10,12 @@ import android.view.animation.AnimationUtils
 import android.view.animation.TranslateAnimation
 import com.mnasat.nashmi.courier.R
 import android.view.animation.Animation
+import android.opengl.ETC1.getHeight
+import android.opengl.ETC1.getHeight
+
+
+
+
 
 
 
@@ -39,29 +45,29 @@ fun runFadeAnimation(activity: Activity,vararg views:View) {
 }
 
 
-fun View.slideUp(duration: Int = 500/*,activity: Activity,viewHeight : Float*/) {
+fun View.slideUp(duration: Int = 900/*,activity: Activity,viewHeight : Float*/) {
     visibility = View.VISIBLE
 //    val animate = TranslateAnimation(0f, 0f, viewHeight, 0f)
-    val animate = TranslateAnimation(0f, 0f, height.toFloat(), 0f)
-    animate.duration = duration.toLong()
-    animate.fillAfter = true
-    this.startAnimation(animate)
-}
-
-fun View.slideDown(duration: Int = 500) {
-    visibility = View.VISIBLE
-    val animate = TranslateAnimation(0f, 0f, 0f, height.toFloat())
+    val animate = TranslateAnimation(0f, 0f, 0f, 0f-height.toFloat())
     animate.duration = duration.toLong()
     animate.fillAfter = true
     this.startAnimation(animate)
     visibility = View.GONE
 }
 
+fun View.slideDown(duration: Int = 500) {
+    visibility = View.VISIBLE
+    val animate = TranslateAnimation(0f, 0f,0-height.toFloat(), 0f)
+    animate.duration = duration.toLong()
+    animate.fillAfter = false
+    this.startAnimation(animate)
+//    visibility = View.VISIBLE
+}
+
 
 
 
  fun slideUpAnimation(view: View) {
-     var viewHeight = view.height.toFloat()
     view.animate()
             .translationY(0 - view.height.toFloat())
             /*.alpha(0.0f)*/
@@ -70,21 +76,63 @@ fun View.slideDown(duration: Int = 500) {
                     super.onAnimationEnd(animation)
                     if (view != null) {
                         view.visibility = View.GONE
-                        view.animate()
-                                .translationY(viewHeight)
                     }
                 }
             })
 }
 
-private fun slideUpAnimation(view: View, viewHeight: Float) {
+fun slideDownAnimation(view: View){
+    view.visibility = View.VISIBLE
+    view.animate().translationY(view.height.toFloat())
+}
+
+fun slideUpAnimation(view: View, viewHeight: Float) {
     view.animate()
             .translationY(0 - viewHeight)
             /*.alpha(0.0f)*/
             .setListener(object : AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: Animator) {
                     super.onAnimationEnd(animation)
-
+                    view.visibility = View.GONE
                 }
             })
+}
+
+
+
+fun showViewWithSlideUp(view: View){
+    view.visibility = View.VISIBLE
+    val animate = TranslateAnimation(
+            0f,
+            0f,
+            view.height.toFloat(),
+            0f)
+    animate.duration = 500
+    animate.fillAfter = false
+    view.startAnimation(animate)
+}
+
+fun hideViewWithSlideUp(view: View){
+    view.visibility = View.VISIBLE
+    val animate = TranslateAnimation(
+            0f,
+            0f,
+            view.height.toFloat(),
+            0f)
+    animate.duration = 500
+    animate.fillAfter = false
+    view.startAnimation(animate)
+    view.visibility = View.GONE
+}
+
+fun hideViewWithSlideDown(view: View){
+    val animate = TranslateAnimation(
+            0f,
+            0f,
+            0f,
+            view.height.toFloat())
+    animate.duration = 500
+    animate.fillAfter = false
+    view.startAnimation(animate)
+    view.visibility = View.GONE
 }

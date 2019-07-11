@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
 import java.text.SimpleDateFormat
+import java.util.*
 
 @SuppressLint("SimpleDateFormat")
 fun convertDateToDay(currentDate : String) : String{
@@ -22,4 +23,8 @@ fun convertDateToMonth(currentDate : String) : String{
     spf = SimpleDateFormat("MMM")
     date = spf.format(newDate)
     return date
+}
+
+fun getCurrentYear() :Int{
+   return Calendar.getInstance().get(Calendar.YEAR)
 }

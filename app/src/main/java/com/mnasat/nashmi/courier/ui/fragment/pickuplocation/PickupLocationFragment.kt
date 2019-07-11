@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
-import android.animation.Animator
-import android.animation.AnimatorListenerAdapter
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.arch.lifecycle.MutableLiveData
@@ -124,7 +123,6 @@ class PickupLocationFragment : Fragment()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity!!)
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(p0: LocationResult) {
@@ -135,7 +133,7 @@ class PickupLocationFragment : Fragment()
     }
 
 
-    var mapFragment : SupportMapFragment? = null
+    var mapFragment: SupportMapFragment? = null
     @SuppressLint("LogNotTimber")
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -156,7 +154,6 @@ class PickupLocationFragment : Fragment()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
-
         (activity as MainActivity).passOrderDetails(this)
         acceptOrRejectUi()
 
@@ -190,7 +187,6 @@ class PickupLocationFragment : Fragment()
                 })
             }
         }
-
         model.listenToDeclineOrder()
         model.listenToOrderDismiss()
 
@@ -248,6 +244,17 @@ class PickupLocationFragment : Fragment()
                 dismissView()
             }
         })
+
+        observeOrderDetails.observe(this, Observer {
+            if (it != null) {
+                setUIData()
+                if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
+                } else {
+                    isMapInitialized = false
+                }
+            }
+        })
     }
 
     override fun onResume() {
@@ -303,55 +310,26 @@ class PickupLocationFragment : Fragment()
     }
 
     private fun animateAcceptAndRejectToGone() {
-
-        /*
-        */
-        /*slideUpAnimation(header)
-        driver_new_order_footer.slideDown()
-        */
-        header.visibility = View.GONE
-        driver_new_order_footer.visibility = View.GONE
-        /* slideDownAnimation(driver_new_order_footer)
-         slideUpAnimation(header)*/
+        header.slideUp()
+        hideViewWithSlideDown(driver_new_order_footer)
     }
 
 
     private fun acceptOrRejectUi() {
         if (clientData != null) {
             disableBackButton(rootView, true, activity!!)
-            map?.clear()
-//            slideDownAnimation(header)
-            /*header.slideDown()*/
-            header?.visibility = View.VISIBLE
-            driver_new_order_footer?.visibility = View.VISIBLE
+            header?.slideDown()
+            showViewWithSlideUp(driver_new_order_footer)
             driverOnOrOffContainer?.visibility = View.GONE
             btn_detect_location?.visibility = View.GONE
-//            driver_new_order_footer.slideUp()
             (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
-
             try {
                 launch(Dispatchers.IO) {
                     response = Parser.getClientDataFromJson(clientData!!)
                     observeOrderDetails.postValue(response)
                 }
-
             } catch (e: ClassCastException) {
                 e.printStackTrace()
-            }
-
-            observeOrderDetails.observe(this, Observer {
-                if (it != null) {
-                    setUIData()
-                }
-            })
-
-            if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
-                Handler().postDelayed({
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
-                }, 200)
-
-            } else {
-                isMapInitialized = false
             }
         } else {
             (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
@@ -716,20 +694,5 @@ class PickupLocationFragment : Fragment()
                 })
     }
 
-    private fun slideDownAnimation(view: View) {
-        view.visibility = View.VISIBLE
-        footerHeight = view.height.toFloat()
-        view.animate()
-                .translationY(view.height.toFloat())
-                /*.alpha(0.0f)*/
-                .setListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(animation: Animator) {
-                        super.onAnimationEnd(animation)
-                        if (view != null) {
-                            view.visibility = View.GONE
-                            view.animate().translationY(0 - footerHeight)
-                        }
-                    }
-                })
-    }
+
 }
