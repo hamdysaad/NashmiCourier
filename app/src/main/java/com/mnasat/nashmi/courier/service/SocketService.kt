@@ -195,19 +195,8 @@ class SocketService : Service(), HubConnectionListener {
     }
 
 
-
-
-
-    @Synchronized
-    fun reconnect() {
-        Log.e(SOCKET_TAG, "reconnect")
-        isSocketConnected = false
-//        doConnectSocket()
-    }
-
     private fun doConnectSocket() {
         if (!isSocketConnected) {
-//            SystemClock.sleep(2000)
             TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             connection!!.connect()
@@ -220,10 +209,6 @@ class SocketService : Service(), HubConnectionListener {
             val jsonData = it!!.arguments[0]
             val jsonObject: JsonObject? = jsonData.asJsonObject
             Log.d(TAG, "Order received")
-           /* var mainActivityIntent = Intent(this, MainActivity::class.java)
-            mainActivityIntent.putExtra(NOTIFICATION_DATA, jsonObject.toString())
-            mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            startActivity(mainActivityIntent)*/
             onOrderReceived(jsonObject.toString())
         }
 

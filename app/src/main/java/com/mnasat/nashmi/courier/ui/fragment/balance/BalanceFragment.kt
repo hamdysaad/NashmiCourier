@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.balance
 
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.support.v7.widget.LinearLayoutManager
@@ -30,6 +31,7 @@ class BalanceFragment : Fragment(), BalanceAdapter.OnItemClickListener {
     private var balanceList = ArrayList<Response>()
     private var myBalanceAdapter: BalanceAdapter? = null
     private lateinit var viewModel: BalanceViewModel
+    private var mListener: OnBalanceInteractionListener? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,7 +43,7 @@ class BalanceFragment : Fragment(), BalanceAdapter.OnItemClickListener {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        // Inflate the layout for this fragment
+
         return inflater.inflate(R.layout.fragment_blance, container, false)
     }
 
@@ -61,27 +63,43 @@ class BalanceFragment : Fragment(), BalanceAdapter.OnItemClickListener {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProviders.of(activity!!).get(BalanceViewModel::class.java)
-        viewModel.getOrderStatus(getCurrentYear().toString())
+        viewModel.getOrdersPerYear(getCurrentYear().toString())
 
         viewModel.orderPerYearResponseLiveData.observe(activity!!, Observer {
             if (it != null) {
                 balanceList.clear()
                 balanceList.addAll(it.response)
                 rvBalance?.adapter?.notifyDataSetChanged()
+                when {
+                    it.response.isEmpty() -> {
+                        noDataContainer?.visibility = View.VISIBLE
+                        container?.visibility = View.GONE
+                    }
+                    else -> {
+                        noDataContainer?.visibility = View.GONE
+                        container?.visibility = View.VISIBLE
+                    }
+                }
             }
         })
     }
 
 
-    override fun onItemClick(view: View, adapterPosition: Int) {
-
+    override fun onItemClick(orderPerWeek: Response) {
+        mListener?.onBalanceFragmentInteraction(orderPerWeek.dateFrom,orderPerWeek.dateTo)
     }
+
+
 
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setToolbarTitle(getString(R.string.my_balance))
     }
 
+
+    interface OnBalanceInteractionListener {
+        fun onBalanceFragmentInteraction(dateFrom: String,dateTo : String)
+    }
 
     companion object {
         @JvmStatic
@@ -92,5 +110,20 @@ class BalanceFragment : Fragment(), BalanceAdapter.OnItemClickListener {
                         putString(ARG_PARAM2, param2)
                     }
                 }
+    }
+
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is OnBalanceInteractionListener) {
+            mListener = context
+        } else {
+            throw RuntimeException(context.toString() + " must implement OnFragmentInteractionListener")
+        }
+    }
+
+    override fun onDetach() {
+        super.onDetach()
+        mListener = null
     }
 }

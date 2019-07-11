@@ -26,6 +26,7 @@ import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
@@ -35,6 +36,7 @@ import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
+import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
@@ -60,7 +62,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ChatFragment.OnChatFragmentInteract,
         OrderProcessFragment.OnOrderProcessFragmentInteract,
         PickupLocationFragment.OnPickupLocationFragmentInteract,
+        BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
+        BalanceFragment.OnBalanceInteractionListener,
         CoroutineScope {
+    override fun onBalanceFragmentInteraction(dateFrom: String, dateTo: String) {
+        val args = Bundle()
+        args.putString(ORDER_PER_WEEK_DATE_FROM, dateFrom)
+        args.putString(ORDER_PER_WEEK_DATE_TO, dateTo)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerWeekFragment, args,navOptions)
+    }
+
+    override fun onBalancePerWeekFragmentInteraction() {
+
+    }
 
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!

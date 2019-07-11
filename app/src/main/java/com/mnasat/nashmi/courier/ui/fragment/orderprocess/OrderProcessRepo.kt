@@ -42,7 +42,7 @@ class OrderProcessRepo {
                         } else {
                             orderStatusCounter++
                           /*  if (orderStatusCounter < 2)
-                                getOrderStatus()*/
+                                getOrdersPerYear()*/
                         }
 
                     }

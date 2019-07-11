@@ -128,6 +128,16 @@
         android:id="@+id/blanceFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment"
         android:label="fragment_blance"
-        tools:layout="@layout/fragment_blance" />
+        tools:layout="@layout/fragment_blance" >
+        <action
+            android:id="@+id/action_blanceFragment_to_balancePerWeekFragment"
+            app:destination="@id/balancePerWeekFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/balancePerWeekFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment"
+        android:label="fragment_balance_per_week"
+        tools:layout="@layout/fragment_balance_per_week" />
+
 
 </navigation>

@@ -24,4 +24,14 @@ class BalanceRepo {
             else -> responseListener.onFailure(result)
         }
     }
+
+
+    suspend fun getOrdersPerWeek(dateFrom : String,dateTo : String, responseListener: ResponseListener) {
+        val result = ApiManager().networkInterface.getOrdersPerWeek(dateFrom,dateTo).await()
+        when {
+            result.code() == 200 -> responseListener.onSuccess(result)
+            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+            else -> responseListener.onFailure(result)
+        }
+    }
 }

@@ -19,7 +19,7 @@ class BalanceViewModel : ViewModel(){
     var statusCode = MutableLiveData<Int>()
     var responseMessage = MutableLiveData<String>()
 
-    fun getOrderStatus(currentYear : String) {
+    fun getOrdersPerYear(currentYear : String) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
             repo?.getOrdersPerYear(currentYear, object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
@@ -43,6 +43,34 @@ class BalanceViewModel : ViewModel(){
             })
         }
     }
+
+
+
+    fun getOrdersPerWeek(dateFrom : String, dateTo : String) {
+        myJob = CoroutineScope(Dispatchers.IO).launch {
+            repo?.getOrdersPerWeek(dateFrom,dateTo, object : ResponseListener {
+                override fun onSuccess(response: Response<*>) {
+                    orderPerYearResponse = response.body() as OrdersPerYearResponse
+                    if (orderPerYearResponse != null) {
+                        orderPerYearResponseLiveData.postValue(orderPerYearResponse)
+                        statusCode.postValue(200)
+                    }
+                }
+                override fun onFailure(response: Response<*>) {
+                    statusCode.postValue(response.code())
+                    orderPerYearResponse = response.body() as OrdersPerYearResponse
+                    if (response.code() != 401){
+                        responseMessage.postValue(orderPerYearResponse!!.message)
+                    }
+                }
+                override fun onFailure() {
+                    statusCode.postValue(500)
+                }
+
+            })
+        }
+    }
+
 
     override fun onCleared() {
         super.onCleared()

@@ -231,6 +231,10 @@
     <string name="tutorial_header_5">نحن هنا لخدمتك!</string>
     <string name="tutorial_body_5">ان واجهتك أي مشكلة تواصل مع الدعم الفني هاتفياًوعبر التطبيق الفني متاحين 24 ساعة طوال الأسبوع</string>
     <string name="operation_not_allowed">غير مسموح بهذه العملية</string>
+    <string name="date">تاريخ</string>
+    <string name="orders">الطلبات</string>
+    <string name="earnings">ارباح</string>
+    <string name="no_data_avail">لا تتوافر حاليا معلومات</string>
 
 
     <string-array name="arr_order_steps">

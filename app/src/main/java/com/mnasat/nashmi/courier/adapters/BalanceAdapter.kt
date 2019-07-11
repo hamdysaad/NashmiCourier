@@ -26,6 +26,9 @@ class BalanceAdapter(private val mContext: Context,var list: ArrayList<Response>
                 .plus(" ")
                 .plus(mContext.getString(R.string.sar))
         holder.tvOrders.text = list[position].orders.toString()
+        holder.itemView.setOnClickListener {
+            mListener.onItemClick(list[position])
+        }
     }
 
     override fun getItemCount(): Int {
@@ -33,7 +36,7 @@ class BalanceAdapter(private val mContext: Context,var list: ArrayList<Response>
     }
 
     interface OnItemClickListener {
-        fun onItemClick(view: View, adapterPosition: Int)
+        fun onItemClick(orderPerWeek: Response)
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
