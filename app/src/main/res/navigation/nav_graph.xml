@@ -110,7 +110,7 @@
     </fragment>
     <fragment
         android:id="@+id/myWalletFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.my_wallet.MyWalletFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment"
         android:label="@string/my_wallet"
         tools:layout="@layout/fragment_my_wallet" />
 

@@ -2,16 +2,14 @@ package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
 import android.support.v7.widget.RecyclerView
-import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ProgressBar
 import android.widget.TextView
 
 
 import com.mnasat.nashmi.courier.R
-import com.squareup.picasso.Picasso
+import com.mnasat.nashmi.courier.model.orders_per_day.Response
 import kotlinx.android.synthetic.main.my_wallet_list_item.view.*
 
 import java.util.ArrayList
@@ -20,10 +18,10 @@ import java.util.ArrayList
  * Created by shehab on 1/29/2018.
  */
 
-class MyWalletRecyclerAdapter(/*ArrayList<News> newsList,*/mContext: Context, internal var onItemClickListener: OnItemClickListener)/*  this.newsList = newsList;
-        this.mContext = mContext;*/ : RecyclerView.Adapter<MyWalletRecyclerAdapter.ViewHolder>() {
+class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context, internal var onItemClickListener: OnItemClickListener)
+         : RecyclerView.Adapter<BalancePerDayAdapter.ViewHolder>() {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyWalletRecyclerAdapter.ViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BalancePerDayAdapter.ViewHolder {
         val v = LayoutInflater.from(parent.context)
                 .inflate(R.layout.my_wallet_list_item, parent, false)
 
@@ -35,7 +33,7 @@ class MyWalletRecyclerAdapter(/*ArrayList<News> newsList,*/mContext: Context, in
     }
 
     override fun getItemCount(): Int {
-        return 5
+        return list.size
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView){

@@ -317,8 +317,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
             5 ->
                 setFragmentDestination(R.id.blanceFragment, null)
-            6 ->
-                setFragmentDestination(R.id.myWalletFragment, null)
+            6 ->{
+                //setFragmentDestination(R.id.myWalletFragment, null)
+            }
             7 ->
                 setFragmentDestination(R.id.settingsFragment, null)
 

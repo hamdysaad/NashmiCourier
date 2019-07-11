@@ -34,4 +34,13 @@ class BalanceRepo {
             else -> responseListener.onFailure(result)
         }
     }
+
+    suspend fun getOrdersPerDay(createdAt : String, responseListener: ResponseListener) {
+        val result = ApiManager().networkInterface.getOrdersPerDay(createdAt).await()
+        when {
+            result.code() == 200 -> responseListener.onSuccess(result)
+            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+            else -> responseListener.onFailure(result)
+        }
+    }
 }

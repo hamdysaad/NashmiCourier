@@ -15,7 +15,6 @@ import android.widget.TextView
 import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyOrdersRecyclerAdapter
-import com.mnasat.nashmi.courier.adapters.MyWalletRecyclerAdapter
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import kotlinx.android.synthetic.main.fragment_my_orders.*
@@ -25,11 +24,11 @@ import kotlinx.android.synthetic.main.fragment_my_wallet.*
 class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener, View.OnClickListener {
     override fun onClick(v: View?) {
         when (v?.id) {
-            R.id.tvCurrentOrder ->{
-                activeAndDimmedBackground(tvCurrentOrder,tvPrevOrders)
+            R.id.tvCurrentOrder -> {
+                activeAndDimmedBackground(tvCurrentOrder, tvPrevOrders)
             }
-            R.id.tvPrevOrders ->{
-                activeAndDimmedBackground(tvPrevOrders,tvCurrentOrder)
+            R.id.tvPrevOrders -> {
+                activeAndDimmedBackground(tvPrevOrders, tvCurrentOrder)
             }
         }
     }
@@ -73,27 +72,27 @@ class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener
                 }
                 else -> {
                     if (isAdded) {
-                        noDataContainer.visibility = View.VISIBLE
+                        noData?.visibility = View.VISIBLE
                         rvMyOrders.visibility = View.GONE
                     }
                 }
             }
         })
 
-        viewModel.observeResponseMessage.observe(this, Observer{
-            if (it !=null)
-                Toast.makeText(activity,it, Toast.LENGTH_SHORT).show()
+        viewModel.observeResponseMessage.observe(this, Observer {
+            if (it != null)
+                Toast.makeText(activity, it, Toast.LENGTH_SHORT).show()
         })
 
-        viewModel.suggestStatusCode.observe(this, Observer{
-            if (it !=null && (it == 400 || it == 500))
-                Toast.makeText(activity,getString(R.string.something_went_wrong),Toast.LENGTH_SHORT).show()
+        viewModel.suggestStatusCode.observe(this, Observer {
+            if (it != null && (it == 400 || it == 500))
+                Toast.makeText(activity, getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show()
         })
     }
 
     private fun initOrdersList() {
         layoutManager = LinearLayoutManager(activity)
-        myOrdersAdapter = MyOrdersRecyclerAdapter(myOrdersList,activity!!, this)
+        myOrdersAdapter = MyOrdersRecyclerAdapter(myOrdersList, activity!!, this)
         rvMyOrders.layoutManager = layoutManager
         rvMyOrders.setHasFixedSize(true)
         rvMyOrders.adapter = myOrdersAdapter

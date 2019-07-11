@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.balance
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +16,9 @@ class BalanceViewModel : ViewModel(){
     private var myJob: Job? = null
     var repo = BalanceRepo().instance
     var orderPerYearResponse: OrdersPerYearResponse? = null
+    var orderPerDayResponse: OrdersPerDayResponse? = null
     var orderPerYearResponseLiveData = MutableLiveData<OrdersPerYearResponse>()
+    var orderPerDayResponseLiveData = MutableLiveData<OrdersPerDayResponse>()
     var statusCode = MutableLiveData<Int>()
     var responseMessage = MutableLiveData<String>()
 
@@ -61,6 +64,32 @@ class BalanceViewModel : ViewModel(){
                     orderPerYearResponse = response.body() as OrdersPerYearResponse
                     if (response.code() != 401){
                         responseMessage.postValue(orderPerYearResponse!!.message)
+                    }
+                }
+                override fun onFailure() {
+                    statusCode.postValue(500)
+                }
+
+            })
+        }
+    }
+
+
+    fun getOrdersPerDay(createdAt : String) {
+        myJob = CoroutineScope(Dispatchers.IO).launch {
+            repo?.getOrdersPerDay(createdAt, object : ResponseListener {
+                override fun onSuccess(response: Response<*>) {
+                    orderPerDayResponse = response.body() as OrdersPerDayResponse
+                    if (orderPerDayResponse != null) {
+                        orderPerDayResponseLiveData.postValue(orderPerDayResponse)
+                        statusCode.postValue(200)
+                    }
+                }
+                override fun onFailure(response: Response<*>) {
+                    statusCode.postValue(response.code())
+                    orderPerDayResponse = response.body() as OrdersPerDayResponse
+                    if (response.code() != 401){
+                        responseMessage.postValue(orderPerDayResponse!!.message)
                     }
                 }
                 override fun onFailure() {
