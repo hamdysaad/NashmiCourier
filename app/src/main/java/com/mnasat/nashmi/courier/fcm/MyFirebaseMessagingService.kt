@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.media.RingtoneManager
 import android.net.Uri
 import android.support.v4.app.NotificationCompat
@@ -28,41 +29,39 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
     override fun onMessageReceived(remoteMessage: RemoteMessage?) {
-        // TODO: Handle FCM messages here.
-        // If the application is in the foreground handle both data and notification messages here.
-        // Also if you intend on generating your own notifications as a result of a received FCM
-        // message, here is where that should be initiated.
+
         if (remoteMessage!!.data.isNotEmpty()) {
             Log.d(TAG, "Message data : " + remoteMessage.data)
         }
 
-        //Verify if the message contains notification
         if (remoteMessage.notification != null) {
             Log.d(TAG,"Message body : "+ remoteMessage.notification!!.body)
-            sendNotification(remoteMessage.notification!!.body)
+            sendNotification(remoteMessage)
         }
     }
 
 
 
-    private fun sendNotification(body: String?) {
-        var intent = Intent(this, MainActivity::class.java)
+    private fun sendNotification(remoteMessage: RemoteMessage) {
+        val intent = Intent(this, MainActivity::class.java)
 
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        intent.putExtra("Notification",body)
+        intent.putExtra("notificationType", remoteMessage.data["notificationType"])
 
-        var pendingIntent = PendingIntent.getActivity(this,0,intent, PendingIntent.FLAG_ONE_SHOT/*Flag indicating that this PendingIntent can be used only once.*/)
+        val pendingIntent = PendingIntent.getActivity(this,0,intent, PendingIntent.FLAG_ONE_SHOT/*Flag indicating that this PendingIntent can be used only once.*/)
         val notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
 
-        var notificationBuilder = NotificationCompat.Builder(this,CHANNEL_ID)
+        val notificationBuilder = NotificationCompat.Builder(this,CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Push Notification FCM")
-                .setContentText(body)
+                .setContentTitle(remoteMessage.notification!!.title)
+                .setContentText(remoteMessage.notification!!.body)
                 .setAutoCancel(true)
+                .setLights(Color.RED, 1000, 1000)
+                .setVibrate(longArrayOf(0, 400, 250, 400))
                 .setSound(notificationSound)
                 .setContentIntent(pendingIntent)
 
-        var notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.notify(0,notificationBuilder.build())
     }
 

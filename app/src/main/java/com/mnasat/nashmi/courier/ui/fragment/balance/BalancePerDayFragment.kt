@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.balance
 
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.support.v7.widget.LinearLayoutManager
@@ -13,7 +14,7 @@ import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.BalancePerDayAdapter
 import com.mnasat.nashmi.courier.model.orders_per_day.Response
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.ORDER_PER_WEEK_DATE_FROM
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
 import java.util.ArrayList
 
@@ -24,10 +25,20 @@ class BalancePerDayFragment : Fragment(), BalancePerDayAdapter.OnItemClickListen
 
     }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        arguments?.let {
+            orderDate = it.getString(ORDER_PER_WEEK_DATE_FROM)
+        }
+    }
+
+    private var mListener: OnBalancePerDayInteractionListener? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
-    private var myWalletAdapter: BalancePerDayAdapter? = null
+    private var balancePerDayAdapter: BalancePerDayAdapter? = null
     private lateinit var viewModel: BalanceViewModel
     private var balanceList = ArrayList<Response>()
+    private var orderDate = ""
+
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -38,10 +49,10 @@ class BalancePerDayFragment : Fragment(), BalancePerDayAdapter.OnItemClickListen
         super.onViewCreated(view, savedInstanceState)
 
         layoutManager = LinearLayoutManager(activity)
-//        myWalletAdapter = BalancePerDayAdapter(activity!!,this)
+        balancePerDayAdapter = BalancePerDayAdapter(balanceList,activity!!,this)
         rvMyWallet.layoutManager = layoutManager
         rvMyWallet.setHasFixedSize(true)
-        rvMyWallet.adapter = myWalletAdapter
+        rvMyWallet.adapter = balancePerDayAdapter
     }
 
 
@@ -49,8 +60,7 @@ class BalancePerDayFragment : Fragment(), BalancePerDayAdapter.OnItemClickListen
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProviders.of(activity!!).get(BalanceViewModel::class.java)
 
-//        viewModel.getOrdersPerDay()
-
+        viewModel.getOrdersPerDay(orderDate)
         viewModel.orderPerDayResponseLiveData.observe(activity!!, Observer {
             if (it != null) {
                 balanceList.clear()
@@ -70,8 +80,25 @@ class BalancePerDayFragment : Fragment(), BalancePerDayAdapter.OnItemClickListen
         })
     }
 
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.my_wallet))
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is OnBalancePerDayInteractionListener) {
+            mListener = context
+        } else {
+            throw RuntimeException(context.toString() + " must implement OnFragmentInteractionListener")
+        }
     }
+
+    override fun onDetach() {
+        super.onDetach()
+        mListener = null
+    }
+
+
+    interface OnBalancePerDayInteractionListener {
+        fun onBalancePerDayFragmentInteraction()
+    }
+
+
 }

@@ -9,28 +9,18 @@ import com.google.gson.annotations.SerializedName;
 public class RateUserModel implements Serializable
 {
 
-
-    @SerializedName("ratingDetailsDto")
-    @Expose
-    private List<RatingDetailsDto> ratingDetailsDto = null;
-
     @SerializedName("orderId")
     @Expose
     private String orderId;
-
-   /* @SerializedName("orderDriverId")
-    @Expose
-    private String orderDriverId;
     @SerializedName("orderUserId")
     @Expose
     private String orderUserId;
     @SerializedName("value")
     @Expose
-    private Integer value;
+    private Float value;
     @SerializedName("comment")
     @Expose
-    private String comment;*/
-    private final static long serialVersionUID = -3657936064859838562L;
+    private String comment;
 
     public String getOrderId() {
         return orderId;
@@ -38,14 +28,6 @@ public class RateUserModel implements Serializable
 
     public void setOrderId(String orderId) {
         this.orderId = orderId;
-    }
-
-  /*  public String getOrderDriverId() {
-        return orderDriverId;
-    }
-
-    public void setOrderDriverId(String orderDriverId) {
-        this.orderDriverId = orderDriverId;
     }
 
     public String getOrderUserId() {
@@ -56,11 +38,11 @@ public class RateUserModel implements Serializable
         this.orderUserId = orderUserId;
     }
 
-    public Integer getValue() {
+    public Float getValue() {
         return value;
     }
 
-    public void setValue(Integer value) {
+    public void setValue(Float value) {
         this.value = value;
     }
 
@@ -70,14 +52,6 @@ public class RateUserModel implements Serializable
 
     public void setComment(String comment) {
         this.comment = comment;
-    }*/
-
-     public List<RatingDetailsDto> getRatingDetailsDto() {
-        return ratingDetailsDto;
-    }
-
-    public void setRatingDetailsDto(List<RatingDetailsDto> ratingDetailsDto) {
-        this.ratingDetailsDto = ratingDetailsDto;
     }
 
 }

@@ -1,8 +1,10 @@
-package com.mnasat.nashmi.courier.ui.activity
+package com.mnasat.nashmi.courier.ui.activity.order_details
 
 import android.annotation.SuppressLint
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProvider
+import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.*
@@ -67,6 +69,8 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
     private var map: GoogleMap? = null
     private var user: Response? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
+    private lateinit var viewModel: OrderDetailsViewModel
+    private var orderId : String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,13 +79,19 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
         val mapFragment = this.supportFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
 
+        viewModel = ViewModelProviders.of(this).get(OrderDetailsViewModel::class.java)
+
         lastLocationLiveData.observe(this, Observer {
             detectLocation(false)
         })
 
         val userDataIntent = intent
         if (userDataIntent != null) {
-            user = userDataIntent.getSerializableExtra(ARG_COURIER) as Response
+            if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
+                user = userDataIntent.getSerializableExtra(ARG_COURIER) as Response
+            }else{
+//                viewModel.getOrdersDetails(orderId!!)
+            }
             setUserData()
         }
         headerContainer.requestFocus()
@@ -110,7 +120,6 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
     @SuppressLint("SetTextI18n")
     private fun setUserData() {
         if (user != null) {
-
             tvName.text = user!!.user.fullName
             tvRating.text = user!!.user.rate.toString()
             tvPickUp.text = user!!.order.pickupGeoLocation

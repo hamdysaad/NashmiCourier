@@ -27,7 +27,7 @@ class BalancePerWeekAdapter(private val mContext: Context, var list: ArrayList<R
                 .plus(mContext.getString(R.string.sar))
 
         holder.itemView.setOnClickListener {
-            mListener.onItemClick(position)
+            mListener.onItemClick(list[position].orderDate)
         }
     }
 
@@ -36,7 +36,7 @@ class BalancePerWeekAdapter(private val mContext: Context, var list: ArrayList<R
     }
 
     interface OnItemClickListener {
-        fun onItemClick(adapterPosition: Int)
+        fun onItemClick(orderDate : String)
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

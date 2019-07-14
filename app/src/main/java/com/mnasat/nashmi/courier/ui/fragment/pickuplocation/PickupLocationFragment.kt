@@ -22,6 +22,7 @@ import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.widget.FrameLayout
 import android.widget.Toast
+import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction
@@ -283,9 +284,11 @@ class PickupLocationFragment : Fragment()
             mainActivityViewModel.getDriverState()
             mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
                 if (it != null) {
-                    /*  val args = Bundle()
+                      //added recently
+                    //should be centralized in MainActivity
+                      val args = Bundle()
                       args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                      Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
+                      Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
                 }
             })
         }

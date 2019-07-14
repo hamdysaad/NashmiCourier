@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
@@ -28,8 +29,15 @@ class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context,
         return ViewHolder(v)
     }
 
+    @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
+        if (list.isNotEmpty()){
+            holder.tvHashName.text = list[position].orderNumber
+            holder.tvOrderStatus.text = list[position].orderStatusValue
+            holder.tvPickupLocation.text = list[position].pickupLocationDetails
+            holder.tvDropOffLocation.text = list[position].dropOffLocationDetails
+            holder.tvPrice.text ="" + list[position].price + " " +mContext.getString(R.string.sar)
+        }
     }
 
     override fun getItemCount(): Int {
@@ -38,9 +46,9 @@ class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context,
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
         val tvHashName: TextView = itemView.tvHashName
-        val tvPlaceName : TextView= itemView.tvPlaceName
-        val tvPlaceAddress: TextView = itemView.tvPlaceAddress
-        val tvStatus : TextView= itemView.tvStatus
+        val tvPickupLocation : TextView= itemView.tvPlaceName
+        val tvDropOffLocation: TextView = itemView.tvPlaceAddress
+        val tvOrderStatus : TextView= itemView.tvStatus
         val tvPrice : TextView= itemView.tvPrice
 
     }

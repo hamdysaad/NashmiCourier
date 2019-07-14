@@ -381,7 +381,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         }
 
 
-/*
+        //added recently
         model.orderStatusResponse.observe(this, Observer {
             updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
 
@@ -409,7 +409,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
 
         })
-*/
         model.step.observe(this, Observer {
 
         })
@@ -491,15 +490,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
     private fun callRateUser(rateInfo: RateInfo) {
         val rateUserModel = RateUserModel()
-        val ratingDetail = RatingDetailsDto()
-        val ratingDetailsDto: ArrayList<RatingDetailsDto> = ArrayList()
+        rateUserModel.let {
+            it.value = rateInfo.rate
+            it.comment = rateInfo.notes
+            it.orderId = orderId
+        }.apply {
+            model.rateUser(rateUserModel)
+        }
 
-        ratingDetail.rateValue = rateInfo.rate
-        ratingDetail.comment = rateInfo.notes
-        ratingDetailsDto.add(ratingDetail)
-        rateUserModel.orderId = orderId
-//        rateUserModel.ratingDetailsDto = ratingDetailsDto
-        model.rateUser(rateUserModel)
     }
 
     private fun moveToNextStep(status: Int) {

@@ -19,7 +19,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="17dp"
-        android:text="Nasmi #erwe3"
+        tools:text="Nasmi #erwe3"
         android:textColor="@color/outer_space"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -73,11 +73,9 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:drawableStart="@drawable/ic_recived"
-
         android:drawablePadding="10dp"
-
         android:gravity="center_vertical"
-        android:text="تم توصيلها"
+        tools:text="تم توصيلها"
         android:textColor="@color/manatee"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/tvHashName" />
@@ -88,7 +86,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginBottom="8dp"
-        android:text="69 SAR"
+        tools:text="69 SAR"
         android:textColor="@color/yellow_orange"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="@+id/tvPlaceAddress"

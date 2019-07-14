@@ -79,7 +79,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         if (phoneNumber !=null && countryCode !=null) {
             tvPhoneNumber.text = countryCode + "" + phoneNumber
-            user.phoneNumber = phoneNumber!!
+            user.phoneNumber = countryCode + "" + phoneNumber!!
 
 
         }else{
@@ -88,7 +88,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             storedVerificationId = FastSave.getInstance().getString(USER_VERIFICATION_ID,"")
 
             tvPhoneNumber.text = countryCode + "" + phoneNumber
-            user.phoneNumber = phoneNumber!!
+            user.phoneNumber = countryCode + "" +phoneNumber!!
         }
 
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)

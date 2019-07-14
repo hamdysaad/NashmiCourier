@@ -19,6 +19,7 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.faq.FaqResponse
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
+import com.mnasat.nashmi.courier.model.order_details.OrderDetailsResponse
 import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
@@ -124,5 +125,8 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.ORDERS_PER_DAY)
     fun getOrdersPerDay(@Query("CreatedDate") createdAt: String): Deferred<Response<OrdersPerDayResponse>>
+
+    @GET(ApiUrls.ORDER_DETAILS)
+    fun getOrdersDetails(@Path(value = ApiUrls.ORDER_ID, encoded = true) orderId: String): Deferred<Response<OrderDetailsResponse>>
 
 }

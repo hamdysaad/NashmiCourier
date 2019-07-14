@@ -37,6 +37,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
+import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
@@ -64,7 +65,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         PickupLocationFragment.OnPickupLocationFragmentInteract,
         BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
         BalanceFragment.OnBalanceInteractionListener,
+        BalancePerDayFragment.OnBalancePerDayInteractionListener,
         CoroutineScope {
+
+
+    override val coroutineContext: CoroutineContext
+        get() = Dispatchers.Main + job!!
+
+
     override fun onBalanceFragmentInteraction(dateFrom: String, dateTo: String) {
         val args = Bundle()
         args.putString(ORDER_PER_WEEK_DATE_FROM, dateFrom)
@@ -72,12 +80,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerWeekFragment, args,navOptions)
     }
 
-    override fun onBalancePerWeekFragmentInteraction() {
-
+    override fun onBalancePerWeekFragmentInteraction(orderDate: String) {
+        val args = Bundle()
+        args.putString(ORDER_DATE, orderDate)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerWeekFragment, args,navOptions)
     }
 
-    override val coroutineContext: CoroutineContext
-        get() = Dispatchers.Main + job!!
+    override fun onBalancePerDayFragmentInteraction() {
+
+    }
 
 
     override fun onSettingsFragmentInteract(type: String) {
@@ -95,6 +106,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             stopService()
         }
     }
+
+
     override fun onOrderAccepted(orderDetails: Response) {
         val args = Bundle()
         args.putSerializable(LOCATION, orderDetails)

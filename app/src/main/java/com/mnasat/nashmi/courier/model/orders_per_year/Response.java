@@ -25,6 +25,11 @@ public class Response implements Serializable
     @SerializedName("dateTo")
     @Expose
     private String dateTo;
+
+    @SerializedName("orderDate")
+    @Expose
+    private String orderDate;
+
     private final static long serialVersionUID = 2533241031131390081L;
 
     public Integer getOrders() {
@@ -65,5 +70,13 @@ public class Response implements Serializable
 
     public void setDateTo(String dateTo) {
         this.dateTo = dateTo;
+    }
+
+    public String getOrderDate() {
+        return orderDate;
+    }
+
+    public void setOrderDate(String orderDate) {
+        this.orderDate = orderDate;
     }
 }

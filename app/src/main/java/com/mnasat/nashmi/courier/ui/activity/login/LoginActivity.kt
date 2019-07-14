@@ -216,7 +216,7 @@ class LoginActivity : BaseActivity() {
                 dialog?.dismiss()
                 Log.d("Sh", "onVerificationCompleted:" + credential)
                 user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-                user.phoneNumber = etPhoneNumber.text.toString()
+                user.phoneNumber = countryCode+""+etPhoneNumber.text.toString()
 
                 signInWithPhoneAuthCredential(credential, FirebaseAuth.getInstance())
             }

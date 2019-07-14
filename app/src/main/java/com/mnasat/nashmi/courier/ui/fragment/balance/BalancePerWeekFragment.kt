@@ -59,7 +59,7 @@ class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickList
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        viewModel = ViewModelProviders.of(activity!!).get(BalanceViewModel::class.java)
+        viewModel = ViewModelProviders.of(this).get(BalanceViewModel::class.java)
 
         viewModel.getOrdersPerWeek(extractDate(dateFrom!!), extractDate(dateTo!!))
 
@@ -72,6 +72,7 @@ class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickList
                     it.response.isEmpty() -> {
                         noDataContainer?.visibility = View.VISIBLE
                         container?.visibility = View.GONE
+
                     }
                     else -> {
                         noDataContainer?.visibility = View.GONE
@@ -82,8 +83,8 @@ class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickList
         })
     }
 
-    override fun onItemClick(adapterPosition: Int) {
-
+    override fun onItemClick(orderDate : String) {
+        listener?.onBalancePerWeekFragmentInteraction(orderDate)
     }
 
     private fun extractDate(date: String) : String {
@@ -107,7 +108,7 @@ class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickList
 
 
     interface OnBalancePerWeekInteractionListener {
-        fun onBalancePerWeekFragmentInteraction()
+        fun onBalancePerWeekFragmentInteraction(orderDate: String)
     }
 
 }

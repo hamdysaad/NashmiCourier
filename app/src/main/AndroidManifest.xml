@@ -37,7 +37,7 @@
             ></activity>
 
 
-        <activity android:name=".ui.activity.CloseOrderActivity"
+        <activity android:name=".ui.activity.order_details.CloseOrderActivity"
             android:screenOrientation="portrait"
             />
         <activity android:name=".ui.activity.LocationPermissionActivity"
