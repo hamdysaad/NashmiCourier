@@ -113,6 +113,9 @@ const val MAKE_COMPLAINT = 650
 const val BACK = 660
 const val CURRENT_ORDER_DETAILS = 670
 const val IS_ISSUE_INVOICED = "is_issue_invoiced"
+const val DRIVER_HAS_ORDER_ASSIGNED = "driver_has_order_assigned"
+const val DRIVER_DOESNT_HAVE_ORDER = "driver_doesnt_have_order"
+
 
 
 

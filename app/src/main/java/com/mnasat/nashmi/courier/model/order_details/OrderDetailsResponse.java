@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.model.order_details;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response;
 
 public class OrderDetailsResponse {
 

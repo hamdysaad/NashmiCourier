@@ -235,6 +235,8 @@
     <string name="orders">الطلبات</string>
     <string name="earnings">ارباح</string>
     <string name="no_data_avail">لا تتوافر حاليا معلومات</string>
+    <string name="total_profit_per_week">اجمالي ربح الاسبوع</string>
+    <string name="profit_today">ربح اليوم</string>
 
 
     <string-array name="arr_order_steps">

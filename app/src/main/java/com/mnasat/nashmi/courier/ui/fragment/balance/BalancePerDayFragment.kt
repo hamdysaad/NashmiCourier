@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.ui.fragment.balance
 
-
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
@@ -14,6 +13,7 @@ import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.BalancePerDayAdapter
 import com.mnasat.nashmi.courier.model.orders_per_day.Response
+import com.mnasat.nashmi.courier.utilis.ORDER_DATE
 import com.mnasat.nashmi.courier.utilis.ORDER_PER_WEEK_DATE_FROM
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
 import java.util.ArrayList
@@ -28,7 +28,7 @@ class BalancePerDayFragment : Fragment(), BalancePerDayAdapter.OnItemClickListen
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
-            orderDate = it.getString(ORDER_PER_WEEK_DATE_FROM)
+            orderDate = it.getString(ORDER_DATE)!!
         }
     }
 
@@ -47,7 +47,6 @@ class BalancePerDayFragment : Fragment(), BalancePerDayAdapter.OnItemClickListen
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         layoutManager = LinearLayoutManager(activity)
         balancePerDayAdapter = BalancePerDayAdapter(balanceList,activity!!,this)
         rvMyWallet.layoutManager = layoutManager
@@ -58,14 +57,14 @@ class BalancePerDayFragment : Fragment(), BalancePerDayAdapter.OnItemClickListen
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        viewModel = ViewModelProviders.of(activity!!).get(BalanceViewModel::class.java)
+        viewModel = ViewModelProviders.of(this).get(BalanceViewModel::class.java)
 
         viewModel.getOrdersPerDay(orderDate)
-        viewModel.orderPerDayResponseLiveData.observe(activity!!, Observer {
+        viewModel.orderPerDayResponseLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 balanceList.clear()
                 balanceList.addAll(it.response)
-                rvMyWallet?.adapter?.notifyDataSetChanged()
+                balancePerDayAdapter?.notifyDataSetChanged()
                 when {
                     it.response.isEmpty() -> {
                         noDataContainer?.visibility = View.VISIBLE

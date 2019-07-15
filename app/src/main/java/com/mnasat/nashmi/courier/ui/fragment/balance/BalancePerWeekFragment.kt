@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.balance
 
+import android.annotation.SuppressLint
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
@@ -15,7 +16,12 @@ import com.mnasat.nashmi.courier.adapters.BalancePerWeekAdapter
 import com.mnasat.nashmi.courier.model.orders_per_year.Response
 import com.mnasat.nashmi.courier.utilis.ORDER_PER_WEEK_DATE_FROM
 import com.mnasat.nashmi.courier.utilis.ORDER_PER_WEEK_DATE_TO
+import com.mnasat.nashmi.courier.utilis.extractDate
+import kotlinx.android.synthetic.main.fragment_balance_per_week.*
 import kotlinx.android.synthetic.main.fragment_blance.*
+import kotlinx.android.synthetic.main.fragment_blance.container
+import kotlinx.android.synthetic.main.fragment_blance.noDataContainer
+import kotlinx.android.synthetic.main.fragment_blance.rvBalance
 import java.util.ArrayList
 
 
@@ -40,12 +46,13 @@ class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickList
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.fragment_blance, container, false)
+        return inflater.inflate(R.layout.fragment_balance_per_week, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        constraintLayout.visibility = View.GONE
+        tvFromDate.text = extractDate(dateFrom!!)
+        tvToDate.text   = extractDate(dateTo!!)
         initMyBalanceList()
     }
 
@@ -57,22 +64,21 @@ class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickList
         rvBalance?.adapter = myBalanceAdapter
     }
 
+    @SuppressLint("SetTextI18n")
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        viewModel = ViewModelProviders.of(this).get(BalanceViewModel::class.java)
+        viewModel = ViewModelProviders.of(activity!!).get(BalanceViewModel::class.java)
 
         viewModel.getOrdersPerWeek(extractDate(dateFrom!!), extractDate(dateTo!!))
-
-        viewModel.orderPerYearResponseLiveData.observe(activity!!, Observer {
+        viewModel.orderPerWeekResponseLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 balanceList.clear()
                 balanceList.addAll(it.response)
-                rvBalance?.adapter?.notifyDataSetChanged()
+                myBalanceAdapter?.notifyDataSetChanged()
                 when {
                     it.response.isEmpty() -> {
                         noDataContainer?.visibility = View.VISIBLE
                         container?.visibility = View.GONE
-
                     }
                     else -> {
                         noDataContainer?.visibility = View.GONE
@@ -81,15 +87,16 @@ class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickList
                 }
             }
         })
+
+        viewModel.totalProfit.observe(viewLifecycleOwner, Observer {
+            if(it != null){
+                tvTotalProfit.text = it +" "+ getString(R.string.sar)
+            }
+        })
     }
 
     override fun onItemClick(orderDate : String) {
-        listener?.onBalancePerWeekFragmentInteraction(orderDate)
-    }
-
-    private fun extractDate(date: String) : String {
-        val separated = date.split("T")
-        return separated[0]
+        listener?.onBalancePerWeekFragmentInteraction(extractDate(orderDate))
     }
 
     override fun onAttach(context: Context) {

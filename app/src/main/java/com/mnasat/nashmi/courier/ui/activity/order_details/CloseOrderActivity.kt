@@ -21,7 +21,9 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
@@ -37,7 +39,10 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
 
     override fun onClick(v: View?) {
         when (v) {
-            ibCall -> makeCall(this, "01113587336")
+            ibCall -> {
+                if (user?.user != null && user?.user!!.phoneNumber != null)
+                    makeCall(this, user?.user!!.phoneNumber)
+            }
             btnCloseOrder -> finish()
             ivBack -> finish()
         }
@@ -70,7 +75,7 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
     private var user: Response? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private lateinit var viewModel: OrderDetailsViewModel
-    private var orderId : String? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -89,11 +94,20 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
         if (userDataIntent != null) {
             if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
                 user = userDataIntent.getSerializableExtra(ARG_COURIER) as Response
-            }else{
-//                viewModel.getOrdersDetails(orderId!!)
+                setUserData(false)
+
+            } else if (userDataIntent.getStringExtra(ORDER_ID) != null) {
+                val orderId = userDataIntent.getStringExtra(ORDER_ID)
+                viewModel.getOrdersDetails(orderId!!)
             }
-            setUserData()
         }
+
+        viewModel.observedOrderDetailsResponse.observe(this, Observer {
+            if (it != null) {
+                user = it.response
+                setUserData(true)
+            }
+        })
         headerContainer.requestFocus()
         mapFragment.getMapAsync(this)
         ibCall.setOnClickListener(this)
@@ -118,7 +132,7 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
     }
 
     @SuppressLint("SetTextI18n")
-    private fun setUserData() {
+    private fun setUserData(isFromMyOrders: Boolean) {
         if (user != null) {
             tvName.text = user!!.user.fullName
             tvRating.text = user!!.user.rate.toString()
@@ -128,9 +142,17 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
             val calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
             tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
             tvDeliveryFees.text = user!!.price.toString() + " " + getString(R.string.sar)
-            tvOrderFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
-            if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
-                tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
+            if (!isFromMyOrders) {
+
+                tvOrderFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
+                if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
+                    tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
+            } else {
+                /* tvOrderFees.text = user.
+                 if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
+                     tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)*/
+            }
+
             if (user!!.items != null) {
                 initListItems(user!!.items as ArrayList<Item>)
             }

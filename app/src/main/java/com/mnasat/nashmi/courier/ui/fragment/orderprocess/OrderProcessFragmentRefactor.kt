@@ -55,6 +55,10 @@ import kotlinx.coroutines.launch
 
 class OrderProcessFragmentRefactor : Fragment(), OnMapReadyCallback, ChangeDriverStatusCustomDialog.ChangeStatusListener
         , LocationListener {
+    override fun onUpdateOrderCanceled() {
+
+    }
+
     override fun onLocationChanged(location: Location?) {
 
         newLocationLat = lastLocation!!.latitude

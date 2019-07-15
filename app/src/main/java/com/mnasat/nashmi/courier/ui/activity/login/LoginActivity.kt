@@ -67,11 +67,6 @@ class LoginActivity : BaseActivity() {
             changeLanguage()
         }
 
-        /* if (intent != null) {
-             if (intent.getStringExtra(LANGUAGE_CHANGED)!=null && intent.getStringExtra(LANGUAGE_CHANGED) == "true"){
-                 flipRootView(rootView,applicationContext,400)
-             }
-         }*/
         initFireBaseCallBack()
         model = ViewModelProviders.of(this@LoginActivity).get(LoginViewModel::class.java)
 
@@ -155,7 +150,7 @@ class LoginActivity : BaseActivity() {
 
         parseRemoteConfigStaticUrls()
         //set policy and terms text
-        customTextView(tv_terms_policy, this,remoteConfig,driverTerms!!,driverPrivacy!!)
+        customTextView(tv_terms_policy, this, remoteConfig, driverTerms!!, driverPrivacy!!)
     }
 
     private fun changeLanguage() {
@@ -216,7 +211,12 @@ class LoginActivity : BaseActivity() {
                 dialog?.dismiss()
                 Log.d("Sh", "onVerificationCompleted:" + credential)
                 user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-                user.phoneNumber = countryCode+""+etPhoneNumber.text.toString()
+                when {
+                    etPhoneNumber.text.toString().length > 10 && etPhoneNumber.text.toString().startsWith("0") ->
+                        user.phoneNumber = "+"+countryCode + "" + etPhoneNumber.text.toString().substring(1)
+
+                    else -> user.phoneNumber ="+"+ countryCode + "" + etPhoneNumber.text.toString()
+                }
 
                 signInWithPhoneAuthCredential(credential, FirebaseAuth.getInstance())
             }
@@ -247,7 +247,7 @@ class LoginActivity : BaseActivity() {
                 storedVerificationId = verificationId
                 resendToken = token
 
-                var intent = Intent(this@LoginActivity, VerificationActivity::class.java)
+                val intent = Intent(this@LoginActivity, VerificationActivity::class.java)
                 intent.putExtra(COUNTRY_CODE, tvCountryCode.selectedCountryCode.toString())
                 intent.putExtra(PHONE_NUMBER, etPhoneNumber.text.toString())
                 intent.putExtra(FIREBASE_VERIFICATION_ID, verificationId)

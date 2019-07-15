@@ -35,11 +35,13 @@ import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
+import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
+import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
@@ -66,11 +68,24 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
         BalanceFragment.OnBalanceInteractionListener,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
+        MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
         CoroutineScope {
 
 
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
+
+
+    override fun onMyOrdersFragmentInteraction(type: String,orderId: String) {
+        when (type) {
+            DRIVER_HAS_ORDER_ASSIGNED ->
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null,navOptions)
+
+            DRIVER_DOESNT_HAVE_ORDER ->
+                startActivity(Intent(this,CloseOrderActivity::class.java)
+                    .putExtra(ORDER_ID,orderId))
+        }
+    }
 
 
     override fun onBalanceFragmentInteraction(dateFrom: String, dateTo: String) {
@@ -83,7 +98,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onBalancePerWeekFragmentInteraction(orderDate: String) {
         val args = Bundle()
         args.putString(ORDER_DATE, orderDate)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerWeekFragment, args,navOptions)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerDayFragment, args,navOptions)
     }
 
     override fun onBalancePerDayFragmentInteraction() {

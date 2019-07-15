@@ -8,6 +8,9 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.orders_per_year.Response
+import com.mnasat.nashmi.courier.utilis.convertDateToDay
+import com.mnasat.nashmi.courier.utilis.convertDateToDayOfWeek
+import com.mnasat.nashmi.courier.utilis.extractDate
 
 import java.util.ArrayList
 
@@ -16,7 +19,7 @@ class BalancePerWeekAdapter(private val mContext: Context, var list: ArrayList<R
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.balance_per_week_list_item, parent, false)
+                .inflate(R.layout.balance_per_week_item, parent, false)
         return ViewHolder(view)
     }
 
@@ -25,6 +28,9 @@ class BalancePerWeekAdapter(private val mContext: Context, var list: ArrayList<R
         holder.tvProfit.text = list[position].profits.toString()
                 .plus(" ")
                 .plus(mContext.getString(R.string.sar))
+
+        holder.tvDayInMonth.text = convertDateToDay(list[position].orderDate)
+        holder.tvDayInWeek.text = convertDateToDayOfWeek(extractDate(list[position].orderDate))
 
         holder.itemView.setOnClickListener {
             mListener.onItemClick(list[position].orderDate)
@@ -40,7 +46,9 @@ class BalancePerWeekAdapter(private val mContext: Context, var list: ArrayList<R
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        internal var tvRequests: TextView = itemView.findViewById(R.id.tvRequests)
-        internal var tvProfit: TextView = itemView.findViewById(R.id.tvProfit)
+        internal var tvRequests: TextView = itemView.findViewById(R.id.tvRequest)
+        internal var tvProfit: TextView = itemView.findViewById(R.id.tvProfitToday)
+        internal var tvDayInMonth: TextView = itemView.findViewById(R.id.tvDayInMonth)
+        internal var tvDayInWeek: TextView = itemView.findViewById(R.id.tvDayInWeek)
     }
 }

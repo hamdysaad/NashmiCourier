@@ -65,7 +65,7 @@ class BalanceFragment : Fragment(), BalanceAdapter.OnItemClickListener {
         viewModel = ViewModelProviders.of(activity!!).get(BalanceViewModel::class.java)
         viewModel.getOrdersPerYear(getCurrentYear().toString())
 
-        viewModel.orderPerYearResponseLiveData.observe(activity!!, Observer {
+        viewModel.orderPerYearResponseLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 balanceList.clear()
                 balanceList.addAll(it.response)

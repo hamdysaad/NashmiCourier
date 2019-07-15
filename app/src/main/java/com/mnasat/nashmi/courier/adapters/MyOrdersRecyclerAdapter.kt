@@ -28,7 +28,7 @@ import java.util.ArrayList
  * Created by shehab on 1/29/2018.
  */
 
-class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext: Context, internal var mListener: OnItemClickListener) : RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
+class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext: Context,var mListener: OnItemClickListener) : RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyOrdersRecyclerAdapter.ViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -54,9 +54,8 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
             holder.tvDateMonth.text = convertDateToMonth(myOrderList[position].createdAt)
         }
 
-
-        holder.btnReOrder.setOnClickListener {
-            mListener.onMyOrderItemClick(position)
+        holder.itemView.setOnClickListener {
+//            mListener.onMyOrderItemClick(position)
         }
     }
 
@@ -80,6 +79,6 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
     }
 
     interface OnItemClickListener {
-        fun onMyOrderItemClick(pos: Int)
+        fun onMyOrderItemClick(position: Int)
     }
 }

@@ -70,6 +70,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         , CoroutineScope {
 
 
+
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
     }
@@ -92,6 +93,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
         }
 
+    }
+
+    override fun onUpdateOrderCanceled() {
+        step--
     }
 
     private fun finishOrder() {
@@ -382,7 +387,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
 
         //added recently
-        model.orderStatusResponse.observe(this, Observer {
+       /* model.orderStatusResponse.observe(this, Observer {
             updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
 
 
@@ -406,9 +411,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             } else {
                 moveToNextStep(step)
             }
-
-
-        })
+        })*/
         model.step.observe(this, Observer {
 
         })
@@ -416,7 +419,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         model.rateStatusCode.observe(this, Observer {
             if (it == null)
                 return@Observer
-            showSuccessToast(activity!!, getString(R.string.thank_you_for_rating))
+            Toast.makeText(activity!!,getString(R.string.thank_you_for_rating),Toast.LENGTH_SHORT).show()
 
             when (it) {
                 SUCCESS -> {

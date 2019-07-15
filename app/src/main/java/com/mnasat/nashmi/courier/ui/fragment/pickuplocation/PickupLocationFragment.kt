@@ -155,7 +155,7 @@ class PickupLocationFragment : Fragment()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
-        (activity as MainActivity).passOrderDetails(this)
+
         acceptOrRejectUi()
 
         linear_layout_search_area.setOnClickListener(this)
@@ -266,6 +266,8 @@ class PickupLocationFragment : Fragment()
         (activity as MainActivity).showOrHideNotificationButton(true)
         activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
 
+        (activity as MainActivity).passOrderDetails(this)
+
         if (!locationUpdateState) {
             startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
         }
@@ -281,7 +283,7 @@ class PickupLocationFragment : Fragment()
         mReceiver!!.setReceiver(this)
 
         if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
-            mainActivityViewModel.getDriverState()
+//            mainActivityViewModel.getDriverState()
             mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
                 if (it != null) {
                       //added recently
@@ -665,6 +667,7 @@ class PickupLocationFragment : Fragment()
                         map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     else
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                    if (map != null && activity !=null)
                     placeMarkerOnMap(currentLatLng, 1, map!!, activity!!)
                 }
             }

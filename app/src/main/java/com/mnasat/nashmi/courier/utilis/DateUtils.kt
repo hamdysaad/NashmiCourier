@@ -28,3 +28,23 @@ fun convertDateToMonth(currentDate : String) : String{
 fun getCurrentYear() :Int{
    return Calendar.getInstance().get(Calendar.YEAR)
 }
+
+//2019-07-15T00:00:00"
+fun extractDate(date: String) : String {
+    val separated = date.split("T")
+    return separated[0]
+}
+
+fun extractDate(date: String,char :String) : String {
+    val separated = date.split(char)
+    return separated[0]
+}
+
+@SuppressLint("SimpleDateFormat")
+fun convertDateToDayOfWeek(date: String) : String{
+    val format1 = SimpleDateFormat("yyyy-MM-DD")
+    val dt1 = format1.parse(date)
+    val format2 = SimpleDateFormat("EEEE")
+    val day = format2.format(dt1)
+    return day
+}
