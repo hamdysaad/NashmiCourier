@@ -202,17 +202,32 @@ class PickupLocationFragment : Fragment()
                 if (NetworkingUtils.isNetworkConnected) {
                     if (lastLocation != null) {
                         mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
+                        //added recently
+                        mainActivityViewModel.getDriverStates()
                     } else {
                         val lastKnownLocation = Location("")
                         lastKnownLocation.latitude = lastKnownLatLng!!.latitude
                         lastKnownLocation.longitude = lastKnownLatLng!!.longitude
                         mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
+                        //added recently
+                        mainActivityViewModel.getDriverStates()
                     }
                     toggleBtnStatus = true
                 } else {
                     toggleBtnStatus = false
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
+            }
+        })
+
+
+        mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
+            if (it != null && it.response != null) {
+
+                //should be centralized in MainActivity
+                val args = Bundle()
+                args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
+                Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
             }
         })
 
@@ -282,8 +297,8 @@ class PickupLocationFragment : Fragment()
 
         mReceiver!!.setReceiver(this)
 
-        if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
-//            mainActivityViewModel.getDriverState()
+       /* if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
+            mainActivityViewModel.getDriverState()
             mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
                 if (it != null) {
                       //added recently
@@ -293,7 +308,7 @@ class PickupLocationFragment : Fragment()
                       Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
                 }
             })
-        }
+        }*/
     }
 
 

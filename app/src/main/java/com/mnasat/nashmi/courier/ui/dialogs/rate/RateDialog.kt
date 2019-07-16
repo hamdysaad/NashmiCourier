@@ -4,7 +4,10 @@ import android.app.Activity
 import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.*
@@ -26,10 +29,11 @@ class RateDialog {
     lateinit var rateInfo: RateInfo
     private lateinit var btnSend: Button
     private lateinit var mListener: RateDialogListener
-    private var etNotes : EditText? = null
-    private var ratebar : RatingBar? = null
-    private var ivImage : ImageView? = null
-    private var tvName : TextView? = null
+    private var etNotes: EditText? = null
+    private var ratebar: RatingBar? = null
+    private var ivImage: ImageView? = null
+    private var tvName: TextView? = null
+    private var tvError: TextView? = null
 
     fun showDialog(context: Activity, listener: RateDialogListener) {
         dialog = Dialog(context)
@@ -43,22 +47,44 @@ class RateDialog {
         ratebar = dialog!!.findViewById(R.id.rateBar_rate)
         ivImage = dialog!!.findViewById(R.id.iv_driver_image_rate)
         tvName = dialog!!.findViewById(R.id.tv_driver_name_rate)
+        tvError = dialog!!.findViewById(R.id.tvError)
 
         btnSend.setOnClickListener {
-            rateInfo.notes = etNotes!!.text.toString()
-            rateInfo.rate = ratebar!!.rating
-            mListener.onSendRate(rateInfo)
-            dialog!!.dismiss()
+            if ((ratebar!!.rating < 3 || ratebar!!.rating == 3f) && etNotes!!.text.toString().isEmpty()) {
+                tvError!!.visibility = View.VISIBLE
+            }
+            else if ((ratebar!!.rating < 3 || ratebar!!.rating == 3f) && etNotes!!.text.toString().isNotEmpty()){
+                sendRate()
+            }
+            else {
+                sendRate()
+            }
         }
+
+        etNotes!!.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                if (etNotes!!.text.toString().trim().isNotEmpty())
+                    tvError!!.visibility = View.GONE
+            }
+
+        })
 
         ratebar!!.setOnRatingBarChangeListener { ratingBar, rating, fromUser ->
             btnSend.isEnabled = rating > 0f
         }
 
         val orderState = FastSave.getInstance().getObject(CLIENT_DATA, Response::class.java)
-        tvName!!.text = orderState.user.fullName
-        Glide.with(context).load(orderState.user.profilePictureUrl).into(ivImage)
-
+        if (orderState.user != null) {
+            tvName!!.text = orderState.user.fullName
+            Glide.with(context).load(orderState.user.profilePictureUrl).into(ivImage)
+        }
 
         val window = dialog?.window
         window?.setLayout(
@@ -72,10 +98,16 @@ class RateDialog {
 
     }
 
-    fun dismissRateDialog(){
-        dialog?.dismiss()
+    fun sendRate(){
+        rateInfo.notes = etNotes!!.text.toString()
+        rateInfo.rate = ratebar!!.rating
+        mListener.onSendRate(rateInfo)
+        dialog!!.dismiss()
     }
 
+    fun dismissRateDialog() {
+        dialog?.dismiss()
+    }
 
 
 }

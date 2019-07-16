@@ -252,6 +252,7 @@
     <string name="no_data_avail">No data available</string>
     <string name="total_profit_per_week">Total profit per week</string>
     <string name="profit_today">Profit today</string>
+    <string name="please_write_your_feedback">Please write your feedback</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

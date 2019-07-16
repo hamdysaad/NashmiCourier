@@ -66,8 +66,8 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.ORDER_STATUS)
     fun getOrderStatus(): Observable<Response<GetOrderStatusResponse>>
 
-    @GET(ApiUrls.DRIVER_STATE)
-    fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>
+   /* @GET(ApiUrls.DRIVER_STATE)
+    fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>*/
 
     @POST(ApiUrls.LOGOUT)
     fun logout(): Single<Response<Void>>
@@ -129,4 +129,7 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.ORDER_DETAILS)
     fun getOrdersDetails(@Path(value = ApiUrls.ORDER_ID, encoded = true) orderId: String): Deferred<Response<OrderDetailsResponse>>
 
+
+    @GET(ApiUrls.DRIVER_STATE)
+    fun getDriverState(): Deferred<Response<GetDriverOrderStatesResponse>>
 }

@@ -237,6 +237,7 @@
     <string name="no_data_avail">لا تتوافر حاليا معلومات</string>
     <string name="total_profit_per_week">اجمالي ربح الاسبوع</string>
     <string name="profit_today">ربح اليوم</string>
+    <string name="please_write_your_feedback">يرجى كتابة ملاحظاتك</string>
 
 
     <string-array name="arr_order_steps">

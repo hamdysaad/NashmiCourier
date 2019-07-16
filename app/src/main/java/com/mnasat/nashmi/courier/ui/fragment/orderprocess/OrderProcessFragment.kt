@@ -224,8 +224,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             (activity as MainActivity).showOrHideToolbarButtonsButton(false)
         }
 //        clientData = arguments?.getString(LOCATION)
-        response = arguments?.getSerializable(LOCATION) as Response
-        observeOrderDetails.postValue(response)
+        if (arguments?.getSerializable(LOCATION) != null) {
+            response = arguments?.getSerializable(LOCATION) as Response
+            observeOrderDetails.postValue(response)
+        }
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
 
@@ -305,7 +307,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         }
 
 
-//        mainActivityViewModel.getDriverState()
+        //added recently
+//        mainActivityViewModel.getDriverStates()
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
             if (it != null && it.response != null) {
                 response = it.response
@@ -322,6 +325,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
                 step_view_order_process.go(step, true)
+
+                setUiData()
             }
         })
 
@@ -387,7 +392,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
 
         //added recently
-       /* model.orderStatusResponse.observe(this, Observer {
+        model.orderStatusResponse.observe(this, Observer {
             updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
 
 
@@ -411,7 +416,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             } else {
                 moveToNextStep(step)
             }
-        })*/
+        })
         model.step.observe(this, Observer {
 
         })

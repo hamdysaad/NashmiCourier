@@ -75,9 +75,7 @@ class SocketService : Service(), HubConnectionListener {
         Log.d("Socket Service", "connected")
         isSocketConnected = true
         isFirstLaunch++
-        /*if (event != null && parameters != null) {
-            sendMessage(event!!, parameters!!)
-        }*/
+
         sendMessage(event, parameters)
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
@@ -94,12 +92,11 @@ class SocketService : Service(), HubConnectionListener {
     override fun onDisconnected() {
         isSocketConnected = false
         Log.d("Socket Service", "disconnected")
-//        subscribeSocketError()
-//        thread?.interrupt()
 
         if (!isServiceFinished && !isSocketConnected) {
             Thread.sleep(3000)
             doConnectSocket()
+            sendMessage(event, parameters)
         }
     }
 
@@ -110,6 +107,7 @@ class SocketService : Service(), HubConnectionListener {
         if (!isServiceFinished && !isSocketConnected) {
             Thread.sleep(3000)
             doConnectSocket()
+            sendMessage(event, parameters)
         }
     }
 
