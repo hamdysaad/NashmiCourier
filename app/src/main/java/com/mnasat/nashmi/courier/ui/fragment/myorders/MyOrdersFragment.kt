@@ -14,19 +14,18 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyOrdersRecyclerAdapter
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.DRIVER_DOESNT_HAVE_ORDER
 import com.mnasat.nashmi.courier.utilis.DRIVER_HAS_ORDER_ASSIGNED
+import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
 
-const val ORDER_ASSIGNED = 2
-const val ORDER_ACCEPTED = 3
-const val ORDER_ON_PICKING_UP = 4
-const val ORDER_ON_THE_WAY = 5
+
 
 class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener, View.OnClickListener {
 
@@ -43,15 +42,11 @@ class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener
 
     override fun onMyOrderItemClick(position: Int) {
         if (myOrdersList[position].orderStatus != null) {
-            val orderStatus = myOrdersList[position].orderStatus.toInt()
-            if (orderStatus == ORDER_ASSIGNED ||
-                    orderStatus == ORDER_ACCEPTED ||
-                    orderStatus == ORDER_ON_PICKING_UP ||
-                    orderStatus == ORDER_ON_THE_WAY) {
-
-                mListener?.onMyOrdersFragmentInteraction(DRIVER_HAS_ORDER_ASSIGNED,"")
-            }else{
-                mListener?.onMyOrdersFragmentInteraction(DRIVER_DOESNT_HAVE_ORDER,myOrdersList[position].id)
+            when {
+                myOrdersList[position].id == FastSave.getInstance().getString(ORDER_ID,"Driver_has_Order") ->
+                    mListener?.onMyOrdersFragmentInteraction(DRIVER_HAS_ORDER_ASSIGNED,myOrdersList[position].id)
+                else ->
+                    mListener?.onMyOrdersFragmentInteraction(DRIVER_DOESNT_HAVE_ORDER,myOrdersList[position].id)
             }
         }
     }
@@ -83,7 +78,7 @@ class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener
         viewModel = ViewModelProviders.of(this).get(MyOrdersViewModel::class.java)
         viewModel.getMyOrders()
 
-        viewModel.observedMyordersResponse.observe(this, Observer {
+        viewModel.observedMyordersResponse.observe(viewLifecycleOwner, Observer {
             if (it == null || it.response == null) return@Observer
             when {
                 it.response.size > 0 -> {
@@ -99,12 +94,12 @@ class MyOrdersFragment : Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener
             }
         })
 
-        viewModel.observeResponseMessage.observe(this, Observer {
+        viewModel.observeResponseMessage.observe(viewLifecycleOwner, Observer {
             if (it != null)
                 Toast.makeText(activity, it, Toast.LENGTH_SHORT).show()
         })
 
-        viewModel.suggestStatusCode.observe(this, Observer {
+        viewModel.suggestStatusCode.observe(viewLifecycleOwner, Observer {
             if (it != null && (it == 400 || it == 500))
                 Toast.makeText(activity, getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show()
         })
