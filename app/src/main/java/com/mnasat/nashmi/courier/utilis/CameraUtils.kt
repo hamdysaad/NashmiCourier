@@ -205,6 +205,11 @@ fun getSelectedImageFromGallery(activity: Activity, intent: Intent?): Bitmap {
     return MediaStore.Images.Media.getBitmap(activity.contentResolver, uri)
 }
 
+fun getImageFromGallery(activity: Activity, intent: Intent?): Bitmap {
+    val uri = intent!!.data
+    return handleSamplingAndRotationBitmap(activity,uri!!)!!
+}
+
 /*fun getSelectedImageUriFromGallery(activity: Activity, intent: Intent?): Bitmap {
     val outputBuffer = ByteArrayOutputStream()
     val uri = intent!!.getData()

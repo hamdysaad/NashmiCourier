@@ -38,7 +38,6 @@ class SocketService : Service(), HubConnectionListener {
         var isSocketConnected = false
         //        val SERVER_URL = "http://dev.nashmi.co/socket"
         val SERVER_URL = "http://stage.nashmi.co/socket"
-        //        val SERVER_URL = "http://192.168.43.96/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
@@ -94,9 +93,13 @@ class SocketService : Service(), HubConnectionListener {
         Log.d("Socket Service", "disconnected")
 
         if (!isServiceFinished && !isSocketConnected) {
-            Thread.sleep(3000)
-            doConnectSocket()
-            sendMessage(event, parameters)
+            try {
+                Thread.sleep(3000)
+                doConnectSocket()
+            }catch (e: InterruptedException){
+
+            }
+
         }
     }
 
@@ -107,7 +110,7 @@ class SocketService : Service(), HubConnectionListener {
         if (!isServiceFinished && !isSocketConnected) {
             Thread.sleep(3000)
             doConnectSocket()
-            sendMessage(event, parameters)
+
         }
     }
 
@@ -199,6 +202,7 @@ class SocketService : Service(), HubConnectionListener {
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             connection!!.connect()
             connection?.addListener(this)
+            sendMessage(event, parameters)
         }
     }
 

@@ -158,7 +158,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
 
         model.getChat()
 
-//        model.listenReceiveMessage()
+        reListenOnReceiveMessage()
         model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
             Log.d(TAG, "" + receivedMessage)
             mMessages.add(receivedMessage!!)
@@ -181,7 +181,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
             doToast(context!!, it!!)
         })
 
-        reListenOnReceiveMessage()
+
     }
 
 
@@ -241,8 +241,6 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         }
         super.onActivityResult(requestCode, resultCode, intent)
 
-
-
         if (requestCode == RC_OPEN_GALLERY) {
             var bitmap: Bitmap? = null
             bitmap = getSelectedImageFromGallery(this.activity!!, intent)
@@ -260,10 +258,9 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
             } else {
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
-
         }
 
-        /*if (requestCode == RC_OPEN_CAMERA)*/ else {
+         else {
             EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
                     e!!.printStackTrace()

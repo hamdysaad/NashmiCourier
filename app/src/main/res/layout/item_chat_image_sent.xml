@@ -7,7 +7,7 @@
     >
 
 
-    <ImageView
+    <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/iv_chat_image_sent"
         android:layout_width="100dp"
         android:layout_height="100dp"
@@ -15,8 +15,12 @@
         android:paddingStart="5dp"
         android:paddingEnd="5dp"
         android:scaleType="fitXY"
+        app:riv_corner_radius="15dp"
+        app:riv_border_width="2dp"
+        app:riv_border_color="@color/yellow_orange"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
 
 </android.support.constraint.ConstraintLayout>

@@ -126,7 +126,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onOrderAccepted(orderDetails: Response) {
         val args = Bundle()
         args.putSerializable(LOCATION, orderDetails)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args,navOptions)
     }
 
     override fun onOrderProcessFragmentInteract() {
@@ -255,7 +255,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun restartOrderCycle() {
         navigateToHome()
-        popUpFragment()
+//        popUpFragment()
         enableOrDisableToolbarMenuButton(true)
         showOrHideToolbarButtonsButton(true)
     }

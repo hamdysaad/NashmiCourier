@@ -1,16 +1,28 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import com.mnasat.nashmi.courier.R
+import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.utilis.openGoogleMap
-import com.mnasat.nashmi.courier.utilis.setImage
+import com.squareup.picasso.Picasso
+import java.io.IOException
+import java.net.URL
+import android.graphics.Bitmap
+import android.graphics.Matrix
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.utilis.getImageUri
+import kotlinx.android.synthetic.main.fragment_order_process.*
+import kotlinx.coroutines.*
+
 
 class MessageAdapter(private val context: Context, private val mMessages: List<Message>) : RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
     var messageType: Int = 0
@@ -64,7 +76,7 @@ class MessageAdapter(private val context: Context, private val mMessages: List<M
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private var mMessageView: TextView? = null
-        private var mImageView: ImageView? = null
+        private var mImageView: RoundedImageView? = null
         private var mLocationView: ImageView? = null
 
         init {
@@ -72,8 +84,8 @@ class MessageAdapter(private val context: Context, private val mMessages: List<M
             when (messageType) {
                 Message.TYPE_TEXT_SENT -> mMessageView = itemView.findViewById(R.id.tv_chat_message_sent) as TextView
                 Message.TYPE_TEXT_RECEIVED -> mMessageView = itemView.findViewById(R.id.tv_chat_message_received) as TextView
-                Message.TYPE_IMAGE_SEND -> mImageView = itemView.findViewById(R.id.iv_chat_image_sent) as ImageView
-                Message.TYPE_IMAGE_RECEIVED -> mImageView = itemView.findViewById(R.id.iv_chat_image_received) as ImageView
+                Message.TYPE_IMAGE_SEND -> mImageView = itemView.findViewById(R.id.iv_chat_image_sent) as RoundedImageView
+                Message.TYPE_IMAGE_RECEIVED -> mImageView = itemView.findViewById(R.id.iv_chat_image_received) as RoundedImageView
                 Message.TYPE_LOCATION_SEND -> mLocationView = itemView.findViewById(R.id.iv_chat_location_sent) as ImageView
                 Message.TYPE_LOCATION_RECEIVED -> mLocationView = itemView.findViewById(R.id.iv_chat_location_received) as ImageView
             }
@@ -89,8 +101,52 @@ class MessageAdapter(private val context: Context, private val mMessages: List<M
         fun setImageMessage(imgPath: Any) {
             if (null == mImageView) return
             val imgURL = chatImageURL + imgPath as String
-            setImage(imgURL, mImageView!!, context)
+
+            Picasso
+                    .with(context)
+                    .load(imgURL).rotate(-90f)
+                    .resize(100,100)
+                    .onlyScaleDown()
+                    .into(mImageView!!)
         }
+
+        fun setImage(imgURL: String)  = runBlocking {
+            try {
+                launch(Dispatchers.Main){
+                    val rotatedImage = async(Dispatchers.IO){
+                        rotateImage(imgURL)
+                    }
+                    val getRotatedImage = rotatedImage.await()
+                    withContext(Dispatchers.Main){
+                        Picasso.with(context).load(getImageUri(context, getRotatedImage))
+                                .resize(100,100).onlyScaleDown().into(mImageView!!)
+                    }
+                }
+
+            } catch (e: IOException) {
+                System.out.println(e)
+            }
+        }
+
+
+        fun rotateImage(imgURL: String) :Bitmap{
+            val url = URL(imgURL)
+            val image = BitmapFactory.decodeStream(url.openConnection().getInputStream())
+            val width = image.width;
+            val height = image.height;
+
+            return rotate(image, -90)
+        }
+
+        private fun rotate(bm: Bitmap, rotation: Int): Bitmap {
+            if (rotation != 0) {
+                val matrix = Matrix()
+                matrix.postRotate(rotation.toFloat())
+                return Bitmap.createBitmap(bm, 0, 0, bm.width, bm.height, matrix, true)
+            }
+            return bm
+        }
+
     }
 
 }

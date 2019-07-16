@@ -100,7 +100,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     }
 
     private fun finishOrder() {
-        rateDialog.dismissRateDialog()
         btnChangeStatus.isEnabled = false
         FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
         FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
@@ -207,7 +206,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     var args: Bundle? = null
     lateinit var rootView: View
     lateinit var ivMask: FrameLayout
-    var rateDialog = RateDialog()
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -337,6 +335,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                     cancelOrderContainer.visibility = View.GONE
                 }
                 if (it == 4) {
+                    val rateDialog = RateDialog()
                     rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
                         override fun onSendRate(rateInfo: RateInfo) {
 //                            rateDialog.dismissRateDialog()

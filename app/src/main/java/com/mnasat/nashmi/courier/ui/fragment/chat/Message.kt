@@ -27,7 +27,7 @@ class Message private constructor() {
     }
 
     companion object {
-        val RECEIVER_CONST = 4
+        val RECEIVER_CONST = 16
 
         val TYPE_TEXT_SENT = 1
         val TYPE_IMAGE_SEND = 2

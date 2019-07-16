@@ -156,8 +156,7 @@ class PickupLocationFragment : Fragment()
         super.onViewCreated(view, savedInstanceState)
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
-        acceptOrRejectUi()
-
+//        acceptOrRejectUi()
         linear_layout_search_area.setOnClickListener(this)
         btn_detect_location.setOnClickListener(this)
         btnAccept.setOnClickListener(this)
@@ -203,14 +202,14 @@ class PickupLocationFragment : Fragment()
                     if (lastLocation != null) {
                         mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
                         //added recently
-                        mainActivityViewModel.getDriverStates()
+//                        mainActivityViewModel.getDriverStates()
                     } else {
                         val lastKnownLocation = Location("")
                         lastKnownLocation.latitude = lastKnownLatLng!!.latitude
                         lastKnownLocation.longitude = lastKnownLatLng!!.longitude
                         mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
                         //added recently
-                        mainActivityViewModel.getDriverStates()
+//                        mainActivityViewModel.getDriverStates()
                     }
                     toggleBtnStatus = true
                 } else {
@@ -297,18 +296,18 @@ class PickupLocationFragment : Fragment()
 
         mReceiver!!.setReceiver(this)
 
-       /* if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
-            mainActivityViewModel.getDriverState()
-            mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
-                if (it != null) {
-                      //added recently
-                    //should be centralized in MainActivity
-                      val args = Bundle()
-                      args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                      Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
-                }
-            })
-        }*/
+        /* if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
+             mainActivityViewModel.getDriverState()
+             mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
+                 if (it != null) {
+                       //added recently
+                     //should be centralized in MainActivity
+                       val args = Bundle()
+                       args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
+                       Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+                 }
+             })
+         }*/
     }
 
 
@@ -337,20 +336,25 @@ class PickupLocationFragment : Fragment()
 
     private fun acceptOrRejectUi() {
         if (clientData != null) {
-            disableBackButton(rootView, true, activity!!)
-            header?.slideDown()
-            showViewWithSlideUp(driver_new_order_footer)
-            driverOnOrOffContainer?.visibility = View.GONE
-            btn_detect_location?.visibility = View.GONE
-//            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
             try {
-                launch(Dispatchers.IO) {
-                    response = Parser.getClientDataFromJson(clientData!!)
-                    observeOrderDetails.postValue(response)
+                disableBackButton(rootView, true, activity!!)
+                header?.slideDown()
+                showViewWithSlideUp(driver_new_order_footer)
+                driverOnOrOffContainer?.visibility = View.GONE
+                btn_detect_location?.visibility = View.GONE
+//            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
+                try {
+                    launch(Dispatchers.IO) {
+                        response = Parser.getClientDataFromJson(clientData!!)
+                        observeOrderDetails.postValue(response)
+                    }
+                } catch (e: ClassCastException) {
+                    e.printStackTrace()
                 }
-            } catch (e: ClassCastException) {
+            } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
+
         } else {
             (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
         }
@@ -396,12 +400,12 @@ class PickupLocationFragment : Fragment()
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
         val driverStatusModel = ChangeDriverStatusModel()
         driverStatusModel.let {
-                    it.isOnline = isOn
-                    it.latitude = lastLocation?.latitude
-                    it.longitude = lastLocation?.longitude
-                }.apply {
-                    model.changeDriverStatus(driverStatusModel)
-                }
+            it.isOnline = isOn
+            it.latitude = lastLocation?.latitude
+            it.longitude = lastLocation?.longitude
+        }.apply {
+            model.changeDriverStatus(driverStatusModel)
+        }
 
         if (isOn)
             enableToggleSwitch()
@@ -433,6 +437,7 @@ class PickupLocationFragment : Fragment()
                 SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
                 model.subscribeSocketError()
                 mListener?.onOrderAccepted(response)
+                map?.clear()
                 clientData = null
             }
             btnReject -> {
@@ -593,8 +598,8 @@ class PickupLocationFragment : Fragment()
         driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
         animateAcceptAndRejectToGone()
-        map?.clear()
-        detectLocation(false)
+        map!!.clear()
+        detectLocation(true)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -682,8 +687,8 @@ class PickupLocationFragment : Fragment()
                         map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     else
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-                    if (map != null && activity !=null)
-                    placeMarkerOnMap(currentLatLng, 1, map!!, activity!!)
+                    if (map != null && activity != null)
+                        placeMarkerOnMap(currentLatLng, 1, map!!, activity!!)
                 }
             }
         }

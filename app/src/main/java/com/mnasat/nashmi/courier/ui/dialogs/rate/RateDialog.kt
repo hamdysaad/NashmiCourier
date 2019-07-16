@@ -38,8 +38,8 @@ class RateDialog {
     fun showDialog(context: Activity, listener: RateDialogListener) {
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog?.setCancelable(true)
         dialog?.setContentView(R.layout.dialog_rate)
+        dialog?.setCancelable(true)
         rateInfo = RateInfo()
         mListener = listener
         btnSend = dialog!!.findViewById(R.id.btn_send_rate)

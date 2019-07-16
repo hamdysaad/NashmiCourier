@@ -29,15 +29,12 @@ class MainActivityViewModel : ViewModel() {
                 override fun onSuccess(response: retrofit2.Response<*>) {
                     driverStateResponse = response.body() as GetDriverOrderStatesResponse
                     mLDDriverStateResponse.postValue(driverStateResponse)
-
-
                 }
 
                 override fun onFailure(response: retrofit2.Response<*>) {
                     if (response.body() !=null){
                         driverStateResponse = response.body() as GetDriverOrderStatesResponse
                         mLDDriverStateResponse.postValue(driverStateResponse)
-
                     }
                 }
 
