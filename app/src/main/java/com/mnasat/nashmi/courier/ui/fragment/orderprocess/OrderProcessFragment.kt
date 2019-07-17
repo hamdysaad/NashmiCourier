@@ -70,7 +70,6 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         , CoroutineScope {
 
 
-
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
     }
@@ -423,7 +422,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         model.rateStatusCode.observe(this, Observer {
             if (it == null)
                 return@Observer
-            Toast.makeText(activity!!,getString(R.string.thank_you_for_rating),Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity!!, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT).show()
 
             when (it) {
                 SUCCESS -> {
@@ -461,7 +460,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             }
         })
         launch(Dispatchers.Main) {
-//            setUiData()
+            //            setUiData()
             val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
             tv_order_number_order_process.text = orderNumber
             tv_driver_name_process_order.text = clientName
@@ -500,7 +499,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         rateUserModel.let {
             it.value = rateInfo.rate
             it.comment = rateInfo.notes
-            it.orderId = orderId
+            if (orderId.isNullOrEmpty())
+                it.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+            else
+                it.orderId = orderId
         }.apply {
             model.rateUser(rateUserModel)
         }

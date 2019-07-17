@@ -62,7 +62,7 @@ import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
 
-class PickupLocationFragment : Fragment()
+open class PickupLocationFragment : Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , FetchAddressResultReceiver.Receiver
@@ -90,22 +90,22 @@ class PickupLocationFragment : Fragment()
     private var job: Job? = null
     private var mReceiver: FetchAddressResultReceiver? = null
     private var mGeoApiContext: GeoApiContext? = null
-    private var map: GoogleMap? = null
+    var map: GoogleMap? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private var lastLocation: Location? = null
+    var lastLocation: Location? = null
     private lateinit var locationCallback: LocationCallback
     private lateinit var locationRequest: LocationRequest
     private var locationUpdateState = false
-    private var isMapInitialized: Boolean = false
+    var isMapInitialized: Boolean = false
     var toggleBtnStatus = false
-    private var pickupItemLocation: LatLng? = null
-    private var dropOffItemLocation: LatLng? = null
+    var pickupItemLocation: LatLng? = null
+    var dropOffItemLocation: LatLng? = null
     lateinit var model: PickupLocationViewModel
-    private lateinit var mainActivityViewModel: MainActivityViewModel
+    lateinit var mainActivityViewModel: MainActivityViewModel
     var lastKnownLatLng: LatLng? = null
     var customServiceIntent: Intent? = null
-    private var response = Response()
-    private var observeOrderDetails = MutableLiveData<Response>()
+    var response = Response()
+    var observeOrderDetails = MutableLiveData<Response>()
     var counter = 0
     var footerHeight = 0.0f
     lateinit var rootView: View
@@ -243,6 +243,7 @@ class PickupLocationFragment : Fragment()
         if (isAdded) {
             model.declineOrderResponse.observe(this, Observer {
                 if (it != null) {
+                    observeOrderDetails.removeObservers(viewLifecycleOwner)
                     dismissView()
                 }
             })
@@ -336,6 +337,18 @@ class PickupLocationFragment : Fragment()
 
     private fun acceptOrRejectUi() {
         if (clientData != null) {
+
+            observeOrderDetails.observe(this, Observer {
+                if (it != null) {
+                    setUIData()
+                    if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
+                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
+                    } else {
+                        isMapInitialized = false
+                    }
+                }
+            })
+
             try {
                 disableBackButton(rootView, true, activity!!)
                 header?.slideDown()
@@ -439,10 +452,12 @@ class PickupLocationFragment : Fragment()
                 mListener?.onOrderAccepted(response)
                 map?.clear()
                 clientData = null
+                response = Response()
             }
             btnReject -> {
                 if (activity != null) {
                     clientData = null
+                    response = Response()
                     model.subscribeSocketError()
                     acceptOrderModel.orderId = orderId
                     SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
@@ -456,8 +471,10 @@ class PickupLocationFragment : Fragment()
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
         tvTotalCost.text = "" + response?.price
-        val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
-        tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+        if (response?.distance != null) {
+            val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
+            tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+        }
         orderId = response?.order?.id
         FastSave.getInstance().saveString(ORDER_ID, orderId)
         val clientProfilePic = response?.user?.profilePictureUrl
