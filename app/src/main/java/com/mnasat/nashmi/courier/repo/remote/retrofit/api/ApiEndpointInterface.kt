@@ -129,7 +129,6 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.ORDER_DETAILS)
     fun getOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): Deferred<Response<OrderDetailsResponse>>
 
-
     @GET(ApiUrls.DRIVER_STATE)
     fun getDriverState(): Deferred<Response<GetDriverOrderStatesResponse>>
 }

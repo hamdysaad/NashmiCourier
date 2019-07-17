@@ -49,10 +49,41 @@ public class Order implements Serializable
     @SerializedName("orderStatus")
     @Expose
     private Integer orderStatus;
+
+    @SerializedName("distance")
+    @Expose
+    private Double distance;
+    @SerializedName("price")
+    @Expose
+    private Double price;
+
+    @SerializedName("deliveryFee")
+    @Expose
+    private Double deliveryFee;
+
+    @SerializedName("notes")
+    @Expose
+    private String notes;
     private final static long serialVersionUID = -2993482903897103729L;
 
     public String getId() {
         return id;
+    }
+
+    public Double getDistance() {
+        return distance;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public Double getDeliveryFee() {
+        return deliveryFee;
+    }
+
+    public String getNotes() {
+        return notes;
     }
 
     public void setId(String id) {

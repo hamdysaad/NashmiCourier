@@ -260,6 +260,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             if (it != null && it == DISALLOWED_OPERATION) {
                 Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
                 finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
             }
         })
         tvMapbox.setOnClickListener {
@@ -305,7 +306,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
 
         //added recently
-//        mainActivityViewModel.getDriverStates()
+        mainActivityViewModel.getDriverStates()
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
             if (it != null && it.response != null) {
                 response = it.response
@@ -317,11 +318,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 }
                 updateOrderStatusModel.orderId = it.response.order.id
                 FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
-                step = status - 2
+                step = status - 1
                 updateOrderStatusModel.status = status
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-                step_view_order_process.go(step, true)
+                if (step < 4)
+                    step_view_order_process.go(step, true)
+                else
+                    step_view_order_process.done(true)
 
                 setUiData()
             }
@@ -390,6 +394,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
 
         //added recently
+        //socket
         model.orderStatusResponse.observe(this, Observer {
             updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
 

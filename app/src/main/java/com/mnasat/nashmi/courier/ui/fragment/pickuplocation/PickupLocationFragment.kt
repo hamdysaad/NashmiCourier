@@ -62,6 +62,7 @@ import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
 
+
 open class PickupLocationFragment : Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
@@ -76,6 +77,7 @@ open class PickupLocationFragment : Fragment()
 
 
     override fun onMainActivityInteract(orderDetails: String) {
+        isOrderFromSocket = true
         clientData = orderDetails
         acceptOrRejectUi()
         model.listenToDeclineOrder()
@@ -114,6 +116,8 @@ open class PickupLocationFragment : Fragment()
     var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
     lateinit var ivMask: FrameLayout
     private var mListener: OnPickupLocationFragmentInteract? = null
+    var isOrderFromSocket = false
+
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -202,14 +206,14 @@ open class PickupLocationFragment : Fragment()
                     if (lastLocation != null) {
                         mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
                         //added recently
-//                        mainActivityViewModel.getDriverStates()
+                        mainActivityViewModel.getDriverStates()
                     } else {
                         val lastKnownLocation = Location("")
                         lastKnownLocation.latitude = lastKnownLatLng!!.latitude
                         lastKnownLocation.longitude = lastKnownLatLng!!.longitude
                         mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
                         //added recently
-//                        mainActivityViewModel.getDriverStates()
+                        mainActivityViewModel.getDriverStates()
                     }
                     toggleBtnStatus = true
                 } else {
@@ -222,11 +226,20 @@ open class PickupLocationFragment : Fragment()
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
             if (it != null && it.response != null) {
-
                 //should be centralized in MainActivity
-                val args = Bundle()
-                args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+                isOrderFromSocket = false
+                response = it.response
+                clientData = response.toString()
+                when {
+                    it.response.order.orderStatus == 2 -> {
+                        acceptOrRejectUi()
+                    }
+                    it.response.order.orderStatus in 3..5 -> {
+                        val args = Bundle()
+                        args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
+                        Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+                    }
+                }
             }
         })
 
@@ -337,7 +350,6 @@ open class PickupLocationFragment : Fragment()
 
     private fun acceptOrRejectUi() {
         if (clientData != null) {
-
             observeOrderDetails.observe(this, Observer {
                 if (it != null) {
                     setUIData()
@@ -356,13 +368,17 @@ open class PickupLocationFragment : Fragment()
                 driverOnOrOffContainer?.visibility = View.GONE
                 btn_detect_location?.visibility = View.GONE
 //            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
-                try {
-                    launch(Dispatchers.IO) {
-                        response = Parser.getClientDataFromJson(clientData!!)
-                        observeOrderDetails.postValue(response)
+                if(isOrderFromSocket) {
+                    try {
+                        launch(Dispatchers.IO) {
+                            response = Parser.getClientDataFromJson(clientData!!)
+                            observeOrderDetails.postValue(response)
+                        }
+                    } catch (e: ClassCastException) {
+                        e.printStackTrace()
                     }
-                } catch (e: ClassCastException) {
-                    e.printStackTrace()
+                }else{
+                    observeOrderDetails.postValue(response)
                 }
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
@@ -470,10 +486,21 @@ open class PickupLocationFragment : Fragment()
     private fun setUIData() {
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
-        tvTotalCost.text = "" + response?.price
-        if (response?.distance != null) {
-            val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
-            tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+
+        if (isOrderFromSocket) {
+            tvTotalCost.text = "" + response?.price
+            if (response?.distance != null) {
+                val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
+                tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+            }
+
+        }else{
+            tvTotalCost.text = "" + response?.order.price
+            if (response?.order?.distance != null) {
+                val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
+                tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+            }
+
         }
         orderId = response?.order?.id
         FastSave.getInstance().saveString(ORDER_ID, orderId)

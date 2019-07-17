@@ -39,9 +39,7 @@ public class Response implements Serializable
 
     private int stepNumber;
 
-    @SerializedName("orderStatus")
-    @Expose
-    private int orderStatus;
+
 
     private boolean disableCancelOrder;
 
@@ -59,9 +57,6 @@ public class Response implements Serializable
         return notes;
     }
 
-    public int getOrderStatus() {
-        return orderStatus;
-    }
 
     public void setOrder(Order order) {
         this.order = order;

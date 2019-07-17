@@ -177,7 +177,7 @@ class SocketService : Service(), HubConnectionListener {
                 if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
                     try {
                         syncRefreshToken()
-                        if (event != null && parameters != null) {
+                        if (isSocketConnected && event != null && parameters != null) {
                             sendMessage(event!!, parameters!!)
                         }
 //                        reconnect()
