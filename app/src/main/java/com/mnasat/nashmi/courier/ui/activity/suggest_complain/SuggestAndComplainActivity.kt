@@ -10,7 +10,6 @@ import android.os.Handler
 import android.support.v4.content.ContextCompat
 import android.support.v7.widget.LinearLayoutManager
 import android.view.View
-import android.view.ViewTreeObserver
 import android.widget.TextView
 import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
@@ -18,10 +17,8 @@ import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderNumberAdapter
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
-import com.mnasat.nashmi.courier.model.order_numbers.OrderNumbersResponse
 import com.mnasat.nashmi.courier.model.orders_id.Response
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.custom_toolbar.ib_menu_main_fragment
 import kotlinx.android.synthetic.main.custom_toolbar.ib_notification_main
 import kotlinx.android.synthetic.main.custom_toolbar.tvCustomToolbarText
@@ -58,17 +55,16 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_back))
         tvCustomToolbarText.text = getString(R.string.complains_suggestions)
 
-
-
         initOrdersList()
 
         chatActionsIntent = intent
-        if (chatActionsIntent?.getStringExtra(MAKE_COMPLAINT_BUNDLE) == FROM_CHAT_ACTIONS){
+        if (chatActionsIntent?.getStringExtra(MAKE_COMPLAINT_BUNDLE) == FROM_CHAT_ACTIONS) {
+            complainAndSuggestContainer.visibility = View.GONE
             rvOrders.visibility = View.GONE
             orderNumbersContainer.visibility = View.GONE
             orderId = FastSave.getInstance().getString(ORDER_ID, "")
             orderNumber.visibility = View.VISIBLE
-            orderNumber.text = FastSave.getInstance().getString(ORDER_NUMBER,"")
+            orderNumber.text = FastSave.getInstance().getString(ORDER_NUMBER, "")
         }
         checkTextChanges(etComplainAddress)
         checkTextChanges(etComment)
@@ -89,6 +85,7 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
             if (it == null || it.response == null) return@Observer
             when {
                 it.response.size > 0 -> {
+                    ordersNumberList.clear()
                     tvOrderNumber.text = getString(R.string.order_number)
                     ordersNumberList.addAll(it.response)
                     adapter!!.notifyDataSetChanged()
@@ -186,8 +183,12 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
             }
             tvComplain -> {
                 type = COMPLAIN
-                if (orderNumbersContainer.visibility == View.GONE)
-                    orderNumbersContainer.visibility = View.VISIBLE
+                when {
+                    chatActionsIntent != null && chatActionsIntent?.getStringExtra(MAKE_COMPLAINT_BUNDLE) == FROM_CHAT_ACTIONS ->
+                        orderNumbersContainer.visibility == View.GONE
+
+                    orderNumbersContainer.visibility == View.GONE -> orderNumbersContainer.visibility = View.VISIBLE
+                }
                 activeAndDimmedBackground(tvComplain, tvSuggest)
                 clearText()
             }
@@ -207,7 +208,7 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
                                     complain()
                                 else
                                     Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                            }else{
+                            } else {
                                 tvOrderIdError.visibility = View.VISIBLE
                             }
                         }
