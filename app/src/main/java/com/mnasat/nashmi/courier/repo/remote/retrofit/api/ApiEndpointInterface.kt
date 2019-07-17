@@ -127,7 +127,7 @@ interface ApiEndpointInterface {
     fun getOrdersPerDay(@Query("CreatedDate") createdAt: String): Deferred<Response<OrdersPerDayResponse>>
 
     @GET(ApiUrls.ORDER_DETAILS)
-    fun getOrdersDetails(@Path(value = ApiUrls.ORDER_ID, encoded = true) orderId: String): Deferred<Response<OrderDetailsResponse>>
+    fun getOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): Deferred<Response<OrderDetailsResponse>>
 
 
     @GET(ApiUrls.DRIVER_STATE)

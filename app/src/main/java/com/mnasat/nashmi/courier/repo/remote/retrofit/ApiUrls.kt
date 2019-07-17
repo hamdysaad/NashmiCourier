@@ -34,8 +34,9 @@ object ApiUrls {
     const val ORDERS_PER_YEAR = "ordering/api/1/Orders/ListOrdersPerYear"
     const val ORDERS_PER_WEEK = "ordering/api/1/Orders/ListOrdersPerWeek"
     const val ORDERS_PER_DAY = "ordering/api/1/Orders/ListOrdersPerDay"
-    const val ORDER_ID = "order_id"
-    const val ORDER_DETAILS = "ordering/api/1/Orders/{" + ORDER_ID + "}"
+    const val ORDER_ID = "orderId"
+//    const val ORDER_DETAILS = "commonquery/api/1/CommonQuery/Order/GetOrder/{" + ORDER_ID + "}"
+    const val ORDER_DETAILS = "commonquery/api/1/CommonQuery/Order/GetOrder"
 
 
 }

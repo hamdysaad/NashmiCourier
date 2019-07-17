@@ -27,11 +27,21 @@ public class Response implements Serializable
     @Expose
     private Double price;
 
+    @SerializedName("deliveryFee")
+    @Expose
+    private Double deliveryFee;
     @SerializedName("orderNumber")
     @Expose
     private String orderNumber;
+    @SerializedName("notes")
+    @Expose
+    private String notes;
 
     private int stepNumber;
+
+    @SerializedName("orderStatus")
+    @Expose
+    private int orderStatus;
 
     private boolean disableCancelOrder;
 
@@ -39,6 +49,18 @@ public class Response implements Serializable
 
     public Order getOrder() {
         return order;
+    }
+
+    public Double getDeliveryFee() {
+        return deliveryFee;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public int getOrderStatus() {
+        return orderStatus;
     }
 
     public void setOrder(Order order) {

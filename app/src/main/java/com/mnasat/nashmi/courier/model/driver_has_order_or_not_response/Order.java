@@ -14,6 +14,11 @@ public class Order implements Serializable
     @SerializedName("details")
     @Expose
     private String details;
+
+    @SerializedName("orderNumber")
+    @Expose
+    private String orderNumber;
+
     @SerializedName("pickupLocation")
     @Expose
     private PickupLocation pickupLocation;
@@ -68,6 +73,10 @@ public class Order implements Serializable
 
     public void setPickupLocation(PickupLocation pickupLocation) {
         this.pickupLocation = pickupLocation;
+    }
+
+    public String getOrderNumber() {
+        return orderNumber;
     }
 
     public String getPickupLocationDetails() {
