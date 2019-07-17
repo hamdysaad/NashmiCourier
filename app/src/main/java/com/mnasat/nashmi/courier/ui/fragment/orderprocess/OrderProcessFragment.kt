@@ -316,9 +316,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 if (orderId == null) {
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
+                if (status <=2){
+                    finishOrder()
+                    mListener?.onOrderProcessFragmentInteract()
+                    return@Observer
+                }
                 updateOrderStatusModel.orderId = it.response.order.id
                 FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
-                step = status - 1
+                step = status - 2
                 updateOrderStatusModel.status = status
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
@@ -327,7 +332,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 else
                     step_view_order_process.done(true)
 
-                setUiData()
+                observeOrderDetails.postValue(response)
+//                setUiData()
             }
         })
 
@@ -466,10 +472,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         })
         launch(Dispatchers.Main) {
             //            setUiData()
-            val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
-            tv_order_number_order_process.text = orderNumber
-            tv_driver_name_process_order.text = clientName
-            tv_order_cost_driver_process.text = orderPrice.plus(getString(R.string.sar))
+            setUi()
         }
 
 
@@ -489,6 +492,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         }
     }
 
+    fun setUi() {
+        val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
+        tv_order_number_order_process.text = orderNumber
+        tv_driver_name_process_order.text = clientName
+        tv_order_cost_driver_process.text = orderPrice
+                .plus(" ")
+                .plus(getString(R.string.sar))
+    }
 
     override fun onAttach(activity: Context?) {
         super.onAttach(activity)
@@ -560,7 +571,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             updateOrderStatusModel.orderId = response.order.id
             clientName = response.user.fullName
             clientPhoneNumber = response.user.phoneNumber
-            orderPrice = response.price.toString()
+            orderPrice = if (response.price == null) response.order.price.toString() else response.price.toString()
+
             Log.d(TAG, clientPhoneNumber)
             pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
             dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
@@ -576,6 +588,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                         .apply(options)
                         .into(iv_search_driver_loading)
             }
+
+            setUi()
         }
     }
 

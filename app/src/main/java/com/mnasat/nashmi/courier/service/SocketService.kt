@@ -65,7 +65,7 @@ class SocketService : Service(), HubConnectionListener {
         } catch (e: RuntimeException) {
             e.printStackTrace()
             if (!isServiceFinished) {
-                connection?.connect()
+                doConnectSocket()
             }
         }
     }
@@ -202,6 +202,7 @@ class SocketService : Service(), HubConnectionListener {
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             connection!!.connect()
             connection?.addListener(this)
+            if (isSocketConnected)
             sendMessage(event, parameters)
         }
     }

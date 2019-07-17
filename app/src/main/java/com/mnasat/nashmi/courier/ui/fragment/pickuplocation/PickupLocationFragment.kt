@@ -117,6 +117,7 @@ open class PickupLocationFragment : Fragment()
     lateinit var ivMask: FrameLayout
     private var mListener: OnPickupLocationFragmentInteract? = null
     var isOrderFromSocket = false
+    var isOnline = false
 
 
     companion object {
@@ -202,18 +203,19 @@ open class PickupLocationFragment : Fragment()
         model.isOnline.observe(this, Observer {
             if (it != null && it == true) {
                 toggleSwitch.isOn = true
+                isOnline = true
                 if (NetworkingUtils.isNetworkConnected) {
+                    mainActivityViewModel.getDriverStates()
                     if (lastLocation != null) {
                         mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
                         //added recently
-                        mainActivityViewModel.getDriverStates()
+
                     } else {
                         val lastKnownLocation = Location("")
                         lastKnownLocation.latitude = lastKnownLatLng!!.latitude
                         lastKnownLocation.longitude = lastKnownLatLng!!.longitude
                         mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
                         //added recently
-                        mainActivityViewModel.getDriverStates()
                     }
                     toggleBtnStatus = true
                 } else {
@@ -227,6 +229,7 @@ open class PickupLocationFragment : Fragment()
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
             if (it != null && it.response != null) {
                 //should be centralized in MainActivity
+
                 isOrderFromSocket = false
                 response = it.response
                 clientData = response.toString()
