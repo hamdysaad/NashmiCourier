@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.ui.activity.order_details
 import android.annotation.SuppressLint
 import android.arch.lifecycle.MutableLiveData
 import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProvider
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.pm.PackageManager
@@ -21,18 +20,22 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
+import java.math.BigDecimal
 
 const val USER_CURRENT_LOCATION_TYPE = 1
 
-class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
-        , LocationListener, View.OnClickListener, OrderDetailsAdapter.OnItemClickListener {
+class CloseOrderActivity : BaseActivity(),
+        OnMapReadyCallback,
+        LocationListener,
+        View.OnClickListener,
+        OrderDetailsAdapter.OnItemClickListener {
+
+
     override fun onOrderDetailsItemClick(pos: Int) {
 
     }
@@ -126,7 +129,7 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
     }
 
     private fun initListItems(items: ArrayList<Item>) {
-        itemsList?.layoutManager = LinearLayoutManager(this)
+        itemsList?.layoutManager = LinearLayoutManager(this,LinearLayoutManager.VERTICAL,false)
         orderDetailsAdapter = OrderDetailsAdapter(items, this, this)
         itemsList?.adapter = orderDetailsAdapter
     }
@@ -134,27 +137,30 @@ class CloseOrderActivity : BaseActivity(), OnMapReadyCallback
     @SuppressLint("SetTextI18n")
     private fun setUserData(isFromMyOrders: Boolean) {
         if (user != null) {
-            tvName.text = user!!.user.fullName
+            if (user!!.user.fullName != null)
+                tvName.text = user!!.user.fullName
             tvRating.text = user!!.user.rate.toString()
             tvPickUp.text = user!!.order.pickupGeoLocation
             tvDestination.text = user!!.order.dropOffGeoLocation
+            var calculatedPlaceDistance : BigDecimal? = null
 
-            val calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
-            tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
-            tvDeliveryFees.text = user!!.price.toString() + " " + getString(R.string.sar)
             if (!isFromMyOrders) {
-
-                tvOrderFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
-                if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
+                calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
+                tvDeliveryFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
+                if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "" && user!!.price != null)
                     tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
             } else {
-                /* tvOrderFees.text = user.
-                 if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
-                     tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)*/
+                calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
+                tvDeliveryFees.text = user?.order?.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+                tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
+                val totalPrice = user?.order!!.deliveryFee + user?.order!!.price
+                tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
             }
-
+            tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
             if (user!!.items != null) {
                 initListItems(user!!.items as ArrayList<Item>)
+            }else{
+                initListItems(user!!.order.items as ArrayList<Item>)
             }
         }
     }

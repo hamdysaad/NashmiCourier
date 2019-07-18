@@ -2,6 +2,8 @@
 package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
 
 import java.io.Serializable;
+import java.util.List;
+
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
@@ -64,6 +66,12 @@ public class Order implements Serializable
     @SerializedName("notes")
     @Expose
     private String notes;
+
+    @SerializedName("items")
+    @Expose
+    private List<Item> items = null;
+
+
     private final static long serialVersionUID = -2993482903897103729L;
 
     public String getId() {
@@ -72,6 +80,10 @@ public class Order implements Serializable
 
     public Double getDistance() {
         return distance;
+    }
+
+    public List<Item> getItems() {
+        return items;
     }
 
     public Double getPrice() {

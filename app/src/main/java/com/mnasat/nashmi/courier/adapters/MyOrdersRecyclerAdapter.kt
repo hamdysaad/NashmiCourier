@@ -52,7 +52,7 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
         }
 
         holder.itemView.setOnClickListener {
-//            mListener.onMyOrderItemClick(position)
+            mListener.onMyOrderItemClick(position)
         }
     }
 
