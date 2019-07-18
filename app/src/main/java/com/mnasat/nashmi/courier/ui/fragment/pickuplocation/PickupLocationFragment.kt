@@ -72,6 +72,7 @@ open class PickupLocationFragment : Fragment()
 
     interface OnPickupLocationFragmentInteract {
         fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location)
+        fun onPickupLocationFragmentInteract(orderDetails: Response,lastLocation: Location)
         fun onOrderAccepted(orderDetails: Response)
     }
 
@@ -238,9 +239,19 @@ open class PickupLocationFragment : Fragment()
                         acceptOrRejectUi()
                     }
                     it.response.order.orderStatus in 3..5 -> {
-                        val args = Bundle()
+
+                        if (lastLocation != null) {
+                            mListener?.onPickupLocationFragmentInteract(it.response, lastLocation!!)
+
+                        } else {
+                            val lastKnownLocation = Location("")
+                            lastKnownLocation.latitude = lastKnownLatLng!!.latitude
+                            lastKnownLocation.longitude = lastKnownLatLng!!.longitude
+                            mListener?.onPickupLocationFragmentInteract(it.response,lastKnownLocation)
+                        }
+                       /* val args = Bundle()
                         args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                        Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
+                        Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
                     }
                 }
             }

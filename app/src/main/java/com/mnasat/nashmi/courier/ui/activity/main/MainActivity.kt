@@ -76,14 +76,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         get() = Dispatchers.Main + job!!
 
 
-    override fun onMyOrdersFragmentInteraction(type: String,orderId: String) {
+    override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
         when (type) {
             DRIVER_HAS_ORDER_ASSIGNED ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null,navOptions)
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
 
             DRIVER_DOESNT_HAVE_ORDER ->
-                startActivity(Intent(this,CloseOrderActivity::class.java)
-                    .putExtra(ORDER_ID,orderId))
+                startActivity(Intent(this, CloseOrderActivity::class.java)
+                        .putExtra(ORDER_ID, orderId))
         }
     }
 
@@ -92,13 +92,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         val args = Bundle()
         args.putString(ORDER_PER_WEEK_DATE_FROM, dateFrom)
         args.putString(ORDER_PER_WEEK_DATE_TO, dateTo)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerWeekFragment, args,navOptions)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerWeekFragment, args, navOptions)
     }
 
     override fun onBalancePerWeekFragmentInteraction(orderDate: String) {
         val args = Bundle()
         args.putString(ORDER_DATE, orderDate)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerDayFragment, args,navOptions)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerDayFragment, args, navOptions)
     }
 
     override fun onBalancePerDayFragmentInteraction() {
@@ -111,6 +111,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.faqFragment, null)
         } else
             startActivity(Intent(this, SuggestAndComplainActivity::class.java))
+    }
+
+
+    override fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location) {
+        this.lastLocation = lastLocation
+        launchService()
+        val args = Bundle()
+        args.putSerializable(DRIVER_STATE_OBEJCT, orderDetails)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
     }
 
     override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
@@ -126,7 +135,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onOrderAccepted(orderDetails: Response) {
         val args = Bundle()
         args.putSerializable(LOCATION, orderDetails)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args,navOptions)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
     }
 
     override fun onOrderProcessFragmentInteract() {
@@ -209,7 +218,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    fun passOrderDetails(mListener :MainActivityListener){
+    fun passOrderDetails(mListener: MainActivityListener) {
         this.mListener = mListener
     }
 
@@ -274,6 +283,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
             override fun onDrawerClosed(view: View) {
             }
+
             override fun onDrawerOpened(drawerView: View) {
             }
 
@@ -345,7 +355,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
             5 ->
                 setFragmentDestination(R.id.blanceFragment, null)
-            6 ->{
+            6 -> {
                 //setFragmentDestination(R.id.myWalletFragment, null)
             }
             7 ->
@@ -428,7 +438,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    private fun launchService() {
+     fun launchService() {
         if (NetworkingUtils.isNetworkConnected) {
             socketServiceIntent = Intent(this, SocketService::class.java)
             val b = Bundle()
@@ -455,19 +465,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             SocketService.instance?.connection?.disconnect()
             SocketService.instance?.disConnectSocket()
         }
-        if (SocketService.isSocketConnected) {
-            try {
-                val intent = Intent(this, SocketService::class.java)
-                stopService(intent)
-                unbindService(SocketService.mConnection)
-            } catch (e: RuntimeException) {
-                e.printStackTrace()
-            } catch (e: IllegalArgumentException) {
-                e.printStackTrace()
-            } catch (e: NullPointerException) {
-                e.printStackTrace()
-            }
+
+        try {
+            val intent = Intent(this, SocketService::class.java)
+            stopService(intent)
+            unbindService(SocketService.mConnection)
+        } catch (e: RuntimeException) {
+            e.printStackTrace()
+        } catch (e: IllegalArgumentException) {
+            e.printStackTrace()
+        } catch (e: NullPointerException) {
+            e.printStackTrace()
         }
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

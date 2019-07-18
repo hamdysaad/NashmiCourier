@@ -64,9 +64,10 @@ class SocketService : Service(), HubConnectionListener {
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
-            if (!isServiceFinished) {
+            doConnectSocket()
+           /* if (!isServiceFinished) {
                 doConnectSocket()
-            }
+            }*/
         }
     }
 
@@ -107,10 +108,14 @@ class SocketService : Service(), HubConnectionListener {
         Log.e(TAG, "Socket Exception Error")
         exception!!.printStackTrace()
         isSocketConnected = false
+
+        if (exception is java.lang.RuntimeException){
+            doConnectSocket()
+        }
+
         if (!isServiceFinished && !isSocketConnected) {
             Thread.sleep(3000)
             doConnectSocket()
-
         }
     }
 

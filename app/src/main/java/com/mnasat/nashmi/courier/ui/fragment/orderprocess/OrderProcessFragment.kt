@@ -228,8 +228,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
 
-        model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+
 
 
         rootView.shimmer_frame_driver_info.startShimmerAnimation()
@@ -245,68 +244,14 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         return rootView
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        btnChangeStatus.setOnClickListener {
-            step++
-            val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
-            changeDriverStatusCustomDialog.showDialog(activity!!, this)
-            model.subscribeSocketError()
-
-        }
-
-        model.socketErrorType.observe(this, Observer {
-            if (it != null && it == DISALLOWED_OPERATION) {
-                Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
-                finishOrder()
-                mListener?.onOrderProcessFragmentInteract()
-            }
-        })
-        tvMapbox.setOnClickListener {
-            when {
-                step < 2 ->
-
-                    startActivity(Intent(activity, MapBoxActivity::class.java)
-                            .putExtra(CURRENT_LAT, oldLocationLat)
-                            .putExtra(CURRENT_LNG, oldLocationLong)
-                            .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
-                            .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
-                    )
-                else ->
-                    startActivity(Intent(activity, MapBoxActivity::class.java)
-                            .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
-                            .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
-                            .putExtra(DROPOFF_LAT, response?.order.dropOffLocation.latitude)
-                            .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
-                    )
-            }
-
-        }
-
-        tvGoogleMap.setOnClickListener {
-            when {
-                step < 2 -> {
-
-                    loadNavigationView("" + oldLocationLat,
-                            "" + oldLocationLong,
-                            "" + response?.order.pickupLocation.latitude,
-                            "" + response?.order.pickupLocation.longitude
-                    )
-                }
-                else -> {
-                    loadNavigationView("" + response?.order.pickupLocation.latitude,
-                            "" + response?.order.pickupLocation.longitude,
-                            "" + response?.order.dropOffLocation.latitude,
-                            "" + response?.order.dropOffLocation.longitude
-                    )
-                }
-            }
-        }
-
-
-        //added recently
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         mainActivityViewModel.getDriverStates()
+
+        (activity as MainActivity).launchService()
+
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
             if (it != null && it.response != null) {
                 response = it.response
@@ -316,7 +261,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 if (orderId == null) {
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
-                if (status <=2){
+                if (status <= 2) {
                     finishOrder()
                     mListener?.onOrderProcessFragmentInteract()
                     return@Observer
@@ -336,7 +281,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 //                setUiData()
             }
         })
-
+        model.socketErrorType.observe(this, Observer {
+            if (it != null && it == DISALLOWED_OPERATION) {
+                Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
+                finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
+            }
+        })
 
         orderStatus.observe(this, Observer {
             if (it != null) {
@@ -356,47 +307,9 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             }
         })
 
-        /* model.observerRateResponse.observe(this, Observer {
-             if (it != null && it.response) {
-                 finishOrder()
-             }
-         })*/
 
-        btn_cancel_order_order_process.setOnClickListener {
-            val cancelOrderDialog = CancelOrderDialog()
-            cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
-                override fun cancelOrder(reasonId: Int) {
-                    val cancelOrder = CancelOrderModel()
-                    if (orderId != null)
-                        cancelOrder.orderId = orderId
-                    else
-                        cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                    cancelOrder.cancellationReasonId = "" + reasonId
-                    model.sendCancelReason(cancelOrder)
-                    mListener?.onOrderProcessFragmentInteract()
-                }
-            })
-        }
-
-        ib_chat_driver_order_process.setOnClickListener {
-            if (SocketService.instance == null || SocketService.instance?.connection?.isConnected == false) {
-                var customServiceIntent = Intent(activity, SocketService::class.java)
-                val b = Bundle()
-                b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT, "").toDouble())
-                b.putDouble(USER_CURRENT_LONG, FastSave.getInstance().getString(USER_CACHED_LNG, "").toDouble())
-                customServiceIntent.putExtras(b)
-                ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
-                activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-            }
-            userData?.stepNumber = step
-            args?.putSerializable(ARG_COURIER, userData)
-            Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
-        }
-
-        launch(Dispatchers.IO) {
-            model.listenOrderStatus()
-            model.listenToOrderCanceled()
-        }
+        model.listenOrderStatus()
+        model.listenToOrderCanceled()
 
 
         //added recently
@@ -453,6 +366,115 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
             }
         })
 
+        observeOrderDetails.observe(this, Observer {
+            if (it != null) {
+                setUiData()
+            }
+        })
+        launch(Dispatchers.Main) {
+            //            setUiData()
+            setUi()
+        }
+
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        btnChangeStatus.setOnClickListener {
+            step++
+            val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
+            changeDriverStatusCustomDialog.showDialog(activity!!, this)
+            model.subscribeSocketError()
+
+        }
+
+
+        tvMapbox.setOnClickListener {
+            when {
+                step < 2 ->
+
+                    startActivity(Intent(activity, MapBoxActivity::class.java)
+                            .putExtra(CURRENT_LAT, oldLocationLat)
+                            .putExtra(CURRENT_LNG, oldLocationLong)
+                            .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
+                            .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                    )
+                else ->
+                    startActivity(Intent(activity, MapBoxActivity::class.java)
+                            .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
+                            .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                            .putExtra(DROPOFF_LAT, response?.order.dropOffLocation.latitude)
+                            .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
+                    )
+            }
+
+        }
+
+        tvGoogleMap.setOnClickListener {
+            when {
+                step < 2 -> {
+
+                    loadNavigationView("" + oldLocationLat,
+                            "" + oldLocationLong,
+                            "" + response?.order.pickupLocation.latitude,
+                            "" + response?.order.pickupLocation.longitude
+                    )
+                }
+                else -> {
+                    loadNavigationView("" + response?.order.pickupLocation.latitude,
+                            "" + response?.order.pickupLocation.longitude,
+                            "" + response?.order.dropOffLocation.latitude,
+                            "" + response?.order.dropOffLocation.longitude
+                    )
+                }
+            }
+        }
+
+
+
+        //added recently
+
+
+        /* model.observerRateResponse.observe(this, Observer {
+             if (it != null && it.response) {
+                 finishOrder()
+             }
+         })*/
+
+        btn_cancel_order_order_process.setOnClickListener {
+            val cancelOrderDialog = CancelOrderDialog()
+            cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
+                override fun cancelOrder(reasonId: Int) {
+                    val cancelOrder = CancelOrderModel()
+                    if (orderId != null)
+                        cancelOrder.orderId = orderId
+                    else
+                        cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                    cancelOrder.cancellationReasonId = "" + reasonId
+                    model.sendCancelReason(cancelOrder)
+                    mListener?.onOrderProcessFragmentInteract()
+                }
+            })
+        }
+
+        ib_chat_driver_order_process.setOnClickListener {
+            if (SocketService.instance == null || SocketService.instance?.connection?.isConnected == false) {
+                var customServiceIntent = Intent(activity, SocketService::class.java)
+                val b = Bundle()
+                b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT, "").toDouble())
+                b.putDouble(USER_CURRENT_LONG, FastSave.getInstance().getString(USER_CACHED_LNG, "").toDouble())
+                customServiceIntent.putExtras(b)
+                ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
+                activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
+            }
+            userData?.stepNumber = step
+            args?.putSerializable(ARG_COURIER, userData)
+            Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
+        }
+
+
+
         step_view_order_process.go(step, true)
         btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()
 
@@ -465,15 +487,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
         }
 
-        observeOrderDetails.observe(this, Observer {
-            if (it != null) {
-                setUiData()
-            }
-        })
-        launch(Dispatchers.Main) {
-            //            setUiData()
-            setUi()
-        }
+
 
 
         ib_call_driver_order_process.setOnClickListener {
