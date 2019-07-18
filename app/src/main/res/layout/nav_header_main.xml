@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/sideMenuHeader"
     android:layout_width="match_parent"
     android:layout_height="@dimen/nav_header_height"
-    android:background="@drawable/top_curved_right_header"
-    >
+    android:background="@drawable/top_curved_right_header">
 
     <android.support.v7.widget.CardView
         android:id="@+id/cardview_profile_picture"
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="20dp"
         android:elevation="12dp"
         app:cardCornerRadius="50dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/tvName"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -24,10 +25,22 @@
             android:id="@+id/iv_profile_picture_menu"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="@null"
             android:background="@color/colorPrimary"
-            android:src="@drawable/ic_avatar"  />
+            android:contentDescription="@null"
+            android:src="@drawable/ic_avatar" />
     </android.support.v7.widget.CardView>
 
 
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:textColor="@color/dimgray"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/cardview_profile_picture"
+        app:layout_constraintStart_toStartOf="@+id/cardview_profile_picture"
+        tools:text="Shehab Elsarky"
+        android:textStyle="bold"/>
 </android.support.constraint.ConstraintLayout>

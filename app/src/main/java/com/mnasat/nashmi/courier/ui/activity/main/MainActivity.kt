@@ -324,12 +324,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun prepareLoggedInMenuItems() {
         menuList.clear()
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
-        menuList.add(MenuModel(getString(R.string.menu_personal_profile), R.drawable.ic_menu_1, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
-        menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, "350 SAR"))
+        menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
 
 
@@ -346,22 +345,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     setFragmentDestination(R.id.pickupLocationFragment, null)
             }
             1 ->
-                setFragmentDestination(R.id.personalProfileFragment, null)
-            2 ->
                 setFragmentDestination(R.id.myOrdersFragment, null)
-            3 ->
+            2 ->
                 Intercom.client().displayMessenger()
-            4 -> {
+            3 -> {
                 makeCall(this, callUs!!)
                 remoteConfig.fetch(cacheExpiration!!)
                 remoteConfig.activateFetched()
             }
-            5 ->
+            4 ->
                 setFragmentDestination(R.id.blanceFragment, null)
-            6 -> {
+            5 -> {
                 //setFragmentDestination(R.id.myWalletFragment, null)
             }
-            7 ->
+            6 ->
                 setFragmentDestination(R.id.settingsFragment, null)
 
         }
@@ -388,6 +385,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
         })
         setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
+        tvName.text = FastSave.getInstance().getString(USER_NAME,"")
     }
 
     private fun setupNavigation() {
