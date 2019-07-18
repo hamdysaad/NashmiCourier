@@ -248,9 +248,8 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-        mainActivityViewModel.getDriverStates()
 
-        (activity as MainActivity).launchService()
+        mainActivityViewModel.getDriverStates()
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
             if (it != null && it.response != null) {

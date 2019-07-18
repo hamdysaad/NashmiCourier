@@ -49,12 +49,9 @@ class OrderProcessViewModel : ViewModel() {
     var counter = 1
 
     fun sendMessage(event: String, updateOrderStatusModel: UpdateOrderStatusModel) {
-        if (counter <= 4) {
-            ++counter
+
             mSocketService?.sendMessage(event, updateOrderStatusModel)
-//            step.value = counter
             Log.d("OrderProcessViewModel", "" + event)
-        }
     }
 
     fun listenOrderStatus() {

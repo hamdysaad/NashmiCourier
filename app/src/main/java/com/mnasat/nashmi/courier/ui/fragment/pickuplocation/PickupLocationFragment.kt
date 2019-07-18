@@ -475,7 +475,7 @@ open class PickupLocationFragment : Fragment()
                 detectLocation(true)
             }
             btnAccept -> {
-                dismissView()
+
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
                 model.subscribeSocketError()
@@ -635,6 +635,7 @@ open class PickupLocationFragment : Fragment()
 
     override fun onStop() {
         super.onStop()
+        dismissView()
         fusedLocationClient.removeLocationUpdates(locationCallback)
     }
 

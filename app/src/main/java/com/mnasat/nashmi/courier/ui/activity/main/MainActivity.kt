@@ -117,9 +117,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location) {
         this.lastLocation = lastLocation
         launchService()
-        val args = Bundle()
-        args.putSerializable(DRIVER_STATE_OBEJCT, orderDetails)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
+
+        Handler().postDelayed({
+            val args = Bundle()
+            args.putSerializable(DRIVER_STATE_OBEJCT, orderDetails)
+            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
+        },2000)
     }
 
     override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
