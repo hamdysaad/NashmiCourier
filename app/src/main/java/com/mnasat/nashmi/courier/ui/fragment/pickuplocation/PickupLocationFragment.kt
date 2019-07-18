@@ -305,7 +305,7 @@ open class PickupLocationFragment : Fragment()
         (activity as MainActivity).showOrHideToolbarButtonsButton(true)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-        (activity as MainActivity).showOrHideNotificationButton(true)
+//        (activity as MainActivity).showOrHideNotificationButton(true)
         activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
 
         (activity as MainActivity).passOrderDetails(this)
@@ -398,9 +398,9 @@ open class PickupLocationFragment : Fragment()
                 e.printStackTrace()
             }
 
-        } else {
+        } /*else {
             (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
-        }
+        }*/
     }
 
     private fun enableToggleSwitch() {
@@ -652,7 +652,7 @@ open class PickupLocationFragment : Fragment()
     }
 
     private fun dismissView() {
-        (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
+//        (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
         disableBackButton(rootView, false, activity!!)
         driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
@@ -763,11 +763,14 @@ open class PickupLocationFragment : Fragment()
                     override fun onDirectionSuccess(direction: Direction, rawBody: String) {
                         if (direction.isOK) {
                             // Do something
+
+
                             Log.d("PickupLocation fragment", "Direction success")
-                            var leg: Leg = direction.routeList[0].legList[0]
-                            var directionPositionList: ArrayList<LatLng> = leg.directionPoint
-                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
+                            val leg: Leg = direction.routeList[0].legList[0]
+                            val directionPositionList: ArrayList<LatLng> = leg.directionPoint
+                            val polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
                             map.addPolyline(polylineOptions)
+                            addIconToMap(pickupLocation,R.drawable.ic_home_pin)
 
                         } else {
                             // Do something
@@ -780,6 +783,13 @@ open class PickupLocationFragment : Fragment()
                         Log.d("PickupLocation fragment", "" + t.localizedMessage)
                     }
                 })
+    }
+
+    fun addIconToMap(latLng: LatLng,icon: Int){
+        val markerOptions = MarkerOptions().position(latLng)
+        markerOptions.title("Destination")
+        markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
+        map?.addMarker(markerOptions)
     }
 
 

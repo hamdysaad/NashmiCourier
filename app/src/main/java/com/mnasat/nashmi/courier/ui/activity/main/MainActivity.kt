@@ -88,6 +88,34 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
+    private fun checkNotification() {
+        if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
+            return
+
+        try {
+            val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
+
+            launchService()
+            Handler().postDelayed({
+
+                when (notificationType) {
+                    NotificationType.CHAT_MESSAGE -> {
+                        val args = Bundle()
+                        args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
+                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
+                    }
+                }
+            }, 2000)
+
+        } catch (e: Exception) {
+        } finally {
+            FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
+        }
+
+
+    }
+
+
     override fun onBalanceFragmentInteraction(dateFrom: String, dateTo: String) {
         val args = Bundle()
         args.putString(ORDER_PER_WEEK_DATE_FROM, dateFrom)
@@ -116,13 +144,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location) {
         this.lastLocation = lastLocation
-        launchService()
+        if (SocketService.instance == null)
+            launchService()
 
         Handler().postDelayed({
             val args = Bundle()
             args.putSerializable(DRIVER_STATE_OBEJCT, orderDetails)
             Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
-        },2000)
+        }, 2000)
     }
 
     override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
@@ -143,6 +172,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onOrderProcessFragmentInteract() {
         restartOrderCycle()
+    }
+
+    override fun onOrderProcessFragmentInteract(userData: Response) {
+        val args = Bundle()
+        args.putSerializable(ARG_COURIER, userData)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, navOptions)
     }
 
     override fun onChatFragmentInteract(type: Int) {
@@ -385,7 +420,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
         })
         setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
-        tvName.text = FastSave.getInstance().getString(USER_NAME,"")
+        tvName.text = FastSave.getInstance().getString(USER_NAME, "")
     }
 
     private fun setupNavigation() {
@@ -439,7 +474,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-     fun launchService() {
+    fun launchService() {
         if (NetworkingUtils.isNetworkConnected) {
             socketServiceIntent = Intent(this, SocketService::class.java)
             val b = Bundle()

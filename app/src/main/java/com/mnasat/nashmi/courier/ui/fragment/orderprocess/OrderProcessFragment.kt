@@ -72,6 +72,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
+        fun onOrderProcessFragmentInteract(userData: Response)
     }
 
     override val coroutineContext: CoroutineContext
@@ -215,16 +216,19 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
         job = Job()
 
         ivMask = rootView.findViewById(R.id.ivMask)
+
+
         launch(Dispatchers.Main) {
             disableBackButton(rootView, true, activity!!)
-            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
-            (activity as MainActivity).showOrHideToolbarButtonsButton(false)
+           /* (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
+            (activity as MainActivity).showOrHideToolbarButtonsButton(false)*/
         }
 //        clientData = arguments?.getString(LOCATION)
         if (arguments?.getSerializable(LOCATION) != null) {
             response = arguments?.getSerializable(LOCATION) as Response
             observeOrderDetails.postValue(response)
         }
+
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
 
@@ -276,7 +280,13 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
                 else
                     step_view_order_process.done(true)
 
+                if (arguments?.getString(NOTIFICATION_TYPE) !=null && arguments?.getString(NOTIFICATION_TYPE)!=""){
+                    userData = response
+                    userData?.stepNumber = step
+                    mListener?.onOrderProcessFragmentInteract(userData!!)
+                }
                 observeOrderDetails.postValue(response)
+
 //                setUiData()
             }
         })
@@ -459,7 +469,7 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
 
         ib_chat_driver_order_process.setOnClickListener {
             if (SocketService.instance == null || SocketService.instance?.connection?.isConnected == false) {
-                var customServiceIntent = Intent(activity, SocketService::class.java)
+                val customServiceIntent = Intent(activity, SocketService::class.java)
                 val b = Bundle()
                 b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT, "").toDouble())
                 b.putDouble(USER_CURRENT_LONG, FastSave.getInstance().getString(USER_CACHED_LNG, "").toDouble())
@@ -626,61 +636,10 @@ class OrderProcessFragment : Fragment(), OnMapReadyCallback,
     }
 
 
-    private fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
-        GoogleDirection.withServerKey(getString(R.string.google_maps_server_key_for_directions))
-                .from(pickupLocation)
-                .to(dropOffLocation)
-                .avoid(AvoidType.FERRIES)
-                .avoid(AvoidType.HIGHWAYS)
-                .execute(object : DirectionCallback {
-
-                    override fun onDirectionSuccess(direction: Direction, rawBody: String) {
-                        if (direction.isOK) {
-                            // Do something
-                            Log.d(TAG, "Direction success")
-
-                            var leg: Leg = direction.routeList[0].legList[0]
-                            var directionPositionList: ArrayList<LatLng> = leg.directionPoint
-                            directionPositionListClone = directionPositionList
-                            for (i in 0 until directionPositionList.size) {
-                                Log.d(TAG, "" + leg.directionPoint)
-                            }
-                            var polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
-                            map!!.addPolyline(polylineOptions)
-
-
-                        } else {
-                            // Do something
-                            Log.d(TAG, "" + direction.errorMessage)
-
-                        }
-                    }
-
-                    override fun onDirectionFailure(t: Throwable) {
-                        // Do something
-                        Log.d(TAG, "" + t.localizedMessage)
-
-                    }
-
-                })
-    }
 
     override fun onDestroy() {
         super.onDestroy()
         job?.cancel()
-    }
-
-    private fun drawPolyline(oldLocationLat: Double, oldLocationLong: Double, newLocationLat: Double, newLocationLong: Double) {
-        var x = LatLng(oldLocationLat, oldLocationLong)
-        var y = LatLng(newLocationLat, newLocationLong)
-
-        map.addPolyline(PolylineOptions()
-                .add(x)
-                .add(y)
-                .width(9f)
-                .color(Color.GRAY)
-        )
-
     }
 
 

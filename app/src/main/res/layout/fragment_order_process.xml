@@ -353,27 +353,32 @@
     </android.support.constraint.ConstraintLayout>
 
 
-    <TextView
+    <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/tvMapbox"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="15dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:scaleType="centerCrop"
         android:layout_marginBottom="15dp"
-        android:text="@string/mapbox_"
+        android:background="@android:color/transparent"
+        android:src="@drawable/map_box"
         android:textColor="@color/yellow_orange"
         android:textSize="20sp"
         app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
-        app:layout_constraintStart_toStartOf="@+id/constraintLayout9" />
+        app:layout_constraintStart_toStartOf="@+id/constraintLayout9"
+        tools:text="@string/mapbox_" />
 
 
-    <TextView
+    <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/tvGoogleMap"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_marginBottom="15dp"
-        android:text="@string/google_map"
+        tools:text="@string/google_map"
+        android:src="@drawable/google"
+        android:scaleType="centerCrop"
+        android:background="@android:color/transparent"
         android:textColor="@color/yellow_orange"
-        android:textSize="20sp"
+        tools:textSize="20sp"
         app:layout_constraintBottom_toTopOf="@+id/tvMapbox"
         app:layout_constraintStart_toStartOf="@+id/tvMapbox" />
 

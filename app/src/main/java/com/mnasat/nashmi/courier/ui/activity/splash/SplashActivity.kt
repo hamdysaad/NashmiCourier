@@ -65,6 +65,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         logEvent(mFirebaseAnalytics!!, this, "Analytic events", Bundle())
         logView(mFirebaseAnalytics!!, this)
 
+        checkNotificationAction()
+
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         getCurrentVersion()
         btnUpdate?.setOnClickListener(this)
@@ -85,6 +87,16 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
             }
         }
+    }
+
+    private fun checkNotificationAction() {
+        try {
+            val bundle = intent.extras
+            val notificationType = bundle!!.getString("notificationType")
+            FastSave.getInstance().saveString(NOTIFICATION_TYPE,notificationType)
+        } catch (e: Exception) {
+        }
+
     }
 
     override fun onDestroy() {
