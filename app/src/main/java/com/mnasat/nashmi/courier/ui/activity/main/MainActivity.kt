@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
-import android.arch.lifecycle.Observer
+import androidx.lifecycle.Observer
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -8,15 +8,15 @@ import android.content.IntentFilter
 import android.location.Location
 import android.os.Bundle
 import android.os.Handler
-import android.support.annotation.IdRes
-import android.support.design.widget.NavigationView
-import android.support.v4.app.Fragment
-import android.support.v4.content.ContextCompat
-import android.support.v4.content.LocalBroadcastManager
-import android.support.v4.view.GravityCompat
-import android.support.v4.widget.DrawerLayout
-import android.support.v7.app.ActionBarDrawerToggle
-import android.support.v7.widget.LinearLayoutManager
+import androidx.annotation.IdRes
+import com.google.android.material.navigation.NavigationView
+import androidx.fragment.app.Fragment
+import androidx.core.content.ContextCompat
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.recyclerview.widget.LinearLayoutManager
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
@@ -40,6 +40,7 @@ import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplain
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
+import com.mnasat.nashmi.courier.ui.fragment.chat.PhotoViewFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
@@ -69,7 +70,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BalanceFragment.OnBalanceInteractionListener,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
         MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
+        PhotoViewFragment.OnPhotoViewFragmentInteractionListener,
         CoroutineScope {
+
 
 
     override val coroutineContext: CoroutineContext
@@ -192,8 +195,24 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             CANCEL_ORDER -> {
                 restartOrderCycle()
             }
+
         }
 
+    }
+
+    override fun onChatFragmentInteract(type: Int, imgPath: String) {
+        when (type){
+            PHOTO_VIEW ->{
+                val bundle = Bundle()
+                bundle.putString(PHOTO_URL, imgPath)
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.photoViewFragment, bundle)
+            }
+        }
+    }
+
+
+    override fun onPhotoViewFragmentInteraction() {
+        popUpFragment()
     }
 
     override fun onFaqFragmentInteract() {
@@ -210,7 +229,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var job: Job? = null
     lateinit var navOptions: NavOptions
     var navController: NavController? = null
-    lateinit var drawerLayout: DrawerLayout
+    lateinit var drawerLayout: androidx.drawerlayout.widget.DrawerLayout
     lateinit var navigationView: NavigationView
     internal var menuList = ArrayList<MenuModel>()
     lateinit var mDrawerToggle: ActionBarDrawerToggle
@@ -262,7 +281,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onResume() {
         super.onResume()
-        LocalBroadcastManager.getInstance(this).registerReceiver(
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
     }
 
@@ -307,12 +326,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         showOrHideToolbarButtonsButton(true)
     }
 
-    fun addFragment(fragment: Fragment) {
+    fun addFragment(fragment: androidx.fragment.app.Fragment) {
         normalFragContainer.visibility = View.VISIBLE
         supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, fragment).addToBackStack("").commit()
     }
 
-    fun removeFragment(fragment: Fragment) {
+    fun removeFragment(fragment: androidx.fragment.app.Fragment) {
         normalFragContainer.visibility = View.GONE
         supportFragmentManager.beginTransaction().remove(fragment).addToBackStack("").commit()
     }
@@ -367,7 +386,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
 
 
-        val layoutManager = LinearLayoutManager(this)
+        val layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
         menuRv.layoutManager = layoutManager
         menuRv.setHasFixedSize(true)
         menuRv.adapter = SideMenuAdapter(this, menuList, R.layout.menu_list_item, this@MainActivity)
@@ -562,8 +581,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun enableOrDisableToolbarMenuButton(isEnabled: Boolean) {
         ib_menu_main_fragment.isEnabled = isEnabled
         when {
-            isEnabled -> drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
-            else -> drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+            isEnabled -> drawerLayout.setDrawerLockMode(androidx.drawerlayout.widget.DrawerLayout.LOCK_MODE_UNLOCKED)
+            else -> drawerLayout.setDrawerLockMode(androidx.drawerlayout.widget.DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         }
     }
 

@@ -14,7 +14,7 @@ import com.squareup.picasso.Picasso
 import java.io.*
 import android.os.Build
 import android.provider.MediaStore
-import android.support.media.ExifInterface
+import androidx.exifinterface.media.ExifInterface
 import java.net.URL
 import android.provider.MediaStore.Images
 
@@ -192,18 +192,18 @@ private fun calculateInSampleSize(options: BitmapFactory.Options,
 private fun rotateImageIfRequired(context: Context, img: Bitmap, selectedImage: Uri): Bitmap {
 
     val input = context.contentResolver.openInputStream(selectedImage)
-    val ei: ExifInterface
+    val ei: androidx.exifinterface.media.ExifInterface
     if (Build.VERSION.SDK_INT > 23)
-        ei = ExifInterface(input!!)
+        ei = androidx.exifinterface.media.ExifInterface(input!!)
     else
-        ei = ExifInterface(selectedImage.path!!)
+        ei = androidx.exifinterface.media.ExifInterface(selectedImage.path!!)
 
-    val orientation = ei.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+    val orientation = ei.getAttributeInt(androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION, androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL)
 
     when (orientation) {
-        ExifInterface.ORIENTATION_ROTATE_90 -> return rotateImage(img, 90)
-        ExifInterface.ORIENTATION_ROTATE_180 -> return rotateImage(img, 180)
-        ExifInterface.ORIENTATION_ROTATE_270 -> return rotateImage(img, 270)
+        androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_90 -> return rotateImage(img, 90)
+        androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_180 -> return rotateImage(img, 180)
+        androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_270 -> return rotateImage(img, 270)
         else -> return img
     }
 }
@@ -252,16 +252,16 @@ fun rotateImage(pathToImage: String,activity: Activity): Bitmap {
  fun getRightAngleImage(photoPath: String): String {
 
     try {
-        val ei = ExifInterface(photoPath)
-        val orientation = ei.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+        val ei = androidx.exifinterface.media.ExifInterface(photoPath)
+        val orientation = ei.getAttributeInt(androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION, androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL)
         var degree = 0
 
         when (orientation) {
-            ExifInterface.ORIENTATION_NORMAL -> degree = 0
-            ExifInterface.ORIENTATION_ROTATE_90 -> degree = 90
-            ExifInterface.ORIENTATION_ROTATE_180 -> degree = 180
-            ExifInterface.ORIENTATION_ROTATE_270 -> degree = 270
-            ExifInterface.ORIENTATION_UNDEFINED -> degree = 0
+            androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL -> degree = 0
+            androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_90 -> degree = 90
+            androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_180 -> degree = 180
+            androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_270 -> degree = 270
+            androidx.exifinterface.media.ExifInterface.ORIENTATION_UNDEFINED -> degree = 0
             else -> degree = 90
         }
 

@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.app.Activity
 import android.content.Context
-import android.support.v4.content.ContextCompat
+import androidx.core.content.ContextCompat
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.ImageView

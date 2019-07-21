@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.adapters
 
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,7 +20,7 @@ import java.util.ArrayList
 class RegionsListAdapter(
         var regionList: List<RegionResponse>,
         var type: Int, var myListener: RegionItemListener?
-) : RecyclerView.Adapter<RegionsListAdapter.ViewHolder>() , Filterable {
+) : androidx.recyclerview.widget.RecyclerView.Adapter<RegionsListAdapter.ViewHolder>() , Filterable {
 
     var filterList: List<RegionResponse> = ArrayList()
     var filter: RegionsCustomFilter? = null
@@ -56,7 +56,7 @@ class RegionsListAdapter(
         fun onCitiesItemClick(position: Int, regionObject: RegionResponse,type : Int)
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), View.OnClickListener {
+    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView), View.OnClickListener {
 
         init {
             itemView.setOnClickListener(this)

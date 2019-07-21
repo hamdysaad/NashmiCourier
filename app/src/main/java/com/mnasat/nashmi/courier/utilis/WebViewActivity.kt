@@ -2,8 +2,8 @@ package com.mnasat.nashmi.courier.utilis
 
 
 import android.os.Bundle
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.appcompat.app.AppCompatActivity
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.webview_policy.*
 import android.view.MenuItem

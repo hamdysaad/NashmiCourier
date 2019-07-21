@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.put_price
 
 import android.annotation.SuppressLint
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.ViewModel
 import android.util.Log
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.service.SocketService

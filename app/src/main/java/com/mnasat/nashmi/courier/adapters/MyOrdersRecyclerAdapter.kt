@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
-import android.support.v4.content.ContextCompat
-import android.support.v7.widget.RecyclerView
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,7 +25,7 @@ const val ORDER_ACCEPTED = 3
 const val ORDER_ON_PICKING_UP = 4
 const val ORDER_ON_THE_WAY = 5
 
-class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext: Context,var mListener: OnItemClickListener) : RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
+class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext: Context,var mListener: OnItemClickListener) : androidx.recyclerview.widget.RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -61,7 +61,7 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
         return myOrderList.size
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
         val tvDateDay: TextView = itemView.tvDateDay
         val tvDateMonth: TextView = itemView.tvDateMonth
         val tvName: TextView = itemView.tvName

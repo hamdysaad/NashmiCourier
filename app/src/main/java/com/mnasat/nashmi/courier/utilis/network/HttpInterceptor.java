@@ -1,11 +1,10 @@
 package com.mnasat.nashmi.courier.utilis.network;
 
 import android.os.ConditionVariable;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.text.TextUtils;
 
 import com.appizona.yehiahd.fastsave.FastSave;
-import com.mnasat.nashmi.courier.utilis.ConstantsKt;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;

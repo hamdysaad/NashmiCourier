@@ -4,10 +4,10 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.support.v4.app.FragmentActivity
-import android.support.v7.widget.RecyclerView
+import androidx.fragment.app.FragmentActivity
+import androidx.recyclerview.widget.RecyclerView
 import android.view.Window
-import android.support.v7.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -33,13 +33,13 @@ class OrderDetailsDialog : View.OnClickListener, OrderDetailsAdapter.OnItemClick
     var dialog: Dialog? = null
 
     private var ivClose: ImageView? = null
-    private var rvDetails: RecyclerView? = null
+    private var rvDetails: androidx.recyclerview.widget.RecyclerView? = null
     var context: Context? = null
     var mListener: OrderDetailsListener? = null
     private var reasonsList: ArrayList<Response>? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
 
-    fun showDialog(activity: FragmentActivity,items : ArrayList<Item>, listener: OrderDetailsListener) {
+    fun showDialog(activity: androidx.fragment.app.FragmentActivity, items : ArrayList<Item>, listener: OrderDetailsListener) {
         reasonsList = ArrayList()
         dialog = Dialog(activity)
         context = activity
@@ -51,7 +51,7 @@ class OrderDetailsDialog : View.OnClickListener, OrderDetailsAdapter.OnItemClick
         rvDetails = dialog?.findViewById(R.id.rvDetails)
         ivClose = dialog?.findViewById(R.id.ivClose)
 
-        rvDetails?.layoutManager = LinearLayoutManager(context)
+        rvDetails?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
         orderDetailsAdapter = OrderDetailsAdapter(items, context!!, this)
         rvDetails?.adapter = orderDetailsAdapter
 

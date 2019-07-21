@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.service
 
-import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel

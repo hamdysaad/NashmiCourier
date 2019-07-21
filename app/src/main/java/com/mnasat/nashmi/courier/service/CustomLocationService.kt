@@ -8,8 +8,8 @@ import android.location.Location
 import android.location.LocationManager
 import android.util.Log
 import android.os.*
-import android.support.v4.app.NotificationCompat
-import android.support.v4.app.NotificationManagerCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication

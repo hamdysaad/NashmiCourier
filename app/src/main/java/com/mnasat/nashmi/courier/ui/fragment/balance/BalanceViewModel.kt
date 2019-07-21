@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.balance
 
-import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse

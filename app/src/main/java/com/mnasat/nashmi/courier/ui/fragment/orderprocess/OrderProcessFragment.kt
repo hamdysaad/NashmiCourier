@@ -3,9 +3,9 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 import android.Manifest
 import android.animation.ValueAnimator
-import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -13,7 +13,7 @@ import android.graphics.Color
 import android.location.Location
 import android.net.Uri
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -25,8 +25,8 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.fragment_order_process.view.*
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
 import android.widget.Toast
@@ -65,7 +65,7 @@ import kotlinx.coroutines.*
 import kotlin.coroutines.CoroutineContext
 
 
-class OrderProcessFragment : Fragment(), OnMapReadyCallback,
+class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallback,
         Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
         , CoroutineScope {
 

@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.contact_us
 
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,7 +16,7 @@ import kotlinx.android.synthetic.main.fragment_settings.*
 import rx.Subscription
 
 
-class ContactUsFragment : Fragment() {
+class ContactUsFragment : androidx.fragment.app.Fragment() {
     lateinit var tvSubscription: Subscription
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,

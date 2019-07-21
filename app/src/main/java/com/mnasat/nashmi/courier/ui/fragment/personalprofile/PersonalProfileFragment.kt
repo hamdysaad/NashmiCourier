@@ -2,12 +2,12 @@ package com.mnasat.nashmi.courier.ui.fragment.personalprofile
 
 
 import android.app.Activity
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Patterns
@@ -20,7 +20,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
-import android.arch.lifecycle.Observer
+import androidx.lifecycle.Observer
 import android.graphics.BitmapFactory
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
@@ -35,7 +35,7 @@ import kotlinx.android.synthetic.main.activity_complete_profile.view.*
 import pl.tajchert.nammu.Nammu
 
 
-class PersonalProfileFragment : Fragment(), RegionsCustomDialog.RegionsListener {
+class PersonalProfileFragment : androidx.fragment.app.Fragment(), RegionsCustomDialog.RegionsListener {
 
 
     override fun regionCities(regionObject: RegionResponse, position: Int, type: Int) {

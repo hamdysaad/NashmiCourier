@@ -2,9 +2,9 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 import android.annotation.SuppressLint
 import android.app.Application
-import android.arch.lifecycle.AndroidViewModel
-import android.arch.lifecycle.LiveData
-import android.arch.lifecycle.MutableLiveData
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject

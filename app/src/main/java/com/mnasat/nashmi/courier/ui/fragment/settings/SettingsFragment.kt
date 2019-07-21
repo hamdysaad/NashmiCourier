@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,7 +33,7 @@ import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersConta
 import org.json.JSONObject
 
 
-class SettingsFragment : Fragment() {
+class SettingsFragment : androidx.fragment.app.Fragment() {
 
     interface OnSettingsFragmentInteract {
         fun onSettingsFragmentInteract(type: String)
@@ -139,7 +139,7 @@ class SettingsFragment : Fragment() {
         }
 
 
-        model.isLoggedOut.observe(this, android.arch.lifecycle.Observer { isLoggedOut ->
+        model.isLoggedOut.observe(this, androidx.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
         })
 

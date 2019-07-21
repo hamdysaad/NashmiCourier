@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -7,7 +7,7 @@
     android:background="@color/colorIndivateTab"
     android:orientation="vertical">
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_header_chat"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -75,9 +75,9 @@
             app:layout_constraintStart_toEndOf="@id/iv_bill_headr_chat"
             app:layout_constraintTop_toBottomOf="@id/iv_bill_headr_chat" />
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/info_constraintLayout_chat_screen"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -111,7 +111,7 @@
             app:layout_constraintTop_toTopOf="@+id/btn_call_driver_chat_screen"
             app:layout_constraintVertical_bias="0.0" />
 
-        <android.support.v7.widget.CardView
+        <androidx.cardview.widget.CardView
             android:id="@+id/cardview_driver_image_chat_screen"
             android:layout_width="50dp"
             android:layout_height="50dp"
@@ -128,7 +128,7 @@
                 android:layout_height="match_parent"
                 android:contentDescription="@null"
                 android:src="@drawable/starbucks_logo" />
-        </android.support.v7.widget.CardView>
+        </androidx.cardview.widget.CardView>
 
         <TextView
             android:id="@+id/tvOwnerName"
@@ -175,7 +175,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/tvOwnerName"
             app:layout_constraintStart_toEndOf="@+id/iv_star_icon"
             app:layout_constraintTop_toTopOf="@+id/tvOwnerName" />
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 
     <View
@@ -186,7 +186,7 @@
         android:background="@android:color/transparent"
         android:visibility="visible" />
 
-    <android.support.v7.widget.RecyclerView
+    <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerChat"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -202,7 +202,7 @@
         app:layout_constraintTop_toBottomOf="@+id/view_chat_screen_seperator"
         app:layout_constraintVertical_bias="0.0">
 
-    </android.support.v7.widget.RecyclerView>
+    </androidx.recyclerview.widget.RecyclerView>
 
 
     <ImageButton
@@ -258,4 +258,4 @@
         app:layout_constraintTop_toTopOf="@+id/et_write_message_chat_screen" />
 
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

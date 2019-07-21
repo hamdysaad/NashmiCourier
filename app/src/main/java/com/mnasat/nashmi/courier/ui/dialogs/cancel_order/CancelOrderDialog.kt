@@ -1,16 +1,16 @@
 package com.mnasat.nashmi.courier.ui.dialogs.cancel_order
 
 import android.app.Dialog
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.support.v4.app.FragmentActivity
-import android.support.v7.widget.RecyclerView
+import androidx.fragment.app.FragmentActivity
+import androidx.recyclerview.widget.RecyclerView
 import android.view.Window
 import android.widget.Button
-import android.support.v7.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -42,7 +42,7 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
     private var btnProcceed: Button? = null
     private var btnCancel: Button? = null
     private var ivClose: ImageView? = null
-    private var rvReasons: RecyclerView? = null
+    private var rvReasons: androidx.recyclerview.widget.RecyclerView? = null
     var context: Context? = null
     var mListener: CancelOrderListener? = null
     private var reasonsList: ArrayList<CancellationReasonsModel>? = null
@@ -50,7 +50,7 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
 
     private lateinit var viewModel: CancellationReasonsViewModel
 
-    fun showDialog(activity: FragmentActivity, listener: CancelOrderListener) {
+    fun showDialog(activity: androidx.fragment.app.FragmentActivity, listener: CancelOrderListener) {
 
         reasonsList = ArrayList()
         dialog = Dialog(activity)
@@ -68,7 +68,7 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
         rvReasons = dialog?.findViewById(R.id.rvReasons)
         ivClose = dialog?.findViewById(R.id.ivClose)
 
-        rvReasons?.layoutManager = LinearLayoutManager(context)
+        rvReasons?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
         cancellationReasonsAdapter = CancellationReasonsAdapter(context!!, reasonsList!!, this)
         rvReasons?.adapter = cancellationReasonsAdapter
 

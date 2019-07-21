@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.adapters
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,7 +20,7 @@ import java.util.ArrayList
  */
 
 class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context, internal var onItemClickListener: OnItemClickListener)
-         : RecyclerView.Adapter<BalancePerDayAdapter.ViewHolder>() {
+         : androidx.recyclerview.widget.RecyclerView.Adapter<BalancePerDayAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BalancePerDayAdapter.ViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -44,7 +44,7 @@ class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context,
         return list.size
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
+    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView){
         val tvHashName: TextView = itemView.tvHashName
         val tvPickupLocation : TextView= itemView.tvPlaceName
         val tvDropOffLocation: TextView = itemView.tvPlaceAddress

@@ -1,13 +1,13 @@
 package com.mnasat.nashmi.courier.ui.fragment.faq
 
 
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v4.content.ContextCompat
-import android.support.v7.widget.LinearLayoutManager
+import androidx.fragment.app.Fragment
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,7 +21,7 @@ import kotlinx.android.synthetic.main.fragment_faq.*
 import java.util.*
 
 
-class FaqFragment : Fragment(), View.OnClickListener {
+class FaqFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
 
     interface OnFaqFragmentInteract {
         fun onFaqFragmentInteract()
@@ -48,7 +48,7 @@ class FaqFragment : Fragment(), View.OnClickListener {
         super.onViewCreated(view, savedInstanceState)
 
         val model = ViewModelProviders.of(this).get(FaqViewModel::class.java)
-        rv_faq.layoutManager = LinearLayoutManager(activity)
+        rv_faq.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
         rv_faq.visibility = View.GONE
 
         if (Locale.getDefault().language == "ar")

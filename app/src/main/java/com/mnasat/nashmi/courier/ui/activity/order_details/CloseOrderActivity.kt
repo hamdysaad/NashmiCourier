@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier.ui.activity.order_details
 
 import android.annotation.SuppressLint
-import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.*
@@ -13,7 +13,7 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import android.location.LocationListener
-import android.support.v7.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -129,7 +129,7 @@ class CloseOrderActivity : BaseActivity(),
     }
 
     private fun initListItems(items: ArrayList<Item>) {
-        itemsList?.layoutManager = LinearLayoutManager(this,LinearLayoutManager.VERTICAL,false)
+        itemsList?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this, androidx.recyclerview.widget.LinearLayoutManager.VERTICAL, false)
         orderDetailsAdapter = OrderDetailsAdapter(items, this, this)
         itemsList?.adapter = orderDetailsAdapter
     }

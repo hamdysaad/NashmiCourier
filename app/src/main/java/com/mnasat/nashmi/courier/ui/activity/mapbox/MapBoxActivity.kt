@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.ui.activity.mapbox
 
 import android.annotation.SuppressLint
 import android.location.Location
-import android.support.v7.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Toast
 import com.mapbox.android.core.location.LocationEngine

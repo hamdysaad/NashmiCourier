@@ -1,13 +1,13 @@
 package com.mnasat.nashmi.courier.ui.fragment.balance
 
 import android.annotation.SuppressLint
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,7 +25,7 @@ import kotlinx.android.synthetic.main.fragment_blance.rvBalance
 import java.util.ArrayList
 
 
-class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickListener {
+class BalancePerWeekFragment : androidx.fragment.app.Fragment(), BalancePerWeekAdapter.OnItemClickListener {
 
     private var dateFrom: String? = null
     private var dateTo: String? = null
@@ -39,7 +39,7 @@ class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickList
         }
     }
 
-    private var layoutManager: RecyclerView.LayoutManager? = null
+    private var layoutManager: androidx.recyclerview.widget.RecyclerView.LayoutManager? = null
     private var balanceList = ArrayList<Response>()
     private var myBalanceAdapter: BalancePerWeekAdapter? = null
     private lateinit var viewModel: BalanceViewModel
@@ -57,7 +57,7 @@ class BalancePerWeekFragment : Fragment(), BalancePerWeekAdapter.OnItemClickList
     }
 
     private fun initMyBalanceList() {
-        layoutManager = LinearLayoutManager(activity)
+        layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
         myBalanceAdapter = BalancePerWeekAdapter(activity!!, balanceList, this)
         rvBalance?.layoutManager = layoutManager
         rvBalance?.setHasFixedSize(true)

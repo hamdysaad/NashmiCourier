@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,7 +15,7 @@ import com.mnasat.nashmi.courier.utilis.extractDate
 import java.util.ArrayList
 
 
-class BalancePerWeekAdapter(private val mContext: Context, var list: ArrayList<Response>, var mListener:OnItemClickListener) : RecyclerView.Adapter<BalancePerWeekAdapter.ViewHolder>() {
+class BalancePerWeekAdapter(private val mContext: Context, var list: ArrayList<Response>, var mListener:OnItemClickListener) : androidx.recyclerview.widget.RecyclerView.Adapter<BalancePerWeekAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -45,7 +45,7 @@ class BalancePerWeekAdapter(private val mContext: Context, var list: ArrayList<R
         fun onItemClick(orderDate : String)
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
         internal var tvRequests: TextView = itemView.findViewById(R.id.tvRequest)
         internal var tvProfit: TextView = itemView.findViewById(R.id.tvProfitToday)
         internal var tvDayInMonth: TextView = itemView.findViewById(R.id.tvDayInMonth)

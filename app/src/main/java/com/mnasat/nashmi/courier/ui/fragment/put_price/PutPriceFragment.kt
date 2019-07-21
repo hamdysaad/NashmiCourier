@@ -1,12 +1,12 @@
 package com.mnasat.nashmi.courier.ui.fragment.put_price
 
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v4.content.ContextCompat
+import androidx.fragment.app.Fragment
+import androidx.core.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -29,7 +29,7 @@ import android.view.KeyEvent
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
-class PutPriceFragment : Fragment(), View.OnClickListener {
+class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
 
     private var param1: String? = null
     private var param2: String? = null

@@ -5,8 +5,8 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.view.Window
 import android.widget.EditText
 import com.jakewharton.rxbinding.widget.RxTextView
@@ -39,7 +39,7 @@ class RegionsCustomDialog : RegionsListAdapter.RegionItemListener {
 
     var dialog: Dialog? = null
     private var etSearch: EditText? = null
-    private var regionList: RecyclerView? = null
+    private var regionList: androidx.recyclerview.widget.RecyclerView? = null
     var region: RegionResponse = RegionResponse()
     var myListener: RegionsListener? = null
     var context: Context? = null
@@ -61,7 +61,7 @@ class RegionsCustomDialog : RegionsListAdapter.RegionItemListener {
         etSearch = dialog?.findViewById(R.id.etSearch)
         regionList = dialog?.findViewById(R.id.regionList)
         regionList?.setHasFixedSize(true)
-        regionList?.layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+        regionList?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context, androidx.recyclerview.widget.LinearLayoutManager.VERTICAL, false)
         this.myListener = regionsListener
         adapter = RegionsListAdapter(regionArrayListData!!, mType, this)
         regionList?.adapter = adapter

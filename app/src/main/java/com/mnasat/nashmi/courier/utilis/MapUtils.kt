@@ -12,7 +12,7 @@ import android.location.Address
 import android.location.Geocoder
 import android.location.Location
 import android.net.Uri
-import android.support.v4.app.ActivityCompat
+import androidx.core.app.ActivityCompat
 import android.util.Log
 import android.view.animation.LinearInterpolator
 import com.akexorcist.googledirection.DirectionCallback

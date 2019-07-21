@@ -1,13 +1,13 @@
 package com.mnasat.nashmi.courier.ui.fragment.balance
 
 
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -22,12 +22,12 @@ import java.util.ArrayList
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
-class BalanceFragment : Fragment(), BalanceAdapter.OnItemClickListener {
+class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemClickListener {
 
     private var param1: String? = null
     private var param2: String? = null
 
-    private var layoutManager: RecyclerView.LayoutManager? = null
+    private var layoutManager: androidx.recyclerview.widget.RecyclerView.LayoutManager? = null
     private var balanceList = ArrayList<Response>()
     private var myBalanceAdapter: BalanceAdapter? = null
     private lateinit var viewModel: BalanceViewModel
@@ -53,7 +53,7 @@ class BalanceFragment : Fragment(), BalanceAdapter.OnItemClickListener {
     }
 
     private fun initMyBalanceList() {
-        layoutManager = LinearLayoutManager(activity)
+        layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
         myBalanceAdapter = BalanceAdapter(activity!!,balanceList,this)
         rvBalance?.layoutManager = layoutManager
         rvBalance?.setHasFixedSize(true)

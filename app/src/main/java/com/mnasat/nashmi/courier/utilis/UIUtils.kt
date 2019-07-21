@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.utilis
 import android.Manifest
 import android.app.Activity
 import android.app.Application
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -11,12 +11,12 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import android.support.annotation.ColorRes
-import android.support.design.widget.BottomSheetDialog
-import android.support.v4.app.ActivityCompat
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentActivity
-import android.support.v4.content.ContextCompat
+import androidx.annotation.ColorRes
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import androidx.core.app.ActivityCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
+import androidx.core.content.ContextCompat
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
@@ -46,7 +46,7 @@ import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import java.io.ByteArrayOutputStream
 
 
-fun enableFullScreen(activity: FragmentActivity?) {
+fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
     //show system UI
     activity!!.window?.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
 
@@ -56,7 +56,7 @@ fun enableFullScreen(activity: FragmentActivity?) {
 
 }
 
-fun disableFullScreen(activity: FragmentActivity?) {
+fun disableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
     //hide system UI
     activity!!.window!!.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
 
@@ -101,7 +101,7 @@ fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRem
 }
 
 /*Use firebaseUI to Authenticate with phone*/
-fun loginWithFirebaseUI(fragmentActivity: FragmentActivity) {
+fun loginWithFirebaseUI(fragmentActivity: androidx.fragment.app.FragmentActivity) {
 
     //Choose authentication providers
     val providers = arrayListOf(
@@ -120,7 +120,7 @@ fun loginWithFirebaseUI(fragmentActivity: FragmentActivity) {
 }
 
 
-fun loginWithFirebase(fragmentActivity: FragmentActivity, phoneNumber: String, callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks) {
+fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, phoneNumber: String, callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks) {
 
     if (phoneNumber.isNotEmpty()) {
         PhoneAuthProvider.getInstance().verifyPhoneNumber(
@@ -162,7 +162,7 @@ fun switchLanguage(activity: Activity?) {
     activity.recreate()
 }
 
-fun hideActionBar(supportActionBar: android.support.v7.app.ActionBar?) {
+fun hideActionBar(supportActionBar: androidx.appcompat.app.ActionBar?) {
     supportActionBar?.hide()
 }
 
@@ -176,7 +176,7 @@ fun openWebViewActivity(url: String, titleRes: String, activity: Activity) {
 }
 
 
-fun openChangeLangDialog(activity: Activity, context: Context, fragment: Fragment) {
+fun openChangeLangDialog(activity: Activity, context: Context, fragment: androidx.fragment.app.Fragment) {
     //create BottomSheetDialog
     val view = activity.layoutInflater.inflate(R.layout.bottom_sheet_language, null)
     val dialog = BottomSheetDialog(activity)
@@ -189,7 +189,7 @@ fun openChangeLangDialog(activity: Activity, context: Context, fragment: Fragmen
 
 
 
-    model?.changeLanguageStatus?.observe(fragment, android.arch.lifecycle.Observer {
+    model?.changeLanguageStatus?.observe(fragment, androidx.lifecycle.Observer {
         if (it == "Success") {
             changeAppLang(context)
             FCMManager.subscribeMainTopic()

@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 import android.annotation.SuppressLint
-import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import android.util.Log
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.ResponseListener

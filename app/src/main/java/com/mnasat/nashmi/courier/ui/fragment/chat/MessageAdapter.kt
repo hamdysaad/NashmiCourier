@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.chat
 
 import android.content.Context
 import android.graphics.BitmapFactory
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -24,7 +24,12 @@ import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.coroutines.*
 
 
-class MessageAdapter(private val context: Context, private val mMessages: List<Message>) : RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
+class MessageAdapter(private val listener: ChatImageClickListener, private val context: Context, private val mMessages: List<Message>) : androidx.recyclerview.widget.RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
+
+    interface ChatImageClickListener {
+        fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder)
+    }
+
     var messageType: Int = 0
     var chatImageURL = "http://stage.nashmi.co/ordering/"
 
@@ -52,14 +57,29 @@ class MessageAdapter(private val context: Context, private val mMessages: List<M
 
 
         when (message.type) {
-            Message.TYPE_IMAGE_SEND -> viewHolder.setImageMessage(message.message!!)
-            Message.TYPE_IMAGE_RECEIVED -> viewHolder.setImageMessage(message.message!!)
+            Message.TYPE_IMAGE_SEND -> {
+                viewHolder.setImageMessage(message.message!!)
+                viewHolder.itemView.setOnClickListener {
+                    listener.onImageItemClick(position, message.message as String, viewHolder)
+                }
+
+            }
+            Message.TYPE_IMAGE_RECEIVED -> {
+                viewHolder.setImageMessage(message.message!!)
+                viewHolder.itemView.setOnClickListener {
+                    listener.onImageItemClick(position, message.message as String, viewHolder)
+                }
+            }
             Message.TYPE_TEXT_SENT -> viewHolder.setTextMessage((message.message as String?)!!)
             Message.TYPE_TEXT_RECEIVED -> viewHolder.setTextMessage((message.message as String?)!!)
             Message.TYPE_LOCATION_SEND, Message.TYPE_LOCATION_RECEIVED -> {
                 viewHolder.itemView.setOnClickListener {
-                    val location = message.message as MessageResponse.Location
-                    openGoogleMap(context, location.latitude, location.longitude!!)
+                    try {
+                        val location = message.message as MessageResponse.Location
+                        openGoogleMap(context, location.latitude, location.longitude!!)
+                    } catch (e: Exception) {
+
+                    }
                 }
             }
         }
@@ -74,7 +94,7 @@ class MessageAdapter(private val context: Context, private val mMessages: List<M
         return mMessages[position].type
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
         private var mMessageView: TextView? = null
         private var mImageView: RoundedImageView? = null
         private var mLocationView: ImageView? = null
@@ -105,21 +125,21 @@ class MessageAdapter(private val context: Context, private val mMessages: List<M
             Picasso
                     .with(context)
                     .load(imgURL).rotate(-90f)
-                    .resize(100,100)
+                    .resize(100, 100)
                     .onlyScaleDown()
                     .into(mImageView!!)
         }
 
-        fun setImage(imgURL: String)  = runBlocking {
+        fun setImage(imgURL: String) = runBlocking {
             try {
-                launch(Dispatchers.Main){
-                    val rotatedImage = async(Dispatchers.IO){
+                launch(Dispatchers.Main) {
+                    val rotatedImage = async(Dispatchers.IO) {
                         rotateImage(imgURL)
                     }
                     val getRotatedImage = rotatedImage.await()
-                    withContext(Dispatchers.Main){
+                    withContext(Dispatchers.Main) {
                         Picasso.with(context).load(getImageUri(context, getRotatedImage))
-                                .resize(100,100).onlyScaleDown().into(mImageView!!)
+                                .resize(100, 100).onlyScaleDown().into(mImageView!!)
                     }
                 }
 
@@ -129,7 +149,7 @@ class MessageAdapter(private val context: Context, private val mMessages: List<M
         }
 
 
-        fun rotateImage(imgURL: String) :Bitmap{
+        fun rotateImage(imgURL: String): Bitmap {
             val url = URL(imgURL)
             val image = BitmapFactory.decodeStream(url.openConnection().getInputStream())
             val width = image.width;
@@ -148,5 +168,6 @@ class MessageAdapter(private val context: Context, private val mMessages: List<M
         }
 
     }
+
 
 }

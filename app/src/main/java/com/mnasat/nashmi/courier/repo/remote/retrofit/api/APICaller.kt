@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
 import android.annotation.SuppressLint
-import android.arch.lifecycle.MutableLiveData
+import androidx.lifecycle.MutableLiveData
 import android.content.Context
 import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave

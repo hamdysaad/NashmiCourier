@@ -2,11 +2,11 @@ package com.mnasat.nashmi.courier.ui.dialogs
 
 import android.app.Activity
 import android.app.Dialog
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -40,7 +40,7 @@ class ChangeLanguageDialog : View.OnClickListener {
     var rbArabic: RadioButton? = null
 
 
-    fun showDialog(activity: Activity, fragment: Fragment) {
+    fun showDialog(activity: Activity, fragment: androidx.fragment.app.Fragment) {
         dialog = Dialog(activity)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(false);
@@ -65,7 +65,7 @@ class ChangeLanguageDialog : View.OnClickListener {
             model = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
         }
 
-        model?.changeLanguageStatus?.observe(fragment, android.arch.lifecycle.Observer {
+        model?.changeLanguageStatus?.observe(fragment, androidx.lifecycle.Observer {
             if (it == "Success") {
                 changeAppLang(activity)
                 FCMManager.subscribeMainTopic()

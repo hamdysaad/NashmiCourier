@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.ui.dialogs.cancel_order
 
-import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.my_orders.MyOrdersResponse

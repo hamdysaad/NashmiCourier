@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.home
 
 import android.content.Context
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,7 +12,7 @@ import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.Store
 
-class StoresListAdapter(stores: List<Store>, context: Context) : RecyclerView.Adapter<StoresListAdapter.ViewHolder>() {
+class StoresListAdapter(stores: List<Store>, context: Context) : androidx.recyclerview.widget.RecyclerView.Adapter<StoresListAdapter.ViewHolder>() {
 
     private val stores = stores
     private val context = context
@@ -45,7 +45,7 @@ class StoresListAdapter(stores: List<Store>, context: Context) : RecyclerView.Ad
         return stores.size
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
 
         var ivStoreLogo: ImageView = itemView.findViewById(R.id.iv_store_logo)
         var ivStoreImage: ImageView = itemView.findViewById(R.id.iv_store_image)

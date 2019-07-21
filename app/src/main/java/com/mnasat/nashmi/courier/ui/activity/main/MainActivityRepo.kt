@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
-import android.arch.lifecycle.MutableLiveData
+import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager

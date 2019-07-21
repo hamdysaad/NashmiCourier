@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.socket.MessageResponse
 
 import java.util.*
@@ -10,7 +10,7 @@ import java.util.*
 * Purpose to display message in recyclerView
 *
 * */
-class MessageHandler(val adapter: MessageAdapter, val recyclerView: RecyclerView) {
+class MessageHandler(val adapter: MessageAdapter, val recyclerView: androidx.recyclerview.widget.RecyclerView) {
     val msgResponse: MessageResponse? = null
     val mMessages = ArrayList<Message>()
 

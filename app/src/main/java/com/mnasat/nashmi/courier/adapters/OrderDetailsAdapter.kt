@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,7 +20,7 @@ import java.util.ArrayList
  * Created by shehab on 1/29/2018.
  */
 
-class OrderDetailsAdapter(var items : ArrayList<Item>, var mContext: Context, internal var mListener: OnItemClickListener) : RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
+class OrderDetailsAdapter(var items : ArrayList<Item>, var mContext: Context, internal var mListener: OnItemClickListener) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -45,7 +45,7 @@ class OrderDetailsAdapter(var items : ArrayList<Item>, var mContext: Context, in
         return items.size
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
         val tvQuantity: TextView = itemView.tvQuantity
         val tvDetails: TextView = itemView.tvDetails
         val ivOrderImage: CircleImageView = itemView.ivOrderImage

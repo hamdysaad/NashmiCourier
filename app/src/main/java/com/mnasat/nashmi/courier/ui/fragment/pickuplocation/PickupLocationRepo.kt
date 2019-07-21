@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 
-import android.arch.lifecycle.LiveData
-import android.arch.lifecycle.MutableLiveData
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.direction.Step

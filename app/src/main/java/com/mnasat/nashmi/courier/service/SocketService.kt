@@ -1,17 +1,17 @@
 package com.mnasat.nashmi.courier.service
 
 import android.app.*
-import android.arch.lifecycle.MutableLiveData
+import androidx.lifecycle.MutableLiveData
 import android.content.Intent
 import android.util.Log
 import android.os.*
-import android.support.v4.app.NotificationManagerCompat
+import androidx.core.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import android.content.ComponentName
 import android.content.ServiceConnection
-import android.support.v4.content.LocalBroadcastManager
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.ResponseListener
@@ -226,7 +226,7 @@ class SocketService : Service(), HubConnectionListener {
     private fun onOrderReceived(orderDetails : String) {
         val mainActivityIntent = Intent(ORDER_DETAILS)
         mainActivityIntent.putExtra(NOTIFICATION_DATA, orderDetails)
-        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
 

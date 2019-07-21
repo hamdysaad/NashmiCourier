@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -18,7 +18,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="@id/cardview_driver_image_rate" />
 
-    <android.support.v7.widget.CardView
+    <androidx.cardview.widget.CardView
         android:id="@+id/cardview_driver_image_rate"
         android:layout_width="100dp"
         android:layout_height="100dp"
@@ -36,7 +36,7 @@
             android:layout_height="match_parent"
             android:contentDescription="@null"
             android:src="@drawable/starbucks_logo" />
-    </android.support.v7.widget.CardView>
+    </androidx.cardview.widget.CardView>
 
     <TextView
         android:id="@+id/tv_driver_name_rate"
@@ -154,4 +154,4 @@
         app:layout_constraintBottom_toTopOf="@+id/et_notes_rate"
         app:layout_constraintEnd_toStartOf="@+id/tv_tell_us_notes_rate"
         app:layout_constraintStart_toStartOf="@+id/et_notes_rate" />
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

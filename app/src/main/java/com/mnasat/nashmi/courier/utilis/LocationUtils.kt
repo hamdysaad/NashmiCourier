@@ -2,11 +2,11 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.arch.lifecycle.MutableLiveData
+import androidx.lifecycle.MutableLiveData
 import android.content.IntentSender
 import android.content.pm.PackageManager
 import android.location.Location
-import android.support.v4.app.ActivityCompat
+import androidx.core.app.ActivityCompat
 import android.widget.Toast
 import com.google.android.gms.common.api.ResolvableApiException
 import com.google.android.gms.location.*

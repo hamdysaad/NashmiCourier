@@ -6,7 +6,7 @@ import android.content.Intent
 import android.location.Address
 import android.location.Geocoder
 import android.os.Bundle
-import android.support.v4.os.ResultReceiver
+import androidx.core.os.ResultReceiver
 import com.mnasat.nashmi.courier.utilis.*
 import java.util.*
 

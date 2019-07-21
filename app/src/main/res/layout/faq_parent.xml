@@ -13,7 +13,7 @@
     android:background="@drawable/fag_parent_bg"
     android:orientation="vertical">
 
-    <android.support.v7.widget.CardView
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardCornerRadius="7dp"
@@ -53,5 +53,5 @@
                 android:padding="10dp"
                 android:src="@drawable/ic_arrow_down" />
         </RelativeLayout>
-    </android.support.v7.widget.CardView>
+    </androidx.cardview.widget.CardView>
 </LinearLayout>

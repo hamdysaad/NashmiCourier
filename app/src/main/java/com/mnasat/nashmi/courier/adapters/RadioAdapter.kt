@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,7 +10,7 @@ import android.widget.TextView
 
 import com.mnasat.nashmi.courier.R
 
-abstract class RadioAdapter<Any>(private val mContext: Context, var mItems: List<Any>, internal var mListener: OnRadiobuttonItemClick) : RecyclerView.Adapter<RadioAdapter<Any>.ViewHolder>() {
+abstract class RadioAdapter<Any>(private val mContext: Context, var mItems: List<Any>, internal var mListener: OnRadiobuttonItemClick) : androidx.recyclerview.widget.RecyclerView.Adapter<RadioAdapter<Any>.ViewHolder>() {
     var mSelectedItem = -1
 
     interface OnRadiobuttonItemClick {
@@ -31,7 +31,7 @@ abstract class RadioAdapter<Any>(private val mContext: Context, var mItems: List
         return ViewHolder(view)
     }
 
-    inner class ViewHolder(inflate: View) : RecyclerView.ViewHolder(inflate) {
+    inner class ViewHolder(inflate: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(inflate) {
 
         var mRadio: RadioButton = inflate.findViewById(R.id.radio)
         var mText: TextView = inflate.findViewById(R.id.txtReason)

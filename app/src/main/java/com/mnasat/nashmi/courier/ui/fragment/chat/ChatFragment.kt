@@ -2,17 +2,17 @@ package com.mnasat.nashmi.courier.ui.fragment.chat
 
 
 import android.app.Activity
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.os.Bundle
-import android.support.design.widget.BottomSheetDialog
-import android.support.v4.app.Fragment
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.KeyEvent
 import android.view.LayoutInflater
@@ -43,10 +43,15 @@ import java.io.File
 import kotlin.collections.ArrayList
 
 
-class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener {
+class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener, MessageAdapter.ChatImageClickListener {
+
+    override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
+        mListener?.onChatFragmentInteract(PHOTO_VIEW,imgPath)
+    }
 
     interface OnChatFragmentInteract {
         fun onChatFragmentInteract(type: Int)
+        fun onChatFragmentInteract(type: Int,imgPath: String)
     }
 
     override fun onChatActionsInteraction(type: Int) {
@@ -65,7 +70,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
             SHARE_LOCATION -> {
                 val locationUtils = LocationUtils()
                 locationUtils.getCurrentLatLng(activity!!)
-                locationUtils.currentLatLng.observe(this, android.arch.lifecycle.Observer {
+                locationUtils.currentLatLng.observe(this, androidx.lifecycle.Observer {
                     val messageRequest = MessageRequest()
                     messageRequest.orderId = user.order.id
                     messageRequest.type = MessageResponse.LOCATION
@@ -103,7 +108,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
     }
 
 
-    private var mAdapter: RecyclerView.Adapter<*>? = null
+    private var mAdapter: androidx.recyclerview.widget.RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
     private lateinit var model: ChatViewModel
     private lateinit var user: Response
@@ -141,9 +146,9 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        mAdapter = MessageAdapter(this.context!!, mMessages)
+        mAdapter = MessageAdapter(this,this.context!!, mMessages)
         recyclerChat.adapter = mAdapter
-        recyclerChat.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.VERTICAL, false)
+        recyclerChat.layoutManager = LinearLayoutManager(activity, RecyclerView.VERTICAL, false)
         if (userData != null) {
             tv_order_id_header_chat.text = FastSave.getInstance().getString(ORDER_NUMBER,"")
             tvOwnerName.text = userData!!.fullName
@@ -159,7 +164,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         model.getChat()
 
         reListenOnReceiveMessage()
-        model.receivedMessage.observe(this, android.arch.lifecycle.Observer { receivedMessage ->
+        model.receivedMessage.observe(this, androidx.lifecycle.Observer { receivedMessage ->
             Log.d(TAG, "" + receivedMessage)
             mMessages.add(receivedMessage!!)
             mAdapter!!.notifyItemInserted(mMessages.size - 1)
@@ -169,7 +174,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         })
 
 
-        model.getAllMesseges.observe(this, android.arch.lifecycle.Observer { messages ->
+        model.getAllMesseges.observe(this, androidx.lifecycle.Observer { messages ->
             for (message in messages!!) {
                 mMessages.add(message)
                 mAdapter!!.notifyItemInserted(mMessages.size - 1)
@@ -177,7 +182,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
             }
         })
 
-        model.getChatErrorMessage.observe(this, android.arch.lifecycle.Observer {
+        model.getChatErrorMessage.observe(this, androidx.lifecycle.Observer {
             doToast(context!!, it!!)
         })
 
@@ -328,7 +333,7 @@ class ChatFragment : Fragment(), ChatActionsDialog.ChatActionsListener, View.OnC
         //listen on internet connectivity
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         activity!!.registerReceiver(connectivityReceiver, filter)
-        connectivityReceiver.isConnect.observe(this, android.arch.lifecycle.Observer {
+        connectivityReceiver.isConnect.observe(this, androidx.lifecycle.Observer {
             if (!it!!) {
                 model.listenReceiveMessage()
             }
