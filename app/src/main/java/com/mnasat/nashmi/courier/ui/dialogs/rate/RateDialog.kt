@@ -25,6 +25,7 @@ class RateDialog {
         fun onSendRate(rateInfo: RateInfo)
     }
 
+
     var dialog: Dialog? = null
     lateinit var rateInfo: RateInfo
     private lateinit var btnSend: Button
@@ -34,6 +35,19 @@ class RateDialog {
     private var ivImage: ImageView? = null
     private var tvName: TextView? = null
     private var tvError: TextView? = null
+
+
+    private var rateDialog: RateDialog? = null
+
+    // use singleton design pattern to create single instance of RetrofitClient for the app
+
+    val instance: RateDialog?
+        get() {
+            if (rateDialog == null) {
+                rateDialog = RateDialog()
+            }
+            return rateDialog
+        }
 
     fun showDialog(context: Activity, listener: RateDialogListener) {
         dialog = Dialog(context)

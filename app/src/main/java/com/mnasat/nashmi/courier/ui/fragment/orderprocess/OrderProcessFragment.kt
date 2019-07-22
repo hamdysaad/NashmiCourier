@@ -304,8 +304,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     cancelOrderContainer.visibility = View.GONE
                 }
                 if (it == 4) {
-                    val rateDialog = RateDialog()
-                    rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
+                    val rateDialog = RateDialog().instance
+                    rateDialog?.showDialog(activity!!, object : RateDialog.RateDialogListener {
                         override fun onSendRate(rateInfo: RateInfo) {
 //                            rateDialog.dismissRateDialog()
                             callRateUser(rateInfo)

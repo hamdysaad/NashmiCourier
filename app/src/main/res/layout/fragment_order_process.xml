@@ -323,7 +323,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageButton
+        <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/btn_cancel_order_order_process"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -363,6 +363,8 @@
         android:src="@drawable/map_box"
         android:textColor="@color/yellow_orange"
         android:textSize="20sp"
+        app:civ_border_width="3dp"
+        app:civ_border_color="@color/yellow_orange"
         app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
         app:layout_constraintStart_toStartOf="@+id/constraintLayout9"
         tools:text="@string/mapbox_" />
@@ -379,6 +381,8 @@
         android:background="@android:color/transparent"
         android:textColor="@color/yellow_orange"
         tools:textSize="20sp"
+        app:civ_border_color="@color/yellow_orange"
+        app:civ_border_width="3dp"
         app:layout_constraintBottom_toTopOf="@+id/tvMapbox"
         app:layout_constraintStart_toStartOf="@+id/tvMapbox" />
 

@@ -36,7 +36,6 @@ class MyOrdersViewModel : ViewModel() {
 
                 override fun onFailure(response: Response<*>) {
                     suggestStatusCode.postValue(response.code())
-                    myOrdersResponse = response.body() as MyOrdersResponse
                     if (response.code() != 401){
                         observeResponseMessage.postValue(myOrdersResponse!!.message)
                     }

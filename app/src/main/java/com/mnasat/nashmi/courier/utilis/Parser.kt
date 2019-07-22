@@ -7,95 +7,103 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import org.json.JSONObject
 import org.json.JSONArray
+import org.json.JSONException
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
 
 object Parser {
 
-   suspend fun getClientDataFromJson(jsonString: String): Response {
-       return suspendCoroutine {
+    suspend fun getClientDataFromJson(jsonString: String): Response {
+        return suspendCoroutine {
 
-           val jsonObject: JSONObject? = JSONObject(jsonString)
-           val response = Response()
-           val user = User()
-           val order = Order()
-           val items = ArrayList<Item>()
+            try {
+                val jsonObject: JSONObject? = JSONObject(jsonString)
+                val response = Response()
+                val user = User()
+                val order = Order()
+                val items = ArrayList<Item>()
 
-           val pickupLocationObj = PickupLocation()
-           val dropOffLocationObj = DropOffLocation()
-           var buyerInfo: JSONObject? = null
-           if (jsonObject != null && !jsonObject.isNull("buyerInfo"))
-               buyerInfo = jsonObject.get("buyerInfo") as JSONObject
-           user.fullName = buyerInfo?.getString("fullName")
-           user.phoneNumber = buyerInfo?.getString("phoneNumber").toString()
-           user.profilePictureUrl = buyerInfo?.getString("profilePictureUrl")
-           user.rate = buyerInfo?.getDouble("rate")
-           response.user = user
-
-
-           val userItems = jsonObject?.getJSONArray("items") as JSONArray
-           for (i in 0 until userItems!!.length()) {
-               val item = userItems.getJSONObject(i)
-               val orderId = item.getString("orderId")
-               val name = item.getString("name")
-               val quantity = item.getString("quantity")
-               val imageUrl = item.getString("imageUrl")
-               val note = item.getString("note")
-               val userItem = Item()
-               userItem.orderId = orderId
-               userItem.name = name
-               userItem.quantity = quantity.toInt()
-               userItem.imageUrl = imageUrl
-               userItem.note = note
-               items.add(userItem)
-           }
-           response.items = items
+                val pickupLocationObj = PickupLocation()
+                val dropOffLocationObj = DropOffLocation()
+                var buyerInfo: JSONObject? = null
+                if (jsonObject != null && !jsonObject.isNull("buyerInfo"))
+                    buyerInfo = jsonObject.get("buyerInfo") as JSONObject
+                user.fullName = buyerInfo?.getString("fullName")
+                user.phoneNumber = buyerInfo?.getString("phoneNumber").toString()
+                user.profilePictureUrl = buyerInfo?.getString("profilePictureUrl")
+                user.rate = buyerInfo?.getDouble("rate")
+                response.user = user
 
 
-           var pickupLocation: JSONObject? = null
-           if (jsonObject?.get("pickupLocation") != null)
-               pickupLocation = jsonObject.get("pickupLocation") as JSONObject
-           val pickUpLong = pickupLocation?.get("longitude")
-           val pickUpLat = pickupLocation?.get("latitude")
+                val userItems = jsonObject?.getJSONArray("items") as JSONArray
+                for (i in 0 until userItems!!.length()) {
+                    val item = userItems.getJSONObject(i)
+                    val orderId = item.getString("orderId")
+                    val name = item.getString("name")
+                    val quantity = item.getString("quantity")
+                    val imageUrl = item.getString("imageUrl")
+                    val note = item.getString("note")
+                    val userItem = Item()
+                    userItem.orderId = orderId
+                    userItem.name = name
+                    userItem.quantity = quantity.toInt()
+                    userItem.imageUrl = imageUrl
+                    userItem.note = note
+                    items.add(userItem)
+                }
+                response.items = items
 
-           pickupLocationObj.latitude = pickUpLat?.toString()?.toDouble()
-           pickupLocationObj.longitude = pickUpLong?.toString()?.toDouble()
 
-           val dropOffLocation = jsonObject?.get("dropOffLocation") as JSONObject
-           val dropOffLat = dropOffLocation?.get("latitude")
-           val dropOffLong = dropOffLocation?.get("longitude")
-           dropOffLocationObj.latitude = dropOffLat?.toString()?.toDouble()
-           dropOffLocationObj.longitude = dropOffLong?.toString()?.toDouble()
+                var pickupLocation: JSONObject? = null
+                if (jsonObject?.get("pickupLocation") != null)
+                    pickupLocation = jsonObject.get("pickupLocation") as JSONObject
+                val pickUpLong = pickupLocation?.get("longitude")
+                val pickUpLat = pickupLocation?.get("latitude")
 
-           /*val pickupGeoLocation = jsonObject?.get("pickupGeoLocation")
-        val dropOffGeoLocation = jsonObject?.get("dropOffGeoLocation")*/
+                pickupLocationObj.latitude = pickUpLat?.toString()?.toDouble()
+                pickupLocationObj.longitude = pickUpLong?.toString()?.toDouble()
 
-           val pickupGeoLocation = jsonObject?.get("pickupLocationDetails")
-           val dropOffGeoLocation = jsonObject?.get("dropOffLocationDetails")
+                val dropOffLocation = jsonObject?.get("dropOffLocation") as JSONObject
+                val dropOffLat = dropOffLocation?.get("latitude")
+                val dropOffLong = dropOffLocation?.get("longitude")
+                dropOffLocationObj.latitude = dropOffLat?.toString()?.toDouble()
+                dropOffLocationObj.longitude = dropOffLong?.toString()?.toDouble()
 
-           val orderId = jsonObject?.get("id").toString()
+                /*val pickupGeoLocation = jsonObject?.get("pickupGeoLocation")
+         val dropOffGeoLocation = jsonObject?.get("dropOffGeoLocation")*/
 
-           order.pickupLocation = pickupLocationObj
-           order.dropOffLocation = dropOffLocationObj
-           order.id = orderId
+                val pickupGeoLocation = jsonObject?.get("pickupLocationDetails")
+                val dropOffGeoLocation = jsonObject?.get("dropOffLocationDetails")
 
-           order.pickupGeoLocation = pickupGeoLocation.toString()
-           order.dropOffGeoLocation = dropOffGeoLocation.toString()
-           response.order = order
+                val orderId = jsonObject?.get("id").toString()
 
-           val price = jsonObject.getDouble("price")
-           response.price = price
-           val distance = jsonObject.getDouble("distance")
-           response.distance = distance
+                order.pickupLocation = pickupLocationObj
+                order.dropOffLocation = dropOffLocationObj
+                order.id = orderId
 
-           val orderNumber = jsonObject?.get("orderNumber").toString()
-           response.orderNumber = orderNumber
-           FastSave.getInstance().saveString(ORDER_NUMBER,orderNumber)
-           it.resume(response)
+                order.pickupGeoLocation = pickupGeoLocation.toString()
+                order.dropOffGeoLocation = dropOffGeoLocation.toString()
+                response.order = order
+
+                if (!jsonObject.getDouble("deliveryFee").isNaN()) {
+                    val price = jsonObject.getDouble("deliveryFee")
+                    response.price = price
+                }
+                if (!jsonObject.getDouble("distance").isNaN()) {
+                    val distance = jsonObject.getDouble("distance")
+                    response.distance = distance
+                }
+                val orderNumber = jsonObject?.get("orderNumber").toString()
+                response.orderNumber = orderNumber
+                FastSave.getInstance().saveString(ORDER_NUMBER, orderNumber)
+                it.resume(response)
+            }catch (e: JSONException){
+
+            }
 //           return response
-       }
-   }
+        }
+    }
 
     fun getCourierFromJson(jsonObject: JsonObject): Courier {
         val courier = Courier()

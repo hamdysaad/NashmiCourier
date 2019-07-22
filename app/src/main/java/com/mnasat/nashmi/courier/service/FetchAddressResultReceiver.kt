@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.service
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.os.Handler
-import androidx.core.os.ResultReceiver
+import android.support.v4.os.ResultReceiver
 
 @SuppressLint("RestrictedApi")
 class FetchAddressResultReceiver(handler: Handler) : ResultReceiver(handler) {

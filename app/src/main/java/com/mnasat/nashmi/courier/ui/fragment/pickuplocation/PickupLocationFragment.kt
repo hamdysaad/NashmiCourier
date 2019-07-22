@@ -62,7 +62,6 @@ import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
 
-
 open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
@@ -72,7 +71,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     interface OnPickupLocationFragmentInteract {
         fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location)
-        fun onPickupLocationFragmentInteract(orderDetails: Response,lastLocation: Location)
+        fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location)
         fun onOrderAccepted(orderDetails: Response)
     }
 
@@ -247,11 +246,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             val lastKnownLocation = Location("")
                             lastKnownLocation.latitude = lastKnownLatLng!!.latitude
                             lastKnownLocation.longitude = lastKnownLatLng!!.longitude
-                            mListener?.onPickupLocationFragmentInteract(it.response,lastKnownLocation)
+                            mListener?.onPickupLocationFragmentInteract(it.response, lastKnownLocation)
                         }
-                       /* val args = Bundle()
-                        args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                        Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
+                        /* val args = Bundle()
+                         args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
+                         Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
                     }
                 }
             }
@@ -302,6 +301,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onResume() {
         super.onResume()
+        detectLocation(false)
         (activity as MainActivity).showOrHideToolbarButtonsButton(true)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
@@ -382,7 +382,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 driverOnOrOffContainer?.visibility = View.GONE
                 btn_detect_location?.visibility = View.GONE
 //            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
-                if(isOrderFromSocket) {
+                if (isOrderFromSocket) {
                     try {
                         launch(Dispatchers.IO) {
                             response = Parser.getClientDataFromJson(clientData!!)
@@ -391,7 +391,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     } catch (e: ClassCastException) {
                         e.printStackTrace()
                     }
-                }else{
+                } else {
                     observeOrderDetails.postValue(response)
                 }
             } catch (e: KotlinNullPointerException) {
@@ -482,6 +482,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 mListener?.onOrderAccepted(response)
                 map?.clear()
                 clientData = null
+                pickupItemLocation = null
+                dropOffItemLocation = null
                 response = Response()
             }
             btnReject -> {
@@ -504,15 +506,16 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (isOrderFromSocket) {
             tvTotalCost.text = "" + response?.price
             if (response?.distance != null) {
-                val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
-                tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                    val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
+                    tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
             }
 
-        }else{
+        } else {
             tvTotalCost.text = "" + response?.order.price
             if (response?.order?.distance != null) {
-                val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
-                tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                    val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
+                    tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+
             }
 
         }
@@ -534,24 +537,26 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
         Handler().postDelayed({
-            val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
-                    lastLocation?.latitude,
-                    lastLocation?.longitude,
-                    response.order?.pickupLocation?.latitude,
-                    response.order?.pickupLocation?.longitude
-            ), 1)
+
+                val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
+                        lastLocation?.latitude,
+                        lastLocation?.longitude,
+                        response.order?.pickupLocation?.latitude,
+                        response.order?.pickupLocation?.longitude
+                ), 1)
 
 
-            tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
+                tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
 
-            val calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
-                    response.order?.pickupLocation?.latitude,
-                    response.order?.pickupLocation?.longitude,
-                    response.order?.dropOffLocation?.latitude,
-                    response.order?.dropOffLocation?.longitude)
-                    , 1)
+                val calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
+                        response.order?.pickupLocation?.latitude,
+                        response.order?.pickupLocation?.longitude,
+                        response.order?.dropOffLocation?.latitude,
+                        response.order?.dropOffLocation?.longitude)
+                        , 1)
 
-            tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
+                tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
+
 
         }, 1000)
 
@@ -764,13 +769,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         if (direction.isOK) {
                             // Do something
 
-
+                            addIconToMap(dropOffLocation, R.drawable.ic_home_pin)
                             Log.d("PickupLocation fragment", "Direction success")
                             val leg: Leg = direction.routeList[0].legList[0]
                             val directionPositionList: ArrayList<LatLng> = leg.directionPoint
                             val polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
                             map.addPolyline(polylineOptions)
-                            addIconToMap(pickupLocation,R.drawable.ic_home_pin)
+
 
                         } else {
                             // Do something
@@ -785,7 +790,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 })
     }
 
-    fun addIconToMap(latLng: LatLng,icon: Int){
+    fun addIconToMap(latLng: LatLng, icon: Int) {
         val markerOptions = MarkerOptions().position(latLng)
         markerOptions.title("Destination")
         markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
