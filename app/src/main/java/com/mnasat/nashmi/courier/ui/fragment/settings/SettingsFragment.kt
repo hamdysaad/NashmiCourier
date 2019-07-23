@@ -128,12 +128,15 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
 
         RxView.clicks(logoutContainer).subscribe {
             if (NetworkingUtils.isNetworkConnected) {
-                val logoutDialog = LogoutDialog()
-                logoutDialog.showDialog(activity!!, object : LogoutDialog.LogoutDialogListener {
-                    override fun onLogout() {
-                        model.logout()
-                    }
-                })
+                if (FastSave.getInstance().getString(ORDER_ID,"")== null || FastSave.getInstance().getString(ORDER_ID,"").isEmpty()) {
+                    val logoutDialog = LogoutDialog()
+                    logoutDialog.showDialog(activity!!, object : LogoutDialog.LogoutDialogListener {
+                        override fun onLogout() {
+                            model.logout()
+                        }
+                    })
+                }else
+                    Toast.makeText(activity,getString(R.string.you_must_complete_order),Toast.LENGTH_SHORT).show()
             } else
                 Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
         }

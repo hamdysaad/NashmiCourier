@@ -203,7 +203,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 Log.d("PickupLocationFragment", it)
         })
 
-        model.isOnline.observe(this, Observer {
+        model.isOnline.observe(viewLifecycleOwner, Observer {
             if (it != null && it == true) {
                 toggleSwitch.isOn = true
                 isOnline = true
