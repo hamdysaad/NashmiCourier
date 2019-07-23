@@ -229,7 +229,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         })
 
 
-        mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
+        mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
             if (it != null && it.response != null) {
                 //should be centralized in MainActivity
 
@@ -238,7 +238,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 clientData = response.toString()
                 when {
                     it.response.order.orderStatus == 2 -> {
-                        acceptOrRejectUi()
+                        Handler().postDelayed({
+                            acceptOrRejectUi()
+                        },2000)
                     }
                     it.response.order.orderStatus in 3..5 -> {
 
@@ -251,46 +253,44 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             lastKnownLocation.longitude = lastKnownLatLng!!.longitude
                             mListener?.onPickupLocationFragmentInteract(it.response, lastKnownLocation)
                         }
-                        /* val args = Bundle()
-                         args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                         Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)*/
+
                     }
                 }
             }
         })
 
-        model.driverStatusResponseLiveData.observe(this, Observer {
+        model.driverStatusResponseLiveData.observe(viewLifecycleOwner, Observer {
             val lat = it?.response?.latitude
             val lng = it?.response?.longitude
             if (lat != null && lng != null)
                 lastKnownLatLng = LatLng(lat.toDouble(), lng.toDouble())
         })
 
-        model.driverMessage.observe(this, Observer {
+        model.driverMessage.observe(viewLifecycleOwner, Observer {
         })
 
         if (isAdded) {
-            model.declineOrderResponse.observe(this, Observer {
+            model.declineOrderResponse.observe(viewLifecycleOwner, Observer {
                 if (it != null) {
                     observeOrderDetails.removeObservers(viewLifecycleOwner)
                     dismissView()
                 }
             })
 
-            model.socketErrorType.observe(this, Observer {
+            model.socketErrorType.observe(viewLifecycleOwner, Observer {
                 if (it != null && it == DISALLOWED_OPERATION) {
                     dismissView()
                 }
             })
         }
 
-        model.isOrderDismissed.observe(this, Observer {
+        model.isOrderDismissed.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 dismissView()
             }
         })
 
-        observeOrderDetails.observe(this, Observer {
+        observeOrderDetails.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 setUIData()
                 if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
@@ -308,7 +308,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         (activity as MainActivity).showOrHideToolbarButtonsButton(true)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-//        (activity as MainActivity).showOrHideNotificationButton(true)
         activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
 
         (activity as MainActivity).passOrderDetails(this)
@@ -323,22 +322,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
             setUpMap()
         }
-        // counter = 0
 
         mReceiver!!.setReceiver(this)
-
-        /* if (FastSave.getInstance().getObject(REQUESTED_ORDER_DETAILS, GetDriverOrderStatesResponse::class.java) != null) {
-             mainActivityViewModel.getDriverState()
-             mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
-                 if (it != null) {
-                       //added recently
-                     //should be centralized in MainActivity
-                       val args = Bundle()
-                       args.putSerializable(DRIVER_STATE_OBEJCT, it.response)
-                       Navigation.findNavController(rootView).navigate(R.id.orderProcessFragment, args)
-                 }
-             })
-         }*/
     }
 
 
@@ -384,7 +369,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 showViewWithSlideUp(driver_new_order_footer)
                 driverOnOrOffContainer?.visibility = View.GONE
                 btn_detect_location?.visibility = View.GONE
-//            (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
                 if (isOrderFromSocket) {
                     try {
                         launch(Dispatchers.IO) {
@@ -400,10 +384,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
-
-        } /*else {
-            (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
-        }*/
+        }
     }
 
     private fun enableToggleSwitch() {
@@ -666,13 +647,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     private fun dismissView() {
-//        (activity as MainActivity).enableOrDisableToolbarMenuButton(true)
-        disableBackButton(rootView, false, activity!!)
+        Handler().postDelayed({
+            disableBackButton(rootView, false, activity!!)
+            detectLocation(true)
+        },500)
         driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
         animateAcceptAndRejectToGone()
         map!!.clear()
-        detectLocation(true)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
