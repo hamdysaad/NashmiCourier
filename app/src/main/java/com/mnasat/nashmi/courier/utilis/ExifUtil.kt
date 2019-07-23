@@ -1,3 +1,4 @@
+
 package com.mnasat.nashmi.courier.utilis
 
 import android.graphics.Bitmap
@@ -5,6 +6,15 @@ import android.graphics.Matrix
 import android.os.Build
 import java.io.IOException
 import java.lang.reflect.InvocationTargetException
+import android.graphics.BitmapFactory
+import android.provider.MediaStore
+import android.provider.DocumentsContract
+import android.annotation.SuppressLint
+import android.content.Context
+import android.net.Uri
+
+/*
+
 
 fun rotateBitmap(src: String, bitmap: Bitmap): Bitmap {
     try {
@@ -56,11 +66,13 @@ private fun getExifOrientation(src: String): Int {
     var orientation = 1
 
     try {
-        /**
+        */
+/**
          * if your are targeting only api level >= 5
          * ExifInterface exif = new ExifInterface(src);
          * orientation = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
-         */
+         *//*
+
         if (Build.VERSION.SDK_INT >= 21) {
             val exifClass = Class.forName("android.media.ExifInterface")
             val exifConstructor = exifClass.getConstructor(*arrayOf<Class<*>>(String::class.java))
@@ -89,4 +101,67 @@ private fun getExifOrientation(src: String): Int {
     }
 
     return orientation
+}
+
+
+fun decodeFile(filePath: String) :Bitmap {
+
+    // Decode image size
+    val o = BitmapFactory.Options()
+    o.inJustDecodeBounds = true
+    BitmapFactory.decodeFile(filePath, o)
+
+    // The new size we want to scale to
+    val REQUIRED_SIZE = 1024
+
+    // Find the correct scale value. It should be the power of 2.
+    var width_tmp = o.outWidth
+    var height_tmp = o.outHeight
+    var scale = 1
+    while (true) {
+        if (width_tmp < REQUIRED_SIZE && height_tmp < REQUIRED_SIZE)
+            break
+        width_tmp /= 2
+        height_tmp /= 2
+        scale *= 2
+    }
+
+    // Decode with inSampleSize
+    val o2 = BitmapFactory.Options()
+    o2.inSampleSize = scale
+    val b1 = BitmapFactory.decodeFile(filePath, o2)
+    val b = rotateBitmap(filePath, b1)
+
+    return b
+    // image.setImageBitmap(bitmap);
+}
+
+
+
+*/
+
+
+@SuppressLint("NewApi")
+//API 19 and above
+fun getRealPathFromURI(context: Context, uri: Uri): String {
+    var filePath = ""
+    val wholeID = DocumentsContract.getDocumentId(uri)
+
+    // Split at colon, use second item in the array
+    val id = wholeID.split(":".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()[1]
+
+    val column = arrayOf(MediaStore.Images.Media.DATA)
+
+    // where id is equal to
+    val sel = MediaStore.Images.Media._ID + "=?"
+    val cursor = context.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+            column, sel, arrayOf(id), null)
+
+    val columnIndex = cursor.getColumnIndex(column[0])
+
+    if (cursor.moveToFirst()) {
+        filePath = cursor.getString(columnIndex)
+    }
+    cursor.close()
+    return filePath
 }

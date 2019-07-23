@@ -129,8 +129,6 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             else
                 showErrorToast(this@CompleteProfileActivity,getString(R.string.please_select_region))
         }
-
-
     }
 
 
@@ -142,22 +140,17 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     override fun onActivityResult(requestCode: Int, resultCode: Int,
                                   data: Intent?) {
         if (resultCode == Activity.RESULT_OK) {
-
             if (requestCode == RC_OPEN_GALLERY) {
-
                 val mimeType = getMimeType(baseContext, data)
-
                 if (mimeType!!.contains("image")) {
-                    bitmap = getSelectedImageFromGallery(this, data)
+                    bitmap = getImageFromGallery(this, data)
                     if (bitmap != null) {
                         base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
                     }
 
                     when (type) {
                         1 -> {
-                            val uri = data?.data
                             userImageContainer.setBackgroundResource(android.R.color.transparent)
-//                            Picasso.with(this).load(uri?.path).into(iv_profile_picture)
                             iv_profile_picture.setImageBitmap(bitmap)
                             user.profilePicture = base64Image
 

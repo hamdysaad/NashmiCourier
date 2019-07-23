@@ -92,6 +92,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                         cancelOrder.orderId = user.order.id
                         cancelOrder.cancellationReasonId = "" + reasonId
                         model.sendCancelReason(cancelOrder)
+                        FastSave.getInstance().deleteValue(ORDER_ID)
                         mListener?.onChatFragmentInteract(CANCEL_ORDER)
                     }
                 })

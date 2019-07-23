@@ -196,7 +196,7 @@ private fun rotateImageIfRequired(context: Context, img: Bitmap, selectedImage: 
     if (Build.VERSION.SDK_INT > 23)
         ei = androidx.exifinterface.media.ExifInterface(input!!)
     else
-        ei = androidx.exifinterface.media.ExifInterface(selectedImage.path!!)
+        ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(context,selectedImage))
 
     val orientation = ei.getAttributeInt(androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION, androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL)
 

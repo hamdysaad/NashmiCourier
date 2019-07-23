@@ -221,10 +221,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         launch(Dispatchers.Main) {
             disableBackButton(rootView, true, activity!!)
-           /* (activity as MainActivity).enableOrDisableToolbarMenuButton(false)
-            (activity as MainActivity).showOrHideToolbarButtonsButton(false)*/
         }
-//        clientData = arguments?.getString(LOCATION)
         if (arguments?.getSerializable(LOCATION) != null) {
             response = arguments?.getSerializable(LOCATION) as Response
             observeOrderDetails.postValue(response)
@@ -372,6 +369,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
+                finishOrder()
                 mListener?.onOrderProcessFragmentInteract()
             }
         })
@@ -463,6 +461,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                     cancelOrder.cancellationReasonId = "" + reasonId
                     model.sendCancelReason(cancelOrder)
+                    finishOrder()
                     mListener?.onOrderProcessFragmentInteract()
                 }
             })

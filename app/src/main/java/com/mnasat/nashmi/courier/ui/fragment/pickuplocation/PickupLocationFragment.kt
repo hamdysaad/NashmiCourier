@@ -482,6 +482,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             btnReject -> {
                 if (activity != null) {
                     if (NetworkingUtils.isNetworkConnected) {
+                        FastSave.getInstance().deleteValue(ORDER_ID)
                         isOrderAccepted = false
                         clientData = null
                         response = Response()
