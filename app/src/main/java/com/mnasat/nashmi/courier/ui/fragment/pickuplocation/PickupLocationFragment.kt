@@ -193,6 +193,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 })
             }
         }
+
+
         model.listenToDeclineOrder()
         model.listenToOrderDismiss()
 

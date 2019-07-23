@@ -37,7 +37,6 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     val declineOrderResponse = MutableLiveData<JsonObject>()
     val socketErrorType = MutableLiveData<Int>()
 
-
     init {
         pickupLocationRepo.getDriverStatus(object : ResponseListener {
             override fun onSuccess(response: Response<*>) {
