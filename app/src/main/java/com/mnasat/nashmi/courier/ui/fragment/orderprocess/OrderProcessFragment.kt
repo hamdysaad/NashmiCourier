@@ -52,6 +52,7 @@ import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RatingDetailsDto
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -206,7 +207,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var args: Bundle? = null
     lateinit var rootView: View
     lateinit var ivMask: FrameLayout
-
+    val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -607,7 +608,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         .override(100, 100)
                 Glide
                         .with(activity)
-                        .load(response.user.profilePictureUrl)
+                        .load(imageBaseUrl+response.user.profilePictureUrl)
                         .apply(options)
                         .into(iv_search_driver_loading)
             }

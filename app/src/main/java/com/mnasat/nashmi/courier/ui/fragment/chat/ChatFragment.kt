@@ -20,12 +20,15 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
@@ -36,6 +39,8 @@ import com.mnasat.nashmi.courier.ui.dialogs.order_details.OrderDetailsDialog
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_chat.*
+import kotlinx.android.synthetic.main.fragment_chat.iv_search_driver_loading
+import kotlinx.android.synthetic.main.fragment_order_process.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
@@ -121,6 +126,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     var sendImageListener: SendImageToIssueInvoice? = null
     private var mListener: OnChatFragmentInteract? = null
     private lateinit var connectivityReceiver: SocketConnectivityReceiver
+    val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -153,6 +159,18 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             tv_order_id_header_chat.text = FastSave.getInstance().getString(ORDER_NUMBER,"")
             tvOwnerName.text = userData!!.fullName
             tvRate.text = userData!!.rate?.toString()
+            if (userData!!.profilePictureUrl != null  && userData!!.profilePictureUrl.isNotEmpty()) {
+
+                val options = RequestOptions()
+                        .centerCrop()
+                        .override(100, 100)
+                Glide
+                        .with(activity)
+                        .load(imageBaseUrl+userData!!.profilePictureUrl)
+                        .apply(options)
+                        .into(iv_search_driver_loading)
+            }
+
         }
         msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
         btn_call_driver_chat_screen.setOnClickListener(this)

@@ -21,6 +21,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.model.regions.City
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
+import com.squareup.picasso.Picasso
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
@@ -154,7 +155,9 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
                     when (type) {
                         1 -> {
+                            val uri = data?.data
                             userImageContainer.setBackgroundResource(android.R.color.transparent)
+//                            Picasso.with(this).load(uri?.path).into(iv_profile_picture)
                             iv_profile_picture.setImageBitmap(bitmap)
                             user.profilePicture = base64Image
 

@@ -48,6 +48,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDrive
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.*
 import com.mnasat.nashmi.courier.ui.activity.LocationPermissionActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -78,12 +79,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onMainActivityInteract(orderDetails: String) {
         isOrderFromSocket = true
+        isOrderAccepted = false
         clientData = orderDetails
         acceptOrRejectUi()
         model.listenToDeclineOrder()
         model.listenToOrderDismiss()
     }
 
+    private var isOrderAccepted = false
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
@@ -105,11 +108,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     lateinit var model: PickupLocationViewModel
     lateinit var mainActivityViewModel: MainActivityViewModel
     var lastKnownLatLng: LatLng? = null
-    var customServiceIntent: Intent? = null
     var response = Response()
     var observeOrderDetails = MutableLiveData<Response>()
     var counter = 0
-    var footerHeight = 0.0f
     lateinit var rootView: View
     var clientData: String? = null
     var orderId: String? = null
@@ -118,7 +119,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var mListener: OnPickupLocationFragmentInteract? = null
     var isOrderFromSocket = false
     var isOnline = false
-
+    val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -475,19 +476,16 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 detectLocation(true)
             }
             btnAccept -> {
-
+                isOrderAccepted = true
                 acceptOrderModel.orderId = orderId
                 SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
                 model.subscribeSocketError()
                 mListener?.onOrderAccepted(response)
-                map?.clear()
-                clientData = null
-                pickupItemLocation = null
-                dropOffItemLocation = null
-                response = Response()
+                resetMapData()
             }
             btnReject -> {
                 if (activity != null) {
+                    isOrderAccepted = false
                     clientData = null
                     response = Response()
                     model.subscribeSocketError()
@@ -499,6 +497,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
     }
 
+    private fun resetMapData() {
+        map?.clear()
+        clientData = null
+        pickupItemLocation = null
+        dropOffItemLocation = null
+        response = Response()
+    }
+
     private fun setUIData() {
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
@@ -506,15 +512,15 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (isOrderFromSocket) {
             tvTotalCost.text = "" + response?.price
             if (response?.distance != null) {
-                    val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
-                    tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
+                tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
             }
 
         } else {
             tvTotalCost.text = "" + response?.order.price
             if (response?.order?.distance != null) {
-                    val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
-                    tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
+                tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
 
             }
 
@@ -525,7 +531,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (clientProfilePic != null && clientProfilePic.isNotEmpty()) {
             Picasso
                     .with(activity)
-                    .load(clientProfilePic)
+                    .load(imageBaseUrl+clientProfilePic)
                     .resize(100, 100)
                     .centerCrop()
                     .into(civClientImage)
@@ -538,24 +544,24 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         Handler().postDelayed({
 
-                val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
-                        lastLocation?.latitude,
-                        lastLocation?.longitude,
-                        response.order?.pickupLocation?.latitude,
-                        response.order?.pickupLocation?.longitude
-                ), 1)
+            val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
+                    lastLocation?.latitude,
+                    lastLocation?.longitude,
+                    response.order?.pickupLocation?.latitude,
+                    response.order?.pickupLocation?.longitude
+            ), 1)
 
 
-                tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
+            tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
 
-                val calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
-                        response.order?.pickupLocation?.latitude,
-                        response.order?.pickupLocation?.longitude,
-                        response.order?.dropOffLocation?.latitude,
-                        response.order?.dropOffLocation?.longitude)
-                        , 1)
+            val calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
+                    response.order?.pickupLocation?.latitude,
+                    response.order?.pickupLocation?.longitude,
+                    response.order?.dropOffLocation?.latitude,
+                    response.order?.dropOffLocation?.longitude)
+                    , 1)
 
-                tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
+            tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
 
 
         }, 1000)
@@ -640,7 +646,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onStop() {
         super.onStop()
-        dismissView()
+        if (isOrderAccepted)
+            dismissView()
         fusedLocationClient.removeLocationUpdates(locationCallback)
     }
 
