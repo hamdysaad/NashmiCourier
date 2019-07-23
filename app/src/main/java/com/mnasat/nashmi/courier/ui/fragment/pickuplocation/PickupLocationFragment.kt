@@ -44,7 +44,6 @@ import com.google.android.gms.maps.model.*
 import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -78,12 +77,15 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
     override fun onMainActivityInteract(orderDetails: String) {
-        isOrderFromSocket = true
-        isOrderAccepted = false
-        clientData = orderDetails
-        acceptOrRejectUi()
-        model.listenToDeclineOrder()
-        model.listenToOrderDismiss()
+        if (NetworkingUtils.isNetworkConnected) {
+            isOrderFromSocket = true
+            isOrderAccepted = false
+            clientData = orderDetails
+            acceptOrRejectUi()
+            model.listenToDeclineOrder()
+            model.listenToOrderDismiss()
+        } else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
     }
 
     private var isOrderAccepted = false
@@ -195,8 +197,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
 
 
-        model.listenToDeclineOrder()
-        model.listenToOrderDismiss()
+        if (NetworkingUtils.isNetworkConnected) {
+            model.listenToDeclineOrder()
+            model.listenToOrderDismiss()
+        }else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
 
         model.driverStatus.observe(this, Observer {
             if (it != null)
@@ -240,7 +246,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     it.response.order.orderStatus == 2 -> {
                         Handler().postDelayed({
                             acceptOrRejectUi()
-                        },2000)
+                        }, 2000)
                     }
                     it.response.order.orderStatus in 3..5 -> {
 
@@ -431,7 +437,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             it.latitude = lastLocation?.latitude
             it.longitude = lastLocation?.longitude
         }.apply {
-            model.changeDriverStatus(driverStatusModel)
+            if (NetworkingUtils.isNetworkConnected)
+                model.changeDriverStatus(driverStatusModel)
+            else
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
 
         if (isOn)
@@ -461,20 +470,27 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             btnAccept -> {
                 isOrderAccepted = true
                 acceptOrderModel.orderId = orderId
-                SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
-                model.subscribeSocketError()
-                mListener?.onOrderAccepted(response)
-                resetMapData()
+                if (NetworkingUtils.isNetworkConnected) {
+                    SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
+                    model.subscribeSocketError()
+                    mListener?.onOrderAccepted(response)
+                    resetMapData()
+                } else {
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                }
             }
             btnReject -> {
                 if (activity != null) {
-                    isOrderAccepted = false
-                    clientData = null
-                    response = Response()
-                    model.subscribeSocketError()
-                    acceptOrderModel.orderId = orderId
-                    SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
-                    dismissView()
+                    if (NetworkingUtils.isNetworkConnected) {
+                        isOrderAccepted = false
+                        clientData = null
+                        response = Response()
+                        model.subscribeSocketError()
+                        acceptOrderModel.orderId = orderId
+                        SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
+                        dismissView()
+                    } else
+                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -514,7 +530,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (clientProfilePic != null && clientProfilePic.isNotEmpty()) {
             Picasso
                     .with(activity)
-                    .load(imageBaseUrl+clientProfilePic)
+                    .load(imageBaseUrl + clientProfilePic)
                     .resize(100, 100)
                     .centerCrop()
                     .into(civClientImage)
@@ -650,7 +666,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         Handler().postDelayed({
             disableBackButton(rootView, false, activity!!)
             detectLocation(true)
-        },500)
+        }, 500)
         driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
         animateAcceptAndRejectToGone()
