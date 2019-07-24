@@ -292,7 +292,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         override fun onReceive(context: Context, intent: Intent) {
             val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
             Log.d(TAG, "Received Order")
-            mListener?.onMainActivityInteract(orderDetails)
+
+            val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
+            navHost?.let { navFragment ->
+                if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
+                    navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
+                        setFloatingButtonVisibility(false)
+                        mListener?.onMainActivityInteract(orderDetails)
+                    }
+                }else{
+                    setFloatingButtonVisibility(true)
+                }
+
+            }
         }
     }
 
@@ -410,7 +422,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
             1 -> {
                 setFragmentDestination(R.id.myOrdersFragment, null)
-                setFloatingButtonVisibility(true)
             }
 
             2 ->
@@ -422,14 +433,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
             4 -> {
                 setFragmentDestination(R.id.blanceFragment, null)
-                setFloatingButtonVisibility(true)
             }
             5 -> {
                 //setFragmentDestination(R.id.myWalletFragment, null)
             }
             6 -> {
                 setFragmentDestination(R.id.settingsFragment, null)
-                setFloatingButtonVisibility(true)
             }
 
         }
