@@ -268,7 +268,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         if (requestCode == RC_OPEN_GALLERY) {
             var bitmap: Bitmap? = null
-            bitmap = getSelectedImageFromGallery(this.activity!!, intent)
+//            bitmap = getSelectedImageFromGallery(this.activity!!, intent)
+            bitmap = getImageFromGallery(this.activity!!, intent)
             if (bitmap == null) {
                 Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
                 return

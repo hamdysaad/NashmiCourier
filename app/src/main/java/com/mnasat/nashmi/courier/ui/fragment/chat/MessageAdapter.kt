@@ -124,7 +124,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
 
             Picasso
                     .with(context)
-                    .load(imgURL).rotate(-90f)
+                    .load(imgURL)
                     .resize(100, 100)
                     .onlyScaleDown()
                     .into(mImageView!!)
