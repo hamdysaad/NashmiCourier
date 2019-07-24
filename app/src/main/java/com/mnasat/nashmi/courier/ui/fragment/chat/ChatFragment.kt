@@ -114,7 +114,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     }
 
 
-    private var mAdapter: androidx.recyclerview.widget.RecyclerView.Adapter<*>? = null
+    private var mAdapter: RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
     private lateinit var model: ChatViewModel
     private lateinit var user: Response
@@ -165,6 +165,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 val options = RequestOptions()
                         .centerCrop()
                         .override(100, 100)
+                        .placeholder(R.drawable.ic_logo)
                 Glide
                         .with(activity)
                         .load(imageBaseUrl+userData!!.profilePictureUrl)

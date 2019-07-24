@@ -45,7 +45,7 @@ fun runFadeAnimation(activity: Activity,vararg views:View) {
 }
 
 
-fun View.slideUp(duration: Int = 900/*,activity: Activity,viewHeight : Float*/) {
+fun View.slideUp(duration: Int = 500/*,activity: Activity,viewHeight : Float*/) {
     visibility = View.VISIBLE
 //    val animate = TranslateAnimation(0f, 0f, viewHeight, 0f)
     val animate = TranslateAnimation(0f, 0f, 0f, 0f-height.toFloat())

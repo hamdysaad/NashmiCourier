@@ -541,6 +541,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     .load(imageBaseUrl + clientProfilePic)
                     .resize(100, 100)
                     .centerCrop()
+                    .placeholder(R.drawable.ic_logo)
                     .into(civClientImage)
         }
         val pickupGeoLocation = response?.order?.pickupGeoLocation
@@ -675,8 +676,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             disableBackButton(rootView, false, activity!!)
             detectLocation(true)
         }, 500)
+
         driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
+
         animateAcceptAndRejectToGone()
         map!!.clear()
     }

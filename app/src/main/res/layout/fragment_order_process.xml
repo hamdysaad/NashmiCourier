@@ -145,7 +145,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@null"
-                    android:src="@drawable/starbucks_logo" />
+                    android:src="@drawable/ic_white_ogo" />
             </androidx.cardview.widget.CardView>
 
 

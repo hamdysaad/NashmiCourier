@@ -603,8 +603,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             if (response.user != null && response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty()) {
 
                 val options = RequestOptions()
-                        .centerCrop()
                         .override(100, 100)
+                        .placeholder(R.drawable.ic_logo)
                 Glide
                         .with(activity)
                         .load(imageBaseUrl+response.user.profilePictureUrl)

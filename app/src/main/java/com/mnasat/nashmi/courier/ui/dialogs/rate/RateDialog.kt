@@ -13,6 +13,7 @@ import android.view.Window
 import android.widget.*
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.rate.RateInfo
@@ -98,7 +99,15 @@ class RateDialog {
         val orderState = FastSave.getInstance().getObject(CLIENT_DATA, Response::class.java)
         if (orderState.user != null) {
             tvName!!.text = orderState.user.fullName
-            Glide.with(context).load(imageBaseUrl+orderState.user.profilePictureUrl).into(ivImage)
+
+            val options = RequestOptions()
+                    .centerCrop()
+                    .placeholder(R.drawable.ic_logo)
+            Glide
+                    .with(context)
+                    .load(imageBaseUrl+orderState.user.profilePictureUrl)
+                    .apply(options)
+                    .into(ivImage)
         }
 
         val window = dialog?.window
