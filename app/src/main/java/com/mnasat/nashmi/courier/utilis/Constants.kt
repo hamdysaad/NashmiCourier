@@ -100,6 +100,7 @@ var LOCATION: String = "location"
 var MAKE_COMPLAINT_BUNDLE: String = "make_complaint_bundle"
 var FROM_CHAT_ACTIONS: String = "from_chat_actions"
 var NAVIGATE_TO_FAQ: String = "navigate_to_faq"
+var NAVIGATE_TO_LEGAL: String = "navigate_to_legal"
 
 
 var HTTP_401: String = "HTTP 401 Unauthorized"

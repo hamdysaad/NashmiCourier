@@ -10,23 +10,19 @@ import android.os.Bundle
 import android.os.Handler
 import androidx.annotation.IdRes
 import com.google.android.material.navigation.NavigationView
-import androidx.fragment.app.Fragment
 import androidx.core.content.ContextCompat
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.core.view.GravityCompat
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.recyclerview.widget.LinearLayoutManager
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
@@ -72,9 +68,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
         MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
         PhotoViewFragment.OnPhotoViewFragmentInteractionListener,
+        LegalFragment.OnLegalFragmentInteractionListener,
         CoroutineScope, View.OnClickListener {
-
-
 
 
 
@@ -141,10 +136,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     override fun onSettingsFragmentInteract(type: String) {
-        if (type == NAVIGATE_TO_FAQ) {
-            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.faqFragment, null)
-        } else
-            startActivity(Intent(this, SuggestAndComplainActivity::class.java))
+        when (type) {
+            NAVIGATE_TO_FAQ ->
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.faqFragment, null, navOptions)
+
+            NAVIGATE_TO_LEGAL ->
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.legalFragment, null, navOptions)
+
+            else -> startActivity(Intent(this, SuggestAndComplainActivity::class.java))
+        }
     }
 
 
@@ -219,6 +219,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     override fun onFaqFragmentInteract() {
+        popUpFragment()
+    }
+
+    override fun onLegalFragmentInteraction() {
         popUpFragment()
     }
 
@@ -634,6 +638,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun setToolbarTitle(title: String) {
         tvCustomToolbarText.text = title
     }
+
+
 
     fun showOrHideToolbar(show: Boolean) {
         if (show)

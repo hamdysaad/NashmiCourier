@@ -27,7 +27,6 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.legal.LegalActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
-import kotlinx.android.synthetic.main.activity_suggest_and_comlplain.*
 import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersArrow
 import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersContainer
 import org.json.JSONObject
@@ -83,7 +82,8 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
 
         RxView.clicks(legalContainer).subscribe {
             if (isAdded) {
-                startActivity(Intent(activity, LegalActivity::class.java))
+                mListener?.onSettingsFragmentInteract(NAVIGATE_TO_LEGAL)
+//                startActivity(Intent(activity, LegalActivity::class.java))
             }
         }
 
