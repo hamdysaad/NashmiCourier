@@ -103,10 +103,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     NotificationType.CHAT_MESSAGE -> {
                         val args = Bundle()
                         args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
-                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
+                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, null)
                     }
                 }
-            }, 2000)
+            }, 0)
 
         } catch (e: Exception) {
         } finally {
@@ -275,6 +275,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
         }
+
+//        checkNotification()
 
         fbOrderReceived.setOnClickListener(this)
 

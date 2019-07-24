@@ -105,12 +105,13 @@
             <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
+                android:layout_marginTop="8dp"
                 android:fillViewport="true"
                 android:overScrollMode="ifContentScrolls"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/constraintLayout7">
+                app:layout_constraintTop_toBottomOf="@+id/complainAndSuggestContainer">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/complainsContainer"
@@ -175,6 +176,7 @@
                         </androidx.recyclerview.widget.RecyclerView>
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
+
                     <TextView
                         android:id="@+id/tvOrderIdError"
                         android:layout_width="0dp"
@@ -253,9 +255,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="80dp"
                         android:layout_marginTop="20dp"
+                        android:visibility="gone"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        android:visibility="gone"
                         app:layout_constraintTop_toBottomOf="@+id/tvNumber" />
 
                     <Button

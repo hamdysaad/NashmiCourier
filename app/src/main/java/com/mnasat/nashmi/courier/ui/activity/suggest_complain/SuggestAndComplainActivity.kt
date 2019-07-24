@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import androidx.recyclerview.widget.RecyclerView
 import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
@@ -111,6 +112,15 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
                 Toast.makeText(this, getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show()
         })
 
+        checkKeypadVisibility()
+        orderNumbersContainer.setOnClickListener(this)
+        tvComplain.setOnClickListener(this)
+        tvSuggest.setOnClickListener(this)
+        btnSend.setOnClickListener(this)
+        ib_menu_main_fragment.setOnClickListener(this)
+    }
+
+    private fun checkKeypadVisibility() {
         //check keypad visibility
         rootView.viewTreeObserver.addOnGlobalLayoutListener {
             val r = Rect()
@@ -129,16 +139,11 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
                 btnSend.visibility = View.VISIBLE
             }
         }
-        orderNumbersContainer.setOnClickListener(this)
-        tvComplain.setOnClickListener(this)
-        tvSuggest.setOnClickListener(this)
-        btnSend.setOnClickListener(this)
-        ib_menu_main_fragment.setOnClickListener(this)
     }
 
     private fun initOrdersList() {
         rvOrders.setHasFixedSize(true)
-        rvOrders.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this, androidx.recyclerview.widget.LinearLayoutManager.VERTICAL, false)
+        rvOrders.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
         adapter = OrderNumberAdapter(ordersNumberList, this)
         rvOrders.adapter = adapter
     }
@@ -187,7 +192,8 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
                     chatActionsIntent != null && chatActionsIntent?.getStringExtra(MAKE_COMPLAINT_BUNDLE) == FROM_CHAT_ACTIONS ->
                         orderNumbersContainer.visibility == View.GONE
 
-                    orderNumbersContainer.visibility == View.GONE -> orderNumbersContainer.visibility = View.VISIBLE
+                    orderNumbersContainer.visibility == View.GONE ->
+                        orderNumbersContainer.visibility = View.VISIBLE
                 }
                 activeAndDimmedBackground(tvComplain, tvSuggest)
                 clearText()
@@ -204,10 +210,23 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
                         //complain
                         COMPLAIN -> {
                             if (isValied && orderId != "") {
-                                if (NetworkingUtils.isNetworkConnected)
-                                    complain()
-                                else
-                                    Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                                if (orderNumbersContainer.visibility == View.VISIBLE) {
+                                    if (tvOrderNumber.text != getString(R.string.order_number)) {
+                                        if (NetworkingUtils.isNetworkConnected)
+                                            complain()
+                                        else
+                                            Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                                    }else{
+                                        tvOrderIdError.visibility = View.VISIBLE
+                                    }
+                                } else{
+
+                                    if (NetworkingUtils.isNetworkConnected)
+                                        complain()
+                                    else
+                                        Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                                }
+
                             } else {
                                 tvOrderIdError.visibility = View.VISIBLE
                             }
