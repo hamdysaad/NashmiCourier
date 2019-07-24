@@ -24,7 +24,6 @@ import kotlinx.android.synthetic.main.fragment_settings.*
 import java.util.*
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.fcm.FCMManager
-import com.mnasat.nashmi.courier.ui.activity.legal.LegalActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersArrow

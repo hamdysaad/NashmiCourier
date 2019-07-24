@@ -444,6 +444,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
             1 -> {
                 setFragmentDestination(R.id.myOrdersFragment, null)
+                isOrderRunning()
             }
 
             2 ->
@@ -455,12 +456,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
             4 -> {
                 setFragmentDestination(R.id.blanceFragment, null)
+                isOrderRunning()
             }
             5 -> {
                 //setFragmentDestination(R.id.myWalletFragment, null)
             }
             6 -> {
                 setFragmentDestination(R.id.settingsFragment, null)
+                isOrderRunning()
             }
 
         }
@@ -518,6 +521,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         Intercom.client().updateUser(customUserAttributes)
     }
 
+
+    private fun isOrderRunning(){
+        if (FastSave.getInstance().getString(ORDER_ID,"") != null &&FastSave.getInstance().getString(ORDER_ID,"").isNotEmpty()){
+            fbOrderReceived.visibility = View.VISIBLE
+        }else
+            fbOrderReceived.visibility = View.GONE
+    }
     override fun onBackPressed() {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
