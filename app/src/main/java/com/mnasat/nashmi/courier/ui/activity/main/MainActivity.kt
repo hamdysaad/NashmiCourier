@@ -72,7 +72,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
         MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
         PhotoViewFragment.OnPhotoViewFragmentInteractionListener,
-        CoroutineScope {
+        CoroutineScope, View.OnClickListener {
+
+
+
 
 
     override val coroutineContext: CoroutineContext
@@ -269,18 +272,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
         }
 
+        fbOrderReceived.setOnClickListener(this)
 
-        ib_menu_main_fragment.setOnClickListener {
-            if (drawerLayout.isDrawerOpen(GravityCompat.START))
-                drawerLayout.closeDrawer(GravityCompat.START)
-            else
-                drawerLayout.openDrawer(GravityCompat.START)
-        }
+        ib_menu_main_fragment.setOnClickListener(this)
     }
 
     fun passOrderDetails(mListener: MainActivityListener) {
         this.mListener = mListener
     }
+
+
+
 
     override fun onResume() {
         super.onResume()
@@ -307,6 +309,23 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
         }
     }
+
+
+    override fun onClick(v: View?) {
+        when(v){
+            fbOrderReceived ->{
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, null, navOptions)
+            }
+            ib_menu_main_fragment ->{
+                if (drawerLayout.isDrawerOpen(GravityCompat.START))
+                    drawerLayout.closeDrawer(GravityCompat.START)
+                else
+                    drawerLayout.openDrawer(GravityCompat.START)
+            }
+        }
+
+    }
+
 
     private fun initSideMenuDirectionAndBg() {
         drawer_layout.layoutDirection = setAppViewDirection()
@@ -341,7 +360,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun restartOrderCycle() {
         navigateToHome()
-//        popUpFragment()
         enableOrDisableToolbarMenuButton(true)
         showOrHideToolbarButtonsButton(true)
     }
