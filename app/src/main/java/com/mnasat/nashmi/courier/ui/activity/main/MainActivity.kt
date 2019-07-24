@@ -23,6 +23,7 @@ import android.widget.ImageView
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
+import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -72,7 +73,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
         PhotoViewFragment.OnPhotoViewFragmentInteractionListener,
         CoroutineScope {
-
 
 
     override val coroutineContext: CoroutineContext
@@ -201,8 +201,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     override fun onChatFragmentInteract(type: Int, imgPath: String) {
-        when (type){
-            PHOTO_VIEW ->{
+        when (type) {
+            PHOTO_VIEW -> {
                 val bundle = Bundle()
                 bundle.putString(PHOTO_URL, imgPath)
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.photoViewFragment, bundle)
@@ -253,6 +253,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         initializeMapBox()
         initNavOptions()
 
+        setFloatingButtonVisibility(false)
         runOnUiThread {
             initSideMenuDirectionAndBg()
             setupNavigation()
@@ -267,6 +268,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
         }
+
+
         ib_menu_main_fragment.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
                 drawerLayout.closeDrawer(GravityCompat.START)
@@ -308,6 +311,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
             }
         }
+    }
+
+
+    fun setFloatingButtonVisibility(isVisible: Boolean) {
+        if (isVisible) fbOrderReceived.visibility = View.VISIBLE else fbOrderReceived.visibility = View.GONE
     }
 
     override fun onPause() {
@@ -395,11 +403,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun menuItemClicked(position: Int) {
         when (position) {
             0 -> {
-                if (navController!!.graph.startDestination != navController!!.currentDestination?.id)
+                if (navController!!.graph.startDestination != navController!!.currentDestination?.id) {
                     setFragmentDestination(R.id.pickupLocationFragment, null)
+                    setFloatingButtonVisibility(false)
+                }
             }
-            1 ->
+            1 -> {
                 setFragmentDestination(R.id.myOrdersFragment, null)
+                setFloatingButtonVisibility(true)
+            }
+
             2 ->
                 Intercom.client().displayMessenger()
             3 -> {
@@ -407,13 +420,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 remoteConfig.fetch(cacheExpiration!!)
                 remoteConfig.activateFetched()
             }
-            4 ->
+            4 -> {
                 setFragmentDestination(R.id.blanceFragment, null)
+                setFloatingButtonVisibility(true)
+            }
             5 -> {
                 //setFragmentDestination(R.id.myWalletFragment, null)
             }
-            6 ->
+            6 -> {
                 setFragmentDestination(R.id.settingsFragment, null)
+                setFloatingButtonVisibility(true)
+            }
 
         }
         selectedItemPos = position

@@ -310,17 +310,24 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onResume() {
         super.onResume()
-        detectLocation(false)
-        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
+        Handler().postDelayed({
+            detectLocation(false)
+            activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
+        },100)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-        activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
+        (activity as MainActivity).setFloatingButtonVisibility(false)
+        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
 
         (activity as MainActivity).passOrderDetails(this)
 
-        if (!locationUpdateState) {
-            startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
-        }
+        Handler().postDelayed({
+            if (!locationUpdateState) {
+                startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
+            }
+            mReceiver!!.setReceiver(this)
+        },500)
+
         if (MainActivity.isUpdateLocationOn) {
             toggleSwitch.isOn = true
         }
@@ -329,7 +336,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             setUpMap()
         }
 
-        mReceiver!!.setReceiver(this)
+
     }
 
 

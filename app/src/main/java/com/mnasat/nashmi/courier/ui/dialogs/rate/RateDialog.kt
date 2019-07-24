@@ -16,6 +16,7 @@ import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.rate.RateInfo
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.utilis.CLIENT_DATA
 
 
@@ -35,7 +36,7 @@ class RateDialog {
     private var ivImage: ImageView? = null
     private var tvName: TextView? = null
     private var tvError: TextView? = null
-
+    val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
 
     private var rateDialog: RateDialog? = null
 
@@ -97,7 +98,7 @@ class RateDialog {
         val orderState = FastSave.getInstance().getObject(CLIENT_DATA, Response::class.java)
         if (orderState.user != null) {
             tvName!!.text = orderState.user.fullName
-            Glide.with(context).load(orderState.user.profilePictureUrl).into(ivImage)
+            Glide.with(context).load(imageBaseUrl+orderState.user.profilePictureUrl).into(ivImage)
         }
 
         val window = dialog?.window
