@@ -155,6 +155,7 @@
     <string name="done">Done</string>
     <string name="km">Km</string>
 
+
     <string name="on_way_to_client">On way to client</string>
     <string name="aziz_mohamed">Aziz Mohamed</string>
     <string name="_23_sar">23 SAR</string>
@@ -254,6 +255,18 @@
     <string name="profit_today">Profit today</string>
     <string name="please_write_your_feedback">Please write your feedback</string>
     <string name="you_must_complete_order">To logout you must complete your order</string>
+
+
+
+
+    <string name="order_submit">Submitted</string>
+    <string name="order_assiging">Assigning</string>
+    <string name="order_is_accepted">Accepted</string>
+    <string name="order_picking_up">Picking Up</string>
+    <string name="order_delivering">Delivering</string>
+    <string name="order_delivered">Delivered</string>
+    <string name="order_cancelled">Cancelled</string>
+    <string name="order_cancelled_by_system">Cancelled By System</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

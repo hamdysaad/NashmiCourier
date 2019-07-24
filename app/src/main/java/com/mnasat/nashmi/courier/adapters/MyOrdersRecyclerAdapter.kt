@@ -19,13 +19,16 @@ import java.util.ArrayList
 /**
  * Created by shehab on 1/29/2018.
  */
+const val ORDER_SUBMITTED = "1"
+const val ORDER_ASSIGNING = "2"
+const val ORDER_ACCEPTED = "3"
+const val ORDER_PICKING_UP = "4"
+const val ORDER_DELIVERING = "5"
+const val ORDER_DELIVERED = "6"
+const val ORDER_CANCELLED = "7"
+const val ORDER_CANCELLED_BY_SYSTEM = "8"
 
-const val ORDER_ASSIGNED = 2
-const val ORDER_ACCEPTED = 3
-const val ORDER_ON_PICKING_UP = 4
-const val ORDER_ON_THE_WAY = 5
-
-class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext: Context,var mListener: OnItemClickListener) : androidx.recyclerview.widget.RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
+class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext: Context, var mListener: OnItemClickListener) : RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -36,17 +39,17 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
-        holder.tvName.text = myOrderList[position]?.orderNumber
-        holder.tvPrice.text = myOrderList[position]?.finalTotal.toString()+ " " + mContext.getString(R.string.sar)
-        holder.tvPickUp.text = myOrderList[position]?.pickupDetails
-        holder.tvDistination.text = myOrderList[position]?.dropOffDetails
-        holder.tvRecived.text = myOrderList[position]?.orderStatus
-        if (myOrderList[position].orderStatus == "Submitted")
+        holder.tvName.text = myOrderList[position].orderNumber
+        holder.tvPrice.text = myOrderList[position].finalTotal.toString().plus(" ").plus(mContext.getString(R.string.sar))
+        holder.tvPickUp.text = myOrderList[position].pickupDetails
+        holder.tvDistination.text = myOrderList[position].dropOffDetails
+        holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus,mContext)
+        if (myOrderList[position].orderStatus == ORDER_DELIVERED)
             holder.ivStatusIcon.setImageDrawable(ContextCompat.getDrawable(mContext, R.drawable.ic_recived))
         else
             holder.ivStatusIcon.setImageDrawable(ContextCompat.getDrawable(mContext, R.drawable.ic_cancel))
 
-        if (myOrderList[position].createdAt!=null) {
+        if (myOrderList[position].createdAt != null) {
             holder.tvDateDay.text = convertDateToDay(myOrderList[position].createdAt)
             holder.tvDateMonth.text = convertDateToMonth(myOrderList[position].createdAt)
         }
@@ -61,7 +64,7 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
         return myOrderList.size
     }
 
-    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvDateDay: TextView = itemView.tvDateDay
         val tvDateMonth: TextView = itemView.tvDateMonth
         val tvName: TextView = itemView.tvName
@@ -74,5 +77,29 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
 
     interface OnItemClickListener {
         fun onMyOrderItemClick(position: Int)
+    }
+
+
+    private fun setOrderStatusText(orderStatus: String,mContext: Context):String {
+        when (orderStatus) {
+            ORDER_SUBMITTED ->
+                return mContext.getString(R.string.order_submit)
+            ORDER_ASSIGNING ->
+                return mContext.getString(R.string.order_assiging)
+            ORDER_PICKING_UP ->
+                return mContext.getString(R.string.order_picking_up)
+            ORDER_ACCEPTED ->
+                return mContext.getString(R.string.order_is_accepted)
+            ORDER_DELIVERING ->
+                return mContext.getString(R.string.order_delivering)
+            ORDER_DELIVERED ->
+                return mContext.getString(R.string.order_delivered)
+            ORDER_CANCELLED ->
+                return mContext.getString(R.string.order_cancelled)
+            ORDER_CANCELLED_BY_SYSTEM ->
+                return mContext.getString(R.string.order_cancelled_by_system)
+            else ->
+                return ""
+        }
     }
 }

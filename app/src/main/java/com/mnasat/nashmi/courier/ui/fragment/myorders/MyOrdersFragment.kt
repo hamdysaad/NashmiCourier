@@ -68,7 +68,6 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
         tvCurrentOrder.setOnClickListener(this)
         tvPrevOrders.setOnClickListener(this)
-
         initOrdersList()
     }
 
@@ -80,6 +79,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
         viewModel.observedMyordersResponse.observe(viewLifecycleOwner, Observer {
             if (it == null || it.response == null) return@Observer
+            progressBar.visibility = View.GONE
             when {
                 it.response.size > 0 -> {
                     myOrdersList.addAll(it.response)
@@ -106,7 +106,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
     }
 
     private fun initOrdersList() {
-        layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
+        layoutManager = LinearLayoutManager(activity)
         myOrdersAdapter = MyOrdersRecyclerAdapter(myOrdersList, activity!!, this)
         rvMyOrders.layoutManager = layoutManager
         rvMyOrders.setHasFixedSize(true)
