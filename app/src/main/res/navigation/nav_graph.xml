@@ -123,14 +123,6 @@
         android:label="@string/app_name"
         tools:layout="@layout/fragment_chat" >
 
-        <action
-            android:id="@+id/action_chatFragment_to_photoViewFragment"
-            app:destination="@id/photoViewFragment"
-            app:enterAnim="@anim/zoom_enter"
-            app:exitAnim="@anim/nothing"
-            app:popEnterAnim="@anim/nothing"
-            app:popExitAnim="@anim/nothing"
-            app:popUpTo="@+id/chatFragment" />
 
     </fragment>
     <fragment

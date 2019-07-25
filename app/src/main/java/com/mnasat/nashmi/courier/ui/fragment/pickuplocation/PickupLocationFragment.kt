@@ -310,6 +310,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onResume() {
         super.onResume()
+        header.visibility = View.GONE
+        driver_new_order_footer.visibility = View.GONE
+
         Handler().postDelayed({
             detectLocation(false)
             activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
