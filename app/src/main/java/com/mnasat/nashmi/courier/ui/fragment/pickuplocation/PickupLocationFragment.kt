@@ -647,9 +647,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onPause() {
         super.onPause()
-        activity!!.unregisterReceiver(gpsReceiver)
-        fusedLocationClient.removeLocationUpdates(locationCallback)
-        mReceiver!!.setReceiver(null)
+        try {
+            activity!!.unregisterReceiver(gpsReceiver)
+            fusedLocationClient.removeLocationUpdates(locationCallback)
+            mReceiver!!.setReceiver(null)
+        }catch (e: RuntimeException){
+            e.printStackTrace()
+        }
+
     }
 
     override fun onStop() {

@@ -30,6 +30,7 @@ import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
@@ -37,7 +38,6 @@ import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplain
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
-import com.mnasat.nashmi.courier.ui.fragment.chat.PhotoViewFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
@@ -67,10 +67,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BalanceFragment.OnBalanceInteractionListener,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
         MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
-        PhotoViewFragment.OnPhotoViewFragmentInteractionListener,
         LegalFragment.OnLegalFragmentInteractionListener,
         CoroutineScope, View.OnClickListener {
-
 
 
     override val coroutineContext: CoroutineContext
@@ -198,24 +196,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             CANCEL_ORDER -> {
                 restartOrderCycle()
             }
-
         }
-
     }
 
     override fun onChatFragmentInteract(type: Int, imgPath: String) {
         when (type) {
             PHOTO_VIEW -> {
-                val bundle = Bundle()
-                bundle.putString(PHOTO_URL, imgPath)
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.photoViewFragment, bundle)
+                startActivity(Intent(this@MainActivity, PhotoViewActivity::class.java)
+                        .putExtra(PHOTO_URL, imgPath))
             }
         }
-    }
-
-
-    override fun onPhotoViewFragmentInteraction() {
-        popUpFragment()
     }
 
     override fun onFaqFragmentInteract() {
@@ -288,8 +278,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-
-
     override fun onResume() {
         super.onResume()
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
@@ -308,7 +296,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         setFloatingButtonVisibility(false)
                         mListener?.onMainActivityInteract(orderDetails)
                     }
-                }else{
+                } else {
                     setFloatingButtonVisibility(true)
                 }
 
@@ -318,11 +306,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     override fun onClick(v: View?) {
-        when(v){
-            fbOrderReceived ->{
+        when (v) {
+            fbOrderReceived -> {
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, null, navOptions)
             }
-            ib_menu_main_fragment ->{
+            ib_menu_main_fragment -> {
                 if (drawerLayout.isDrawerOpen(GravityCompat.START))
                     drawerLayout.closeDrawer(GravityCompat.START)
                 else
@@ -524,12 +512,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    private fun isOrderRunning(){
-        if (FastSave.getInstance().getString(ORDER_ID,"") != null &&FastSave.getInstance().getString(ORDER_ID,"").isNotEmpty()){
+    private fun isOrderRunning() {
+        if (FastSave.getInstance().getString(ORDER_ID, "") != null && FastSave.getInstance().getString(ORDER_ID, "").isNotEmpty()) {
             fbOrderReceived.visibility = View.VISIBLE
-        }else
+        } else
             fbOrderReceived.visibility = View.GONE
     }
+
     override fun onBackPressed() {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
@@ -650,7 +639,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun setToolbarTitle(title: String) {
         tvCustomToolbarText.text = title
     }
-
 
 
     fun showOrHideToolbar(show: Boolean) {

@@ -76,6 +76,9 @@ class SocketService : Service(), HubConnectionListener {
         isSocketConnected = true
         isFirstLaunch++
 
+        subscribeToReceivedOrder()
+        subscribeToConnectionInfo()
+
         sendMessage(event, parameters)
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
@@ -151,15 +154,14 @@ class SocketService : Service(), HubConnectionListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
         isFirstLaunch = 0
-        /*val connect = ConnectSocket()
-        Thread(connect).start()*/
+
         connection!!.connect()
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
 
         connection?.addListener(this)
         subscribeToReceivedOrder()
-        subscribeToConnectionInfo()
+
 
         val notificationIntent = Intent()
         val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)

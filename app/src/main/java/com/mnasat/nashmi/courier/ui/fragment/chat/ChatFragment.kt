@@ -174,17 +174,21 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
 
         }
+
         msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
         btn_call_driver_chat_screen.setOnClickListener(this)
         btnChatActions.setOnClickListener(this)
         btn_send_message.setOnClickListener(this)
         iv_bill_headr_chat.setOnClickListener(this)
         btnLocation.setOnClickListener(this)
+    }
 
-        model.getChat()
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
 
         reListenOnReceiveMessage()
-        model.receivedMessage.observe(this, androidx.lifecycle.Observer { receivedMessage ->
+        model.receivedMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer { receivedMessage ->
             Log.d(TAG, "" + receivedMessage)
             mMessages.add(receivedMessage!!)
             mAdapter!!.notifyItemInserted(mMessages.size - 1)
@@ -194,7 +198,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         })
 
 
-        model.getAllMesseges.observe(this, androidx.lifecycle.Observer { messages ->
+        model.getChat()
+        model.getAllMesseges.observe(viewLifecycleOwner, androidx.lifecycle.Observer { messages ->
             for (message in messages!!) {
                 mMessages.add(message)
                 mAdapter!!.notifyItemInserted(mMessages.size - 1)
@@ -202,13 +207,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
         })
 
-        model.getChatErrorMessage.observe(this, androidx.lifecycle.Observer {
+        model.getChatErrorMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
             doToast(context!!, it!!)
         })
 
-
     }
-
 
     override fun onClick(v: View?) {
         when (v) {

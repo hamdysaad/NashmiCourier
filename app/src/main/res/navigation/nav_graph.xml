@@ -152,11 +152,7 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment"
         android:label="fragment_balance_per_week"
         tools:layout="@layout/fragment_balance_per_week" />
-    <fragment
-        android:id="@+id/photoViewFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.chat.PhotoViewFragment"
-        android:label="fragment_photo_view"
-        tools:layout="@layout/fragment_photo_view" />
+
     <fragment
         android:id="@+id/legalFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment"
