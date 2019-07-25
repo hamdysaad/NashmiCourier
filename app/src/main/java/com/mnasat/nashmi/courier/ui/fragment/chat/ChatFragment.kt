@@ -51,12 +51,12 @@ import kotlin.collections.ArrayList
 class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener, MessageAdapter.ChatImageClickListener {
 
     override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
-        mListener?.onChatFragmentInteract(PHOTO_VIEW,imgPath)
+        mListener?.onChatFragmentInteract(PHOTO_VIEW, imgPath)
     }
 
     interface OnChatFragmentInteract {
         fun onChatFragmentInteract(type: Int)
-        fun onChatFragmentInteract(type: Int,imgPath: String)
+        fun onChatFragmentInteract(type: Int, imgPath: String)
     }
 
     override fun onChatActionsInteraction(type: Int) {
@@ -153,14 +153,14 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        mAdapter = MessageAdapter(this,this.context!!, mMessages)
+        mAdapter = MessageAdapter(this, this.context!!, mMessages)
         recyclerChat.adapter = mAdapter
         recyclerChat.layoutManager = LinearLayoutManager(activity, RecyclerView.VERTICAL, false)
         if (userData != null) {
-            tv_order_id_header_chat.text = FastSave.getInstance().getString(ORDER_NUMBER,"")
+            tv_order_id_header_chat.text = FastSave.getInstance().getString(ORDER_NUMBER, "")
             tvOwnerName.text = userData!!.fullName
             tvRate.text = userData!!.rate?.toString()
-            if (userData!!.profilePictureUrl != null  && userData!!.profilePictureUrl.isNotEmpty()) {
+            if (userData!!.profilePictureUrl != null && userData!!.profilePictureUrl.isNotEmpty()) {
 
                 val options = RequestOptions()
                         .centerCrop()
@@ -168,7 +168,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                         .placeholder(R.drawable.ic_logo)
                 Glide
                         .with(activity)
-                        .load(imageBaseUrl+userData!!.profilePictureUrl)
+                        .load(imageBaseUrl + userData!!.profilePictureUrl)
                         .apply(options)
                         .into(iv_search_driver_loading)
             }
@@ -228,7 +228,10 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             btn_send_message -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     val messageRequest = MessageRequest()
-                    messageRequest.orderId = user.order.id
+                    if (user.order != null && user.order.id != null)
+                        messageRequest.orderId = user.order.id
+                    else
+                        messageRequest.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                     messageRequest.type = MessageResponse.TEXT
                     messageRequest.message = et_write_message_chat_screen.text.toString()
                     model.sendMessage(messageRequest)
@@ -287,9 +290,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             } else {
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
-        }
-
-         else {
+        } else {
             EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
                     e!!.printStackTrace()

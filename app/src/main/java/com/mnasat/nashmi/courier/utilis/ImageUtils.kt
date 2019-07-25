@@ -88,15 +88,6 @@ fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bit
 }
 
 
-fun rotateBitmapImage(image :Bitmap,width : Int,height :Int,degree : Float):Bitmap{
-    val matrix = Matrix()
-    matrix.postRotate(degree)
-    val scaledBitmap = Bitmap.createScaledBitmap(image, width, height, true)
-    val rotatedBitmap = Bitmap.createBitmap(scaledBitmap, 0, 0, scaledBitmap.width, scaledBitmap.height, matrix, true)
-
-    return rotatedBitmap
-}
-
 
 /**
  * This method is responsible for solving the rotation issue if exist. Also scale the images to
@@ -217,97 +208,6 @@ private fun rotateImage(img: Bitmap, degree: Int): Bitmap {
 }
 
 
-private fun getImageOrientation(activity: Activity): Int {
-    val imageColumns = arrayOf(MediaStore.Images.Media._ID, MediaStore.Images.ImageColumns.ORIENTATION)
-    val imageOrderBy = MediaStore.Images.Media._ID + " DESC"
-    val cursor = activity.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-            imageColumns, null, null, imageOrderBy)
-
-
-    if (cursor != null && cursor.moveToFirst()) {
-        val orientation = cursor.getInt(cursor.getColumnIndex(MediaStore.Images.ImageColumns.ORIENTATION))
-        cursor.close()
-        return orientation
-    } else {
-        return 0
-    }
-}
-
-
-fun rotateImage(pathToImage: String,activity: Activity): Bitmap {
-
-    // 1. figure out the amount of degrees
-    val rotation = getImageOrientation(activity)
-
-    // 2. rotate matrix by postconcatination
-    val matrix = Matrix()
-    matrix.postRotate(rotation.toFloat())
-
-    // 3. create Bitmap from rotated matrix
-    val sourceBitmap = BitmapFactory.decodeFile(pathToImage)
-    return Bitmap.createBitmap(sourceBitmap, 0, 0, sourceBitmap.width, sourceBitmap.height, matrix, true)
-}
-
-
- fun getRightAngleImage(photoPath: String): String {
-
-    try {
-        val ei = androidx.exifinterface.media.ExifInterface(photoPath)
-        val orientation = ei.getAttributeInt(androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION, androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL)
-        var degree = 0
-
-        when (orientation) {
-            androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL -> degree = 0
-            androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_90 -> degree = 90
-            androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_180 -> degree = 180
-            androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_270 -> degree = 270
-            androidx.exifinterface.media.ExifInterface.ORIENTATION_UNDEFINED -> degree = 0
-            else -> degree = 90
-        }
-
-        return rotateImage(degree, photoPath)
-
-    } catch (e: Exception) {
-        e.printStackTrace()
-    }
-
-    return photoPath
-}
- fun rotateImage(degree: Int, imagePath: String): String {
-
-    if (degree <= 0) {
-        return imagePath
-    }
-    try {
-        var b = BitmapFactory.decodeFile(imagePath)
-
-        val matrix = Matrix()
-        if (b.width > b.height) {
-            matrix.setRotate(degree.toFloat())
-            b = Bitmap.createBitmap(b, 0, 0, b.width, b.height,
-                    matrix, true)
-        }
-
-        val fOut = FileOutputStream(imagePath)
-        val imageName = imagePath.substring(imagePath.lastIndexOf("/") + 1)
-        val imageType = imageName.substring(imageName.lastIndexOf(".") + 1)
-
-        val out = FileOutputStream(imagePath)
-        if (imageType.equals("png", ignoreCase = true)) {
-            b.compress(Bitmap.CompressFormat.PNG, 100, out)
-        } else if (imageType.equals("jpeg", ignoreCase = true) || imageType.equals("jpg", ignoreCase = true)) {
-            b.compress(Bitmap.CompressFormat.JPEG, 100, out)
-        }
-        fOut.flush()
-        fOut.close()
-
-        b.recycle()
-    } catch (e: Exception) {
-        e.printStackTrace()
-    }
-
-    return imagePath
-}
 
 
 fun getImageUri(inContext: Context, inImage: Bitmap): Uri {

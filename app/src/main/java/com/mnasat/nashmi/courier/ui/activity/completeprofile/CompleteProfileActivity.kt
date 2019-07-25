@@ -58,7 +58,6 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-//        hideActionBar(supportActionBar = supportActionBar)
         setContentView(R.layout.activity_complete_profile)
         Nammu.init(this)
         val model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)

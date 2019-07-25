@@ -15,6 +15,7 @@ import com.google.android.gms.maps.model.LatLng
 import android.location.LocationListener
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
+import androidx.recyclerview.widget.RecyclerView
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.mnasat.nashmi.courier.R
@@ -129,7 +130,7 @@ class CloseOrderActivity : BaseActivity(),
     }
 
     private fun initListItems(items: ArrayList<Item>) {
-        itemsList?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this, androidx.recyclerview.widget.LinearLayoutManager.VERTICAL, false)
+        itemsList?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
         orderDetailsAdapter = OrderDetailsAdapter(items, this, this)
         itemsList?.adapter = orderDetailsAdapter
     }
@@ -155,6 +156,7 @@ class CloseOrderActivity : BaseActivity(),
                 tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
                 val totalPrice = user?.order!!.deliveryFee + user?.order!!.price
                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                tvNotes.text = user?.order?.notes
             }
             tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
             if (user!!.items != null) {

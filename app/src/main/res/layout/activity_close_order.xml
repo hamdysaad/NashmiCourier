@@ -271,9 +271,30 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:text="@string/notes"
+                        android:textColor="@color/yellow_orange"
+                        android:textSize="15sp"
+                        android:visibility="gone"
+                        android:layout_marginStart="16dp"/>
+
+                    <TextView
+                        android:id="@+id/tvNotes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="5dp"
+                        android:visibility="gone"
+                        android:textColor="@color/outer_space"
+                        tools:text = "1 sea food without food, 1 orange juice without orange so we need to eat"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:text="@string/products"
                         android:textColor="@color/yellow_orange"
                         android:textSize="15sp"
+                        android:layout_marginTop="20dp"
                         android:layout_marginStart="16dp"/>
 
                     <androidx.recyclerview.widget.RecyclerView
@@ -320,7 +341,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="21dp"
-                        android:text="Delivery fee"
+                        android:text="@string/delivery_fee"
                         android:textColor="@color/yellow_orange"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
