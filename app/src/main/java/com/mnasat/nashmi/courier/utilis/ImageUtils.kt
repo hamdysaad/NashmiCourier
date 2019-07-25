@@ -69,13 +69,13 @@ fun File.isImageFile(): Boolean {
     val bitmap = BitmapFactory.decodeFile(this.path, options)
     return (options.outWidth != -1 && options.outHeight != -1)
 }
-fun encodeBitmapToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 15): String? {
+fun encodeBitmapToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 30): String? {
     val byteArrayOS = ByteArrayOutputStream()
     bitmap.compress(compressFormat, quality, byteArrayOS)
     return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
 }
 
-fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 15): String? {
+fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 30): String? {
     try {
         FileInputStream(File(filePath)).use {
             val bitmap = BitmapFactory.decodeStream(it)

@@ -216,15 +216,20 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (NetworkingUtils.isNetworkConnected) {
                     mainActivityViewModel.getDriverStates()
                     if (lastLocation != null) {
-                        mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
-                        //added recently
-
+                        //for opening service
+                            mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
                     } else {
+
                         val lastKnownLocation = Location("")
                         lastKnownLocation.latitude = lastKnownLatLng!!.latitude
                         lastKnownLocation.longitude = lastKnownLatLng!!.longitude
+                        //for opening service
                         mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
-                        //added recently
+
+
+                      /*  detectLocation(false)
+                        mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)*/
+
                     }
                     toggleBtnStatus = true
                 } else {
@@ -457,6 +462,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             enableToggleSwitch()
         else {
             disableToggleSwitch()
+            //for opening sservice
             mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
             toggleBtnStatus = false
         }

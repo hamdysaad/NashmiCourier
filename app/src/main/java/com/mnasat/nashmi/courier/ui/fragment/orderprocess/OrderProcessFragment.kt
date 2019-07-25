@@ -81,16 +81,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
     override fun changeStatus(id: Int) {
         if (id == 1) {
-                Log.d(TAG, "step " + step)
-                updateOrderStatusModel.status = step + 2
-                updateOrderStatusModel.orderId = response?.order?.id
-                Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-                model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
-                moveToNextStep(step)
-                cancelOrderContainer.visibility = View.GONE
-                userData?.isDisableCancelOrder = true
-                orderStatus.postValue(step)
+            Log.d(TAG, "step " + step)
+            updateOrderStatusModel.status = step + 2
+            updateOrderStatusModel.orderId = response?.order?.id
+            Log.d(TAG, "Status " + updateOrderStatusModel.status)
+            Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
+            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+            moveToNextStep(step)
+            cancelOrderContainer.visibility = View.GONE
+            userData?.isDisableCancelOrder = true
+            orderStatus.postValue(step)
         }
 
     }
@@ -207,6 +207,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     lateinit var rootView: View
     lateinit var ivMask: FrameLayout
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
+    var chatNotifcation: Response? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -225,6 +226,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             response = arguments?.getSerializable(LOCATION) as Response
             observeOrderDetails.postValue(response)
         }
+
+       /* if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
+            chatNotifcation = arguments?.getSerializable(NOTIFICATION_TYPE) as Response
+            userData = chatNotifcation
+            if (chatNotifcation?.order != null && chatNotifcation?.order?.orderStatus != null)
+                userData?.stepNumber = chatNotifcation?.order?.orderStatus!!.minus(2)
+            mListener?.onOrderProcessFragmentInteract(userData!!)
+        }*/
 
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
@@ -256,8 +265,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             if (it != null && it.response != null) {
                 response = it.response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
+
                 status = it.response.order.orderStatus
                 orderId = it.response.order.id
+
                 if (orderId == null) {
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
@@ -277,13 +288,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 else
                     step_view_order_process.done(true)
 
-                if (arguments?.getString(NOTIFICATION_TYPE) !=null && arguments?.getString(NOTIFICATION_TYPE)!=""){
-                    userData = response
-                    userData?.stepNumber = step
-                    mListener?.onOrderProcessFragmentInteract(userData!!)
-                }
+               /* if (MainActivity.isNotificationChat){
+                    mListener?.onOrderProcessFragmentInteract(response)
+                }*/
                 observeOrderDetails.postValue(response)
-
 //                setUiData()
             }
         })
@@ -375,13 +383,20 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         observeOrderDetails.observe(this, Observer {
             if (it != null) {
+                //should be added
+               /* userData = it
+                if (MainActivity.isNotificationChat) {
+                    userData!!.stepNumber = step
+                    mListener?.onOrderProcessFragmentInteract(userData!!)
+                    MainActivity.isNotificationChat = false
+                }*/
                 setUiData()
             }
         })
-        launch(Dispatchers.Main) {
+       /* launch(Dispatchers.Main) {
             //            setUiData()
             setUi()
-        }
+        }*/
 
     }
 
@@ -394,8 +409,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
                 changeDriverStatusCustomDialog.showDialog(activity!!, this)
                 model.subscribeSocketError()
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -419,8 +434,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                 .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
                         )
                 }
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
 
         }
@@ -444,8 +459,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         )
                     }
                 }
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -481,8 +496,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 userData?.stepNumber = step
                 args?.putSerializable(ARG_COURIER, userData)
                 Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -497,7 +512,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             userData = response
             args = Bundle()
             args?.putSerializable(ARG_COURIER, userData)
-
         }
 
 
@@ -598,6 +612,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             updateOrderStatusModel.orderId = response.order.id
             clientName = response.user.fullName
             clientPhoneNumber = response.user.phoneNumber
+
             orderPrice = if (response.price == null) response.order.price.toString() else response.price.toString()
 
             Log.d(TAG, clientPhoneNumber)
@@ -611,7 +626,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         .placeholder(R.drawable.ic_logo)
                 Glide
                         .with(activity)
-                        .load(imageBaseUrl+response.user.profilePictureUrl)
+                        .load(imageBaseUrl + response.user.profilePictureUrl)
                         .apply(options)
                         .into(iv_search_driver_loading)
             }
@@ -638,7 +653,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         easyWayLocation.endUpdates()
         super.onPause()
     }
-
 
 
     override fun onDestroy() {

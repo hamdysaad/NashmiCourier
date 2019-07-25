@@ -71,6 +71,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         CoroutineScope, View.OnClickListener {
 
 
+
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
@@ -90,23 +91,24 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun checkNotification() {
         if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
             return
-
         try {
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
             launchService()
-            Handler().postDelayed({
 
                 when (notificationType) {
                     NotificationType.CHAT_MESSAGE -> {
-                        val args = Bundle()
+                        /*if (orderDetails != null)
+                        navigateToChatFragment(orderDetails!!)*/
+                        isNotificationChat = true
+
+                     /*   val args = Bundle()
                         args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
-                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, null)
+                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, null)*/
                     }
                 }
-            }, 0)
-
         } catch (e: Exception) {
+
         } finally {
             FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
         }
@@ -146,17 +148,24 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
+
     override fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location) {
         this.lastLocation = lastLocation
         if (SocketService.instance == null)
             launchService()
 
+        this.orderDetails = orderDetails
         Handler().postDelayed({
-            val args = Bundle()
-            args.putSerializable(DRIVER_STATE_OBEJCT, orderDetails)
-            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
+            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
         }, 2000)
     }
+
+    private fun navigateToChatFragment(orderDetails: Response) {
+        val args = Bundle()
+        args.putSerializable(ARG_COURIER, orderDetails)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args)
+    }
+
 
     override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
         this.lastLocation = lastLocation
@@ -181,8 +190,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onOrderProcessFragmentInteract(userData: Response) {
         val args = Bundle()
         args.putSerializable(ARG_COURIER, userData)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, navOptions)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args/*, navOptions*/)
     }
+
+
 
     override fun onChatFragmentInteract(type: Int) {
         when (type) {
@@ -219,6 +230,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     companion object {
         var isUpdateLocationOn = false
         var isFcmSent = false
+        var isNotificationChat = false
     }
 
 
@@ -238,6 +250,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var callUs: String? = null
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var mListener: MainActivityListener? = null
+    private var orderDetails: Response? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -266,10 +279,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
         }
 
-//        checkNotification()
+        checkNotification()
 
         fbOrderReceived.setOnClickListener(this)
-
         ib_menu_main_fragment.setOnClickListener(this)
     }
 
