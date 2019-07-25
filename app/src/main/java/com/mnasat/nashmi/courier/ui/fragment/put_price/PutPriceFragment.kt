@@ -24,6 +24,7 @@ import rx.android.schedulers.AndroidSchedulers
 import java.io.File
 import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent
+import android.widget.Toast
 
 
 private const val ARG_PARAM1 = "param1"
@@ -47,7 +48,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         }
     }
 
-    var v: View? =null
+    var v: View? = null
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         v = inflater.inflate(R.layout.layout_put_price, container, false)
@@ -84,10 +85,13 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     override fun onClick(v: View?) {
         when (v) {
             btnSend -> {
-                sendIssueInvoice()
-                (activity as MainActivity).removeFragment(this)
+                if (NetworkingUtils.isNetworkConnected) {
+                    sendIssueInvoice()
+                    (activity as MainActivity).removeFragment(this)
+                } else {
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                }
             }
-
             uploadPhoto -> {
                 initImageChooser()
             }
@@ -112,7 +116,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
     override fun onStop() {
         super.onStop()
-        hideKeyboardFromFragment(activity!!,v!!)
+        hideKeyboardFromFragment(activity!!, v!!)
         keyboardAdjustResize(activity!!)
     }
 

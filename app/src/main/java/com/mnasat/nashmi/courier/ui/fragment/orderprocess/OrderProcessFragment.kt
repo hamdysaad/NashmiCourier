@@ -81,17 +81,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
     override fun changeStatus(id: Int) {
         if (id == 1) {
-            Log.d(TAG, "step " + step)
-            updateOrderStatusModel.status = step + 2
-            updateOrderStatusModel.orderId = response?.order?.id
-            Log.d(TAG, "Status " + updateOrderStatusModel.status)
-            Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
-            moveToNextStep(step)
-            cancelOrderContainer.visibility = View.GONE
-            userData?.isDisableCancelOrder = true
-            orderStatus.postValue(step)
-
+                Log.d(TAG, "step " + step)
+                updateOrderStatusModel.status = step + 2
+                updateOrderStatusModel.orderId = response?.order?.id
+                Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
+                model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+                moveToNextStep(step)
+                cancelOrderContainer.visibility = View.GONE
+                userData?.isDisableCancelOrder = true
+                orderStatus.postValue(step)
         }
 
     }
@@ -390,65 +389,66 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         super.onViewCreated(view, savedInstanceState)
 
         btnChangeStatus.setOnClickListener {
-            step++
-            val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
-            changeDriverStatusCustomDialog.showDialog(activity!!, this)
-            model.subscribeSocketError()
-
+            if (NetworkingUtils.isNetworkConnected) {
+                step++
+                val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
+                changeDriverStatusCustomDialog.showDialog(activity!!, this)
+                model.subscribeSocketError()
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            }
         }
 
 
         tvMapbox.setOnClickListener {
-            when {
-                step < 2 ->
+            if (NetworkingUtils.isNetworkConnected) {
+                when {
+                    step < 2 ->
 
-                    startActivity(Intent(activity, MapBoxActivity::class.java)
-                            .putExtra(CURRENT_LAT, oldLocationLat)
-                            .putExtra(CURRENT_LNG, oldLocationLong)
-                            .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
-                            .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
-                    )
-                else ->
-                    startActivity(Intent(activity, MapBoxActivity::class.java)
-                            .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
-                            .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
-                            .putExtra(DROPOFF_LAT, response?.order.dropOffLocation.latitude)
-                            .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
-                    )
+                        startActivity(Intent(activity, MapBoxActivity::class.java)
+                                .putExtra(CURRENT_LAT, oldLocationLat)
+                                .putExtra(CURRENT_LNG, oldLocationLong)
+                                .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
+                                .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                        )
+                    else ->
+                        startActivity(Intent(activity, MapBoxActivity::class.java)
+                                .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
+                                .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                                .putExtra(DROPOFF_LAT, response?.order.dropOffLocation.latitude)
+                                .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
+                        )
+                }
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
             }
 
         }
 
         tvGoogleMap.setOnClickListener {
-            when {
-                step < 2 -> {
+            if (NetworkingUtils.isNetworkConnected) {
+                when {
+                    step < 2 -> {
 
-                    loadNavigationView("" + oldLocationLat,
-                            "" + oldLocationLong,
-                            "" + response?.order.pickupLocation.latitude,
-                            "" + response?.order.pickupLocation.longitude
-                    )
+                        loadNavigationView("" + oldLocationLat,
+                                "" + oldLocationLong,
+                                "" + response?.order.pickupLocation.latitude,
+                                "" + response?.order.pickupLocation.longitude
+                        )
+                    }
+                    else -> {
+                        loadNavigationView("" + response?.order.pickupLocation.latitude,
+                                "" + response?.order.pickupLocation.longitude,
+                                "" + response?.order.dropOffLocation.latitude,
+                                "" + response?.order.dropOffLocation.longitude
+                        )
+                    }
                 }
-                else -> {
-                    loadNavigationView("" + response?.order.pickupLocation.latitude,
-                            "" + response?.order.pickupLocation.longitude,
-                            "" + response?.order.dropOffLocation.latitude,
-                            "" + response?.order.dropOffLocation.longitude
-                    )
-                }
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
             }
         }
 
-
-
-        //added recently
-
-
-        /* model.observerRateResponse.observe(this, Observer {
-             if (it != null && it.response) {
-                 finishOrder()
-             }
-         })*/
 
         btn_cancel_order_order_process.setOnClickListener {
             val cancelOrderDialog = CancelOrderDialog()
@@ -468,18 +468,22 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
 
         ib_chat_driver_order_process.setOnClickListener {
-            if (SocketService.instance == null || SocketService.instance?.connection?.isConnected == false) {
-                val customServiceIntent = Intent(activity, SocketService::class.java)
-                val b = Bundle()
-                b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT, "").toDouble())
-                b.putDouble(USER_CURRENT_LONG, FastSave.getInstance().getString(USER_CACHED_LNG, "").toDouble())
-                customServiceIntent.putExtras(b)
-                ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
-                activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
+            if (NetworkingUtils.isNetworkConnected) {
+                if (SocketService.instance == null || SocketService.instance?.connection?.isConnected == false) {
+                    val customServiceIntent = Intent(activity, SocketService::class.java)
+                    val b = Bundle()
+                    b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT, "").toDouble())
+                    b.putDouble(USER_CURRENT_LONG, FastSave.getInstance().getString(USER_CACHED_LNG, "").toDouble())
+                    customServiceIntent.putExtras(b)
+                    ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
+                    activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
+                }
+                userData?.stepNumber = step
+                args?.putSerializable(ARG_COURIER, userData)
+                Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
             }
-            userData?.stepNumber = step
-            args?.putSerializable(ARG_COURIER, userData)
-            Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
         }
 
 
