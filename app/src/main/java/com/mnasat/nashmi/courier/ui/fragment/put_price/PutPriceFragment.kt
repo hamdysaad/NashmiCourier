@@ -100,7 +100,10 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                 initImageChooser()
             }
             ivClose -> {
-                (activity as MainActivity).removeFragment(this)
+                when (activity) {
+                    is MainActivity -> (activity as MainActivity).removeFragment(this)
+                    else -> (activity as CloseOrderActivity).removeFragment(this)
+                }
             }
         }
     }
@@ -122,14 +125,19 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         super.onStop()
         hideKeyboardFromFragment(activity!!, v!!)
         keyboardAdjustResize(activity!!)
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-//        (activity as MainActivity).hideFragmentContainer()
+        if (activity is MainActivity)
+            (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+
     }
 
     override fun onDestroy() {
         super.onDestroy()
         if (isAdded) {
-            (activity as MainActivity).removeFragment(this)
+            when (activity) {
+                is MainActivity -> (activity as MainActivity).removeFragment(this)
+                else -> (activity as CloseOrderActivity).removeFragment(this)
+            }
+
         }
     }
 
@@ -179,7 +187,12 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         view!!.requestFocus()
         view!!.setOnKeyListener { v, keyCode, event ->
             if (event.action == KeyEvent.ACTION_UP && keyCode == KEYCODE_BACK) {
-                (activity as MainActivity).removeFragment(this@PutPriceFragment)
+
+                when (activity) {
+                    is MainActivity -> (activity as MainActivity).removeFragment(this)
+                    else -> (activity as CloseOrderActivity).removeFragment(this)
+                }
+//                (activity as MainActivity).removeFragment(this@PutPriceFragment)
                 true
             } else false
         }

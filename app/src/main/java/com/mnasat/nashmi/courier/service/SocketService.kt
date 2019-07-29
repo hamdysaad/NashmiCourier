@@ -64,10 +64,11 @@ class SocketService : Service(), HubConnectionListener {
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
-            doConnectSocket()
-           /* if (!isServiceFinished) {
+            if (NetworkingUtils.isNetworkConnected)
                 doConnectSocket()
-            }*/
+            /* if (!isServiceFinished) {
+                 doConnectSocket()
+             }*/
         }
     }
 
@@ -82,7 +83,7 @@ class SocketService : Service(), HubConnectionListener {
         sendMessage(event, parameters)
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
-        if ( isFirstLaunch<2)
+        if (isFirstLaunch < 2)
             updateDriverLocation()
 
         thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
@@ -100,7 +101,7 @@ class SocketService : Service(), HubConnectionListener {
             try {
                 Thread.sleep(3000)
                 doConnectSocket()
-            }catch (e: InterruptedException){
+            } catch (e: InterruptedException) {
 
             }
 
@@ -112,7 +113,7 @@ class SocketService : Service(), HubConnectionListener {
         exception!!.printStackTrace()
         isSocketConnected = false
 
-        if (exception is java.lang.RuntimeException){
+        if (exception is java.lang.RuntimeException) {
             doConnectSocket()
         }
 
@@ -210,7 +211,7 @@ class SocketService : Service(), HubConnectionListener {
             connection!!.connect()
             connection?.addListener(this)
             if (isSocketConnected)
-            sendMessage(event, parameters)
+                sendMessage(event, parameters)
         }
     }
 
@@ -225,7 +226,7 @@ class SocketService : Service(), HubConnectionListener {
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
 
-    private fun onOrderReceived(orderDetails : String) {
+    private fun onOrderReceived(orderDetails: String) {
         val mainActivityIntent = Intent(ORDER_DETAILS)
         mainActivityIntent.putExtra(NOTIFICATION_DATA, orderDetails)
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)

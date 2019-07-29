@@ -147,7 +147,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
-            android:text="@string/delivery_cost_35"
+            tools:text="@string/delivery_cost_35"
             android:textColor="@color/ashgrey"
             android:textSize="14sp"
             app:layout_constraintEnd_toStartOf="@+id/btnLocation"

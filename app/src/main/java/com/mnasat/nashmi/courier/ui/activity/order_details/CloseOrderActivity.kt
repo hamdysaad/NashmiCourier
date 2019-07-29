@@ -16,6 +16,7 @@ import android.location.LocationListener
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.RecyclerView
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -53,7 +54,18 @@ class CloseOrderActivity : BaseActivity(),
             ivBack -> finish()
             tvOrderPrice -> {
                 fragmentContainer.visibility = View.VISIBLE
-                supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, PutPriceFragment.newInstance()).addToBackStack("").commit()
+                scrollView.visibility = View.GONE
+                supportFragmentManager.beginTransaction().add(R.id.fragmentContainer, PutPriceFragment.newInstance()).addToBackStack("").commit()
+            }
+        }
+    }
+
+    private fun setupFragmentPopListener() {
+        supportFragmentManager.addOnBackStackChangedListener {
+            val backCount = supportFragmentManager.backStackEntryCount
+            if (backCount<1){
+                fragmentContainer.visibility = View.GONE
+                scrollView.visibility = View.VISIBLE
             }
         }
     }
@@ -95,6 +107,8 @@ class CloseOrderActivity : BaseActivity(),
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
 
         viewModel = ViewModelProviders.of(this).get(OrderDetailsViewModel::class.java)
+
+//        setupFragmentPopListener()
 
         lastLocationLiveData.observe(this, Observer {
             detectLocation(false)
@@ -156,6 +170,8 @@ class CloseOrderActivity : BaseActivity(),
                 if (user?.order?.price == null || user?.order?.price!!.equals(0.0)) {
                     tvOrderPrice.text = getString(R.string.set_a_price)
                     tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
+                }else{
+                    tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
                 }
                 if (user!!.distance != null)
                     calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
@@ -167,7 +183,8 @@ class CloseOrderActivity : BaseActivity(),
                     if (user!!.order != null)
                         tvDeliveryFees.text = user!!.order.deliveryFee.toString()
 
-                tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
+
+
                 if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "" && user!!.price != null)
                     tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
                 else {
@@ -194,6 +211,7 @@ class CloseOrderActivity : BaseActivity(),
 
     fun removeFragment(fragment: androidx.fragment.app.Fragment) {
         fragmentContainer.visibility = View.GONE
+        scrollView.visibility = View.VISIBLE
         supportFragmentManager.beginTransaction().remove(fragment).addToBackStack("").commit()
     }
 
