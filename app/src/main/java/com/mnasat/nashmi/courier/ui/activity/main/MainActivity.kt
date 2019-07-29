@@ -102,9 +102,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         navigateToChatFragment(orderDetails!!)*/
                         isNotificationChat = true
 
-                     /*   val args = Bundle()
+                        val args = Bundle()
                         args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
-                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, null)*/
+                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, null)
                     }
                 }
         } catch (e: Exception) {
@@ -155,9 +155,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             launchService()
 
         this.orderDetails = orderDetails
-        Handler().postDelayed({
+//        Handler().postDelayed({
             Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
-        }, 2000)
+//        }, 2000)
     }
 
     private fun navigateToChatFragment(orderDetails: Response) {
@@ -262,7 +262,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         initIntercomUserData()
         initializeMapBox()
         initNavOptions()
-
+        launchService()
         setFloatingButtonVisibility(false)
         runOnUiThread {
             initSideMenuDirectionAndBg()

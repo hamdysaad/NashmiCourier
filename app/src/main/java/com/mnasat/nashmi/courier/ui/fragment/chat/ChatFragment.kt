@@ -77,7 +77,10 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 locationUtils.getCurrentLatLng(activity!!)
                 locationUtils.currentLatLng.observe(this, androidx.lifecycle.Observer {
                     val messageRequest = MessageRequest()
-                    messageRequest.orderId = user.order.id
+                    if (user.order != null)
+                        messageRequest.orderId = user.order.id
+                    else
+                        messageRequest.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                     messageRequest.type = MessageResponse.LOCATION
                     messageRequest.location!!.latitude = it!!.latitude
                     messageRequest.location!!.longitude = it.longitude
@@ -102,13 +105,23 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
             CURRENT_ORDER_DETAILS -> {
                 val orderDetailsDialog = OrderDetailsDialog()
-                orderDetailsDialog.showDialog(activity!!, user.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
+                if (user.items != null) {
+                    orderDetailsDialog.showDialog(activity!!, user.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
 
-                    override fun onOrderDetailsInteraction(reasonId: Int) {
+                        override fun onOrderDetailsInteraction(reasonId: Int) {
 
-                    }
+                        }
 
-                })
+                    })
+                }else{
+                    orderDetailsDialog.showDialog(activity!!, user.order.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
+
+                        override fun onOrderDetailsInteraction(reasonId: Int) {
+
+                        }
+
+                    })
+                }
             }
         }
     }
@@ -282,7 +295,10 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
             if (NetworkingUtils.isNetworkConnected) {
                 val req = MessageRequest()
-                req.orderId = user.order.id
+                if (user.order != null)
+                    req.orderId = user.order.id
+                else
+                    req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 req.imageBase64 = encodeBitmapToBase64(bitmap)!!
                 req.type = MessageResponse.IMAGE
                 model.sendMessage(req)

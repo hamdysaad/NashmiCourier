@@ -143,10 +143,13 @@ class CloseOrderActivity : BaseActivity(),
             tvRating.text = user!!.user.rate.toString()
             tvPickUp.text = user!!.order.pickupGeoLocation
             tvDestination.text = user!!.order.dropOffGeoLocation
-            var calculatedPlaceDistance : BigDecimal? = null
+            var calculatedPlaceDistance: BigDecimal? = null
 
             if (!isFromMyOrders) {
-                calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
+                if (user!!.distance != null)
+                    calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
+                else
+                    calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
                 tvDeliveryFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
                 if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "" && user!!.price != null)
                     tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
@@ -161,7 +164,7 @@ class CloseOrderActivity : BaseActivity(),
             tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
             if (user!!.items != null) {
                 initListItems(user!!.items as ArrayList<Item>)
-            }else{
+            } else {
                 initListItems(user!!.order.items as ArrayList<Item>)
             }
         }

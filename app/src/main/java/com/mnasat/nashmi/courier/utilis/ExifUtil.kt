@@ -1,4 +1,3 @@
-
 package com.mnasat.nashmi.courier.utilis
 
 import android.graphics.Bitmap
@@ -68,10 +67,10 @@ private fun getExifOrientation(src: String): Int {
     try {
         */
 /**
-         * if your are targeting only api level >= 5
-         * ExifInterface exif = new ExifInterface(src);
-         * orientation = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
-         *//*
+ * if your are targeting only api level >= 5
+ * ExifInterface exif = new ExifInterface(src);
+ * orientation = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
+ *//*
 
         if (Build.VERSION.SDK_INT >= 21) {
             val exifClass = Class.forName("android.media.ExifInterface")
@@ -145,23 +144,44 @@ fun decodeFile(filePath: String) :Bitmap {
 //API 19 and above
 fun getRealPathFromURI(context: Context, uri: Uri): String {
     var filePath = ""
-    val wholeID = DocumentsContract.getDocumentId(uri)
+//    try {
+        val wholeID = DocumentsContract.getDocumentId(uri)
 
-    // Split at colon, use second item in the array
-    val id = wholeID.split(":".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()[1]
+        // Split at colon, use second item in the array
+        val id = wholeID.split(":".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()[1]
 
-    val column = arrayOf(MediaStore.Images.Media.DATA)
+        val column = arrayOf(MediaStore.Images.Media.DATA)
 
-    // where id is equal to
-    val sel = MediaStore.Images.Media._ID + "=?"
-    val cursor = context.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-            column, sel, arrayOf(id), null)
+        // where id is equal to
+        val sel = MediaStore.Images.Media._ID + "=?"
+        val cursor = context.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                column, sel, arrayOf(id), null)
 
-    val columnIndex = cursor.getColumnIndex(column[0])
+        val columnIndex = cursor.getColumnIndex(column[0])
 
-    if (cursor.moveToFirst()) {
-        filePath = cursor.getString(columnIndex)
-    }
-    cursor.close()
+        if (cursor.moveToFirst()) {
+            filePath = cursor.getString(columnIndex)
+        }
+        cursor.close()
+   /* } catch (e: IllegalArgumentException) {
+        e.printStackTrace()
+    }*/
+
     return filePath
+
+}
+
+
+ fun getRealPathFromURI(contentURI: Uri, context: Context): String? {
+    var result: String = ""
+    val cursor = context.contentResolver.query(contentURI, null, null, null, null)
+    if (cursor == null) { // Source is Dropbox or other similar local file path
+        result = contentURI.path
+    } else {
+        cursor!!.moveToFirst()
+        val idx = cursor!!.getColumnIndex(MediaStore.Images.ImageColumns.DATA)
+        result = cursor!!.getString(idx)
+        cursor!!.close()
+    }
+    return result
 }

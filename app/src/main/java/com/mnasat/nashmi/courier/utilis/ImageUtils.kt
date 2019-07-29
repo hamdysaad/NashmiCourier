@@ -183,11 +183,16 @@ private fun calculateInSampleSize(options: BitmapFactory.Options,
 private fun rotateImageIfRequired(context: Context, img: Bitmap, selectedImage: Uri): Bitmap {
 
     val input = context.contentResolver.openInputStream(selectedImage)
-    val ei: androidx.exifinterface.media.ExifInterface
+    var ei: androidx.exifinterface.media.ExifInterface
     if (Build.VERSION.SDK_INT > 23)
         ei = androidx.exifinterface.media.ExifInterface(input!!)
     else
-        ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(context,selectedImage))
+        try {
+            ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(context,selectedImage))
+        }catch (e: IllegalArgumentException){
+            ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(selectedImage,context)!!)
+        }
+
 
     val orientation = ei.getAttributeInt(androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION, androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL)
 

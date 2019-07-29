@@ -264,6 +264,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
             if (it != null && it.response != null) {
                 response = it.response
+                userData = it.response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
 
                 status = it.response.order.orderStatus
