@@ -25,6 +25,7 @@ import java.io.File
 import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent
 import android.widget.Toast
+import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 
 
 private const val ARG_PARAM1 = "param1"
@@ -87,7 +88,10 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             btnSend -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     sendIssueInvoice()
-                    (activity as MainActivity).removeFragment(this)
+                    when (activity) {
+                        is MainActivity -> (activity as MainActivity).removeFragment(this)
+                        else -> (activity as CloseOrderActivity).removeFragment(this)
+                    }
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }

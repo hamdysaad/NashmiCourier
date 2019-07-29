@@ -39,7 +39,7 @@ class BalancePerWeekFragment : androidx.fragment.app.Fragment(), BalancePerWeekA
         }
     }
 
-    private var layoutManager: androidx.recyclerview.widget.RecyclerView.LayoutManager? = null
+    private var layoutManager: RecyclerView.LayoutManager? = null
     private var balanceList = ArrayList<Response>()
     private var myBalanceAdapter: BalancePerWeekAdapter? = null
     private lateinit var viewModel: BalanceViewModel

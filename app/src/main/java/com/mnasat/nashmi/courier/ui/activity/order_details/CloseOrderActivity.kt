@@ -15,6 +15,7 @@ import com.google.android.gms.maps.model.LatLng
 import android.location.LocationListener
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -23,6 +24,7 @@ import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
@@ -49,6 +51,10 @@ class CloseOrderActivity : BaseActivity(),
             }
             btnCloseOrder -> finish()
             ivBack -> finish()
+            tvOrderPrice -> {
+                fragmentContainer.visibility = View.VISIBLE
+                supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, PutPriceFragment.newInstance()).addToBackStack("").commit()
+            }
         }
     }
 
@@ -117,6 +123,7 @@ class CloseOrderActivity : BaseActivity(),
         ibCall.setOnClickListener(this)
         btnCloseOrder.setOnClickListener(this)
         ivBack.setOnClickListener(this)
+        tvOrderPrice.setOnClickListener(this)
     }
 
     override fun onMapReady(googleMap: GoogleMap?) {
@@ -146,19 +153,24 @@ class CloseOrderActivity : BaseActivity(),
             var calculatedPlaceDistance: BigDecimal? = null
 
             if (!isFromMyOrders) {
+                if (user?.order?.price == null || user?.order?.price!!.equals(0.0)) {
+                    tvOrderPrice.text = getString(R.string.set_a_price)
+                    tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
+                }
                 if (user!!.distance != null)
                     calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
                 else
                     calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
                 if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
-                tvDeliveryFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
+                    tvDeliveryFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
                 else
-                    tvDeliveryFees.text = user!!.order.deliveryFee.toString()
+                    if (user!!.order != null)
+                        tvDeliveryFees.text = user!!.order.deliveryFee.toString()
 
                 tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
                 if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "" && user!!.price != null)
                     tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
-                else{
+                else {
                     val totalPrice = user?.order!!.deliveryFee + user?.order!!.price
                     tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                 }
@@ -178,6 +190,13 @@ class CloseOrderActivity : BaseActivity(),
             }
         }
     }
+
+
+    fun removeFragment(fragment: androidx.fragment.app.Fragment) {
+        fragmentContainer.visibility = View.GONE
+        supportFragmentManager.beginTransaction().remove(fragment).addToBackStack("").commit()
+    }
+
 
     private fun initMap() {
         map?.uiSettings?.isCompassEnabled = false

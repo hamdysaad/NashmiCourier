@@ -252,6 +252,9 @@
     <string name="notes">ملاحظات</string>
     <string name="delivery_fee">رسوم التوصيل</string>
     <string name="cant_issue_invoice">لا يمكن إصدار الفاتورة قبل استلام الطلب</string>
+    <string name="order_price">سعر الطلب</string>
+    <string name="bill">رسوم</string>
+    <string name="set_a_price">ضع سعر</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

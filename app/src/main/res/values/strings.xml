@@ -223,6 +223,7 @@
     <string name="select_app_language">Select app language</string>
     <string name="please_select_order_id">Please select order id</string>
     <string name="set_a_price_for_the_order">Set a price for the order</string>
+    <string name="set_a_price">Set price</string>
     <string name="price">Price</string>
     <string name="you_can_upload_a_photo_of_the_invoice">You can upload a photo of the invoice</string>
     <string name="order_details">Order details</string>
@@ -268,6 +269,8 @@
     <string name="notes">Notes</string>
     <string name="delivery_fee">Delivery fee</string>
     <string name="cant_issue_invoice">Can\'t issue invoice before picking order up</string>
+    <string name="order_price">Order price</string>
+    <string name="bill">Bill</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
