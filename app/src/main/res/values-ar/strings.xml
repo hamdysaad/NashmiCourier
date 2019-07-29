@@ -251,6 +251,7 @@
     <string name="order_cancelled_by_system">لا يوجد نشمى</string>
     <string name="notes">ملاحظات</string>
     <string name="delivery_fee">رسوم التوصيل</string>
+    <string name="cant_issue_invoice">لا يمكن إصدار الفاتورة قبل استلام الطلب</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

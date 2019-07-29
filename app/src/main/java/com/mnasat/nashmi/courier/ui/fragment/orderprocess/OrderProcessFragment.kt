@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 
 import android.Manifest
+import android.animation.TimeInterpolator
 import android.animation.ValueAnimator
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
@@ -60,6 +61,7 @@ import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
+import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.coroutines.*
@@ -82,6 +84,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     override fun changeStatus(id: Int) {
         if (id == 1) {
             Log.d(TAG, "step " + step)
+
+            if (step == 4 && FastSave.getInstance().getString(IS_ISSUE_INVOICED, "")!= TRUE){
+                step--
+                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+                return
+            }
             updateOrderStatusModel.status = step + 2
             updateOrderStatusModel.orderId = response?.order?.id
             Log.d(TAG, "Status " + updateOrderStatusModel.status)
@@ -466,7 +474,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
 
 
-        btn_cancel_order_order_process.setOnClickListener {
+        cancelOrderContainer.setOnClickListener {
             val cancelOrderDialog = CancelOrderDialog()
             cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
                 override fun cancelOrder(reasonId: Int) {

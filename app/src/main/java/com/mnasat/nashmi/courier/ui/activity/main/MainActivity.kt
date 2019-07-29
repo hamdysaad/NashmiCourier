@@ -19,6 +19,7 @@ import android.widget.ImageView
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
+import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -375,6 +376,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, fragment).addToBackStack("").commit()
     }
 
+
+    fun addFragmentWithMargin(fragment: androidx.fragment.app.Fragment) {
+        emptyView.visibility = View.VISIBLE
+        normalFragContainer.visibility = View.VISIBLE
+        supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, fragment).addToBackStack("").commit()
+    }
+
     fun removeFragment(fragment: androidx.fragment.app.Fragment) {
         normalFragContainer.visibility = View.GONE
         supportFragmentManager.beginTransaction().remove(fragment).addToBackStack("").commit()
@@ -621,6 +629,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun removeMarginBetweenToolbarAndFrag() {
         emptyView.visibility = View.GONE
     }
+
+    fun hideFragmentContainer() {
+        fragContainer.visibility = View.GONE
+    }
+
 
     fun setMarginBetweenToolbarAndFrag() {
         emptyView.visibility = View.VISIBLE

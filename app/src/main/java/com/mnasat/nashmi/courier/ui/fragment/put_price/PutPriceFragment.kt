@@ -118,6 +118,8 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         super.onStop()
         hideKeyboardFromFragment(activity!!, v!!)
         keyboardAdjustResize(activity!!)
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+//        (activity as MainActivity).hideFragmentContainer()
     }
 
     override fun onDestroy() {
@@ -181,12 +183,8 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
     companion object {
         @JvmStatic
-        fun newInstance(/*param1: String, param2: String*/) =
+        fun newInstance() =
                 PutPriceFragment().apply {
-                    /* arguments = Bundle().apply {
-                         putString(ARG_PARAM1, param1)
-                         putString(ARG_PARAM2, param2)
-                     }*/
                 }
     }
 }

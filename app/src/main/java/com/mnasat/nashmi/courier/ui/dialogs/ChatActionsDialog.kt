@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.*
@@ -38,6 +39,7 @@ class ChatActionsDialog : View.OnClickListener {
     private var orderDetails: LinearLayout? = null
     private var cancelOrderLine: View? = null
     private var issue_invoice_line: View? = null
+    private var stepNumber : Int?= null
 
     fun showDialog(activity: Activity, chatActionsListener: ChatActionsListener, isDisableCancelOrder: Boolean, stepNumber: Int) {
         dialog = Dialog(activity)
@@ -56,6 +58,7 @@ class ChatActionsDialog : View.OnClickListener {
         cancelOrderLine = dialog?.findViewById(R.id.cancelOrderLine)
         issue_invoice_line = dialog?.findViewById(R.id.issue_invoice_line)
 
+        this.stepNumber = stepNumber
         if (FastSave.getInstance().getString(IS_ISSUE_INVOICED,"") != ""){
             issuingAnInvoice?.visibility = View.GONE
             issue_invoice_line?.visibility = View.GONE
@@ -97,8 +100,12 @@ class ChatActionsDialog : View.OnClickListener {
                 dialog?.dismiss()
             }
             issuingAnInvoice -> {
-                mListener?.onChatActionsInteraction(ISSUING_INVOICE)
-                dialog?.dismiss()
+                if (stepNumber != null && stepNumber!! < 2)
+                    Toast.makeText(context,context?.getString(R.string.cant_issue_invoice),Toast.LENGTH_SHORT).show()
+                else {
+                    mListener?.onChatActionsInteraction(ISSUING_INVOICE)
+                    dialog?.dismiss()
+                }
             }
             viewShareLocation -> {
                 mListener?.onChatActionsInteraction(SHARE_LOCATION)

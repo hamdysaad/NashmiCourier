@@ -267,6 +267,7 @@
     <string name="order_cancelled_by_system">Cancelled By System</string>
     <string name="notes">Notes</string>
     <string name="delivery_fee">Delivery fee</string>
+    <string name="cant_issue_invoice">Can\'t issue invoice before picking order up</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
