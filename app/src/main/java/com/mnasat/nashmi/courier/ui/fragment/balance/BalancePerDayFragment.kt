@@ -47,7 +47,7 @@ class BalancePerDayFragment : androidx.fragment.app.Fragment(), BalancePerDayAda
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
+        layoutManager = LinearLayoutManager(activity)
         balancePerDayAdapter = BalancePerDayAdapter(balanceList,activity!!,this)
         rvMyWallet.layoutManager = layoutManager
         rvMyWallet.setHasFixedSize(true)

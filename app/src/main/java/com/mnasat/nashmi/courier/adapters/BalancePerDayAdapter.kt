@@ -20,7 +20,7 @@ import java.util.ArrayList
  */
 
 class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context, internal var onItemClickListener: OnItemClickListener)
-         : androidx.recyclerview.widget.RecyclerView.Adapter<BalancePerDayAdapter.ViewHolder>() {
+         : RecyclerView.Adapter<BalancePerDayAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BalancePerDayAdapter.ViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -36,7 +36,7 @@ class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context,
             holder.tvOrderStatus.text = list[position].orderStatusValue
             holder.tvPickupLocation.text = list[position].pickupLocationDetails
             holder.tvDropOffLocation.text = list[position].dropOffLocationDetails
-            holder.tvPrice.text ="" + list[position].price + " " +mContext.getString(R.string.sar)
+            holder.tvPrice.text ="" + list[position].deliveryFee + " " +mContext.getString(R.string.sar)
         }
     }
 
@@ -44,7 +44,7 @@ class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context,
         return list.size
     }
 
-    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView){
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
         val tvHashName: TextView = itemView.tvHashName
         val tvPickupLocation : TextView= itemView.tvPlaceName
         val tvDropOffLocation: TextView = itemView.tvPlaceAddress

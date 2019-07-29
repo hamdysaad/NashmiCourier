@@ -23,6 +23,9 @@ public class Response implements Serializable
     @SerializedName("price")
     @Expose
     private Double price;
+    @SerializedName("deliveryFee")
+    @Expose
+    private Double deliveryFee;
     @SerializedName("pickupLocation")
     @Expose
     private PickupLocation pickupLocation;
@@ -71,6 +74,14 @@ public class Response implements Serializable
 
     public Double getPrice() {
         return price;
+    }
+
+    public Double getDeliveryFee() {
+        return deliveryFee;
+    }
+
+    public void setDeliveryFee(Double deliveryFee) {
+        this.deliveryFee = deliveryFee;
     }
 
     public void setPrice(Double price) {

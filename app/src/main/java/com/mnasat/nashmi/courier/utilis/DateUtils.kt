@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
+import android.text.format.DateUtils
+import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -43,8 +45,15 @@ fun extractDate(date: String,char :String) : String {
 @SuppressLint("SimpleDateFormat")
 fun convertDateToDayOfWeek(date: String) : String{
     val format1 = SimpleDateFormat("yyyy-MM-DD")
-    val dt1 = format1.parse(date)
+    val c = Calendar.getInstance()
+    try {
+        c.time = format1.parse(date)
+    } catch (e: ParseException) {
+        e.printStackTrace()
+    }
+
+    c.add(Calendar.DATE, -1)
     val format2 = SimpleDateFormat("EEEE")
-    val day = format2.format(dt1)
+    val day = format2.format(c.time)
     return day
 }
