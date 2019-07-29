@@ -150,9 +150,18 @@ class CloseOrderActivity : BaseActivity(),
                     calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
                 else
                     calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
+                if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
                 tvDeliveryFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
+                else
+                    tvDeliveryFees.text = user!!.order.deliveryFee.toString()
+
+                tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
                 if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "" && user!!.price != null)
                     tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
+                else{
+                    val totalPrice = user?.order!!.deliveryFee + user?.order!!.price
+                    tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                }
             } else {
                 calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
                 tvDeliveryFees.text = user?.order?.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
