@@ -234,13 +234,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             observeOrderDetails.postValue(response)
         }
 
-        /* if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-             chatNotifcation = arguments?.getSerializable(NOTIFICATION_TYPE) as Response
-             userData = chatNotifcation
-             if (chatNotifcation?.order != null && chatNotifcation?.order?.orderStatus != null)
-                 userData?.stepNumber = chatNotifcation?.order?.orderStatus!!.minus(2)
-             mListener?.onOrderProcessFragmentInteract(userData!!)
-         }*/
+
 
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)

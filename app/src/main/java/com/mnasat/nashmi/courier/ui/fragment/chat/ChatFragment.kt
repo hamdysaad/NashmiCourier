@@ -19,6 +19,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.addCallback
+import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
@@ -33,9 +35,11 @@ import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.ChatActionsDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.order_details.OrderDetailsDialog
+import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_chat.*
@@ -146,11 +150,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     lateinit var msgHandler: MessageHandler
     lateinit var rootView: View
     private val TAG = ChatFragment::class.java.simpleName
-    var FROM_ISSUE_INVOICE = false
-    var sendImageListener: SendImageToIssueInvoice? = null
     private var mListener: OnChatFragmentInteract? = null
     private lateinit var connectivityReceiver: SocketConnectivityReceiver
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
+    private lateinit var orderProcessViewModel: OrderProcessViewModel
+    private lateinit var mainActivityViewModel: MainActivityViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -169,6 +173,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         disableBackButton(rootView, true, activity!!)
         connectivityReceiver = SocketConnectivityReceiver()
 
+        if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
+            orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
+            mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+            mainActivityViewModel.getDriverStates()
+        }
+
         return rootView
     }
 
@@ -179,6 +189,19 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         mAdapter = MessageAdapter(this, this.context!!, mMessages)
         recyclerChat.adapter = mAdapter
         recyclerChat.layoutManager = LinearLayoutManager(activity, RecyclerView.VERTICAL, false)
+        if (userData != null) {
+            setUserData()
+        }
+
+        msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
+        btn_call_driver_chat_screen.setOnClickListener(this)
+        btnChatActions.setOnClickListener(this)
+        btn_send_message.setOnClickListener(this)
+        iv_bill_headr_chat.setOnClickListener(this)
+        btnLocation.setOnClickListener(this)
+    }
+
+    private fun setUserData(){
         if (userData != null) {
             tv_order_id_header_chat.text = FastSave.getInstance().getString(ORDER_NUMBER, "")
             tvOwnerName.text = userData!!.fullName
@@ -197,15 +220,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
 
         }
-
-        msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
-        btn_call_driver_chat_screen.setOnClickListener(this)
-        btnChatActions.setOnClickListener(this)
-        btn_send_message.setOnClickListener(this)
-        iv_bill_headr_chat.setOnClickListener(this)
-        btnLocation.setOnClickListener(this)
     }
-
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
@@ -233,6 +248,26 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         model.getChatErrorMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
             doToast(context!!, it!!)
         })
+
+
+
+        mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
+            if (it == null) return@Observer
+            if (it.response != null) {
+                user = it.response
+                userData = it.response.user
+
+                if (userData!= null){
+                    setUserData()
+                }
+            }
+        })
+
+        if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
+            requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+                mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
+            })
+        }
 
     }
 

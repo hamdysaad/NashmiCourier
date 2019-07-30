@@ -73,7 +73,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         CoroutineScope, View.OnClickListener {
 
 
-
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
@@ -98,6 +97,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             launchService()
 
+            Handler().postDelayed({
                 when (notificationType) {
                     NotificationType.CHAT_MESSAGE -> {
                         /*if (orderDetails != null)
@@ -106,9 +106,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
                         val args = Bundle()
                         args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
-                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, null)
+                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                     }
                 }
+            }, 200)
         } catch (e: Exception) {
 
         } finally {
@@ -165,13 +166,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         this.orderDetails = orderDetails
 //        Handler().postDelayed({
-            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
 //        }, 2000)
     }
 
 
     override fun onNotificationsFragmentInteraction(type: Int) {
-        when(type){
+        when (type) {
             BACK -> popUpFragment()
         }
     }
@@ -181,9 +182,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         args.putSerializable(ARG_COURIER, orderDetails)
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args)
     }
-
-
-
 
 
     override fun onOrderAccepted(orderDetails: Response) {
@@ -203,7 +201,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-
     override fun onChatFragmentInteract(type: Int) {
         when (type) {
             BACK -> {
@@ -215,6 +212,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
             CANCEL_ORDER -> {
                 restartOrderCycle()
+            }
+
+            PUSH_NOTIFICATION_BACK ->{
+                popUpFragment()
+                Navigation
+                        .findNavController(this, R.id.my_nav_host_fragment)
+                        .navigate(R.id.orderProcessFragment)
             }
         }
     }

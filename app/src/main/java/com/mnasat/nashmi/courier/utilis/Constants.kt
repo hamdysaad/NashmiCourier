@@ -122,6 +122,7 @@ const val SHARE_LOCATION = 630
 const val CANCEL_ORDER = 640
 const val MAKE_COMPLAINT = 650
 const val BACK = 660
+const val PUSH_NOTIFICATION_BACK = 45468
 const val CURRENT_ORDER_DETAILS = 670
 const val IS_ISSUE_INVOICED = "is_issue_invoiced"
 const val DRIVER_HAS_ORDER_ASSIGNED = "driver_has_order_assigned"
