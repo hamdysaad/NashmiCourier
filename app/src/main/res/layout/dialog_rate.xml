@@ -65,6 +65,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
+        android:rating="5"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_evalute_nashmi_rate" />
@@ -127,7 +128,7 @@
         android:layout_marginTop="10dp"
         android:layout_marginBottom="30dp"
         android:background="@drawable/button_selector_confirm_location"
-        android:enabled="false"
+        android:enabled="true"
         android:text="@string/btnSend"
         android:textAllCaps="false"
         android:textColor="@color/white"

@@ -801,7 +801,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         if (direction.isOK) {
                             // Do something
 
-                            addIconToMap(dropOffLocation, R.drawable.ic_home_pin)
+//                            addIconToMap(dropOffLocation, R.drawable.ic_home_pin)
                             Log.d("PickupLocation fragment", "Direction success")
                             val leg: Leg = direction.routeList[0].legList[0]
                             val directionPositionList: ArrayList<LatLng> = leg.directionPoint

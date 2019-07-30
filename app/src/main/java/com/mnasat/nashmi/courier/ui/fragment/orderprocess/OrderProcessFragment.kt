@@ -128,9 +128,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             if (hasLocationPermissions(activity!!)) {
                 ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
             } else {
-                easyWayLocation.beginUpdates()
-                oldLocationLat = easyWayLocation.latitude
-                oldLocationLong = easyWayLocation.longitude
+                try {
+                    easyWayLocation.beginUpdates()
+                    oldLocationLat = easyWayLocation.latitude
+                    oldLocationLong = easyWayLocation.longitude
+                }catch (e: SecurityException){
+
+                }
+
 
             }
         }
@@ -318,7 +323,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     cancelOrderContainer.visibility = View.GONE
                 }
                 if (it == 4) {
-                    val rateDialog = RateDialog().instance
+                    val rateDialog = RateDialog.instance
                     rateDialog?.showDialog(activity!!, object : RateDialog.RateDialogListener {
                         override fun onSendRate(rateInfo: RateInfo) {
 //                            rateDialog.dismissRateDialog()

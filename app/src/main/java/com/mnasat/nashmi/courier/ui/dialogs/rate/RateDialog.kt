@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.dialogs.rate
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Dialog
 import android.graphics.Color
@@ -39,17 +40,22 @@ class RateDialog {
     private var tvError: TextView? = null
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
 
-    private var rateDialog: RateDialog? = null
 
     // use singleton design pattern to create single instance of RetrofitClient for the app
 
+    companion object{
+    @SuppressLint("StaticFieldLeak")
+    private var rateDialog: RateDialog? = null
+
     val instance: RateDialog?
-        get() {
-            if (rateDialog == null) {
-                rateDialog = RateDialog()
+            get() {
+                if (rateDialog == null) {
+                    rateDialog = RateDialog()
+                }
+                return rateDialog
             }
-            return rateDialog
-        }
+    }
+
 
     fun showDialog(context: Activity, listener: RateDialogListener) {
         dialog = Dialog(context)
@@ -126,11 +132,13 @@ class RateDialog {
         rateInfo.notes = etNotes!!.text.toString()
         rateInfo.rate = ratebar!!.rating
         mListener.onSendRate(rateInfo)
-        dialog!!.dismiss()
+//        dialog!!.dismiss()
+        dismissRateDialog()
     }
 
     fun dismissRateDialog() {
         dialog?.dismiss()
+        rateDialog = null
     }
 
 
