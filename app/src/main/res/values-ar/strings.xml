@@ -255,6 +255,10 @@
     <string name="order_price">سعر الطلب</string>
     <string name="bill">رسوم</string>
     <string name="set_a_price">ضع سعر</string>
+    <string name="start_first_order_for_you_now">قم باول طلب لك الان</string>
+    <string name="notifications">الاشعارات</string>
+    <string name="invoice_is_issued">تم إصدار الفاتورة</string>
+
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

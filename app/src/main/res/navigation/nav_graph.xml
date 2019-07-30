@@ -154,6 +154,10 @@
         android:id="@+id/legalFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment"
         android:label="LegalFragment" />
-
+    <fragment
+        android:id="@+id/notificationsFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment"
+        android:label="fragment_notifications"
+        tools:layout="@layout/fragment_notifications" />
 
 </navigation>

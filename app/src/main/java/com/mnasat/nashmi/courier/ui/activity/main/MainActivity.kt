@@ -19,7 +19,6 @@ import android.widget.ImageView
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -41,6 +40,7 @@ import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
+import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
@@ -69,6 +69,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
         MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
         LegalFragment.OnLegalFragmentInteractionListener,
+        NotificationsFragment.OnNotificationsFragmentInteractionListener,
         CoroutineScope, View.OnClickListener {
 
 
@@ -148,7 +149,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-
+    override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
+        this.lastLocation = lastLocation
+        if (isOnline) {
+            Handler().postDelayed({ launchService() }, 2000)
+        } else {
+            stopService()
+        }
+    }
 
     override fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location) {
         this.lastLocation = lastLocation
@@ -161,6 +169,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 //        }, 2000)
     }
 
+
+    override fun onNotificationsFragmentInteraction(type: Int) {
+        when(type){
+            BACK -> popUpFragment()
+        }
+    }
+
     private fun navigateToChatFragment(orderDetails: Response) {
         val args = Bundle()
         args.putSerializable(ARG_COURIER, orderDetails)
@@ -168,14 +183,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
-        this.lastLocation = lastLocation
-        if (isOnline) {
-            Handler().postDelayed({ launchService() }, 2000)
-        } else {
-            stopService()
-        }
-    }
+
 
 
     override fun onOrderAccepted(orderDetails: Response) {
@@ -284,6 +292,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
+        ibNotification.setOnClickListener(this)
+
     }
 
     fun passOrderDetails(mListener: MainActivityListener) {
@@ -329,6 +339,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 else
                     drawerLayout.openDrawer(GravityCompat.START)
             }
+            ibNotification ->
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions)
+
         }
 
     }
@@ -643,11 +656,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         when {
             isShow -> {
                 ib_menu_main_fragment.visibility = View.VISIBLE
-                ib_notification_main.visibility = View.VISIBLE
+                ibNotification.visibility = View.VISIBLE
             }
             else -> {
                 ib_menu_main_fragment.visibility = View.GONE
-                ib_notification_main.visibility = View.GONE
+                ibNotification.visibility = View.GONE
             }
         }
     }
@@ -676,8 +689,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     fun showOrHideNotificationButton(isShow: Boolean) {
         when {
-            isShow -> ib_notification_main.visibility = View.VISIBLE
-            else -> ib_notification_main.visibility = View.GONE
+            isShow -> ibNotification.visibility = View.VISIBLE
+            else -> ibNotification.visibility = View.GONE
         }
     }
 

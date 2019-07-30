@@ -59,7 +59,7 @@ class ChatActionsDialog : View.OnClickListener {
         issue_invoice_line = dialog?.findViewById(R.id.issue_invoice_line)
 
         this.stepNumber = stepNumber
-        if (FastSave.getInstance().getString(IS_ISSUE_INVOICED,"") != ""){
+        if (FastSave.getInstance().getInt(IS_ISSUE_INVOICED,0) != 0){
             issuingAnInvoice?.visibility = View.GONE
             issue_invoice_line?.visibility = View.GONE
         }

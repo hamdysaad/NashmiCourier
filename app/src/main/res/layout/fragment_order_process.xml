@@ -380,8 +380,9 @@
         android:textSize="20sp"
         app:civ_border_color="@color/yellow_orange"
         app:civ_border_width="3dp"
-        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
-        app:layout_constraintStart_toStartOf="@+id/constraintLayout9"
+        app:layout_constraintBottom_toTopOf="@+id/btn_detect_location"
+        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
+        app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
         tools:text="@string/mapbox_" />
 
 
@@ -401,4 +402,15 @@
         tools:text="@string/google_map"
         tools:textSize="20sp" />
 
+    <ImageButton
+        android:id="@+id/btn_detect_location"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="15dp"
+        android:background="@color/fui_transparent"
+        android:src="@drawable/detect_location"
+        android:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
+        app:layout_constraintStart_toStartOf="@+id/constraintLayout9"
+         />
 </androidx.constraintlayout.widget.ConstraintLayout>

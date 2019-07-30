@@ -180,7 +180,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
         (activity as MainActivity).showOrHideToolbar(true)
     }
 
-    override fun onAttach(activity: Context?) {
+    override fun onAttach(activity: Context) {
         super.onAttach(activity)
         try {
             mListener = activity as OnSettingsFragmentInteract?

@@ -38,7 +38,7 @@
 
 
     <ImageButton
-        android:id="@+id/ib_notification_main"
+        android:id="@+id/ibNotification"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"

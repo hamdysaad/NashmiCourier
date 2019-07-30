@@ -4,6 +4,7 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 import android.Manifest
 import android.animation.TimeInterpolator
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
@@ -32,12 +33,6 @@ import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.navigation.Navigation
-import com.akexorcist.googledirection.DirectionCallback
-import com.akexorcist.googledirection.GoogleDirection
-import com.akexorcist.googledirection.constant.AvoidType
-import com.akexorcist.googledirection.model.Direction
-import com.akexorcist.googledirection.model.Leg
-import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
@@ -51,7 +46,6 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
-import com.mnasat.nashmi.courier.model.rate.RatingDetailsDto
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.SocketService
@@ -85,7 +79,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         if (id == 1) {
             Log.d(TAG, "step " + step)
 
-            if (step == 4 && FastSave.getInstance().getString(IS_ISSUE_INVOICED, "")!= TRUE){
+            if (step == 4 && FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE) {
                 step--
                 (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
                 return
@@ -132,7 +126,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     easyWayLocation.beginUpdates()
                     oldLocationLat = easyWayLocation.latitude
                     oldLocationLong = easyWayLocation.longitude
-                }catch (e: SecurityException){
+                } catch (e: SecurityException) {
 
                 }
 
@@ -240,13 +234,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             observeOrderDetails.postValue(response)
         }
 
-       /* if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-            chatNotifcation = arguments?.getSerializable(NOTIFICATION_TYPE) as Response
-            userData = chatNotifcation
-            if (chatNotifcation?.order != null && chatNotifcation?.order?.orderStatus != null)
-                userData?.stepNumber = chatNotifcation?.order?.orderStatus!!.minus(2)
-            mListener?.onOrderProcessFragmentInteract(userData!!)
-        }*/
+        /* if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
+             chatNotifcation = arguments?.getSerializable(NOTIFICATION_TYPE) as Response
+             userData = chatNotifcation
+             if (chatNotifcation?.order != null && chatNotifcation?.order?.orderStatus != null)
+                 userData?.stepNumber = chatNotifcation?.order?.orderStatus!!.minus(2)
+             mListener?.onOrderProcessFragmentInteract(userData!!)
+         }*/
 
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
@@ -275,7 +269,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         mainActivityViewModel.getDriverStates()
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
-            if (it != null && it.response != null) {
+            if (it == null) return@Observer
+            if (it.response != null) {
                 response = it.response
                 userData = it.response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
@@ -302,9 +297,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 else
                     step_view_order_process.done(true)
 
-               /* if (MainActivity.isNotificationChat){
-                    mListener?.onOrderProcessFragmentInteract(response)
-                }*/
+                /* if (MainActivity.isNotificationChat){
+                     mListener?.onOrderProcessFragmentInteract(response)
+                 }*/
                 observeOrderDetails.postValue(response)
 //                setUiData()
             }
@@ -398,19 +393,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         observeOrderDetails.observe(this, Observer {
             if (it != null) {
                 //should be added
-               /* userData = it
-                if (MainActivity.isNotificationChat) {
-                    userData!!.stepNumber = step
-                    mListener?.onOrderProcessFragmentInteract(userData!!)
-                    MainActivity.isNotificationChat = false
-                }*/
+                /* userData = it
+                 if (MainActivity.isNotificationChat) {
+                     userData!!.stepNumber = step
+                     mListener?.onOrderProcessFragmentInteract(userData!!)
+                     MainActivity.isNotificationChat = false
+                 }*/
                 setUiData()
             }
         })
-       /* launch(Dispatchers.Main) {
-            //            setUiData()
-            setUi()
-        }*/
+        /* launch(Dispatchers.Main) {
+             //            setUiData()
+             setUi()
+         }*/
 
     }
 
@@ -429,6 +424,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
 
 
+        btn_detect_location.setOnClickListener {
+            detectLocation()
+        }
         tvMapbox.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
                 when {
@@ -489,6 +487,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     else
                         cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                     cancelOrder.cancellationReasonId = "" + reasonId
+                    syncRefreshToken()
                     model.sendCancelReason(cancelOrder)
                     finishOrder()
                     mListener?.onOrderProcessFragmentInteract()
@@ -517,7 +516,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
         ibIssueInvoice.setOnClickListener {
-            (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+            when {
+                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && step == 3
+                ->
+                    (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
+
+                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
+                    Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
+
+                else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+            }
         }
 
 
@@ -560,7 +568,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 .plus(getString(R.string.sar))
     }
 
-    override fun onAttach(activity: Context?) {
+    override fun onAttach(activity: Context) {
         super.onAttach(activity)
         try {
             mListener = activity as OnOrderProcessFragmentInteract?
@@ -695,8 +703,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
     }
 
+    @SuppressLint("MissingPermission")
+    private fun detectLocation() {
+        if (activity != null ) {
+            val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
+            map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+        }
+    }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent) {
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             LOCATION_SETTING_REQUEST_CODE ->
                 easyWayLocation.onActivityResult(resultCode);

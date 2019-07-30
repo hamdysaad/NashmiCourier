@@ -36,7 +36,7 @@ class WebViewActivity : AppCompatActivity(),View.OnClickListener {
         //set title
         tvCustomToolbarText.text = title
 
-        ib_notification_main.visibility = View.GONE
+        ibNotification.visibility = View.GONE
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this,R.drawable.ic_back))
         ib_menu_main_fragment.setOnClickListener(this)
         //load url

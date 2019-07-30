@@ -108,7 +108,7 @@ var HTTP_400: String = "HTTP 400 Unauthorized"
 var ARG_COURIER: String = "arg_courier"
 var IS_FIRST_LOGIN: String = "is_first_login"
 const val FROM_COMPLETE_PROFILE: String = "from_complete_profile"
-const val TRUE: String = "true"
+const val TRUE: Int = 10289
 const val FALSE: String = "false"
 
 

@@ -76,7 +76,7 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
         parseRemoteConfigStaticUrls()
         tvCustomToolbarText.text = getString(R.string.legal)
-        ib_notification_main.visibility = View.GONE
+        ibNotification.visibility = View.GONE
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(activity!!, R.drawable.ic_back))
         ib_menu_main_fragment.setOnClickListener(this)
         tvTermsAndConditions.setOnClickListener(this)

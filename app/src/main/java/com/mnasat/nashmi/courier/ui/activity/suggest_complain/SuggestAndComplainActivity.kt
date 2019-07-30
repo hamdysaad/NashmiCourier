@@ -6,7 +6,6 @@ import android.content.Intent
 import android.graphics.Rect
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.os.Handler
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
@@ -21,7 +20,7 @@ import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.orders_id.Response
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.custom_toolbar.ib_menu_main_fragment
-import kotlinx.android.synthetic.main.custom_toolbar.ib_notification_main
+import kotlinx.android.synthetic.main.custom_toolbar.ibNotification
 import kotlinx.android.synthetic.main.custom_toolbar.tvCustomToolbarText
 import kotlinx.android.synthetic.main.fragment_help.*
 import kotlinx.android.synthetic.main.suggest_complain_toolbar.*
@@ -52,7 +51,7 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_help)
 
-        ib_notification_main.visibility = View.GONE
+        ibNotification.visibility = View.GONE
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_back))
         tvCustomToolbarText.text = getString(R.string.complains_suggestions)
 

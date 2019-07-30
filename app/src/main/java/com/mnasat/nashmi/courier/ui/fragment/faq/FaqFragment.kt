@@ -5,9 +5,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -72,7 +70,7 @@ class FaqFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
             rv_faq.visibility = View.VISIBLE
         })
 
-        ib_notification_main.visibility = View.GONE
+        ibNotification.visibility = View.GONE
         tvCustomToolbarText.text = getString(R.string.faq)
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(activity!!, R.drawable.ic_back))
         ib_menu_main_fragment.setOnClickListener(this)
@@ -92,12 +90,12 @@ class FaqFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
         (activity as MainActivity).showOrHideNotificationButton(true)
     }
 
-    override fun onAttach(activity: Context?) {
+    override fun onAttach(activity: Context) {
         super.onAttach(activity)
         try {
             mListener = activity as OnFaqFragmentInteract?
         } catch (e: ClassCastException) {
-            throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
+            throw ClassCastException(activity.toString() + " must implement OnHeadlineSelectedListener")
         }
     }
 

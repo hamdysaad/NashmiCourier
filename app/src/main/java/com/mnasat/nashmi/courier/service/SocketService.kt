@@ -109,10 +109,11 @@ class SocketService : Service(), HubConnectionListener {
     }
 
     override fun onError(exception: Exception?) {
-        Log.e(TAG, "Socket Exception Error")
+        Log.e(TAG, "onError :Socket Exception Error")
         exception!!.printStackTrace()
         isSocketConnected = false
 
+        syncRefreshToken()
         if (exception is java.lang.RuntimeException) {
             doConnectSocket()
         }

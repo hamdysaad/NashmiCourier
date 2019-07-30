@@ -271,6 +271,9 @@
     <string name="cant_issue_invoice">Can\'t issue invoice before picking order up</string>
     <string name="order_price">Order price</string>
     <string name="bill">Bill</string>
+    <string name="start_first_order_for_you_now">Start first order for you now</string>
+    <string name="notifications">Notifications</string>
+    <string name="invoice_is_issued">Invoice has been issued</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

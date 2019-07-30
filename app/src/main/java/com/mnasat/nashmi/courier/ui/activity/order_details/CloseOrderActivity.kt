@@ -15,6 +15,7 @@ import com.google.android.gms.maps.model.LatLng
 import android.location.LocationListener
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.RecyclerView
@@ -53,9 +54,20 @@ class CloseOrderActivity : BaseActivity(),
             btnCloseOrder -> finish()
             ivBack -> finish()
             tvOrderPrice -> {
-                fragmentContainer.visibility = View.VISIBLE
-                scrollView.visibility = View.GONE
-                supportFragmentManager.beginTransaction().add(R.id.fragmentContainer, PutPriceFragment.newInstance()).addToBackStack("").commit()
+
+                when {
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE
+                    ->{
+                        fragmentContainer.visibility = View.VISIBLE
+                        scrollView.visibility = View.GONE
+                        supportFragmentManager.beginTransaction().add(R.id.fragmentContainer, PutPriceFragment.newInstance()).addToBackStack("").commit()
+                    }
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
+                        Toast.makeText(this, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
+
+                    else -> Toast.makeText(this,getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+                }
+
             }
         }
     }

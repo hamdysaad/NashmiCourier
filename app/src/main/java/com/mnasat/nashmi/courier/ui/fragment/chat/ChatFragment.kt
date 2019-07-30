@@ -70,7 +70,17 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
             }
             ISSUING_INVOICE -> {
-                (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
+                when {
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && user.stepNumber == 3
+
+                    -> {
+                        (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
+                    }
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
+                        Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
+
+                    else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+                }
             }
             SHARE_LOCATION -> {
                 val locationUtils = LocationUtils()
@@ -113,7 +123,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                         }
 
                     })
-                }else{
+                } else {
                     orderDetailsDialog.showDialog(activity!!, user.order.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
 
                         override fun onOrderDetailsInteraction(reasonId: Int) {
@@ -264,12 +274,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     }
 
 
-    override fun onAttach(activity: Context?) {
+    override fun onAttach(activity: Context) {
         super.onAttach(activity)
         try {
             mListener = activity as OnChatFragmentInteract?
         } catch (e: ClassCastException) {
-            throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
+            throw ClassCastException("$activity must implement OnHeadlineSelectedListener")
         }
     }
 

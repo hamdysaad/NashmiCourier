@@ -200,7 +200,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (NetworkingUtils.isNetworkConnected) {
             model.listenToDeclineOrder()
             model.listenToOrderDismiss()
-        }else
+        } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
 
@@ -217,7 +217,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     mainActivityViewModel.getDriverStates()
                     if (lastLocation != null) {
                         //for opening service
-                            mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
+                        mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
                     } else {
 
                         val lastKnownLocation = Location("")
@@ -227,8 +227,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
 
 
-                      /*  detectLocation(false)
-                        mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)*/
+                        /*  detectLocation(false)
+                          mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)*/
 
                     }
                     toggleBtnStatus = true
@@ -241,7 +241,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
         mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
-            if (it != null && it.response != null) {
+            if (it == null) return@Observer
+
+
+            if (it.response != null) {
                 //should be centralized in MainActivity
 
                 isOrderFromSocket = false
@@ -321,7 +324,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         Handler().postDelayed({
             detectLocation(false)
             activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
-        },100)
+        }, 100)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
         (activity as MainActivity).setFloatingButtonVisibility(false)
@@ -334,7 +337,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
             }
             mReceiver!!.setReceiver(this)
-        },500)
+        }, 500)
 
         if (MainActivity.isUpdateLocationOn) {
             toggleSwitch.isOn = true
@@ -645,7 +648,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
     }
 
-    override fun onAttach(activity: Context?) {
+    override fun onAttach(activity: Context) {
         super.onAttach(activity)
         try {
             mListener = activity as OnPickupLocationFragmentInteract?
@@ -657,10 +660,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     override fun onPause() {
         super.onPause()
         try {
+            mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
             activity!!.unregisterReceiver(gpsReceiver)
             fusedLocationClient.removeLocationUpdates(locationCallback)
             mReceiver!!.setReceiver(null)
-        }catch (e: RuntimeException){
+        } catch (e: RuntimeException) {
             e.printStackTrace()
         }
 
