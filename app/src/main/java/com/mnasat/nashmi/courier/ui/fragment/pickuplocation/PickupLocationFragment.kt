@@ -100,6 +100,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     var map: GoogleMap? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     var lastLocation: Location? = null
+    var lastLocationLiveData = MutableLiveData<Location>()
     private lateinit var locationCallback: LocationCallback
     private lateinit var locationRequest: LocationRequest
     private var locationUpdateState = false
@@ -215,7 +216,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 isOnline = true
                 if (NetworkingUtils.isNetworkConnected) {
                     mainActivityViewModel.getDriverStates()
-                    if (lastLocation != null) {
+                    lastLocationLiveData.observe(viewLifecycleOwner, Observer { location ->
+                        if (location != null && location.latitude != 0.0 && location.longitude != 0.0){
+                            mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
+                        }
+                    })
+                  /*  if (lastLocation != null) {
                         //for opening service
                         mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
                     } else {
@@ -227,10 +233,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
 
 
-                        /*  detectLocation(false)
-                          mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)*/
+                        *//*  detectLocation(false)
+                          mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)*//*
 
-                    }
+                    }*/
                     toggleBtnStatus = true
                 } else {
                     toggleBtnStatus = false
@@ -782,6 +788,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 // Got last known location. In some rare situations this can be null.
                 if (location != null) {
                     lastLocation = location
+                    lastLocationLiveData.postValue(location)
                     val currentLatLng = LatLng(location.latitude, location.longitude)
                     if (animateCamera)
                         map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))

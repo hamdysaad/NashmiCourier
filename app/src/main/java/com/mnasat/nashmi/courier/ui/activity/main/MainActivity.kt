@@ -271,7 +271,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         initIntercomUserData()
         initializeMapBox()
         initNavOptions()
-        launchService()
+//        launchService()
         setFloatingButtonVisibility(false)
         runOnUiThread {
             initSideMenuDirectionAndBg()
