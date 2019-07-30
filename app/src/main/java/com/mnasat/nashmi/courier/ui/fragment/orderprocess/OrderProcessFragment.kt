@@ -516,6 +516,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
 
 
+        ibIssueInvoice.setOnClickListener {
+            (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+        }
+
 
         step_view_order_process.go(step, true)
         btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()

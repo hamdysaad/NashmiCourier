@@ -6,7 +6,6 @@
     android:layout_height="match_parent">
 
 
-
     <fragment
         android:id="@+id/fragment_map_order_process"
         android:name="com.google.android.gms.maps.SupportMapFragment"
@@ -33,7 +32,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" >
+        app:layout_constraintTop_toTopOf="parent">
 
     </FrameLayout>
 
@@ -151,24 +150,26 @@
 
             <TextView
                 android:id="@+id/tv_driver_name_process_order"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
-                android:text="@string/aziz_mohamed"
+                android:layout_marginEnd="3dp"
                 android:textColor="@color/outerspace"
                 android:textSize="15sp"
+                app:layout_constraintEnd_toStartOf="@+id/ib_call_driver_order_process"
                 app:layout_constraintStart_toEndOf="@id/cardview_driver_image_process_order"
-                app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order" />
+                app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order"
+                tools:text="@string/aziz_mohamed" />
 
             <TextView
                 android:id="@+id/tv_order_cost_driver_process"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="@string/_23_sar"
                 android:textColor="@color/darkgray"
                 android:textSize="13sp"
                 app:layout_constraintStart_toStartOf="@id/tv_driver_name_process_order"
-                app:layout_constraintTop_toBottomOf="@+id/tv_driver_name_process_order" />
+                app:layout_constraintTop_toBottomOf="@+id/tv_driver_name_process_order"
+                tools:text="@string/_23_sar" />
 
             <ImageButton
                 android:id="@+id/ib_call_driver_order_process"
@@ -177,9 +178,9 @@
                 android:background="@drawable/phone_oval"
                 android:paddingBottom="7dp"
                 android:src="@drawable/ic_phone"
-                app:layout_constraintBottom_toBottomOf="@id/cardview_driver_image_process_order"
-                app:layout_constraintEnd_toStartOf="@id/ib_chat_driver_order_process"
-                app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order" />
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/ibIssueInvoice"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <ImageButton
                 android:id="@+id/ib_chat_driver_order_process"
@@ -192,6 +193,20 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order" />
 
+            <ImageButton
+                android:id="@+id/ibIssueInvoice"
+                android:layout_width="55dp"
+                android:layout_height="55dp"
+                android:background="@android:color/transparent"
+                android:paddingBottom="5dp"
+                android:src="@drawable/issue_invoice_icon"
+
+
+                app:layout_constraintBottom_toBottomOf="@id/cardview_driver_image_process_order"
+                app:layout_constraintEnd_toStartOf="@id/ib_chat_driver_order_process"
+                app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order"
+
+                />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -251,7 +266,7 @@
                 <ImageButton
                     android:id="@+id/ib_call_driver_order_process_place_holder"
                     android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_height="0dp"
                     android:background="@drawable/oval_place_holder"
                     android:enabled="false"
                     android:paddingBottom="5dp"
@@ -318,8 +333,8 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="18dp"
         android:layout_marginTop="66dp"
-        android:elevation="1dp"
         android:background="@android:color/transparent"
+        android:elevation="1dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -341,7 +356,7 @@
         <TextView
             android:id="@+id/textView28"
             android:layout_width="wrap_content"
-            android:layout_height="23dp"
+            android:layout_height="0dp"
             android:layout_marginStart="8dp"
             android:layout_marginBottom="10dp"
             android:text="@string/cancel_order"
@@ -357,14 +372,14 @@
         android:id="@+id/tvMapbox"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:scaleType="centerCrop"
         android:layout_marginBottom="15dp"
         android:background="@android:color/transparent"
+        android:scaleType="centerCrop"
         android:src="@drawable/map_box"
         android:textColor="@color/yellow_orange"
         android:textSize="20sp"
-        app:civ_border_width="3dp"
         app:civ_border_color="@color/yellow_orange"
+        app:civ_border_width="3dp"
         app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
         app:layout_constraintStart_toStartOf="@+id/constraintLayout9"
         tools:text="@string/mapbox_" />
@@ -375,15 +390,15 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginBottom="15dp"
-        tools:text="@string/google_map"
-        android:src="@drawable/google"
-        android:scaleType="centerCrop"
         android:background="@android:color/transparent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/google"
         android:textColor="@color/yellow_orange"
-        tools:textSize="20sp"
         app:civ_border_color="@color/yellow_orange"
         app:civ_border_width="3dp"
         app:layout_constraintBottom_toTopOf="@+id/tvMapbox"
-        app:layout_constraintStart_toStartOf="@+id/tvMapbox" />
+        app:layout_constraintStart_toStartOf="@+id/tvMapbox"
+        tools:text="@string/google_map"
+        tools:textSize="20sp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
