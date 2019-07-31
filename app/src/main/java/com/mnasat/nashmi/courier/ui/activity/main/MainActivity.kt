@@ -16,6 +16,7 @@ import androidx.appcompat.app.ActionBarDrawerToggle
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
+import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
@@ -168,6 +169,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         this.orderDetails = orderDetails
         Handler().postDelayed({
             Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
+            mainActivityViewModel.mLDDriverStateResponse.postValue(null)
         }, 2000)
     }
 
@@ -265,11 +267,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
+    lateinit var mainActivityViewModel: MainActivityViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         job = Job()
 
         remoteConfig = initFireBaseRemoteConfig()
@@ -386,6 +389,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun restartOrderCycle() {
+        mainActivityViewModel.mLDDriverStateResponse.postValue(null)
         navigateToHome()
         enableOrDisableToolbarMenuButton(true)
         showOrHideToolbarButtonsButton(true)
@@ -440,7 +444,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun navigateToHome() {
-        navController?.popBackStack(R.id.pickupLocationFragment, false)
+//        navController?.popBackStack(R.id.pickupLocationFragment, false)
+        navController?.popBackStack(R.id.pickupLocationFragment, true)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment)
+
     }
 
     private fun popUpFragment() {

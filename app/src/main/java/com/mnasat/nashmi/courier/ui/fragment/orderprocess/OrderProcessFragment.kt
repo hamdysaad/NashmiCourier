@@ -44,6 +44,7 @@ import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
@@ -55,6 +56,7 @@ import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
+import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
@@ -190,7 +192,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private var counter = 0
     private lateinit var orderState: GetDriverOrderStatesResponse
     private var orderStatus = MutableLiveData<Int>()
-
+    lateinit var pickupLocationViewModel: PickupLocationViewModel
     private var mListener: OnOrderProcessFragmentInteract? = null
 
     var oldLocationLat: Double? = null
@@ -212,7 +214,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var directionPositionListClone: ArrayList<LatLng>? = null
 
     var clientName: String? = null
-    var orderPrice: String? = null
+    var orderPrice: String = "0.0"
 
     var userData: Response? = null
     var args: Bundle? = null
@@ -263,12 +265,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
+        pickupLocationViewModel = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
+
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
         mainActivityViewModel.getDriverStates()
-
-        mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
-            if (it == null) return@Observer
+        mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
+            if (it == null || it.response == null) return@Observer
             if (it.response != null) {
                 response = it.response
                 userData = it.response
@@ -280,6 +283,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 if (orderId == null) {
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
+
+                orderPrice = it.response.order.price.toString()
                 if (status <= 2) {
                     finishOrder()
                     mListener?.onOrderProcessFragmentInteract()
@@ -296,6 +301,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 else
                     step_view_order_process.done(true)
 
+                orderStatus.postValue(step)
                 /* if (MainActivity.isNotificationChat){
                      mListener?.onOrderProcessFragmentInteract(response)
                  }*/
@@ -326,6 +332,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                             callRateUser(rateInfo)
                         }
                     })
+                }
+                try {
+                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[it - 1].toString()
+                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[it - 1].toString()
+                }catch (e : ArrayIndexOutOfBoundsException){
 
                 }
 
@@ -483,16 +494,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             val cancelOrderDialog = CancelOrderDialog()
             cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
                 override fun cancelOrder(reasonId: Int) {
-                    val cancelOrder = CancelOrderModel()
-                    if (orderId != null)
-                        cancelOrder.orderId = orderId
-                    else
-                        cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                    cancelOrder.cancellationReasonId = "" + reasonId
-                    syncRefreshToken()
-                    model.sendCancelReason(cancelOrder)
-                    finishOrder()
-                    mListener?.onOrderProcessFragmentInteract()
+                    if (NetworkingUtils.isNetworkConnected) {
+                        val cancelOrder = CancelOrderModel()
+                        if (orderId != null)
+                            cancelOrder.orderId = orderId
+                        else
+                            cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                        cancelOrder.cancellationReasonId = "" + reasonId
+
+//                        syncRefreshToken()
+                        model.sendCancelReason(cancelOrder)
+                        finishOrder()
+                        mListener?.onOrderProcessFragmentInteract()
+                    }
                 }
             })
         }
@@ -615,6 +629,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         mapMarker = map.addMarker(sourceMarker)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
+        Log.d(TAG,"Order Process update driver location")
+        updateDriverLocation()
+
         // map.mapType = GoogleMap.MAP_TYPE_NORMAL
 
         oldLocationLat = easyWayLocation.latitude
@@ -632,6 +649,20 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         /* Handler().postDelayed({
              getDirections(pickupItemLocation!!, dropOffItemLocation!!)
          }, 3000)*/
+    }
+
+    private fun updateDriverLocation() {
+        val driverStatusModel = ChangeDriverStatusModel()
+        driverStatusModel.let {
+            it.isOnline = true
+            it.latitude = easyWayLocation.latitude
+            it.longitude = easyWayLocation.longitude
+        }.apply {
+            if (NetworkingUtils.isNetworkConnected)
+                pickupLocationViewModel.changeDriverStatus(driverStatusModel)
+            else
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+        }
     }
 
 

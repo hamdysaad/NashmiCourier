@@ -113,11 +113,12 @@ class SocketService : Service(), HubConnectionListener {
         exception!!.printStackTrace()
         isSocketConnected = false
 
-        Handler().postDelayed({
+     /*   Handler().postDelayed({
             syncRefreshToken()
-        },2000)
+        },2000)*/
 
         if (exception is java.lang.RuntimeException) {
+            Thread.sleep(3000)
             doConnectSocket()
         }
 

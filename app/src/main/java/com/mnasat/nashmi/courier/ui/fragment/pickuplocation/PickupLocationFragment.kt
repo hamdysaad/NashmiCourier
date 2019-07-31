@@ -216,6 +216,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 toggleSwitch.isOn = true
                 isOnline = true
                 if (NetworkingUtils.isNetworkConnected) {
+
+                    mainActivityViewModel.mLDDriverStateResponse.postValue(null)
                     mainActivityViewModel.getDriverStates()
                     lastLocationLiveData.observe(viewLifecycleOwner, Observer { location ->
                         if (location != null && location.latitude != 0.0 && location.longitude != 0.0) {
@@ -224,7 +226,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     })
 
 
-                    mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer { orderStateResponse ->
+                    mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
 
                         if (orderStateResponse != null && orderStateResponse.response != null) {
                             //should be centralized in MainActivity
