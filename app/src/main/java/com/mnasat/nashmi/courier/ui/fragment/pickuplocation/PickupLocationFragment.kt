@@ -58,6 +58,7 @@ import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.coroutines.*
 import java.lang.ClassCastException
+import java.lang.NullPointerException
 import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
@@ -217,23 +218,55 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (NetworkingUtils.isNetworkConnected) {
                     mainActivityViewModel.getDriverStates()
                     lastLocationLiveData.observe(viewLifecycleOwner, Observer { location ->
-                        if (location != null && location.latitude != 0.0 && location.longitude != 0.0){
+                        if (location != null && location.latitude != 0.0 && location.longitude != 0.0) {
                             mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
                         }
                     })
-                  /*  if (lastLocation != null) {
-                        //for opening service
-                        mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
-                    } else {
-
-                        val lastKnownLocation = Location("")
-                        lastKnownLocation.latitude = lastKnownLatLng!!.latitude
-                        lastKnownLocation.longitude = lastKnownLatLng!!.longitude
-                        //for opening service
-                        mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
 
 
-                        *//*  detectLocation(false)
+                    mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer { orderStateResponse ->
+
+                        if (orderStateResponse != null && orderStateResponse.response != null) {
+                            //should be centralized in MainActivity
+                            isOrderFromSocket = false
+                            response = orderStateResponse.response
+                            clientData = response.toString()
+                            when {
+                                orderStateResponse.response.order.orderStatus == 2 -> {
+                                    Handler().postDelayed({
+                                        acceptOrRejectUi()
+                                    }, 2000)
+                                }
+                                orderStateResponse.response.order.orderStatus in 3..5 -> {
+
+                                    if (lastLocation != null) {
+                                        mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastLocation!!)
+
+                                    } else {
+                                        val lastKnownLocation = Location("")
+                                        lastKnownLocation.latitude = lastKnownLatLng!!.latitude
+                                        lastKnownLocation.longitude = lastKnownLatLng!!.longitude
+                                        mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastKnownLocation)
+                                    }
+                                }
+                            }
+                        }
+                    })
+
+
+                    /*  if (lastLocation != null) {
+                          //for opening service
+                          mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
+                      } else {
+
+                          val lastKnownLocation = Location("")
+                          lastKnownLocation.latitude = lastKnownLatLng!!.latitude
+                          lastKnownLocation.longitude = lastKnownLatLng!!.longitude
+                          //for opening service
+                          mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
+
+
+                          *//*  detectLocation(false)
                           mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)*//*
 
                     }*/
@@ -246,38 +279,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         })
 
 
-        mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
-
-
-            if (it.response != null) {
-                //should be centralized in MainActivity
-
-                isOrderFromSocket = false
-                response = it.response
-                clientData = response.toString()
-                when {
-                    it.response.order.orderStatus == 2 -> {
-                        Handler().postDelayed({
-                            acceptOrRejectUi()
-                        }, 2000)
-                    }
-                    it.response.order.orderStatus in 3..5 -> {
-
-                        if (lastLocation != null) {
-                            mListener?.onPickupLocationFragmentInteract(it.response, lastLocation!!)
-
-                        } else {
-                            val lastKnownLocation = Location("")
-                            lastKnownLocation.latitude = lastKnownLatLng!!.latitude
-                            lastKnownLocation.longitude = lastKnownLatLng!!.longitude
-                            mListener?.onPickupLocationFragmentInteract(it.response, lastKnownLocation)
-                        }
-
-                    }
-                }
-            }
-        })
 
         model.driverStatusResponseLiveData.observe(viewLifecycleOwner, Observer {
             val lat = it?.response?.latitude
@@ -696,11 +697,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     private fun dismissView() {
-        Handler().postDelayed({
-            disableBackButton(rootView, false, activity!!)
-            detectLocation(true)
-        }, 500)
-
+        try {
+            Handler().postDelayed({
+                disableBackButton(rootView, false, activity!!)
+                detectLocation(true)
+            }, 500)
+        } catch (e: NullPointerException) {
+            e.printStackTrace()
+        }
         driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
 

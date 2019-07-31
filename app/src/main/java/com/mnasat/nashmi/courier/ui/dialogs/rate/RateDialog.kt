@@ -83,6 +83,7 @@ class RateDialog {
             }
         }
 
+
         etNotes!!.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
 
@@ -134,6 +135,10 @@ class RateDialog {
         mListener.onSendRate(rateInfo)
 //        dialog!!.dismiss()
         dismissRateDialog()
+    }
+
+    fun isShowing() : Boolean{
+       return dialog!!.isShowing
     }
 
     fun dismissRateDialog() {

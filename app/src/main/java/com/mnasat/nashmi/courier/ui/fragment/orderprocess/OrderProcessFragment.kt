@@ -72,6 +72,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         fun onOrderProcessFragmentInteract(userData: Response)
     }
 
+
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
@@ -102,6 +103,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     }
 
     private fun finishOrder() {
+        (activity as MainActivity).setFloatingButtonVisibility(false)
         btnChangeStatus.isEnabled = false
         FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
         FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
@@ -183,6 +185,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var orderId: String? = null
     var step = 1
     var status = 0
+    private var counter = 0
     private lateinit var orderState: GetDriverOrderStatesResponse
     private var orderStatus = MutableLiveData<Int>()
 
@@ -312,13 +315,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     cancelOrderContainer.visibility = View.GONE
                 }
                 if (it == 4) {
-                    val rateDialog = RateDialog.instance
-                    rateDialog?.showDialog(activity!!, object : RateDialog.RateDialogListener {
+                    val rateDialog = RateDialog()
+                    counter++
+                    if (counter <2)
+                    rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
                         override fun onSendRate(rateInfo: RateInfo) {
 //                            rateDialog.dismissRateDialog()
                             callRateUser(rateInfo)
                         }
                     })
+
                 }
 
             }
@@ -511,7 +517,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         ibIssueInvoice.setOnClickListener {
             when {
-                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && step == 3
+                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && step == 2
                 ->
                     (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
@@ -699,7 +705,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
     @SuppressLint("MissingPermission")
     private fun detectLocation() {
-        if (activity != null ) {
+        if (activity != null) {
             val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
         }

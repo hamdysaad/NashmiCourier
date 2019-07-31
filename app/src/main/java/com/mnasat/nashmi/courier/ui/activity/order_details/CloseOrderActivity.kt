@@ -56,7 +56,7 @@ class CloseOrderActivity : BaseActivity(),
             tvOrderPrice -> {
 
                 when {
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && user?.stepNumber == 2
                     ->{
                         fragmentContainer.visibility = View.VISIBLE
                         scrollView.visibility = View.GONE
