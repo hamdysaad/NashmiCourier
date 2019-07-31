@@ -57,7 +57,7 @@ class CloseOrderActivity : BaseActivity(),
 
                 when {
                     FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && user?.stepNumber == 2
-                    ->{
+                    -> {
                         fragmentContainer.visibility = View.VISIBLE
                         scrollView.visibility = View.GONE
                         supportFragmentManager.beginTransaction().add(R.id.fragmentContainer, PutPriceFragment.newInstance()).addToBackStack("").commit()
@@ -65,7 +65,7 @@ class CloseOrderActivity : BaseActivity(),
                     FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
                         Toast.makeText(this, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
 
-                    else -> Toast.makeText(this,getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+                    else -> Toast.makeText(this, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
                 }
 
             }
@@ -75,7 +75,7 @@ class CloseOrderActivity : BaseActivity(),
     private fun setupFragmentPopListener() {
         supportFragmentManager.addOnBackStackChangedListener {
             val backCount = supportFragmentManager.backStackEntryCount
-            if (backCount<1){
+            if (backCount < 1) {
                 fragmentContainer.visibility = View.GONE
                 scrollView.visibility = View.VISIBLE
             }
@@ -130,7 +130,11 @@ class CloseOrderActivity : BaseActivity(),
         if (userDataIntent != null) {
             if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
                 user = userDataIntent.getSerializableExtra(ARG_COURIER) as Response
-                setUserData(false)
+
+                if (user != null && user!!.order != null) {
+                    viewModel.getOrdersDetails(user!!.order.id)
+                    setUserData(true)
+                }
 
             } else if (userDataIntent.getStringExtra(ORDER_ID) != null) {
                 val orderId = userDataIntent.getStringExtra(ORDER_ID)
@@ -170,10 +174,11 @@ class CloseOrderActivity : BaseActivity(),
 
     @SuppressLint("SetTextI18n")
     private fun setUserData(isFromMyOrders: Boolean) {
-        if (user != null) {
-            if (user!!.user.fullName != null)
+        if (user != null ) {
+            if (user!!.user != null &&  user!!.user.fullName != null) {
                 tvName.text = user!!.user.fullName
-            tvRating.text = user!!.user.rate.toString()
+                tvRating.text = user!!.user.rate.toString()
+            }
             tvPickUp.text = user!!.order.pickupGeoLocation
             tvDestination.text = user!!.order.dropOffGeoLocation
             var calculatedPlaceDistance: BigDecimal? = null
@@ -182,7 +187,7 @@ class CloseOrderActivity : BaseActivity(),
                 if (user?.order?.price == null || user?.order?.price!!.equals(0.0)) {
                     tvOrderPrice.text = getString(R.string.set_a_price)
                     tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
-                }else{
+                } else {
                     tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
                 }
                 if (user!!.distance != null)

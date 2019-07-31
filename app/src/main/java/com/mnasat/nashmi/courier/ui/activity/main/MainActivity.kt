@@ -54,6 +54,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import org.json.JSONObject
+import pl.tajchert.nammu.Nammu
 import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
@@ -165,9 +166,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             launchService()
 
         this.orderDetails = orderDetails
-//        Handler().postDelayed({
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
-//        }, 2000)
+        Handler().postDelayed({
+            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
+        }, 2000)
     }
 
 
@@ -214,7 +215,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 restartOrderCycle()
             }
 
-            PUSH_NOTIFICATION_BACK ->{
+            PUSH_NOTIFICATION_BACK -> {
                 popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
@@ -268,6 +269,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
         job = Job()
 
         remoteConfig = initFireBaseRemoteConfig()
@@ -299,6 +301,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ibNotification.setOnClickListener(this)
 
     }
+
 
     fun passOrderDetails(mListener: MainActivityListener) {
         this.mListener = mListener

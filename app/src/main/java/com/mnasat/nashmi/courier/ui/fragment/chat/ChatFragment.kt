@@ -154,7 +154,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private lateinit var connectivityReceiver: SocketConnectivityReceiver
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     private lateinit var orderProcessViewModel: OrderProcessViewModel
-    private lateinit var mainActivityViewModel: MainActivityViewModel
+    private var mainActivityViewModel: MainActivityViewModel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -169,6 +169,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
+        Nammu.init(activity)
+        askForWriteToExternalStoragePermission(activity!!)
+
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
         disableBackButton(rootView, true, activity!!)
         connectivityReceiver = SocketConnectivityReceiver()
@@ -176,7 +179,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
             mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-            mainActivityViewModel.getDriverStates()
+            mainActivityViewModel?.getDriverStates()
         }
 
         return rootView
@@ -222,10 +225,17 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         }
     }
 
+
+
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
 
-        reListenOnReceiveMessage()
+        if (NetworkingUtils.isNetworkConnected) {
+            reListenOnReceiveMessage()
+            model.getChat()
+        }else{
+            Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+        }
         model.receivedMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer { receivedMessage ->
             Log.d(TAG, "" + receivedMessage)
             mMessages.add(receivedMessage!!)
@@ -236,7 +246,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         })
 
 
-        model.getChat()
+
         model.getAllMesseges.observe(viewLifecycleOwner, androidx.lifecycle.Observer { messages ->
             for (message in messages!!) {
                 mMessages.add(message)
@@ -251,7 +261,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
 
 
-        mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer {
+        mainActivityViewModel?.mLDDriverStateResponse?.observe(this, Observer {
             if (it == null) return@Observer
             if (it.response != null) {
                 user = it.response

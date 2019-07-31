@@ -275,6 +275,9 @@
     <string name="notifications">Notifications</string>
     <string name="invoice_is_issued">Invoice has been issued</string>
     <string name="there_are_no_notification">There are no notifications</string>
+    <string name="select_region">Please select region</string>
+    <string name="select_city">Please select city</string>
+    <string name="please_select_image">Please select image</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

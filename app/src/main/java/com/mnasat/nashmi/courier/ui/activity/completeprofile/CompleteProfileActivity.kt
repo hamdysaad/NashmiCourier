@@ -138,6 +138,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
     override fun onActivityResult(requestCode: Int, resultCode: Int,
                                   data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
         if (resultCode == Activity.RESULT_OK) {
             if (requestCode == RC_OPEN_GALLERY) {
                 val mimeType = getMimeType(baseContext, data)
@@ -245,7 +246,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         val profilePictureBitmap = iv_profile_picture.drawingCache
         val idPictureBitmap = ivIdPhoto.drawingCache
 
-        if (profilePictureBitmap == null || idPictureBitmap == null) {
+        if (profilePictureBitmap == null || idPictureBitmap == null || base64Image == "") {
+            Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
             return false
         }
         //check if token not found
@@ -254,6 +256,15 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             return false
         }
 
+        if (regionId == 0){
+            Toast.makeText(this,getString(R.string.select_region),Toast.LENGTH_SHORT).show()
+            return false
+        }
+
+        if (cityId ==0){
+            Toast.makeText(this,getString(R.string.select_city),Toast.LENGTH_SHORT).show()
+            return false
+        }
         //collect data and save it in user object
         user.name = et_full_name.text.toString()
         user.email = et_email.text.toString()

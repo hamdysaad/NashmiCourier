@@ -259,6 +259,9 @@
     <string name="notifications">الاشعارات</string>
     <string name="invoice_is_issued">تم إصدار الفاتورة</string>
     <string name="there_are_no_notification">لا يوجد اشعارات</string>
+    <string name="select_region">من فضلك قم باختيار المنطقة</string>
+    <string name="select_city">من فضلك قم باختيار المدينة</string>
+    <string name="please_select_image">من فضلك قم باختيار الصورة</string>
 
 
     <string-array name="arr_order_steps">

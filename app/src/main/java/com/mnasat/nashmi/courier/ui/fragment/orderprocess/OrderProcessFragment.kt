@@ -80,7 +80,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         if (id == 1) {
             Log.d(TAG, "step " + step)
 
-            if (step == 4 && FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE) {
+            val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
+            if (step == 4 && isIssuedInvoiced != TRUE && orderPrice == "0.0") {
                 step--
                 (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
                 return
@@ -103,6 +104,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     }
 
     private fun finishOrder() {
+        mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
         (activity as MainActivity).setFloatingButtonVisibility(false)
         btnChangeStatus.isEnabled = false
         FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
