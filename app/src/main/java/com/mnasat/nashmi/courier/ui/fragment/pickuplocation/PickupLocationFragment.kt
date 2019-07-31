@@ -376,8 +376,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     private fun animateAcceptAndRejectToGone() {
-        header.slideUp()
-        hideViewWithSlideDown(driver_new_order_footer)
+        if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {
+            header.slideUp()
+            hideViewWithSlideDown(driver_new_order_footer)
+        }
+        else{
+            header.visibility = View.GONE
+            driver_new_order_footer.visibility = View.GONE
+        }
     }
 
 
@@ -494,9 +500,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 detectLocation(true)
             }
             btnAccept -> {
-                isOrderAccepted = true
-                acceptOrderModel.orderId = orderId
                 if (NetworkingUtils.isNetworkConnected) {
+                    isOrderAccepted = true
+                    acceptOrderModel.orderId = orderId
                     SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
                     model.subscribeSocketError()
                     mListener?.onOrderAccepted(response)

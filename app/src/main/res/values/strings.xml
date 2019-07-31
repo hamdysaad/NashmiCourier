@@ -274,6 +274,7 @@
     <string name="start_first_order_for_you_now">Start first order for you now</string>
     <string name="notifications">Notifications</string>
     <string name="invoice_is_issued">Invoice has been issued</string>
+    <string name="there_are_no_notification">There are no notifications</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

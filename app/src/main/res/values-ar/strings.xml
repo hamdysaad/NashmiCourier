@@ -258,6 +258,7 @@
     <string name="start_first_order_for_you_now">قم باول طلب لك الان</string>
     <string name="notifications">الاشعارات</string>
     <string name="invoice_is_issued">تم إصدار الفاتورة</string>
+    <string name="there_are_no_notification">لا يوجد اشعارات</string>
 
 
     <string-array name="arr_order_steps">

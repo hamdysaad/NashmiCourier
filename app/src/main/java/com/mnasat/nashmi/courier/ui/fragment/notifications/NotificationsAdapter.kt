@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
+import com.mnasat.nashmi.courier.utilis.NotificationType
 import kotlinx.android.synthetic.main.item_notifications.view.*
 
 class NotificationsAdapter(
@@ -30,6 +31,11 @@ class NotificationsAdapter(
         }
     }
 
+
+    interface NotificationsItemClickListener {
+        fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem)
+    }
+
     override fun getItemCount(): Int {
         return notifications.size
     }
@@ -37,15 +43,38 @@ class NotificationsAdapter(
 
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
 
-        fun setNotificationsItem(notifications: NotificationsItem) {
-            itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_current_location)
+        fun setNotificationsItem(notification: NotificationsItem) {
+            when (notification.pushNotificationType.toString()) {
+                NotificationType.ORDER_ACCEPTED -> {
+                    itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_notify_succed)
+                    itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.green_oval)
+                }
+                NotificationType.ORDER_CANCELED -> {
+                    itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_notify_cancel)
+                    itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.red_oval)
+
+                }
+                NotificationType.INVOICE_ISSUED -> {
+                    itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_notify_cancel_payment)
+                    itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.yello_orange_oval)
+                }
+
+                NotificationType.ORDER_ARRIVED_TO_DROP -> {
+                    itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_action_driver)
+                    itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.yello_orange_oval)
+                }
+                NotificationType.order_status_updated -> {
+                    itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_notify_done)
+                    itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.yello_orange_oval)
+                }
+            }
+
+            itemView.tv_title_notifications_item.text = notification.title
+            itemView.tv_text_notifications_item.text = notification.text
+            itemView.tv_date_notifications_item.text = notification.createdAt
+                    .split("T")[0]
         }
 
 
     }
-
-    interface NotificationsItemClickListener {
-        fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem)
-    }
-
 }

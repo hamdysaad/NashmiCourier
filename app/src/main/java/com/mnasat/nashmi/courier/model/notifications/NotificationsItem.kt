@@ -28,6 +28,8 @@ class NotificationsItem {
     @SerializedName("isRead")
     var isRead: Boolean = true
 
+    @SerializedName("createdAt")
+    var createdAt: String = ""
 
 
 }
