@@ -56,7 +56,9 @@ class CloseOrderActivity : BaseActivity(),
             tvOrderPrice -> {
 
                 when {
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && user?.stepNumber == 2
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE
+                            && user?.order != null
+                            && (user?.order!!.orderStatus -2) == 2
                     -> {
                         fragmentContainer.visibility = View.VISIBLE
                         scrollView.visibility = View.GONE
@@ -197,9 +199,7 @@ class CloseOrderActivity : BaseActivity(),
                     calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
                 else
                     calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
-               /* if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
-                    tvDeliveryFees.text = FastSave.getInstance().getString(DELIVERY_FEE, "")
-                else*/
+
                     if (user!!.order != null)
                         tvDeliveryFees.text = user!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
 
@@ -229,6 +229,11 @@ class CloseOrderActivity : BaseActivity(),
                 initListItems(user!!.order.items as ArrayList<Item>)
             }
         }
+    }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        finish()
     }
 
 

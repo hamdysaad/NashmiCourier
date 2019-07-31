@@ -188,9 +188,12 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         view!!.setOnKeyListener { v, keyCode, event ->
             if (event.action == KeyEvent.ACTION_UP && keyCode == KEYCODE_BACK) {
 
-                when (activity) {
-                    is MainActivity -> (activity as MainActivity).removeFragment(this)
-                    else -> (activity as CloseOrderActivity).removeFragment(this)
+                val backStackEntryCount = activity!!.supportFragmentManager.backStackEntryCount
+                if (backStackEntryCount >0) {
+                    when (activity) {
+                        is MainActivity -> (activity as MainActivity).removeFragment(this)
+                        else -> (activity as CloseOrderActivity).removeFragment(this)
+                    }
                 }
 //                (activity as MainActivity).removeFragment(this@PutPriceFragment)
                 true
