@@ -32,6 +32,7 @@ import androidx.core.content.ContextCompat
 import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
 import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.navigation.Navigation
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
@@ -229,25 +230,22 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
         job = Job()
-
         ivMask = rootView.findViewById(R.id.ivMask)
 
-
-        launch(Dispatchers.Main) {
+       /* launch(Dispatchers.Main) {
             disableBackButton(rootView, true, activity!!)
-        }
+        }*/
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+
+        })
         if (arguments?.getSerializable(LOCATION) != null) {
             response = arguments?.getSerializable(LOCATION) as Response
             observeOrderDetails.postValue(response)
         }
 
-
-
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
-
-
-
 
         rootView.shimmer_frame_driver_info.startShimmerAnimation()
         rootView.postDelayed({
@@ -256,8 +254,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             rootView.shimmer_frame_driver_info.stopShimmerAnimation()
 
         }, 5000)
-
-
 
         return rootView
     }

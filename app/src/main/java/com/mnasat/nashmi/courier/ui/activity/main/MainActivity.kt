@@ -447,7 +447,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 //        navController?.popBackStack(R.id.pickupLocationFragment, false)
         navController?.popBackStack(R.id.pickupLocationFragment, true)
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment)
-
     }
 
     private fun popUpFragment() {
