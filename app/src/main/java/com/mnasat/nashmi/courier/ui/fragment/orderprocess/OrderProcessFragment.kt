@@ -109,6 +109,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun finishOrder() {
         mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
         (activity as MainActivity).setFloatingButtonVisibility(false)
+        MainActivity.isOrderFinished = true
         btnChangeStatus.isEnabled = false
         FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
         FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
@@ -124,7 +125,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     }
 
     override fun locationOn() {
-
         if (isAdded) {
             if (hasLocationPermissions(activity!!)) {
                 ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
@@ -136,8 +136,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 } catch (e: SecurityException) {
 
                 }
-
-
             }
         }
     }
@@ -692,7 +690,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
     override fun onResume() {
         super.onResume()
-
+        (activity as MainActivity).setFloatingButtonVisibility(false)
+        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
         if (!hasLocationPermissions(activity!!)) {
             ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
         } else

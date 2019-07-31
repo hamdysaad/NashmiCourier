@@ -247,6 +247,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isUpdateLocationOn = false
         var isFcmSent = false
         var isNotificationChat = false
+        var isOrderFinished = false
     }
 
 
@@ -322,15 +323,22 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
             Log.d(TAG, "Received Order")
 
+            isOrderFinished = false
+
             val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
             navHost?.let { navFragment ->
                 if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
                     navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
+                        if (!isOrderFinished)
                         setFloatingButtonVisibility(false)
                         mListener?.onMainActivityInteract(orderDetails)
                     }
                 } else {
-                    setFloatingButtonVisibility(true)
+                    if (!isOrderFinished) {
+                        setFloatingButtonVisibility(true)
+                    }else{
+                        setFloatingButtonVisibility(false)
+                    }
                 }
 
             }
