@@ -330,6 +330,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         header.visibility = View.GONE
         driver_new_order_footer.visibility = View.GONE
 
+        if (isOrderFromSocket){
+            acceptOrRejectUi()
+        }
+
         Handler().postDelayed({
             detectLocation(false)
             activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
@@ -504,6 +508,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             btnAccept -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     isOrderAccepted = true
+                    isOrderFromSocket = false
                     acceptOrderModel.orderId = orderId
                     SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
                     model.subscribeSocketError()
@@ -517,6 +522,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (activity != null) {
                     if (NetworkingUtils.isNetworkConnected) {
                         FastSave.getInstance().deleteValue(ORDER_ID)
+                        isOrderFromSocket = false
                         isOrderAccepted = false
                         clientData = null
                         response = Response()
