@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "136138935454-l5rgom8v8ksrcdndd7si8gt5ndk3oh8j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mnasat.nashmi",
+            "certificate_hash": "ccbfeccf1feef9272f29c3be31a12ed0a05785d0"
+          }
+        },
+        {
           "client_id": "136138935454-86qc05a7ecvd739tanhn3ge7isguqugl.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -50,6 +58,14 @@
         }
       },
       "oauth_client": [
+        {
+          "client_id": "136138935454-5g3e6lpmo4a1fls93317mstr5r89dit8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mnasat.nashmi.courier",
+            "certificate_hash": "3c83a92625b1f0e4c582f98c85ed8137fda1e62a"
+          }
+        },
         {
           "client_id": "136138935454-86qc05a7ecvd739tanhn3ge7isguqugl.apps.googleusercontent.com",
           "client_type": 3
