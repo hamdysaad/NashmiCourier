@@ -133,9 +133,16 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     override fun onDestroy() {
         super.onDestroy()
         if (isAdded) {
+
             when (activity) {
-                is MainActivity -> (activity as MainActivity).removeFragment(this)
-                else -> (activity as CloseOrderActivity).removeFragment(this)
+                is MainActivity -> {
+                    if (activity != null && activity!!.supportFragmentManager.backStackEntryCount > 0)
+                        (activity as MainActivity).removeFragment(this)
+                }
+                else -> {
+                    if (activity != null && activity!!.supportFragmentManager.backStackEntryCount > 0)
+                        (activity as CloseOrderActivity).removeFragment(this)
+                }
             }
 
         }
@@ -189,7 +196,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             if (event.action == KeyEvent.ACTION_UP && keyCode == KEYCODE_BACK) {
 
                 val backStackEntryCount = activity!!.supportFragmentManager.backStackEntryCount
-                if (backStackEntryCount >0) {
+                if (backStackEntryCount > 0) {
                     when (activity) {
                         is MainActivity -> (activity as MainActivity).removeFragment(this)
                         else -> (activity as CloseOrderActivity).removeFragment(this)

@@ -77,7 +77,33 @@
             app:layout_constraintTop_toTopOf="parent" />
 
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/fbOrderReceived"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_centerInParent="true"
+            android:layout_margin="12dp"
+            android:background="@color/transparent"
+            android:innerRadius="0dp"
+            android:shape="ring"
+            app:cardCornerRadius="35dp"
+            app:cardElevation="5dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <pl.droidsonroids.gif.GifImageView
+                android:id="@+id/iv_floating_button_main"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/yellow_orange"
+                android:contentDescription="@null"
+                android:src="@drawable/gif_running_order" />
+
+        </androidx.cardview.widget.CardView>
+
+
+       <!-- <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fbOrderReceived"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -88,7 +114,9 @@
             android:src="@drawable/ic_logo"
             app:backgroundTint="@color/yellow_orange"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent" />-->
+
+
 
 
 

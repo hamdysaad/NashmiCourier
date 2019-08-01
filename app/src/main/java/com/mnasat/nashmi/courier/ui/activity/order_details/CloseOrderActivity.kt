@@ -240,7 +240,7 @@ class CloseOrderActivity : BaseActivity(),
     fun removeFragment(fragment: androidx.fragment.app.Fragment) {
         fragmentContainer.visibility = View.GONE
         scrollView.visibility = View.VISIBLE
-        supportFragmentManager.beginTransaction().remove(fragment).addToBackStack("").commit()
+        supportFragmentManager.beginTransaction().remove(fragment).commit()
     }
 
 
