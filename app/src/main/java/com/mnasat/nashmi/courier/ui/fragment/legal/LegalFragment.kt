@@ -53,7 +53,7 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
             tvLocationInformation -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverAbout!!, getString(R.string.privacy_policy), activity!!)
+                    openWebViewActivity(driverAbout!!, getString(R.string.location_information), activity!!)
                     remoteConfig.fetch(cacheExpiration!!)
                     remoteConfig.activateFetched()
                 } else {
@@ -92,12 +92,12 @@ class LegalFragment : Fragment(), View.OnClickListener {
             Locale.getDefault().language == "ar" -> {
                 driverTerms = staticUrlsJsonObject.get(DRIVER_TERMS_AR).toString()
                 driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_AR).toString()
-                driverAbout = staticUrlsJsonObject.get(ABOUT_AR).toString()
+                driverAbout = staticUrlsJsonObject.get(DRIVER_LOCATION_URL_AR).toString()
             }
             else -> {
                 driverTerms = staticUrlsJsonObject.get(DRIVER_TERMS_EN).toString()
                 driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_EN).toString()
-                driverAbout = staticUrlsJsonObject.get(ABOUT_EN).toString()
+                driverAbout = staticUrlsJsonObject.get(DRIVER_LOCATION_URL_EN).toString()
             }
         }
     }

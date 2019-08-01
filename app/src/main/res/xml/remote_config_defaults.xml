@@ -23,17 +23,21 @@
     <entry>
         <key>STATIC_URLS</key>
         <value>{
-            "DRIVER_TERMS_EN": "https://nashmi.co",
-            "DRIVER_TERMS_AR": "https://nashmi.co",
-            "USER_TERMS_EN": "https://nashmi.co",
-            "USER_TERMS_AR": "https://nashmi.co",
-            "USER_PRIVACY_URL_EN": "https://nashmi.co",
-            "USER_PRIVACY_URL_AR": "https://nashmi.co",
-            "DRIVER_PRIVACY_URL_AR": "https://nashmi.co",
-            "DRIVER_PRIVACY_URL_EN": "https://nashmi.co",
-            "ABOUT_EN": "https://nashmi.co",
-            "ABOUT_AR": "https://nashmi.co",
-            "CALL_US": "+96620001332"
+            "DRIVER_TERMS_EN": "https://nashmi.co/en/terms",
+            "DRIVER_TERMS_AR": "https://nashmi.co/terms",
+            "USER_TERMS_EN": "https://nashmi.co/en/terms",
+            "USER_TERMS_AR": "https://nashmi.co/terms",
+            "USER_PRIVACY_URL_EN": "https://nashmi.co/en/privacy",
+            "USER_PRIVACY_URL_AR": "https://nashmi.co/privacy",
+            "DRIVER_PRIVACY_URL_AR": "https://nashmi.co/privacy",
+            "DRIVER_PRIVACY_URL_EN": "https://nashmi.co/en/privacy",
+            "DRIVER_LOCATION_URL_AR": "https://nashmi.co/location",
+            "DRIVER_LOCATION_URL_EN": "https://nashmi.co/en/location",
+            "USER_LOCATION_URL_EN": "https://nashmi.co/en/location",
+            "USER_LOCATION_URL_AR": "https://nashmi.co/location",
+            "ABOUT_EN": "https://nashmi.co/en/about",
+            "ABOUT_AR": "https://nashmi.co/about",
+            "CALL_US": "+966920017400"
             }</value>
     </entry>
 </defaultsMap>

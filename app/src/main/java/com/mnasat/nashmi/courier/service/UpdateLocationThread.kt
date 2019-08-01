@@ -40,7 +40,7 @@ class UpdateLocationThread(var context: Context, firstLati: Double, firstLongi: 
             firstLong = location.longitude
             driverLocation = location
             if (context != null) {
-                updateDriverLocation()
+                SocketService.instance?.updateDriverLocationThread(firstLat!!,firstLong!!)
             }
         }
 
@@ -101,7 +101,7 @@ class UpdateLocationThread(var context: Context, firstLati: Double, firstLongi: 
 
     private fun updateDriverLocation() {
 
-        val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+     /*   val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
 
         location.latitude = firstLat
         location.longitude = firstLong
@@ -113,8 +113,10 @@ class UpdateLocationThread(var context: Context, firstLati: Double, firstLongi: 
             Log.v("Send lat", location.latitude.toString())
             Log.v("Send long", location.longitude.toString())
             Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
-            Log.d(TAG, "First Thread Location Update")
+            Log.d(TAG, "First Thread Location Update :"+" Lat:"+location.latitude.toString()+" Lng:"+location.longitude.toString())
             SocketService.instance!!.sendMessage("UpdateDriverLocation", sendDriverLocationModel)
-        }
+        }*/
+
+
     }
 }

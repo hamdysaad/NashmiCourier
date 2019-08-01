@@ -284,12 +284,25 @@ class SocketService : Service(), HubConnectionListener {
         Log.d(TAG, "OnDestroy : Service is destroyed")
     }
 
-    private fun updateDriverLocation() {
+     fun updateDriverLocation() {
         val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         location.latitude = firstLat
         location.longitude = firstLong
         sendDriverLocationModel.location = location
         sendDriverLocationModel.orderId = ""
+        Log.v("Send lat", location.latitude.toString())
+        Log.v("Send long", location.longitude.toString())
+        Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
+        sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+    }
+
+
+    fun updateDriverLocationThread(latitude :Double,longitude :Double) {
+        val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
+        location.latitude = latitude
+        location.longitude = longitude
+        sendDriverLocationModel.location = location
+        sendDriverLocationModel.orderId = FastSave.getInstance().getString(ORDER_ID,"")
         Log.v("Send lat", location.latitude.toString())
         Log.v("Send long", location.longitude.toString())
         Log.v("Send order Id", sendDriverLocationModel.orderId.toString())

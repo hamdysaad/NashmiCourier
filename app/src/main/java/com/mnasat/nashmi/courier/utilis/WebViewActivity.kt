@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.utilis
 
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AppCompatActivity
@@ -24,6 +25,7 @@ class WebViewActivity : AppCompatActivity(),View.OnClickListener {
         }
     }
 
+    @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.webview_policy)
@@ -39,6 +41,8 @@ class WebViewActivity : AppCompatActivity(),View.OnClickListener {
         ibNotification.visibility = View.GONE
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this,R.drawable.ic_back))
         ib_menu_main_fragment.setOnClickListener(this)
+
+        wv_policy.settings.javaScriptEnabled = true
         //load url
         wv_policy!!.loadUrl(url)
     }
