@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.CancellationReasonsAdapter
 import com.mnasat.nashmi.courier.adapters.RadioAdapter
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonsModel
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import kotlin.collections.ArrayList
 
 
@@ -106,8 +107,8 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
                     try {
                         mListener?.cancelOrder(reasonsList!![reasonPosition].id)
                         dialog?.dismiss()
-                    }catch (e: ArrayIndexOutOfBoundsException){
-                        Toast.makeText(context,context!!.getString(R.string.please_select_reason),Toast.LENGTH_SHORT).show()
+                    } catch (e: ArrayIndexOutOfBoundsException) {
+                        Toast.makeText(context, context!!.getString(R.string.please_select_reason), Toast.LENGTH_SHORT).show()
                     }
 
             }

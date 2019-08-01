@@ -188,7 +188,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 val updateFcmTokenModel = FcmModel()
                 updateFcmTokenModel.fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                 Log.d(TAG, "Firebase token: " + FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
-                model.updateFcmToken(updateFcmTokenModel)
+//                model.updateFcmToken(updateFcmTokenModel)
                 model.fcmTokenStatus.observe(this, Observer {
                     Log.d("PickupLocationFragment", it)
                     if (it != null && it == STATUS_SUCCESS) {

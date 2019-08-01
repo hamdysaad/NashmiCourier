@@ -21,10 +21,10 @@ import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.DRIVER_DOESNT_HAVE_ORDER
 import com.mnasat.nashmi.courier.utilis.DRIVER_HAS_ORDER_ASSIGNED
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
-
 
 
 class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener, View.OnClickListener {
@@ -43,10 +43,10 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
     override fun onMyOrderItemClick(position: Int) {
         if (myOrdersList[position].orderStatus != null) {
             when {
-                myOrdersList[position].id == FastSave.getInstance().getString(ORDER_ID,"Driver_has_Order") ->
-                    mListener?.onMyOrdersFragmentInteraction(DRIVER_HAS_ORDER_ASSIGNED,myOrdersList[position].id)
+                myOrdersList[position].id == FastSave.getInstance().getString(ORDER_ID, "Driver_has_Order") ->
+                    mListener?.onMyOrdersFragmentInteraction(DRIVER_HAS_ORDER_ASSIGNED, myOrdersList[position].id)
                 else ->
-                    mListener?.onMyOrdersFragmentInteraction(DRIVER_DOESNT_HAVE_ORDER,myOrdersList[position].id)
+                    mListener?.onMyOrdersFragmentInteraction(DRIVER_DOESNT_HAVE_ORDER, myOrdersList[position].id)
             }
         }
     }
@@ -75,7 +75,11 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProviders.of(this).get(MyOrdersViewModel::class.java)
-        viewModel.getMyOrders()
+
+        if (NetworkingUtils.isNetworkConnected)
+            viewModel.getMyOrders()
+        else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
         viewModel.observedMyordersResponse.observe(viewLifecycleOwner, Observer {
             if (it == null || it.response == null) return@Observer
@@ -126,7 +130,6 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
     }
 
 
-
     override fun onAttach(context: Context) {
         super.onAttach(context)
         if (context is OnMyOrdersFragmentInteractionListener) {
@@ -143,6 +146,6 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
 
     interface OnMyOrdersFragmentInteractionListener {
-        fun onMyOrdersFragmentInteraction(type: String,orderId: String)
+        fun onMyOrdersFragmentInteraction(type: String, orderId: String)
     }
 }

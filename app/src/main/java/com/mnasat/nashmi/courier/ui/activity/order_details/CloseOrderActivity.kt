@@ -58,7 +58,7 @@ class CloseOrderActivity : BaseActivity(),
                 when {
                     FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE
                             && user?.order != null
-                            && (user?.order!!.orderStatus -2) == 2
+                            && (user?.order!!.orderStatus - 2) == 2
                     -> {
                         fragmentContainer.visibility = View.VISIBLE
                         scrollView.visibility = View.GONE
@@ -134,13 +134,21 @@ class CloseOrderActivity : BaseActivity(),
                 user = userDataIntent.getSerializableExtra(ARG_COURIER) as Response
 
                 if (user != null && user!!.order != null) {
-                    viewModel.getOrdersDetails(user!!.order.id)
-                    setUserData(true)
+                    if (NetworkingUtils.isNetworkConnected) {
+                        viewModel.getOrdersDetails(user!!.order.id)
+                        setUserData(true)
+                    } else {
+                        Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    }
                 }
 
             } else if (userDataIntent.getStringExtra(ORDER_ID) != null) {
                 val orderId = userDataIntent.getStringExtra(ORDER_ID)
-                viewModel.getOrdersDetails(orderId!!)
+                if (NetworkingUtils.isNetworkConnected)
+                    viewModel.getOrdersDetails(orderId!!)
+                else {
+                    Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                }
             }
         }
 
@@ -176,8 +184,8 @@ class CloseOrderActivity : BaseActivity(),
 
     @SuppressLint("SetTextI18n")
     private fun setUserData(isFromMyOrders: Boolean) {
-        if (user != null ) {
-            if (user!!.user != null &&  user!!.user.fullName != null) {
+        if (user != null) {
+            if (user!!.user != null && user!!.user.fullName != null) {
                 tvName.text = user!!.user.fullName
                 tvRating.text = user!!.user.rate.toString()
             }
@@ -186,42 +194,42 @@ class CloseOrderActivity : BaseActivity(),
             var calculatedPlaceDistance: BigDecimal? = null
 
 //            if (!isFromMyOrders) {
-                if (user?.order?.price == null || user?.order?.price!!.equals(0.0)) {
-                    tvOrderPrice.isEnabled = true
-                    tvOrderPrice.text = getString(R.string.set_a_price)
-                    tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
-                } else {
-                    tvOrderPrice.isEnabled = false
-                    tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
-                    tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
-                }
-                if (user!!.distance != null)
-                    calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
-                else
-                    calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
-
-                    if (user!!.order != null)
-                        tvDeliveryFees.text = user!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
-
-
-
-                if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "" && user!!.price != null)
-                    tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
-                else {
-                    val totalPrice = user?.order!!.deliveryFee + user?.order!!.price
-                    tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-
-                    if (user?.order?.notes != null)
-                    tvNotes.text = user?.order?.notes
-                }
-           /* } else {
-                calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
-                tvDeliveryFees.text = user?.order?.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+            if (user?.order?.price == null || user?.order?.price!!.equals(0.0)) {
+                tvOrderPrice.isEnabled = true
+                tvOrderPrice.text = getString(R.string.set_a_price)
+                tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
+            } else {
+                tvOrderPrice.isEnabled = false
+                tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
                 tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
+            }
+            if (user!!.distance != null)
+                calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
+            else
+                calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
+
+            if (user!!.order != null)
+                tvDeliveryFees.text = user!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+
+
+
+            if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "" && user!!.price != null)
+                tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
+            else {
                 val totalPrice = user?.order!!.deliveryFee + user?.order!!.price
                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-                tvNotes.text = user?.order?.notes
-            }*/
+
+                if (user?.order?.notes != null)
+                    tvNotes.text = user?.order?.notes
+            }
+            /* } else {
+                 calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
+                 tvDeliveryFees.text = user?.order?.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+                 tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
+                 val totalPrice = user?.order!!.deliveryFee + user?.order!!.price
+                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                 tvNotes.text = user?.order?.notes
+             }*/
             tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
             if (user!!.items != null) {
                 initListItems(user!!.items as ArrayList<Item>)

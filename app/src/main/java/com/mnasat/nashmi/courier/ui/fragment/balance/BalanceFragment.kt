@@ -11,10 +11,12 @@ import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.BalanceAdapter
 import com.mnasat.nashmi.courier.model.orders_per_year.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.getCurrentYear
 import kotlinx.android.synthetic.main.fragment_blance.*
 import java.util.ArrayList
@@ -54,7 +56,7 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
 
     private fun initMyBalanceList() {
         layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
-        myBalanceAdapter = BalanceAdapter(activity!!,balanceList,this)
+        myBalanceAdapter = BalanceAdapter(activity!!, balanceList, this)
         rvBalance?.layoutManager = layoutManager
         rvBalance?.setHasFixedSize(true)
         rvBalance?.adapter = myBalanceAdapter
@@ -63,7 +65,10 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProviders.of(activity!!).get(BalanceViewModel::class.java)
-        viewModel.getOrdersPerYear(getCurrentYear().toString())
+        if (NetworkingUtils.isNetworkConnected)
+            viewModel.getOrdersPerYear(getCurrentYear().toString())
+        else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
         viewModel.orderPerYearResponseLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null) {
@@ -86,9 +91,8 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
 
 
     override fun onItemClick(orderPerWeek: Response) {
-        mListener?.onBalanceFragmentInteraction(orderPerWeek.dateFrom,orderPerWeek.dateTo)
+        mListener?.onBalanceFragmentInteraction(orderPerWeek.dateFrom, orderPerWeek.dateTo)
     }
-
 
 
     override fun onResume() {
@@ -98,7 +102,7 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
 
 
     interface OnBalanceInteractionListener {
-        fun onBalanceFragmentInteraction(dateFrom: String,dateTo : String)
+        fun onBalanceFragmentInteraction(dateFrom: String, dateTo: String)
     }
 
     companion object {

@@ -102,17 +102,20 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 })
             }
             CANCEL_ORDER -> {
-                val cancelOrderDialog = CancelOrderDialog()
-                cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
-                    override fun cancelOrder(reasonId: Int) {
-                        val cancelOrder = CancelOrderModel()
-                        cancelOrder.orderId = user.order.id
-                        cancelOrder.cancellationReasonId = "" + reasonId
-                        model.sendCancelReason(cancelOrder)
-                        FastSave.getInstance().deleteValue(ORDER_ID)
-                        mListener?.onChatFragmentInteract(CANCEL_ORDER)
-                    }
-                })
+                if (NetworkingUtils.isNetworkConnected) {
+                    val cancelOrderDialog = CancelOrderDialog()
+                    cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
+                        override fun cancelOrder(reasonId: Int) {
+                            val cancelOrder = CancelOrderModel()
+                            cancelOrder.orderId = user.order.id
+                            cancelOrder.cancellationReasonId = "" + reasonId
+                            model.sendCancelReason(cancelOrder)
+                            FastSave.getInstance().deleteValue(ORDER_ID)
+                            mListener?.onChatFragmentInteract(CANCEL_ORDER)
+                        }
+                    })
+                } else
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
             MAKE_COMPLAINT -> {
                 mListener?.onChatFragmentInteract(MAKE_COMPLAINT)
@@ -179,7 +182,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
             mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-            mainActivityViewModel?.getDriverStates()
+            if (NetworkingUtils.isNetworkConnected)
+                mainActivityViewModel?.getDriverStates()
+            else
+                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+
         }
 
         return rootView
@@ -204,7 +211,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         btnLocation.setOnClickListener(this)
     }
 
-    private fun setUserData(){
+    private fun setUserData() {
         if (userData != null) {
             tv_order_id_header_chat.text = FastSave.getInstance().getString(ORDER_NUMBER, "")
             tvOwnerName.text = userData!!.fullName
@@ -226,15 +233,14 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     }
 
 
-
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
 
         if (NetworkingUtils.isNetworkConnected) {
             reListenOnReceiveMessage()
             model.getChat()
-        }else{
-            Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
         model.receivedMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer { receivedMessage ->
             Log.d(TAG, "" + receivedMessage)
@@ -267,7 +273,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 user = it.response
                 userData = it.response.user
 
-                if (userData!= null){
+                if (userData != null) {
                     setUserData()
                 }
             }

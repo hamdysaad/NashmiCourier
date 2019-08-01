@@ -230,9 +230,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         job = Job()
         ivMask = rootView.findViewById(R.id.ivMask)
 
-       /* launch(Dispatchers.Main) {
-            disableBackButton(rootView, true, activity!!)
-        }*/
+        /* launch(Dispatchers.Main) {
+             disableBackButton(rootView, true, activity!!)
+         }*/
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
 
@@ -263,7 +263,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
-        mainActivityViewModel.getDriverStates()
+        if (NetworkingUtils.isNetworkConnected)
+            mainActivityViewModel.getDriverStates()
+        else
+            Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+
         mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
             if (it == null || it.response == null) return@Observer
             if (it.response != null) {
@@ -317,20 +321,23 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     cancelOrderContainer.visibility = View.GONE
                 }
                 if (it == 4) {
-                    val rateDialog = RateDialog()
-                    counter++
-                    if (counter <2)
-                    rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
-                        override fun onSendRate(rateInfo: RateInfo) {
+                    if (NetworkingUtils.isNetworkConnected) {
+                        val rateDialog = RateDialog()
+                        counter++
+                        if (counter < 2)
+                            rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
+                                override fun onSendRate(rateInfo: RateInfo) {
 //                            rateDialog.dismissRateDialog()
-                            callRateUser(rateInfo)
-                        }
-                    })
+                                    callRateUser(rateInfo)
+                                }
+                            })
+                    } else
+                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
                 try {
                     tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[it - 1].toString()
                     btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[it - 1].toString()
-                }catch (e : ArrayIndexOutOfBoundsException){
+                } catch (e: ArrayIndexOutOfBoundsException) {
 
                 }
 
@@ -485,10 +492,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
         cancelOrderContainer.setOnClickListener {
-            val cancelOrderDialog = CancelOrderDialog()
-            cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
-                override fun cancelOrder(reasonId: Int) {
-                    if (NetworkingUtils.isNetworkConnected) {
+            if (NetworkingUtils.isNetworkConnected) {
+                val cancelOrderDialog = CancelOrderDialog()
+                cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
+                    override fun cancelOrder(reasonId: Int) {
+
                         val cancelOrder = CancelOrderModel()
                         if (orderId != null)
                             cancelOrder.orderId = orderId
@@ -501,8 +509,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()
                     }
-                }
-            })
+
+                })
+            }
         }
 
         ib_chat_driver_order_process.setOnClickListener {
@@ -623,7 +632,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         mapMarker = map.addMarker(sourceMarker)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
-        Log.d(TAG,"Order Process update driver location")
+        Log.d(TAG, "Order Process update driver location")
         updateDriverLocation()
 
         // map.mapType = GoogleMap.MAP_TYPE_NORMAL

@@ -11,9 +11,11 @@ import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.BalancePerWeekAdapter
 import com.mnasat.nashmi.courier.model.orders_per_year.Response
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.ORDER_PER_WEEK_DATE_FROM
 import com.mnasat.nashmi.courier.utilis.ORDER_PER_WEEK_DATE_TO
 import com.mnasat.nashmi.courier.utilis.extractDate
@@ -52,7 +54,7 @@ class BalancePerWeekFragment : androidx.fragment.app.Fragment(), BalancePerWeekA
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         tvFromDate.text = extractDate(dateFrom!!)
-        tvToDate.text   = extractDate(dateTo!!)
+        tvToDate.text = extractDate(dateTo!!)
         initMyBalanceList()
     }
 
@@ -69,7 +71,11 @@ class BalancePerWeekFragment : androidx.fragment.app.Fragment(), BalancePerWeekA
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProviders.of(activity!!).get(BalanceViewModel::class.java)
 
-        viewModel.getOrdersPerWeek(extractDate(dateFrom!!), extractDate(dateTo!!))
+        if (NetworkingUtils.isNetworkConnected)
+            viewModel.getOrdersPerWeek(extractDate(dateFrom!!), extractDate(dateTo!!))
+        else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
         viewModel.orderPerWeekResponseLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 balanceList.clear()
@@ -89,13 +95,13 @@ class BalancePerWeekFragment : androidx.fragment.app.Fragment(), BalancePerWeekA
         })
 
         viewModel.totalProfit.observe(viewLifecycleOwner, Observer {
-            if(it != null){
-                tvTotalProfit.text = it +" "+ getString(R.string.sar)
+            if (it != null) {
+                tvTotalProfit.text = it + " " + getString(R.string.sar)
             }
         })
     }
 
-    override fun onItemClick(orderDate : String) {
+    override fun onItemClick(orderDate: String) {
         listener?.onBalancePerWeekFragmentInteraction(extractDate(orderDate))
     }
 

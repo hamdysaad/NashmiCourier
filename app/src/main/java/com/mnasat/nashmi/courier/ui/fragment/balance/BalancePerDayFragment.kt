@@ -10,9 +10,11 @@ import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.BalancePerDayAdapter
 import com.mnasat.nashmi.courier.model.orders_per_day.Response
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.ORDER_DATE
 import com.mnasat.nashmi.courier.utilis.ORDER_PER_WEEK_DATE_FROM
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
@@ -48,7 +50,7 @@ class BalancePerDayFragment : androidx.fragment.app.Fragment(), BalancePerDayAda
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         layoutManager = LinearLayoutManager(activity)
-        balancePerDayAdapter = BalancePerDayAdapter(balanceList,activity!!,this)
+        balancePerDayAdapter = BalancePerDayAdapter(balanceList, activity!!, this)
         rvMyWallet.layoutManager = layoutManager
         rvMyWallet.setHasFixedSize(true)
         rvMyWallet.adapter = balancePerDayAdapter
@@ -59,7 +61,10 @@ class BalancePerDayFragment : androidx.fragment.app.Fragment(), BalancePerDayAda
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProviders.of(this).get(BalanceViewModel::class.java)
 
-        viewModel.getOrdersPerDay(orderDate)
+        if (NetworkingUtils.isNetworkConnected)
+            viewModel.getOrdersPerDay(orderDate)
+        else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         viewModel.orderPerDayResponseLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 balanceList.clear()

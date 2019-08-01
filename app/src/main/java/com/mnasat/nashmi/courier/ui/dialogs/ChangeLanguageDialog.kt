@@ -11,19 +11,13 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.RadioButton
-import android.widget.RadioGroup
+import android.widget.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
-import com.mnasat.nashmi.courier.utilis.changeAppLang
-import com.mnasat.nashmi.courier.utilis.getAppLanguage
-import com.mnasat.nashmi.courier.utilis.restartApp
-import com.mnasat.nashmi.courier.utilis.textColor
+import com.mnasat.nashmi.courier.utilis.*
 import java.util.*
 
 /**
@@ -78,23 +72,26 @@ class ChangeLanguageDialog : View.OnClickListener {
 
         radioGroup?.setOnCheckedChangeListener { group, checkedId ->
 
-            if (rbEnglish!!.isChecked) {
-                when {
-                    Locale.getDefault().language != "en" -> {
-                        model?.changeServerLanguage(LanguageRequest("en-US"))
-                        textColor(rbEnglish!!, rbArabic!!, activity, R.color.yellow_orange, R.color.trolleygrey)
+            if (NetworkingUtils.isNetworkConnected) {
+                if (rbEnglish!!.isChecked) {
+                    when {
+                        Locale.getDefault().language != "en" -> {
+                            model?.changeServerLanguage(LanguageRequest("en-US"))
+                            textColor(rbEnglish!!, rbArabic!!, activity, R.color.yellow_orange, R.color.trolleygrey)
+                        }
+                        else -> dialog?.dismiss()
                     }
-                    else -> dialog?.dismiss()
-                }
-            } else {
-                when {
-                    Locale.getDefault().language != "ar" -> {
-                        model?.changeServerLanguage(LanguageRequest("ar-EG"))
-                        textColor(rbArabic!!, rbEnglish!!, activity, R.color.yellow_orange, R.color.trolleygrey)
+                } else {
+                    when {
+                        Locale.getDefault().language != "ar" -> {
+                            model?.changeServerLanguage(LanguageRequest("ar-EG"))
+                            textColor(rbArabic!!, rbEnglish!!, activity, R.color.yellow_orange, R.color.trolleygrey)
+                        }
+                        else -> dialog?.dismiss()
                     }
-                    else -> dialog?.dismiss()
                 }
-            }
+            }else
+                Toast.makeText(activity, activity.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
 
         val window = dialog?.window

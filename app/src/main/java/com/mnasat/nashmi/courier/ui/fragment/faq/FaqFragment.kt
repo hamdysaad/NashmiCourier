@@ -9,11 +9,13 @@ import androidx.core.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.FaqExpandableAdapter
 import com.mnasat.nashmi.courier.model.faq.Question
 import com.mnasat.nashmi.courier.model.faq.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.fragment_faq.*
 import java.util.*
@@ -52,7 +54,10 @@ class FaqFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
         if (Locale.getDefault().language == "ar")
             ib_menu_main_fragment.rotationY = 180f
 
-        model.faqData(activity)
+        if (NetworkingUtils.isNetworkConnected)
+            model.faqData(activity)
+        else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         model.data.observe(this, Observer<List<Response>> {
 
             faqProgressbar.visibility = View.GONE
