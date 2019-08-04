@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.service
 
 import android.app.*
-import androidx.lifecycle.MutableLiveData
 import android.content.Intent
 import android.util.Log
 import android.os.*
@@ -11,15 +10,34 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import android.content.ComponentName
 import android.content.ServiceConnection
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import android.location.Location
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.ResponseListener
 import com.smartarmenia.dotnetcoresignalrclientjava.*
-import retrofit2.Response
 import java.lang.Exception
+import android.location.LocationListener;
+import android.location.LocationManager
+import java.util.*
 
-class SocketService : Service(), HubConnectionListener {
+class SocketService : Service(), HubConnectionListener, LocationListener {
+
+    override fun onLocationChanged(location: Location?) {
+        this.location = location
+        fn_update(location!!)
+    }
+
+    override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {
+
+    }
+
+    override fun onProviderEnabled(provider: String?) {
+
+    }
+
+    override fun onProviderDisabled(provider: String?) {
+
+    }
+
     private var isServiceFinished: Boolean = false
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
@@ -27,18 +45,20 @@ class SocketService : Service(), HubConnectionListener {
     var connection: HubConnection? = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
     private var event: String? = null
     private var parameters: Any? = null
-    val SOCKET_TAG = "testSocket"
     var isFirstLaunch: Int = 0
-    var isServiceTokenRefreshed = false
-    private var socketServiceRepo: SocketServiceRepo = SocketServiceRepo()
-
+    var locationManager: LocationManager? = null
+    var location: Location? = null
+    private val mHandler = Handler()
+    private var mTimer: Timer? = null
+    var notify_interval: Long = 20000
+    var isGPSEnable = false
 
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
         //        val SERVER_URL = "http://dev.nashmi.co/socket"
-//        val SERVER_URL = "http://api.nashmi.co/socket"
-        val SERVER_URL = "http://stage.nashmi.co/socket"
+        val SERVER_URL = "http://api.nashmi.co/socket"
+        //        val SERVER_URL = "http://stage.nashmi.co/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
@@ -87,8 +107,8 @@ class SocketService : Service(), HubConnectionListener {
         if (isFirstLaunch < 2)
             updateDriverLocation()
 
-        thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
-        thread?.start()
+        /* thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
+         thread?.start()*/
     }
 
     override fun onMessage(message: HubMessage?) {
@@ -114,9 +134,6 @@ class SocketService : Service(), HubConnectionListener {
         exception!!.printStackTrace()
         isSocketConnected = false
 
-     /*   Handler().postDelayed({
-            syncRefreshToken()
-        },2000)*/
 
         if (exception is java.lang.RuntimeException) {
             Thread.sleep(3000)
@@ -253,6 +270,17 @@ class SocketService : Service(), HubConnectionListener {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
 
+
+        fn_getlocation()
+        mTimer = Timer()
+        try {
+            mTimer?.schedule(TimerTaskToGetLocation(), 5, notify_interval)
+        } catch (e: IllegalStateException) {
+            e.printStackTrace()
+        } catch (e: NullPointerException) {
+            e.printStackTrace()
+        }
+
     }
 
     fun disConnectSocket() {
@@ -285,7 +313,7 @@ class SocketService : Service(), HubConnectionListener {
         Log.d(TAG, "OnDestroy : Service is destroyed")
     }
 
-     fun updateDriverLocation() {
+    fun updateDriverLocation() {
         val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         location.latitude = firstLat
         location.longitude = firstLong
@@ -298,15 +326,46 @@ class SocketService : Service(), HubConnectionListener {
     }
 
 
-    fun updateDriverLocationThread(latitude :Double,longitude :Double) {
+    fun updateDriverLocationThread(latitude: Double, longitude: Double) {
         val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         location.latitude = latitude
         location.longitude = longitude
         sendDriverLocationModel.location = location
-        sendDriverLocationModel.orderId = FastSave.getInstance().getString(ORDER_ID,"")
+        sendDriverLocationModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
         Log.v("Send lat", location.latitude.toString())
         Log.v("Send long", location.longitude.toString())
         Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
         sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+    }
+
+
+    private fun fn_getlocation() {
+        locationManager = applicationContext.getSystemService(LOCATION_SERVICE) as LocationManager
+        isGPSEnable = locationManager!!.isProviderEnabled(LocationManager.GPS_PROVIDER)
+
+        if (isGPSEnable) {
+            location = null
+            locationManager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 20000, 20f, this)
+            if (locationManager != null) {
+                location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+                if (location != null) {
+                    Log.e("latitude", location!!.getLatitude().toString() + "")
+                    Log.e("longitude", location!!.getLongitude().toString() + "")
+//                        fn_update(location!!)
+                }
+            }
+        }
+    }
+
+
+    private inner class TimerTaskToGetLocation : TimerTask() {
+        override fun run() {
+            if (location != null)
+                mHandler.post { fn_update(location!!) }
+        }
+    }
+
+    private fun fn_update(location: Location) {
+        updateDriverLocationThread(location.latitude, location.longitude)
     }
 }

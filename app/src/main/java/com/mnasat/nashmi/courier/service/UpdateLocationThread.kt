@@ -50,8 +50,7 @@ class UpdateLocationThread(var context: Context, firstLati: Double, firstLongi: 
 
         override fun onProviderEnabled(provider: String) {
             Log.e(TAG, "onProviderEnabled: $provider")
-            updateDriverLocation()
-
+//            updateDriverLocation()
         }
 
         override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {
@@ -65,6 +64,7 @@ class UpdateLocationThread(var context: Context, firstLati: Double, firstLongi: 
 
     override fun run() {
 
+        Log.d(TAG,"Thread started")
         var mLocationListeners = arrayOf(LocationListener(LocationManager.GPS_PROVIDER))
         Looper.prepare()
         initializeLocationManager()

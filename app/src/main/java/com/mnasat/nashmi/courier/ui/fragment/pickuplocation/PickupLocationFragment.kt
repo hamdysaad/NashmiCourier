@@ -229,7 +229,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
                     //commented recently
-                    mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
+                   /* mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
 
                         if (orderStateResponse != null && orderStateResponse.response != null) {
                             //should be centralized in MainActivity
@@ -256,7 +256,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                                 }
                             }
                         }
-                    })
+                    })*/
 
 
 
@@ -269,7 +269,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         })
 
 
-        /*  mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
+          mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
 
               if (orderStateResponse != null && orderStateResponse.response != null) {
                   //should be centralized in MainActivity
@@ -296,7 +296,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                       }
                   }
               }
-          })*/
+          })
 
 
         model.driverStatusResponseLiveData.observe(viewLifecycleOwner, Observer {
@@ -344,19 +344,19 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onResume() {
         super.onResume()
-        header.visibility = View.GONE
-        driver_new_order_footer.visibility = View.GONE
+      /*  header.visibility = View.GONE
+        driver_new_order_footer.visibility = View.GONE*/
 
         if (isOrderFromSocket) {
-            acceptOrRejectUi()
+//            acceptOrRejectUi()
 
             //commented recently
-            /*  if (NetworkingUtils.isNetworkConnected){
+              if (NetworkingUtils.isNetworkConnected){
                   mainActivityViewModel.mLDDriverStateResponse.postValue(null)
                   mainActivityViewModel.getDriverStates()
               }else{
                   Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
-              }*/
+              }
         }
 
         Handler().postDelayed({

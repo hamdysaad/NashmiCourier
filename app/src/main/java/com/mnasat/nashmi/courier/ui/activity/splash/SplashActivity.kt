@@ -215,6 +215,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                         .ownText()
             } catch (e: IOException) {
                 e.printStackTrace()
+            } catch (e : NullPointerException){
+                e.printStackTrace()
             }
             return JSONObject()
         }
