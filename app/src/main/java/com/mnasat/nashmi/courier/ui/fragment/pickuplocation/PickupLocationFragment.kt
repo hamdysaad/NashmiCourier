@@ -181,7 +181,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
-        model.subscribeSocketError()
+        if (NetworkingUtils.isNetworkConnected)
+            model.subscribeSocketError()
 
         activity?.runOnUiThread {
             if (!MainActivity.isFcmSent) {
@@ -210,6 +211,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (it != null)
                 Log.d("PickupLocationFragment", it)
         })
+
 
         model.isOnline.observe(viewLifecycleOwner, Observer {
             if (it != null && it == true) {
@@ -267,34 +269,34 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         })
 
 
-      /*  mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
+        /*  mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
 
-            if (orderStateResponse != null && orderStateResponse.response != null) {
-                //should be centralized in MainActivity
-                isOrderFromSocket = false
-                response = orderStateResponse.response
-                clientData = response.toString()
-                when {
-                    orderStateResponse.response.order.orderStatus == 2 -> {
-                        Handler().postDelayed({
-                            acceptOrRejectUi()
-                        }, 2000)
-                    }
-                    orderStateResponse.response.order.orderStatus in 3..5 -> {
+              if (orderStateResponse != null && orderStateResponse.response != null) {
+                  //should be centralized in MainActivity
+                  isOrderFromSocket = false
+                  response = orderStateResponse.response
+                  clientData = response.toString()
+                  when {
+                      orderStateResponse.response.order.orderStatus == 2 -> {
+                          Handler().postDelayed({
+                              acceptOrRejectUi()
+                          }, 2000)
+                      }
+                      orderStateResponse.response.order.orderStatus in 3..5 -> {
 
-                        if (lastLocation != null) {
-                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastLocation!!)
+                          if (lastLocation != null) {
+                              mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastLocation!!)
 
-                        } else {
-                            val lastKnownLocation = Location("")
-                            lastKnownLocation.latitude = lastKnownLatLng!!.latitude
-                            lastKnownLocation.longitude = lastKnownLatLng!!.longitude
-                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastKnownLocation)
-                        }
-                    }
-                }
-            }
-        })*/
+                          } else {
+                              val lastKnownLocation = Location("")
+                              lastKnownLocation.latitude = lastKnownLatLng!!.latitude
+                              lastKnownLocation.longitude = lastKnownLatLng!!.longitude
+                              mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastKnownLocation)
+                          }
+                      }
+                  }
+              }
+          })*/
 
 
         model.driverStatusResponseLiveData.observe(viewLifecycleOwner, Observer {
@@ -345,16 +347,16 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         header.visibility = View.GONE
         driver_new_order_footer.visibility = View.GONE
 
-        if (isOrderFromSocket){
+        if (isOrderFromSocket) {
             acceptOrRejectUi()
 
             //commented recently
-          /*  if (NetworkingUtils.isNetworkConnected){
-                mainActivityViewModel.mLDDriverStateResponse.postValue(null)
-                mainActivityViewModel.getDriverStates()
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
-            }*/
+            /*  if (NetworkingUtils.isNetworkConnected){
+                  mainActivityViewModel.mLDDriverStateResponse.postValue(null)
+                  mainActivityViewModel.getDriverStates()
+              }else{
+                  Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+              }*/
         }
 
         Handler().postDelayed({
@@ -408,8 +410,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {
             header.slideUp()
             hideViewWithSlideDown(driver_new_order_footer)
-        }
-        else{
+        } else {
             header.visibility = View.GONE
             driver_new_order_footer.visibility = View.GONE
         }

@@ -97,21 +97,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
-            launchService()
-
-            Handler().postDelayed({
-                when (notificationType) {
-                    NotificationType.CHAT_MESSAGE -> {
-                        /*if (orderDetails != null)
+                launchService()
+                Handler().postDelayed({
+                    when (notificationType) {
+                        NotificationType.CHAT_MESSAGE -> {
+                            /*if (orderDetails != null)
                         navigateToChatFragment(orderDetails!!)*/
-                        isNotificationChat = true
-
-                        val args = Bundle()
-                        args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
-                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
+                            isNotificationChat = true
+                            val args = Bundle()
+                            args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
+                            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
+                        }
                     }
-                }
-            }, 200)
+                }, 200)
+
         } catch (e: Exception) {
 
         } finally {
@@ -218,7 +217,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
 
             PUSH_NOTIFICATION_BACK -> {
-                popUpFragment()
+//                popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.orderProcessFragment)

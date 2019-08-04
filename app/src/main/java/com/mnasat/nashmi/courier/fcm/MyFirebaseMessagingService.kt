@@ -8,12 +8,15 @@ import android.media.RingtoneManager
 import androidx.core.app.NotificationCompat
 import android.util.Log
 import androidx.core.app.NotificationManagerCompat
+import com.appizona.yehiahd.fastsave.FastSave
 
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
+import com.mnasat.nashmi.courier.utilis.NOTIFICATION_TYPE
+import com.mnasat.nashmi.courier.utilis.NotificationType
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
@@ -44,6 +47,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
+        if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE){
+            FastSave.getInstance().saveString(NOTIFICATION_TYPE,remoteMessage.data["notificationType"])
+        }
 
         val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
         val notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)

@@ -178,7 +178,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         askForWriteToExternalStoragePermission(activity!!)
 
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
-        disableBackButton(rootView, true, activity!!)
+        //  disableBackButton(rootView, true, activity!!)
         connectivityReceiver = SocketConnectivityReceiver()
 
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
@@ -187,9 +187,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             if (NetworkingUtils.isNetworkConnected) {
                 mainActivityViewModel?.getDriverStates()
                 FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
-            }
-            else
-                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+                MainActivity.isNotificationChat = false
+            } else
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
         }
 
@@ -283,11 +283,15 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
         })
 
-        if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-            requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
                 mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
-            })
-        }
+            }else{
+                mListener?.onChatFragmentInteract(BACK)
+            }
+        })
+
 
     }
 
@@ -400,7 +404,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     override fun onResume() {
         super.onResume()
         keyboardAdjustResize(activity!!)
-        initOnBackPressed()
+//        initOnBackPressed()
         (activity as MainActivity).showOrHideToolbar(false)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }
