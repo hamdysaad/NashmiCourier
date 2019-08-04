@@ -361,7 +361,12 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
     private inner class TimerTaskToGetLocation : TimerTask() {
         override fun run() {
             if (location != null)
-                mHandler.post { fn_update(location!!) }
+                try {
+                    mHandler.post { fn_update(location!!) }
+                }catch (e: NullPointerException){
+                    e.printStackTrace()
+                }
+
         }
     }
 
