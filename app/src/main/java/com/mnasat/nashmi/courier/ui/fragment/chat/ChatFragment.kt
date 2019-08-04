@@ -163,9 +163,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         super.onCreate(savedInstanceState)
         //get order object from previous fragment
         if (arguments != null) {
-            user = arguments!!.getSerializable(ARG_COURIER) as Response
-            if (user.user != null)
-                userData = user.user
+            if (arguments!!.getSerializable(ARG_COURIER) != null) {
+                user = arguments!!.getSerializable(ARG_COURIER) as Response
+                if (user.user != null)
+                    userData = user.user
+            }
         }
     }
 
@@ -182,8 +184,10 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
             mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-            if (NetworkingUtils.isNetworkConnected)
+            if (NetworkingUtils.isNetworkConnected) {
                 mainActivityViewModel?.getDriverStates()
+                FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
+            }
             else
                 Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
 

@@ -115,7 +115,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         } catch (e: Exception) {
 
         } finally {
-            FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
+          /*  FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)*/
         }
 
 

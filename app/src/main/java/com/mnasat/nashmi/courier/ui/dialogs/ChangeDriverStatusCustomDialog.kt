@@ -11,8 +11,10 @@ import android.view.View
 import android.view.Window
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 
 /**
  * Created by Shehab on 10/03/2018.
@@ -57,15 +59,23 @@ class ChangeDriverStatusCustomDialog {
 
 
         btnNo?.setOnClickListener {
-            changeStatusListener.onUpdateOrderCanceled()
-            dialog!!.dismiss()
+            if (NetworkingUtils.isNetworkConnected) {
+                changeStatusListener.onUpdateOrderCanceled()
+                dialog!!.dismiss()
+            }else{
+                Toast.makeText(activity,activity.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            }
         }
 
 
 
         btnDone?.setOnClickListener {
-            changeStatusListener.changeStatus(id)
-            dialog?.dismiss()
+            if (NetworkingUtils.isNetworkConnected) {
+                changeStatusListener.changeStatus(id)
+                dialog?.dismiss()
+            }else{
+                Toast.makeText(activity,activity.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            }
         }
 
         dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))

@@ -226,6 +226,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     })
 
 
+                    //commented recently
                     mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
 
                         if (orderStateResponse != null && orderStateResponse.response != null) {
@@ -256,22 +257,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     })
 
 
-                    /*  if (lastLocation != null) {
-                          //for opening service
-                          mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)
-                      } else {
 
-                          val lastKnownLocation = Location("")
-                          lastKnownLocation.latitude = lastKnownLatLng!!.latitude
-                          lastKnownLocation.longitude = lastKnownLatLng!!.longitude
-                          //for opening service
-                          mListener?.onPickupLocationFragmentInteract(it, lastKnownLocation)
-
-
-                          *//*  detectLocation(false)
-                          mListener?.onPickupLocationFragmentInteract(it, lastLocation!!)*//*
-
-                    }*/
                     toggleBtnStatus = true
                 } else {
                     toggleBtnStatus = false
@@ -280,6 +266,35 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
         })
 
+
+      /*  mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
+
+            if (orderStateResponse != null && orderStateResponse.response != null) {
+                //should be centralized in MainActivity
+                isOrderFromSocket = false
+                response = orderStateResponse.response
+                clientData = response.toString()
+                when {
+                    orderStateResponse.response.order.orderStatus == 2 -> {
+                        Handler().postDelayed({
+                            acceptOrRejectUi()
+                        }, 2000)
+                    }
+                    orderStateResponse.response.order.orderStatus in 3..5 -> {
+
+                        if (lastLocation != null) {
+                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastLocation!!)
+
+                        } else {
+                            val lastKnownLocation = Location("")
+                            lastKnownLocation.latitude = lastKnownLatLng!!.latitude
+                            lastKnownLocation.longitude = lastKnownLatLng!!.longitude
+                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastKnownLocation)
+                        }
+                    }
+                }
+            }
+        })*/
 
 
         model.driverStatusResponseLiveData.observe(viewLifecycleOwner, Observer {
@@ -332,6 +347,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         if (isOrderFromSocket){
             acceptOrRejectUi()
+
+            //commented recently
+          /*  if (NetworkingUtils.isNetworkConnected){
+                mainActivityViewModel.mLDDriverStateResponse.postValue(null)
+                mainActivityViewModel.getDriverStates()
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            }*/
         }
 
         Handler().postDelayed({
