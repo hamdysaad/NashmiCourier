@@ -87,6 +87,7 @@ const val DROPOFF_LNG = "dropoff_lng"
 const val CURRENT_LAT = "current_lat"
 const val CURRENT_LNG = "current_lng"
 const val ORDER_NUMBER = "order_number"
+const val STOP_FOREGROUND_ACTION = "stop_foreground_action"
 
 
 var APP_LANGUAGE: String = "app_lang"

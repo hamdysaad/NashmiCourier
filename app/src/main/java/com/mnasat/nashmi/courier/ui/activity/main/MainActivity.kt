@@ -162,14 +162,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location) {
         this.lastLocation = lastLocation
-        if (SocketService.instance == null)
-            launchService()
+
 
         this.orderDetails = orderDetails
-        Handler().postDelayed({
+//        Handler().postDelayed({
             Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
             mainActivityViewModel.mLDDriverStateResponse.postValue(null)
-        }, 2000)
+//        }, 2000)
+
+        if (SocketService.instance == null)
+            Handler().postDelayed({
+                launchService()
+            },300)
+
     }
 
 

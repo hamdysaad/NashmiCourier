@@ -124,6 +124,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
     }
 
     override fun onDisconnected() {
+        mTimer?.cancel()
         isSocketConnected = false
         Log.d("Socket Service", "disconnected")
 
@@ -187,7 +188,10 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
         isFirstLaunch = 0
-
+      /*  if (intent?.getStringExtra(STOP_FOREGROUND_ACTION) == STOP_FOREGROUND_ACTION){
+            stopForeground(true)
+            stopSelf()
+        }*/
         connection!!.connect()
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
@@ -307,6 +311,8 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         } catch (ex: InterruptedException) {
             return
         }
+//
+        stopForeground(true)
         stopSelf()
         Log.d(TAG, "OnDestroy : Service is destroyed")
     }
