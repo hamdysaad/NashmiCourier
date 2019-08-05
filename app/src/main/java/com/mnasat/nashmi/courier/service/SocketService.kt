@@ -101,6 +101,15 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
 
+        mTimer = Timer()
+        try {
+            mTimer?.schedule(TimerTaskToGetLocation(), 20, notify_interval)
+        } catch (e: IllegalStateException) {
+            e.printStackTrace()
+        } catch (e: NullPointerException) {
+            e.printStackTrace()
+        }
+
         sendMessage(event, parameters)
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
@@ -269,18 +278,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
     override fun onCreate() {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
-
-
         fn_getlocation()
-        mTimer = Timer()
-        try {
-            mTimer?.schedule(TimerTaskToGetLocation(), 5, notify_interval)
-        } catch (e: IllegalStateException) {
-            e.printStackTrace()
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        }
-
     }
 
     fun disConnectSocket() {
@@ -345,7 +343,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
 
         if (isGPSEnable) {
             location = null
-            locationManager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 20000, 20f, this)
+            locationManager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 50f, this)
             if (locationManager != null) {
                 location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
                 if (location != null) {
@@ -362,8 +360,10 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         override fun run() {
             if (location != null)
                 try {
+                    if (locationManager != null)
+                        location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
                     mHandler.post { fn_update(location!!) }
-                }catch (e: NullPointerException){
+                } catch (e: NullPointerException) {
                     e.printStackTrace()
                 }
 
