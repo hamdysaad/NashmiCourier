@@ -49,6 +49,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     var user: User = User()
     var type: Int = 0
     var base64Image: String = ""
+    var base64ImageId: String = ""
     private var bitmap: Bitmap? = null
     var isSuccess = false
     var regionList: List<RegionResponse>? = null
@@ -174,20 +175,20 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
                         val bitmap = BitmapFactory.decodeFile(imageFiles[0].absolutePath)
                         if (bitmap != null) {
-                            base64Image = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 10)
+                            base64ImageId = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 10)
                         }
                         when (type) {
 
                             1 -> {
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
-                                    user.profilePicture = base64Image
+                                    user.profilePicture = base64ImageId
                                     userImageContainer.setBackgroundResource(android.R.color.transparent)
                                     iv_profile_picture.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
                             }
                             2 -> {
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
-                                    user.nationalIdPicture = base64Image
+                                    user.nationalIdPicture = base64ImageId
                                     ivIdPhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
                             }
@@ -246,7 +247,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         val profilePictureBitmap = iv_profile_picture.drawingCache
         val idPictureBitmap = ivIdPhoto.drawingCache
 
-        if (profilePictureBitmap == null || idPictureBitmap == null || base64Image == "") {
+        if (profilePictureBitmap == null || idPictureBitmap == null || base64Image == "" || base64ImageId == "") {
             Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
             return false
         }

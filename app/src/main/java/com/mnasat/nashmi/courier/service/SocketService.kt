@@ -69,6 +69,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
             }
 
             override fun onServiceDisconnected(name: ComponentName) {
+                instance?.cancelTimer()
                 instance = null
             }
         }
@@ -126,7 +127,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
     }
 
     override fun onDisconnected() {
-        mTimer?.cancel()
+        cancelTimer()
         isSocketConnected = false
 //        isSocketConnectedLiveData.postValue(isSocketConnected)
         Log.d("Socket Service", "disconnected")
@@ -311,10 +312,16 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         } catch (ex: InterruptedException) {
             return
         }
+        cancelTimer()
 
         stopForeground(true)
         stopSelf()
         Log.d(TAG, "OnDestroy : Service is destroyed")
+    }
+
+    private fun cancelTimer(){
+        mTimer?.cancel()
+        mTimer?.purge()
     }
 
     fun updateDriverLocation() {
