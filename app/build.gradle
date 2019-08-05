@@ -21,29 +21,30 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 28
-        versionCode 1
-        versionName "1.0"
+        versionCode 11
+        versionName "1.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            debuggable false
         }
-        demo {
+       /* demo {
             debuggable true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            /*applicationIdSuffix ".demo"
-            versionNameSuffix "-demo"*/
+            *//*applicationIdSuffix ".demo"
+            versionNameSuffix "-demo"*//*
             buildConfigField "String", "GOOGLE_API_KEY", '"AIzaSyBBXhv2CqTY1MvC8go-ct_Jkd9stF86WHU"'
         }
         stage {
             debuggable true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            /* applicationIdSuffix ".stage"
-            versionNameSuffix "-stage"*/
+            *//* applicationIdSuffix ".stage"
+            versionNameSuffix "-stage"*//*
             buildConfigField "String", "GOOGLE_API_KEY", '"AIzaSyBBXhv2CqTY1MvC8go-ct_Jkd9stF86WHU"'
-        }
+        }*/
     }
 
 
@@ -60,6 +61,7 @@ android {
 }
 
 
+/*
 //task switchToRelease() << {
 task switchToRelease() {
     doLast {
@@ -73,9 +75,11 @@ task switchToRelease() {
         }
     }
 }
+*/
 
 
 //task switchToDemo() << {
+/*
 task switchToDemo() {
     doLast {
         copy {
@@ -88,7 +92,9 @@ task switchToDemo() {
         }
     }
 }
+*/
 
+/*
 //task switchToStage() << {
 task switchToStage() {
     doLast {
@@ -102,6 +108,7 @@ task switchToStage() {
         }
     }
 }
+*/
 
 /*afterEvaluate {
     processDebugGoogleServices.dependsOn switchToDemo
@@ -109,18 +116,18 @@ task switchToStage() {
    *//* processStageGoogleServices.dependsOn switchToStaging
     processDemoGoogleServices.dependsOn switchToDemo*//*
 }*/
-
+/*
 tasks.whenTaskAdded { task ->
     if (task.name == 'processDebugGoogleServices') {
         task.dependsOn 'switchToDemo'
     } else if (task.name == 'processReleaseGoogleServices') {
         task.dependsOn 'switchToRelease'
-    }/*else if(task.name == 'processStageGoogleServices'){
+    }*//*else if(task.name == 'processStageGoogleServices'){
         task.dependsOn 'switchToStage'
     }else if(task.name == 'processDemoGoogleServices'){
         task.dependsOn 'switchToDemo'
-    }*/
-}
+    }*//*
+}*/
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
