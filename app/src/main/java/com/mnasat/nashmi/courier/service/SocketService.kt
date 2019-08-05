@@ -17,6 +17,7 @@ import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception
 import android.location.LocationListener;
 import android.location.LocationManager
+import androidx.lifecycle.MutableLiveData
 import java.util.*
 
 class SocketService : Service(), HubConnectionListener, LocationListener {
@@ -85,7 +86,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
-            if (NetworkingUtils.isNetworkConnected)
+            if (NetworkingUtils.isNetworkConnected && !isSocketConnected)
                 doConnectSocket()
             /* if (!isServiceFinished) {
                  doConnectSocket()
@@ -98,6 +99,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         isSocketConnected = true
         isFirstLaunch++
 
+//        isSocketConnectedLiveData.postValue(isSocketConnected)
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
 
@@ -126,6 +128,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
     override fun onDisconnected() {
         mTimer?.cancel()
         isSocketConnected = false
+//        isSocketConnectedLiveData.postValue(isSocketConnected)
         Log.d("Socket Service", "disconnected")
 
         if (!isServiceFinished && !isSocketConnected) {
@@ -181,6 +184,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
     private lateinit var notificationManager: NotificationManagerCompat
     private var thread: Thread? = null
     var sendDriverLocationModel = SendDriverLocationModel()
+//    var isSocketConnectedLiveData = MutableLiveData<Boolean>()
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
@@ -188,16 +192,13 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         firstLat = b?.getDouble(USER_CURRENT_LAT)
         firstLong = b?.getDouble(USER_CURRENT_LONG)
         isFirstLaunch = 0
-      /*  if (intent?.getStringExtra(STOP_FOREGROUND_ACTION) == STOP_FOREGROUND_ACTION){
-            stopForeground(true)
-            stopSelf()
-        }*/
+
         connection!!.connect()
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
 
         connection?.addListener(this)
-        subscribeToReceivedOrder()
+//        subscribeToReceivedOrder()
 
 
         val notificationIntent = Intent()
@@ -246,8 +247,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             connection!!.connect()
             connection?.addListener(this)
-            if (isSocketConnected)
-                sendMessage(event, parameters)
+
         }
     }
 
@@ -311,7 +311,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         } catch (ex: InterruptedException) {
             return
         }
-//
+
         stopForeground(true)
         stopSelf()
         Log.d(TAG, "OnDestroy : Service is destroyed")

@@ -16,6 +16,7 @@ import androidx.appcompat.app.ActionBarDrawerToggle
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
@@ -97,24 +98,24 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
-                launchService()
-                Handler().postDelayed({
-                    when (notificationType) {
-                        NotificationType.CHAT_MESSAGE -> {
-                            /*if (orderDetails != null)
-                        navigateToChatFragment(orderDetails!!)*/
-                            isNotificationChat = true
-                            val args = Bundle()
-                            args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
-                            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
-                        }
+            launchService()
+            Handler().postDelayed({
+                when (notificationType) {
+                    NotificationType.CHAT_MESSAGE -> {
+                        /*if (orderDetails != null)
+                    navigateToChatFragment(orderDetails!!)*/
+                        isNotificationChat = true
+                        val args = Bundle()
+                        args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
+                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                     }
-                }, 200)
+                }
+            }, 200)
 
         } catch (e: Exception) {
 
         } finally {
-          /*  FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)*/
+            /*  FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)*/
         }
 
 
@@ -163,17 +164,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location) {
         this.lastLocation = lastLocation
 
+       /* if (SocketService.instance == null) {
+            launchService()
+        }*/
 
         this.orderDetails = orderDetails
+
 //        Handler().postDelayed({
             Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
             mainActivityViewModel.mLDDriverStateResponse.postValue(null)
 //        }, 2000)
-
-        if (SocketService.instance == null)
-            Handler().postDelayed({
-                launchService()
-            },300)
 
     }
 
@@ -273,6 +273,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
     lateinit var mainActivityViewModel: MainActivityViewModel
+    private var isLaunchServiceLiveData = MutableLiveData<Boolean>()
+    private var isLaunchService = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -304,6 +306,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         checkNotification()
 
+        /*isLaunchServiceLiveData.observe(this, Observer {
+            if (it!= null && it){
+                launchService()
+                isLaunchService = false
+            }
+        })*/
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
@@ -334,13 +342,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
                     navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
                         if (!isOrderFinished)
-                        setFloatingButtonVisibility(false)
+                            setFloatingButtonVisibility(false)
                         mListener?.onMainActivityInteract(orderDetails)
                     }
                 } else {
                     if (!isOrderFinished) {
                         setFloatingButtonVisibility(true)
-                    }else{
+                    } else {
                         setFloatingButtonVisibility(false)
                     }
                 }
@@ -611,7 +619,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
             socketServiceIntent!!.putExtras(b)
-            ContextCompat.startForegroundService(this!!.baseContext, socketServiceIntent!!)
+            ContextCompat.startForegroundService(this.baseContext, socketServiceIntent!!)
             //for taking an object from service
             bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
 

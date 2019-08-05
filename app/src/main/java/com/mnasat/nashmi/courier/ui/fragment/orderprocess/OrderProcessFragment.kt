@@ -230,9 +230,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         job = Job()
         ivMask = rootView.findViewById(R.id.ivMask)
 
-        /* launch(Dispatchers.Main) {
-             disableBackButton(rootView, true, activity!!)
-         }*/
+
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
 

@@ -738,6 +738,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         try {
             Handler().postDelayed({
                 disableBackButton(rootView, false, activity!!)
+                map!!.clear()
                 detectLocation(true)
             }, 500)
         } catch (e: NullPointerException) {
@@ -747,7 +748,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         btn_detect_location.visibility = View.VISIBLE
 
         animateAcceptAndRejectToGone()
-        map!!.clear()
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
