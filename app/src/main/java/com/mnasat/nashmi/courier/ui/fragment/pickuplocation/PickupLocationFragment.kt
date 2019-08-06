@@ -567,6 +567,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (activity != null) {
                     if (NetworkingUtils.isNetworkConnected) {
                         FastSave.getInstance().deleteValue(ORDER_ID)
+                        MainActivity.isOrderFinished = true
                         isOrderFromSocket = false
                         isOrderAccepted = false
                         clientData = null

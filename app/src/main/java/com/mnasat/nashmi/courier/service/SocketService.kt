@@ -155,8 +155,14 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         }
 
         if (!isServiceFinished && !isSocketConnected) {
-            Thread.sleep(3000)
-            doConnectSocket()
+            try {
+                Thread.sleep(3000)
+                doConnectSocket()
+            }catch (e: InterruptedException){
+                e.printStackTrace()
+            }
+
+
         }
     }
 

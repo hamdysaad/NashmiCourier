@@ -232,9 +232,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
 
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
 
-        })
         if (arguments?.getSerializable(LOCATION) != null) {
             response = arguments?.getSerializable(LOCATION) as Response
             observeOrderDetails.postValue(response)
@@ -426,6 +424,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            Log.d(TAG,"Back is pressed")
+        })
 
         btnChangeStatus.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
