@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import android.content.ComponentName
+import android.content.IntentFilter
 import android.content.ServiceConnection
 import android.location.Location
 import com.appizona.yehiahd.fastsave.FastSave
@@ -17,10 +18,13 @@ import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception
 import android.location.LocationListener;
 import android.location.LocationManager
+import android.net.ConnectivityManager
+import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.MutableLiveData
+import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import java.util.*
 
-class SocketService : Service(), HubConnectionListener, LocationListener {
+class SocketService : LifecycleService(), HubConnectionListener, LocationListener {
 
     override fun onLocationChanged(location: Location?) {
         this.location = location
@@ -53,6 +57,8 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
     private var mTimer: Timer? = null
     var notify_interval: Long = 20000
     var isGPSEnable = false
+    private lateinit var connectivityReceiver: SocketConnectivityReceiver
+
 
     companion object {
         var connectionId: String = ""
@@ -200,13 +206,21 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         firstLong = b?.getDouble(USER_CURRENT_LONG)
         isFirstLaunch = 0
 
-        connection!!.connect()
+//        connection!!.connect()
         FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
         FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
 
-        connection?.addListener(this)
-//        subscribeToReceivedOrder()
+//        connection?.addListener(this)
 
+
+        //listen on internet connectivity
+        val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
+        registerReceiver(connectivityReceiver, filter)
+        connectivityReceiver.isConnect.observe(this, androidx.lifecycle.Observer {
+            if (!it!!) {
+                doConnectSocket()
+            }
+        })
 
         val notificationIntent = Intent()
         val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
@@ -215,7 +229,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
         notificationManager.notify(1, foregroundNotification)
         this.startForeground(1, foregroundNotification)
 
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
     private fun subscribeSocketError() {
@@ -232,7 +246,6 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
                         if (isSocketConnected && event != null && parameters != null) {
                             sendMessage(event!!, parameters!!)
                         }
-//                        reconnect()
                     } catch (e: InterruptedException) {
                         e.printStackTrace()
                     }
@@ -289,6 +302,7 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
     override fun onCreate() {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
+        connectivityReceiver = SocketConnectivityReceiver()
         fn_getlocation()
     }
 
@@ -313,11 +327,8 @@ class SocketService : Service(), HubConnectionListener, LocationListener {
                 Log.e(TAG, "connection is null")
             }
         }
-        try {
-            thread?.interrupt()
-        } catch (ex: InterruptedException) {
-            return
-        }
+
+        unregisterReceiver(connectivityReceiver)
         cancelTimer()
 
         stopForeground(true)
