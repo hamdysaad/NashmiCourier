@@ -264,10 +264,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         if (NetworkingUtils.isNetworkConnected)
             mainActivityViewModel.getDriverStates()
         else
-            Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
         mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
-            if (it == null || it.response == null) return@Observer
+            if (it == null || it.response == null) {
+                FastSave.getInstance().deleteValue(ORDER_ID)
+                return@Observer
+            }
             if (it.response != null) {
                 response = it.response
                 userData = it.response
