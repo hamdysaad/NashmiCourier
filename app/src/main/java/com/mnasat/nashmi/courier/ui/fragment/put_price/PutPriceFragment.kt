@@ -50,6 +50,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     }
 
     var v: View? = null
+    var isFragmentIsPopped = false
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         v = inflater.inflate(R.layout.layout_put_price, container, false)
@@ -92,6 +93,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                         is MainActivity -> (activity as MainActivity).removeFragment(this)
                         else -> (activity as CloseOrderActivity).removeFragment(this)
                     }
+                    isFragmentIsPopped = true
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -130,9 +132,9 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
     }
 
-    override fun onDestroy() {
+   /* override fun onDestroy() {
         super.onDestroy()
-        if (isAdded) {
+        if (isAdded && !isFragmentIsPopped) {
 
             when (activity) {
                 is MainActivity -> {
@@ -146,7 +148,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             }
 
         }
-    }
+    }*/
 
     private fun initImageChooser() {
         EasyImage.configuration(activity!!)

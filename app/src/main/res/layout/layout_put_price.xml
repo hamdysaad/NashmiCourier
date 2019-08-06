@@ -37,6 +37,7 @@
             android:background="@drawable/gray_border_bg"
             android:digits="0123456789"
             android:ems="10"
+            android:maxLength="6"
             android:gravity="start|center"
             android:hint="@string/sar"
             android:inputType="number"
