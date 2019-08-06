@@ -266,7 +266,7 @@ class CloseOrderActivity : BaseActivity(),
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
             else
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-            placeMarkerOnMap(currentLatLng, USER_CURRENT_LOCATION_TYPE, map!!, this)
+            placeMarkerOnMap(currentLatLng, USER_CURRENT_LOCATION_TYPE, map!!, this,R.drawable.ic_map_pin)
         }
     }
 

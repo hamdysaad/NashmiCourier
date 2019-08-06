@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.socket.ORDERED_DISMISSED
 import com.mnasat.nashmi.courier.socket.ORDER_DECLINED
 import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import retrofit2.Call
 import retrofit2.Callback
@@ -36,6 +37,9 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     val mSocketService = SocketService.instance
     val declineOrderResponse = MutableLiveData<JsonObject>()
     val socketErrorType = MutableLiveData<Int>()
+    val polygonsResponse = MutableLiveData<PolygonsResponse>()
+    val errorMesage = MutableLiveData<String>()
+
 
     init {
         pickupLocationRepo.getDriverStatus(object : ResponseListener {
@@ -153,6 +157,20 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
                 isOrderDismissed.postValue(isOrderDismissedValue)
             }
         })
+    }
+
+
+
+    suspend fun getAllPolygonsGeometry(): MutableLiveData<PolygonsResponse>{
+        val response = ApiManager().networkInterface.getPloygonsGeometry().await()
+        if (response.isSuccessful) {
+            polygonsResponse.postValue(response.body())
+
+        } else {
+            errorMesage.postValue(response.message())
+        }
+        return polygonsResponse
+
     }
 
 

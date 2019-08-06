@@ -53,6 +53,9 @@ import com.mnasat.nashmi.courier.ui.activity.LocationPermissionActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.PolygonUtils.areas
+import com.mnasat.nashmi.courier.utilis.PolygonUtils.destinationAreaName
+import com.mnasat.nashmi.courier.utilis.PolygonUtils.polygonArea
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
@@ -89,6 +92,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
     }
 
+    private var isInBolygon: Boolean? = null
+    private var isInBolygonLiveData = MutableLiveData<Boolean>()
     private var isOrderAccepted = false
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
@@ -124,6 +129,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     var isOrderFromSocket = false
     var isOnline = false
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
+
+    private lateinit var destination: LatLng
+    private lateinit var source: LatLng
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -265,6 +273,16 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     toggleBtnStatus = false
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
+            }
+        })
+
+
+        isInBolygonLiveData.observe(this, Observer {
+            if (it != null && it == false) {
+                val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
+                map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                if (map != null && activity != null)
+                    placeMarkerOnMap(currentLatLng, 1, map!!, activity!!,R.drawable.ic_map_pin_grey)
             }
         })
 
@@ -471,8 +489,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         map = googleMap
         map?.uiSettings?.isCompassEnabled = false
         map?.setOnMarkerClickListener(this)
+
+
         setMapStyle(map!!, activity!!, TAG)
         setUpMap()
+
 
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
@@ -649,7 +670,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
                             )
-                            placeMarkerOnMap(currentLatLng, 1, map!!, activity!!)
+                            placeMarkerOnMap(currentLatLng, 1, map!!, activity!!,R.drawable.ic_map_pin)
                         }
 
                     } catch (e: NullPointerException) {
@@ -774,7 +795,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (requestCode == PLACE_PICKER_REQUEST) {
             if (resultCode == Activity.RESULT_OK) {
                 val place = PlacePicker.getPlace(data, activity)
-                placeMarkerOnMap(place.latLng, 0, map!!, activity!!)
+                placeMarkerOnMap(place.latLng, 0, map!!, activity!!,R.drawable.ic_map_pin)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
             progress_bar_pickup_location.visibility = View.INVISIBLE
@@ -843,7 +864,20 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     else
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     if (map != null && activity != null)
-                        placeMarkerOnMap(currentLatLng, 1, map!!, activity!!)
+                        placeMarkerOnMap(currentLatLng, 1, map!!, activity!!,R.drawable.ic_map_pin)
+
+
+                    launch(Dispatchers.Main) {
+                        if (!isInternetConnected(context!!))
+                            return@launch
+
+                        model.getAllPolygonsGeometry().observe(this@PickupLocationFragment, Observer {
+                            areas = PolygonUtils.drawPolygonsGeometryMap(map!!, it.response.geometries)
+                            isInBolygon = PolygonUtils.inPolygonAreas(lastLocation!!.latitude, lastLocation!!.longitude)
+                            isInBolygonLiveData.postValue(isInBolygon)
+
+                        })
+                    }
                 }
             }
         }

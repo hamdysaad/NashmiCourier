@@ -119,13 +119,14 @@ fun getAddress(latLng: LatLng, activity: Activity): String {
 }
 
 
-fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity) {
+fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity,icon : Int) {
     map.clear()
     val markerOptions = MarkerOptions().position(location)
     val titleStr = getAddress(location, activity)  // add these two lines
     markerOptions.title(titleStr)
     if (type == 1) { //user current location
-        markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin));
+//        markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin));
+        markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
     }
     map.addMarker(markerOptions)
 }

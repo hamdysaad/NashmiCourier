@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
+import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.Deferred
@@ -138,4 +139,9 @@ interface ApiEndpointInterface {
     fun getNotifications(@Query("PageIndex") PageIndex: Int,
                          @Query("PageSize") PageSize: Int
     ): Deferred<Response<NotificationsResponse>>
+
+
+
+    @GET("/location/api/1/SupportedLocation/AllPolygonsGeometry")
+    fun getPloygonsGeometry(): Deferred<Response<PolygonsResponse>>
 }

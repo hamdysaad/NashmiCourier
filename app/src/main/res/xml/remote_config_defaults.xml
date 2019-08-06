@@ -3,7 +3,7 @@
 <defaultsMap>
     <entry>
         <key>BASE_URL</key>
-        <value>http://api.nashmi.co/</value>
+        <value>https://api.nashmi.co/</value>
     </entry>
     <entry>
         <key>DRIVER_TERMS</key>
