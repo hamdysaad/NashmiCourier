@@ -19,6 +19,7 @@ import android.graphics.Matrix
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.BASE_URL
 import com.mnasat.nashmi.courier.utilis.getImageUri
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.coroutines.*
@@ -31,7 +32,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
     }
 
     var messageType: Int = 0
-    var chatImageURL = "http://stage.nashmi.co/ordering/"
+    var chatImageURL = BASE_URL +"ordering/"
 
     override
     fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
