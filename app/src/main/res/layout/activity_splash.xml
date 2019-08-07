@@ -8,11 +8,11 @@
 
 
 
-    <ImageView
+    <pl.droidsonroids.gif.GifImageView
         android:id="@+id/ivSplashImage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/ic_splash_en"
+        android:src="@drawable/splash_gif_new"
         android:contentDescription="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

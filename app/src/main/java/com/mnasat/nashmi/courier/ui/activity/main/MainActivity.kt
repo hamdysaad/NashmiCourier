@@ -292,7 +292,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             setupNavigation()
             customizeSideMenu()
             initSideMenuAnimation()
-            prepareLoggedInMenuItems()
+            prepareLoggedInMenuItems("")
 
             val intent = intent
             if (intent != null) {
@@ -301,21 +301,26 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
         }
-
+        getDriverBalance()
         checkNotification()
 
-        /*isLaunchServiceLiveData.observe(this, Observer {
-            if (it!= null && it){
-                launchService()
-                isLaunchService = false
-            }
-        })*/
+
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
     }
 
+    fun getDriverBalance(){
+        if (NetworkingUtils.isNetworkConnected){
+            mainActivityViewModel.getBalance()
+            mainActivityViewModel.balanceResponseLiveData.observe(this, Observer {
+                if (it.response != null){
+                    prepareLoggedInMenuItems(it.response.balance.toString().plus(getString(R.string.sar)))
+                }
+            })
+        }
+    }
 
     fun passOrderDetails(mListener: MainActivityListener) {
         this.mListener = mListener
@@ -471,13 +476,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navController?.popBackStack()
     }
 
-    private fun prepareLoggedInMenuItems() {
+    private fun prepareLoggedInMenuItems(driverBalance : String) {
         menuList.clear()
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
-        menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
+        menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, driverBalance))
         menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
 

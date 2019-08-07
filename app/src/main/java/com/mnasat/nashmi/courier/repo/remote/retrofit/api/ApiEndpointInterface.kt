@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
@@ -141,7 +142,10 @@ interface ApiEndpointInterface {
     ): Deferred<Response<NotificationsResponse>>
 
 
-
     @GET("/location/api/1/SupportedLocation/AllPolygonsGeometry")
     fun getPloygonsGeometry(): Deferred<Response<PolygonsResponse>>
+
+
+    @GET(ApiUrls.BALANCE)
+    fun getBalance(): Deferred<Response<BalanceResponse>>
 }

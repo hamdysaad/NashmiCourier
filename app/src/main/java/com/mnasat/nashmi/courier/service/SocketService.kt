@@ -28,7 +28,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onLocationChanged(location: Location?) {
         this.location = location
         if (isSocketConnected)
-            fn_update(location!!)
+            Handler(Looper.getMainLooper()).postDelayed({
+                Log.d(TAG, "Update driver location from location changed")
+                fn_update(location!!)
+            }, 1000)
     }
 
     override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {
@@ -46,7 +49,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private var isServiceFinished: Boolean = false
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
-    var mainActivity: MainActivity? = null
     var connection: HubConnection? = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
     private var event: String? = null
     private var parameters: Any? = null
@@ -100,6 +102,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     override fun onConnected() {
         Log.d("Socket Service", "connected")
+
         isSocketConnected = true
         isFirstLaunch++
 
@@ -107,17 +110,21 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
 
-        sendMessage(event, parameters)
-        mTimer = Timer()
+        Handler(Looper.getMainLooper()).postDelayed({
+            sendMessage(event, parameters)
+        }, 200)
+
+        if (mTimer == null)
+            mTimer = Timer()
+
         try {
-            mTimer?.schedule(TimerTaskToGetLocation(), 20, notify_interval)
+            mTimer?.schedule(TimerTaskToGetLocation(), 20000, notify_interval)
         } catch (e: IllegalStateException) {
             e.printStackTrace()
         } catch (e: NullPointerException) {
             e.printStackTrace()
         }
         subscribeSocketError()
-        Log.d("Socket Service", "First Location Update")
     }
 
     override fun onMessage(message: HubMessage?) {
@@ -129,14 +136,18 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 //        isSocketConnectedLiveData.postValue(isSocketConnected)
         Log.d("Socket Service", "disconnected")
 
-        if (NetworkingUtils.isNetworkConnected) {
-            if (!isServiceFinished && !isSocketConnected) {
-                try {
-                    Handler().postDelayed({ doConnectSocket() }, 3000)
-                } catch (e: InterruptedException) {
-                }
+        if (!isServiceFinished && !isSocketConnected) {
+            try {
+                Handler(Looper.getMainLooper()).postDelayed({
+                    if (NetworkingUtils.isNetworkConnected) {
+                        doConnectSocket()
+                    }
+
+                }, 3000)
+            } catch (e: InterruptedException) {
             }
         }
+
     }
 
     override fun onError(exception: Exception?) {
@@ -145,20 +156,28 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         isSocketConnected = false
 
 
-        if (NetworkingUtils.isNetworkConnected) {
-            if (exception is java.lang.RuntimeException) {
-                Handler().postDelayed({doConnectSocket()},3000)
-            }
+
+        if (exception is java.lang.RuntimeException) {
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (NetworkingUtils.isNetworkConnected) {
+                    doConnectSocket()
+                }
+            }, 3000)
+
         }
 
-        if (NetworkingUtils.isNetworkConnected) {
-            if (!isServiceFinished && !isSocketConnected) {
-                try {
-                    Handler().postDelayed({doConnectSocket()},3000)
-                } catch (e: InterruptedException) {
-                    e.printStackTrace()
-                }
+
+        if (!isServiceFinished && !isSocketConnected) {
+            try {
+                Handler(Looper.getMainLooper()).postDelayed({
+                    if (NetworkingUtils.isNetworkConnected) {
+                        doConnectSocket()
+                    }
+                }, 3000)
+            } catch (e: InterruptedException) {
+                e.printStackTrace()
             }
+
         }
     }
 
@@ -186,7 +205,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, androidx.lifecycle.Observer {
             if (!it!!) {
-                Handler().postDelayed({
+                Handler(Looper.getMainLooper()).postDelayed({
                     if (!isSocketConnected)
                         doConnectSocket()
                 }, 500)
@@ -287,6 +306,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 if (isSocketConnected) {
                     connection!!.disconnect()
                     connection!!.removeListener(this)
+                    isSocketConnected = false
                     Log.d(TAG, "OnDestroy : Connection is closed")
                 }
             } catch (e: Exception) {
@@ -335,7 +355,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 if (location != null) {
                     Log.e("latitude", location!!.getLatitude().toString() + "")
                     Log.e("longitude", location!!.getLongitude().toString() + "")
-//                        fn_update(location!!)
                 }
             }
         }
@@ -348,7 +367,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 try {
                     if (locationManager != null)
                         location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
-                    mHandler.post { fn_update(location!!) }
+                    if (isSocketConnected)
+                        mHandler.post {
+                            Log.d(TAG, "Update driver location from timer")
+                            fn_update(location!!)
+                        }
                 } catch (e: NullPointerException) {
                     e.printStackTrace()
                 }

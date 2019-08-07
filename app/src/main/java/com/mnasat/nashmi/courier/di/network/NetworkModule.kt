@@ -107,15 +107,16 @@ class NetworkModule {
     fun okHttpClient(tokenAuthenticator: TokenAuthenticator, loggingInterceptor: HttpLoggingInterceptor, dispatcher: Dispatcher): OkHttpClient {
 
         return OkHttpClient.Builder()
-                .connectTimeout(30, TimeUnit.SECONDS)
-                .writeTimeout(30, TimeUnit.SECONDS)
-                .readTimeout(30, TimeUnit.SECONDS)
+                .connectTimeout(100, TimeUnit.SECONDS)
+                .writeTimeout(100, TimeUnit.SECONDS)
+                .readTimeout(100, TimeUnit.SECONDS)
                 .addInterceptor { chain ->
                     val request = chain.request() //original request
                     val newRequest = request.newBuilder() //modified request
                             .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                             .addHeader("Accept-Language", getAppLanguage())
                             .build()
+
 
                     var response = chain.proceed(newRequest) //response of the request
                     if (response.code() == 401) {

@@ -22,6 +22,7 @@ object ApiUrls {
     const val ORDER_STATUS = "ordering/api/1.0/Orders/State"
 //    const val DRIVER_STATE = "commonquery/api/1/CommonQuery/Driver/State"
     const val DRIVER_STATE = "commonquery/api/1/CommonQuery/Driver/State"
+    const val BALANCE = "nwallet/api/1/NWallet"
     const val USER_ACTIVATION_STATUS = "identity/api/2.0/Account/GetUserActivationStatus"
     const val REGIONS = "location/api/1.0/Area/utilities"
     const val ORDERS_IDS = "ordering/api/1/Orders/GetOrdersIds"
