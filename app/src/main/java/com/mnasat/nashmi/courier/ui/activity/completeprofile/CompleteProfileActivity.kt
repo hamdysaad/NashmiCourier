@@ -50,6 +50,9 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     var type: Int = 0
     var base64Image: String = ""
     var base64ImageId: String = ""
+    var isPhotoIdSelected = false
+    var isProfilePhotoSelected = false
+
     private var bitmap: Bitmap? = null
     var isSuccess = false
     var regionList: List<RegionResponse>? = null
@@ -151,12 +154,14 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
                     when (type) {
                         1 -> {
+                           isProfilePhotoSelected = true
                             userImageContainer.setBackgroundResource(android.R.color.transparent)
                             iv_profile_picture.setImageBitmap(bitmap)
                             user.profilePicture = base64Image
 
                         }
                         2 -> {
+                            isPhotoIdSelected = true
                             ivIdPhoto.setImageBitmap(bitmap)
                             user.nationalIdPicture = base64Image
                         }
@@ -181,13 +186,16 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
                             1 -> {
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                                    isProfilePhotoSelected = true
                                     user.profilePicture = base64ImageId
                                     userImageContainer.setBackgroundResource(android.R.color.transparent)
                                     iv_profile_picture.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
                             }
                             2 -> {
+
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                                    isPhotoIdSelected = true
                                     user.nationalIdPicture = base64ImageId
                                     ivIdPhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
@@ -247,7 +255,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         val profilePictureBitmap = iv_profile_picture.drawingCache
         val idPictureBitmap = ivIdPhoto.drawingCache
 
-        if (profilePictureBitmap == null || idPictureBitmap == null || base64Image == "" || base64ImageId == "") {
+        if (/*profilePictureBitmap == null || idPictureBitmap == null ||*/ !isProfilePhotoSelected || !this.isPhotoIdSelected) {
             Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
             return false
         }
