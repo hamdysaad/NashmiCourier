@@ -75,7 +75,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
             ISSUING_INVOICE -> {
                 when {
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && user.stepNumber == 2
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE &&(user.stepNumber == 2 || user.stepNumber == 3)
 
                     -> {
                         (activity as MainActivity).addFragment(PutPriceFragment.newInstance())

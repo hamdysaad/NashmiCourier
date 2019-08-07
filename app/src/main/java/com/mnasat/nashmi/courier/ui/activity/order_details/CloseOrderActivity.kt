@@ -58,7 +58,7 @@ class CloseOrderActivity : BaseActivity(),
                 when {
                     FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE
                             && user?.order != null
-                            && (user?.order!!.orderStatus - 2) == 2
+                            && ((user?.order!!.orderStatus - 2) == 2 || (user?.order!!.orderStatus - 2) == 3)
                     -> {
                         fragmentContainer.visibility = View.VISIBLE
                         scrollView.visibility = View.GONE
@@ -69,7 +69,6 @@ class CloseOrderActivity : BaseActivity(),
 
                     else -> Toast.makeText(this, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
                 }
-
             }
         }
     }

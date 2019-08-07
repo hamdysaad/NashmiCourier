@@ -132,24 +132,6 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
     }
 
-   /* override fun onDestroy() {
-        super.onDestroy()
-        if (isAdded && !isFragmentIsPopped) {
-
-            when (activity) {
-                is MainActivity -> {
-                    if (activity != null && activity!!.supportFragmentManager.backStackEntryCount > 0)
-                        (activity as MainActivity).removeFragment(this)
-                }
-                else -> {
-                    if (activity != null && activity!!.supportFragmentManager.backStackEntryCount > 0)
-                        (activity as CloseOrderActivity).removeFragment(this)
-                }
-            }
-
-        }
-    }*/
-
     private fun initImageChooser() {
         EasyImage.configuration(activity!!)
                 .setImagesFolderName("Nashmi images")

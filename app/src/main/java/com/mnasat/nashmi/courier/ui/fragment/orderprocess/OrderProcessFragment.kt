@@ -539,7 +539,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         ibIssueInvoice.setOnClickListener {
             when {
-                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && step == 2
+                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE &&( step == 2 || step ==3)
                 ->
                     (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
