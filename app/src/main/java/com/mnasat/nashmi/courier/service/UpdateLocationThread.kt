@@ -40,7 +40,7 @@ class UpdateLocationThread(var context: Context, firstLati: Double, firstLongi: 
             firstLong = location.longitude
             driverLocation = location
             if (context != null) {
-                SocketService.instance?.updateDriverLocationThread(firstLat!!,firstLong!!)
+//                SocketService.instance?.updateDriverLocationThread(firstLat!!,firstLong!!)
             }
         }
 

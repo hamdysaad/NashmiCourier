@@ -20,7 +20,6 @@ import android.location.LocationListener;
 import android.location.LocationManager
 import android.net.ConnectivityManager
 import androidx.lifecycle.LifecycleService
-import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import java.util.*
 
@@ -28,7 +27,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     override fun onLocationChanged(location: Location?) {
         this.location = location
-        fn_update(location!!)
+        if (isSocketConnected)
+            fn_update(location!!)
     }
 
     override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {
@@ -95,9 +95,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             e.printStackTrace()
             if (NetworkingUtils.isNetworkConnected && !isSocketConnected)
                 doConnectSocket()
-            /* if (!isServiceFinished) {
-                 doConnectSocket()
-             }*/
         }
     }
 
@@ -110,6 +107,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
 
+        sendMessage(event, parameters)
         mTimer = Timer()
         try {
             mTimer?.schedule(TimerTaskToGetLocation(), 20, notify_interval)
@@ -118,15 +116,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         } catch (e: NullPointerException) {
             e.printStackTrace()
         }
-
-        sendMessage(event, parameters)
         subscribeSocketError()
         Log.d("Socket Service", "First Location Update")
-        if (isFirstLaunch < 2)
-            updateDriverLocation()
-
-        /* thread = Thread(UpdateLocationThread(baseContext, firstLat!!, firstLong!!))
-         thread?.start()*/
     }
 
     override fun onMessage(message: HubMessage?) {
@@ -138,14 +129,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 //        isSocketConnectedLiveData.postValue(isSocketConnected)
         Log.d("Socket Service", "disconnected")
 
-        if (!isServiceFinished && !isSocketConnected) {
-            try {
-                Thread.sleep(3000)
-                doConnectSocket()
-            } catch (e: InterruptedException) {
-
+        if (NetworkingUtils.isNetworkConnected) {
+            if (!isServiceFinished && !isSocketConnected) {
+                try {
+                    Handler().postDelayed({ doConnectSocket() }, 3000)
+                } catch (e: InterruptedException) {
+                }
             }
-
         }
     }
 
@@ -155,31 +145,21 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         isSocketConnected = false
 
 
-        if (exception is java.lang.RuntimeException) {
-            Thread.sleep(3000)
-            doConnectSocket()
-        }
-
-        if (!isServiceFinished && !isSocketConnected) {
-            try {
-                Thread.sleep(3000)
-                doConnectSocket()
-            }catch (e: InterruptedException){
-                e.printStackTrace()
+        if (NetworkingUtils.isNetworkConnected) {
+            if (exception is java.lang.RuntimeException) {
+                Handler().postDelayed({doConnectSocket()},3000)
             }
-
-
         }
-    }
 
-    internal inner class ConnectSocket : Runnable {
-        override fun run() {
-            connection!!.connect()
+        if (NetworkingUtils.isNetworkConnected) {
+            if (!isServiceFinished && !isSocketConnected) {
+                try {
+                    Handler().postDelayed({doConnectSocket()},3000)
+                } catch (e: InterruptedException) {
+                    e.printStackTrace()
+                }
+            }
         }
-    }
-
-    fun setActivity(parent: MainActivity) {
-        mainActivity = parent
     }
 
     inner class LocalBinder : Binder() {
@@ -192,44 +172,38 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         return myBinder
     }
 
-    var firstLat: Double? = null
-    var firstLong: Double? = null
     private lateinit var notificationManager: NotificationManagerCompat
-    private var thread: Thread? = null
     var sendDriverLocationModel = SendDriverLocationModel()
-//    var isSocketConnectedLiveData = MutableLiveData<Boolean>()
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
-        val b = intent?.extras
-        firstLat = b?.getDouble(USER_CURRENT_LAT)
-        firstLong = b?.getDouble(USER_CURRENT_LONG)
         isFirstLaunch = 0
-
-//        connection!!.connect()
-        FastSave.getInstance().saveString(USER_CACHED_LAT, firstLat.toString())
-        FastSave.getInstance().saveString(USER_CACHED_LNG, firstLong.toString())
-
-//        connection?.addListener(this)
-
+        connection!!.connect()
+        connection?.addListener(this)
 
         //listen on internet connectivity
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, androidx.lifecycle.Observer {
             if (!it!!) {
-                doConnectSocket()
+                Handler().postDelayed({
+                    if (!isSocketConnected)
+                        doConnectSocket()
+                }, 500)
             }
         })
+        startForegroundNotification()
 
+        return START_NOT_STICKY
+    }
+
+    private fun startForegroundNotification() {
         val notificationIntent = Intent()
         val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
         val foregroundNotification =
                 createNotification(this, CHANNEL_ID, pendingIntent, "Nashmi Service", "Background service is running", false)
         notificationManager.notify(1, foregroundNotification)
         this.startForeground(1, foregroundNotification)
-
-        return START_NOT_STICKY
     }
 
     private fun subscribeSocketError() {
@@ -240,20 +214,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             Log.e(TAG, "errorType=$errorType")
             Log.e(TAG, "message=$message")
             if (errorType == UNAUTHORIZED /*|| errorType == DISALLOWED_OPERATION*/) {
-                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-                    try {
-                        syncRefreshToken()
-                        if (isSocketConnected && event != null && parameters != null) {
-                            sendMessage(event!!, parameters!!)
-                        }
-                    } catch (e: InterruptedException) {
-                        e.printStackTrace()
+                try {
+                    syncRefreshToken()
+                    if (isSocketConnected && event != null && parameters != null) {
+                        sendMessage(event!!, parameters!!)
                     }
-
-                } else {
-                    logOut()
-                    stopSelf()
-                    return@HubEventListener
+                } catch (e: InterruptedException) {
+                    e.printStackTrace()
                 }
             }
         }
@@ -278,7 +245,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             Log.d(TAG, "Order received")
             onOrderReceived(jsonObject.toString())
         }
-
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
 
@@ -320,6 +286,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             try {
                 if (isSocketConnected) {
                     connection!!.disconnect()
+                    connection!!.removeListener(this)
                     Log.d(TAG, "OnDestroy : Connection is closed")
                 }
             } catch (e: Exception) {
@@ -327,34 +294,23 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 Log.e(TAG, "connection is null")
             }
         }
-
-        unregisterReceiver(connectivityReceiver)
         cancelTimer()
+        locationManager?.removeUpdates(this)
+        unregisterReceiver(connectivityReceiver)
 
         stopForeground(true)
         stopSelf()
         Log.d(TAG, "OnDestroy : Service is destroyed")
     }
 
-    private fun cancelTimer(){
+    private fun cancelTimer() {
         mTimer?.cancel()
         mTimer?.purge()
-    }
-
-    fun updateDriverLocation() {
-        val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
-        location.latitude = firstLat
-        location.longitude = firstLong
-        sendDriverLocationModel.location = location
-        sendDriverLocationModel.orderId = ""
-        Log.v("Send lat", location.latitude.toString())
-        Log.v("Send long", location.longitude.toString())
-        Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
-        sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+        mTimer = null
     }
 
 
-    fun updateDriverLocationThread(latitude: Double, longitude: Double) {
+    fun updateDriverLocation(latitude: Double, longitude: Double) {
         val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         location.latitude = latitude
         location.longitude = longitude
@@ -396,11 +352,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 } catch (e: NullPointerException) {
                     e.printStackTrace()
                 }
-
         }
     }
 
     private fun fn_update(location: Location) {
-        updateDriverLocationThread(location.latitude, location.longitude)
+        if (isSocketConnected)
+            updateDriverLocation(location.latitude, location.longitude)
     }
 }
