@@ -730,6 +730,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
+    fun isNotificationNavigationEnabled(isEnabled: Boolean){
+        when {
+            isEnabled -> ibNotification.isEnabled = true
+            else -> ibNotification.isEnabled = false
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         stopService()

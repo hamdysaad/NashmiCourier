@@ -16,7 +16,7 @@ class NotificationsViewModel : ViewModel() {
 
     suspend fun getNotifications() {
         if (NetworkingUtils.isNetworkConnected) {
-            val response = ApiManager().networkInterface.getNotifications(PageIndex, PageSize).await()
+            val response = ApiManager().networkInterface.getNotifications(/*PageIndex, PageSize*/).await()
             if (response.isSuccessful) {
                 notificationsResponse.postValue(response.body())
             } else {

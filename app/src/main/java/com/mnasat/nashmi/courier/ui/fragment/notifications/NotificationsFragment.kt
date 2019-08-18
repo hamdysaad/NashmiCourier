@@ -35,13 +35,16 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_notifications, container, false)
+        if (isAdded) {
+            (activity as MainActivity).isNotificationNavigationEnabled(false)
+        }
         return rootView
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-       setNoNotificationView()
+        setNoNotificationView()
 
         initNotificationList()
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
@@ -82,7 +85,7 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
         })
 
         model.errorMesage.observe(this, Observer {
-           Toast.makeText(activity,it,Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, it, Toast.LENGTH_SHORT).show()
         })
 
 
@@ -94,7 +97,7 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
         btn_order_layout_no_orders.visibility = View.GONE
     }
 
-    private fun initNotificationList(){
+    private fun initNotificationList() {
         rvNotifications.layoutManager = LinearLayoutManager(activity)
         notifications = mutableListOf()
         mAdapter = NotificationsAdapter(this, notifications)
@@ -105,6 +108,13 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setToolbarTitle(getString(R.string.notifications))
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (activity is MainActivity)
+            (activity as MainActivity).isNotificationNavigationEnabled(true)
+
     }
 
     override fun onAttach(context: Context) {

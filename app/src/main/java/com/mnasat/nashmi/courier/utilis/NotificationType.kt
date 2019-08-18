@@ -5,6 +5,7 @@ object NotificationType {
     const val CHAT_MESSAGE = "0"
     const val ORDER_ACCEPTED = "1"
     const val INVOICE_ISSUED = "2"
+    const val NEW_ORDER = "3"
     const val ORDER_CANCELED = "4"
     const val ORDER_ARRIVED_TO_DROP = "5"
     const val order_status_updated = "6"

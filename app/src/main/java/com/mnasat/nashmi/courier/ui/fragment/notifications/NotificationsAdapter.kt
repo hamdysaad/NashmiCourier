@@ -49,6 +49,11 @@ class NotificationsAdapter(
                     itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_notify_succed)
                     itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.green_oval)
                 }
+
+                NotificationType.NEW_ORDER -> {
+                    itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_notify_succed)
+                    itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.green_oval)
+                }
                 NotificationType.ORDER_CANCELED -> {
                     itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_notify_cancel)
                     itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.red_oval)
