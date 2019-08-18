@@ -97,6 +97,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             e.printStackTrace()
             if (NetworkingUtils.isNetworkConnected && !isSocketConnected)
                 doConnectSocket()
+        } catch (e : OutOfMemoryError){
+            e.printStackTrace()
         }
     }
 
@@ -370,7 +372,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                     if (isSocketConnected)
                         mHandler.post {
                             Log.d(TAG, "Update driver location from timer")
-                            fn_update(location!!)
+                            if (location != null)
+                                fn_update(location!!)
                         }
                 } catch (e: NullPointerException) {
                     e.printStackTrace()

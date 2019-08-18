@@ -316,7 +316,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this, Observer {
                 if (it.response != null){
-                    prepareLoggedInMenuItems(it.response.balance.toString().plus(getString(R.string.sar)))
+                    prepareLoggedInMenuItems(it.response.balance.toString().plus(" ").plus(getString(R.string.sar)))
                 }
             })
         }

@@ -190,6 +190,7 @@ private fun rotateImageIfRequired(context: Context, img: Bitmap, selectedImage: 
         try {
             ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(context,selectedImage))
         }catch (e: IllegalArgumentException){
+
             ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(selectedImage,context)!!)
         }
 

@@ -75,7 +75,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
             ISSUING_INVOICE -> {
                 when {
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE &&(user.stepNumber == 2 || user.stepNumber == 3)
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (user?.stepNumber == 2 || user?.stepNumber == 3)
 
                     -> {
                         (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
@@ -91,8 +91,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 locationUtils.getCurrentLatLng(activity!!)
                 locationUtils.currentLatLng.observe(this, androidx.lifecycle.Observer {
                     val messageRequest = MessageRequest()
-                    if (user.order != null)
-                        messageRequest.orderId = user.order.id
+                    if (user?.order != null)
+                        messageRequest.orderId = user!!.order.id
                     else
                         messageRequest.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                     messageRequest.type = MessageResponse.LOCATION
@@ -107,7 +107,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
                         override fun cancelOrder(reasonId: Int) {
                             val cancelOrder = CancelOrderModel()
-                            cancelOrder.orderId = user.order.id
+                            cancelOrder.orderId = user?.order?.id
                             cancelOrder.cancellationReasonId = "" + reasonId
                             model.sendCancelReason(cancelOrder)
                             FastSave.getInstance().deleteValue(ORDER_ID)
@@ -122,8 +122,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
             CURRENT_ORDER_DETAILS -> {
                 val orderDetailsDialog = OrderDetailsDialog()
-                if (user.items != null) {
-                    orderDetailsDialog.showDialog(activity!!, user.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
+                if (user?.items != null) {
+                    orderDetailsDialog.showDialog(activity!!, user?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
 
                         override fun onOrderDetailsInteraction(reasonId: Int) {
 
@@ -131,7 +131,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
                     })
                 } else {
-                    orderDetailsDialog.showDialog(activity!!, user.order.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
+                    orderDetailsDialog.showDialog(activity!!, user?.order?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
 
                         override fun onOrderDetailsInteraction(reasonId: Int) {
 
@@ -147,7 +147,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private var mAdapter: RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
     private lateinit var model: ChatViewModel
-    private lateinit var user: Response
+    private var user: Response? = null
     private var userData: User? = null
     lateinit var dialog: BottomSheetDialog
     lateinit var msgHandler: MessageHandler
@@ -165,8 +165,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         if (arguments != null) {
             if (arguments!!.getSerializable(ARG_COURIER) != null) {
                 user = arguments!!.getSerializable(ARG_COURIER) as Response
-                if (user.user != null)
-                    userData = user.user
+                if (user?.user != null)
+                    userData = user?.user
             }
         }
     }
@@ -287,7 +287,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
                 mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
-            }else{
+            } else {
                 mListener?.onChatFragmentInteract(BACK)
             }
         })
@@ -304,15 +304,16 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             btnChatActions -> {
                 if (activity != null) {
                     val openChatActions = ChatActionsDialog()
-                    openChatActions.showDialog(activity!!, this, user.isDisableCancelOrder, user.stepNumber)
+                    if (user != null)
+                        openChatActions.showDialog(activity!!, this, user!!.isDisableCancelOrder, user!!.stepNumber)
                 }
             }
             btn_send_message -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     if (et_write_message_chat_screen.text.trim().toString().isNotEmpty()) {
                         val messageRequest = MessageRequest()
-                        if (user.order != null && user.order.id != null)
-                            messageRequest.orderId = user.order.id
+                        if (user?.order != null && user!!.order.id != null)
+                            messageRequest.orderId = user!!.order.id
                         else
                             messageRequest.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                         messageRequest.type = MessageResponse.TEXT
@@ -325,8 +326,13 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 }
             }
             iv_bill_headr_chat -> {
-                startActivity(Intent(context, CloseOrderActivity::class.java)
-                        .putExtra(ARG_COURIER, user))
+                try {
+                    startActivity(Intent(context, CloseOrderActivity::class.java)
+                            .putExtra(ARG_COURIER, user))
+                }catch (e: Exception){
+                    e.printStackTrace()
+                }
+
             }
             btnLocation -> {
                 mListener?.onChatFragmentInteract(BACK)
@@ -366,8 +372,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
             if (NetworkingUtils.isNetworkConnected) {
                 val req = MessageRequest()
-                if (user.order != null)
-                    req.orderId = user.order.id
+                if (user?.order != null)
+                    req.orderId = user!!.order.id
                 else
                     req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 req.imageBase64 = encodeBitmapToBase64(bitmap)!!
@@ -388,7 +394,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
                     if (NetworkingUtils.isNetworkConnected) {
                         val req = MessageRequest()
-                        req.orderId = user.order.id
+                        req.orderId = user?.order?.id
                         req.imageBase64 = base64Image!!
                         req.type = MessageResponse.IMAGE
                         model.sendMessage(req)

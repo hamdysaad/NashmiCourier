@@ -77,7 +77,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
         model.getRegions()
         model.regionListResponse.observe(this, Observer {
-            if (it!=null)
+            if (it != null)
                 regionList = it
         })
 
@@ -86,7 +86,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         model.state.observe(this, Observer<String> {
             if (it == STATUS_SUCCESS) {
                 isSuccess = true
-                Toast.makeText(this,getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
                 this.finish()
                 startActivity(Intent(this, EnableLocationActivity::class.java)
                         .putExtra(FROM_COMPLETE_PROFILE, TRUE))
@@ -121,7 +121,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
         regionContainer.setOnClickListener {
             val dialog = RegionsCustomDialog()
-            dialog.showRegionDialog(regionList!!, this@CompleteProfileActivity, 1, this@CompleteProfileActivity)
+            if (regionList != null)
+                dialog.showRegionDialog(regionList!!, this@CompleteProfileActivity, 1, this@CompleteProfileActivity)
         }
 
 
@@ -130,7 +131,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             if (citiesList != null)
                 dialog.showRegionDialog(citiesList!!, this@CompleteProfileActivity, 2, this@CompleteProfileActivity)
             else
-                showErrorToast(this@CompleteProfileActivity,getString(R.string.please_select_region))
+                showErrorToast(this@CompleteProfileActivity, getString(R.string.please_select_region))
         }
     }
 
@@ -147,25 +148,31 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             if (requestCode == RC_OPEN_GALLERY) {
                 val mimeType = getMimeType(baseContext, data)
                 if (mimeType!!.contains("image")) {
-                    bitmap = getImageFromGallery(this, data)
-                    if (bitmap != null) {
-                        base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                    try {
+
+                        bitmap = getImageFromGallery(this, data)
+                        if (bitmap != null) {
+                            base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                        }
+
+                        when (type) {
+                            1 -> {
+                                isProfilePhotoSelected = true
+                                userImageContainer.setBackgroundResource(android.R.color.transparent)
+                                iv_profile_picture.setImageBitmap(bitmap)
+                                user.profilePicture = base64Image
+
+                            }
+                            2 -> {
+                                isPhotoIdSelected = true
+                                ivIdPhoto.setImageBitmap(bitmap)
+                                user.nationalIdPicture = base64Image
+                            }
+                        }
+                    } catch (e: ArrayIndexOutOfBoundsException) {
+                        e.printStackTrace()
                     }
 
-                    when (type) {
-                        1 -> {
-                           isProfilePhotoSelected = true
-                            userImageContainer.setBackgroundResource(android.R.color.transparent)
-                            iv_profile_picture.setImageBitmap(bitmap)
-                            user.profilePicture = base64Image
-
-                        }
-                        2 -> {
-                            isPhotoIdSelected = true
-                            ivIdPhoto.setImageBitmap(bitmap)
-                            user.nationalIdPicture = base64Image
-                        }
-                    }
                 } else {
                     Toast.makeText(this@CompleteProfileActivity, "Invalid format", Toast.LENGTH_SHORT).show()
                 }
@@ -219,7 +226,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
         //check InternetConnection
         if (!isInternetConnected(this)) {
-            showErrorToast(this,getString(R.string.no_internet_connection))
+            showErrorToast(this, getString(R.string.no_internet_connection))
             return false
         }
 
@@ -265,13 +272,13 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             return false
         }
 
-        if (regionId == 0){
-            Toast.makeText(this,getString(R.string.select_region),Toast.LENGTH_SHORT).show()
+        if (regionId == 0) {
+            Toast.makeText(this, getString(R.string.select_region), Toast.LENGTH_SHORT).show()
             return false
         }
 
-        if (cityId ==0){
-            Toast.makeText(this,getString(R.string.select_city),Toast.LENGTH_SHORT).show()
+        if (cityId == 0) {
+            Toast.makeText(this, getString(R.string.select_city), Toast.LENGTH_SHORT).show()
             return false
         }
         //collect data and save it in user object
