@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.fcm
 
 
+import android.app.Notification
 import android.app.Notification.DEFAULT_SOUND
 import android.app.Notification.DEFAULT_VIBRATE
 import android.app.NotificationChannel
@@ -24,11 +25,14 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.NOTIFICATION_TYPE
 import com.mnasat.nashmi.courier.utilis.NotificationType
+import android.content.ContentResolver
+import android.net.Uri
+import com.mnasat.nashmi.courier.BuildConfig
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
-    internal var mNotificationId = 1
-
+    internal var mNotificationId = 0
+    val NOTIFICATION_CHANNEL_ID = "10001"
 
     override fun onNewToken(s: String?) {
         super.onNewToken(s)
@@ -54,12 +58,16 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
-        if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE){
-            FastSave.getInstance().saveString(NOTIFICATION_TYPE,remoteMessage.data["notificationType"])
+        if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
+            FastSave.getInstance().saveString(NOTIFICATION_TYPE, remoteMessage.data["notificationType"])
         }
 
         val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
-        val notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+//        val notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+
+        val sound = Uri.parse("android.resource://" +
+                getApplicationContext().getPackageName() +
+                "/" + R.raw.chimes_glassy)
 
         val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)
@@ -67,19 +75,37 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 .setContentText(remoteMessage.notification!!.body)
                 .setAutoCancel(true)
                 .setLights(Color.RED, 1000, 1000)
-                .setDefaults(DEFAULT_SOUND and  DEFAULT_VIBRATE)
+                .setDefaults(DEFAULT_SOUND and DEFAULT_VIBRATE)
                 .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-                .setSound(notificationSound)
+                .setSound(sound)
                 .setContentIntent(pendingIntent)
-
+/*
         with(NotificationManagerCompat.from(this)) {
-            notify(System.currentTimeMillis().toInt(), notificationBuilder.build())
+            notify(System.currentTimeMillis().toInt(), notificationBuilder.build())*/
 
-            /*  val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.notify(0,notificationBuilder.build())*/
+        val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            val attributes = AudioAttributes.Builder()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                    .build()
+
+            val importance = NotificationManager.IMPORTANCE_MAX
+            val notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL_ID, getString(R.string.app_name), importance)
+            notificationChannel.enableLights(true)
+            notificationChannel.lightColor = Color.RED
+            notificationChannel.enableVibration(true)
+            notificationChannel.setSound(sound, attributes)
+            notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
+            assert(notificationManager != null)
+            notificationBuilder.setChannelId(NOTIFICATION_CHANNEL_ID)
+            notificationManager.createNotificationChannel(notificationChannel)
         }
 
+        notificationManager.notify(mNotificationId, notificationBuilder.build())
     }
+
 
     companion object {
         private val TAG = "FCM Service"
