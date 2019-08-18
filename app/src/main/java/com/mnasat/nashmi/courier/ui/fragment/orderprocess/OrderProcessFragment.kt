@@ -5,6 +5,7 @@ import android.Manifest
 import android.animation.TimeInterpolator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
+import android.app.Activity
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
@@ -15,6 +16,7 @@ import android.graphics.Color
 import android.location.Location
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
 import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
@@ -34,6 +36,11 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.navigation.Navigation
+import com.akexorcist.googledirection.DirectionCallback
+import com.akexorcist.googledirection.GoogleDirection
+import com.akexorcist.googledirection.model.Direction
+import com.akexorcist.googledirection.model.Leg
+import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
@@ -98,6 +105,22 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             cancelOrderContainer.visibility = View.GONE
             userData?.isDisableCancelOrder = true
             orderStatus.postValue(step)
+
+            if (step == 2){
+                Handler().postDelayed({
+                    map.clear()
+                    detectLocation()
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!,activity!!,map)
+                }, 1000)
+            }
+
+            if (!isDirectionDrawn && step > 2) {
+                Handler().postDelayed({
+                    map.clear()
+                    detectLocation()
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!,activity!!,map)
+                }, 1000)
+            }
         }
 
     }
@@ -193,7 +216,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private var orderStatus = MutableLiveData<Int>()
     lateinit var pickupLocationViewModel: PickupLocationViewModel
     private var mListener: OnOrderProcessFragmentInteract? = null
-
+    var isDirectionDrawn = false
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
     var newLocationLat: Double? = null
@@ -274,6 +297,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 userData = it.response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
 
+                if (response.order != null) {
+                    pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
+                    dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+                }
                 status = it.response.order.orderStatus
                 orderId = it.response.order.id
 
@@ -281,7 +308,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
 
-                orderPrice = it.response.order.price.toString()
+                orderPrice = it.response.order.deliveryFee.toString()
                 if (status <= 2) {
                     finishOrder()
                     mListener?.onOrderProcessFragmentInteract()
@@ -358,6 +385,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             orderStatusDriverObj.orderStatus = updateOrderStatusModel.status
             response.order = orderStatusDriverObj
             orderStatusResponse.response = response
+
             FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
             tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[Parser.getOrderStatusFromJson(it) - 3].toString()
 
@@ -571,6 +599,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
     }
 
+
+    override fun onStop() {
+        super.onStop()
+        isDirectionDrawn = false
+    }
+
     fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String) {
         val uri = """http://maps.google.com/maps?saddr=$sourceLat,$sourceLng&daddr=$destinationLat,$destinationLng"""
         val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
@@ -652,9 +686,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         ivMask.visibility = View.GONE
 
 
-        /* Handler().postDelayed({
-             getDirections(pickupItemLocation!!, dropOffItemLocation!!)
-         }, 3000)*/
+         if (step > 2) {
+             Handler().postDelayed({
+                 getDirections(pickupItemLocation!!, dropOffItemLocation!!,activity!!,map)
+             }, 1000)
+         }else{
+             val currentLocation = LatLng(oldLocationLat!!,oldLocationLong!!)
+             Handler().postDelayed({
+                 getDirections(currentLocation, pickupItemLocation!!,activity!!,map)
+             }, 1000)
+         }
     }
 
     private fun updateDriverLocation() {
@@ -747,6 +788,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun detectLocation() {
         if (activity != null) {
             val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
+            placeMarkerOnMap(latLng, 1, map!!, activity!!,R.drawable.ic_map_pin)
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
         }
     }
@@ -756,6 +798,38 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             LOCATION_SETTING_REQUEST_CODE ->
                 easyWayLocation.onActivityResult(resultCode);
         }
+    }
+
+
+    fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng, activity: Activity, map: GoogleMap) {
+        GoogleDirection.withServerKey(activity.getString(R.string.google_maps_server_key_for_directions))
+                .from(pickupLocation)
+                .to(dropOffLocation)
+                .execute(object : DirectionCallback {
+
+                    override fun onDirectionSuccess(direction: Direction, rawBody: String) {
+                        if (direction.isOK) {
+                            // Do something
+
+//                            addIconToMap(dropOffLocation, R.drawable.ic_home_pin)
+                            Log.d("PickupLocation fragment", "Direction success")
+                            val leg: Leg = direction.routeList[0].legList[0]
+                            val directionPositionList: java.util.ArrayList<LatLng> = leg.directionPoint
+                            val polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
+                            map.addPolyline(polylineOptions)
+                            isDirectionDrawn = true
+
+                        } else {
+                            // Do something
+                            Log.d("PickupLocation fragment", "" + direction.errorMessage)
+                        }
+                    }
+
+                    override fun onDirectionFailure(t: Throwable) {
+                        // Do something
+                        Log.d("PickupLocation fragment", "" + t.localizedMessage)
+                    }
+                })
     }
 
 

@@ -35,9 +35,7 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_notifications, container, false)
-        if (isAdded) {
-            (activity as MainActivity).isNotificationNavigationEnabled(false)
-        }
+
         return rootView
     }
 
@@ -108,6 +106,9 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setToolbarTitle(getString(R.string.notifications))
+        if (isAdded) {
+            (activity as MainActivity).isNotificationNavigationEnabled(false)
+        }
     }
 
     override fun onStop() {

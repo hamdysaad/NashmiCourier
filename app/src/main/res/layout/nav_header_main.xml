@@ -27,6 +27,7 @@
             android:layout_height="match_parent"
             android:background="@color/colorPrimary"
             android:contentDescription="@null"
+            android:scaleType="fitXY"
             android:src="@drawable/ic_avatar" />
     </androidx.cardview.widget.CardView>
 

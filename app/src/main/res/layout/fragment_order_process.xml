@@ -256,7 +256,7 @@
                 <TextView
                     android:id="@+id/tv_order_cost_driver_process_place_holder"
                     android:layout_width="50dp"
-                    android:layout_height="10dp"
+                    android:layout_height="4dp"
                     android:background="@drawable/rounded_corner_placeholder"
                     android:textSize="13sp"
                     app:layout_constraintBottom_toBottomOf="@+id/imageview_driver_image_process_order_place_holder"

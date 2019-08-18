@@ -31,6 +31,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -273,6 +274,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     lateinit var mainActivityViewModel: MainActivityViewModel
     private var isLaunchServiceLiveData = MutableLiveData<Boolean>()
     private var isLaunchService = false
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
