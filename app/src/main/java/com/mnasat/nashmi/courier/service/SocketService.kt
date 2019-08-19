@@ -316,7 +316,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 Log.e(TAG, "connection is null")
             }
         }
-        cancelTimer()
+//        cancelTimer()
         locationManager?.removeUpdates(this)
         unregisterReceiver(connectivityReceiver)
 

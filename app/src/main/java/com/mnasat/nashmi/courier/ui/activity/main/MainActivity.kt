@@ -288,6 +288,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         initializeMapBox()
         initNavOptions()
 //        launchService()
+
+        if (NetworkingUtils.isNetworkConnected){
+            mainActivityViewModel.getUser()
+            observeProfileInfo()
+        }
         setFloatingButtonVisibility(false)
         runOnUiThread {
             initSideMenuDirectionAndBg()
@@ -567,19 +572,25 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         callUs = staticUrlsJsonObject.get(CALL_US).toString()
     }
 
+
+    private fun observeProfileInfo(){
+        mainActivityViewModel.profileInfo.observe(this, Observer {
+            FastSave.getInstance().saveString(USER_NAME, it.fullName)
+            FastSave.getInstance().saveString(USER_EMAIL, it.email)
+            initIntercomUserData()
+        })
+    }
+
+
     private fun initIntercomUserData() {
         val userAttributes = UserAttributes.Builder()
                 .withName(FastSave.getInstance().getString(USER_NAME, ""))
                 .withEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
                 .withPhone(FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
-                .build()
-
-        val customUserAttributes = UserAttributes.Builder()
                 .withCustomAttribute(INTERCOM_ORDER_ID, FastSave.getInstance().getString(ORDER_ID, ""))
                 .withCustomAttribute(INTERCOM_USER_TYPE, USER_TYPE)
                 .build()
         Intercom.client().updateUser(userAttributes)
-        Intercom.client().updateUser(customUserAttributes)
     }
 
 

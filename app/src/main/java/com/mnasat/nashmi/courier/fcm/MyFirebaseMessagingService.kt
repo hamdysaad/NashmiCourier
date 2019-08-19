@@ -34,10 +34,6 @@ import android.media.Ringtone
 
 
 
-
-
-
-
 class MyFirebaseMessagingService : FirebaseMessagingService() {
     internal var mNotificationId = 0
     val NOTIFICATION_CHANNEL_ID = "10001"
