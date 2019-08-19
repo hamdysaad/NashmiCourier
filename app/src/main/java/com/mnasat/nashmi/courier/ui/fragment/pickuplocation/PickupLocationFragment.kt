@@ -313,6 +313,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         }
                     }
                 }
+            }else{
+                detectLocation(false)
+                MainActivity.isOrderFinished = true
+                (activity as MainActivity).setFloatingButtonVisibility(false)
             }
         })
 
@@ -764,6 +768,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private fun dismissView() {
         try {
             Handler().postDelayed({
+
                 disableBackButton(rootView, false, activity!!)
                 map!!.clear()
                 detectLocation(true)
@@ -771,6 +776,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         } catch (e: NullPointerException) {
             e.printStackTrace()
         }
+
+        pickupItemLocation = null
+        dropOffItemLocation = null
         driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
 

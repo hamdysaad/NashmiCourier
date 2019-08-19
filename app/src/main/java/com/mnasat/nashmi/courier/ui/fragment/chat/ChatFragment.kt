@@ -335,7 +335,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
             }
             btnLocation -> {
-                mListener?.onChatFragmentInteract(BACK)
+                if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
+                    mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
+                }else {
+                    mListener?.onChatFragmentInteract(BACK)
+                }
             }
         }
     }

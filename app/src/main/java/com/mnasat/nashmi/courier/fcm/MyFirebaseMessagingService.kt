@@ -51,6 +51,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         if (remoteMessage!!.data.isNotEmpty()) {
             Log.d(TAG, "Message data : " + remoteMessage.data)
+//            sendNotification(remoteMessage)
         }
 
         if (remoteMessage.notification != null) {
