@@ -97,7 +97,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             e.printStackTrace()
             if (NetworkingUtils.isNetworkConnected && !isSocketConnected)
                 doConnectSocket()
-        } catch (e : OutOfMemoryError){
+        } catch (e: OutOfMemoryError) {
             e.printStackTrace()
         }
     }
@@ -114,18 +114,18 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
         Handler(Looper.getMainLooper()).postDelayed({
             sendMessage(event, parameters)
-        }, 200)
+        }, 500)
 
-       /* if (mTimer == null)
-            mTimer = Timer()
+        /* if (mTimer == null)
+             mTimer = Timer()
 
-        try {
-            mTimer?.schedule(TimerTaskToGetLocation(), 20000, notify_interval)
-        } catch (e: IllegalStateException) {
-            e.printStackTrace()
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        }*/
+         try {
+             mTimer?.schedule(TimerTaskToGetLocation(), 20000, notify_interval)
+         } catch (e: IllegalStateException) {
+             e.printStackTrace()
+         } catch (e: NullPointerException) {
+             e.printStackTrace()
+         }*/
         subscribeSocketError()
     }
 
@@ -159,17 +159,17 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 
 
-        if (exception is java.lang.RuntimeException) {
+      /*  if (exception is java.lang.RuntimeException) {
             Handler(Looper.getMainLooper()).postDelayed({
                 if (NetworkingUtils.isNetworkConnected) {
                     doConnectSocket()
                 }
             }, 3000)
 
-        }
+        }*/
 
 
-        if (!isServiceFinished && !isSocketConnected) {
+        if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {
             try {
                 Handler(Looper.getMainLooper()).postDelayed({
                     if (NetworkingUtils.isNetworkConnected) {

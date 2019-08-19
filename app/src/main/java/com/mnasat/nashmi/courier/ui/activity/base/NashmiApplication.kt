@@ -47,7 +47,7 @@ class NashmiApplication : Application() {
 
     private fun createNotificationChannel(channelType : String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            var notificationChannel = NotificationChannel(channelType, "Nashmi", NotificationManager.IMPORTANCE_DEFAULT)
+            var notificationChannel = NotificationChannel(channelType, "Nashmi", NotificationManager.IMPORTANCE_HIGH)
             notificationChannel.description = "Notification Channel"
 
             var manager: NotificationManager = getSystemService(NotificationManager::class.java)

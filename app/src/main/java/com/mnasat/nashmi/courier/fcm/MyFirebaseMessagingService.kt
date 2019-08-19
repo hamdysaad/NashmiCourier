@@ -29,6 +29,9 @@ import android.content.ContentResolver
 import android.net.Uri
 import com.mnasat.nashmi.courier.BuildConfig
 import android.os.PowerManager
+import android.media.Ringtone
+
+
 
 
 
@@ -45,13 +48,15 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
 
+
+
     override fun onMessageReceived(remoteMessage: RemoteMessage?) {
 
 //        wakeScreenWhenNotificationReceived()
 
         if (remoteMessage!!.data.isNotEmpty()) {
             Log.d(TAG, "Message data : " + remoteMessage.data)
-//            sendNotification(remoteMessage)
+            sendNotification(remoteMessage)
         }
 
         if (remoteMessage.notification != null) {
@@ -71,11 +76,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
-//        val notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-
-        val sound = Uri.parse("android.resource://" +
-                getApplicationContext().getPackageName() +
-                "/" + R.raw.chimes_glassy)
+        val notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+        val r = RingtoneManager.getRingtone(this, notificationSound)
+       /* val sound = Uri.parse("android.resource://" +
+                getApplicationContext().packageName +
+                "/" + R.raw.chimes_glassy)*/
 
         val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)
@@ -86,7 +91,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 .setLights(Color.RED, 1000, 1000)
                 .setDefaults(DEFAULT_SOUND and DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
                 .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-                .setSound(sound)
+                .setSound(notificationSound)
                 .setContentIntent(pendingIntent)
 /*
         with(NotificationManagerCompat.from(this)) {
@@ -100,12 +105,12 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                     .build()
 
-            val importance = NotificationManager.IMPORTANCE_MAX
+            val importance = NotificationManager.IMPORTANCE_HIGH
             val notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL_ID, getString(R.string.app_name), importance)
             notificationChannel.enableLights(true)
             notificationChannel.lightColor = Color.RED
             notificationChannel.enableVibration(true)
-            notificationChannel.setSound(sound, attributes)
+            notificationChannel.setSound(notificationSound, attributes)
             notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
             assert(notificationManager != null)
@@ -113,6 +118,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             notificationManager.createNotificationChannel(notificationChannel)
         }
 
+        r.play()
         notificationManager.notify(mNotificationId, notificationBuilder.build())
     }
 
