@@ -274,7 +274,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     lateinit var mainActivityViewModel: MainActivityViewModel
     private var isLaunchServiceLiveData = MutableLiveData<Boolean>()
     private var isLaunchService = false
-
+    var ivProfilePicture: ImageView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -288,7 +288,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         initializeMapBox()
         initNavOptions()
 //        launchService()
-
+        customizeSideMenu()
         if (NetworkingUtils.isNetworkConnected){
             mainActivityViewModel.getUser()
             observeProfileInfo()
@@ -297,7 +297,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         runOnUiThread {
             initSideMenuDirectionAndBg()
             setupNavigation()
-            customizeSideMenu()
             initSideMenuAnimation()
             prepareLoggedInMenuItems("")
 
@@ -550,12 +549,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun customizeSideMenu() {
-        val ivProfilePicture: ImageView = findViewById(R.id.iv_profile_picture_menu)
+        ivProfilePicture= findViewById(R.id.iv_profile_picture_menu)
         val user = PrefsUtils.getUserInfo(context = baseContext)
         PrefsUtils.profilePicturePath.observe(this, Observer {
-            setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
+            setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
         })
-        setImage(user.profilePicturePath, ivProfilePicture, applicationContext)
+        setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
         tvName.text = FastSave.getInstance().getString(USER_NAME, "")
     }
 
@@ -575,9 +574,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun observeProfileInfo(){
         mainActivityViewModel.profileInfo.observe(this, Observer {
-            FastSave.getInstance().saveString(USER_NAME, it.fullName)
-            FastSave.getInstance().saveString(USER_EMAIL, it.email)
-            initIntercomUserData()
+            if (it != null) {
+                FastSave.getInstance().saveString(USER_NAME, it.fullName)
+                FastSave.getInstance().saveString(USER_EMAIL, it.email)
+                setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
+                tvName.text = it.fullName
+                initIntercomUserData()
+            }
         })
     }
 

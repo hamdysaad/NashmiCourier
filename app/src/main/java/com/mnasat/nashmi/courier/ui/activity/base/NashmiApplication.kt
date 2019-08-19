@@ -25,8 +25,36 @@ import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import io.fabric.sdk.android.Fabric
 import io.intercom.android.sdk.Intercom
+import android.app.AlarmManager
+import android.app.PendingIntent
+import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService
 
-class NashmiApplication : Application() {
+
+class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
+
+    override fun onActivityPaused(activity: Activity?) {
+
+    }
+
+    override fun onActivityResumed(activity: Activity?) {
+    }
+
+    override fun onActivityStarted(activity: Activity?) {
+    }
+
+    override fun onActivitySaveInstanceState(activity: Activity?, outState: Bundle?) {
+    }
+
+    override fun onActivityStopped(activity: Activity?) {
+//        relaunchNotificationService()
+    }
+
+    override fun onActivityCreated(activity: Activity?, savedInstanceState: Bundle?) {
+    }
+
+    override fun onActivityDestroyed(activity: Activity?) {
+
+    }
 
     companion object {
         var instance: NashmiApplication? = null
@@ -35,6 +63,7 @@ class NashmiApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        registerActivityLifecycleCallbacks(this)
         FastSave.init(applicationContext)
         instance = this
         Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
@@ -44,6 +73,13 @@ class NashmiApplication : Application() {
         FCMManager.prepareFCMToken(baseContext)
         subscribeMainTopic()
     }
+
+    /*fun relaunchNotificationService(){
+        val restartService = Intent(applicationContext, MyFirebaseMessagingService::class.java)
+        val pendingIntent = PendingIntent.getService(applicationContext, 1, restartService, PendingIntent.FLAG_ONE_SHOT)
+        val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        alarmManager.set(AlarmManager.ELAPSED_REALTIME, 5000, pendingIntent)
+    }*/
 
     private fun createNotificationChannel(channelType : String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
