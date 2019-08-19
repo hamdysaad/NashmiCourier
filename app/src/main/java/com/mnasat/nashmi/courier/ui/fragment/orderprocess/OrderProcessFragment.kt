@@ -106,11 +106,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             userData?.isDisableCancelOrder = true
             orderStatus.postValue(step)
 
-            if (step == 2){
+            if (step == 2) {
                 Handler().postDelayed({
                     map.clear()
                     detectLocation()
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!,activity!!,map)
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
                 }, 1000)
             }
 
@@ -118,7 +118,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 Handler().postDelayed({
                     map.clear()
                     detectLocation()
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!,activity!!,map)
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
                 }, 1000)
             }
         }
@@ -454,7 +454,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         super.onViewCreated(view, savedInstanceState)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            Log.d(TAG,"Back is pressed")
+            Log.d(TAG, "Back is pressed")
         })
 
         btnChangeStatus.setOnClickListener {
@@ -470,7 +470,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
         btn_detect_location.setOnClickListener {
-            detectLocation()
+            if (NetworkingUtils.isNetworkConnected)
+                detectLocation()
+            else
+                Toast.makeText(activity, activity!!.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
         tvMapbox.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
@@ -567,7 +570,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         ibIssueInvoice.setOnClickListener {
             when {
-                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE &&( step == 2 || step ==3)
+                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (step == 2 || step == 3)
                 ->
                     (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
@@ -686,16 +689,18 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         ivMask.visibility = View.GONE
 
 
-         if (step > 2) {
-             Handler().postDelayed({
-                 getDirections(pickupItemLocation!!, dropOffItemLocation!!,activity!!,map)
-             }, 1000)
-         }else{
-             val currentLocation = LatLng(oldLocationLat!!,oldLocationLong!!)
-             Handler().postDelayed({
-                 getDirections(currentLocation, pickupItemLocation!!,activity!!,map)
-             }, 1000)
-         }
+        if (step > 2) {
+            Handler().postDelayed({
+                if (NetworkingUtils.isNetworkConnected)
+                getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+            }, 1000)
+        } else {
+            val currentLocation = LatLng(oldLocationLat!!, oldLocationLong!!)
+            Handler().postDelayed({
+                if (NetworkingUtils.isNetworkConnected)
+                getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+            }, 1000)
+        }
     }
 
     private fun updateDriverLocation() {
@@ -788,7 +793,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun detectLocation() {
         if (activity != null) {
             val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-            placeMarkerOnMap(latLng, 1, map!!, activity!!,R.drawable.ic_map_pin)
+            placeMarkerOnMap(latLng, 1, map!!, activity!!, R.drawable.ic_map_pin)
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
         }
     }

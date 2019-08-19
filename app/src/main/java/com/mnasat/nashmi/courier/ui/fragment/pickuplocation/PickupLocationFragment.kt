@@ -282,7 +282,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                 if (map != null && activity != null)
-                    placeMarkerOnMap(currentLatLng, 1, map!!, activity!!,R.drawable.ic_map_pin_grey)
+                    placeMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_map_pin_grey)
             }
         })
 
@@ -313,7 +313,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         }
                     }
                 }
-            }else{
+            } else {
                 detectLocation(false)
                 MainActivity.isOrderFinished = true
                 (activity as MainActivity).setFloatingButtonVisibility(false)
@@ -366,13 +366,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onResume() {
         super.onResume()
-        /*  header.visibility = View.GONE
-          driver_new_order_footer.visibility = View.GONE*/
+
 
         if (isOrderFromSocket) {
-//            acceptOrRejectUi()
 
-            //commented recently
             if (NetworkingUtils.isNetworkConnected) {
                 mainActivityViewModel.mLDDriverStateResponse.postValue(null)
                 mainActivityViewModel.getDriverStates()
@@ -507,7 +504,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
             if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
                 Handler().postDelayed({
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
+                    if (NetworkingUtils.isNetworkConnected)
+                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
                 }, 0)
 
             } else {
@@ -552,7 +550,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 loadPlacePicker()
             }
             btn_detect_location -> {
-                detectLocation(true)
+                if (NetworkingUtils.isNetworkConnected)
+                    detectLocation(true)
+                else
+                    Toast.makeText(activity, activity!!.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
             btnAccept -> {
                 if (NetworkingUtils.isNetworkConnected) {
@@ -572,6 +573,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     if (NetworkingUtils.isNetworkConnected) {
                         FastSave.getInstance().deleteValue(ORDER_ID)
                         MainActivity.isOrderFinished = true
+                        pickupItemLocation = null
                         isOrderFromSocket = false
                         isOrderAccepted = false
                         clientData = null
@@ -635,24 +637,26 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         Handler().postDelayed({
 
-            val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
-                    lastLocation?.latitude,
-                    lastLocation?.longitude,
-                    response.order?.pickupLocation?.latitude,
-                    response.order?.pickupLocation?.longitude
-            ), 1)
+            if (response.order != null) {
+                val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
+                        lastLocation?.latitude,
+                        lastLocation?.longitude,
+                        response.order?.pickupLocation?.latitude,
+                        response.order?.pickupLocation?.longitude
+                ), 1)
 
 
-            tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
+                tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
 
-            val calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
-                    response.order?.pickupLocation?.latitude,
-                    response.order?.pickupLocation?.longitude,
-                    response.order?.dropOffLocation?.latitude,
-                    response.order?.dropOffLocation?.longitude)
-                    , 1)
+                val calculatedAddressDistance = round(calcDistanceBetweenTwoLocations(
+                        response.order?.pickupLocation?.latitude,
+                        response.order?.pickupLocation?.longitude,
+                        response.order?.dropOffLocation?.latitude,
+                        response.order?.dropOffLocation?.longitude)
+                        , 1)
 
-            tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
+                tvAddressDistance?.text = "" + calculatedAddressDistance + "Km"
+            }
 
 
         }, 1000)
@@ -675,7 +679,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
                             )
-                            placeMarkerOnMap(currentLatLng, 1, map!!, activity!!,R.drawable.ic_map_pin)
+                            placeMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_map_pin)
                         }
 
                     } catch (e: NullPointerException) {
@@ -770,6 +774,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             Handler().postDelayed({
 
                 disableBackButton(rootView, false, activity!!)
+                observeOrderDetails.postValue(null)
                 map!!.clear()
                 detectLocation(true)
             }, 500)
@@ -804,7 +809,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (requestCode == PLACE_PICKER_REQUEST) {
             if (resultCode == Activity.RESULT_OK) {
                 val place = PlacePicker.getPlace(data, activity)
-                placeMarkerOnMap(place.latLng, 0, map!!, activity!!,R.drawable.ic_map_pin)
+                placeMarkerOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_map_pin)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
             progress_bar_pickup_location.visibility = View.INVISIBLE
@@ -873,7 +878,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     else
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     if (map != null && activity != null)
-                        placeMarkerOnMap(currentLatLng, 1, map!!, activity!!,R.drawable.ic_map_pin)
+                        placeMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_map_pin)
 
 
                     launch(Dispatchers.Main) {

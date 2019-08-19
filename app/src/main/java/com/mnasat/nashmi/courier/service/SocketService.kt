@@ -133,7 +133,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
     override fun onDisconnected() {
-        cancelTimer()
+//        cancelTimer()
         isSocketConnected = false
 //        isSocketConnectedLiveData.postValue(isSocketConnected)
         Log.d("Socket Service", "disconnected")
