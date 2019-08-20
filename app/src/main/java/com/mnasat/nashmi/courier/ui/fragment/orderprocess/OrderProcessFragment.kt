@@ -70,6 +70,7 @@ import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.coroutines.*
+import java.lang.NullPointerException
 import kotlin.coroutines.CoroutineContext
 
 
@@ -685,18 +686,23 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         ivMask.visibility = View.GONE
 
 
-        if (step > 2) {
-            Handler().postDelayed({
-                if (NetworkingUtils.isNetworkConnected)
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-            }, 1000)
-        } else {
-            val currentLocation = LatLng(oldLocationLat!!, oldLocationLong!!)
-            Handler().postDelayed({
-                if (NetworkingUtils.isNetworkConnected)
-                    getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
-            }, 1000)
+        try {
+            if (step > 2) {
+                Handler().postDelayed({
+                    if (NetworkingUtils.isNetworkConnected)
+                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                }, 1000)
+            } else {
+                val currentLocation = LatLng(oldLocationLat!!, oldLocationLong!!)
+                Handler().postDelayed({
+                    if (NetworkingUtils.isNetworkConnected)
+                        getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+                }, 1000)
+            }
+        }catch (e: NullPointerException) {
+            e.printStackTrace()
         }
+
     }
 
     private fun updateDriverLocation() {

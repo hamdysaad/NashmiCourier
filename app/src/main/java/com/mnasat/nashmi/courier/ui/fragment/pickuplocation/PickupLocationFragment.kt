@@ -785,10 +785,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         pickupItemLocation = null
         dropOffItemLocation = null
-        driverOnOrOffContainer.visibility = View.VISIBLE
-        btn_detect_location.visibility = View.VISIBLE
-
-        animateAcceptAndRejectToGone()
+        try {
+            driverOnOrOffContainer.visibility = View.VISIBLE
+            btn_detect_location.visibility = View.VISIBLE
+            animateAcceptAndRejectToGone()
+        }catch (e: NullPointerException) {
+            e.printStackTrace()
+        }
 
     }
 
