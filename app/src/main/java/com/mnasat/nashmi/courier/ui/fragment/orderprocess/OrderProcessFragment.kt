@@ -77,10 +77,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener/*, PutPriceFragment.OnIssueInvoiceFragmentInteraction*/
         , CoroutineScope {
 
-   /* override fun onIssueInvoiceFragmentInteraction(price: String) {
-        issueInvoicePriceLiveData.postValue(price)
-    }*/
-
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
         fun onOrderProcessFragmentInteract(userData: Response)

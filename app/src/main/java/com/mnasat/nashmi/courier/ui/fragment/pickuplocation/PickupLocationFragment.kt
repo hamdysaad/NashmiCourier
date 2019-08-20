@@ -433,6 +433,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             header.visibility = View.GONE
             driver_new_order_footer.visibility = View.GONE
         }
+        btnReject.isEnabled = true
     }
 
 
@@ -571,6 +572,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             btnReject -> {
                 if (activity != null) {
                     if (NetworkingUtils.isNetworkConnected) {
+                        btnReject.isEnabled = false
                         FastSave.getInstance().deleteValue(ORDER_ID)
                         MainActivity.isOrderFinished = true
                         pickupItemLocation = null
@@ -772,7 +774,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private fun dismissView() {
         try {
             Handler().postDelayed({
-
                 disableBackButton(rootView, false, activity!!)
                 observeOrderDetails.postValue(null)
                 map!!.clear()
