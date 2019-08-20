@@ -315,7 +315,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
 
-                orderPrice = it.response.order.deliveryFee.toString()
+                orderPrice = it.response.order.price.toString()
+                deliveryFee = it.response.order.deliveryFee.toString()
                 if (status <= 2) {
                     finishOrder()
                     mListener?.onOrderProcessFragmentInteract()
@@ -377,14 +378,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         model.issueInvoicePriceLiveData.observe(activity!!, Observer {
             if (it != null){
-                tvOrderPrice!!.text = (it.toDouble() + orderPrice.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
+                tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
             }
         })
 
         model.listenOrderStatus()
         model.listenToOrderCanceled()
-    /*    model.listenInvoiceIssued()
-        model.listenInvoiceIssuedUpdated()*/
 
 
         //socket
@@ -450,15 +449,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
 
-       /* model.invoiceIssuedResponse.observe(this, Observer {
-            val price = it!!.get("invoicePrice").asDouble
-            tv_order_cost_driver_process.text = (price+orderPrice.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
-        })
 
-        model.invoiceIssuedUpdatedResponse.observe(this, Observer {
-            val price = it!!.get("invoicePrice").asDouble
-            tv_order_cost_driver_process.text = (price+orderPrice.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
-        })*/
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
