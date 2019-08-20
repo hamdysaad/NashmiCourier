@@ -33,6 +33,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.navigation.Navigation
@@ -73,9 +74,12 @@ import kotlin.coroutines.CoroutineContext
 
 
 class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallback,
-        Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
+        Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener/*, PutPriceFragment.OnIssueInvoiceFragmentInteraction*/
         , CoroutineScope {
 
+   /* override fun onIssueInvoiceFragmentInteraction(price: String) {
+        issueInvoicePriceLiveData.postValue(price)
+    }*/
 
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
@@ -223,13 +227,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var newLocationLong: Double? = null
     var clientPhoneNumber: String? = null
     var updateOrderStatusModel = UpdateOrderStatusModel()
-
+    var tvOrderPrice: TextView? = null
 
     var pickupItemLocation: LatLng? = null
     var dropOffItemLocation: LatLng? = null
     var mapMarker: Marker? = null
     private var observeOrderDetails = MutableLiveData<Response>()
-
+//    val issueInvoicePriceLiveData = MutableLiveData<String>()
     private var orderStatusResponse = GetDriverOrderStatesResponse()
     private var orderStatusDriverObj = Order()
     private var response = Response()
@@ -237,6 +241,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
     var clientName: String? = null
     var orderPrice: String = "0.0"
+    var deliveryFee: String = "0.0"
 
     var userData: Response? = null
     var args: Bundle? = null
@@ -253,8 +258,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         job = Job()
         ivMask = rootView.findViewById(R.id.ivMask)
 
-
-
+        tvOrderPrice = rootView.findViewById(R.id.tv_order_cost_driver_process)
 
         if (arguments?.getSerializable(LOCATION) != null) {
             response = arguments?.getSerializable(LOCATION) as Response
@@ -272,12 +276,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         }, 5000)
 
+
+
+
         return rootView
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
+        model = ViewModelProviders.of(activity!!).get(OrderProcessViewModel::class.java)
         pickupLocationViewModel = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
 
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
@@ -326,11 +333,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     step_view_order_process.done(true)
 
                 orderStatus.postValue(step)
-                /* if (MainActivity.isNotificationChat){
-                     mListener?.onOrderProcessFragmentInteract(response)
-                 }*/
+
                 observeOrderDetails.postValue(response)
-//                setUiData()
             }
         })
         model.socketErrorType.observe(this, Observer {
@@ -353,7 +357,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         if (counter < 2)
                             rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
                                 override fun onSendRate(rateInfo: RateInfo) {
-//                            rateDialog.dismissRateDialog()
+
                                     callRateUser(rateInfo)
                                 }
                             })
@@ -371,11 +375,18 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         })
 
 
+        model.issueInvoicePriceLiveData.observe(activity!!, Observer {
+            if (it != null){
+                tvOrderPrice!!.text = (it.toDouble() + orderPrice.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
+            }
+        })
+
         model.listenOrderStatus()
         model.listenToOrderCanceled()
+    /*    model.listenInvoiceIssued()
+        model.listenInvoiceIssuedUpdated()*/
 
 
-        //added recently
         //socket
         model.orderStatusResponse.observe(this, Observer {
             updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
@@ -433,21 +444,21 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         observeOrderDetails.observe(this, Observer {
             if (it != null) {
-                //should be added
-                /* userData = it
-                 if (MainActivity.isNotificationChat) {
-                     userData!!.stepNumber = step
-                     mListener?.onOrderProcessFragmentInteract(userData!!)
-                     MainActivity.isNotificationChat = false
-                 }*/
                 setUiData()
             }
         })
-        /* launch(Dispatchers.Main) {
-             //            setUiData()
-             setUi()
-         }*/
 
+
+
+       /* model.invoiceIssuedResponse.observe(this, Observer {
+            val price = it!!.get("invoicePrice").asDouble
+            tv_order_cost_driver_process.text = (price+orderPrice.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
+        })
+
+        model.invoiceIssuedUpdatedResponse.observe(this, Observer {
+            val price = it!!.get("invoicePrice").asDouble
+            tv_order_cost_driver_process.text = (price+orderPrice.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
+        })*/
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -538,7 +549,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                             cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                         cancelOrder.cancellationReasonId = "" + reasonId
 
-//                        syncRefreshToken()
                         model.sendCancelReason(cancelOrder)
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()
@@ -594,8 +604,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
 
 
-
-
         ib_call_driver_order_process.setOnClickListener {
             if (clientPhoneNumber != null)
                 makeCall(this.activity!!, "" + clientPhoneNumber)
@@ -622,7 +630,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
         tv_order_number_order_process.text = orderNumber
         tv_driver_name_process_order.text = clientName
-        tv_order_cost_driver_process.text = orderPrice
+        tv_order_cost_driver_process.text = (orderPrice.toDouble() + deliveryFee.toDouble()).toString()
                 .plus(" ")
                 .plus(getString(R.string.sar))
     }
@@ -650,6 +658,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
 
     }
+
 
     private fun moveToNextStep(status: Int) {
 //        val statusIndex = status - 1
@@ -692,13 +701,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         if (step > 2) {
             Handler().postDelayed({
                 if (NetworkingUtils.isNetworkConnected)
-                getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
             }, 1000)
         } else {
             val currentLocation = LatLng(oldLocationLat!!, oldLocationLong!!)
             Handler().postDelayed({
                 if (NetworkingUtils.isNetworkConnected)
-                getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+                    getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
             }, 1000)
         }
     }
@@ -725,6 +734,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             clientPhoneNumber = response.user.phoneNumber
 
             orderPrice = if (response.price == null) response.order.price.toString() else response.price.toString()
+            if (response.order.deliveryFee != null)
+                deliveryFee = response.order.deliveryFee.toString()
 
             Log.d(TAG, clientPhoneNumber)
             pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
@@ -757,6 +768,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         if (step >= 2)
             cancelOrderContainer.visibility = View.GONE
+
+
+        if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "" )
+            tv_order_cost_driver_process.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + orderPrice.toDouble()) + " " + getString(R.string.sar)
+
+
 
     }
 

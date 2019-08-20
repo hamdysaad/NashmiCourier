@@ -26,6 +26,9 @@ import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent
 import android.widget.Toast
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
+import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
+import android.app.Activity
+import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 
 
 private const val ARG_PARAM1 = "param1"
@@ -40,6 +43,8 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     private lateinit var model: IssueInvoiceViewModel
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String? = null
+//    var mListener: OnIssueInvoiceFragmentInteraction? = null
+    private lateinit var orderProcessViewModel: OrderProcessViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,6 +66,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         super.onViewCreated(view, savedInstanceState)
 
         if (isAdded) {
+//            mListener = OrderProcessFragment()
             keyboardAdjustResize(activity!!)
             RxTextView.textChanges(etPrice).observeOn(AndroidSchedulers.mainThread()).subscribe {
                 if (etPrice.text.toString().isNotEmpty()) {
@@ -82,6 +88,8 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(IssueInvoiceViewModel::class.java)
+        if (activity is MainActivity)
+            orderProcessViewModel = ViewModelProviders.of(activity!!).get(OrderProcessViewModel::class.java)
     }
 
     override fun onClick(v: View?) {
@@ -90,7 +98,11 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                 if (NetworkingUtils.isNetworkConnected) {
                     sendIssueInvoice()
                     when (activity) {
-                        is MainActivity -> (activity as MainActivity).removeFragment(this)
+                        is MainActivity -> {
+//                            mListener?.onIssueInvoiceFragmentInteraction(etPrice.text.toString())
+                            orderProcessViewModel.issueInvoicePrice(etPrice.text.toString())
+                            (activity as MainActivity).removeFragment(this)
+                        }
                         else -> (activity as CloseOrderActivity).removeFragment(this)
                     }
                     isFragmentIsPopped = true
@@ -119,10 +131,6 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
     }
 
-    fun imageBitmapData(image: Bitmap) {
-        ivImage?.setImageBitmap(image)
-    }
-
     override fun onStop() {
         super.onStop()
         hideKeyboardFromFragment(activity!!, v!!)
@@ -131,6 +139,26 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
 
     }
+
+
+    /*  override fun onAttach(activity: Context) {
+          super.onAttach(activity)
+
+          // This makes sure that the container activity has implemented
+          // the callback interface. If not, it throws an exception
+          try {
+              mListener = activity as OnIssueInvoiceFragmentInteraction
+          } catch (e: ClassCastException) {
+              throw ClassCastException("$activity must implement TextClicked")
+          }
+
+      }
+
+
+      override fun onDetach() {
+          super.onDetach()
+          mListener = null
+      }*/
 
     private fun initImageChooser() {
         EasyImage.configuration(activity!!)
@@ -186,7 +214,6 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                         else -> (activity as CloseOrderActivity).removeFragment(this)
                     }
                 }
-//                (activity as MainActivity).removeFragment(this@PutPriceFragment)
                 true
             } else false
         }
@@ -198,4 +225,8 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                 PutPriceFragment().apply {
                 }
     }
+
+    /*interface OnIssueInvoiceFragmentInteraction {
+        fun onIssueInvoiceFragmentInteraction(price: String)
+    }*/
 }

@@ -12,10 +12,7 @@ import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
-import com.mnasat.nashmi.courier.socket.DRIVER_CANCEL_ORDER
-import com.mnasat.nashmi.courier.socket.ORDERED_CANCELED
-import com.mnasat.nashmi.courier.socket.ORDERED_DISMISSED
-import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
+import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 
@@ -35,12 +32,15 @@ class OrderProcessViewModel : ViewModel() {
     var getOrderStatusResponse : GetOrderStatusResponse? = null
     var orderProcessRepo = OrderProcessRepo()
     val orderStatusResponse = MutableLiveData<JsonObject>()
+    val invoiceIssuedResponse = MutableLiveData<JsonObject>()
+    val invoiceIssuedUpdatedResponse = MutableLiveData<JsonObject>()
 
     private var myJob: Job? = null
     var observerRateResponse = MutableLiveData<RateUserResponse>()
     private var rateUserResponse: RateUserResponse? = null
     var rateStatusCode = MutableLiveData<Int>()
     val socketErrorType = MutableLiveData<Int>()
+    val issueInvoicePriceLiveData = MutableLiveData<String>()
 
 
     @SuppressLint("StaticFieldLeak")
@@ -60,12 +60,35 @@ class OrderProcessViewModel : ViewModel() {
         })
     }
 
+
+    fun listenInvoiceIssued() {
+        mSocketService?.subscribe(INVOICE_ISSUED, HubEventListener {
+            val statusObject: JsonObject? = it.arguments[0].asJsonObject
+            invoiceIssuedResponse.postValue(statusObject!!)
+        })
+    }
+
+    fun listenInvoiceIssuedUpdated() {
+        mSocketService?.subscribe(INVOICE_ISSUED_UPDATED, HubEventListener {
+            val statusObject: JsonObject? = it.arguments[0].asJsonObject
+            invoiceIssuedUpdatedResponse.postValue(statusObject!!)
+        })
+    }
+
     fun getOrderStatus(){
         getOrderStatusResponse = orderProcessRepo.getOrderStatus()
         if (getOrderStatusResponse !=null){
             MLDOrderStatusResponse.postValue(getOrderStatusResponse)
         }
     }
+
+
+
+    fun issueInvoicePrice(price : String){
+        issueInvoicePriceLiveData.postValue(price)
+    }
+
+
 
 
     fun listenToOrderCanceled() {

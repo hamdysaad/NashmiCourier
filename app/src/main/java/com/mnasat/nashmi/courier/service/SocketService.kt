@@ -113,7 +113,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         subscribeToConnectionInfo()
 
         Handler(Looper.getMainLooper()).postDelayed({
-            sendMessage(event, parameters)
+            if (event != null && parameters != null)
+                sendMessage(event, parameters)
         }, 500)
 
         /* if (mTimer == null)
@@ -158,15 +159,14 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         isSocketConnected = false
 
 
+        /*  if (exception is java.lang.RuntimeException) {
+              Handler(Looper.getMainLooper()).postDelayed({
+                  if (NetworkingUtils.isNetworkConnected) {
+                      doConnectSocket()
+                  }
+              }, 3000)
 
-      /*  if (exception is java.lang.RuntimeException) {
-            Handler(Looper.getMainLooper()).postDelayed({
-                if (NetworkingUtils.isNetworkConnected) {
-                    doConnectSocket()
-                }
-            }, 3000)
-
-        }*/
+          }*/
 
 
         if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {

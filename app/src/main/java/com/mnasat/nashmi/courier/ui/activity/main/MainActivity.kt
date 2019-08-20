@@ -46,6 +46,7 @@ import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
+import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.utilis.*
 import io.intercom.android.sdk.Intercom
@@ -75,6 +76,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         LegalFragment.OnLegalFragmentInteractionListener,
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         CoroutineScope, View.OnClickListener {
+
+
 
 
     override val coroutineContext: CoroutineContext
