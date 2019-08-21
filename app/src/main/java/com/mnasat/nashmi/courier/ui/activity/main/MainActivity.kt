@@ -436,6 +436,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         }.apply {
             orderProcessViewModel.rateUser(rateUserModel)
+            counter = 0
         }
 
     }
