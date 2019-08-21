@@ -274,6 +274,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         mainActivityViewModel?.mLDDriverStateResponse?.observe(this, Observer {
             if (it == null) return@Observer
             if (it.response != null) {
+                tvCost.text = it.response.deliveryFee.toString()
                 user = it.response
                 userData = it.response.user
 

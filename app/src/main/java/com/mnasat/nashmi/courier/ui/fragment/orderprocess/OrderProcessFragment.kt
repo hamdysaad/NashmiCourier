@@ -63,6 +63,7 @@ import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
+import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
@@ -597,6 +598,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
 
 
+        btnOrderDetails.setOnClickListener {
+            if (isAdded)
+                startActivity(Intent(activity, CloseOrderActivity::class.java)
+                        .putExtra(ORDER_ID, orderId))
+        }
+
         step_view_order_process.go(step, true)
         btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()
 
@@ -712,14 +719,22 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         try {
             if (step > 2) {
                 Handler().postDelayed({
-                    if (NetworkingUtils.isNetworkConnected)
-                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                    if (NetworkingUtils.isNetworkConnected) {
+                        if (isAdded)
+                            try {
+                                getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                            } catch (e: KotlinNullPointerException) {
+                                e.printStackTrace()
+                            }
+                    }
                 }, 1000)
             } else {
                 val currentLocation = LatLng(oldLocationLat!!, oldLocationLong!!)
                 Handler().postDelayed({
                     if (NetworkingUtils.isNetworkConnected && pickupItemLocation != null)
-                        getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+                        if (isAdded) {
+                            getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+                        }
                 }, 1000)
             }
         } catch (e: NullPointerException) {
@@ -749,7 +764,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             clientName = response.user.fullName
             clientPhoneNumber = response.user.phoneNumber
 
-            locationName = response.order.pickupLocationDetails
+            if (response.order.pickupLocationDetails != null)
+                locationName = response.order.pickupLocationDetails
 
             orderPrice = if (response.price == null) response.order.price.toString() else response.price.toString()
             if (response.order.deliveryFee != null)
