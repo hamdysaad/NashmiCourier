@@ -105,7 +105,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
             moveToNextStep(step)
-            cancelOrderContainer.visibility = View.GONE
+            if (cancelOrderContainer != null)
+                cancelOrderContainer.visibility = View.GONE
             userData?.isDisableCancelOrder = true
             orderStatus.postValue(step)
 
