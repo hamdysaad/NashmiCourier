@@ -292,9 +292,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
         mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
-            if (it == null || it.response == null) {
-                FastSave.getInstance().deleteValue(ORDER_ID)
+            if (it == null ) {
                 return@Observer
+            }
+
+            if (it.response == null){
+                FastSave.getInstance().deleteValue(ORDER_ID)
+                mListener?.onOrderProcessFragmentInteract()
+                return@Observer;
             }
             if (it.response != null) {
                 response = it.response
@@ -355,7 +360,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         if (counter < 2)
                             rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
                                 override fun onSendRate(rateInfo: RateInfo) {
-
                                     callRateUser(rateInfo)
                                 }
                             })
@@ -695,7 +699,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             } else {
                 val currentLocation = LatLng(oldLocationLat!!, oldLocationLong!!)
                 Handler().postDelayed({
-                    if (NetworkingUtils.isNetworkConnected)
+                    if (NetworkingUtils.isNetworkConnected && pickupItemLocation!=null)
                         getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
                 }, 1000)
             }

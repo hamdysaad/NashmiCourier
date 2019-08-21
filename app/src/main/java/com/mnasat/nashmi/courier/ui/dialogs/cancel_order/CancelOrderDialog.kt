@@ -99,21 +99,28 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
     override fun onClick(v: View?) {
         when (v) {
             btnCancel -> {
-
-                dialog?.dismiss()
+                if (NetworkingUtils.isNetworkConnected)
+                    dialog?.dismiss()
+                else
+                    Toast.makeText(context, context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
             btnProcceed -> {
-                if (reasonsList != null)
-                    try {
-                        mListener?.cancelOrder(reasonsList!![reasonPosition].id)
-                        dialog?.dismiss()
-                    } catch (e: ArrayIndexOutOfBoundsException) {
-                        Toast.makeText(context, context!!.getString(R.string.please_select_reason), Toast.LENGTH_SHORT).show()
-                    }
-
+                if (NetworkingUtils.isNetworkConnected) {
+                    if (reasonsList != null)
+                        try {
+                            mListener?.cancelOrder(reasonsList!![reasonPosition].id)
+                            dialog?.dismiss()
+                        } catch (e: ArrayIndexOutOfBoundsException) {
+                            Toast.makeText(context, context!!.getString(R.string.please_select_reason), Toast.LENGTH_SHORT).show()
+                        }
+                } else
+                    Toast.makeText(context, context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
             ivClose -> {
-                dialog?.dismiss()
+                if (NetworkingUtils.isNetworkConnected)
+                    dialog?.dismiss()
+                Toast.makeText(context, context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
             }
         }
     }

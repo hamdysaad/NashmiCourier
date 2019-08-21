@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
+import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
@@ -76,8 +77,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         LegalFragment.OnLegalFragmentInteractionListener,
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         CoroutineScope, View.OnClickListener {
-
-
 
 
     override val coroutineContext: CoroutineContext
@@ -292,7 +291,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         initNavOptions()
 //        launchService()
         customizeSideMenu()
-        if (NetworkingUtils.isNetworkConnected){
+        if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getUser()
             observeProfileInfo()
         }
@@ -320,11 +319,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
-    fun getDriverBalance(){
-        if (NetworkingUtils.isNetworkConnected){
+    fun getDriverBalance() {
+        if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this, Observer {
-                if (it.response != null){
+                if (it.response != null) {
                     prepareLoggedInMenuItems(it.response.balance.toString().plus(" ").plus(getString(R.string.sar)))
                 }
             })
@@ -485,7 +484,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navController?.popBackStack()
     }
 
-    private fun prepareLoggedInMenuItems(driverBalance : String) {
+    private fun prepareLoggedInMenuItems(driverBalance: String) {
         menuList.clear()
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
@@ -505,33 +504,51 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun menuItemClicked(position: Int) {
         when (position) {
             0 -> {
-                if (navController!!.graph.startDestination != navController!!.currentDestination?.id) {
-                    setFragmentDestination(R.id.pickupLocationFragment, null)
-                    setFloatingButtonVisibility(false)
-                }
+                if (NetworkingUtils.isNetworkConnected) {
+                    if (navController!!.graph.startDestination != navController!!.currentDestination?.id) {
+                        setFragmentDestination(R.id.pickupLocationFragment, null)
+                        setFloatingButtonVisibility(false)
+                    }
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
             }
             1 -> {
-                setFragmentDestination(R.id.myOrdersFragment, null)
-                isOrderRunning()
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.myOrdersFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
             }
 
             2 ->
-                Intercom.client().displayMessenger()
+                if (NetworkingUtils.isNetworkConnected) {
+                    Intercom.client().displayMessenger()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
             3 -> {
-                makeCall(this, callUs!!)
-                remoteConfig.fetch(cacheExpiration!!)
-                remoteConfig.activateFetched()
+                if (NetworkingUtils.isNetworkConnected) {
+                    makeCall(this, callUs!!)
+                    remoteConfig.fetch(cacheExpiration!!)
+                    remoteConfig.activateFetched()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
             }
             4 -> {
-                setFragmentDestination(R.id.blanceFragment, null)
-                isOrderRunning()
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.blanceFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
             }
             5 -> {
                 //setFragmentDestination(R.id.myWalletFragment, null)
             }
             6 -> {
-                setFragmentDestination(R.id.settingsFragment, null)
-                isOrderRunning()
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.settingsFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
             }
 
         }
@@ -552,7 +569,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun customizeSideMenu() {
-        ivProfilePicture= findViewById(R.id.iv_profile_picture_menu)
+        ivProfilePicture = findViewById(R.id.iv_profile_picture_menu)
         val user = PrefsUtils.getUserInfo(context = baseContext)
         PrefsUtils.profilePicturePath.observe(this, Observer {
             setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
@@ -575,7 +592,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    private fun observeProfileInfo(){
+    private fun observeProfileInfo() {
         mainActivityViewModel.profileInfo.observe(this, Observer {
             if (it != null) {
                 FastSave.getInstance().saveString(USER_NAME, it.fullName)
@@ -749,7 +766,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    fun isNotificationNavigationEnabled(isEnabled: Boolean){
+    fun isNotificationNavigationEnabled(isEnabled: Boolean) {
         when {
             isEnabled -> ibNotification.isEnabled = true
             else -> ibNotification.isEnabled = false
