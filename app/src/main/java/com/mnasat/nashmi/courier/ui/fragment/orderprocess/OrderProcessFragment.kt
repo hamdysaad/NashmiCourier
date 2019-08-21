@@ -250,6 +250,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     lateinit var ivMask: FrameLayout
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     var chatNotifcation: Response? = null
+    var locationName = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -631,6 +632,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     }
 
     fun setUi() {
+        tvLocationName.text = locationName
         val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
         tv_order_number_order_process.text = orderNumber
         tv_driver_name_process_order.text = clientName
@@ -746,6 +748,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             updateOrderStatusModel.orderId = response.order.id
             clientName = response.user.fullName
             clientPhoneNumber = response.user.phoneNumber
+
+            locationName = response.order.pickupLocationDetails
 
             orderPrice = if (response.price == null) response.order.price.toString() else response.price.toString()
             if (response.order.deliveryFee != null)

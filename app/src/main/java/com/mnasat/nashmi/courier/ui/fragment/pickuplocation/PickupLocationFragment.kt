@@ -489,7 +489,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
         //accept and reject ui condition
-        if (clientData != null) {
+      /*  if (clientData != null) {
 
             if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
                 Handler().postDelayed({
@@ -500,7 +500,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             } else {
                 isMapInitialized = false
             }
-        }
+        }*/
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {

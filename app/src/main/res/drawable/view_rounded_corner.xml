@@ -12,5 +12,5 @@
         android:bottom="11dp"
         android:top="11dp" />
 
-    <corners android:radius="10dp" />
+    <corners android:radius="29dp" />
 </shape>
