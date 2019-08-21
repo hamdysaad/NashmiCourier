@@ -28,6 +28,7 @@ import android.widget.Toast
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import android.app.Activity
+import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 
 
@@ -44,7 +45,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String? = null
 //    var mListener: OnIssueInvoiceFragmentInteraction? = null
-    private lateinit var orderProcessViewModel: OrderProcessViewModel
+    private lateinit var sharedViewModel: SharedViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -89,7 +90,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(IssueInvoiceViewModel::class.java)
         if (activity is MainActivity)
-            orderProcessViewModel = ViewModelProviders.of(activity!!).get(OrderProcessViewModel::class.java)
+            sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
     }
 
     override fun onClick(v: View?) {
@@ -100,7 +101,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                     when (activity) {
                         is MainActivity -> {
 //                            mListener?.onIssueInvoiceFragmentInteraction(etPrice.text.toString())
-                            orderProcessViewModel.issueInvoicePrice(etPrice.text.toString())
+                            sharedViewModel.issueInvoicePrice(etPrice.text.toString())
                             (activity as MainActivity).removeFragment(this)
                         }
                         else -> (activity as CloseOrderActivity).removeFragment(this)

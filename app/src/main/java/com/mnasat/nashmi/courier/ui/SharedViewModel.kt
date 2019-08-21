@@ -1,0 +1,38 @@
+package com.mnasat.nashmi.courier.ui
+
+import android.annotation.SuppressLint
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import android.util.Log
+import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
+import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.model.rate.RateUserResponse
+import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.*
+import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
+import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
+
+import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import retrofit2.Response
+
+
+class SharedViewModel : ViewModel() {
+    val TAG = SharedViewModel::class.java.simpleName
+    val issueInvoicePriceLiveData = MutableLiveData<String>()
+
+
+
+    fun issueInvoicePrice(price : String){
+        issueInvoicePriceLiveData.postValue(price)
+    }
+
+
+}

@@ -776,7 +776,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             Handler().postDelayed({
                 disableBackButton(rootView, false, activity!!)
                 observeOrderDetails.postValue(null)
-                map!!.clear()
                 detectLocation(true)
             }, 500)
         } catch (e: NullPointerException) {
@@ -786,6 +785,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         pickupItemLocation = null
         dropOffItemLocation = null
         try {
+            map!!.clear()
+            detectLocation(true)
             driverOnOrOffContainer.visibility = View.VISIBLE
             btn_detect_location.visibility = View.VISIBLE
             animateAcceptAndRejectToGone()

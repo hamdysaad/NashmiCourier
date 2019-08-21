@@ -16,6 +16,7 @@ import androidx.appcompat.app.ActionBarDrawerToggle
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.NavController
@@ -30,6 +31,8 @@ import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.rate.RateInfo
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.SocketService
@@ -39,6 +42,7 @@ import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
+import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
@@ -46,6 +50,7 @@ import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
+import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
@@ -209,6 +214,25 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
+    override fun onOrderProcessFragmentInteractRate(orderId: String) {
+        if (NetworkingUtils.isNetworkConnected) {
+//            finishOrder()
+            this.orderId = orderId
+            val rateDialog = RateDialog()
+            counter++
+            if (counter < 2)
+                rateDialog.showDialog(this, object : RateDialog.RateDialogListener {
+                    override fun onSendRate(rateInfo: RateInfo) {
+                        callRateUser(rateInfo)
+                    }
+                })
+
+        } else {
+            Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+        }
+
+    }
+
     override fun onChatFragmentInteract(type: Int) {
         when (type) {
             BACK -> {
@@ -255,7 +279,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isOrderFinished = false
     }
 
-
+    private var counter = 0
+    private var orderId = ""
     private var TAG = MainActivity::class.java.simpleName
     private var job: Job? = null
     lateinit var navOptions: NavOptions
@@ -274,6 +299,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
     lateinit var mainActivityViewModel: MainActivityViewModel
+    lateinit var orderProcessViewModel: OrderProcessViewModel
     private var isLaunchServiceLiveData = MutableLiveData<Boolean>()
     private var isLaunchService = false
     var ivProfilePicture: ImageView? = null
@@ -282,6 +308,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+        orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         job = Job()
 
         remoteConfig = initFireBaseRemoteConfig()
@@ -312,6 +339,23 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         getDriverBalance()
         checkNotification()
 
+
+        orderProcessViewModel.rateStatusCode.observe(this, Observer {
+            if (it == null)
+                return@Observer
+            Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT).show()
+
+            /*when (it) {
+                SUCCESS -> {
+                    finishOrder()
+                    restartOrderCycle()
+                }
+                else -> {
+                    finishOrder()
+                    restartOrderCycle()
+                }
+            }*/
+        })
 
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
@@ -368,6 +412,33 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
+
+    private fun finishOrder() {
+//        mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
+        setFloatingButtonVisibility(false)
+        isOrderFinished = true
+        FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
+        FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
+        FastSave.getInstance().deleteValue(ORDER_ID)
+        FastSave.getInstance().deleteValue(CLIENT_DATA)
+        FastSave.getInstance().deleteValue(DELIVERY_FEE)
+        FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
+        FastSave.getInstance().deleteValue(ORDER_NUMBER)
+    }
+
+
+    private fun callRateUser(rateInfo: RateInfo) {
+        val rateUserModel = RateUserModel()
+        rateUserModel.let {
+            it.value = rateInfo.rate
+            it.comment = rateInfo.notes
+            it.orderId = orderId
+
+        }.apply {
+            orderProcessViewModel.rateUser(rateUserModel)
+        }
+
+    }
 
     override fun onClick(v: View?) {
         when (v) {
