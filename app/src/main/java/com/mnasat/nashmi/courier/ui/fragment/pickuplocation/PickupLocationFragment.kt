@@ -772,15 +772,18 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     private fun dismissView() {
-        try {
-            Handler().postDelayed({
+        Handler().postDelayed({
+            try {
+
                 disableBackButton(rootView, false, activity!!)
                 observeOrderDetails.postValue(null)
                 detectLocation(true)
-            }, 500)
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        }
+
+            } catch (e: NullPointerException) {
+                e.printStackTrace()
+            }
+        }, 500)
+
 
         pickupItemLocation = null
         dropOffItemLocation = null
@@ -790,7 +793,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             driverOnOrOffContainer.visibility = View.VISIBLE
             btn_detect_location.visibility = View.VISIBLE
             animateAcceptAndRejectToGone()
-        }catch (e: NullPointerException) {
+        } catch (e: NullPointerException) {
             e.printStackTrace()
         }
 

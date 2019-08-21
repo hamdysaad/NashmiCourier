@@ -366,14 +366,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()
-                      /*  val rateDialog = RateDialog()
-                        counter++
-                        if (counter < 2)
-                            rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
-                                override fun onSendRate(rateInfo: RateInfo) {
-                                    callRateUser(rateInfo)
-                                }
-                            })*/
+                        /*  val rateDialog = RateDialog()
+                          counter++
+                          if (counter < 2)
+                              rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
+                                  override fun onSendRate(rateInfo: RateInfo) {
+                                      callRateUser(rateInfo)
+                                  }
+                              })*/
                     } else
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -388,11 +388,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         })
 
 
-        sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
-            if (it != null) {
-                tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
-            }
-        })
+        if (activity != null) {
+            sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
+                if (isAdded && it != null) {
+                    tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
+                }
+            })
+        }
 
         model.listenOrderStatus()
         model.listenToOrderCanceled()
@@ -429,22 +431,22 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         })
 
-      /*  model.rateStatusCode.observe(this, Observer {
-            if (it == null)
-                return@Observer
-            Toast.makeText(activity!!, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT).show()
+        /*  model.rateStatusCode.observe(this, Observer {
+              if (it == null)
+                  return@Observer
+              Toast.makeText(activity!!, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT).show()
 
-            when (it) {
-                SUCCESS -> {
-                    finishOrder()
-                    mListener?.onOrderProcessFragmentInteract()
-                }
-                else -> {
-                    finishOrder()
-                    mListener?.onOrderProcessFragmentInteract()
-                }
-            }
-        })*/
+              when (it) {
+                  SUCCESS -> {
+                      finishOrder()
+                      mListener?.onOrderProcessFragmentInteract()
+                  }
+                  else -> {
+                      finishOrder()
+                      mListener?.onOrderProcessFragmentInteract()
+                  }
+              }
+          })*/
 
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
@@ -663,11 +665,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
     private fun moveToNextStep(status: Int) {
 //        val statusIndex = status - 1
-        step_view_order_process.go(status, true)
-        if (status < 5) {
-            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status - 1].toString()
-            btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status - 1].toString()
+        try {
+            step_view_order_process.go(status, true)
+            if (status < 5) {
+                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status - 1].toString()
+                btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status - 1].toString()
+            }
+        } catch (e: NullPointerException) {
+            e.printStackTrace()
         }
+
     }
 
     override fun onMapReady(googleMap: GoogleMap) {
