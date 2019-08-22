@@ -221,7 +221,7 @@ fun openChangeLangDialog(activity: Activity, context: Context, fragment: android
     }
     arabicView!!.setOnClickListener {
         if (Locale.getDefault().language != "ar") {
-            model?.changeServerLanguage(LanguageRequest("ar-EG"))
+            model?.changeServerLanguage(LanguageRequest("ar-SA"))
             textColor(tvArabic, tvEnglish, activity, R.color.yellow_orange, R.color.trolleygrey)
             dialog.dismiss()
         } else {

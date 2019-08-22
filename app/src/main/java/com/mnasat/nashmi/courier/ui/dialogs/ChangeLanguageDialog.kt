@@ -84,7 +84,7 @@ class ChangeLanguageDialog : View.OnClickListener {
                 } else {
                     when {
                         Locale.getDefault().language != "ar" -> {
-                            model?.changeServerLanguage(LanguageRequest("ar-EG"))
+                            model?.changeServerLanguage(LanguageRequest("ar-SA"))
                             textColor(rbArabic!!, rbEnglish!!, activity, R.color.yellow_orange, R.color.trolleygrey)
                         }
                         else -> dialog?.dismiss()

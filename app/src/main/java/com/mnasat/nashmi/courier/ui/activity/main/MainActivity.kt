@@ -468,8 +468,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 ib_menu_main_fragment.rotationY = -180f
                 nav_view.setBackgroundResource(R.drawable.ic_side_menu_right_bg)
             }
-            "ar-EG" -> {
-                language = "ar-EG"
+            "ar-SA" -> {
+                language = "ar-SA"
                 ib_menu_main_fragment.rotationY = 180f
                 nav_view.setBackgroundResource(R.drawable.ic_side_menu_left_bg)
                 sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
@@ -525,7 +525,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
                 super.onDrawerSlide(drawerView, slideOffset)
-                if (language == "ar-EG") {
+                if (language == "ar-SA") {
                     mainView.translationX = -(slideOffset * drawerView.width)
                 } else {
                     mainView.translationX = slideOffset * drawerView.width

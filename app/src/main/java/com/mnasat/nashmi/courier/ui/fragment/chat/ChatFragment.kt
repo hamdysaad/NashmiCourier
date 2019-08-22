@@ -198,6 +198,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         mAdapter = MessageAdapter(this, this.context!!, mMessages)
         recyclerChat.adapter = mAdapter
         recyclerChat.layoutManager = LinearLayoutManager(activity, RecyclerView.VERTICAL, false)
+        if (user != null && user!!.order != null){
+            tvCost.text = user!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+        }
         if (userData != null) {
             setUserData()
         }
@@ -280,8 +283,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         mainActivityViewModel?.mLDDriverStateResponse?.observe(this, Observer {
             if (it == null || it.response == null) return@Observer
             if (it.response != null) {
-                if (it.response.deliveryFee != null)
-                    tvCost.text = it.response.deliveryFee.toString()
+                if (it.response.order.deliveryFee != null)
+                    tvCost.text = it.response.order.deliveryFee.toString()
                 user = it.response
                 userData = it.response.user
 

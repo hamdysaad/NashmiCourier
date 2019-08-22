@@ -324,6 +324,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
 
+                orderPrice = "0.0"
+                deliveryFee = "0.0"
                 orderPrice = it.response.order.price.toString()
                 deliveryFee = it.response.order.deliveryFee.toString()
                 if (status <= 2) {
@@ -458,7 +460,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
         })
 
-        observeOrderDetails.observe(this, Observer {
+        observeOrderDetails.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 setUiData()
             }
