@@ -117,7 +117,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 sendMessage(event, parameters)
         }, 500)
 
-        /* if (mTimer == null)
+         if (mTimer == null)
              mTimer = Timer()
 
          try {
@@ -126,7 +126,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
              e.printStackTrace()
          } catch (e: NullPointerException) {
              e.printStackTrace()
-         }*/
+         }
         subscribeSocketError()
     }
 
@@ -363,7 +363,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
-    /*private inner class TimerTaskToGetLocation : TimerTask() {
+    private inner class TimerTaskToGetLocation : TimerTask() {
         override fun run() {
             if (location != null)
                 try {
@@ -379,7 +379,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                     e.printStackTrace()
                 }
         }
-    }*/
+    }
 
     private fun fn_update(location: Location) {
         if (isSocketConnected)

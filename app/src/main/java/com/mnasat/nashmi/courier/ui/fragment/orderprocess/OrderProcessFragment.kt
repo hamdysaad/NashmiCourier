@@ -117,8 +117,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 Handler().postDelayed({
                     try {
                         map.clear()
-                        detectLocation()
+//                        detectLocation()
+
                         getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+//                        placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
+                        placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                        placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                     }catch (e: RuntimeException){
 
                     }catch (e: KotlinNullPointerException){
@@ -131,8 +135,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             if (!isDirectionDrawn && step > 2) {
                 Handler().postDelayed({
                     map.clear()
-                    detectLocation()
+//                    detectLocation()
+
                     getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+//                    placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
+                    placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                    placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                 }, 1000)
             }
         }
@@ -733,6 +741,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         sourceMarker.title("driver")
         sourceMarker.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1))
         mapMarker = map.addMarker(sourceMarker)
+//        placeMarkerVectorOnMap(latLng,1,map,activity!!,R.drawable.ic_my_location)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
         Log.d(TAG, "Order Process update driver location")
@@ -758,7 +767,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     if (NetworkingUtils.isNetworkConnected) {
                         if (isAdded)
                             try {
+                                placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                                 getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+
+                                placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
                             } catch (e: KotlinNullPointerException) {
                                 e.printStackTrace()
                             }
@@ -769,7 +781,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 Handler().postDelayed({
                     if (NetworkingUtils.isNetworkConnected && pickupItemLocation != null)
                         if (isAdded) {
+                            placeMarkerOnMap(currentLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                             getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+
+                            placeMarkerVectorOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
                         }
                 }, 1000)
             }
@@ -884,7 +899,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun detectLocation() {
         if (activity != null) {
             val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-            placeMarkerOnMap(latLng, 1, map!!, activity!!, R.drawable.ic_map_pin)
+//            placeMarkerVectorOnMap(latLng, 1, map!!, activity!!, R.drawable.ic_my_location)
+            placeMarkerOnMap(latLng, 1, map!!, activity!!, R.drawable.ic_map_pin_1)
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
         }
     }

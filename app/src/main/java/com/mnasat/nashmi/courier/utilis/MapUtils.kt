@@ -8,6 +8,8 @@ import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageManager
 import android.content.res.Resources
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.location.Address
 import android.location.Geocoder
 import android.location.Location
@@ -15,6 +17,7 @@ import android.net.Uri
 import androidx.core.app.ActivityCompat
 import android.util.Log
 import android.view.animation.LinearInterpolator
+import androidx.core.content.ContextCompat
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction
@@ -120,7 +123,7 @@ fun getAddress(latLng: LatLng, activity: Activity): String {
 
 
 fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity,icon : Int) {
-    map.clear()
+//    map.clear()
     val markerOptions = MarkerOptions().position(location)
     val titleStr = getAddress(location, activity)  // add these two lines
     markerOptions.title(titleStr)
@@ -132,6 +135,26 @@ fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Acti
 }
 
 
+fun placeMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity,icon : Int) {
+    map.clear()
+    val markerOptions = MarkerOptions().position(location)
+    val titleStr = getAddress(location, activity)  // add these two lines
+    markerOptions.title(titleStr)
+    if (type == 1) { //user current location
+        markerOptions.icon(bitmapDescriptorFromVector(activity,icon))
+    }
+    map.addMarker(markerOptions)
+}
+
+
+private fun bitmapDescriptorFromVector(context: Context, vectorResId: Int): BitmapDescriptor? {
+    return ContextCompat.getDrawable(context, vectorResId)?.run {
+        setBounds(0, 0, intrinsicWidth, intrinsicHeight)
+        val bitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ARGB_8888)
+        draw(Canvas(bitmap))
+        BitmapDescriptorFactory.fromBitmap(bitmap)
+    }
+}
 
 
  fun startLocationUpdates(activity: Activity, locationCallback: LocationCallback, locationRequest: LocationRequest,fusedLocationClient: FusedLocationProviderClient) {
