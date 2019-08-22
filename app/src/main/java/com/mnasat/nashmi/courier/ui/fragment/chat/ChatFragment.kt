@@ -185,7 +185,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
             mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-
         }
 
         return rootView
@@ -283,8 +282,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         mainActivityViewModel?.mLDDriverStateResponse?.observe(this, Observer {
             if (it == null || it.response == null) return@Observer
             if (it.response != null) {
-                if (it.response.order.deliveryFee != null)
-                    tvCost.text = it.response.order.deliveryFee.toString()
+                if (it.response.order != null) {
+                    if (it.response.order.deliveryFee != null)
+                        tvCost.text = it.response.order.deliveryFee.toString()
+                    user?.stepNumber = it.response.order.orderStatus -2
+                }
+
                 user = it.response
                 userData = it.response.user
 

@@ -102,7 +102,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .build()
 
             val importance = NotificationManager.IMPORTANCE_HIGH
-            val notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL_ID, getString(R.string.app_name), importance)
+            val notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL_ID, getString(R.string.app_name2), importance)
             notificationChannel.enableLights(true)
             notificationChannel.lightColor = Color.RED
             notificationChannel.enableVibration(true)
@@ -115,6 +115,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         r.play()
+
+
+
         notificationManager.notify(mNotificationId, notificationBuilder.build())
     }
 
