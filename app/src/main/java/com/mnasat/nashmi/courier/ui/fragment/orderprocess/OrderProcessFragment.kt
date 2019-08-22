@@ -624,7 +624,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
                     FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
-                        Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
+//                        Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
+                        startActivity(Intent(activity, CloseOrderActivity::class.java)
+                                .putExtra(ORDER_ID, orderId))
 
                     else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
                 }
