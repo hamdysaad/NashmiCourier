@@ -504,6 +504,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             Log.d(TAG, "Back is pressed")
         })
 
+        if (getAppLanguage() == ENGLISH_US) {
+            btn_cancel_order_order_process.setImageResource(R.drawable.ic_cancel_en)
+        }
+        else {
+            btn_cancel_order_order_process.setImageResource(R.drawable.ic_cancel_ar)
+        }
+
+
         btnChangeStatus.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
                 step++
