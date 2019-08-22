@@ -207,8 +207,13 @@ class CloseOrderActivity : BaseActivity(),
             else
                 calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
 
-            if (user!!.order != null)
+            if (user!!.order != null) {
                 tvDeliveryFees.text = user!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+
+                if (user!!.order.orderStatus == 2 || user!!.order.orderStatus == 3 || user!!.order.orderStatus == 4 || user!!.order.orderStatus == 5){
+                    ibCall.visibility = View.VISIBLE
+                }
+            }
 
 
 

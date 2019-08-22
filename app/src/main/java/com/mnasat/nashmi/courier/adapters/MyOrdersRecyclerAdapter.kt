@@ -43,11 +43,11 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
         holder.tvPrice.text = myOrderList[position].finalTotal.toString().plus(" ").plus(mContext.getString(R.string.sar))
         holder.tvPickUp.text = myOrderList[position].pickupDetails
         holder.tvDistination.text = myOrderList[position].dropOffDetails
-        holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus,mContext)
-        if (myOrderList[position].orderStatus == ORDER_DELIVERED)
-            holder.ivStatusIcon.setImageDrawable(ContextCompat.getDrawable(mContext, R.drawable.ic_recived))
-        else
+        holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus, mContext)
+        if (myOrderList[position].orderStatus == ORDER_CANCELLED || myOrderList[position].orderStatus == ORDER_CANCELLED_BY_SYSTEM)
             holder.ivStatusIcon.setImageDrawable(ContextCompat.getDrawable(mContext, R.drawable.ic_cancel))
+        else
+            holder.ivStatusIcon.setImageDrawable(ContextCompat.getDrawable(mContext, R.drawable.ic_recived))
 
         if (myOrderList[position].createdAt != null) {
             holder.tvDateDay.text = convertDateToDay(myOrderList[position].createdAt)
@@ -80,7 +80,7 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
     }
 
 
-    private fun setOrderStatusText(orderStatus: String,mContext: Context):String {
+    private fun setOrderStatusText(orderStatus: String, mContext: Context): String {
         when (orderStatus) {
             ORDER_SUBMITTED ->
                 return mContext.getString(R.string.order_submit)

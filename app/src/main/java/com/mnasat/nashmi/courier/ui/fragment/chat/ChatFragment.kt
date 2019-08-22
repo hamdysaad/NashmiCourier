@@ -181,15 +181,10 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         //  disableBackButton(rootView, true, activity!!)
         connectivityReceiver = SocketConnectivityReceiver()
 
+
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
             mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-            if (NetworkingUtils.isNetworkConnected) {
-                mainActivityViewModel?.getDriverStates()
-                FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
-                MainActivity.isNotificationChat = false
-            } else
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
         }
 
@@ -206,6 +201,17 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         if (userData != null) {
             setUserData()
         }
+
+        if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
+            if (NetworkingUtils.isNetworkConnected) {
+                mainActivityViewModel?.getDriverStates()
+                FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
+                MainActivity.isNotificationChat = false
+            } else
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
+        }
+
 
         msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
         btn_call_driver_chat_screen.setOnClickListener(this)
@@ -272,9 +278,10 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
 
         mainActivityViewModel?.mLDDriverStateResponse?.observe(this, Observer {
-            if (it == null) return@Observer
+            if (it == null || it.response == null) return@Observer
             if (it.response != null) {
-                tvCost.text = it.response.deliveryFee.toString()
+                if (it.response.deliveryFee != null)
+                    tvCost.text = it.response.deliveryFee.toString()
                 user = it.response
                 userData = it.response.user
 
@@ -330,7 +337,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 try {
                     startActivity(Intent(context, CloseOrderActivity::class.java)
                             .putExtra(ARG_COURIER, user))
-                }catch (e: Exception){
+                } catch (e: Exception) {
                     e.printStackTrace()
                 }
 
@@ -338,7 +345,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             btnLocation -> {
                 if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
                     mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
-                }else {
+                } else {
                     mListener?.onChatFragmentInteract(BACK)
                 }
             }
@@ -368,24 +375,31 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         super.onActivityResult(requestCode, resultCode, intent)
 
         if (requestCode == RC_OPEN_GALLERY) {
-            var bitmap: Bitmap? = null
-            bitmap = getImageFromGallery(this.activity!!, intent)
-            if (bitmap == null) {
-                Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
-                return
-            }
 
-            if (NetworkingUtils.isNetworkConnected) {
-                val req = MessageRequest()
-                if (user?.order != null)
-                    req.orderId = user!!.order.id
-                else
-                    req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                req.imageBase64 = encodeBitmapToBase64(bitmap)!!
-                req.type = MessageResponse.IMAGE
-                model.sendMessage(req)
+            val mimeType = getMimeType(activity!!.baseContext, intent)
+            if (mimeType!!.contains("image")) {
+
+                var bitmap: Bitmap? = null
+                bitmap = getImageFromGallery(this.activity!!, intent)
+                if (bitmap == null) {
+                    Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
+                    return
+                }
+
+                if (NetworkingUtils.isNetworkConnected) {
+                    val req = MessageRequest()
+                    if (user?.order != null)
+                        req.orderId = user!!.order.id
+                    else
+                        req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                    req.imageBase64 = encodeBitmapToBase64(bitmap)!!
+                    req.type = MessageResponse.IMAGE
+                    model.sendMessage(req)
+                } else {
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                }
             } else {
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, "Invalid format", Toast.LENGTH_SHORT).show()
             }
         } else {
             EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
@@ -430,8 +444,15 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         super.onDestroyView()
 
         if (activity != null) {
-            activity!!.unregisterReceiver(connectivityReceiver)
-            hideKeyboardFromFragment(activity!!, rootView)
+            try {
+                activity!!.unregisterReceiver(connectivityReceiver)
+                hideKeyboardFromFragment(activity!!, rootView)
+            }catch (e: IllegalArgumentException){
+                e.printStackTrace()
+            }catch (e :KotlinNullPointerException){
+                e.printStackTrace()
+            }
+
         }
     }
 

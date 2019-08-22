@@ -561,12 +561,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     }
 
                 })
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
             }
         }
 
         ib_chat_driver_order_process.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
-                if (SocketService.instance == null || SocketService.instance?.connection?.isConnected == false) {
+                if (SocketService.instance == null || ( SocketService.instance?.connection != null && SocketService.instance?.connection?.isConnected == false)) {
                     val customServiceIntent = Intent(activity, SocketService::class.java)
                     val b = Bundle()
                     b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT, "").toDouble())
@@ -585,15 +587,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
         ibIssueInvoice.setOnClickListener {
-            when {
-                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (step == 2 || step == 3)
-                ->
-                    (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
+            if (NetworkingUtils.isNetworkConnected) {
+                when {
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (step == 2 || step == 3)
+                    ->
+                        (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
-                FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
-                    Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
+                        Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
 
-                else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+                    else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+                }
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -759,10 +765,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
     private fun setUiData() {
-        if (response.order != null && response.user != null) {
+        if (response.order != null) {
             updateOrderStatusModel.orderId = response.order.id
-            clientName = response.user.fullName
-            clientPhoneNumber = response.user.phoneNumber
 
             if (response.order.pickupLocationDetails != null)
                 locationName = response.order.pickupLocationDetails
@@ -771,9 +775,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             if (response.order.deliveryFee != null)
                 deliveryFee = response.order.deliveryFee.toString()
 
-            Log.d(TAG, clientPhoneNumber)
             pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
             dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+
+        }
+
+        if( response.user != null){
+            clientName = response.user.fullName
+            clientPhoneNumber = response.user.phoneNumber
+            Log.d(TAG, clientPhoneNumber)
 
             if (response.user != null && response.user.profilePictureUrl != null && response.user.profilePictureUrl.isNotEmpty()) {
 
@@ -786,9 +796,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         .apply(options)
                         .into(iv_search_driver_loading)
             }
-
-            setUi()
         }
+
+        setUi()
     }
 
     override fun onResume() {
