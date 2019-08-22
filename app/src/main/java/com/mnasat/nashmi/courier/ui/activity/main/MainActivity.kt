@@ -444,7 +444,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onClick(v: View?) {
         when (v) {
             fbOrderReceived -> {
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, null, navOptions)
+                if (NetworkingUtils.isNetworkConnected) {
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, null, navOptions)
+                }else{
+                    Toast.makeText(this,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+                }
             }
             ib_menu_main_fragment -> {
                 if (drawerLayout.isDrawerOpen(GravityCompat.START))

@@ -51,6 +51,7 @@ import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -66,6 +67,7 @@ import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
+import com.mnasat.nashmi.courier.ui.dialogs.order_details.OrderDetailsDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
@@ -113,9 +115,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
             if (step == 2) {
                 Handler().postDelayed({
-                    map.clear()
-                    detectLocation()
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                    try {
+                        map.clear()
+                        detectLocation()
+                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                    }catch (e: RuntimeException){
+
+                    }catch (e: KotlinNullPointerException){
+
+                    }
+
                 }, 1000)
             }
 
@@ -252,6 +261,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     var chatNotifcation: Response? = null
     var locationName = ""
+    var orderItems: ArrayList<Item> = ArrayList()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -309,6 +319,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 return@Observer;
             }
             if (it.response != null) {
+                orderItems.clear()
+                if (it.response.order != null && it.response.order.items != null)
+                orderItems.addAll(it.response.order.items)
+
                 response = it.response
                 userData = it.response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
@@ -328,6 +342,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 deliveryFee = "0.0"
                 orderPrice = it.response.order.price.toString()
                 deliveryFee = it.response.order.deliveryFee.toString()
+
+
+                tv_order_cost_driver_process.text = (orderPrice.toDouble() + deliveryFee.toDouble()).toString()
+                        .plus(" ")
+                        .plus(getString(R.string.sar))
+
                 if (status <= 2) {
                     finishOrder()
                     mListener?.onOrderProcessFragmentInteract()
@@ -563,8 +583,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     }
 
                 })
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -600,8 +620,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
                     else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
                 }
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -609,10 +629,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         btnOrderDetails.setOnClickListener {
             if (isAdded)
                 if (NetworkingUtils.isNetworkConnected) {
-                    startActivity(Intent(activity, CloseOrderActivity::class.java)
-                            .putExtra(ORDER_ID, orderId))
-                }else{
-                    Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+
+
+                    val orderDetailsDialog = OrderDetailsDialog()
+                    orderDetailsDialog.showDialog(activity!!, orderItems, object : OrderDetailsDialog.OrderDetailsListener {
+                        override fun onOrderDetailsInteraction(reasonId: Int) {
+
+                        }
+                    })
+                } else {
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
         }
 
@@ -655,9 +681,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
         tv_order_number_order_process.text = orderNumber
         tv_driver_name_process_order.text = clientName
-        tv_order_cost_driver_process.text = (orderPrice.toDouble() + deliveryFee.toDouble()).toString()
-                .plus(" ")
-                .plus(getString(R.string.sar))
+
     }
 
     override fun onAttach(activity: Context) {
@@ -784,9 +808,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
             dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
 
+
         }
 
-        if( response.user != null){
+        if (response.user != null) {
             clientName = response.user.fullName
             clientPhoneNumber = response.user.phoneNumber
             Log.d(TAG, clientPhoneNumber)
@@ -820,8 +845,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             cancelOrderContainer.visibility = View.GONE
 
 
-        if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
-            tv_order_cost_driver_process.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + orderPrice.toDouble()) + " " + getString(R.string.sar)
+        /*if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
+            tv_order_cost_driver_process.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + orderPrice.toDouble()) + " " + getString(R.string.sar)*/
 
 
     }

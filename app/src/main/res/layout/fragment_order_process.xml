@@ -54,6 +54,8 @@
             android:id="@+id/constraintLayout10"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:paddingBottom="5dp"
+            android:background="@drawable/order_process_header_bg"
             app:layout_constraintBottom_toTopOf="@+id/frame_driver_info_order_process"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -87,9 +89,9 @@
                     android:id="@+id/card_search_driver"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:elevation="1dp"
                     android:background="@drawable/view_rounded_corner"
-                    android:elevation="10dp">
-
+                    >
 
                     <TextView
                         android:id="@+id/tv_on_way_to_client"
@@ -135,7 +137,7 @@
                     <View
                         android:id="@+id/view_order_process_seperator"
                         android:layout_width="match_parent"
-                        android:layout_height="1.5dp"
+                        android:layout_height="0.5dp"
                         android:layout_marginTop="5dp"
                         android:background="@color/grey_100"
                         app:layout_constraintTop_toBottomOf="@id/step_view_order_process" />
@@ -154,7 +156,7 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="8dp"
             android:layout_marginEnd="20dp"
-            android:background="@color/whitesmoke"
+            android:background="@color/white"
             android:visibility="visible"
             app:layout_constraintBottom_toTopOf="@+id/constraintLayout5"
             app:layout_constraintEnd_toEndOf="parent"
