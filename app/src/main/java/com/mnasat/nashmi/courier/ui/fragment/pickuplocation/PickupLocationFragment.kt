@@ -255,6 +255,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         mainActivityViewModel.isDriverHasOrderLiveData.observe(this, Observer {
             if (it != null) {
                 btnAccept.isEnabled = true
+                progress_bar_pickup_location.visibility = View.GONE
                 if (it.response != null) {
                     isOrderAccepted = true
                     isOrderFromSocket = false
@@ -546,9 +547,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
             btnAccept -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    mainActivityViewModel.isDriverHasOrder()
                     btnAccept.isEnabled = false
-
+                    progress_bar_pickup_location.visibility = View.VISIBLE
+                    mainActivityViewModel.isDriverHasOrder()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }

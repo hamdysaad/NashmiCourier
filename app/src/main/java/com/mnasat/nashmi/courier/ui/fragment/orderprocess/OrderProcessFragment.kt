@@ -570,7 +570,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         ib_chat_driver_order_process.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
-                if (SocketService.instance == null || ( SocketService.instance?.connection != null && SocketService.instance?.connection?.isConnected == false)) {
+                if (SocketService.instance == null /*|| ( SocketService.instance?.connection != null && SocketService.instance?.connection?.isConnected == false)*/) {
                     val customServiceIntent = Intent(activity, SocketService::class.java)
                     val b = Bundle()
                     b.putDouble(USER_CURRENT_LAT, FastSave.getInstance().getString(USER_CACHED_LAT, "").toDouble())
@@ -608,8 +608,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         btnOrderDetails.setOnClickListener {
             if (isAdded)
-                startActivity(Intent(activity, CloseOrderActivity::class.java)
-                        .putExtra(ORDER_ID, orderId))
+                if (NetworkingUtils.isNetworkConnected) {
+                    startActivity(Intent(activity, CloseOrderActivity::class.java)
+                            .putExtra(ORDER_ID, orderId))
+                }else{
+                    Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+                }
         }
 
         step_view_order_process.go(step, true)

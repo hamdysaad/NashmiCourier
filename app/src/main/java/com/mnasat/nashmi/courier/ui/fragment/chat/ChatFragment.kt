@@ -296,10 +296,14 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-                mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
-            } else {
-                mListener?.onChatFragmentInteract(BACK)
+            if (NetworkingUtils.isNetworkConnected) {
+                if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
+                    mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
+                } else {
+                    mListener?.onChatFragmentInteract(BACK)
+                }
+            }else{
+                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
             }
         })
 
@@ -309,14 +313,24 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     override fun onClick(v: View?) {
         when (v) {
             btn_call_driver_chat_screen -> {
-                if (userData != null)
-                    makeCall(this.activity!!, userData!!.phoneNumber)
+                if (NetworkingUtils.isNetworkConnected) {
+                    if (userData != null)
+                        makeCall(this.activity!!, userData!!.phoneNumber)
+                }else{
+                    Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+
+                }
             }
             btnChatActions -> {
                 if (activity != null) {
-                    val openChatActions = ChatActionsDialog()
-                    if (user != null)
-                        openChatActions.showDialog(activity!!, this, user!!.isDisableCancelOrder, user!!.stepNumber)
+                    if (NetworkingUtils.isNetworkConnected) {
+                        val openChatActions = ChatActionsDialog()
+                        if (user != null)
+                            openChatActions.showDialog(activity!!, this, user!!.isDisableCancelOrder, user!!.stepNumber)
+                    }else{
+                        Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+
+                    }
                 }
             }
             btn_send_message -> {
@@ -337,19 +351,27 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 }
             }
             iv_bill_headr_chat -> {
-                try {
-                    startActivity(Intent(context, CloseOrderActivity::class.java)
-                            .putExtra(ARG_COURIER, user))
-                } catch (e: Exception) {
-                    e.printStackTrace()
+                if (NetworkingUtils.isNetworkConnected) {
+                    try {
+                        startActivity(Intent(context, CloseOrderActivity::class.java)
+                                .putExtra(ARG_COURIER, user))
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }else {
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
 
             }
             btnLocation -> {
-                if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-                    mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
-                } else {
-                    mListener?.onChatFragmentInteract(BACK)
+                if (NetworkingUtils.isNetworkConnected) {
+                    if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
+                        mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
+                    } else {
+                        mListener?.onChatFragmentInteract(BACK)
+                    }
+                }else {
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
         }
