@@ -59,14 +59,16 @@ class BalanceViewModel : ViewModel(){
                     if (orderPerYearResponse != null) {
                         orderPerWeekResponseLiveData.postValue(orderPerYearResponse)
                         statusCode.postValue(200)
+                        var profit = 0.0
                         for (i in 0 until orderPerYearResponse.response.size){
-                            var profit = 0.0
+
                             profit += orderPerYearResponse.response[i].profits
-                            if (i == orderPerYearResponse.response.size-1) {
+                           /* if (i == orderPerYearResponse.response.size-1) {
                                 profit += orderPerYearResponse.response[i].profits
-                                totalProfit.postValue(profit.toString())
-                            }
+
+                            }*/
                         }
+                        totalProfit.postValue(profit.toString())
 
                     }
                 }

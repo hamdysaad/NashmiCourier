@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderNumberAdapter
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.orders_id.Response
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.custom_toolbar.ib_menu_main_fragment
 import kotlinx.android.synthetic.main.custom_toolbar.ibNotification
@@ -29,7 +30,7 @@ import rx.android.schedulers.AndroidSchedulers
 const val COMPLAIN = 1
 const val SUGGEST = 2
 
-class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, OrderNumberAdapter.OrderNumberItemClickListener {
+class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener, OrderNumberAdapter.OrderNumberItemClickListener {
 
     override fun onOrderNumberItemClick(position: Int, orderDetails: Response) {
         this.orderId = orderDetails.id
@@ -54,6 +55,16 @@ class SuggestAndComplainActivity : AppCompatActivity(), View.OnClickListener, Or
         ibNotification.visibility = View.GONE
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_back))
         tvCustomToolbarText.text = getString(R.string.complains_suggestions)
+
+
+        when (getAppLanguage()) {
+            "en-US" -> {
+                ib_menu_main_fragment.rotationY = -180f
+            }
+            "ar-SA" -> {
+                ib_menu_main_fragment.rotationY = 180f
+            }
+        }
 
         initOrdersList()
 

@@ -220,10 +220,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (NetworkingUtils.isNetworkConnected) {
 //            finishOrder()
             this.orderId = orderId
-            val rateDialog = RateDialog()
+            rateDialog = RateDialog()
             counter++
             if (counter < 2)
-                rateDialog.showDialog(this, object : RateDialog.RateDialogListener {
+                rateDialog?.showDialog(this, object : RateDialog.RateDialogListener {
                     override fun onSendRate(rateInfo: RateInfo) {
                         callRateUser(rateInfo)
                     }
@@ -305,7 +305,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var isLaunchServiceLiveData = MutableLiveData<Boolean>()
     private var isLaunchService = false
     var ivProfilePicture: ImageView? = null
-
+    var rateDialog : RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -406,7 +406,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             Log.d(TAG, "Received Order")
 
             isOrderFinished = false
-
+            rateDialog?.dismissRateDialog()
             val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
             navHost?.let { navFragment ->
                 if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {

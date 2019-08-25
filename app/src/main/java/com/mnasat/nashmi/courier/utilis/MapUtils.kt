@@ -136,7 +136,7 @@ fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Acti
 
 
 fun placeMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity,icon : Int) {
-    map.clear()
+//    map.clear()
     val markerOptions = MarkerOptions().position(location)
     val titleStr = getAddress(location, activity)  // add these two lines
     markerOptions.title(titleStr)
