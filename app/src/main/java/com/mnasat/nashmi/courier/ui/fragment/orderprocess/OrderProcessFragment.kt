@@ -122,7 +122,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
 //                        placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                         placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
-                        placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
+//                        placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                     }catch (e: RuntimeException){
 
                     }catch (e: KotlinNullPointerException){
@@ -140,7 +140,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
 //                    placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                     placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
-                    placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
+//                    placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                 }, 1000)
             }
         }
@@ -777,7 +777,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     if (NetworkingUtils.isNetworkConnected) {
                         if (isAdded)
                             try {
-                                placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
+//                                placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                                 getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
 
                                 placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
@@ -791,7 +791,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 Handler().postDelayed({
                     if (NetworkingUtils.isNetworkConnected && pickupItemLocation != null)
                         if (isAdded) {
-                            placeMarkerOnMap(currentLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
+//                            placeMarkerOnMap(currentLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                             getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
 
                             placeMarkerVectorOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
