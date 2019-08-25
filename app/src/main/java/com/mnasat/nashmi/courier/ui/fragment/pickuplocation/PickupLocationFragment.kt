@@ -248,7 +248,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                 if (map != null && activity != null)
-                    placeMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_map_pin_grey)
+                    placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_map_pin_grey)
             }
         })
 
@@ -490,18 +490,18 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
         //accept and reject ui condition
-      /*  if (clientData != null) {
+        /*  if (clientData != null) {
 
-            if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
-                Handler().postDelayed({
-                    if (NetworkingUtils.isNetworkConnected)
-                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
-                }, 0)
+              if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
+                  Handler().postDelayed({
+                      if (NetworkingUtils.isNetworkConnected)
+                          getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
+                  }, 0)
 
-            } else {
-                isMapInitialized = false
-            }
-        }*/
+              } else {
+                  isMapInitialized = false
+              }
+          }*/
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
@@ -522,7 +522,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         else {
             disableToggleSwitch()
             //for opening sservice
-            mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
+            if (lastLocation != null)
+                mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
+            else {
+                detectLocation(false)
+                Handler().postDelayed({
+                    mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
+                }, 300)
+            }
             toggleBtnStatus = false
         }
         Handler().postDelayed({

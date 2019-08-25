@@ -17,8 +17,7 @@ import android.provider.MediaStore
 import androidx.exifinterface.media.ExifInterface
 import java.net.URL
 import android.provider.MediaStore.Images
-
-
+import java.lang.RuntimeException
 
 
 fun setImage(imgPath: String, imageView: ImageView, context: Context) {
@@ -69,6 +68,7 @@ fun File.isImageFile(): Boolean {
     val bitmap = BitmapFactory.decodeFile(this.path, options)
     return (options.outWidth != -1 && options.outHeight != -1)
 }
+
 fun encodeBitmapToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 30): String? {
     val byteArrayOS = ByteArrayOutputStream()
     bitmap.compress(compressFormat, quality, byteArrayOS)
@@ -86,7 +86,6 @@ fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bit
         return null
     }
 }
-
 
 
 /**
@@ -118,7 +117,11 @@ fun handleSamplingAndRotationBitmap(context: Context, selectedImage: Uri): Bitma
     imageStream = context.contentResolver.openInputStream(selectedImage)
     var img = BitmapFactory.decodeStream(imageStream, null, options)
 
-    img = rotateImageIfRequired(context, img!!, selectedImage)
+    try {
+        img = rotateImageIfRequired(context, img!!, selectedImage)
+    } catch (e: RuntimeException) {
+        e.printStackTrace()
+    }
     return img
 }
 
@@ -188,10 +191,10 @@ private fun rotateImageIfRequired(context: Context, img: Bitmap, selectedImage: 
         ei = androidx.exifinterface.media.ExifInterface(input!!)
     else
         try {
-            ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(context,selectedImage))
-        }catch (e: IllegalArgumentException){
+            ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(context, selectedImage))
+        } catch (e: IllegalArgumentException) {
 
-            ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(selectedImage,context)!!)
+            ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(selectedImage, context)!!)
         }
 
 
@@ -212,8 +215,6 @@ private fun rotateImage(img: Bitmap, degree: Int): Bitmap {
     img.recycle()
     return rotatedImg
 }
-
-
 
 
 fun getImageUri(inContext: Context, inImage: Bitmap): Uri {

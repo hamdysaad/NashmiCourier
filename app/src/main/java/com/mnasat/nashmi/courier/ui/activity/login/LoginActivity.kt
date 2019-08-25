@@ -213,9 +213,9 @@ class LoginActivity : BaseActivity() {
                 user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                 when {
                     etPhoneNumber.text.toString().length > 10 && etPhoneNumber.text.toString().startsWith("0") ->
-                        user.phoneNumber = "+"+countryCode + "" + etPhoneNumber.text.toString().substring(1)
+                        user.phoneNumber = "+" + countryCode + "" + etPhoneNumber.text.toString().substring(1)
 
-                    else -> user.phoneNumber ="+"+ countryCode + "" + etPhoneNumber.text.toString()
+                    else -> user.phoneNumber = "+" + countryCode + "" + etPhoneNumber.text.toString()
                 }
 
                 signInWithPhoneAuthCredential(credential, FirebaseAuth.getInstance())
@@ -242,7 +242,13 @@ class LoginActivity : BaseActivity() {
                 if (verificationId != null)
                     FastSave.getInstance().saveString(USER_VERIFICATION_ID, verificationId)
                 btnNext.isEnabled = true
-                dialog?.dismiss()
+                try {
+                    if (!this@LoginActivity.isFinishing && dialog != null && dialog!!.isShowing)
+                        dialog?.dismiss()
+                } catch (e: IllegalArgumentException) {
+                    e.printStackTrace()
+                }
+
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId
                 resendToken = token
