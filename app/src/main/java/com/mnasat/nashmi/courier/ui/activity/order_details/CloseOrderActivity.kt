@@ -120,7 +120,7 @@ class CloseOrderActivity : BaseActivity(),
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
 
         viewModel = ViewModelProviders.of(this).get(OrderDetailsViewModel::class.java)
-
+        setBackButtonDirection()
 //        setupFragmentPopListener()
 
         lastLocationLiveData.observe(this, Observer {
@@ -173,6 +173,18 @@ class CloseOrderActivity : BaseActivity(),
         locationProvider = locationManager?.getBestProvider(Criteria(), false)
         locationManager?.requestLocationUpdates(locationProvider, 1, 10f, this)
         lastLocation = locationManager!!.getLastKnownLocation(locationProvider)
+    }
+
+
+    private fun setBackButtonDirection(){
+        when (getAppLanguage()) {
+            "en-US" -> {
+                ivBack.rotationY = -180f
+            }
+            "ar-SA" -> {
+                ivBack.rotationY = 180f
+            }
+        }
     }
 
     private fun initListItems(items: ArrayList<Item>) {
@@ -265,6 +277,7 @@ class CloseOrderActivity : BaseActivity(),
 
     private fun detectLocation(animateCamera: Boolean) {
         if (lastLocation != null) {
+            map?.clear()
             val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
             if (animateCamera)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
