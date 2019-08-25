@@ -44,15 +44,16 @@ fun extractDate(date: String, char: String): String {
 
 @SuppressLint("SimpleDateFormat")
 fun convertDateToDayOfWeek(date: String): String {
-    val format1 = SimpleDateFormat("yyyy-MM-DD")
+    val format1 = SimpleDateFormat("yyyy-MM-dd",Locale.getDefault())
     val c = Calendar.getInstance()
     try {
+
         c.time = format1.parse(date)
     } catch (e: ParseException) {
         e.printStackTrace()
     }
 
-    c.add(Calendar.DATE, -1)
+  //  c.add(Calendar.DATE, -1)
     val format2 = SimpleDateFormat("EEEE")
     val day = format2.format(c.time)
     return day
