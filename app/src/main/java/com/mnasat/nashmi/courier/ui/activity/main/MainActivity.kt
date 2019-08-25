@@ -579,10 +579,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.clear()
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
-        menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
-        menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, driverBalance))
+        menuList.add(MenuModel(getString(R.string.live_support), R.drawable.ic_menu_3, ""))
+        menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
 
 
@@ -624,28 +624,32 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
 
-            2 ->
-                if (NetworkingUtils.isNetworkConnected) {
-                    Intercom.client().displayMessenger()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            3 -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    makeCall(this, callUs!!)
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-            4 -> {
+            2 ->{
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.blanceFragment, null)
                     isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
-            5 -> {
+
+            3 -> {
                 //setFragmentDestination(R.id.myWalletFragment, null)
+
+            }
+            4 -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    Intercom.client().displayMessenger()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+
+            }
+            5 -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    makeCall(this, callUs!!)
+                    remoteConfig.fetch(cacheExpiration!!)
+                    remoteConfig.activateFetched()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
             }
             6 -> {
                 if (NetworkingUtils.isNetworkConnected) {
