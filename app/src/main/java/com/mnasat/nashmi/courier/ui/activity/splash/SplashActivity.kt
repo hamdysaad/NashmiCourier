@@ -93,7 +93,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         try {
             val bundle = intent.extras
             val notificationType = bundle!!.getString("notificationType")
-            FastSave.getInstance().saveString(NOTIFICATION_TYPE,notificationType)
+            FastSave.getInstance().saveString(NOTIFICATION_TYPE, notificationType)
         } catch (e: Exception) {
         }
 
@@ -197,31 +197,41 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         if (pInfo != null) {
             currentVersion = pInfo.versionName
         }
-        mTask = ForceUpdateAsync(currentVersion, this).execute() as ForceUpdateAsync
+        mTask = ForceUpdateAsync(/*currentVersion,*/ this).execute() as ForceUpdateAsync
+        val lastAppVersion = mTask!!.get()
+        if (currentVersion < lastAppVersion) {
+            if (!this@SplashActivity.isFinishing) {
+                forceUpdateContainer?.visibility = View.VISIBLE
+            }
+        } else {
+            Handler().postDelayed({
+                checkValidation()
+            }, SPLASH_DISPLAY_LENGTH.toLong())
+        }
     }
 
-    inner class ForceUpdateAsync(private val currentVersion: String, private val context: Context) : AsyncTask<String, String, JSONObject>() {
-        private var latestVersion: String? = null
+    inner class ForceUpdateAsync(/*private val currentVersion: String,*/ private val context: Context) : AsyncTask<String, String, String>() {
+        private var latestVersion = ""
 
-        override fun doInBackground(vararg params: String): JSONObject {
+        override fun doInBackground(vararg params: String): String {
             try {
                 latestVersion = Jsoup.connect("https://play.google.com/store/apps/details?id=" + context.packageName + "&hl=en")
                         .timeout(30000)
                         .userAgent("Mozilla/5.0 (Windows; U; WindowsNT 5.1; en-US; rv1.8.1.6) Gecko/20070725 Firefox/2.0.0.6")
                         .referrer("http://www.google.com")
                         .get()
-                        .select("div[itemprop=softwareVersion]")
+                        .select("div.hAyfc:nth-child(4) > span:nth-child(2) > div:nth-child(1) > span:nth-child(1)")
                         .first()
                         .ownText()
             } catch (e: IOException) {
                 e.printStackTrace()
-            } catch (e : NullPointerException){
+            } catch (e: NullPointerException) {
                 e.printStackTrace()
             }
-            return JSONObject()
+            return latestVersion
         }
 
-        override fun onPostExecute(jsonObject: JSONObject) {
+        /*override fun onPostExecute(latestVersion: String) {
             if (latestVersion != null) {
                 if (!currentVersion.equals(latestVersion!!, ignoreCase = true)) {
                     if (context !is SplashActivity) {
@@ -235,8 +245,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             } else {
                 checkValidation()
             }
-            super.onPostExecute(jsonObject)
-        }
+            super.onPostExecute(latestVersion)
+        }*/
     }
 
     private fun checkValidation() {
@@ -245,10 +255,10 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
         if (userAccessToken.isNotEmpty())
             observeDriverActivationState()
-       /* else if (userAccessToken.isEmpty() && isFirstLogin.isEmpty()) {
-            startActivity(Intent(this, TutorialActivity::class.java))
-            finish()
-        }*/ else {
+        /* else if (userAccessToken.isEmpty() && isFirstLogin.isEmpty()) {
+             startActivity(Intent(this, TutorialActivity::class.java))
+             finish()
+         }*/ else {
             startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
             finish()
         }
