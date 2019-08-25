@@ -342,7 +342,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
         getDriverBalance()
         checkNotification()
-
+        registerBroadcastReceiver()
 
         orderProcessViewModel.rateStatusCode.observe(this, Observer {
             if (it == null)
@@ -387,17 +387,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         super.onResume()
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
-
-        registerBroadcastReceiver()
     }
 
     override fun onStop() {
         super.onStop()
-        try {
-            unregisterReceiver(connectivityReceiver)
-        } catch (e: IllegalArgumentException) {
-            e.printStackTrace()
-        }
+
     }
 
     private val mSocketOrderReceived = object : BroadcastReceiver() {
@@ -884,6 +878,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onDestroy() {
         super.onDestroy()
         stopService()
+        try {
+            unregisterReceiver(connectivityReceiver)
+        } catch (e: IllegalArgumentException) {
+            e.printStackTrace()
+        }
         job?.cancel()
     }
 }
