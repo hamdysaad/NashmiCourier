@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
+import android.net.ConnectivityManager
 import android.os.Bundle
 import android.os.Handler
 import androidx.annotation.IdRes
@@ -34,6 +35,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
+import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
@@ -304,6 +306,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var isLaunchService = false
     var ivProfilePicture: ImageView? = null
 
+    private lateinit var connectivityReceiver: ConnectivityReceiver
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -383,6 +387,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         super.onResume()
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
+
+        registerBroadcastReceiver()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        try {
+            unregisterReceiver(connectivityReceiver)
+        } catch (e: IllegalArgumentException) {
+            e.printStackTrace()
+        }
     }
 
     private val mSocketOrderReceived = object : BroadcastReceiver() {
@@ -446,8 +461,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             fbOrderReceived -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, null, navOptions)
-                }else{
-                    Toast.makeText(this,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
             ib_menu_main_fragment -> {
@@ -575,6 +590,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuRv.layoutManager = layoutManager
         menuRv.setHasFixedSize(true)
         menuRv.adapter = SideMenuAdapter(this, menuList, R.layout.menu_list_item, this@MainActivity)
+    }
+
+
+    private fun registerBroadcastReceiver() {
+        connectivityReceiver = ConnectivityReceiver()
+        val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
+        registerReceiver(connectivityReceiver, filter)
+        connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
+
+            if (isConnect!!) {
+                startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+        })
     }
 
     override fun menuItemClicked(position: Int) {

@@ -4,6 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layoutDirection="locale"
+    android:textDirection="locale"
     android:background="@color/colorIndivateTab"
     android:orientation="vertical">
 
@@ -24,7 +26,7 @@
             android:background="@color/transparent"
             android:contentDescription="@null"
             android:padding="15dp"
-            android:src="@drawable/ic_action_pill"
+            android:src="@drawable/combined_shape"
             app:layout_constraintBottom_toBottomOf="@id/iv_bill_headr_chat"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/iv_bill_headr_chat"
@@ -136,12 +138,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:layout_marginEnd="10dp"
-            tools:text="@string/azez_mohamed"
             android:textColor="@color/black"
-            app:layout_constraintEnd_toStartOf="@+id/iv_star_icon"
             app:layout_constraintStart_toEndOf="@+id/cardview_driver_image_chat_screen"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/azez_mohamed" />
 
         <TextView
             android:id="@+id/tvCost"

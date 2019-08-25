@@ -10,7 +10,6 @@ import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.os.Bundle
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
@@ -29,7 +28,7 @@ import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
-import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
+import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
@@ -44,7 +43,6 @@ import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_chat.iv_search_driver_loading
-import kotlinx.android.synthetic.main.fragment_order_process.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
@@ -154,7 +152,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     lateinit var rootView: View
     private val TAG = ChatFragment::class.java.simpleName
     private var mListener: OnChatFragmentInteract? = null
-    private lateinit var connectivityReceiver: SocketConnectivityReceiver
+    private lateinit var connectivityReceiver: ConnectivityReceiver
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     private lateinit var orderProcessViewModel: OrderProcessViewModel
     private var mainActivityViewModel: MainActivityViewModel? = null
@@ -179,7 +177,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
         //  disableBackButton(rootView, true, activity!!)
-        connectivityReceiver = SocketConnectivityReceiver()
+        connectivityReceiver = ConnectivityReceiver()
 
 
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {

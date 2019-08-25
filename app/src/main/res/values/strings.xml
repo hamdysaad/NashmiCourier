@@ -65,6 +65,7 @@
     <string name="house_building_apartment">House number / Building / Apartment</string>
     <string name="make_sure_there_is_connection">Make sure there is a connection</string>
     <string name="no_internet_connection">No Internet connection</string>
+    <string name="internet_connected">Internet connected</string>
 
     <!-- completeProfile Screen-->
     <string name="name_is_required">Name is required</string>

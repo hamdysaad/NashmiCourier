@@ -6,7 +6,6 @@ import android.util.Log
 import android.os.*
 import androidx.core.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import android.content.ComponentName
 import android.content.IntentFilter
@@ -20,7 +19,7 @@ import android.location.LocationListener;
 import android.location.LocationManager
 import android.net.ConnectivityManager
 import androidx.lifecycle.LifecycleService
-import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
+import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import java.util.*
 
 class SocketService : LifecycleService(), HubConnectionListener, LocationListener {
@@ -59,7 +58,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private var mTimer: Timer? = null
     var notify_interval: Long = 20000
     var isGPSEnable = false
-    private lateinit var connectivityReceiver: SocketConnectivityReceiver
+    private lateinit var connectivityReceiver: ConnectivityReceiver
 
 
     companion object {
@@ -289,7 +288,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onCreate() {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
-        connectivityReceiver = SocketConnectivityReceiver()
+        connectivityReceiver = ConnectivityReceiver()
         fn_getlocation()
     }
 
@@ -316,7 +315,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 Log.e(TAG, "connection is null")
             }
         }
-//        cancelTimer()
+        cancelTimer()
         locationManager?.removeUpdates(this)
         unregisterReceiver(connectivityReceiver)
 

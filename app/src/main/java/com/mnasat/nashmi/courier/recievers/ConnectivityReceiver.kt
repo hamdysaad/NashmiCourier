@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 
-class SocketConnectivityReceiver : BroadcastReceiver() {
+class ConnectivityReceiver : BroadcastReceiver() {
     val isConnect: MutableLiveData<Boolean> = MutableLiveData()
 
     override fun onReceive(context: Context, intent: Intent) {
