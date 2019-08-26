@@ -270,6 +270,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var chatNotifcation: Response? = null
     var locationName = ""
     var orderItems: ArrayList<Item> = ArrayList()
+    var messageCounter = 0
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -289,13 +290,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
 
-        rootView.shimmer_frame_driver_info.startShimmerAnimation()
-        rootView.postDelayed({
-            rootView.frame_driver_info_order_process.visibility = View.VISIBLE
-            rootView.frame_driver_info_order_process_place_holder.visibility = View.INVISIBLE
-            rootView.shimmer_frame_driver_info.stopShimmerAnimation()
 
-        }, 5000)
 
 
 
@@ -308,8 +303,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
         pickupLocationViewModel = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
-
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+
+        if (NetworkingUtils.isNetworkConnected){
+            model.listenReceiveMessage()
+        }else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
+
+
 
         if (NetworkingUtils.isNetworkConnected)
             mainActivityViewModel.getDriverStates()
@@ -462,6 +464,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         })
         model.step.observe(this, Observer {
 
+        })
+
+
+        model.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
+            if (it != null && it) {
+                tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
+                val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
+                tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()
+            }
         })
 
         /*  model.rateStatusCode.observe(this, Observer {
@@ -675,12 +686,21 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             if (clientPhoneNumber != null)
                 makeCall(this.activity!!, "" + clientPhoneNumber)
         }
+
+
+
     }
 
 
     override fun onStop() {
         super.onStop()
         isDirectionDrawn = false
+        resetChatBadgeMessages()
+    }
+
+    fun resetChatBadgeMessages(){
+        model.receiveMessageResponse.postValue(false)
+        tv_number_of_messages_chat_order_process.visibility = View.GONE
     }
 
     fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String) {
@@ -868,6 +888,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         if (step >= 2)
             cancelOrderContainer.visibility = View.GONE
+
 
 
         /*if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")

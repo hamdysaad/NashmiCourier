@@ -34,6 +34,7 @@ class OrderProcessViewModel : ViewModel() {
     val orderStatusResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedUpdatedResponse = MutableLiveData<JsonObject>()
+    val receiveMessageResponse = MutableLiveData<Boolean>()
 
     private var myJob: Job? = null
     var observerRateResponse = MutableLiveData<RateUserResponse>()
@@ -60,6 +61,13 @@ class OrderProcessViewModel : ViewModel() {
         })
     }
 
+
+
+    fun listenReceiveMessage() {
+        mSocketService?.subscribe(RECEIVE_MESSAGE, HubEventListener {
+            receiveMessageResponse.postValue(true)
+        })
+    }
 
     fun listenInvoiceIssued() {
         mSocketService?.subscribe(INVOICE_ISSUED, HubEventListener {

@@ -222,13 +222,7 @@ class OrderProcessFragmentRefactor : androidx.fragment.app.Fragment(), OnMapRead
             }
         })
 
-        rootView.shimmer_frame_driver_info.startShimmerAnimation()
-        rootView.postDelayed({
-            rootView.frame_driver_info_order_process.visibility = View.VISIBLE
-            rootView.frame_driver_info_order_process_place_holder.visibility = View.INVISIBLE
-            rootView.shimmer_frame_driver_info.stopShimmerAnimation()
 
-        }, 5000)
 
 
 

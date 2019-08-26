@@ -22,14 +22,14 @@ android {
         minSdkVersion 21
         targetSdkVersion 28
         versionCode 17
-        versionName "1.31"
+        versionName "1.41"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            debuggable false
+            debuggable true
         }
        /* demo {
             debuggable true
