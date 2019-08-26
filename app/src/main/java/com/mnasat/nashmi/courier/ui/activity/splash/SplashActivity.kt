@@ -199,15 +199,18 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         }
         mTask = ForceUpdateAsync(/*currentVersion,*/ this).execute() as ForceUpdateAsync
         val lastAppVersion = mTask!!.get()
-        if (currentVersion < lastAppVersion) {
-            if (!this@SplashActivity.isFinishing) {
-                forceUpdateContainer?.visibility = View.VISIBLE
+        Handler().postDelayed({
+            if (currentVersion.isNotEmpty() && lastAppVersion.isNotEmpty() && currentVersion.toFloat() < lastAppVersion.toFloat()) {
+                if (!this@SplashActivity.isFinishing) {
+                    forceUpdateContainer?.visibility = View.VISIBLE
+                }
+            } else {
+                Handler().postDelayed({
+                    checkValidation()
+                }, SPLASH_DISPLAY_LENGTH.toLong())
             }
-        } else {
-            Handler().postDelayed({
-                checkValidation()
-            }, SPLASH_DISPLAY_LENGTH.toLong())
-        }
+        }, 300)
+
     }
 
     inner class ForceUpdateAsync(/*private val currentVersion: String,*/ private val context: Context) : AsyncTask<String, String, String>() {

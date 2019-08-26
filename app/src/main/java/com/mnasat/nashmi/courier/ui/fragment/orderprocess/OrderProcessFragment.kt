@@ -123,9 +123,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 //                        placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                         placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
 //                        placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
-                    }catch (e: RuntimeException){
+                    } catch (e: RuntimeException) {
 
-                    }catch (e: KotlinNullPointerException){
+                    } catch (e: KotlinNullPointerException) {
 
                     }
 
@@ -329,7 +329,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             if (it.response != null) {
                 orderItems.clear()
                 if (it.response.order != null && it.response.order.items != null)
-                orderItems.addAll(it.response.order.items)
+                    orderItems.addAll(it.response.order.items)
 
                 response = it.response
                 userData = it.response
@@ -506,8 +506,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         if (getAppLanguage() == ENGLISH_US) {
             btn_cancel_order_order_process.setImageResource(R.drawable.ic_cancel_en)
-        }
-        else {
+        } else {
             btn_cancel_order_order_process.setImageResource(R.drawable.ic_cancel_ar)
         }
 
@@ -698,7 +697,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         tvLocationName.text = locationName
         val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
         tv_order_number_order_process.text = orderNumber
-        tv_driver_name_process_order.text = clientName
+        if (clientName != null)
+            tv_driver_name_process_order.text = clientName
 
     }
 
