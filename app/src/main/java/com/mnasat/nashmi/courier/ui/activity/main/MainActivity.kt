@@ -175,15 +175,22 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location) {
         this.lastLocation = lastLocation
 
-        if (SocketService.instance == null) {
-            launchService()
+        try {
+            if (SocketService.instance == null) {
+                launchService()
+            }
+        } catch (e: RuntimeException) {
+            e.printStackTrace()
+        } catch (e: KotlinNullPointerException) {
+            e.printStackTrace()
         }
+
         this.orderDetails = orderDetails
 
         Handler().postDelayed({
             Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
             mainActivityViewModel.mLDDriverStateResponse.postValue(null)
-        }, 2000)
+        }, 100)
     }
 
 
@@ -389,7 +396,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
-        if (isOrderFinished){
+        if (isOrderFinished) {
             setFloatingButtonVisibility(false)
         }
 //        checkFloatingButtonVisibility(null)
@@ -411,7 +418,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    private fun checkFloatingButtonVisibility(orderDetails : String?){
+    private fun checkFloatingButtonVisibility(orderDetails: String?) {
         val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
         navHost?.let { navFragment ->
             if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
