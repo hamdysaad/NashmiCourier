@@ -162,8 +162,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location) {
-        this.lastLocation = lastLocation
+    override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location?) {
+        if (lastLocation != null)
+            this.lastLocation = lastLocation
         if (isOnline) {
             Handler().postDelayed({ launchService() }, 2000)
         } else {
@@ -305,7 +306,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var isLaunchServiceLiveData = MutableLiveData<Boolean>()
     private var isLaunchService = false
     var ivProfilePicture: ImageView? = null
-    var rateDialog : RateDialog? = null
+    var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -618,7 +619,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
 
-            2 ->{
+            2 -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.blanceFragment, null)
                     isOrderRunning()

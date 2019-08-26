@@ -74,7 +74,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , View.OnClickListener, OnToggledListener {
 
     interface OnPickupLocationFragmentInteract {
-        fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location)
+        fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location?)
         fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location)
         fun onOrderAccepted(orderDetails: Response)
     }
@@ -525,9 +525,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (lastLocation != null)
                 mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
             else {
-                detectLocation(false)
+//                detectLocation(false)
                 Handler().postDelayed({
-                    mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
+                    mListener?.onPickupLocationFragmentInteract(false, null)
                 }, 300)
             }
             toggleBtnStatus = false
