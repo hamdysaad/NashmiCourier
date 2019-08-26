@@ -30,11 +30,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
+        <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/iv_driver_image_rate"
             android:layout_width="100dp"
             android:layout_height="100dp"
-            android:background="@color/selectiveyellow"
             android:contentDescription="@null"
             android:src="@drawable/ic_avatar" />
     </androidx.cardview.widget.CardView>

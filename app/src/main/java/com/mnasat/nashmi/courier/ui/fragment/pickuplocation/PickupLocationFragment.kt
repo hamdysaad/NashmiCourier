@@ -129,7 +129,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     var isOrderFromSocket = false
     var isOnline = false
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
-
+    var currentLatLng : LatLng? = null
     private lateinit var destination: LatLng
     private lateinit var source: LatLng
 
@@ -261,7 +261,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     isOrderFromSocket = false
                     acceptOrderModel.orderId = orderId
                     SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
-                    model.subscribeSocketError()
+                   // model.subscribeSocketError()
                     mListener?.onOrderAccepted(response)
                     resetMapData()
                 } else {
@@ -344,8 +344,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         observeOrderDetails.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 setUIData()
-                if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
+                if (map != null && pickupItemLocation != null && currentLatLng != null && activity != null) {
+                    getDirections(currentLatLng!!, pickupItemLocation!!, activity!!, map!!)
+                    placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
                 } else {
                     isMapInitialized = false
                 }
@@ -428,11 +429,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     private fun acceptOrRejectUi() {
         if (clientData != null) {
-           /* observeOrderDetails.observe(this, Observer {
+            /*observeOrderDetails.observe(viewLifecycleOwner, Observer {
                 if (it != null) {
                     setUIData()
-                    if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
-                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
+                    if (map != null && currentLatLng != null && dropOffItemLocation != null && activity != null) {
+                        getDirections(currentLatLng!!, dropOffItemLocation!!, activity!!, map!!)
                     } else {
                         isMapInitialized = false
                     }
@@ -863,13 +864,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     map?.clear()
                     lastLocation = location
                     lastLocationLiveData.postValue(location)
-                    val currentLatLng = LatLng(location.latitude, location.longitude)
+                    currentLatLng = LatLng(location.latitude, location.longitude)
                     if (animateCamera)
                         map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     else
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     if (map != null && activity != null)
-                        placeMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_map_pin)
+                        placeMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_map_pin)
 
 
                     launch(Dispatchers.Main) {
