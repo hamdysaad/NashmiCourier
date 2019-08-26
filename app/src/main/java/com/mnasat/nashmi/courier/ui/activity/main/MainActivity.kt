@@ -388,6 +388,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         super.onResume()
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
+
+        if (isOrderFinished){
+            setFloatingButtonVisibility(false)
+        }
+//        checkFloatingButtonVisibility(null)
     }
 
     override fun onStop() {
@@ -402,40 +407,29 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             isOrderFinished = false
             rateDialog?.dismissRateDialog()
-            val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
-            navHost?.let { navFragment ->
-                if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
-                    navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
-                        if (!isOrderFinished)
-                            setFloatingButtonVisibility(false)
-                        mListener?.onMainActivityInteract(orderDetails)
-                    }
-                } else {
-                    if (!isOrderFinished) {
-                        setFloatingButtonVisibility(true)
-                    } else {
-                        setFloatingButtonVisibility(false)
-                    }
-                }
-
-            }
+            checkFloatingButtonVisibility(orderDetails)
         }
     }
 
+    private fun checkFloatingButtonVisibility(orderDetails : String?){
+        val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
+        navHost?.let { navFragment ->
+            if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
+                navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
+                    if (!isOrderFinished)
+                        setFloatingButtonVisibility(false)
+                    mListener?.onMainActivityInteract(orderDetails!!)
+                }
+            } else {
+                if (!isOrderFinished) {
+                    setFloatingButtonVisibility(true)
+                } else {
+                    setFloatingButtonVisibility(false)
+                }
+            }
 
-    private fun finishOrder() {
-//        mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
-        setFloatingButtonVisibility(false)
-        isOrderFinished = true
-        FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
-        FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
-        FastSave.getInstance().deleteValue(ORDER_ID)
-        FastSave.getInstance().deleteValue(CLIENT_DATA)
-        FastSave.getInstance().deleteValue(DELIVERY_FEE)
-        FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
-        FastSave.getInstance().deleteValue(ORDER_NUMBER)
+        }
     }
-
 
     private fun callRateUser(rateInfo: RateInfo) {
         val rateUserModel = RateUserModel()

@@ -428,7 +428,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     private fun acceptOrRejectUi() {
         if (clientData != null) {
-            observeOrderDetails.observe(this, Observer {
+           /* observeOrderDetails.observe(this, Observer {
                 if (it != null) {
                     setUIData()
                     if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
@@ -437,7 +437,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         isMapInitialized = false
                     }
                 }
-            })
+            })*/
 
             try {
                 disableBackButton(rootView, true, activity!!)
@@ -477,6 +477,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     override fun onMarkerClick(p0: Marker?) = false
 
     override fun onMapReady(googleMap: GoogleMap) {
+        map?.clear()
         map = googleMap
         map?.uiSettings?.isCompassEnabled = false
         map?.setOnMarkerClickListener(this)
@@ -489,19 +490,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (mGeoApiContext == null) {
             mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
         }
-        //accept and reject ui condition
-        /*  if (clientData != null) {
 
-              if (map != null && pickupItemLocation != null && dropOffItemLocation != null && activity != null) {
-                  Handler().postDelayed({
-                      if (NetworkingUtils.isNetworkConnected)
-                          getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map!!)
-                  }, 0)
-
-              } else {
-                  isMapInitialized = false
-              }
-          }*/
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
@@ -871,6 +860,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
                 // Got last known location. In some rare situations this can be null.
                 if (location != null) {
+                    map?.clear()
                     lastLocation = location
                     lastLocationLiveData.postValue(location)
                     val currentLatLng = LatLng(location.latitude, location.longitude)

@@ -840,6 +840,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setFloatingButtonVisibility(false)
+        (activity as MainActivity).showOrHideNotificationButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
         if (!hasLocationPermissions(activity!!)) {
             ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
