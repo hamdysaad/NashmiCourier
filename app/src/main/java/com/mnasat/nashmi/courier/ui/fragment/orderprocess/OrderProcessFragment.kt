@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 
 import android.Manifest
-import android.animation.TimeInterpolator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -12,12 +11,10 @@ import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Color
 import android.location.Location
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
-import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -28,7 +25,6 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.R
-import kotlinx.android.synthetic.main.fragment_order_process.view.*
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import android.view.animation.LinearInterpolator
@@ -68,7 +64,6 @@ import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.order_details.OrderDetailsDialog
-import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
@@ -117,12 +112,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 Handler().postDelayed({
                     try {
                         map.clear()
-//                        detectLocation()
 
                         getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-//                        placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                         placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
-//                        placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
                     } catch (e: RuntimeException) {
 
                     } catch (e: KotlinNullPointerException) {
@@ -134,13 +126,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
             if (!isDirectionDrawn && step > 2) {
                 Handler().postDelayed({
-                    map.clear()
-//                    detectLocation()
-
-                    getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-//                    placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
-                    placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
-//                    placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
+                    if (isAdded && !isRemoving) {
+                        map.clear()
+                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                        placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                    }
                 }, 1000)
             }
         }
@@ -230,12 +220,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     lateinit var easyWayLocation: EasyWayLocation
     private var lati: Double? = null
     private var longi: Double? = null
-    var clientData: String? = null
     var orderId: String? = null
     var step = 1
+    private var orderStep = MutableLiveData<Int>()
     var status = 0
-    private var counter = 0
-    private lateinit var orderState: GetDriverOrderStatesResponse
     private var orderStatus = MutableLiveData<Int>()
     lateinit var pickupLocationViewModel: PickupLocationViewModel
     private var mListener: OnOrderProcessFragmentInteract? = null
@@ -252,25 +240,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var dropOffItemLocation: LatLng? = null
     var mapMarker: Marker? = null
     private var observeOrderDetails = MutableLiveData<Response>()
-    //    val issueInvoicePriceLiveData = MutableLiveData<String>()
     private var orderStatusResponse = GetDriverOrderStatesResponse()
     private var orderStatusDriverObj = Order()
     private var response = Response()
-    var directionPositionListClone: ArrayList<LatLng>? = null
-
     var clientName: String? = null
     var orderPrice: String = "0.0"
     var deliveryFee: String = "0.0"
-
     var userData: Response? = null
     var args: Bundle? = null
     lateinit var rootView: View
     lateinit var ivMask: FrameLayout
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
-    var chatNotifcation: Response? = null
     var locationName = ""
     var orderItems: ArrayList<Item> = ArrayList()
-    var messageCounter = 0
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -290,11 +272,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
 
-
-
-
-
-
         return rootView
     }
 
@@ -305,13 +282,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         pickupLocationViewModel = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
-        if (NetworkingUtils.isNetworkConnected){
+        if (NetworkingUtils.isNetworkConnected) {
             model.listenReceiveMessage()
-        }else
+        } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-
-
-
 
         if (NetworkingUtils.isNetworkConnected)
             mainActivityViewModel.getDriverStates()
@@ -375,7 +349,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     step_view_order_process.done(true)
 
                 orderStatus.postValue(step)
-
+                orderStep.postValue(step)
                 observeOrderDetails.postValue(response)
             }
         })
@@ -401,14 +375,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()
-                        /*  val rateDialog = RateDialog()
-                          counter++
-                          if (counter < 2)
-                              rateDialog.showDialog(activity!!, object : RateDialog.RateDialogListener {
-                                  override fun onSendRate(rateInfo: RateInfo) {
-                                      callRateUser(rateInfo)
-                                  }
-                              })*/
+
                     } else
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -475,22 +442,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
         })
 
-        /*  model.rateStatusCode.observe(this, Observer {
-              if (it == null)
-                  return@Observer
-              Toast.makeText(activity!!, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT).show()
-
-              when (it) {
-                  SUCCESS -> {
-                      finishOrder()
-                      mListener?.onOrderProcessFragmentInteract()
-                  }
-                  else -> {
-                      finishOrder()
-                      mListener?.onOrderProcessFragmentInteract()
-                  }
-              }
-          })*/
 
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
@@ -504,8 +455,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 setUiData()
             }
         })
-
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -687,8 +636,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 makeCall(this.activity!!, "" + clientPhoneNumber)
         }
 
-
-
     }
 
 
@@ -698,7 +645,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         resetChatBadgeMessages()
     }
 
-    fun resetChatBadgeMessages(){
+    fun resetChatBadgeMessages() {
         model.receiveMessageResponse.postValue(false)
         tv_number_of_messages_chat_order_process.visibility = View.GONE
     }
@@ -765,15 +712,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         map = googleMap
         setMapStyle(map, activity!!, TAG)
 
-        //add marker
-        val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-        val sourceMarker = MarkerOptions().position(latLng)
-        sourceMarker.title("driver")
-        sourceMarker.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1))
-        mapMarker = map.addMarker(sourceMarker)
-//        placeMarkerVectorOnMap(latLng,1,map,activity!!,R.drawable.ic_my_location)
-        map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
+        addMapMarker()
         Log.d(TAG, "Order Process update driver location")
         updateDriverLocation()
 
@@ -791,37 +731,57 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         ivMask.visibility = View.GONE
 
 
-        try {
-            if (step > 2) {
-                Handler().postDelayed({
-                    if (NetworkingUtils.isNetworkConnected) {
-                        if (isAdded)
-                            try {
-//                                placeMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
-                                getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+        orderStep.observe(this, Observer {
+            if (it != null){
+                try {
+                    if (step >= 2) {
+                        Handler().postDelayed({
+                            if (NetworkingUtils.isNetworkConnected) {
+                                if (isAdded)
+                                    try {
+                                        map.clear()
+                                        addMapMarker()
+                                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
 
-                                placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
-                            } catch (e: KotlinNullPointerException) {
-                                e.printStackTrace()
+                                        placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                                    } catch (e: KotlinNullPointerException) {
+                                        e.printStackTrace()
+                                    }
                             }
+                        }, 1000)
+                    } else {
+                        val currentLocation = LatLng(oldLocationLat!!, oldLocationLong!!)
+                        Handler().postDelayed({
+                            if (NetworkingUtils.isNetworkConnected && pickupItemLocation != null)
+                                if (isAdded) {
+                                    map.clear()
+                                    addMapMarker()
+                                    getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+
+                                    placeMarkerVectorOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
+                                }
+                        }, 1000)
                     }
-                }, 1000)
-            } else {
-                val currentLocation = LatLng(oldLocationLat!!, oldLocationLong!!)
-                Handler().postDelayed({
-                    if (NetworkingUtils.isNetworkConnected && pickupItemLocation != null)
-                        if (isAdded) {
-//                            placeMarkerOnMap(currentLocation!!, 1, map, activity!!, R.drawable.ic_map_pin_1)
-                            getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+                } catch (e: NullPointerException) {
+                    e.printStackTrace()
+                }
 
-                            placeMarkerVectorOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
-                        }
-                }, 1000)
             }
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        }
+        })
 
+
+
+    }
+
+
+    private fun addMapMarker() {
+        //add marker
+        val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
+        val sourceMarker = MarkerOptions().position(latLng)
+        sourceMarker.title("driver")
+        sourceMarker.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1))
+        mapMarker = map.addMarker(sourceMarker)
+        map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
     }
 
     private fun updateDriverLocation() {
@@ -888,12 +848,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         if (step >= 2)
             cancelOrderContainer.visibility = View.GONE
-
-
-
-        /*if (FastSave.getInstance().getString(DELIVERY_FEE, "") != "")
-            tv_order_cost_driver_process.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + orderPrice.toDouble()) + " " + getString(R.string.sar)*/
-
 
     }
 
