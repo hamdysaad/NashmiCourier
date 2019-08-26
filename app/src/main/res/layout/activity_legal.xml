@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ui.activity.legal.LegalActivity">
+    >
 
     <include
         android:id="@+id/appToolbar"
@@ -20,7 +20,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
-        android:drawableStart="@drawable/ic_setting_1"
+        android:drawableStart="@drawable/conditions"
         android:drawablePadding="10dp"
         android:paddingStart="10dp"
         android:paddingTop="10dp"
@@ -38,7 +38,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
-        android:drawableStart="@drawable/ic_setting_4"
+        android:drawableStart="@drawable/privicy"
         android:drawablePadding="10dp"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
@@ -55,7 +55,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
-        android:drawableStart="@drawable/ic_setting_4"
+        android:drawableStart="@drawable/loction_info"
         android:drawablePadding="10dp"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"

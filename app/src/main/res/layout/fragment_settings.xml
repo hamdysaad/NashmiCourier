@@ -31,7 +31,7 @@
             android:id="@+id/icon"
             android:layout_width="23dp"
             android:layout_height="23dp"
-            android:src="@drawable/ic_setting_1"
+            android:src="@drawable/legal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -174,7 +174,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
-        android:drawableStart="@drawable/ic_menu_3"
+        android:drawableStart="@drawable/complaints_and_suggestions"
         android:drawablePadding="10dp"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
