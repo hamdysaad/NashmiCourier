@@ -664,7 +664,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
                             )
-                            placeMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_map_pin)
+                            placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location)
                         }
 
                     } catch (e: NullPointerException) {
@@ -800,7 +800,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (requestCode == PLACE_PICKER_REQUEST) {
             if (resultCode == Activity.RESULT_OK) {
                 val place = PlacePicker.getPlace(data, activity)
-                placeMarkerOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_map_pin)
+                placeMarkerVectorOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
             progress_bar_pickup_location.visibility = View.INVISIBLE
@@ -870,7 +870,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     else
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     if (map != null && activity != null)
-                        placeMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_map_pin)
+                        placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location)
 
 
                     launch(Dispatchers.Main) {

@@ -112,7 +112,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 Handler().postDelayed({
                     try {
                         map.clear()
-
+                        placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
                         getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
                         placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
                     } catch (e: RuntimeException) {
@@ -128,6 +128,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 Handler().postDelayed({
                     if (isAdded && !isRemoving) {
                         map.clear()
+                        placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
                         getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
                         placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
                     }
@@ -200,8 +201,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                      ).zoom(15.5f).build()))
          }*/
 
-        mapMarker = map.addMarker(MarkerOptions().position(LatLng(newLocationLat!!, newLocationLong!!)).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1)))
+//        mapMarker = map.addMarker(MarkerOptions().position(LatLng(newLocationLat!!, newLocationLong!!)).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1)))
 
+        placeMarkerVectorOnMap(LatLng(newLocationLat!!, newLocationLong!!),1,map,activity!!,R.drawable.ic_my_location)
 //        drawPolyline(oldLocationLat!!, oldLocationLong!!, newLocationLat!!, newLocationLong!!)
 
         oldLocationLat = easyWayLocation.latitude
@@ -782,10 +784,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun addMapMarker() {
         //add marker
         val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-        val sourceMarker = MarkerOptions().position(latLng)
-        sourceMarker.title("driver")
-        sourceMarker.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1))
-        mapMarker = map.addMarker(sourceMarker)
+        placeMarkerVectorOnMap(latLng, 1, map, activity!!, R.drawable.ic_my_location)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
     }
 
@@ -891,7 +890,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         if (activity != null) {
             val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
 //            placeMarkerVectorOnMap(latLng, 1, map!!, activity!!, R.drawable.ic_my_location)
-            placeMarkerOnMap(latLng, 1, map!!, activity!!, R.drawable.ic_map_pin_1)
+            placeMarkerVectorOnMap(latLng, 1, map!!, activity!!, R.drawable.ic_my_location)
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
         }
     }

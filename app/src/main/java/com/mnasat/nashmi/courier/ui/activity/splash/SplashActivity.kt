@@ -25,6 +25,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import io.fabric.sdk.android.Fabric
 import com.google.firebase.perf.FirebasePerformance
+import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import org.json.JSONObject
 import org.jsoup.Jsoup
@@ -165,9 +166,10 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                 }
             })
         } else {
-            showErrorToast(this, getString(R.string.no_internet_connection))
+            /*showErrorToast(this, getString(R.string.no_internet_connection))
             ivSplashImage?.visibility = View.GONE
-            noInternetLayoutContainer?.visibility = View.VISIBLE
+            noInternetLayoutContainer?.visibility = View.VISIBLE*/
+            startActivity(Intent(this,NoInternetConnection::class.java))
         }
     }
 

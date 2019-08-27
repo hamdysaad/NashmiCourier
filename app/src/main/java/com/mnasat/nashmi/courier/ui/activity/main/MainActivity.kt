@@ -357,16 +357,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 return@Observer
             Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT).show()
 
-            /*when (it) {
-                SUCCESS -> {
-                    finishOrder()
-                    restartOrderCycle()
-                }
-                else -> {
-                    finishOrder()
-                    restartOrderCycle()
-                }
-            }*/
         })
 
         fbOrderReceived.setOnClickListener(this)
@@ -409,6 +399,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            counter = 0
             val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
             Log.d(TAG, "Received Order")
 
