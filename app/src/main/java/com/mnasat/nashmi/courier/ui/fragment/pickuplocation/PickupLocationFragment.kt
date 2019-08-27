@@ -259,8 +259,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (it.response != null) {
                     isOrderAccepted = true
                     isOrderFromSocket = false
-                    acceptOrderModel.orderId = orderId
-                    SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
+
                    // model.subscribeSocketError()
                     mListener?.onOrderAccepted(response)
                     resetMapData()
@@ -532,10 +531,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onClick(v: View?) {
         when (v) {
-            linear_layout_search_area -> {
-                progress_bar_pickup_location.visibility = View.VISIBLE
-                loadPlacePicker()
-            }
             btn_detect_location -> {
                 if (NetworkingUtils.isNetworkConnected)
                     detectLocation(true)
@@ -544,6 +539,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
             btnAccept -> {
                 if (NetworkingUtils.isNetworkConnected) {
+                    acceptOrderModel.orderId = orderId
+                    SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
                     btnAccept.isEnabled = false
                     progress_bar_pickup_location.visibility = View.VISIBLE
                     mainActivityViewModel.isDriverHasOrder()
@@ -652,8 +649,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private
-    val gpsReceiver = object : BroadcastReceiver() {
+    private val gpsReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action == "android.location.PROVIDERS_CHANGED") {
                 val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
@@ -760,6 +756,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
                 disableBackButton(rootView, false, activity!!)
                 observeOrderDetails.postValue(null)
+                map!!.clear()
                 detectLocation(true)
 
             } catch (e: NullPointerException) {
@@ -841,19 +838,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
     }
 
-    private fun loadPlacePicker() {
-        val builder = PlacePicker.IntentBuilder()
-        try {
-            val bundle: Bundle = ActivityOptionsCompat.makeCustomAnimation(activity!!.baseContext, R.anim.slide_up_info, R.anim.slide_down_info).toBundle()!!;
-            val intent: Intent = builder.build(activity)
-            startActivityForResult(intent, PLACE_PICKER_REQUEST, bundle)
-
-        } catch (e: GooglePlayServicesRepairableException) {
-            e.printStackTrace()
-        } catch (e: GooglePlayServicesNotAvailableException) {
-            e.printStackTrace()
-        }
-    }
 
     @SuppressLint("MissingPermission")
     private fun detectLocation(animateCamera: Boolean) {
@@ -919,13 +903,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         Log.d("PickupLocation fragment", "" + t.localizedMessage)
                     }
                 })
-    }
-
-    fun addIconToMap(latLng: LatLng, icon: Int) {
-        val markerOptions = MarkerOptions().position(latLng)
-        markerOptions.title("Destination")
-        markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
-        map?.addMarker(markerOptions)
     }
 
 

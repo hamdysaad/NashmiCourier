@@ -455,7 +455,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     override fun onResume() {
         super.onResume()
         keyboardAdjustResize(activity!!)
-//        initOnBackPressed()
         (activity as MainActivity).showOrHideToolbar(false)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }
@@ -463,7 +462,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     override fun onStop() {
         super.onStop()
         (activity as MainActivity).showOrHideToolbar(true)
-//        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
     }
 
     override fun onDestroyView() {
@@ -483,20 +481,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     }
 
 
-    private fun initOnBackPressed() {
-        view!!.isFocusableInTouchMode = true
-        view!!.requestFocus()
-        view!!.setOnKeyListener { v, keyCode, event ->
-            if (event.action == KeyEvent.ACTION_UP && keyCode == KeyEvent.KEYCODE_BACK) {
-                mListener?.onChatFragmentInteract(BACK)
-                true
-            } else false
-        }
-    }
-
-    interface SendImageToIssueInvoice {
-        fun imageBitmapData(image: Bitmap)
-    }
 
     fun reListenOnReceiveMessage() {
         //listen on internet connectivity

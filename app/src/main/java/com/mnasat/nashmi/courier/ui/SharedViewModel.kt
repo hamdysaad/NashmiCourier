@@ -27,12 +27,17 @@ import retrofit2.Response
 class SharedViewModel : ViewModel() {
     val TAG = SharedViewModel::class.java.simpleName
     val issueInvoicePriceLiveData = MutableLiveData<String>()
-
-
+    val receiveMessageResponse = MutableLiveData<Boolean>()
+    val mSocketService = SocketService.instance
 
     fun issueInvoicePrice(price : String){
         issueInvoicePriceLiveData.postValue(price)
     }
 
+    fun listenReceiveMessage() {
+        mSocketService?.subscribe(RECEIVE_MESSAGE, HubEventListener {
+            receiveMessageResponse.postValue(true)
+        })
+    }
 
 }

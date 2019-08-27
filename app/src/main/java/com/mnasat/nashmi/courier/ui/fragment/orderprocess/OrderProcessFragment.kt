@@ -32,6 +32,8 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
@@ -203,7 +205,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 //        mapMarker = map.addMarker(MarkerOptions().position(LatLng(newLocationLat!!, newLocationLong!!)).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1)))
 
-        placeMarkerVectorOnMap(LatLng(newLocationLat!!, newLocationLong!!),1,map,activity!!,R.drawable.ic_my_location)
+        placeMarkerVectorOnMap(LatLng(newLocationLat!!, newLocationLong!!), 1, map, activity!!, R.drawable.ic_my_location)
 //        drawPolyline(oldLocationLat!!, oldLocationLong!!, newLocationLat!!, newLocationLong!!)
 
         oldLocationLat = easyWayLocation.latitude
@@ -237,6 +239,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var clientPhoneNumber: String? = null
     var updateOrderStatusModel = UpdateOrderStatusModel()
     var tvOrderPrice: TextView? = null
+    var isMessagesObserved = false
 
     var pickupItemLocation: LatLng? = null
     var dropOffItemLocation: LatLng? = null
@@ -255,6 +258,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     var locationName = ""
     var orderItems: ArrayList<Item> = ArrayList()
+    private var numberOfMessages = 0
+    val orderProcessViewModel by viewModels<OrderProcessViewModel>()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -441,15 +447,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         })
 
 
-        model.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
-            if (it != null && it) {
-                tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
-                val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
-                tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()
-            }
-        })
-
-
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
                 finishOrder()
@@ -462,6 +459,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 setUiData()
             }
         })
+
+
+
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -613,8 +614,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         btnOrderDetails.setOnClickListener {
             if (isAdded)
                 if (NetworkingUtils.isNetworkConnected) {
-
-
                     val orderDetailsDialog = OrderDetailsDialog()
                     orderDetailsDialog.showDialog(activity!!, orderItems, object : OrderDetailsDialog.OrderDetailsListener {
                         override fun onOrderDetailsInteraction(reasonId: Int) {
@@ -643,18 +642,27 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 makeCall(this.activity!!, "" + clientPhoneNumber)
         }
 
+
+
+        orderProcessViewModel.receiveMessageResponse.observe(this, Observer {
+            tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
+            val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
+            tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()
+        })
+
     }
 
 
     override fun onStop() {
         super.onStop()
         isDirectionDrawn = false
-        resetChatBadgeMessages()
+
     }
 
     fun resetChatBadgeMessages() {
-        model.receiveMessageResponse.postValue(false)
+        numberOfMessages = 0
         tv_number_of_messages_chat_order_process.visibility = View.GONE
+        tv_number_of_messages_chat_order_process.text = "0"
     }
 
     fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String) {
@@ -683,21 +691,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         } catch (e: ClassCastException) {
             throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
         }
-    }
-
-    private fun callRateUser(rateInfo: RateInfo) {
-        val rateUserModel = RateUserModel()
-        rateUserModel.let {
-            it.value = rateInfo.rate
-            it.comment = rateInfo.notes
-            if (orderId.isNullOrEmpty())
-                it.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-            else
-                it.orderId = orderId
-        }.apply {
-            model.rateUser(rateUserModel)
-        }
-
     }
 
 
@@ -739,7 +732,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
         orderStep.observe(this, Observer {
-            if (it != null){
+            if (it != null) {
                 try {
                     if (step >= 2) {
                         Handler().postDelayed({
@@ -775,8 +768,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
             }
         })
-
-
 
     }
 
@@ -854,12 +845,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         if (step >= 2)
             cancelOrderContainer.visibility = View.GONE
 
+
+
     }
 
     override fun onPause() {
         // stop location updates (saves battery)
         easyWayLocation.endUpdates()
+        resetChatBadgeMessages()
         super.onPause()
+
     }
 
 
@@ -889,7 +884,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun detectLocation() {
         if (activity != null) {
             val latLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-//            placeMarkerVectorOnMap(latLng, 1, map!!, activity!!, R.drawable.ic_my_location)
             placeMarkerVectorOnMap(latLng, 1, map!!, activity!!, R.drawable.ic_my_location)
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
         }

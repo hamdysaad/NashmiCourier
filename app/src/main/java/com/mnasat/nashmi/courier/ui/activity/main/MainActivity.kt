@@ -247,6 +247,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         when (type) {
             BACK -> {
                 popUpFragment()
+                Navigation
+                        .findNavController(this, R.id.my_nav_host_fragment)
+                        .navigate(R.id.orderProcessFragment)
             }
             MAKE_COMPLAINT -> {
                 startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)

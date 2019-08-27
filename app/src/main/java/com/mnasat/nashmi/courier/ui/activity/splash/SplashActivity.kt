@@ -11,6 +11,7 @@ import android.os.AsyncTask
 import android.os.Bundle
 import android.os.Handler
 import android.view.View
+import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -26,13 +27,10 @@ import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import io.fabric.sdk.android.Fabric
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
-import org.json.JSONObject
 import org.jsoup.Jsoup
 import java.io.IOException
 import com.mnasat.nashmi.courier.utilis.IS_MOBILE_VERIFIED
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import com.mnasat.nashmi.courier.utilis.getDeepLink
 import com.mnasat.nashmi.courier.utilis.logEvent
 import com.mnasat.nashmi.courier.utilis.logView
 import com.mnasat.nashmi.courier.utilis.showErrorToast
@@ -40,6 +38,7 @@ import com.mnasat.nashmi.courier.utilis.restartApp
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 import kotlinx.android.synthetic.main.activity_splash.*
 import kotlinx.android.synthetic.main.force_update_view.*
+import java.util.concurrent.ExecutionException
 
 class SplashActivity : BaseActivity(), View.OnClickListener {
     companion object {
@@ -51,6 +50,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     private lateinit var currentVersion: String
     private lateinit var viewModel: SplashActivityViewModel
     private var mFirebaseAnalytics: FirebaseAnalytics? = null
+    private var lastAppVersion = ""
+    private var lastAppVersionLiveData = MutableLiveData<String>()
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,12 +67,29 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         logEvent(mFirebaseAnalytics!!, this, "Analytic events", Bundle())
         logView(mFirebaseAnalytics!!, this)
 
-        checkNotificationAction()
-
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
-        getCurrentVersion()
+        lastAppVersionLiveData.observe(this, Observer {
+            if (it != null){
+                    if (currentVersion.isNotEmpty() && lastAppVersion.isNotEmpty() && currentVersion.toFloat() < lastAppVersion.toFloat()) {
+                        if (!this@SplashActivity.isFinishing) {
+                            forceUpdateContainer?.visibility = View.VISIBLE
+                        }
+                    } else {
+                        Handler().postDelayed({
+                            checkValidation()
+                        }, SPLASH_DISPLAY_LENGTH.toLong())
+                    }
+            }
+        })
+
         btnUpdate?.setOnClickListener(this)
         btnRetry?.setOnClickListener(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        checkNotificationAction()
+        getCurrentVersion()
     }
 
     override fun onClick(v: View?) {
@@ -200,18 +218,15 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             currentVersion = pInfo.versionName
         }
         mTask = ForceUpdateAsync(/*currentVersion,*/ this).execute() as ForceUpdateAsync
-        val lastAppVersion = mTask!!.get()
-        Handler().postDelayed({
-            if (currentVersion.isNotEmpty() && lastAppVersion.isNotEmpty() && currentVersion.toFloat() < lastAppVersion.toFloat()) {
-                if (!this@SplashActivity.isFinishing) {
-                    forceUpdateContainer?.visibility = View.VISIBLE
-                }
-            } else {
-                Handler().postDelayed({
-                    checkValidation()
-                }, SPLASH_DISPLAY_LENGTH.toLong())
-            }
-        }, 300)
+        try {
+            lastAppVersion = mTask!!.get()
+            lastAppVersionLiveData.postValue(lastAppVersion)
+        }catch (e:InterruptedException){
+
+        }catch (e: ExecutionException){
+
+        }
+
 
     }
 
