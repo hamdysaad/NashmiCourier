@@ -19,12 +19,17 @@ class MainActivityRepo {
 
 
     suspend fun getDriverStates(responseListener: ResponseListener) {
-        val result = ApiManager().networkInterface.getDriverState().await()
-        when {
-            result.code() == 200 -> responseListener.onSuccess(result)
-            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-            else -> responseListener.onFailure(result)
+        try {
+            val result = ApiManager().networkInterface.getDriverState().await()
+            when {
+                result.code() == 200 -> responseListener.onSuccess(result)
+                result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                else -> responseListener.onFailure(result)
+            }
+        }catch (e: RuntimeException){
+            e.printStackTrace()
         }
+
     }
 
 
@@ -38,6 +43,8 @@ class MainActivityRepo {
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
+        }catch (e: Exception){
+
         }
     }
 }

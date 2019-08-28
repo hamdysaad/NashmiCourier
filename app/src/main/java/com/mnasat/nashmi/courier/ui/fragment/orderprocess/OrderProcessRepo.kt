@@ -11,6 +11,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import retrofit2.Response
+import java.lang.RuntimeException
 
 class OrderProcessRepo {
 
@@ -59,12 +60,17 @@ class OrderProcessRepo {
 
 
     suspend fun rateUser(rateUserModel: RateUserModel, responseListener: ResponseListener) {
-        val result = ApiManager().networkInterface.rateUser(rateUserModel).await()
-        when {
-            result.code() == 200 -> responseListener.onSuccess(result)
-            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-            else -> responseListener.onFailure(result)
+        try {
+            val result = ApiManager().networkInterface.rateUser(rateUserModel).await()
+            when {
+                result.code() == 200 -> responseListener.onSuccess(result)
+                result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                else -> responseListener.onFailure(result)
+            }
+        }catch (e: RuntimeException){
+            e.printStackTrace()
         }
+
     }
 
 

@@ -48,7 +48,6 @@ class ChatViewModel : ViewModel() {
         myJob = CoroutineScope(Dispatchers.IO).launch {
             val orderId = orderId
             val response = ApiManager().networkInterface.getChats(orderId).await()
-
             if (response.code() != SUCCESS) {
                 getChatErrorMessage.postValue(response.message().plus(response.code()))
                 return@launch

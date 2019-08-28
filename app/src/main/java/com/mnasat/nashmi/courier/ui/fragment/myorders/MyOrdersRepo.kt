@@ -4,6 +4,7 @@ import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainRepo
+import java.lang.RuntimeException
 
 
 class MyOrdersRepo {
@@ -21,12 +22,17 @@ class MyOrdersRepo {
 
 
     suspend fun getMyOrders(responseListener: ResponseListener) {
-        val result = ApiManager().networkInterface.getMyOrders().await()
-        when {
-            result.code() == 200 -> responseListener.onSuccess(result)
-            result.code() == 500 || result.code() == 400  -> responseListener.onFailure()
-            else -> responseListener.onFailure(result)
+        try {
+            val result = ApiManager().networkInterface.getMyOrders().await()
+            when {
+                result.code() == 200 -> responseListener.onSuccess(result)
+                result.code() == 500 || result.code() == 400  -> responseListener.onFailure()
+                else -> responseListener.onFailure(result)
+            }
+        }catch (e: RuntimeException){
+            e.printStackTrace()
         }
+
     }
 
 

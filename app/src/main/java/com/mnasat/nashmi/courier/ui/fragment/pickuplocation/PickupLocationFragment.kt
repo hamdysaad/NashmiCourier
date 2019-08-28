@@ -239,6 +239,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     toggleBtnStatus = false
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
+            }else if (it != null && !it){
+                MainActivity.isOrderFinished = false
             }
         })
 

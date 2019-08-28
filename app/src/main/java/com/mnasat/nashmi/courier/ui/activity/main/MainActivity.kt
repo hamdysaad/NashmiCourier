@@ -266,7 +266,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .navigate(R.id.orderProcessFragment)
             }
 
-            ORDER_CANCELLED ->{
+            ORDER_CANCELLED -> {
                 popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
@@ -325,6 +325,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
+    private var isOrderFinishedLiveData = MutableLiveData<Boolean>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -369,10 +370,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         })
 
+        //is order finished should be updated in shared view model
+//        observeIsHasOrder()
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+    }
+
+    private fun observeIsHasOrder() {
+        isOrderFinishedLiveData.postValue(isOrderFinished)
+        isOrderFinishedLiveData.observe(this, Observer {
+            checkFloatingButtonVisibility("")
+        })
     }
 
     fun getDriverBalance() {

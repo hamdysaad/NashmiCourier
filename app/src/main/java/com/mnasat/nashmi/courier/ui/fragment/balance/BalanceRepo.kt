@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.balance
 
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import java.lang.RuntimeException
 
 class BalanceRepo {
 
@@ -17,30 +18,45 @@ class BalanceRepo {
         }
 
     suspend fun getOrdersPerYear(currentYear : String, responseListener: ResponseListener) {
-        val result = ApiManager().networkInterface.getOrdersPerYear(currentYear).await()
-        when {
-            result.code() == 200 -> responseListener.onSuccess(result)
-            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-            else -> responseListener.onFailure(result)
+        try {
+            val result = ApiManager().networkInterface.getOrdersPerYear(currentYear).await()
+            when {
+                result.code() == 200 -> responseListener.onSuccess(result)
+                result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                else -> responseListener.onFailure(result)
+            }
+        }catch (e: RuntimeException){
+            e.printStackTrace()
         }
+
     }
 
 
     suspend fun getOrdersPerWeek(dateFrom : String,dateTo : String, responseListener: ResponseListener) {
-        val result = ApiManager().networkInterface.getOrdersPerWeek(dateFrom,dateTo).await()
-        when {
-            result.code() == 200 -> responseListener.onSuccess(result)
-            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-            else -> responseListener.onFailure(result)
+        try {
+            val result = ApiManager().networkInterface.getOrdersPerWeek(dateFrom,dateTo).await()
+            when {
+                result.code() == 200 -> responseListener.onSuccess(result)
+                result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                else -> responseListener.onFailure(result)
+            }
+        }catch (e: RuntimeException){
+            e.printStackTrace()
         }
+
     }
 
     suspend fun getOrdersPerDay(createdAt : String, responseListener: ResponseListener) {
-        val result = ApiManager().networkInterface.getOrdersPerDay(createdAt).await()
-        when {
-            result.code() == 200 -> responseListener.onSuccess(result)
-            result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-            else -> responseListener.onFailure(result)
+        try {
+            val result = ApiManager().networkInterface.getOrdersPerDay(createdAt).await()
+            when {
+                result.code() == 200 -> responseListener.onSuccess(result)
+                result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                else -> responseListener.onFailure(result)
+            }
+        }catch (e: RuntimeException){
+            e.printStackTrace()
         }
+
     }
 }

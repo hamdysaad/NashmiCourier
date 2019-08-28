@@ -171,6 +171,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                         }
                     } catch (e: ArrayIndexOutOfBoundsException) {
                         e.printStackTrace()
+                    } catch (e : RuntimeException){
+                        e.printStackTrace()
                     }
 
                 } else {

@@ -25,6 +25,7 @@ import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import java.lang.RuntimeException
 
 class PickupLocationViewModel(application: Application) : AndroidViewModel(application)/*,ResponseListener*/ {
 
@@ -162,13 +163,18 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
 
     suspend fun getAllPolygonsGeometry(): MutableLiveData<PolygonsResponse>{
-        val response = ApiManager().networkInterface.getPloygonsGeometry().await()
-        if (response.isSuccessful) {
-            polygonsResponse.postValue(response.body())
+        try {
+            val response = ApiManager().networkInterface.getPloygonsGeometry().await()
+            if (response.isSuccessful) {
+                polygonsResponse.postValue(response.body())
 
-        } else {
-            errorMesage.postValue(response.message())
+            } else {
+                errorMesage.postValue(response.message())
+            }
+        }catch (e: RuntimeException){
+            e.printStackTrace()
         }
+
         return polygonsResponse
 
     }
