@@ -264,6 +264,8 @@
     <string name="select_region">من فضلك قم باختيار المنطقة</string>
     <string name="select_city">من فضلك قم باختيار المدينة</string>
     <string name="please_select_image">من فضلك قم باختيار الصورة</string>
+    <string name="change_status_pickungup">يمكنك تغيير الحالة فقط عند الوصول إلى المتجر</string>
+    <string name="change_status_customer">يمكنك تغيير الحالة فقط عند الوصول إلى العميل</string>
 
 
     <string-array name="arr_order_steps">

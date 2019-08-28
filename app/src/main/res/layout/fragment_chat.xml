@@ -160,7 +160,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
-            android:background="@drawable/path"
+            android:background="@drawable/ic_star"
             app:layout_constraintBottom_toBottomOf="@id/tvOwnerName"
             app:layout_constraintStart_toEndOf="@id/tvOwnerName"
             app:layout_constraintTop_toTopOf="@id/tvOwnerName" />
@@ -170,7 +170,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
-            tools:text="@string/_4_9"
+            android:text="5.0"
             android:textColor="@color/black"
             android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="@+id/tvOwnerName"

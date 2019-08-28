@@ -168,7 +168,39 @@ private fun bitmapDescriptorFromVector(context: Context, vectorResId: Int): Bitm
     fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null /* Looper */)
 }
 
+fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double?, pickupLocationLng: Double?,
+                                            dropoffLocationLat: Double?, dropoffLocationLng: Double?): Float {
+    val firstLocation = Location("")
+    if (pickupLocationLat != null && pickupLocationLng != null && dropoffLocationLat != null && dropoffLocationLng != null) {
+        firstLocation.latitude = pickupLocationLat
+        firstLocation.longitude = pickupLocationLng
 
+        val secondLocation = Location("")
+        secondLocation.latitude = dropoffLocationLat
+        secondLocation.longitude = dropoffLocationLng
+
+        return firstLocation.distanceTo(secondLocation) / 1000
+    } else {
+        return 0.0f
+    }
+}
+
+
+fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
+                                    dropoffLocationLat: Double?, dropoffLocationLng: Double?): Boolean {
+    val firstLocation = Location("")
+    if (pickupLocationLat != null && pickupLocationLng != null && dropoffLocationLat != null && dropoffLocationLng != null) {
+        firstLocation.latitude = pickupLocationLat
+        firstLocation.longitude = pickupLocationLng
+
+        val secondLocation = Location("")
+        secondLocation.latitude = dropoffLocationLat
+        secondLocation.longitude = dropoffLocationLng
+
+        return firstLocation.distanceTo(secondLocation)  <= 500
+    }else
+        return false
+}
 
 /* @SuppressLint("LogNotTimber")
      fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {

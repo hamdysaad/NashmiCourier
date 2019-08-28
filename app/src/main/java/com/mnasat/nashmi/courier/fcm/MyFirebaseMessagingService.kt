@@ -72,12 +72,16 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
-        val notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-        val r = RingtoneManager.getRingtone(this, notificationSound)
-       /* val sound = Uri.parse("android.resource://" +
-                getApplicationContext().packageName +
-                "/" + R.raw.chimes_glassy)*/
 
+        val notificationSound: Uri? = if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER){
+            Uri.parse("android.resource://" +
+                    applicationContext.packageName +
+                    "/" + R.raw.order)
+        }else {
+            RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+        }
+
+        val ringTone  = RingtoneManager.getRingtone(this, notificationSound)
         val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)
                 .setContentTitle(remoteMessage.notification!!.title)
@@ -89,13 +93,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
                 .setSound(notificationSound)
                 .setContentIntent(pendingIntent)
-/*
-        with(NotificationManagerCompat.from(this)) {
-            notify(System.currentTimeMillis().toInt(), notificationBuilder.build())*/
 
         val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val attributes = AudioAttributes.Builder()
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .setUsage(AudioAttributes.USAGE_NOTIFICATION)
@@ -114,10 +115,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             notificationManager.createNotificationChannel(notificationChannel)
         }
 
-        r.play()
-
-
-
+        ringTone.play()
         notificationManager.notify(mNotificationId, notificationBuilder.build())
     }
 

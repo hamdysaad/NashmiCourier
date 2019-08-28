@@ -66,7 +66,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         var isSocketConnected = false
         //        val SERVER_URL = "http://dev.nashmi.co/socket"
         val SERVER_URL = "https://api.nashmi.co/socket"
-        //        val SERVER_URL = "http://stage.nashmi.co/socket"
+//        val SERVER_URL = "http://stage.nashmi.co/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
@@ -116,16 +116,16 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 sendMessage(event, parameters)
         }, 500)
 
-         if (mTimer == null)
-             mTimer = Timer()
+        if (mTimer == null)
+            mTimer = Timer()
 
-         try {
-             mTimer?.schedule(TimerTaskToGetLocation(), 20000, notify_interval)
-         } catch (e: IllegalStateException) {
-             e.printStackTrace()
-         } catch (e: NullPointerException) {
-             e.printStackTrace()
-         }
+        try {
+            mTimer?.schedule(TimerTaskToGetLocation(), 20000, notify_interval)
+        } catch (e: IllegalStateException) {
+            e.printStackTrace()
+        } catch (e: NullPointerException) {
+            e.printStackTrace()
+        }
         subscribeSocketError()
     }
 
