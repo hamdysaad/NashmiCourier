@@ -265,6 +265,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.orderProcessFragment)
             }
+
+            ORDER_CANCELLED ->{
+                popUpFragment()
+                Navigation
+                        .findNavController(this, R.id.my_nav_host_fragment)
+                        .navigate(R.id.pickupLocationFragment)
+            }
         }
     }
 

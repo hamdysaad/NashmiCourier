@@ -181,7 +181,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
 
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-            orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
             mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         }
 
@@ -245,6 +244,10 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
+        orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
+        if (NetworkingUtils.isNetworkConnected){
+           orderProcessViewModel.listenToOrderCanceled()
+        }
 
         if (NetworkingUtils.isNetworkConnected) {
             reListenOnReceiveMessage()
@@ -292,6 +295,13 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 if (userData != null) {
                     setUserData()
                 }
+            }
+        })
+
+
+        orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+            if (it != null && it) {
+                mListener?.onChatFragmentInteract(ORDER_CANCELLED)
             }
         })
 
