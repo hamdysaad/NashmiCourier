@@ -64,9 +64,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
-        //        val SERVER_URL = "http://dev.nashmi.co/socket"
-        val SERVER_URL = "https://api.nashmi.co/socket"
-//        val SERVER_URL = "http://stage.nashmi.co/socket"
+//        val SERVER_URL = "https://api.nashmi.co/socket"
+        val SERVER_URL = "http://stage.nashmi.co/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
