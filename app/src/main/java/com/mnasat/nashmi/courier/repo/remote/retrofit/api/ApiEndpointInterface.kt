@@ -28,6 +28,8 @@ import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
+import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
+import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -148,4 +150,8 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.BALANCE)
     fun getBalance(): Deferred<Response<BalanceResponse>>
+
+
+    @POST("/identity/api/2.0/Account/CheckSession")
+    fun checkSession(@Body request: CheckSessionRequest): Deferred<Response<CheckSessionResponse>>
 }

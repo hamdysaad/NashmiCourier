@@ -38,6 +38,9 @@ import com.mnasat.nashmi.courier.utilis.restartApp
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 import kotlinx.android.synthetic.main.activity_splash.*
 import kotlinx.android.synthetic.main.force_update_view.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutionException
 
 class SplashActivity : BaseActivity(), View.OnClickListener {
@@ -75,9 +78,14 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                             forceUpdateContainer?.visibility = View.VISIBLE
                         }
                     } else {
-                        Handler().postDelayed({
-                            checkValidation()
-                        }, SPLASH_DISPLAY_LENGTH.toLong())
+                        GlobalScope.launch(Dispatchers.Main) {
+                            if (!isSessionValidate())
+                                return@launch
+                            Handler().postDelayed({
+                                checkValidation()
+                            }, SPLASH_DISPLAY_LENGTH.toLong())
+                        }
+
                     }
             }
         })
@@ -85,6 +93,29 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         btnUpdate?.setOnClickListener(this)
         btnRetry?.setOnClickListener(this)
     }
+
+
+
+    private suspend fun isSessionValidate(): Boolean {
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"").isEmpty())
+            return true
+
+        val response = viewModel.checkSession()
+
+        if (!response.isSuccessful) {
+            logOut()
+            return false
+        }
+
+        if (!response.body()!!.response.refreshTokenIsValid) {
+            doToast(this, getString(R.string.signed_in_from_another_device))
+            logOut()
+            return false
+        }
+
+        return true
+    }
+
 
     override fun onResume() {
         super.onResume()

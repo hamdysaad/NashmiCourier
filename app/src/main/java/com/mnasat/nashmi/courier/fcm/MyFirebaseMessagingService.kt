@@ -22,16 +22,13 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
-import com.mnasat.nashmi.courier.utilis.NOTIFICATION_TYPE
-import com.mnasat.nashmi.courier.utilis.NotificationType
 import android.content.ContentResolver
 import android.net.Uri
 import com.mnasat.nashmi.courier.BuildConfig
 import android.os.PowerManager
 import android.media.Ringtone
-
-
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
+import com.mnasat.nashmi.courier.utilis.*
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
@@ -55,10 +52,18 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             sendNotification(remoteMessage)
         }
 
+        if (remoteMessage.data["Action"] == "logout") {
+            doHandlerToast(this, this.getString(R.string.signed_in_from_another_device))
+            logOut()
+            return
+        }
+
         if (remoteMessage.notification != null) {
             Log.d(TAG, "Message body : " + remoteMessage.notification!!.body)
             sendNotification(remoteMessage)
         }
+
+
     }
 
 

@@ -266,6 +266,7 @@
     <string name="please_select_image">من فضلك قم باختيار الصورة</string>
     <string name="change_status_pickungup">يمكنك تغيير الحالة فقط عند الوصول إلى المتجر</string>
     <string name="change_status_customer">يمكنك تغيير الحالة فقط عند الوصول إلى العميل</string>
+    <string name="signed_in_from_another_device">تم تسجيل الدخول من جهاز اخر</string>
 
 
     <string-array name="arr_order_steps">

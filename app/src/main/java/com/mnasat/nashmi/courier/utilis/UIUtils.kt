@@ -10,6 +10,8 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import androidx.annotation.ColorRes
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -261,6 +263,15 @@ fun hideKeyboardFromActivity(activity: Activity) {
 fun doToast(context: Context, message: String) {
     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 }
+
+
+fun doHandlerToast(context: Context, message: String) {
+    val handler = Handler(Looper.getMainLooper())
+    handler.post {
+        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+    }
+}
+
 
 fun restartApp(activity: Activity) {
     val restartApp = Intent(activity, MainActivity::class.java)

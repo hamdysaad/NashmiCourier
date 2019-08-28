@@ -4,9 +4,16 @@ import androidx.lifecycle.ViewModel
 import okhttp3.ResponseBody
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
+import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
+import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import retrofit2.Response
+import java.lang.RuntimeException
 
 
 class SplashActivityViewModel : ViewModel(), ResponseListener {
@@ -21,7 +28,7 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
     }
 
     override fun onFailure(response: Response<*>) {
-        if (response.body() !=null) {
+        if (response.body() != null) {
             if ((response.body() as LoginResponse).status == "Failure") {
                 statusCode.postValue(401)
                 return
@@ -29,7 +36,7 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
             driverActivateResponse.postValue(response.body() as LoginResponse)
             statusCode.postValue(response.code())
 
-        }else{
+        } else {
 
             statusCode.postValue(500)
         }
@@ -49,5 +56,11 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
         return driverActivateResponse
     }
 
+
+    suspend fun checkSession(): Response<CheckSessionResponse> {
+        val request = CheckSessionRequest()
+        request.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
+        return ApiManager().networkInterface.checkSession(request).await()
+    }
 
 }

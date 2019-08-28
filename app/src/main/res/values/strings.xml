@@ -282,6 +282,7 @@
     <string name="please_select_image">Please select image</string>
     <string name="change_status_pickungup">You can change the status only when arriving at the store</string>
     <string name="change_status_customer">You can change status only when arriving at the customer</string>
+    <string name="signed_in_from_another_device">Signed in from another device</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
