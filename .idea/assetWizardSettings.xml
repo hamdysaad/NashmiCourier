@@ -65,8 +65,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_side_menu_right_bg" />
-                            <entry key="sourceFile" value="C:\Users\Shehab\Desktop\side_menu_right_bg.svg" />
+                            <entry key="outputName" value="ic_store" />
+                            <entry key="sourceFile" value="C:\Users\Shehab\Desktop\store.svg" />
                           </map>
                         </option>
                       </PersistentState>

@@ -125,6 +125,18 @@
                       </LayoutPositions>
                     </value>
                   </entry>
+                  <entry key="legalFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="12" />
+                            <option name="y" value="12" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
                   <entry key="myOrdersFragment">
                     <value>
                       <LayoutPositions>
@@ -138,6 +150,18 @@
                     </value>
                   </entry>
                   <entry key="newOrderFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="256" />
+                            <option name="y" value="12" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                  <entry key="notificationsFragment">
                     <value>
                       <LayoutPositions>
                         <option name="myPosition">
@@ -165,6 +189,11 @@
                                 <LayoutPositions />
                               </value>
                             </entry>
+                            <entry key="action_orderProcessFragment_to_homeFragment">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
                           </map>
                         </option>
                       </LayoutPositions>
@@ -177,18 +206,6 @@
                           <Point>
                             <option name="x" value="744" />
                             <option name="y" value="12" />
-                          </Point>
-                        </option>
-                      </LayoutPositions>
-                    </value>
-                  </entry>
-                  <entry key="photoViewFragment">
-                    <value>
-                      <LayoutPositions>
-                        <option name="myPosition">
-                          <Point>
-                            <option name="x" value="-312" />
-                            <option name="y" value="429" />
                           </Point>
                         </option>
                       </LayoutPositions>
@@ -218,6 +235,11 @@
                         <option name="myPositions">
                           <map>
                             <entry key="action_settingsFragment_to_faqFragment">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
+                            <entry key="action_settingsFragment_to_legalFragment">
                               <value>
                                 <LayoutPositions />
                               </value>
