@@ -72,8 +72,8 @@ class NetworkModule {
     fun retrofit(okHttpClient: OkHttpClient, gson: Gson, remoteConfig: FirebaseRemoteConfig, cacheExpiration: Long): Retrofit {
 
         val retrofitBuilder: Retrofit.Builder = Retrofit.Builder()
-//                                .baseUrl(ApiUrls.BASE_URL)
-                .baseUrl(remoteConfig.getString("BASE_URL"))
+                                .baseUrl(ApiUrls.BASE_URL)
+//                .baseUrl(remoteConfig.getString("BASE_URL"))
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
                 .addCallAdapterFactory(CoroutineCallAdapterFactory())

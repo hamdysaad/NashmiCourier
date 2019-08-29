@@ -168,6 +168,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (isOnline) {
             Handler().postDelayed({ launchService() }, 2000)
         } else {
+            isOrderFinished = true
             stopService()
         }
     }

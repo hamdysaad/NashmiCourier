@@ -19,6 +19,7 @@ import android.location.LocationListener;
 import android.location.LocationManager
 import android.net.ConnectivityManager
 import androidx.lifecycle.LifecycleService
+import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import java.util.*
 
@@ -61,10 +62,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private lateinit var connectivityReceiver: ConnectivityReceiver
 
 
+
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
-//        val SERVER_URL = "https://api.nashmi.co/socket"
+        //        val SERVER_URL = "https://api.nashmi.co/socket"
         val SERVER_URL = "http://stage.nashmi.co/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
@@ -93,7 +95,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
-            if (NetworkingUtils.isNetworkConnected && !isSocketConnected)
+            if (NetworkingUtils.isNetworkConnected && e.message!!.trim() == "Notconnected")
                 doConnectSocket()
         } catch (e: OutOfMemoryError) {
             e.printStackTrace()
@@ -105,7 +107,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
         isSocketConnected = true
         isFirstLaunch++
-
 //        isSocketConnectedLiveData.postValue(isSocketConnected)
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
@@ -119,7 +120,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             mTimer = Timer()
 
         try {
-            mTimer?.schedule(TimerTaskToGetLocation(), 20000, notify_interval)
+            Handler(Looper.getMainLooper()).postDelayed({
+                mTimer?.schedule(TimerTaskToGetLocation(), 20000, notify_interval)
+            }, 500)
         } catch (e: IllegalStateException) {
             e.printStackTrace()
         } catch (e: NullPointerException) {
@@ -132,9 +135,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
     override fun onDisconnected() {
-//        cancelTimer()
+        cancelTimer()
         isSocketConnected = false
-//        isSocketConnectedLiveData.postValue(isSocketConnected)
+        isFirstLaunch = 0
         Log.d("Socket Service", "disconnected")
 
         if (!isServiceFinished && !isSocketConnected) {
@@ -155,16 +158,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         Log.e(TAG, "onError :Socket Exception Error")
         exception!!.printStackTrace()
         isSocketConnected = false
-
-
-        /*  if (exception is java.lang.RuntimeException) {
-              Handler(Looper.getMainLooper()).postDelayed({
-                  if (NetworkingUtils.isNetworkConnected) {
-                      doConnectSocket()
-                  }
-              }, 3000)
-
-          }*/
 
 
         if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {
@@ -194,25 +187,45 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private lateinit var notificationManager: NotificationManagerCompat
     var sendDriverLocationModel = SendDriverLocationModel()
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        super.onStartCommand(intent, flags, startId)
-        isFirstLaunch = 0
+
+
+    override fun onCreate() {
+        super.onCreate()
+        notificationManager = NotificationManagerCompat.from(this)
+        connectivityReceiver = ConnectivityReceiver()
+        fn_getlocation()
         connection!!.connect()
         connection?.addListener(this)
 
+
+        isFirstLaunch = 0
+        var socketConnectionCounter = 0
         //listen on internet connectivity
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, androidx.lifecycle.Observer {
             if (!it!!) {
                 Handler(Looper.getMainLooper()).postDelayed({
-                    if (!isSocketConnected)
+                    if (!isSocketConnected && isFirstLaunch == 0 && socketConnectionCounter == 0) {
                         doConnectSocket()
+                        socketConnectionCounter++
+                    }
                 }, 500)
+            }else{
+                isFirstLaunch = 0
+                socketConnectionCounter = 0
             }
         })
-        startForegroundNotification()
+    }
 
+
+
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        super.onStartCommand(intent, flags, startId)
+
+
+        startForegroundNotification()
         return START_NOT_STICKY
     }
 
@@ -235,9 +248,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             if (errorType == UNAUTHORIZED /*|| errorType == DISALLOWED_OPERATION*/) {
                 try {
                     syncRefreshToken()
-                    if (isSocketConnected && event != null && parameters != null) {
-                        sendMessage(event!!, parameters!!)
-                    }
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        if (isSocketConnected && event != null && parameters != null) {
+                            sendMessage(event!!, parameters!!)
+                        }
+                    }, 500)
                 } catch (e: InterruptedException) {
                     e.printStackTrace()
                 }
@@ -284,12 +299,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
-    override fun onCreate() {
-        super.onCreate()
-        notificationManager = NotificationManagerCompat.from(this)
-        connectivityReceiver = ConnectivityReceiver()
-        fn_getlocation()
-    }
+
 
     fun disConnectSocket() {
         if (connection != null/* && connection!!.isConnected*/) {
@@ -301,18 +311,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onDestroy() {
         super.onDestroy()
         isServiceFinished = true
-        if (connection != null) {
-            try {
-                if (isSocketConnected) {
-                    connection!!.disconnect()
-                    connection!!.removeListener(this)
-                    isSocketConnected = false
-                    Log.d(TAG, "OnDestroy : Connection is closed")
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                Log.e(TAG, "connection is null")
-            }
+        isFirstLaunch = 0
+        try {
+            connection!!.disconnect()
+            connection!!.removeListener(this)
+            isSocketConnected = false
+            Log.d(TAG, "OnDestroy : Connection is closed")
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Log.e(TAG, "connection is null")
         }
         cancelTimer()
         locationManager?.removeUpdates(this)

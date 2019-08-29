@@ -149,6 +149,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 lastLocation = p0.lastLocation
             }
         }
+
+        activity?.runOnUiThread {
+            createLocationRequest()
+        }
     }
 
 
@@ -163,9 +167,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         mapFragment!!.getMapAsync(this)
         job = Job()
         ivMask = rootView.findViewById(R.id.ivMask)
-        activity?.runOnUiThread {
+        /*activity?.runOnUiThread {
             createLocationRequest()
-        }
+        }*/
         return rootView
     }
 
@@ -562,6 +566,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         clientData = null
                         response = Response()
                         model.subscribeSocketError()
+                        observeOrderDetails.postValue(null)
                         acceptOrderModel.orderId = orderId
                         SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
                         dismissView()
