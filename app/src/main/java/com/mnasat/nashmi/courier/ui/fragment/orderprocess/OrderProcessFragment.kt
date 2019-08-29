@@ -95,7 +95,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
             val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
             if (step == 3) {
-                if (isIssuedInvoiced != TRUE && orderPrice == "0.0") {
+                if (isIssuedInvoiced != TRUE && orderPrice == "-1.0") {
                     step--
                     (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
                     return
@@ -113,7 +113,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     return;
                 }
 
-                if (isIssuedInvoiced != TRUE && orderPrice == "0.0") {
+                if (isIssuedInvoiced != TRUE && orderPrice == "-1.0") {
                     step--
                     (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
                     return
@@ -285,7 +285,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private var orderStatusDriverObj = Order()
     private var response = Response()
     var clientName: String? = null
-    var orderPrice: String = "0.0"
+    var orderPrice: String = "-1.0"
     var deliveryFee: String = "0.0"
     var userData: Response? = null
     var args: Bundle? = null
@@ -371,7 +371,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
 
-                orderPrice = "0.0"
+                orderPrice = "-1.0"
                 deliveryFee = "0.0"
                 orderPrice = it.response.order.price.toString()
                 deliveryFee = it.response.order.deliveryFee.toString()
