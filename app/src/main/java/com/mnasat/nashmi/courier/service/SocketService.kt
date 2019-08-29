@@ -198,7 +198,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         connection?.addListener(this)
 
 
+        //for first connection
         isFirstLaunch = 0
+        //for network connection
         var socketConnectionCounter = 0
         //listen on internet connectivity
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
