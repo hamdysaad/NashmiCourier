@@ -29,11 +29,14 @@ import android.os.PowerManager
 import android.media.Ringtone
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
 import com.mnasat.nashmi.courier.utilis.*
+import io.intercom.android.sdk.push.IntercomPushClient
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
     internal var mNotificationId = 0
     val NOTIFICATION_CHANNEL_ID = "10001"
+    private val intercomPushClient = IntercomPushClient()
+
 
     override fun onNewToken(s: String?) {
         super.onNewToken(s)
@@ -46,6 +49,13 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage?) {
 
 //        wakeScreenWhenNotificationReceived()
+
+
+        //intercom notification
+        if (intercomPushClient.isIntercomPush(remoteMessage!!.data)) {
+            showIntercomNotification(remoteMessage)
+            return
+        }
 
         if (remoteMessage!!.data.isNotEmpty()) {
             Log.d(TAG, "Message data : " + remoteMessage.data)

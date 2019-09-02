@@ -112,12 +112,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             Handler().postDelayed({
                 when (notificationType) {
                     NotificationType.CHAT_MESSAGE -> {
-                        /*if (orderDetails != null)
-                    navigateToChatFragment(orderDetails!!)*/
                         isNotificationChat = true
                         val args = Bundle()
                         args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
                         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
+                    }
+
+
+                    NotificationType.INTERCOM_NOTIFICATION ->{
+                        Intercom.client().displayMessenger()
+                        FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
                     }
                 }
             }, 200)

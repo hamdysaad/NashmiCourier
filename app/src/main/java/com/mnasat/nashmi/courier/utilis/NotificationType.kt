@@ -9,4 +9,6 @@ object NotificationType {
     const val ORDER_CANCELED = "4"
     const val ORDER_ARRIVED_TO_DROP = "5"
     const val order_status_updated = "6"
+    const val INTERCOM_NOTIFICATION = "intercomNotification"
+
 }

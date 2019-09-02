@@ -27,6 +27,7 @@ import io.fabric.sdk.android.Fabric
 import io.intercom.android.sdk.Intercom
 import android.app.AlarmManager
 import android.app.PendingIntent
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService
 
 
@@ -69,7 +70,7 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
         Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
         MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
-        createNotificationChannel(CHANNEL_CLICK)
+//        createNotificationChannel(CHANNEL_CLICK)
         FCMManager.prepareFCMToken(baseContext)
         subscribeMainTopic()
     }
@@ -83,10 +84,10 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
 
     private fun createNotificationChannel(channelType : String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            var notificationChannel = NotificationChannel(channelType, "Nashmi", NotificationManager.IMPORTANCE_HIGH)
+            val notificationChannel = NotificationChannel(channelType, getString(R.string.app_name2), NotificationManager.IMPORTANCE_HIGH)
             notificationChannel.description = "Notification Channel"
 
-            var manager: NotificationManager = getSystemService(NotificationManager::class.java)
+            val manager: NotificationManager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(notificationChannel)
         }
     }
