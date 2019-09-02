@@ -217,10 +217,16 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (NetworkingUtils.isNetworkConnected) {
             model.listenToDeclineOrder()
             model.listenToOrderDismiss()
+            model.listenToOrderAssigned()
+
         } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
 
+        model.isOrderAssigned.observe(this, Observer {
+            if (it == null) return@Observer
+            Log.d(TAG,it.toString())
+        })
         model.driverStatus.observe(this, Observer {
             if (it != null)
                 Log.d("PickupLocationFragment", it)
@@ -549,6 +555,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (NetworkingUtils.isNetworkConnected) {
                     acceptOrderModel.orderId = orderId
                     SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
+                    model.listenToOrderAssigned()
                     btnAccept.isEnabled = false
                     progress_bar_pickup_location.visibility = View.VISIBLE
                     mainActivityViewModel.isDriverHasOrder()

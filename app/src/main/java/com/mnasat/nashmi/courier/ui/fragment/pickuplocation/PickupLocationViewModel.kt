@@ -16,9 +16,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.service.SocketService
-import com.mnasat.nashmi.courier.socket.ORDERED_DISMISSED
-import com.mnasat.nashmi.courier.socket.ORDER_DECLINED
-import com.mnasat.nashmi.courier.socket.ORDER_STATUS_UPDATED
+import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
@@ -37,6 +35,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     @SuppressLint("StaticFieldLeak")
     val mSocketService = SocketService.instance
     val declineOrderResponse = MutableLiveData<JsonObject>()
+    val isOrderAssigned = MutableLiveData<JsonObject>()
     val socketErrorType = MutableLiveData<Int>()
     val polygonsResponse = MutableLiveData<PolygonsResponse>()
     val errorMesage = MutableLiveData<String>()
@@ -137,6 +136,14 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
         })
     }
 
+
+    fun listenToOrderAssigned() {
+        mSocketService?.subscribe(ACCEPT_ORDER, HubEventListener {
+            val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
+            isOrderAssigned.postValue(statusObject!!)
+            Log.d(TAG,it.toString())
+        })
+    }
 
     fun getDirectionLiveData(origin: String, destination: String, key: String): LiveData<Direction> {
         return pickupLocationRepo.getDirectionsTo(origin, destination, key)

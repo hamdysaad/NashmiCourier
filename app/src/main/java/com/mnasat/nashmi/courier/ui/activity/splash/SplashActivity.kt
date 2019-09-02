@@ -50,7 +50,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     private var mainIntent: Intent? = null
     private var SPLASH_DISPLAY_LENGTH = 2500
-    private var mTask: ForceUpdateAsync? = null
+//    private var mTask: ForceUpdateAsync? = null
     private lateinit var currentVersion: String
     private lateinit var viewModel: SplashActivityViewModel
     private var mFirebaseAnalytics: FirebaseAnalytics? = null
@@ -150,8 +150,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
     override fun onDestroy() {
-        if (mTask != null && mTask!!.status != AsyncTask.Status.FINISHED)
-            mTask!!.cancel(true)
+      /*  if (mTask != null && mTask!!.status != AsyncTask.Status.FINISHED)
+            mTask!!.cancel(true)*/
         super.onDestroy()
         disableFullScreen(this)
     }
@@ -281,7 +281,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     }*/
 
-    inner class ForceUpdateAsync(/*private val currentVersion: String,*/ private val context: Context) : AsyncTask<String, String, String>() {
+    /*inner class ForceUpdateAsync(*//*private val currentVersion: String,*//* private val context: Context) : AsyncTask<String, String, String>() {
         private var latestVersion = ""
 
         override fun doInBackground(vararg params: String): String {
@@ -302,23 +302,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             return latestVersion
         }
 
-        /*override fun onPostExecute(latestVersion: String) {
-            if (latestVersion != null) {
-                if (!currentVersion.equals(latestVersion!!, ignoreCase = true)) {
-                    if (context !is SplashActivity) {
-                        if (!(context as SplashActivity).isFinishing) {
-                            forceUpdateContainer?.visibility = View.VISIBLE
-                        }
-                    }
-                } else {
-                    checkValidation()
-                }
-            } else {
-                checkValidation()
-            }
-            super.onPostExecute(latestVersion)
-        }*/
-    }
+
+    }*/
 
     private fun checkValidation() {
         val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")

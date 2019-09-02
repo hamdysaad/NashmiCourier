@@ -4,9 +4,12 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.getVersionName
 
 import kotlinx.android.synthetic.main.activity_force_update.*
@@ -34,17 +37,14 @@ class ForceUpdateActivity : BaseActivity() {
         }
 
         btn_skip_update.setOnClickListener {
-           /* if (NashmiApp.accessToken == "" && NashmiPrefs.getTutorialState() != "displayed") {
-                startActivity(Intent(this, TutorialActivity::class.java))
+            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"") == "" /*&& NashmiPrefs.getTutorialState() != "displayed"*/) {
+                startActivity(Intent(this, LoginActivity::class.java))
                 finish()
                 return@setOnClickListener
-            }*/
-
+            }
             val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
             finish()
-
-
+            startActivity(intent)
         }
     }
 
