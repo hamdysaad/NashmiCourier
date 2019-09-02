@@ -192,7 +192,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
         FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
         FastSave.getInstance().deleteValue(ORDER_ID)
-//        FastSave.getInstance().deleteValue(CLIENT_DATA)
+        FastSave.getInstance().deleteValue(CLIENT_DATA)
         FastSave.getInstance().deleteValue(DELIVERY_FEE)
         FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
         FastSave.getInstance().deleteValue(ORDER_NUMBER)
@@ -337,6 +337,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         if (NetworkingUtils.isNetworkConnected) {
             model.listenReceiveMessage()
+            model.listenOrderStatus()
+            model.listenToOrderCanceled()
         } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
@@ -452,8 +454,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             })
         }
 
-        model.listenOrderStatus()
-        model.listenToOrderCanceled()
+
 
 
         //socket update order status
@@ -511,6 +512,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             btn_cancel_order_order_process.setImageResource(R.drawable.ic_cancel_ar)
         }
 
+        FastSave.getInstance().saveObject(CLIENT_DATA, response)
         step_view_order_process.go(step, true)
         btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()
 

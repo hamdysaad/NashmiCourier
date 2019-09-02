@@ -120,7 +120,7 @@ class NetworkModule {
 
                     var response = chain.proceed(newRequest) //response of the request
                     if (response.code() == 401) {
-                        if (FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED, "").isEmpty() ||FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED,"") == "false") {
+//                        if (FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED, "").isEmpty() ||FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED,"") == "false") {
                             syncRefreshToken()
                             val newRequest = request.newBuilder() //modified request with the new access token
                                     .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
@@ -128,7 +128,7 @@ class NetworkModule {
                                     .build()
 
                             response = chain.proceed(newRequest) // proceed with the response
-                        }
+//                        }
                     }
                     response
                 }

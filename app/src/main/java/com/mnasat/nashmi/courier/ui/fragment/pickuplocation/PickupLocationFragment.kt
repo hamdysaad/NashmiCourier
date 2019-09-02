@@ -124,12 +124,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     var clientData: String? = null
     var orderId: String? = null
     var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
-//    lateinit var ivMask: FrameLayout
+    //    lateinit var ivMask: FrameLayout
     private var mListener: OnPickupLocationFragmentInteract? = null
     var isOrderFromSocket = false
     var isOnline = false
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
-    var currentLatLng : LatLng? = null
+    var currentLatLng: LatLng? = null
     private lateinit var destination: LatLng
     private lateinit var source: LatLng
 
@@ -205,7 +205,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         model.isOrderAssigned.observe(this, Observer {
             if (it == null) return@Observer
-            Log.d(TAG,it.toString())
+            Log.d(TAG, it.toString())
         })
         model.driverStatus.observe(this, Observer {
             if (it != null)
@@ -231,7 +231,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     toggleBtnStatus = false
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
-            }else if (it != null && !it){
+            } else if (it != null && !it) {
                 MainActivity.isOrderFinished = false
             }
         })
@@ -246,7 +246,29 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
         })
 
-        mainActivityViewModel.isDriverHasOrderLiveData.observe(this, Observer {
+        model.isOrderAssigned.observe(this, Observer {
+            if (it == null) return@Observer
+
+            btnAccept.isEnabled = true
+//            progress_bar_pickup_location.visibility = View.GONE
+            if (it) {
+                isOrderAccepted = true
+                isOrderFromSocket = false
+                // model.subscribeSocketError()
+                mListener?.onOrderAccepted(response)
+                resetMapData()
+            } else {
+                FastSave.getInstance().deleteValue(ORDER_ID)
+                MainActivity.isOrderFinished = true
+                pickupItemLocation = null
+                isOrderFromSocket = false
+                isOrderAccepted = false
+                clientData = null
+                dismissView()
+            }
+        })
+
+        /*mainActivityViewModel.isDriverHasOrderLiveData.observe(this, Observer {
             if (it != null) {
                 btnAccept.isEnabled = true
                 progress_bar_pickup_location.visibility = View.GONE
@@ -254,7 +276,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     isOrderAccepted = true
                     isOrderFromSocket = false
 
-                   // model.subscribeSocketError()
+                    // model.subscribeSocketError()
                     mListener?.onOrderAccepted(response)
                     resetMapData()
                 } else {
@@ -267,7 +289,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     dismissView()
                 }
             }
-        })
+        })*/
+
+
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
 
@@ -296,7 +320,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     }
                 }
             } else {
-                detectLocation(false,false)
+                detectLocation(false)
                 MainActivity.isOrderFinished = true
                 (activity as MainActivity).setFloatingButtonVisibility(false)
             }
@@ -362,7 +386,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
 
         Handler().postDelayed({
-            detectLocation(false,true)
+            detectLocation(false)
             activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
         }, 100)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
@@ -526,7 +550,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         when (v) {
             btn_detect_location -> {
                 if (NetworkingUtils.isNetworkConnected)
-                    detectLocation(true,true)
+                    detectLocation(true)
                 else
                     Toast.makeText(activity, activity!!.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
@@ -536,8 +560,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
                     model.listenToOrderAssigned()
                     btnAccept.isEnabled = false
-                    progress_bar_pickup_location.visibility = View.VISIBLE
-                    mainActivityViewModel.isDriverHasOrder()
+//                    progress_bar_pickup_location.visibility = View.VISIBLE
+//                    mainActivityViewModel.isDriverHasOrder()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -690,7 +714,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         map?.isMyLocationEnabled = false
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 //        ivMask.visibility = View.GONE
-        detectLocation(true,true)
+        detectLocation(true)
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
@@ -745,7 +769,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 disableBackButton(rootView, false, activity!!)
                 observeOrderDetails.postValue(null)
                 map!!.clear()
-                detectLocation(true,false)
+                detectLocation(true)
 
             } catch (e: NullPointerException) {
                 e.printStackTrace()
@@ -757,7 +781,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         dropOffItemLocation = null
         try {
             map!!.clear()
-            detectLocation(true,false)
+            detectLocation(true)
             driverOnOrOffContainer.visibility = View.VISIBLE
             btn_detect_location.visibility = View.VISIBLE
             animateAcceptAndRejectToGone()
@@ -778,7 +802,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (resultCode == Activity.RESULT_OK) {
                 if (map != null) {
-                    detectLocation(true,true)
+                    detectLocation(true)
                 }
             }
         }
@@ -828,7 +852,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
     @SuppressLint("MissingPermission")
-    private fun detectLocation(animateCamera: Boolean,isDrawPolygon : Boolean) {
+    private fun detectLocation(animateCamera: Boolean) {
         if (activity != null && fusedLocationClient.lastLocation != null) {
             fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
                 // Got last known location. In some rare situations this can be null.
@@ -849,14 +873,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         if (!isInternetConnected(context!!))
                             return@launch
 
-                        if (isDrawPolygon) {
-                            model.getAllPolygonsGeometry().observe(this@PickupLocationFragment, Observer {
-                                areas = PolygonUtils.drawPolygonsGeometryMap(map!!, it.response.geometries)
-                                isInBolygon = PolygonUtils.inPolygonAreas(lastLocation!!.latitude, lastLocation!!.longitude)
-                                isInBolygonLiveData.postValue(isInBolygon)
 
-                            })
-                        }
+                        model.getAllPolygonsGeometry().observe(this@PickupLocationFragment, Observer {
+                            areas = PolygonUtils.drawPolygonsGeometryMap(map!!, it.response.geometries)
+                            isInBolygon = PolygonUtils.inPolygonAreas(lastLocation!!.latitude, lastLocation!!.longitude)
+                            isInBolygonLiveData.postValue(isInBolygon)
+
+                        })
+
                     }
                 }
             }

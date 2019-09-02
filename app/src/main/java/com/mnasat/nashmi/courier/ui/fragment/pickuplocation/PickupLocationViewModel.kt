@@ -35,7 +35,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     @SuppressLint("StaticFieldLeak")
     val mSocketService = SocketService.instance
     val declineOrderResponse = MutableLiveData<JsonObject>()
-    val isOrderAssigned = MutableLiveData<JsonObject>()
+    val isOrderAssigned = MutableLiveData<Boolean>()
     val socketErrorType = MutableLiveData<Int>()
     val polygonsResponse = MutableLiveData<PolygonsResponse>()
     val errorMesage = MutableLiveData<String>()
@@ -138,9 +138,9 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
 
     fun listenToOrderAssigned() {
-        mSocketService?.subscribe(ACCEPT_ORDER, HubEventListener {
-            val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
-            isOrderAssigned.postValue(statusObject!!)
+        mSocketService?.subscribe(ORDER_ACCEPTED, HubEventListener {
+            val statusObject = it!!.arguments[0].asBoolean
+            isOrderAssigned.postValue(statusObject)
             Log.d(TAG,it.toString())
         })
     }
