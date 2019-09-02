@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
@@ -154,4 +155,7 @@ interface ApiEndpointInterface {
 
     @POST("/identity/api/2.0/Account/CheckSession")
     fun checkSession(@Body request: CheckSessionRequest): Deferred<Response<CheckSessionResponse>>
+
+    @GET("/common/api/1.0/MobileSupport/user/androidversion")
+    fun getAppVersion(): Deferred<Response<AppVersionResponse>>
 }

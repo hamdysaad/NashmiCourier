@@ -167,6 +167,8 @@
             android:name=".ui.activity.tutorial.TutorialActivity"
             android:screenOrientation="portrait"
             android:theme="@style/activityTheme" />
+        <activity android:name="com.mnasat.nashmi.ui.activity.forceUpdate.ForceUpdateActivity"
+            android:screenOrientation="portrait"/>
     </application>
 
 </manifest>

@@ -63,4 +63,13 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
         return ApiManager().networkInterface.checkSession(request).await()
     }
 
+
+    suspend fun getMinimumVersion(): String {
+        return ApiManager().networkInterface.getAppVersion().await().body()!!.response.minimumSupportVersion
+    }
+
+    suspend fun getStoreVersion(): String {
+        return ApiManager().networkInterface.getAppVersion().await().body()!!.response.lastVersion
+    }
+
 }

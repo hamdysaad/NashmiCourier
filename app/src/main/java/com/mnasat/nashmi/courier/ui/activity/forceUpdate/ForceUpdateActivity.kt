@@ -1,0 +1,51 @@
+package com.mnasat.nashmi.ui.activity.forceUpdate
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.view.View
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.getVersionName
+
+import kotlinx.android.synthetic.main.activity_force_update.*
+
+class ForceUpdateActivity : BaseActivity() {
+
+    lateinit var storeVersion: String
+    lateinit var minimumVersion: String
+    lateinit var currentVersion: String
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_force_update)
+
+        storeVersion = intent.getStringExtra("storeVersion")
+        minimumVersion = intent.getStringExtra("minimumVersion")
+        currentVersion = applicationContext.getVersionName()
+
+
+        btn_skip_update.visibility = if (currentVersion < minimumVersion) View.GONE else View.VISIBLE
+
+
+        btnUpdate.setOnClickListener {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
+        }
+
+        btn_skip_update.setOnClickListener {
+           /* if (NashmiApp.accessToken == "" && NashmiPrefs.getTutorialState() != "displayed") {
+                startActivity(Intent(this, TutorialActivity::class.java))
+                finish()
+                return@setOnClickListener
+            }*/
+
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            finish()
+
+
+        }
+    }
+
+}

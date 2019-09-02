@@ -35,6 +35,7 @@ import com.mnasat.nashmi.courier.utilis.logEvent
 import com.mnasat.nashmi.courier.utilis.logView
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 import com.mnasat.nashmi.courier.utilis.restartApp
+import com.mnasat.nashmi.ui.activity.forceUpdate.ForceUpdateActivity
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 import kotlinx.android.synthetic.main.activity_splash.*
 import kotlinx.android.synthetic.main.force_update_view.*
@@ -54,7 +55,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     private lateinit var viewModel: SplashActivityViewModel
     private var mFirebaseAnalytics: FirebaseAnalytics? = null
     private var lastAppVersion = ""
-    private var lastAppVersionLiveData = MutableLiveData<String>()
+    //    private var lastAppVersionLiveData = MutableLiveData<String>()
+    private var lastAppVersionLiveData = MutableLiveData<Boolean>()
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,21 +74,17 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         lastAppVersionLiveData.observe(this, Observer {
-            if (it != null){
-                    if (currentVersion.isNotEmpty() && lastAppVersion.isNotEmpty() && currentVersion.toFloat() < lastAppVersion.toFloat()) {
-                        if (!this@SplashActivity.isFinishing) {
-                            forceUpdateContainer?.visibility = View.VISIBLE
-                        }
-                    } else {
-                        GlobalScope.launch(Dispatchers.Main) {
-                            if (!isSessionValidate())
-                                return@launch
-                            Handler().postDelayed({
-                                checkValidation()
-                            }, SPLASH_DISPLAY_LENGTH.toLong())
-                        }
-
-                    }
+            if (it == null) {
+                return@Observer
+            }
+            if (it) {
+                GlobalScope.launch(Dispatchers.Main) {
+                    if (!isSessionValidate())
+                        return@launch
+                    Handler().postDelayed({
+                        checkValidation()
+                    }, SPLASH_DISPLAY_LENGTH.toLong())
+                }
             }
         })
 
@@ -95,9 +93,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
 
-
     private suspend fun isSessionValidate(): Boolean {
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"").isEmpty())
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
             return true
 
         val response = viewModel.checkSession()
@@ -120,7 +117,10 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     override fun onResume() {
         super.onResume()
         checkNotificationAction()
-        getCurrentVersion()
+
+        GlobalScope.launch(Dispatchers.Main) {
+            isLatestVersion()
+        }
     }
 
     override fun onClick(v: View?) {
@@ -218,7 +218,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             /*showErrorToast(this, getString(R.string.no_internet_connection))
             ivSplashImage?.visibility = View.GONE
             noInternetLayoutContainer?.visibility = View.VISIBLE*/
-            startActivity(Intent(this,NoInternetConnection::class.java))
+            startActivity(Intent(this, NoInternetConnection::class.java))
         }
     }
 
@@ -236,19 +236,39 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         }, SPLASH_DISPLAY_LENGTH.toLong())
     }
 
-    private fun getCurrentVersion() {
-        val pm = this.packageManager
-        var pInfo: PackageInfo? = null
-        try {
-            pInfo = pm.getPackageInfo(this.packageName, 0)
-        } catch (e1: PackageManager.NameNotFoundException) {
-            e1.printStackTrace()
+
+    private suspend fun isLatestVersion() {
+        val currentVersion = applicationContext.getVersionName()
+        val storeVersion = viewModel.getStoreVersion()
+        val minimumVersion = viewModel.getMinimumVersion()
+
+        if (currentVersion < storeVersion) {
+            val intent = Intent(this, ForceUpdateActivity::class.java)
+            intent.putExtra("storeVersion", storeVersion)
+            intent.putExtra("minimumVersion", minimumVersion)
+            startActivity(intent)
+            finish()
+//            lastAppVersionLiveData.postValue(false)
+            return
         }
 
-        if (pInfo != null) {
-            currentVersion = pInfo.versionName
-        }
-        mTask = ForceUpdateAsync(/*currentVersion,*/ this).execute() as ForceUpdateAsync
+        lastAppVersionLiveData.postValue(true)
+    }
+
+
+    /*  private fun getCurrentVersion() {
+          val pm = this.packageManager
+          var pInfo: PackageInfo? = null
+          try {
+              pInfo = pm.getPackageInfo(this.packageName, 0)
+          } catch (e1: PackageManager.NameNotFoundException) {
+              e1.printStackTrace()
+          }
+
+          if (pInfo != null) {
+              currentVersion = pInfo.versionName
+          }
+          mTask = ForceUpdateAsync(*//*currentVersion,*//* this).execute() as ForceUpdateAsync
         try {
             lastAppVersion = mTask!!.get()
             lastAppVersionLiveData.postValue(lastAppVersion)
@@ -259,7 +279,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         }
 
 
-    }
+    }*/
 
     inner class ForceUpdateAsync(/*private val currentVersion: String,*/ private val context: Context) : AsyncTask<String, String, String>() {
         private var latestVersion = ""
