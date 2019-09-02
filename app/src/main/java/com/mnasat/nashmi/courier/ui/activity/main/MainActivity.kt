@@ -730,6 +730,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 .withCustomAttribute(INTERCOM_USER_TYPE, USER_TYPE)
                 .build()
         Intercom.client().updateUser(userAttributes)
+        Intercom.client().handlePushMessage()
     }
 
 

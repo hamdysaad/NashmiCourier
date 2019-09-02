@@ -74,6 +74,9 @@ import kotlinx.coroutines.*
 import java.lang.NullPointerException
 import kotlin.coroutines.CoroutineContext
 
+const val ORDER_PRICE = "-1.0"
+const val DELIVERY_FEE = "0.0"
+const val DRAW_DIRECTION_DELAY_TIME  = 1000L
 
 class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallback,
         Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener/*, PutPriceFragment.OnIssueInvoiceFragmentInteraction*/
@@ -95,7 +98,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
             val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
             if (step == 3) {
-                if (isIssuedInvoiced != TRUE && orderPrice == "-1.0") {
+                if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
                     step--
                     (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
                     return
@@ -113,7 +116,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     return;
                 }
 
-                if (isIssuedInvoiced != TRUE && orderPrice == "-1.0") {
+                if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
                     step--
                     (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
                     return
@@ -144,7 +147,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
                         }
 
-                    }, 1000)
+                    }, DRAW_DIRECTION_DELAY_TIME)
                 }
 
             }
@@ -157,7 +160,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
                         placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
                     }
-                }, 1000)
+                }, DRAW_DIRECTION_DELAY_TIME)
             }
 
 
@@ -188,7 +191,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
         FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
         FastSave.getInstance().deleteValue(ORDER_ID)
-        FastSave.getInstance().deleteValue(CLIENT_DATA)
+//        FastSave.getInstance().deleteValue(CLIENT_DATA)
         FastSave.getInstance().deleteValue(DELIVERY_FEE)
         FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
         FastSave.getInstance().deleteValue(ORDER_NUMBER)
@@ -285,8 +288,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private var orderStatusDriverObj = Order()
     private var response = Response()
     var clientName: String? = null
-    var orderPrice: String = "-1.0"
-    var deliveryFee: String = "0.0"
+    var orderPrice: String = ORDER_PRICE
+    var deliveryFee: String = DELIVERY_FEE
     var userData: Response? = null
     var args: Bundle? = null
     lateinit var rootView: View
@@ -371,8 +374,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
 
-                orderPrice = "-1.0"
-                deliveryFee = "0.0"
+                orderPrice = ORDER_PRICE
+                deliveryFee = DELIVERY_FEE
                 orderPrice = it.response.order.price.toString()
                 deliveryFee = it.response.order.deliveryFee.toString()
 
@@ -478,10 +481,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 moveToNextStep(step)
             }
         })
-        model.step.observe(this, Observer {
-
-        })
-
 
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
@@ -663,12 +662,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()
 
 
-        launch(Dispatchers.IO) {
+       /* launch(Dispatchers.IO) {
             FastSave.getInstance().saveObject(CLIENT_DATA, response)
             userData = response
             args = Bundle()
             args?.putSerializable(ARG_COURIER, userData)
-        }
+        }*/
 
 
         ib_call_driver_order_process.setOnClickListener {
@@ -782,7 +781,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                         e.printStackTrace()
                                     }
                             }
-                        }, 1000)
+                        }, DRAW_DIRECTION_DELAY_TIME)
                     } else {
                         val currentLocation = LatLng(oldLocationLat!!, oldLocationLong!!)
                         Handler().postDelayed({
@@ -794,7 +793,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
                                     placeMarkerVectorOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
                                 }
-                        }, 1000)
+                        }, DRAW_DIRECTION_DELAY_TIME)
                     }
                 } catch (e: NullPointerException) {
                     e.printStackTrace()
@@ -977,7 +976,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
             val latLngInterpolator = LatLngInterpolator.LinearFixed()
             val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
-            valueAnimator.duration = 1000 // duration 1 second
+            valueAnimator.duration = DRAW_DIRECTION_DELAY_TIME // duration 1 second
             valueAnimator.interpolator = LinearInterpolator()
             valueAnimator.addUpdateListener { animation ->
                 try {
