@@ -23,15 +23,16 @@ import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import java.util.*
 
+
 class SocketService : LifecycleService(), HubConnectionListener, LocationListener {
 
     override fun onLocationChanged(location: Location?) {
         this.location = location
         if (isSocketConnected)
-            Handler(Looper.getMainLooper()).postDelayed({
+            Handler(LOOPER).postDelayed({
                 Log.d(TAG, "Update driver location from location changed")
                 fn_update(location!!)
-            }, 1000)
+            }, LOCATION_CHANGE_DELAY)
     }
 
     override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {
@@ -60,8 +61,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     var notify_interval: Long = 20000
     var isGPSEnable = false
     private lateinit var connectivityReceiver: ConnectivityReceiver
-
-
+    val LOOPER = Looper.getMainLooper()
+    val TIMER_DELAY = 20000L
+    val RECONNECT_DELAY = 3000L
+    val SEND_MESSAGE_DELAY = 500L
+    val LOCATION_CHANGE_DELAY = 1000L
+    val RESET_COUNTER = 0
 
     companion object {
         var connectionId: String = ""
@@ -107,22 +112,22 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
         isSocketConnected = true
         isFirstLaunch++
-//        isSocketConnectedLiveData.postValue(isSocketConnected)
+
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
 
-        Handler(Looper.getMainLooper()).postDelayed({
+        Handler(LOOPER).postDelayed({
             if (event != null && parameters != null)
                 sendMessage(event, parameters)
-        }, 500)
+        }, SEND_MESSAGE_DELAY)
 
         if (mTimer == null)
             mTimer = Timer()
 
         try {
-            Handler(Looper.getMainLooper()).postDelayed({
-                mTimer?.schedule(TimerTaskToGetLocation(), 20000, notify_interval)
-            }, 500)
+            Handler(LOOPER).postDelayed({
+                mTimer?.schedule(TimerTaskToGetLocation(), TIMER_DELAY, notify_interval)
+            }, SEND_MESSAGE_DELAY)
         } catch (e: IllegalStateException) {
             e.printStackTrace()
         } catch (e: NullPointerException) {
@@ -137,17 +142,17 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onDisconnected() {
         cancelTimer()
         isSocketConnected = false
-        isFirstLaunch = 0
+        isFirstLaunch = RESET_COUNTER
         Log.d("Socket Service", "disconnected")
 
         if (!isServiceFinished && !isSocketConnected) {
             try {
-                Handler(Looper.getMainLooper()).postDelayed({
+                Handler(LOOPER).postDelayed({
                     if (NetworkingUtils.isNetworkConnected) {
                         doConnectSocket()
                     }
 
-                }, 3000)
+                }, RECONNECT_DELAY)
             } catch (e: InterruptedException) {
             }
         }
@@ -162,11 +167,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
         if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {
             try {
-                Handler(Looper.getMainLooper()).postDelayed({
+                Handler(LOOPER).postDelayed({
                     if (NetworkingUtils.isNetworkConnected) {
                         doConnectSocket()
                     }
-                }, 3000)
+                }, RECONNECT_DELAY)
             } catch (e: InterruptedException) {
                 e.printStackTrace()
             }
@@ -199,25 +204,27 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 
         //for first connection
-        isFirstLaunch = 0
+        isFirstLaunch = RESET_COUNTER
         //for network connection
-        var socketConnectionCounter = 0
+        var socketConnectionCounter = RESET_COUNTER
         //listen on internet connectivity
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, androidx.lifecycle.Observer {
             if (!it!!) {
-                Handler(Looper.getMainLooper()).postDelayed({
-                    if (!isSocketConnected && isFirstLaunch == 0 && socketConnectionCounter == 0) {
+                Handler(LOOPER).postDelayed({
+                    if (!isSocketConnected && isFirstLaunch == RESET_COUNTER && socketConnectionCounter == RESET_COUNTER) {
                         doConnectSocket()
                         socketConnectionCounter++
                     }
-                }, 500)
+                }, SEND_MESSAGE_DELAY)
             }else{
-                isFirstLaunch = 0
-                socketConnectionCounter = 0
+                isFirstLaunch = RESET_COUNTER
+                socketConnectionCounter = RESET_COUNTER
             }
         })
+
+        startForegroundNotification()
     }
 
 
@@ -225,7 +232,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
-
 
         startForegroundNotification()
         return START_NOT_STICKY
@@ -237,7 +243,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         val foregroundNotification =
                 createNotification(this, CHANNEL_ID, pendingIntent, "Nashmi Service", "Background service is running", false)
         notificationManager.notify(1, foregroundNotification)
-        this.startForeground(1, foregroundNotification)
+        startForeground(1, foregroundNotification)
     }
 
     private fun subscribeSocketError() {
@@ -250,11 +256,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             if (errorType == UNAUTHORIZED /*|| errorType == DISALLOWED_OPERATION*/) {
                 try {
                     syncRefreshToken()
-                    Handler(Looper.getMainLooper()).postDelayed({
+                    Handler(LOOPER).postDelayed({
                         if (isSocketConnected && event != null && parameters != null) {
                             sendMessage(event!!, parameters!!)
                         }
-                    }, 500)
+                    }, SEND_MESSAGE_DELAY)
                 } catch (e: InterruptedException) {
                     e.printStackTrace()
                 }
@@ -313,7 +319,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onDestroy() {
         super.onDestroy()
         isServiceFinished = true
-        isFirstLaunch = 0
+        isFirstLaunch = RESET_COUNTER
         try {
             connection!!.disconnect()
             connection!!.removeListener(this)
