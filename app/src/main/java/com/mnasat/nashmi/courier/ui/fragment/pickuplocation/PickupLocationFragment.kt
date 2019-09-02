@@ -49,6 +49,8 @@ import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.*
+import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.LocationPermissionActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -254,7 +256,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                 if (map != null && activity != null)
-                    placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_map_pin_grey)
+                    placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
             }
         })
 
@@ -546,7 +548,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             btnAccept -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     acceptOrderModel.orderId = orderId
-                    SocketService.instance?.sendMessage("AcceptOrder", acceptOrderModel)
+                    SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
                     btnAccept.isEnabled = false
                     progress_bar_pickup_location.visibility = View.VISIBLE
                     mainActivityViewModel.isDriverHasOrder()
@@ -568,7 +570,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         model.subscribeSocketError()
                         observeOrderDetails.postValue(null)
                         acceptOrderModel.orderId = orderId
-                        SocketService.instance?.sendMessage("DeclineOrder", acceptOrderModel)
+                        SocketService.instance?.sendMessage(DECLINE_ORDER, acceptOrderModel)
                         dismissView()
                     } else
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()

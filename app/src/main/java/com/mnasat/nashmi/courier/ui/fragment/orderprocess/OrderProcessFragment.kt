@@ -369,8 +369,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
                 }
                 status = it.response.order.orderStatus
-                orderId = it.response.order.id
+                if (status <= 2) {
+                    finishOrder()
+                    mListener?.onOrderProcessFragmentInteract()
+                    return@Observer
+                }
 
+                orderId = it.response.order.id
                 if (orderId == null) {
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 }
@@ -385,11 +390,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         .plus(" ")
                         .plus(getString(R.string.sar))
 
-                if (status <= 2) {
-                    finishOrder()
-                    mListener?.onOrderProcessFragmentInteract()
-                    return@Observer
-                }
+
                 updateOrderStatusModel.orderId = it.response.order.id
                 FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
                 step = status - 2
@@ -455,7 +456,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         model.listenToOrderCanceled()
 
 
-        //socket
+        //socket update order status
         model.orderStatusResponse.observe(this, Observer {
             updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
 
@@ -495,8 +496,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 setUiData()
             }
         })
-
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -595,6 +594,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 if (NetworkingUtils.isNetworkConnected) {
                     val cancelOrderDialog = CancelOrderDialog()
                     cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
+
                         override fun cancelOrder(reasonId: Int) {
 
                             val cancelOrder = CancelOrderModel()
@@ -688,7 +688,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     override fun onStop() {
         super.onStop()
         isDirectionDrawn = false
-
     }
 
     fun resetChatBadgeMessages() {
@@ -774,7 +773,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                         map.clear()
                                         addMapMarker()
                                         getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-
                                         placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
                                     } catch (e: KotlinNullPointerException) {
                                         e.printStackTrace()
@@ -789,7 +787,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                     map.clear()
                                     addMapMarker()
                                     getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
-
                                     placeMarkerVectorOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
                                 }
                         }, DRAW_DIRECTION_DELAY_TIME)
