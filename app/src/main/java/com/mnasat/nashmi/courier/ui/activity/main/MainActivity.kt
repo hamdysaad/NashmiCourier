@@ -301,7 +301,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isUpdateLocationOn = false
         var isFcmSent = false
         var isNotificationChat = false
-        var isOrderFinished = false
+        var isOrderFinished = true
     }
 
     private var counter = 0
@@ -325,8 +325,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var orderDetails: Response? = null
     lateinit var mainActivityViewModel: MainActivityViewModel
     lateinit var orderProcessViewModel: OrderProcessViewModel
-    private var isLaunchServiceLiveData = MutableLiveData<Boolean>()
-    private var isLaunchService = false
     var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver

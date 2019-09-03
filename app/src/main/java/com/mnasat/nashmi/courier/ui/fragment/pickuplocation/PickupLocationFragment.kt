@@ -13,16 +13,11 @@ import android.location.LocationManager
 import android.os.Bundle
 import android.os.Handler
 import androidx.core.app.ActivityCompat
-import androidx.core.app.ActivityOptionsCompat
-import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.AnimationUtils
-import android.widget.FrameLayout
 import android.widget.Toast
-import androidx.navigation.Navigation
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction
@@ -31,8 +26,6 @@ import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
 import com.github.angads25.toggle.interfaces.OnToggledListener
 import com.github.angads25.toggle.model.ToggleableView
-import com.google.android.gms.common.GooglePlayServicesNotAvailableException
-import com.google.android.gms.common.GooglePlayServicesRepairableException
 import com.google.android.gms.common.api.ResolvableApiException
 import com.google.android.gms.location.*
 import com.google.android.gms.location.places.ui.PlacePicker
@@ -45,7 +38,6 @@ import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.*
@@ -56,8 +48,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PolygonUtils.areas
-import com.mnasat.nashmi.courier.utilis.PolygonUtils.destinationAreaName
-import com.mnasat.nashmi.courier.utilis.PolygonUtils.polygonArea
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
@@ -130,8 +120,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     var isOnline = false
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     var currentLatLng: LatLng? = null
-    private lateinit var destination: LatLng
-    private lateinit var source: LatLng
+    private var isFirstLaunch = false
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -175,7 +164,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         super.onViewCreated(view, savedInstanceState)
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
-//        acceptOrRejectUi()
         btn_detect_location.setOnClickListener(this)
         btnAccept.setOnClickListener(this)
         btnReject.setOnClickListener(this)
@@ -193,16 +181,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (NetworkingUtils.isNetworkConnected) {
             model.listenToDeclineOrder()
             model.listenToOrderDismiss()
-//            model.listenToOrderAssigned()
-
+            model.listenToOrderAssigned()
         } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
 
-       /* model.isOrderAssigned.observe(this, Observer {
-            if (it == null) return@Observer
-            Log.d(TAG, it.toString())
-        })*/
+
         model.driverStatus.observe(this, Observer {
             if (it != null)
                 Log.d("PickupLocationFragment", it)
@@ -242,7 +226,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
         })
 
-        model.isOrderAssigned.observe(this, Observer {
+        model.isOrderAssigned.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
 
             btnAccept.isEnabled = true
@@ -290,7 +274,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     }
                 }
             } else {
-                detectLocation(false)
+                detectLocation(false, false)
                 MainActivity.isOrderFinished = true
                 (activity as MainActivity).setFloatingButtonVisibility(false)
             }
@@ -343,10 +327,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onResume() {
         super.onResume()
-
-
         if (isOrderFromSocket) {
-
             if (NetworkingUtils.isNetworkConnected) {
                 mainActivityViewModel.mLDDriverStateResponse.postValue(null)
                 mainActivityViewModel.getDriverStates()
@@ -356,7 +337,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
 
         Handler().postDelayed({
-            detectLocation(false)
+            detectLocation(false, true)
             activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
         }, 100)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
@@ -377,7 +358,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
 
         if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
-            setUpMap()
+            setUpMap(false)
         }
 
 
@@ -459,15 +440,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         map?.uiSettings?.isCompassEnabled = false
         map?.setOnMarkerClickListener(this)
 
-
         setMapStyle(map!!, activity!!, TAG)
-        setUpMap()
-
-
-        if (mGeoApiContext == null) {
-            mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
-        }
-
+        setUpMap(isFirstLaunch)
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
@@ -510,7 +484,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         when (v) {
             btn_detect_location -> {
                 if (NetworkingUtils.isNetworkConnected)
-                    detectLocation(true)
+                    detectLocation(true, true)
                 else
                     Toast.makeText(activity, activity!!.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
@@ -518,8 +492,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (NetworkingUtils.isNetworkConnected) {
                     acceptOrderModel.orderId = orderId
                     SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
-                    model.listenToOrderAssigned()
-                    btnAccept.isEnabled = false
+//                    model.listenToOrderAssigned()
+//                    btnAccept.isEnabled = false
 
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
@@ -651,7 +625,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
     }
 
-    private fun setUpMap() {
+    private fun setUpMap(isFirstLaunch: Boolean) {
         if (ActivityCompat.checkSelfPermission(activity!!,
                         android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             counter++
@@ -673,7 +647,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         map?.isMyLocationEnabled = false
         map?.mapType = GoogleMap.MAP_TYPE_NORMAL
 //        ivMask.visibility = View.GONE
-        detectLocation(true)
+        if (isFirstLaunch)
+            detectLocation(true, true)
+        else
+            detectLocation(true, false)
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
@@ -683,6 +660,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 // If request is cancelled, the result arrays are empty.
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                     onMapReady(map!!)
+                    isFirstLaunch = true
                 }
         }
     }
@@ -724,11 +702,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private fun dismissView() {
         Handler().postDelayed({
             try {
-
                 disableBackButton(rootView, false, activity!!)
                 observeOrderDetails.postValue(null)
                 map!!.clear()
-                detectLocation(true)
+                detectLocation(true, true)
 
             } catch (e: NullPointerException) {
                 e.printStackTrace()
@@ -739,8 +716,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         pickupItemLocation = null
         dropOffItemLocation = null
         try {
-            map!!.clear()
-            detectLocation(true)
+            /*  map!!.clear()
+              detectLocation(true)*/
             driverOnOrOffContainer.visibility = View.VISIBLE
             btn_detect_location.visibility = View.VISIBLE
             animateAcceptAndRejectToGone()
@@ -761,7 +738,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (resultCode == Activity.RESULT_OK) {
                 if (map != null) {
-                    detectLocation(true)
+                    detectLocation(true, true)
                 }
             }
         }
@@ -810,7 +787,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
     @SuppressLint("MissingPermission")
-    private fun detectLocation(animateCamera: Boolean) {
+    private fun detectLocation(animateCamera: Boolean, isDrawPolygon: Boolean) {
         if (activity != null && fusedLocationClient.lastLocation != null) {
             fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
                 // Got last known location. In some rare situations this can be null.
@@ -827,17 +804,23 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location)
 
 
-                    launch(Dispatchers.Main) {
-                        if (!isInternetConnected(context!!))
-                            return@launch
+                    if (isDrawPolygon) {
+                        Handler().postDelayed({
+                            launch(Dispatchers.Main) {
+                                if (!isInternetConnected(context!!))
+                                    return@launch
 
 
-                        model.getAllPolygonsGeometry().observe(this@PickupLocationFragment, Observer {
-                            areas = PolygonUtils.drawPolygonsGeometryMap(map!!, it.response.geometries)
-                            isInBolygon = PolygonUtils.inPolygonAreas(lastLocation!!.latitude, lastLocation!!.longitude)
-                            isInBolygonLiveData.postValue(isInBolygon)
+                                model.getAllPolygonsGeometry().observe(this@PickupLocationFragment, Observer {
+                                    areas = PolygonUtils.drawPolygonsGeometryMap(map!!, it.response.geometries)
+                                    isInBolygon = PolygonUtils.inPolygonAreas(lastLocation!!.latitude, lastLocation!!.longitude)
+                                    isInBolygonLiveData.postValue(isInBolygon)
 
-                        })
+                                    isFirstLaunch = false
+                                })
+
+                            }
+                        }, 100)
 
                     }
                 }

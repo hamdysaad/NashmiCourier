@@ -138,7 +138,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
 
     fun listenToOrderAssigned() {
-        mSocketService?.subscribe(ORDER_ACCEPTED, HubEventListener {
+        mSocketService?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
             val statusObject = it!!.arguments[0].asBoolean
             isOrderAssigned.postValue(statusObject)
             Log.d(TAG,it.toString())

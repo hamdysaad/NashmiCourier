@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.ui.activity.forceUpdate
+package com.mnasat.nashmi.courier.ui.activity.forceUpdate
 
 import android.content.Intent
 import android.net.Uri

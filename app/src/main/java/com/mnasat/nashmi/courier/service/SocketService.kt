@@ -290,6 +290,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
 
+
+
     private fun onOrderReceived(orderDetails: String) {
         val mainActivityIntent = Intent(ORDER_DETAILS)
         mainActivityIntent.putExtra(NOTIFICATION_DATA, orderDetails)

@@ -2,12 +2,8 @@ package com.mnasat.nashmi.courier.ui.activity.splash
 
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageInfo
-import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.AsyncTask
 import android.os.Bundle
 import android.os.Handler
 import android.view.View
@@ -27,22 +23,18 @@ import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import io.fabric.sdk.android.Fabric
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
-import org.jsoup.Jsoup
-import java.io.IOException
 import com.mnasat.nashmi.courier.utilis.IS_MOBILE_VERIFIED
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.logEvent
 import com.mnasat.nashmi.courier.utilis.logView
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 import com.mnasat.nashmi.courier.utilis.restartApp
-import com.mnasat.nashmi.ui.activity.forceUpdate.ForceUpdateActivity
+import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
-import kotlinx.android.synthetic.main.activity_splash.*
 import kotlinx.android.synthetic.main.force_update_view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import java.util.concurrent.ExecutionException
 
 class SplashActivity : BaseActivity(), View.OnClickListener {
     companion object {
