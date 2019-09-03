@@ -44,7 +44,10 @@ public class Order implements Serializable
     private String imageBase64String;
     @SerializedName("imageUrl")
     @Expose
-    private Object imageUrl;
+    private String imageUrl;
+    @SerializedName("invoiceImageUrl")
+    @Expose
+    private String invoiceImageUrl;
     @SerializedName("promoCode")
     @Expose
     private Object promoCode;
@@ -71,6 +74,38 @@ public class Order implements Serializable
     @Expose
     private List<Item> items = null;
 
+
+    public void setOrderNumber(String orderNumber) {
+        this.orderNumber = orderNumber;
+    }
+
+    public String getInvoiceImageUrl() {
+        return invoiceImageUrl;
+    }
+
+    public void setInvoiceImageUrl(String invoiceImageUrl) {
+        this.invoiceImageUrl = invoiceImageUrl;
+    }
+
+    public void setDistance(Double distance) {
+        this.distance = distance;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
+    public void setDeliveryFee(Double deliveryFee) {
+        this.deliveryFee = deliveryFee;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    public void setItems(List<Item> items) {
+        this.items = items;
+    }
 
     private final static long serialVersionUID = -2993482903897103729L;
 
@@ -170,11 +205,11 @@ public class Order implements Serializable
         this.imageBase64String = imageBase64String;
     }
 
-    public Object getImageUrl() {
+    public String getImageUrl() {
         return imageUrl;
     }
 
-    public void setImageUrl(Object imageUrl) {
+    public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
     }
 

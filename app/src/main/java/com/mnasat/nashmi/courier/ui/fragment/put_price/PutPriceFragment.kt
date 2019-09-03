@@ -142,25 +142,6 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     }
 
 
-    /*  override fun onAttach(activity: Context) {
-          super.onAttach(activity)
-
-          // This makes sure that the container activity has implemented
-          // the callback interface. If not, it throws an exception
-          try {
-              mListener = activity as OnIssueInvoiceFragmentInteraction
-          } catch (e: ClassCastException) {
-              throw ClassCastException("$activity must implement TextClicked")
-          }
-
-      }
-
-
-      override fun onDetach() {
-          super.onDetach()
-          mListener = null
-      }*/
-
     private fun initImageChooser() {
         EasyImage.configuration(activity!!)
                 .setImagesFolderName("Nashmi images")
@@ -187,6 +168,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
                 val imagePath = imageFiles[0].absoluteFile.toString()
                 base64Image = encodeToBase64(imagePath)
+
 
                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
 //                    imageBitmapData(BitmapFactory.decodeFile(imageFiles[0].absolutePath))

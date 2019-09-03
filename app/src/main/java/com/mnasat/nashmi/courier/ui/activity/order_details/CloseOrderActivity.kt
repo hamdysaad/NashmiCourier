@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.*
 import android.os.Bundle
@@ -25,7 +26,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
@@ -52,7 +55,9 @@ class CloseOrderActivity : BaseActivity(),
                     makeCall(this, user?.user!!.phoneNumber)
             }
             btnCloseOrder -> finish()
+
             ivBack -> finish()
+
             tvOrderPrice -> {
 
                 when {
@@ -68,6 +73,14 @@ class CloseOrderActivity : BaseActivity(),
                         Toast.makeText(this, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
 
                     else -> Toast.makeText(this, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+                }
+            }
+
+
+            ivOrderPrice -> {
+                if (isImageInvoiced) {
+                    startActivity(Intent(this, PhotoViewActivity::class.java)
+                            .putExtra(PHOTO_URL, imgPath))
                 }
             }
         }
@@ -110,6 +123,8 @@ class CloseOrderActivity : BaseActivity(),
     private var user: Response? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private lateinit var viewModel: OrderDetailsViewModel
+    private var isImageInvoiced = false
+    private var imgPath = ApiUrls.BASE_URL + "ordering/"
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -120,9 +135,7 @@ class CloseOrderActivity : BaseActivity(),
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
 
         viewModel = ViewModelProviders.of(this).get(OrderDetailsViewModel::class.java)
-        setBackButtonDirection()
-//        setupFragmentPopListener()
-
+//        setBackButtonDirection()
         lastLocationLiveData.observe(this, Observer {
             detectLocation(false)
         })
@@ -154,6 +167,11 @@ class CloseOrderActivity : BaseActivity(),
         viewModel.observedOrderDetailsResponse.observe(this, Observer {
             if (it != null) {
                 user = it.response
+                if (it.response != null && it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
+//                    Picasso.with(this).load(it.response.order.imageUrl).into(ivImage)
+                    ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
+                    isImageInvoiced = true
+                }
                 setUserData(true)
             }
         })
@@ -163,6 +181,7 @@ class CloseOrderActivity : BaseActivity(),
         btnCloseOrder.setOnClickListener(this)
         ivBack.setOnClickListener(this)
         tvOrderPrice.setOnClickListener(this)
+        ivOrderPrice.setOnClickListener(this)
     }
 
     override fun onMapReady(googleMap: GoogleMap?) {
@@ -176,7 +195,7 @@ class CloseOrderActivity : BaseActivity(),
     }
 
 
-    private fun setBackButtonDirection(){
+    private fun setBackButtonDirection() {
         when (getAppLanguage()) {
             "en-US" -> {
                 ivBack.rotationY = -180f
@@ -222,7 +241,7 @@ class CloseOrderActivity : BaseActivity(),
             if (user!!.order != null) {
                 tvDeliveryFees.text = user!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
 
-                if (user!!.order.orderStatus == 2 || user!!.order.orderStatus == 3 || user!!.order.orderStatus == 4 || user!!.order.orderStatus == 5){
+                if (user!!.order.orderStatus == 2 || user!!.order.orderStatus == 3 || user!!.order.orderStatus == 4 || user!!.order.orderStatus == 5) {
                     ibCall.visibility = View.VISIBLE
                 }
             }
@@ -283,7 +302,7 @@ class CloseOrderActivity : BaseActivity(),
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
             else
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-            placeMarkerOnMap(currentLatLng, USER_CURRENT_LOCATION_TYPE, map!!, this,R.drawable.ic_map_pin)
+            placeMarkerOnMap(currentLatLng, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_map_pin)
         }
     }
 
