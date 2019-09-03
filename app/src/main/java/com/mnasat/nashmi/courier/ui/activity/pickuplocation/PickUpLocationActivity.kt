@@ -87,11 +87,6 @@ class PickUpLocationActivity : BaseActivity(), OnMapReadyCallback, GoogleMap.OnM
 
 
 
-        linear_layout_search_area.setOnClickListener {
-            progress_bar_pickup_location.visibility = View.VISIBLE
-            loadPlacePicker()
-        }
-
         btn_detect_location.setOnClickListener {
             detectLocation()
         }

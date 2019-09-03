@@ -8,29 +8,27 @@ import android.content.pm.PackageManager
 import android.location.Location
 import androidx.core.app.ActivityCompat
 import android.widget.Toast
-import com.google.android.gms.common.api.ResolvableApiException
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
-import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
 
 class LocationUtils {
     val currentLatLng = MutableLiveData<LatLng>()
 
     @SuppressLint("MissingPermission")
     fun getCurrentLatLng(activity: Activity) {
+        val LOCATION_PERMISSION_REQUEST_CODE = 1
         if (!isLocationServiceEnabled(activity.applicationContext)) {
             Toast.makeText(activity, "please open GPS", Toast.LENGTH_SHORT).show()
             return
         }
 
 
-        var locationRequest: LocationRequest
-        var fusedLocationClient: FusedLocationProviderClient
+        var locationRequest: LocationRequest = LocationRequest()
+        var fusedLocationClient: FusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(activity)
         var locationCallback: LocationCallback
         var lastLocation: Location
 
 
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity)
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(p0: LocationResult) {
                 super.onLocationResult(p0)
@@ -41,7 +39,6 @@ class LocationUtils {
             }
         }
 
-        locationRequest = LocationRequest()
         locationRequest.interval = 10000
         locationRequest.fastestInterval = 5000
         locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
@@ -57,9 +54,9 @@ class LocationUtils {
                             android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(activity,
                         arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
-                        PickUpLocationActivity.LOCATION_PERMISSION_REQUEST_CODE)
+                        LOCATION_PERMISSION_REQUEST_CODE)
             }
-            fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null /* Looper */)
+            fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null )
         }
 
 

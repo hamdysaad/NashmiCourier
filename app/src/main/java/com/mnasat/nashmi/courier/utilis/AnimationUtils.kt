@@ -50,7 +50,7 @@ fun View.slideUp(duration: Int = 500/*,activity: Activity,viewHeight : Float*/) 
 //    val animate = TranslateAnimation(0f, 0f, viewHeight, 0f)
     val animate = TranslateAnimation(0f, 0f, 0f, 0f-height.toFloat())
     animate.duration = duration.toLong()
-    animate.fillAfter = true
+    animate.fillAfter = false
     this.startAnimation(animate)
     visibility = View.GONE
 }
@@ -58,6 +58,7 @@ fun View.slideUp(duration: Int = 500/*,activity: Activity,viewHeight : Float*/) 
 fun View.slideDown(duration: Int = 500) {
     visibility = View.VISIBLE
     val animate = TranslateAnimation(0f, 0f,0-height.toFloat(), 0f)
+//    val animate = TranslateAnimation(0f, 0f,0-height.toFloat(), 70f)
     animate.duration = duration.toLong()
     animate.fillAfter = false
     this.startAnimation(animate)
