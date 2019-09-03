@@ -166,10 +166,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
         mapFragment!!.getMapAsync(this)
         job = Job()
-//        ivMask = rootView.findViewById(R.id.ivMask)
-        /*activity?.runOnUiThread {
-            createLocationRequest()
-        }*/
+
         return rootView
     }
 
@@ -179,7 +176,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
 //        acceptOrRejectUi()
-        linear_layout_search_area.setOnClickListener(this)
         btn_detect_location.setOnClickListener(this)
         btnAccept.setOnClickListener(this)
         btnReject.setOnClickListener(this)
@@ -267,30 +263,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 dismissView()
             }
         })
-
-        /*mainActivityViewModel.isDriverHasOrderLiveData.observe(this, Observer {
-            if (it != null) {
-                btnAccept.isEnabled = true
-                progress_bar_pickup_location.visibility = View.GONE
-                if (it.response != null) {
-                    isOrderAccepted = true
-                    isOrderFromSocket = false
-
-                    // model.subscribeSocketError()
-                    mListener?.onOrderAccepted(response)
-                    resetMapData()
-                } else {
-                    FastSave.getInstance().deleteValue(ORDER_ID)
-                    MainActivity.isOrderFinished = true
-                    pickupItemLocation = null
-                    isOrderFromSocket = false
-                    isOrderAccepted = false
-                    clientData = null
-                    dismissView()
-                }
-            }
-        })*/
-
 
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
@@ -812,7 +784,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 placeMarkerVectorOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
-            progress_bar_pickup_location.visibility = View.INVISIBLE
         }
     }
 

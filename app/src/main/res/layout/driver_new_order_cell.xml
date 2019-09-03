@@ -9,32 +9,18 @@
     android:background="@drawable/driver_new_order_bg">
 
 
-    <TextView
-        android:id="@+id/textView9"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/new_order"
-        android:textColor="@color/yellow_orange"
-        android:textSize="20sp"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/headerContainer"
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="20dp"
         android:layout_marginEnd="10dp"
         android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView9">
+        app:layout_constraintTop_toTopOf="parent">
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/civClientImage"
@@ -51,14 +37,14 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="15dp"
-            tools:text="عزيز محمد"
             android:textColor="@color/paynegrey"
             android:textSize="15sp"
             app:layout_constraintEnd_toStartOf="@+id/civClientImage"
-            app:layout_constraintTop_toTopOf="@+id/civClientImage" />
+            app:layout_constraintTop_toTopOf="@+id/civClientImage"
+            tools:text="عزيز محمد" />
 
 
-        <com.willy.ratingbar.ScaleRatingBar xmlns:app="http://schemas.android.com/apk/res-auto"
+        <com.willy.ratingbar.ScaleRatingBar
             android:id="@+id/simpleRatingBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
