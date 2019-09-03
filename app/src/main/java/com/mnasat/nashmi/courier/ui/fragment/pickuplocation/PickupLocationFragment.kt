@@ -53,10 +53,13 @@ import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.coroutines.*
 import java.lang.ClassCastException
+import java.lang.Exception
 import java.lang.NullPointerException
 import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
+const val ACTIVE_MARKER_ID = 1
+const val INACTIVE_MARKER_ID = 2
 
 open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
@@ -92,7 +95,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     private val TAG = PickupLocationFragment::class.java.simpleName
     private var job: Job? = null
-    private var mGeoApiContext: GeoApiContext? = null
     var map: GoogleMap? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     var lastLocation: Location? = null
@@ -114,13 +116,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     var clientData: String? = null
     var orderId: String? = null
     var acceptOrderModel = com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel()
-    //    lateinit var ivMask: FrameLayout
     private var mListener: OnPickupLocationFragmentInteract? = null
     var isOrderFromSocket = false
     var isOnline = false
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     var currentLatLng: LatLng? = null
     private var isFirstLaunch = false
+    private var inactiveMarkerId = 0
+    private var activeMarkerId = -1
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -221,8 +224,16 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (it != null && it == false) {
                 val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-                if (map != null && activity != null)
-                    placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
+                if (map != null && activity != null) {
+//                    placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
+                    try {
+//                        inactiveMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location, INACTIVE_MARKER_ID).tag as Int
+                        placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
+                    } catch (e: Exception) {
+
+                    }
+
+                }
             }
         })
 
@@ -235,6 +246,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 isOrderFromSocket = false
                 mListener?.onOrderAccepted(response)
                 resetMapData()
+
             } else {
                 FastSave.getInstance().deleteValue(ORDER_ID)
                 MainActivity.isOrderFinished = true
@@ -317,6 +329,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 setUIData()
                 if (map != null && pickupItemLocation != null && currentLatLng != null && activity != null) {
                     getDirections(currentLatLng!!, pickupItemLocation!!, activity!!, map!!)
+//                    activeMarkerId = placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, ACTIVE_MARKER_ID).tag as Int
                     placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
                 } else {
                     isMapInitialized = false
@@ -612,7 +625,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
                             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
                             )
-                            placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location)
+//                            activeMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
+                           placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location)
                         }
 
                     } catch (e: NullPointerException) {
@@ -745,6 +759,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (requestCode == PLACE_PICKER_REQUEST) {
             if (resultCode == Activity.RESULT_OK) {
                 val place = PlacePicker.getPlace(data, activity)
+//                activeMarkerId = placeMarkerVectorOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
                 placeMarkerVectorOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
@@ -801,7 +816,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     else
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     if (map != null && activity != null)
-                        placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location)
+//                        activeMarkerId = placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
+                         placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location)
 
 
                     if (isDrawPolygon) {

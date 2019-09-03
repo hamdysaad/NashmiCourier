@@ -260,7 +260,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private lateinit var model: OrderProcessViewModel
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
-    private var mGeoApiContext: GeoApiContext? = null
     lateinit var easyWayLocation: EasyWayLocation
     private var lati: Double? = null
     private var longi: Double? = null
@@ -294,7 +293,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var userData: Response? = null
     var args: Bundle? = null
     lateinit var rootView: View
-    lateinit var ivMask: FrameLayout
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     var locationName = ""
     var orderItems: ArrayList<Item> = ArrayList()
@@ -313,7 +311,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
         job = Job()
-        ivMask = rootView.findViewById(R.id.ivMask)
 
         tvOrderPrice = rootView.findViewById(R.id.tv_order_cost_driver_process)
 
@@ -754,14 +751,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         oldLocationLat = easyWayLocation.latitude
         oldLocationLong = easyWayLocation.longitude
-
-        launch(Dispatchers.IO) {
-            if (mGeoApiContext == null) {
-                mGeoApiContext = GeoApiContext.Builder().apiKey(getString(R.string.google_maps_key)).build()
-            }
-        }
-
-        ivMask.visibility = View.GONE
 
 
         orderStep.observe(this, Observer {

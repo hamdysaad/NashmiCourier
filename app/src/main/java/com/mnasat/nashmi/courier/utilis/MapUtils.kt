@@ -122,7 +122,7 @@ fun getAddress(latLng: LatLng, activity: Activity): String {
 }
 
 
-fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity,icon : Int) {
+fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int) {
 //    map.clear()
     val markerOptions = MarkerOptions().position(location)
     val titleStr = getAddress(location, activity)  // add these two lines
@@ -135,15 +135,31 @@ fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Acti
 }
 
 
-fun placeMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity,icon : Int) {
+fun placeMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int) {
+//    map.clear()
+    val markerId = 1
+    val markerOptions = MarkerOptions().position(location)
+    val titleStr = getAddress(location, activity)  // add these two lines
+    markerOptions.title(titleStr)
+    if (type == 1) { //user current location
+        markerOptions.icon(bitmapDescriptorFromVector(activity, icon))
+    }
+    val marker = map.addMarker(markerOptions)
+    marker.tag = markerId
+}
+
+
+fun placeMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int,markerId :Int) : Marker {
 //    map.clear()
     val markerOptions = MarkerOptions().position(location)
     val titleStr = getAddress(location, activity)  // add these two lines
     markerOptions.title(titleStr)
     if (type == 1) { //user current location
-        markerOptions.icon(bitmapDescriptorFromVector(activity,icon))
+        markerOptions.icon(bitmapDescriptorFromVector(activity, icon))
     }
-    map.addMarker(markerOptions)
+    val marker = map.addMarker(markerOptions)
+    marker.tag = markerId
+    return marker
 }
 
 
@@ -157,7 +173,7 @@ private fun bitmapDescriptorFromVector(context: Context, vectorResId: Int): Bitm
 }
 
 
- fun startLocationUpdates(activity: Activity, locationCallback: LocationCallback, locationRequest: LocationRequest,fusedLocationClient: FusedLocationProviderClient) {
+fun startLocationUpdates(activity: Activity, locationCallback: LocationCallback, locationRequest: LocationRequest, fusedLocationClient: FusedLocationProviderClient) {
     if (ActivityCompat.checkSelfPermission(activity,
                     android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
         ActivityCompat.requestPermissions(activity,
@@ -169,7 +185,7 @@ private fun bitmapDescriptorFromVector(context: Context, vectorResId: Int): Bitm
 }
 
 fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double?, pickupLocationLng: Double?,
-                                            dropoffLocationLat: Double?, dropoffLocationLng: Double?): Float {
+                                    dropoffLocationLat: Double?, dropoffLocationLng: Double?): Float {
     val firstLocation = Location("")
     if (pickupLocationLat != null && pickupLocationLng != null && dropoffLocationLat != null && dropoffLocationLng != null) {
         firstLocation.latitude = pickupLocationLat
@@ -187,7 +203,7 @@ fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double?, pickupLocationLn
 
 
 fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
-                                    dropoffLocationLat: Double?, dropoffLocationLng: Double?): Boolean {
+                    dropoffLocationLat: Double?, dropoffLocationLng: Double?): Boolean {
     val firstLocation = Location("")
     if (pickupLocationLat != null && pickupLocationLng != null && dropoffLocationLat != null && dropoffLocationLng != null) {
         firstLocation.latitude = pickupLocationLat
@@ -197,8 +213,8 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
         secondLocation.latitude = dropoffLocationLat
         secondLocation.longitude = dropoffLocationLng
 
-        return firstLocation.distanceTo(secondLocation)  <= 500
-    }else
+        return firstLocation.distanceTo(secondLocation) <= 500
+    } else
         return false
 }
 

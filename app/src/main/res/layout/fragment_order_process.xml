@@ -26,18 +26,6 @@
         android:visibility="gone"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <FrameLayout
-        android:id="@+id/ivMask"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/pattern_bg"
-        android:scaleType="fitXY"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-    </FrameLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintLayout9"
@@ -150,19 +138,17 @@
         <!--place holder-->
 
 
-
-
-            <ImageButton
-                android:id="@+id/btnOrderDetails"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/cornered_yellow"
-                android:src="@drawable/details"
-                app:layout_constraintBottom_toBottomOf="@+id/btnChangeStatus"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_weight="1"
-                app:layout_constraintTop_toTopOf="@+id/btnChangeStatus" />
+        <ImageButton
+            android:id="@+id/btnOrderDetails"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/cornered_yellow"
+            android:src="@drawable/details"
+            app:layout_constraintBottom_toBottomOf="@+id/btnChangeStatus"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintTop_toTopOf="@+id/btnChangeStatus" />
 
         <Button
             android:id="@+id/btnChangeStatus"
@@ -182,8 +168,6 @@
             app:layout_constraintHorizontal_weight="2"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ib_chat_driver_order_process" />
-
-
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
