@@ -33,7 +33,7 @@ class OrderDetailsDialog : View.OnClickListener, OrderDetailsAdapter.OnItemClick
     var dialog: Dialog? = null
 
     private var ivClose: ImageView? = null
-    private var rvDetails: androidx.recyclerview.widget.RecyclerView? = null
+    private var rvDetails: RecyclerView? = null
     var context: Context? = null
     var mListener: OrderDetailsListener? = null
     private var reasonsList: ArrayList<Response>? = null
@@ -51,7 +51,7 @@ class OrderDetailsDialog : View.OnClickListener, OrderDetailsAdapter.OnItemClick
         rvDetails = dialog?.findViewById(R.id.rvDetails)
         ivClose = dialog?.findViewById(R.id.ivClose)
 
-        rvDetails?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
+        rvDetails?.layoutManager = LinearLayoutManager(context)
         orderDetailsAdapter = OrderDetailsAdapter(items, context!!, this)
         rvDetails?.adapter = orderDetailsAdapter
 

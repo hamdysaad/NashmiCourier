@@ -18,6 +18,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction
@@ -37,6 +39,8 @@ import com.google.android.gms.maps.model.*
 import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
@@ -65,7 +69,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , CoroutineScope, MainActivityListener
-        , View.OnClickListener, OnToggledListener {
+        , View.OnClickListener, OnToggledListener, OrderDetailsAdapter.OnItemClickListener {
+    override fun onOrderDetailsItemClick(pos: Int) {
+
+    }
 
     interface OnPickupLocationFragmentInteract {
         fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location?)
@@ -124,6 +131,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var isFirstLaunch = false
     private var inactiveMarkerId = 0
     private var activeMarkerId = -1
+    private var orderDetailsAdapter: OrderDetailsAdapter? = null
+    private var orderItems: ArrayList<Item> = ArrayList()
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -167,10 +176,23 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         super.onViewCreated(view, savedInstanceState)
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
+        initOrderDetailsList()
+
         btn_detect_location.setOnClickListener(this)
         btnAccept.setOnClickListener(this)
         btnReject.setOnClickListener(this)
         toggleSwitch.setOnToggledListener(this)
+    }
+
+
+    private fun initOrderDetailsList() {
+        rvOrderItems?.layoutManager = LinearLayoutManager(context)
+        orderDetailsAdapter = OrderDetailsAdapter(orderItems, context!!, this)
+        rvOrderItems?.adapter = orderDetailsAdapter
+    }
+
+    private fun initOrderDetailsTouchListener(){
+
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -266,6 +288,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 isOrderFromSocket = false
                 response = orderStateResponse.response
                 clientData = response.toString()
+
+                if (orderStateResponse.response.order.items != null){
+                    orderItems.clear()
+                    orderItems.addAll(orderStateResponse.response.order.items)
+                    orderDetailsAdapter!!.notifyDataSetChanged()
+                }
                 when {
                     orderStateResponse.response.order.orderStatus == 2 -> {
                         Handler().postDelayed({
@@ -626,7 +654,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
                             )
 //                            activeMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                           placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location)
+                            placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location)
                         }
 
                     } catch (e: NullPointerException) {
@@ -817,7 +845,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     if (map != null && activity != null)
 //                        activeMarkerId = placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                         placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location)
+                        placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location)
 
 
                     if (isDrawPolygon) {
