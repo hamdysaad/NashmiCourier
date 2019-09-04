@@ -139,3 +139,14 @@ fun hideViewWithSlideDown(view: View){
     view.startAnimation(animate)
     view.visibility = View.GONE
 }
+
+fun slideViewDown(view: View){
+    val animate = TranslateAnimation(
+            0f,
+            0f,
+            0f,
+            view.height.toFloat())
+    animate.duration = 500
+    animate.fillAfter = false
+    view.startAnimation(animate)
+}

@@ -15,9 +15,11 @@ import android.os.Handler
 import androidx.core.app.ActivityCompat
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.view.MotionEventCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.akexorcist.googledirection.DirectionCallback
@@ -133,6 +135,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var activeMarkerId = -1
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var orderItems: ArrayList<Item> = ArrayList()
+    private var isOrderDetailsExpanded = false
+
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -177,6 +181,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
         initOrderDetailsList()
+        initOrderDetailsTouchListener()
 
         btn_detect_location.setOnClickListener(this)
         btnAccept.setOnClickListener(this)
@@ -191,8 +196,42 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         rvOrderItems?.adapter = orderDetailsAdapter
     }
 
-    private fun initOrderDetailsTouchListener(){
+    private fun initOrderDetailsTouchListener() {
 
+        orderItemsContainer.setOnTouchListener(View.OnTouchListener { v, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    Log.d(TAG, "Action was DOWN")
+                    if (isOrderDetailsExpanded) {
+                        slideViewDown(orderItemsContainer)
+                        isOrderDetailsExpanded = false
+                    }
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    Log.d(TAG, "Action was MOVE")
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    if (!isOrderDetailsExpanded) {
+                        showViewWithSlideUp(orderItemsContainer)
+                        isOrderDetailsExpanded = true
+                    }
+                    Log.d(TAG, "Action was UP")
+                    true
+                }
+                MotionEvent.ACTION_CANCEL -> {
+                    Log.d(TAG, "Action was CANCEL")
+                    true
+                }
+                MotionEvent.ACTION_OUTSIDE -> {
+                    Log.d(TAG, "Movement occurred outside bounds of current screen element")
+                    true
+                }
+                else -> v!!.onTouchEvent(event)
+            }
+
+        })
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -237,7 +276,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
             } else if (it != null && !it) {
-                MainActivity.isOrderFinished = false
+                MainActivity.isOrderFinished = true
             }
         })
 
@@ -289,7 +328,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 response = orderStateResponse.response
                 clientData = response.toString()
 
-                if (orderStateResponse.response.order.items != null){
+                if (orderStateResponse.response.order.items != null) {
                     orderItems.clear()
                     orderItems.addAll(orderStateResponse.response.order.items)
                     orderDetailsAdapter!!.notifyDataSetChanged()
@@ -314,7 +353,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     }
                 }
             } else {
-                detectLocation(false, false)
+                detectLocation(false, true)
                 MainActivity.isOrderFinished = true
                 (activity as MainActivity).setFloatingButtonVisibility(false)
             }
@@ -592,6 +631,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         }
         orderId = response?.order?.id
+        orderItems.clear()
+        if(response.items == null){
+            orderItems.addAll(response.order.items)
+        }else {
+            orderItems.addAll(response.items)
+        }
+        orderDetailsAdapter!!.notifyDataSetChanged()
         FastSave.getInstance().saveString(ORDER_ID, orderId)
         val clientProfilePic = response?.user?.profilePictureUrl
         if (clientProfilePic != null && clientProfilePic.isNotEmpty()) {
@@ -642,7 +688,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private val gpsReceiver = object : BroadcastReceiver() {
+    private
+    val gpsReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action == "android.location.PROVIDERS_CHANGED") {
                 val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
