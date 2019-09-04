@@ -80,7 +80,7 @@ class CloseOrderActivity : BaseActivity(),
             ivOrderPrice -> {
                 if (isImageInvoiced) {
                     startActivity(Intent(this, PhotoViewActivity::class.java)
-                            .putExtra(PHOTO_URL, imgPath))
+                            .putExtra(PHOTO_URL, imgPath+issueInvoiceImage))
                 }
             }
         }
@@ -125,6 +125,7 @@ class CloseOrderActivity : BaseActivity(),
     private lateinit var viewModel: OrderDetailsViewModel
     private var isImageInvoiced = false
     private var imgPath = ApiUrls.BASE_URL + "ordering/"
+    private var issueInvoiceImage = ""
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -169,6 +170,7 @@ class CloseOrderActivity : BaseActivity(),
                 user = it.response
                 if (it.response != null && it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
 //                    Picasso.with(this).load(it.response.order.imageUrl).into(ivImage)
+                    issueInvoiceImage = it.response.order.invoiceImageUrl
                     ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
                     isImageInvoiced = true
                 }
