@@ -198,28 +198,48 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     private fun initOrderDetailsTouchListener() {
 
-        orderItemsContainer.setOnTouchListener(View.OnTouchListener { v, event ->
+      /*  orderItemsContainer.setOnTouchListener(View.OnTouchListener { v, event ->
+
             when (event.action) {
-                MotionEvent.ACTION_DOWN -> {
-                    Log.d(TAG, "Action was DOWN")
-                    if (isOrderDetailsExpanded) {
-                        slideViewDown(orderItemsContainer)
-                        isOrderDetailsExpanded = false
-                    }
-                    true
-                }
+                *//*  MotionEvent.ACTION_DOWN -> {
+                     Log.d(TAG, "Action was DOWN")
+                     if (isOrderDetailsExpanded) {
+                         moveViewDownVertically(orderItemsContainer)
+                         isOrderDetailsExpanded = false
+                     }
+                     true
+                 }
+               *//*
+
+
                 MotionEvent.ACTION_MOVE -> {
                     Log.d(TAG, "Action was MOVE")
-                    true
-                }
-                MotionEvent.ACTION_UP -> {
                     if (!isOrderDetailsExpanded) {
-                        showViewWithSlideUp(orderItemsContainer)
+                        moveViewUpVertically(orderItemsContainer)
                         isOrderDetailsExpanded = true
+                    }else{
+                        moveViewDownVertically(orderItemsContainer)
+                        Handler().postDelayed({
+                            isOrderDetailsExpanded = false
+                        },300)
                     }
                     Log.d(TAG, "Action was UP")
                     true
                 }
+
+                *//*MotionEvent.ACTION_UP -> {
+                    if (!isOrderDetailsExpanded) {
+                        moveViewUpVertically(orderItemsContainer)
+                        isOrderDetailsExpanded = true
+                    }else{
+                        moveViewDownVertically(orderItemsContainer)
+                        Handler().postDelayed({
+                            isOrderDetailsExpanded = false
+                        },300)
+                    }
+                    Log.d(TAG, "Action was UP")
+                    true
+                }*//*
                 MotionEvent.ACTION_CANCEL -> {
                     Log.d(TAG, "Action was CANCEL")
                     true
@@ -231,7 +251,18 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 else -> v!!.onTouchEvent(event)
             }
 
-        })
+        })*/
+        orderItemsContainer.setOnClickListener {
+            if (!isOrderDetailsExpanded) {
+                moveViewUpVertically(orderItemsContainer)
+                isOrderDetailsExpanded = true
+            }else{
+                moveViewDownVertically(orderItemsContainer)
+                Handler().postDelayed({
+                    isOrderDetailsExpanded = false
+                },300)
+            }
+        }
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -466,9 +497,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {
             header.slideUp()
             hideViewWithSlideDown(driver_new_order_footer)
+            hideViewWithSlideDown(orderItemsContainer)
         } else {
             header.visibility = View.GONE
             driver_new_order_footer.visibility = View.GONE
+            orderItemsContainer.visibility = View.GONE
         }
         btnReject.isEnabled = true
     }
@@ -481,6 +514,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 disableBackButton(rootView, true, activity!!)
                 header?.slideDown()
                 showViewWithSlideUp(driver_new_order_footer)
+                showViewWithSlideUp(orderItemsContainer)
                 driverOnOrOffContainer?.visibility = View.GONE
                 btn_detect_location?.visibility = View.GONE
                 if (isOrderFromSocket) {
@@ -611,6 +645,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     private fun setUIData() {
+        orderItems.clear()
+        if (response.items == null) {
+            orderItems.addAll(response.order.items)
+        } else {
+            orderItems.addAll(response.items)
+        }
+        orderDetailsAdapter!!.notifyDataSetChanged()
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
 
@@ -631,13 +672,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         }
         orderId = response?.order?.id
-        orderItems.clear()
-        if(response.items == null){
-            orderItems.addAll(response.order.items)
-        }else {
-            orderItems.addAll(response.items)
-        }
-        orderDetailsAdapter!!.notifyDataSetChanged()
+
+
         FastSave.getInstance().saveString(ORDER_ID, orderId)
         val clientProfilePic = response?.user?.profilePictureUrl
         if (clientProfilePic != null && clientProfilePic.isNotEmpty()) {
@@ -653,7 +689,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         val dropOffGeoLocation = response?.order?.dropOffGeoLocation
         tvPlaceName?.text = pickupGeoLocation.toString()
         tvPlaceAddress?.text = dropOffGeoLocation.toString()
-
+        tvLocationName.text = pickupGeoLocation
 
         Handler().postDelayed({
 

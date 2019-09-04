@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
+import android.animation.ObjectAnimator
 import android.app.Activity
 import android.app.Application
 import android.content.Context
@@ -108,6 +109,34 @@ fun showViewWithSlideUp(view: View?){
                 0f,
                 0f,
                 view.height.toFloat(),
+                0f)
+        animate.duration = 500
+        animate.fillAfter = false
+        view.startAnimation(animate)
+    }
+}
+
+fun moveViewUpVertically(view :View){
+    ObjectAnimator.ofFloat(view, "translationY", -500f).apply {
+        duration = 300
+        start()
+    }
+}
+
+fun moveViewDownVertically(view :View){
+    ObjectAnimator.ofFloat(view, "translationY", 0f).apply {
+        duration = 300
+        start()
+    }
+}
+
+fun animateOrderDetailsWithSlideUp(view: View?){
+    if (view != null) {
+        view.visibility = View.VISIBLE
+        val animate = TranslateAnimation(
+                view.height.toFloat(),
+                0f,
+                view.height.toFloat()+200,
                 0f)
         animate.duration = 500
         animate.fillAfter = false
