@@ -80,7 +80,7 @@ class CloseOrderActivity : BaseActivity(),
             ivOrderPrice -> {
                 if (isImageInvoiced) {
                     startActivity(Intent(this, PhotoViewActivity::class.java)
-                            .putExtra(PHOTO_URL, imgPath+issueInvoiceImage))
+                            .putExtra(PHOTO_URL, issueInvoiceImage))
                 }
             }
         }
@@ -124,7 +124,7 @@ class CloseOrderActivity : BaseActivity(),
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private lateinit var viewModel: OrderDetailsViewModel
     private var isImageInvoiced = false
-    private var imgPath = ApiUrls.BASE_URL + "ordering/"
+//    private var imgPath = ApiUrls.BASE_URL + "ordering/"
     private var issueInvoiceImage = ""
 
 

@@ -738,7 +738,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     private fun isOrderRunning() {
-        if (FastSave.getInstance().getString(ORDER_ID, "") != null && FastSave.getInstance().getString(ORDER_ID, "").isNotEmpty()) {
+        if (!isOrderFinished) {
             fbOrderReceived.visibility = View.VISIBLE
         } else
             fbOrderReceived.visibility = View.GONE

@@ -318,7 +318,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
         })
 
-        model.isOrderAssigned.observe(viewLifecycleOwner, Observer {
+        /*model.isOrderAssigned.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
 
             btnAccept.isEnabled = true
@@ -337,7 +337,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 clientData = null
                 dismissView()
             }
-        })
+        })*/
 
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
@@ -598,6 +598,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
 //                    model.listenToOrderAssigned()
 //                    btnAccept.isEnabled = false
+
+                    isOrderAccepted = true
+                    isOrderFromSocket = false
+                    mListener?.onOrderAccepted(response)
+                    resetMapData()
 
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
