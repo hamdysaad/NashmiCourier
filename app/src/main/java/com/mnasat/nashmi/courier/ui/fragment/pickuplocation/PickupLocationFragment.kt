@@ -68,7 +68,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , CoroutineScope, MainActivityListener
-        , View.OnClickListener, OnToggledListener, OrderDetailsAdapter.OnItemClickListener, View.OnTouchListener {
+        , View.OnClickListener, OnToggledListener, OrderDetailsAdapter.OnItemClickListener, View.OnTouchListener, GestureDetector.OnDoubleTapListener {
 
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -135,7 +135,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var orderItems: ArrayList<Item> = ArrayList()
     private var isOrderDetailsExpanded = false
-    private var gestureDetector : GestureDetector? = null
+    private var gestureDetector: GestureDetector? = null
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -196,25 +196,55 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         return true
     }
 
-    private fun detectGestureSwipe(){
-        gestureDetector = GestureDetector(activity, object : OnSwipeListener() {
 
-           override fun onSwipe(direction: Direction): Boolean {
+    override fun onDoubleTap(event: MotionEvent?): Boolean {
+        Log.d(TAG, "onDoubleTap: $event")
+        return true
+    }
+
+    override fun onDoubleTapEvent(event: MotionEvent?): Boolean {
+        Log.d(TAG, "onDoubleTapEvent: $event")
+        return true
+    }
+
+    override fun onSingleTapConfirmed(event: MotionEvent?): Boolean {
+        Log.d(TAG, "onSingleTapConfirmed: $event")
+        isOrderDetailsExpanded = if (!isOrderDetailsExpanded) {
+            moveViewUpVertically(orderItemsContainer)
+            true
+        } else {
+            moveViewDownVertically(orderItemsContainer)
+            false
+        }
+        return true
+    }
+
+
+    private fun detectGestureSwipe() {
+        gestureDetector = GestureDetector(activity, object : OnSwipeListener() {
+            override fun onSwipe(direction: Direction): Boolean {
                 if (direction === Direction.up) {
                     //do your stuff
                     Log.d(TAG, "onSwipe: up")
                     moveViewUpVertically(orderItemsContainer)
+                    isOrderDetailsExpanded = true
+                    orderItemsContainer.performClick()
+
                 }
 
                 if (direction === Direction.down) {
                     //do your stuff
                     Log.d(TAG, "onSwipe: down")
                     moveViewDownVertically(orderItemsContainer)
+                    isOrderDetailsExpanded = false
+                    orderItemsContainer.performClick()
+
                 }
                 return true
             }
         })
         orderItemsContainer.setOnTouchListener(this)
+        gestureDetector!!.setOnDoubleTapListener(this)
     }
 
     private fun initOrderDetailsList() {

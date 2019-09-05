@@ -118,14 +118,14 @@ fun showViewWithSlideUp(view: View?){
 
 fun moveViewUpVertically(view :View){
     ObjectAnimator.ofFloat(view, "translationY", -500f).apply {
-        duration = 300
+        duration = 100
         start()
     }
 }
 
 fun moveViewDownVertically(view :View){
     ObjectAnimator.ofFloat(view, "translationY", 0f).apply {
-        duration = 300
+        duration = 100
         start()
     }
 }
