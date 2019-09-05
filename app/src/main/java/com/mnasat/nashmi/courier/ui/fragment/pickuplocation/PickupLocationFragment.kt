@@ -14,10 +14,7 @@ import android.os.Bundle
 import android.os.Handler
 import androidx.core.app.ActivityCompat
 import android.util.Log
-import android.view.LayoutInflater
-import android.view.MotionEvent
-import android.view.View
-import android.view.ViewGroup
+import android.view.*
 import android.widget.Toast
 import androidx.core.view.MotionEventCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -71,7 +68,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , CoroutineScope, MainActivityListener
-        , View.OnClickListener, OnToggledListener, OrderDetailsAdapter.OnItemClickListener {
+        , View.OnClickListener, OnToggledListener, OrderDetailsAdapter.OnItemClickListener, View.OnTouchListener {
+
+
     override fun onOrderDetailsItemClick(pos: Int) {
 
     }
@@ -136,7 +135,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var orderItems: ArrayList<Item> = ArrayList()
     private var isOrderDetailsExpanded = false
-
+    private var gestureDetector : GestureDetector? = null
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -180,8 +179,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         super.onViewCreated(view, savedInstanceState)
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
+        detectGestureSwipe()
         initOrderDetailsList()
-        initOrderDetailsTouchListener()
 
         btn_detect_location.setOnClickListener(this)
         btnAccept.setOnClickListener(this)
@@ -190,80 +189,40 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouch(v: View?, event: MotionEvent?): Boolean {
+        Log.d(TAG, "onTouch: ");
+        gestureDetector!!.onTouchEvent(event)
+        return true
+    }
+
+    private fun detectGestureSwipe(){
+        gestureDetector = GestureDetector(activity, object : OnSwipeListener() {
+
+           override fun onSwipe(direction: Direction): Boolean {
+                if (direction === Direction.up) {
+                    //do your stuff
+                    Log.d(TAG, "onSwipe: up")
+                    moveViewUpVertically(orderItemsContainer)
+                }
+
+                if (direction === Direction.down) {
+                    //do your stuff
+                    Log.d(TAG, "onSwipe: down")
+                    moveViewDownVertically(orderItemsContainer)
+                }
+                return true
+            }
+        })
+        orderItemsContainer.setOnTouchListener(this)
+    }
+
     private fun initOrderDetailsList() {
         rvOrderItems?.layoutManager = LinearLayoutManager(context)
         orderDetailsAdapter = OrderDetailsAdapter(orderItems, context!!, this)
         rvOrderItems?.adapter = orderDetailsAdapter
     }
 
-    private fun initOrderDetailsTouchListener() {
-
-      /*  orderItemsContainer.setOnTouchListener(View.OnTouchListener { v, event ->
-
-            when (event.action) {
-                *//*  MotionEvent.ACTION_DOWN -> {
-                     Log.d(TAG, "Action was DOWN")
-                     if (isOrderDetailsExpanded) {
-                         moveViewDownVertically(orderItemsContainer)
-                         isOrderDetailsExpanded = false
-                     }
-                     true
-                 }
-               *//*
-
-
-                MotionEvent.ACTION_MOVE -> {
-                    Log.d(TAG, "Action was MOVE")
-                    if (!isOrderDetailsExpanded) {
-                        moveViewUpVertically(orderItemsContainer)
-                        isOrderDetailsExpanded = true
-                    }else{
-                        moveViewDownVertically(orderItemsContainer)
-                        Handler().postDelayed({
-                            isOrderDetailsExpanded = false
-                        },300)
-                    }
-                    Log.d(TAG, "Action was UP")
-                    true
-                }
-
-                *//*MotionEvent.ACTION_UP -> {
-                    if (!isOrderDetailsExpanded) {
-                        moveViewUpVertically(orderItemsContainer)
-                        isOrderDetailsExpanded = true
-                    }else{
-                        moveViewDownVertically(orderItemsContainer)
-                        Handler().postDelayed({
-                            isOrderDetailsExpanded = false
-                        },300)
-                    }
-                    Log.d(TAG, "Action was UP")
-                    true
-                }*//*
-                MotionEvent.ACTION_CANCEL -> {
-                    Log.d(TAG, "Action was CANCEL")
-                    true
-                }
-                MotionEvent.ACTION_OUTSIDE -> {
-                    Log.d(TAG, "Movement occurred outside bounds of current screen element")
-                    true
-                }
-                else -> v!!.onTouchEvent(event)
-            }
-
-        })*/
-        orderItemsContainer.setOnClickListener {
-            if (!isOrderDetailsExpanded) {
-                moveViewUpVertically(orderItemsContainer)
-                isOrderDetailsExpanded = true
-            }else{
-                moveViewDownVertically(orderItemsContainer)
-                Handler().postDelayed({
-                    isOrderDetailsExpanded = false
-                },300)
-            }
-        }
-    }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
