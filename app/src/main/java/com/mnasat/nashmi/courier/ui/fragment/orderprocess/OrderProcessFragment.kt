@@ -350,6 +350,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
 
             if (it.response == null) {
+                Toast.makeText(activity,getString(R.string.order_assigned_to_another_driver),Toast.LENGTH_SHORT).show()
                 FastSave.getInstance().deleteValue(ORDER_ID)
                 mListener?.onOrderProcessFragmentInteract()
                 return@Observer;

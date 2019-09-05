@@ -267,6 +267,7 @@
     <string name="change_status_pickungup">يمكنك تغيير الحالة فقط عند الوصول إلى المتجر</string>
     <string name="change_status_customer">يمكنك تغيير الحالة فقط عند الوصول إلى العميل</string>
     <string name="signed_in_from_another_device">تم تسجيل الدخول من جهاز اخر</string>
+    <string name="order_assigned_to_another_driver">تم اسناد هذا الطلب الى مندوب اخر</string>
 
 
     <string-array name="arr_order_steps">
