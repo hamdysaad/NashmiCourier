@@ -227,11 +227,18 @@
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent">
 
+        <View
+            android:layout_width="50dp"
+            android:layout_height="4dp"
+            android:background="@drawable/gray_cornered_bg"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="5dp"/>
+
         <TextView
             android:id="@+id/tvLocationName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="2dp"
             android:background="@drawable/top_cornered_yellow_view"
             android:gravity="center"
             android:padding="5dp"
