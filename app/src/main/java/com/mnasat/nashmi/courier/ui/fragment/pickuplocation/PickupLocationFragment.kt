@@ -363,6 +363,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     orderItems.clear()
                     orderItems.addAll(orderStateResponse.response.order.items)
                     orderDetailsAdapter!!.notifyDataSetChanged()
+
                 }
                 when {
                     orderStateResponse.response.order.orderStatus == 2 -> {
@@ -652,6 +653,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             orderItems.addAll(response.items)
         }
         orderDetailsAdapter!!.notifyDataSetChanged()
+
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
 
