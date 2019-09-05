@@ -28,6 +28,8 @@ class SuggestAndComplainRepo {
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
+        }catch (e: Throwable){
+            e.printStackTrace()
         }
     }
 
@@ -42,6 +44,8 @@ class SuggestAndComplainRepo {
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
+        }catch (e: Throwable){
+            e.printStackTrace()
         }
 
     }
@@ -55,6 +59,8 @@ class SuggestAndComplainRepo {
                 else -> responseListener.onFailure(result)
             }
         }catch (e: RuntimeException){
+            e.printStackTrace()
+        }catch (e: Throwable){
             e.printStackTrace()
         }
 

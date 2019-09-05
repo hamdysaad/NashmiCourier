@@ -69,6 +69,8 @@ class OrderProcessRepo {
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
+        }catch (e: Throwable){
+            e.printStackTrace()
         }
 
     }

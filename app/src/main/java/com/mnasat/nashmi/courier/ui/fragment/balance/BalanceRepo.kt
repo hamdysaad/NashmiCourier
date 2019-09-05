@@ -27,6 +27,8 @@ class BalanceRepo {
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
+        }catch (e: Throwable){
+            e.printStackTrace()
         }
 
     }
@@ -42,6 +44,8 @@ class BalanceRepo {
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
+        }catch (e: Throwable){
+            e.printStackTrace()
         }
 
     }
@@ -55,6 +59,8 @@ class BalanceRepo {
                 else -> responseListener.onFailure(result)
             }
         }catch (e: RuntimeException){
+            e.printStackTrace()
+        }catch (e: Throwable){
             e.printStackTrace()
         }
 

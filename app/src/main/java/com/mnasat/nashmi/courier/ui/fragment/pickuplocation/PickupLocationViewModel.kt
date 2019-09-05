@@ -180,6 +180,8 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
+        }catch (e: Throwable){
+            e.printStackTrace()
         }
 
         return polygonsResponse

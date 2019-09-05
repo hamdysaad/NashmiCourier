@@ -28,6 +28,8 @@ class MainActivityRepo {
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
+        }catch (e: Throwable){
+            e.printStackTrace()
         }
 
     }
@@ -43,8 +45,8 @@ class MainActivityRepo {
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
-        }catch (e: Exception){
-
+        }catch (e: Throwable){
+            e.printStackTrace()
         }
     }
 }
