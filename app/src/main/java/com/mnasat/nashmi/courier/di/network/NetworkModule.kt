@@ -118,7 +118,7 @@ class NetworkModule {
                             .build()
 
                     var response: Response? = null
-                    try {
+//                    try {
                         response = chain.proceed(newRequest)
                         if (response?.code() == 401) {
                             if (FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED, "").isEmpty() || FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED, "") == "false") {
@@ -131,9 +131,9 @@ class NetworkModule {
                                 response = chain.proceed(newRequest) // proceed with the response
                             }
                         }
-                    } catch (e: Throwable) {
+                   /* } catch (e: Throwable) {
                         e.printStackTrace()
-                    }
+                    }*/
                     //response of the request
 
                     response!!

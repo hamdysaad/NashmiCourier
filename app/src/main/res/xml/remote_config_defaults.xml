@@ -3,8 +3,8 @@
 <defaultsMap>
     <entry>
         <key>BASE_URL</key>
-        <!--<value>https://api.nashmi.co/</value>-->
-        <value>http://stage.nashmi.co/</value>
+        <value>https://api.nashmi.co/</value>
+       <!-- <value>http://stage.nashmi.co/</value>-->
     </entry>
     <entry>
         <key>DRIVER_TERMS</key>
@@ -38,7 +38,7 @@
             "USER_LOCATION_URL_AR": "https://nashmi.co/location",
             "ABOUT_EN": "https://nashmi.co/en/about",
             "ABOUT_AR": "https://nashmi.co/about",
-            "CALL_US": "+966920017400"
+            "CALL_US": "+966920009280"
             }</value>
     </entry>
 </defaultsMap>
