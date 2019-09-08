@@ -312,7 +312,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
     private fun countDownTimer() {
 
-        cTimer = object : CountDownTimer(30000, 1000) {
+        cTimer = object : CountDownTimer(60000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
                 tvResendVeri.isEnabled = false

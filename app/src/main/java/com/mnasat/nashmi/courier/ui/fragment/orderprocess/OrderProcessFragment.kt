@@ -79,7 +79,7 @@ const val DELIVERY_FEE = "0.0"
 const val DRAW_DIRECTION_DELAY_TIME = 1000L
 
 class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallback,
-        Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener/*, PutPriceFragment.OnIssueInvoiceFragmentInteraction*/
+        Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
         , CoroutineScope, View.OnClickListener {
 
 
@@ -726,7 +726,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
     private fun moveToNextStep(status: Int) {
-//        val statusIndex = status - 1
         try {
             step_view_order_process.go(status, true)
             if (status < 5) {
@@ -736,13 +735,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         } catch (e: NullPointerException) {
             e.printStackTrace()
         }
-
     }
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
         setMapStyle(map, activity!!, TAG)
-
 
         addMapMarker()
         Log.d(TAG, "Order Process update driver location")

@@ -156,6 +156,6 @@ interface ApiEndpointInterface {
     @POST("/identity/api/2.0/Account/CheckSession")
     fun checkSession(@Body request: CheckSessionRequest): Deferred<Response<CheckSessionResponse>>
 
-    @GET("/common/api/1.0/MobileSupport/user/androidversion")
+    @GET("/common/api/1.0/MobileSupport/driver/androidversion")
     fun getAppVersion(): Deferred<Response<AppVersionResponse>>
 }

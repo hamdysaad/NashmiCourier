@@ -4,6 +4,9 @@
     <option name="mapping">
       <map>
         <entry key="group_116" value="ic_chat_msg" />
+        <entry key="group_354" value="ic_order_price" />
+        <entry key="group_355" value="ic_delivery_fee" />
+        <entry key="group_365" value="ic_order_price_dimmed" />
         <entry key="group_94" value="ic_phone_call" />
         <entry key="ic_cancel" value="ic_white_cancel" />
         <entry key="ic_close" value="ic_close_bg_gray" />

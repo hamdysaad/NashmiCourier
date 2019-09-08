@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.socket
 
-const val SOCKET_URL = "http://stage.nashmi.co/socket"
+const val SOCKET_URL = "http://api.nashmi.co/socket"
 
 
 //socket methods
