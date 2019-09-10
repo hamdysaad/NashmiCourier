@@ -32,6 +32,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.core.content.ContextCompat.startActivity
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.Navigation
@@ -57,6 +58,7 @@ import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -131,28 +133,28 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     val isDriverInLocationRange = isDriverInRange(easyWayLocation.latitude,
                             easyWayLocation.longitude, pickupItemLocation?.latitude, pickupItemLocation?.longitude)
 
-                    if (!isDriverInLocationRange) {
-                        Toast.makeText(activity, getString(R.string.change_status_pickungup), Toast.LENGTH_SHORT).show()
-                        step--
-                        return;
-                    } else {
+//                    if (!isDriverInLocationRange) {
+//                        Toast.makeText(activity, getString(R.string.change_status_pickungup), Toast.LENGTH_SHORT).show()
+//                     //   step--
+//                        return;
+//                    } else {
 
-                        Handler().postDelayed({
-                            try {
-                                map.clear()
-                                placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
-                                getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-                                placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
-                            } catch (e: RuntimeException) {
+                    Handler().postDelayed({
+                        try {
+                            map.clear()
+                            placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
+                            getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                            placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                        } catch (e: RuntimeException) {
 
-                            } catch (e: KotlinNullPointerException) {
+                        } catch (e: KotlinNullPointerException) {
 
-                            }
+                        }
 
-                        }, DRAW_DIRECTION_DELAY_TIME)
-                    }
-
+                    }, DRAW_DIRECTION_DELAY_TIME)
                 }
+
+
 
                 if (!isDirectionDrawn && step > 2) {
                     Handler().postDelayed({
@@ -273,7 +275,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var status = 0
     private var orderStatus = MutableLiveData<Int>()
     lateinit var pickupLocationViewModel: PickupLocationViewModel
-    private var mListener: OnOrderProcessFragmentInteract? = null
+    private var mListener: OrderProcessFragment.OnOrderProcessFragmentInteract? = null
     var isDirectionDrawn = false
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
