@@ -71,8 +71,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
-                val SERVER_URL = "https://api.nashmi.co/socket"
-//        val SERVER_URL = "http://stage.nashmi.co/socket"
+        val SERVER_URL = "https://api.nashmi.co/socket"
+        //        val SERVER_URL = "http://stage.nashmi.co/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
@@ -132,6 +132,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             e.printStackTrace()
         } catch (e: NullPointerException) {
             e.printStackTrace()
+        } catch (e: Exception) {
         }
         subscribeSocketError()
     }
@@ -193,7 +194,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     var sendDriverLocationModel = SendDriverLocationModel()
 
 
-
     override fun onCreate() {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
@@ -218,7 +218,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                         socketConnectionCounter++
                     }
                 }, SEND_MESSAGE_DELAY)
-            }else{
+            } else {
                 isFirstLaunch = RESET_COUNTER
                 socketConnectionCounter = RESET_COUNTER
             }
@@ -226,8 +226,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
         startForegroundNotification()
     }
-
-
 
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -291,7 +289,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
-
     private fun onOrderReceived(orderDetails: String) {
         val mainActivityIntent = Intent(ORDER_DETAILS)
         mainActivityIntent.putExtra(NOTIFICATION_DATA, orderDetails)
@@ -307,8 +304,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         }
         subscribe(CONNECTION_INFO, connectionListner)
     }
-
-
 
 
     fun disConnectSocket() {

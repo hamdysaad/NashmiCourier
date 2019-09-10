@@ -16,7 +16,7 @@
     <string name="map_box_access_token" translatable="false">"pk.eyJ1Ijoic2hlaGFiMSIsImEiOiJjanV3cTYwN20wMXpsNGRwZzExbjk2c3hkIn0.q6ZkCV1ZpNAV5hEyQ6U3eQ"</string>
     <string name="write_your_notes_about_nashmi">Write your own notes if about Nashmi if found</string>
 
-    <string name="rate_your_nashmi">Rate nashmi who has served you</string>
+    <string name="rate_your_nashmi">Please rate customer you served</string>
     <string name="tell_us_your_feedback">Tell us  your feedback</string>
     <string name="langauge_code">en</string>
     <string name="change_langauge">العربية</string>

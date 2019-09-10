@@ -94,88 +94,92 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         get() = Dispatchers.Main + job!!
 
     override fun changeStatus(id: Int) {
-        if (id == 1) {
-            Log.d(TAG, "step " + step)
+        try {
+            if (id == 1) {
+                Log.d(TAG, "step " + step)
 
-            val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
-            if (step == 3) {
-                if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
-                    step--
-                    (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
-                    return
-                }
-            }
-
-            if (step == 4) {
-                val isDriverInLocationRange = isDriverInRange(easyWayLocation.latitude,
-                        easyWayLocation.longitude, dropOffItemLocation?.latitude, dropOffItemLocation?.longitude)
-
-                if (!isDriverInLocationRange) {
-                    step--
-                    Log.d(TAG, "Step: " + step)
-                    Toast.makeText(activity, getString(R.string.change_status_customer), Toast.LENGTH_SHORT).show()
-                    return;
+                val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
+                if (step == 3) {
+                    if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
+                        step--
+                        (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+                        return
+                    }
                 }
 
-                if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
-                    step--
-                    (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
-                    return
+                if (step == 4) {
+                    val isDriverInLocationRange = isDriverInRange(easyWayLocation.latitude,
+                            easyWayLocation.longitude, dropOffItemLocation?.latitude, dropOffItemLocation?.longitude)
+
+                    if (!isDriverInLocationRange) {
+                        step--
+                        Log.d(TAG, "Step: " + step)
+                        Toast.makeText(activity, getString(R.string.change_status_customer), Toast.LENGTH_SHORT).show()
+                        return;
+                    }
+
+                    if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
+                        step--
+                        (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+                        return
+                    }
                 }
-            }
 
 
-            if (step == 2) {
+                if (step == 2) {
 
-                val isDriverInLocationRange = isDriverInRange(easyWayLocation.latitude,
-                        easyWayLocation.longitude, pickupItemLocation?.latitude, pickupItemLocation?.longitude)
+                    val isDriverInLocationRange = isDriverInRange(easyWayLocation.latitude,
+                            easyWayLocation.longitude, pickupItemLocation?.latitude, pickupItemLocation?.longitude)
 
-                if (!isDriverInLocationRange) {
-                    Toast.makeText(activity, getString(R.string.change_status_pickungup), Toast.LENGTH_SHORT).show()
-                    step--
-                    return;
-                } else {
+                    if (!isDriverInLocationRange) {
+                        Toast.makeText(activity, getString(R.string.change_status_pickungup), Toast.LENGTH_SHORT).show()
+                        step--
+                        return;
+                    } else {
 
+                        Handler().postDelayed({
+                            try {
+                                map.clear()
+                                placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
+                                getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                                placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                            } catch (e: RuntimeException) {
+
+                            } catch (e: KotlinNullPointerException) {
+
+                            }
+
+                        }, DRAW_DIRECTION_DELAY_TIME)
+                    }
+
+                }
+
+                if (!isDirectionDrawn && step > 2) {
                     Handler().postDelayed({
-                        try {
+                        if (isAdded && !isRemoving) {
                             map.clear()
                             placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
                             getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
                             placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
-                        } catch (e: RuntimeException) {
-
-                        } catch (e: KotlinNullPointerException) {
-
                         }
-
                     }, DRAW_DIRECTION_DELAY_TIME)
                 }
 
+
+
+                updateOrderStatusModel.status = step + 2
+                updateOrderStatusModel.orderId = response?.order?.id
+                Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
+                model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+                moveToNextStep(step)
+                if (cancelOrderContainer != null)
+                    cancelOrderContainer.visibility = View.GONE
+                userData?.isDisableCancelOrder = true
+                orderStatus.postValue(step)
             }
 
-            if (!isDirectionDrawn && step > 2) {
-                Handler().postDelayed({
-                    if (isAdded && !isRemoving) {
-                        map.clear()
-                        placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
-                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-                        placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
-                    }
-                }, DRAW_DIRECTION_DELAY_TIME)
-            }
-
-
-
-            updateOrderStatusModel.status = step + 2
-            updateOrderStatusModel.orderId = response?.order?.id
-            Log.d(TAG, "Status " + updateOrderStatusModel.status)
-            Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
-            moveToNextStep(step)
-            if (cancelOrderContainer != null)
-                cancelOrderContainer.visibility = View.GONE
-            userData?.isDisableCancelOrder = true
-            orderStatus.postValue(step)
+        } catch (e: java.lang.Exception) {
         }
 
     }
@@ -350,7 +354,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
 
             if (it.response == null) {
-                Toast.makeText(activity,getString(R.string.order_assigned_to_another_driver),Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, getString(R.string.order_assigned_to_another_driver), Toast.LENGTH_SHORT).show()
                 FastSave.getInstance().deleteValue(ORDER_ID)
                 mListener?.onOrderProcessFragmentInteract()
                 return@Observer;
@@ -451,8 +455,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 }
             })
         }
-
-
 
 
         //socket update order status
@@ -671,7 +673,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
 
 
-            btnChangeStatus ->{
+            btnChangeStatus -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     step++
                     val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
