@@ -284,6 +284,7 @@
     <string name="change_status_customer">You can change status only when arriving at the customer</string>
     <string name="signed_in_from_another_device">Signed in from another device</string>
     <string name="order_assigned_to_another_driver">This order is assigned to another courier</string>
+    <string name="please_upload_invoice_image">Please upload invoice image</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

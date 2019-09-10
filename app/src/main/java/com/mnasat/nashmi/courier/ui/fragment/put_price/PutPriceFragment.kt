@@ -43,8 +43,8 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     internal var context: Context? = null
     private lateinit var model: IssueInvoiceViewModel
     var issueInvoiceModel = IssueInvoiceModel()
-    var base64Image: String? = null
-//    var mListener: OnIssueInvoiceFragmentInteraction? = null
+    var base64Image: String = ""
+    //    var mListener: OnIssueInvoiceFragmentInteraction? = null
     private lateinit var sharedViewModel: SharedViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -96,6 +96,11 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     override fun onClick(v: View?) {
         when (v) {
             btnSend -> {
+                if (base64Image.isEmpty()) {
+                    Toast.makeText(activity, getString(R.string.please_upload_invoice_image), Toast.LENGTH_SHORT).show()
+                    return
+                }
+
                 if (NetworkingUtils.isNetworkConnected) {
                     sendIssueInvoice()
                     when (activity) {
@@ -167,7 +172,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
             override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
                 val imagePath = imageFiles[0].absoluteFile.toString()
-                base64Image = encodeToBase64(imagePath)
+                base64Image = encodeToBase64(imagePath)!!
 
 
                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
