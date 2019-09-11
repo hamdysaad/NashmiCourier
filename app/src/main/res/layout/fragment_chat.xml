@@ -26,6 +26,7 @@
             android:background="@color/transparent"
             android:contentDescription="@null"
             android:padding="15dp"
+            android:visibility="gone"
             android:src="@drawable/combined_shape"
             app:layout_constraintBottom_toBottomOf="@id/iv_bill_headr_chat"
             app:layout_constraintEnd_toEndOf="parent"
