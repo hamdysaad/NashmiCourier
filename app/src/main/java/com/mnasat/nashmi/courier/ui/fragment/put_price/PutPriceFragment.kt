@@ -30,6 +30,7 @@ import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import android.app.Activity
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
+import pl.tajchert.nammu.Nammu
 
 
 private const val ARG_PARAM1 = "param1"
@@ -44,7 +45,6 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     private lateinit var model: IssueInvoiceViewModel
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String = ""
-    //    var mListener: OnIssueInvoiceFragmentInteraction? = null
     private lateinit var sharedViewModel: SharedViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,6 +60,10 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         v = inflater.inflate(R.layout.layout_put_price, container, false)
+
+        Nammu.init(activity)
+        askForWriteToExternalStoragePermission(activity!!)
+
         return v
     }
 
@@ -158,6 +162,12 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     }
 
 
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         handleEasyImageResult(requestCode, resultCode, data)
@@ -214,7 +224,5 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                 }
     }
 
-    /*interface OnIssueInvoiceFragmentInteraction {
-        fun onIssueInvoiceFragmentInteraction(price: String)
-    }*/
+
 }

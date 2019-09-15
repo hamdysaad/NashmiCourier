@@ -157,17 +157,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private lateinit var orderProcessViewModel: OrderProcessViewModel
     private var mainActivityViewModel: MainActivityViewModel? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        //get order object from previous fragment
-        if (arguments != null) {
-            if (arguments!!.getSerializable(ARG_COURIER) != null) {
-                user = arguments!!.getSerializable(ARG_COURIER) as Response
-                if (user?.user != null)
-                    userData = user?.user
-            }
-        }
-    }
+
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -176,13 +166,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         askForWriteToExternalStoragePermission(activity!!)
 
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+
         //  disableBackButton(rootView, true, activity!!)
         connectivityReceiver = ConnectivityReceiver()
 
-
-        if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-            mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-        }
 
         return rootView
     }
@@ -194,12 +182,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         mAdapter = MessageAdapter(this, this.context!!, mMessages)
         recyclerChat.adapter = mAdapter
         recyclerChat.layoutManager = LinearLayoutManager(activity, RecyclerView.VERTICAL, false)
-        if (user != null && user!!.order != null){
-            tvCost.text = user!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
-        }
-        if (userData != null) {
-            setUserData()
-        }
+
 
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             if (NetworkingUtils.isNetworkConnected) {
@@ -208,7 +191,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 MainActivity.isNotificationChat = false
             } else
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-
         }
 
         msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
@@ -221,9 +203,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
     private fun setUserData() {
         if (userData != null) {
-            tv_order_id_header_chat.text = FastSave.getInstance().getString(ORDER_NUMBER, "")
             tvOwnerName.text = userData!!.fullName
-            tvRate.text = userData!!.rate?.toString()
+            tvRate.text = round( userData!!.rate.toFloat(),1).toString()
             if (userData!!.profilePictureUrl != null && userData!!.profilePictureUrl.isNotEmpty()) {
 
                 val options = RequestOptions()
@@ -244,8 +225,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
-        if (NetworkingUtils.isNetworkConnected){
-           orderProcessViewModel.listenToOrderCanceled()
+        if (NetworkingUtils.isNetworkConnected) {
+            orderProcessViewModel.listenToOrderCanceled()
+            mainActivityViewModel?.getDriverStates()
         }
 
         if (NetworkingUtils.isNetworkConnected) {
@@ -285,7 +267,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 if (it.response.order != null) {
                     if (it.response.order.deliveryFee != null)
                         tvCost.text = it.response.order.deliveryFee.toString()
-                    user?.stepNumber = it.response.order.orderStatus -2
+                    user?.stepNumber = it.response.order.orderStatus - 2
+
+                    tv_order_id_header_chat.text =it.response.order.orderNumber
                 }
 
                 user = it.response
@@ -312,8 +296,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 } else {
                     mListener?.onChatFragmentInteract(BACK)
                 }
-            }else{
-                Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
         })
 
@@ -326,8 +310,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 if (NetworkingUtils.isNetworkConnected) {
                     if (userData != null)
                         makeCall(this.activity!!, userData!!.phoneNumber)
-                }else{
-                    Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
                 }
             }
@@ -337,8 +321,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                         val openChatActions = ChatActionsDialog()
                         if (user != null)
                             openChatActions.showDialog(activity!!, this, user!!.isDisableCancelOrder, user!!.stepNumber)
-                    }else{
-                        Toast.makeText(activity,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
                     }
                 }
@@ -368,7 +352,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
-                }else {
+                } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
 
@@ -380,7 +364,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     } else {
                         mListener?.onChatFragmentInteract(BACK)
                     }
-                }else {
+                } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
@@ -480,15 +464,14 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             try {
                 activity!!.unregisterReceiver(connectivityReceiver)
                 hideKeyboardFromFragment(activity!!, rootView)
-            }catch (e: IllegalArgumentException){
+            } catch (e: IllegalArgumentException) {
                 e.printStackTrace()
-            }catch (e :KotlinNullPointerException){
+            } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
 
         }
     }
-
 
 
     fun reListenOnReceiveMessage() {

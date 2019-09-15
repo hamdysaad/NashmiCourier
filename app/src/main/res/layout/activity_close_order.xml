@@ -101,10 +101,9 @@
                             android:id="@+id/tvRating"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="5dp"
-                            android:layout_marginBottom="8dp"
+                            android:layout_marginBottom="2dp"
                             app:layout_constraintBottom_toBottomOf="@+id/imageView11"
-                            app:layout_constraintEnd_toStartOf="@+id/imageView11"
+                            app:layout_constraintStart_toEndOf="@+id/imageView11"
                             app:layout_constraintTop_toTopOf="@+id/imageView11"
                             tools:text="4.9" />
 

@@ -136,10 +136,12 @@ fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity
     val markerOptions = MarkerOptions().position(location)
     val titleStr = getAddress(location, activity)  // add these two lines
     markerOptions.title(titleStr)
-    if (type == 1) { //user current location
-        markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
-    }
+
+//    if (type == 1) { //user current location
+    markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
+//    }
     val marker = map.addMarker(markerOptions)
+    marker.tag = location
     return marker
 }
 

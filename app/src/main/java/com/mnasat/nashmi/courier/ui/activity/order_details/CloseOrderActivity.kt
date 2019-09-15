@@ -36,6 +36,7 @@ import kotlinx.android.synthetic.main.close_order_toolbar.*
 import java.math.BigDecimal
 
 const val USER_CURRENT_LOCATION_TYPE = 1
+const val INVOICE_NOT_ISSUED = "-1.0"
 
 class CloseOrderActivity : BaseActivity(),
         OnMapReadyCallback,
@@ -114,6 +115,8 @@ class CloseOrderActivity : BaseActivity(),
 
     }
 
+    private var clientLatLng: LatLng? = null
+    private var storeLatLng: LatLng? =null
     private val TAG = CloseOrderActivity::class.java.simpleName
     private var locationManager: LocationManager? = null
     private var locationProvider: String? = null
@@ -124,8 +127,10 @@ class CloseOrderActivity : BaseActivity(),
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private lateinit var viewModel: OrderDetailsViewModel
     private var isImageInvoiced = false
-//    private var imgPath = ApiUrls.BASE_URL + "ordering/"
     private var issueInvoiceImage = ""
+    private var storeLocationLiveData = MutableLiveData<LatLng>()
+    private var clientLocationLiveData = MutableLiveData<LatLng>()
+
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -140,6 +145,31 @@ class CloseOrderActivity : BaseActivity(),
         lastLocationLiveData.observe(this, Observer {
             detectLocation(false)
         })
+
+
+
+        viewModel.observedOrderDetailsResponse.observe(this, Observer {
+            if (it != null) {
+                user = it.response
+                if (it.response != null && it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
+//                    Picasso.with(this).load(it.response.order.imageUrl).into(ivImage)
+                    issueInvoiceImage = it.response.order.invoiceImageUrl
+                    ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
+                    isImageInvoiced = true
+                }
+                setUserData(true)
+            }
+        })
+        headerContainer.requestFocus()
+        mapFragment.getMapAsync(this)
+        ibCall.setOnClickListener(this)
+        btnCloseOrder.setOnClickListener(this)
+        ivBack.setOnClickListener(this)
+        tvOrderPrice.setOnClickListener(this)
+        ivOrderPrice.setOnClickListener(this)
+
+
+
 
         val userDataIntent = intent
         if (userDataIntent != null) {
@@ -164,32 +194,14 @@ class CloseOrderActivity : BaseActivity(),
                 }
             }
         }
-
-        viewModel.observedOrderDetailsResponse.observe(this, Observer {
-            if (it != null) {
-                user = it.response
-                if (it.response != null && it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
-//                    Picasso.with(this).load(it.response.order.imageUrl).into(ivImage)
-                    issueInvoiceImage = it.response.order.invoiceImageUrl
-                    ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
-                    isImageInvoiced = true
-                }
-                setUserData(true)
-            }
-        })
-        headerContainer.requestFocus()
-        mapFragment.getMapAsync(this)
-        ibCall.setOnClickListener(this)
-        btnCloseOrder.setOnClickListener(this)
-        ivBack.setOnClickListener(this)
-        tvOrderPrice.setOnClickListener(this)
-        ivOrderPrice.setOnClickListener(this)
     }
 
     override fun onMapReady(googleMap: GoogleMap?) {
         map = googleMap
         checkNetworkPermission(this)
         initMap()
+
+
         locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
         locationProvider = locationManager?.getBestProvider(Criteria(), false)
         locationManager?.requestLocationUpdates(locationProvider, 1, 10f, this)
@@ -219,14 +231,14 @@ class CloseOrderActivity : BaseActivity(),
         if (user != null) {
             if (user!!.user != null && user!!.user.fullName != null) {
                 tvName.text = user!!.user.fullName
-                tvRating.text = user!!.user.rate.toString()
+                tvRating.text = round(user!!.user.rate.toFloat(),1).toString()
             }
             tvPickUp.text = user!!.order.pickupGeoLocation
             tvDestination.text = user!!.order.dropOffGeoLocation
             var calculatedPlaceDistance: BigDecimal? = null
 
 //            if (!isFromMyOrders) {
-            if (user?.order?.price == null || user?.order?.price!!.equals(0.0)) {
+            if (user?.order?.price == null || user?.order?.price!! == INVOICE_NOT_ISSUED.toDouble()) {
                 tvOrderPrice.isEnabled = true
                 tvOrderPrice.text = getString(R.string.set_a_price)
                 tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
@@ -246,7 +258,14 @@ class CloseOrderActivity : BaseActivity(),
                 if (user!!.order.orderStatus == 2 || user!!.order.orderStatus == 3 || user!!.order.orderStatus == 4 || user!!.order.orderStatus == 5) {
                     ibCall.visibility = View.VISIBLE
                 }
+
+                storeLatLng = LatLng(user!!.order.pickupLocation!!.latitude, user!!.order.pickupLocation!!.longitude)
+                clientLatLng = LatLng(user!!.order.dropOffLocation!!.latitude, user!!.order.dropOffLocation!!.longitude)
+
+                storeLocationLiveData.postValue(storeLatLng)
+                clientLocationLiveData.postValue(clientLatLng)
             }
+
 
 
 
@@ -259,14 +278,7 @@ class CloseOrderActivity : BaseActivity(),
                 if (user?.order?.notes != null)
                     tvNotes.text = user?.order?.notes
             }
-            /* } else {
-                 calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
-                 tvDeliveryFees.text = user?.order?.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
-                 tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
-                 val totalPrice = user?.order!!.deliveryFee + user?.order!!.price
-                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-                 tvNotes.text = user?.order?.notes
-             }*/
+
             tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
             if (user!!.items != null) {
                 initListItems(user!!.items as ArrayList<Item>)
@@ -292,8 +304,21 @@ class CloseOrderActivity : BaseActivity(),
     private fun initMap() {
         map?.uiSettings?.isCompassEnabled = false
         map?.uiSettings?.isZoomControlsEnabled = false
+        map?.uiSettings?.isScrollGesturesEnabled = false
         setMapStyle(map!!, this, TAG)
-        detectLocation(false)
+//        detectLocation(false)
+
+        storeLocationLiveData.observe(this, Observer {
+            if(it != null){
+                placeCustomMarkerOnMap(storeLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_store)
+            }
+        })
+
+        clientLocationLiveData.observe(this, Observer {
+            if (it != null){
+                placeCustomMarkerOnMap(clientLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_client)
+            }
+        })
     }
 
     private fun detectLocation(animateCamera: Boolean) {
@@ -304,7 +329,7 @@ class CloseOrderActivity : BaseActivity(),
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
             else
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-            placeMarkerOnMap(currentLatLng, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_map_pin)
+//            placeMarkerOnMap(currentLatLng, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_map_pin)
         }
     }
 

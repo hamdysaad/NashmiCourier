@@ -57,12 +57,14 @@ import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.coroutines.*
 import java.lang.ClassCastException
 import java.lang.Exception
-import java.lang.NullPointerException
 import java.util.ArrayList
+import kotlin.NullPointerException
 import kotlin.coroutines.CoroutineContext
 
-const val ACTIVE_MARKER_ID = 1
-const val INACTIVE_MARKER_ID = 2
+
+const val CURRENT_LOCATION_MARKER = 1
+const val PICKUP_LOCATION_MARKER = 2
+const val DROP_OFF_LOCATION_MARKER = 3
 
 open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
@@ -72,21 +74,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OrderDetailsAdapter.OnItemClickListener
         , View.OnTouchListener
         , GestureDetector.OnDoubleTapListener {
-
-    override fun onMarkerClick(marker: Marker?): Boolean {
-        if (marker != null) {
-            if (marker == storeMarker) {
-                Toast.makeText(activity, "Store marker is clicked", Toast.LENGTH_SHORT).show()
-                if (marker.isInfoWindowShown) {
-                    marker.hideInfoWindow()
-                } else {
-                    marker.showInfoWindow()
-                }
-            }
-        }
-
-        return false
-    }
 
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -155,6 +142,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var orderItems: ArrayList<Item> = ArrayList()
     private var isOrderDetailsExpanded = false
     private var gestureDetector: GestureDetector? = null
+    private var markerTag = ""
+    private var mapMarker: Marker? = null
+    private var isInfoWindowShown = false
+    private var lastClickedMarker = -1
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -329,7 +320,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 //                    placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
                     try {
 //                        inactiveMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location, INACTIVE_MARKER_ID).tag as Int
-                        placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
                     } catch (e: Exception) {
 
                     }
@@ -439,8 +430,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     getDirections(currentLatLng!!, pickupItemLocation!!, activity!!, map!!)
 //                    activeMarkerId = placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, ACTIVE_MARKER_ID).tag as Int
 //                   storeMarker = placeStoreMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
-                    storeMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
-                    map!!.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
+                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
                 } else {
                     isMapInitialized = false
                 }
@@ -567,6 +557,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         setMapStyle(map!!, activity!!, TAG)
         setUpMap(isFirstLaunch)
+        map!!.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
@@ -603,6 +594,63 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 toggleSwitch.isOn = toggleBtnStatus
             }
         }, 2000)
+    }
+
+
+    override fun onMarkerClick(marker: Marker?): Boolean {
+        if (marker != null) {
+            try {
+                marker.showInfoWindow()
+               /* if (marker.tag == currentLatLng) {
+                    if (lastClickedMarker != CURRENT_LOCATION_MARKER) {
+                        isInfoWindowShown = true
+                        showOrHideMarkerInfoWindow(marker)
+                    }else{
+
+                        showOrHideMarkerInfoWindow(marker)
+                    }
+
+                    lastClickedMarker = CURRENT_LOCATION_MARKER
+
+                } else if (marker.tag == pickupItemLocation) {
+                    if (lastClickedMarker != PICKUP_LOCATION_MARKER) {
+                        isInfoWindowShown = true
+                        showOrHideMarkerInfoWindow(marker)
+                    }else{
+
+                        showOrHideMarkerInfoWindow(marker)
+                    }
+                    lastClickedMarker = PICKUP_LOCATION_MARKER
+
+
+                } else if (marker.tag == dropOffItemLocation) {
+                    if (lastClickedMarker != DROP_OFF_LOCATION_MARKER) {
+                        isInfoWindowShown = true
+                        showOrHideMarkerInfoWindow(marker)
+                    }else{
+
+                        showOrHideMarkerInfoWindow(marker)
+                    }
+                    lastClickedMarker = DROP_OFF_LOCATION_MARKER
+
+                }*/
+            } catch (e: NullPointerException) {
+
+            }
+
+
+        }
+        return false
+    }
+
+    private fun showOrHideMarkerInfoWindow(marker :Marker){
+        /*if (isInfoWindowShown) {
+            marker.hideInfoWindow()
+            isInfoWindowShown = false
+        } else {*/
+            marker.showInfoWindow()
+           /* isInfoWindowShown = true
+        }*/
     }
 
     override fun onClick(v: View?) {
@@ -754,7 +802,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
                             )
 //                            activeMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                            placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location)
+                            mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location)
                         }
 
                     } catch (e: NullPointerException) {
@@ -888,7 +936,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (resultCode == Activity.RESULT_OK) {
                 val place = PlacePicker.getPlace(data, activity)
 //                activeMarkerId = placeMarkerVectorOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                placeMarkerVectorOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location)
+                mapMarker = placeCustomMarkerOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
         }
@@ -945,7 +993,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     if (map != null && activity != null)
 //                        activeMarkerId = placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                        placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location)
 
 
                     if (isDrawPolygon) {
