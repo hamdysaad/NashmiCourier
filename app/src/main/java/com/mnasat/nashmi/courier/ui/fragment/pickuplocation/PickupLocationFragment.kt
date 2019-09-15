@@ -68,7 +68,25 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
         , GoogleMap.OnMarkerClickListener
         , CoroutineScope, MainActivityListener
-        , View.OnClickListener, OnToggledListener, OrderDetailsAdapter.OnItemClickListener, View.OnTouchListener, GestureDetector.OnDoubleTapListener {
+        , View.OnClickListener, OnToggledListener
+        , OrderDetailsAdapter.OnItemClickListener
+        , View.OnTouchListener
+        , GestureDetector.OnDoubleTapListener {
+
+    override fun onMarkerClick(marker: Marker?): Boolean {
+        if (marker != null) {
+            if (marker == storeMarker) {
+                Toast.makeText(activity, "Store marker is clicked", Toast.LENGTH_SHORT).show()
+                if (marker.isInfoWindowShown) {
+                    marker.hideInfoWindow()
+                } else {
+                    marker.showInfoWindow()
+                }
+            }
+        }
+
+        return false
+    }
 
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -94,6 +112,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
     }
 
+    private var storeMarker: Marker? = null
     private var isInBolygon: Boolean? = null
     private var isInBolygonLiveData = MutableLiveData<Boolean>()
     private var isOrderAccepted = false
@@ -186,6 +205,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         btnAccept.setOnClickListener(this)
         btnReject.setOnClickListener(this)
         toggleSwitch.setOnToggledListener(this)
+
     }
 
 
@@ -418,7 +438,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (map != null && pickupItemLocation != null && currentLatLng != null && activity != null) {
                     getDirections(currentLatLng!!, pickupItemLocation!!, activity!!, map!!)
 //                    activeMarkerId = placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, ACTIVE_MARKER_ID).tag as Int
-                    placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
+//                   storeMarker = placeStoreMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
+                    storeMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
+                    map!!.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
                 } else {
                     isMapInitialized = false
                 }
@@ -536,7 +558,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         toggleSwitch.colorBorder = activity!!.resources.getColor(R.color.platinum)
     }
 
-    override fun onMarkerClick(p0: Marker?) = false
 
     override fun onMapReady(googleMap: GoogleMap) {
         map?.clear()

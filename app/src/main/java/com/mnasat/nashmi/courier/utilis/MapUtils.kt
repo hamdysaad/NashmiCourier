@@ -111,9 +111,7 @@ fun getAddress(latLng: LatLng, activity: Activity): String {
         addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
         if (null != addresses && !addresses.isEmpty()) {
             address = addresses[0]
-            for (i in 0 until address.maxAddressLineIndex) {
-                addressText += if (i == 0) address.getAddressLine(i) else "\n" + address.getAddressLine(i)
-            }
+            addressText = address.getAddressLine(0)
         }
     } catch (e: IOException) {
         Log.e("MapsActivity", e.localizedMessage)
@@ -134,6 +132,17 @@ fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Acti
     map.addMarker(markerOptions)
 }
 
+fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int): Marker {
+    val markerOptions = MarkerOptions().position(location)
+    val titleStr = getAddress(location, activity)  // add these two lines
+    markerOptions.title(titleStr)
+    if (type == 1) { //user current location
+        markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
+    }
+    val marker = map.addMarker(markerOptions)
+    return marker
+}
+
 
 fun placeMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int) {
 //    map.clear()
@@ -149,7 +158,20 @@ fun placeMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity
 }
 
 
-fun placeMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int,markerId :Int) : Marker {
+fun placeStoreMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int): Marker {
+//    map.clear()
+    val markerId = 1
+    val markerOptions = MarkerOptions().position(location)
+    val titleStr = getAddress(location, activity)  // add these two lines
+    markerOptions.title(titleStr)
+    if (type == 1) { //user current location
+        markerOptions.icon(bitmapDescriptorFromVector(activity, icon))
+    }
+    val marker = map.addMarker(markerOptions)
+    return marker
+}
+
+fun placeMarkerVectorOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int, markerId: Int): Marker {
 //    map.clear()
     val markerOptions = MarkerOptions().position(location)
     val titleStr = getAddress(location, activity)  // add these two lines
