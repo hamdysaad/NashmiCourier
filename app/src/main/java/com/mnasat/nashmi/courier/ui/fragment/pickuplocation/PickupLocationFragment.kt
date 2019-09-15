@@ -659,7 +659,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
 
         } else {
-            tvTotalCost.text = "" + response?.order.price
+            tvTotalCost.text = "" + response?.order.deliveryFee
             if (response?.order?.distance != null) {
                 val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
                 tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)

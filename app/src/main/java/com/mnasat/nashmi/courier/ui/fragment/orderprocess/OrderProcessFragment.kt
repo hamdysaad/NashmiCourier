@@ -392,9 +392,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 deliveryFee = it.response.order.deliveryFee.toString()
 
 
-                tv_order_cost_driver_process.text = (orderPrice.toDouble() + deliveryFee.toDouble()).toString()
-                        .plus(" ")
-                        .plus(getString(R.string.sar))
+                if (orderPrice != ORDER_PRICE) {
+                    tv_order_cost_driver_process.text = (orderPrice.toDouble() + deliveryFee.toDouble()).toString()
+                            .plus(" ")
+                            .plus(getString(R.string.sar))
+                }else{
+                    tv_order_cost_driver_process.text = (deliveryFee.toDouble()).toString()
+                            .plus(" ")
+                            .plus(getString(R.string.sar))
+                }
 
 
                 updateOrderStatusModel.orderId = it.response.order.id
