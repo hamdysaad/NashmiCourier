@@ -101,8 +101,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 loadNavigationView(
                         "" + oldLocationLat,
                         "" + oldLocationLong,
-                        "" + dropOffItemLocation?.latitude,
-                        "" + dropOffItemLocation?.longitude
+                        "" + dropOffItemLocation!!.latitude,
+                        "" + dropOffItemLocation!!.longitude
                         , activity!!)
             }
         }
@@ -153,46 +153,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 }
 
 
-                if (step == 2) {
-
-                    val isDriverInLocationRange = isDriverInRange(easyWayLocation.latitude,
-                            easyWayLocation.longitude, pickupItemLocation?.latitude, pickupItemLocation?.longitude)
-
-//                    if (!isDriverInLocationRange) {
-//                        Toast.makeText(activity, getString(R.string.change_status_pickungup), Toast.LENGTH_SHORT).show()
-//                     //   step--
-//                        return;
-//                    } else {
-
-                    Handler().postDelayed({
-                        try {
-                            map.clear()
-                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
-                            // getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-                            mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
-                        } catch (e: RuntimeException) {
-
-                        } catch (e: KotlinNullPointerException) {
-
-                        }
-
-                    }, DRAW_DIRECTION_DELAY_TIME)
-                }
-
-
-
                 if (!isDirectionDrawn && step > 2) {
-                    Handler().postDelayed({
-                        if (isAdded && !isRemoving) {
-                            map.clear()
-                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
-                            //  getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-                            mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
-                        }
-                    }, DRAW_DIRECTION_DELAY_TIME)
+                    if (isAdded && !isRemoving) {
+                        map.clear()
+                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
+                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                    }
                 }
-
-
 
                 updateOrderStatusModel.status = step + 2
                 updateOrderStatusModel.orderId = response?.order?.id
@@ -253,7 +220,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         newLocationLat = easyWayLocation.latitude
         newLocationLong = easyWayLocation.longitude
 
-        mapMarker?.remove()
+//        mapMarker?.remove()
 
 
         /* val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
@@ -276,8 +243,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 //        mapMarker = map.addMarker(MarkerOptions().position(LatLng(newLocationLat!!, newLocationLong!!)).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1)))
 
-        placeCustomMarkerOnMap(LatLng(newLocationLat!!, newLocationLong!!), 1, map, activity!!, R.drawable.ic_my_location)
 //        drawPolyline(oldLocationLat!!, oldLocationLong!!, newLocationLat!!, newLocationLong!!)
+
+
+//        placeCustomMarkerOnMap(LatLng(newLocationLat!!, newLocationLong!!), 1, map, activity!!, R.drawable.ic_my_location)
 
         oldLocationLat = easyWayLocation.latitude
         oldLocationLong = easyWayLocation.longitude
@@ -784,7 +753,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             if (it != null) {
                 try {
                     when {
-                        step >= 2 -> Handler().postDelayed({
+                        step >= 3 -> /*Handler().postDelayed({*/
                             if (NetworkingUtils.isNetworkConnected && isAdded) {
                                 try {
                                     map.clear()
@@ -795,16 +764,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                     e.printStackTrace()
                                 }
                             }
-                        }, DRAW_DIRECTION_DELAY_TIME)
+                        /*}, DRAW_DIRECTION_DELAY_TIME)*/
                         else -> {
-                            Handler().postDelayed({
-                                if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null)
-                                    map.clear()
-                                addMapMarker()
-                                //  getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
-                                mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
+                            /*  Handler().postDelayed({*/
+                            if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null)
+                                map.clear()
+                            addMapMarker()
+                            //  getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
 
-                            }, DRAW_DIRECTION_DELAY_TIME)
+                            /* }, DRAW_DIRECTION_DELAY_TIME)*/
                         }
                     }
                 } catch (e: NullPointerException) {
