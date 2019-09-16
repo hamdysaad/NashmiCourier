@@ -298,7 +298,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var orderItems: ArrayList<Item> = ArrayList()
     private var numberOfMessages = 0
     val orderProcessViewModel by viewModels<OrderProcessViewModel>()
-
+    private var orderNumber: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -386,6 +386,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 deliveryFee = it.response.order.deliveryFee.toString()
 
 
+                if (response.order.orderNumber != null) {
+                    orderNumber = response.order.orderNumber
+                    (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
+                }
                 if (orderPrice != ORDER_PRICE) {
                     tv_order_cost_driver_process.text = (orderPrice.toDouble() + deliveryFee.toDouble()).toString()
                             .plus(" ")
@@ -850,7 +854,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         super.onResume()
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
-        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
+
+        if (orderNumber != null) {
+            (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
+        } else {
+            (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
+        }
         if (!hasLocationPermissions(activity!!)) {
             ActivityCompat.requestPermissions(activity!!, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
         } else

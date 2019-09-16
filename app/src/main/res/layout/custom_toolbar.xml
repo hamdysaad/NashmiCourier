@@ -9,6 +9,7 @@
     app:layout_constraintTop_toTopOf="parent">
 
     <ImageView
+        android:id="@+id/imageView18"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:src="@drawable/main_header_gradient_background"
@@ -67,5 +68,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        android:id="@+id/tvToolbarOrderNumber"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:elevation="1dp"
+        android:gravity="center|center_horizontal"
+        android:textColor="@color/outer_space"
+        android:textSize="15sp"
+        android:textStyle="normal"
+        android:visibility="gone"
+        android:paddingTop="2dp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvCustomToolbarText"
+        app:layout_constraintStart_toEndOf="@+id/tvCustomToolbarText"
+        app:layout_constraintTop_toTopOf="@+id/tvCustomToolbarText"
+        tools:text="@string/app_name" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

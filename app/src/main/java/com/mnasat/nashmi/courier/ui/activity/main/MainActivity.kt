@@ -177,8 +177,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    override fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location) {
-        this.lastLocation = lastLocation
+    override fun onPickupLocationFragmentInteract(orderDetails: Response/*, lastLocation: Location*/) {
+       /* this.lastLocation = lastLocation*/
 
         try {
             if (SocketService.instance == null) {
@@ -379,6 +379,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+    }
+
+    fun setToolbarOrderNumber(orderNumber : String){
+        tvToolbarOrderNumber.visibility = View.VISIBLE
+        ibNotification.visibility = View.GONE
+        tvToolbarOrderNumber.text = orderNumber
+    }
+
+    fun hideToolbarOrderNumber(){
+        tvToolbarOrderNumber.visibility = View.GONE
+        ibNotification.visibility = View.VISIBLE
     }
 
     private fun observeIsHasOrder() {
@@ -770,14 +781,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun launchService() {
         if (NetworkingUtils.isNetworkConnected) {
             socketServiceIntent = Intent(this, SocketService::class.java)
-            val b = Bundle()
+           /* val b = Bundle()
             when {
                 lastLocation != null -> {
                     b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
                     b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
                 }
             }
-            socketServiceIntent!!.putExtras(b)
+            socketServiceIntent!!.putExtras(b)*/
             ContextCompat.startForegroundService(this.baseContext, socketServiceIntent!!)
             //for taking an object from service
             bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)

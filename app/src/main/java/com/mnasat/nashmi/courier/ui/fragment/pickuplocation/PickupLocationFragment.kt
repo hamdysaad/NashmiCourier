@@ -83,7 +83,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     interface OnPickupLocationFragmentInteract {
         fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location?)
-        fun onPickupLocationFragmentInteract(orderDetails: Response, lastLocation: Location)
+        fun onPickupLocationFragmentInteract(orderDetails: Response/*, lastLocation: Location*/)
         fun onOrderAccepted(orderDetails: Response)
     }
 
@@ -373,13 +373,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     orderStateResponse.response.order.orderStatus in 3..5 -> {
 
                         if (lastLocation != null) {
-                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastLocation!!)
+                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastLocation!!*/)
 
                         } else {
-                            val lastKnownLocation = Location("")
+                          /*  val lastKnownLocation = Location("")
                             lastKnownLocation.latitude = lastKnownLatLng!!.latitude
-                            lastKnownLocation.longitude = lastKnownLatLng!!.longitude
-                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response, lastKnownLocation)
+                            lastKnownLocation.longitude = lastKnownLatLng!!.longitude*/
+                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastKnownLocation*/)
                         }
                     }
                 }
@@ -509,6 +509,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (clientData != null) {
 
             try {
+
                 disableBackButton(rootView, true, activity!!)
                 header?.slideDown()
                 showViewWithSlideUp(driver_new_order_footer)
@@ -733,6 +734,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
+
+
 
         if (isOrderFromSocket) {
             tvTotalCost.text = "" + response?.price
