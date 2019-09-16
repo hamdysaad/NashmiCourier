@@ -143,8 +143,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         try {
                             map.clear()
                             placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
-                            getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-                            placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                           // getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                            placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
                         } catch (e: RuntimeException) {
 
                         } catch (e: KotlinNullPointerException) {
@@ -161,7 +161,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         if (isAdded && !isRemoving) {
                             map.clear()
                             placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
-                            getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                          //  getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
                             placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
                         }
                     }, DRAW_DIRECTION_DELAY_TIME)
@@ -633,14 +633,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                     "" + oldLocationLong,
                                     "" + response?.order.pickupLocation.latitude,
                                     "" + response?.order.pickupLocation.longitude
-                            )
+                            ,activity!!)
                         }
                         else -> {
                             loadNavigationView("" + response?.order.pickupLocation.latitude,
                                     "" + response?.order.pickupLocation.longitude,
                                     "" + response?.order.dropOffLocation.latitude,
                                     "" + response?.order.dropOffLocation.longitude
-                            )
+                            ,activity!!)
                         }
                     }
                 } else {
@@ -706,15 +706,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         tv_number_of_messages_chat_order_process.text = "0"
     }
 
-    fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String) {
-        val uri = """http://maps.google.com/maps?saddr=$sourceLat,$sourceLng&daddr=$destinationLat,$destinationLng"""
-        val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-        mapIntent.setPackage("com.google.android.apps.maps")
-        if (mapIntent.resolveActivity(activity!!.packageManager) != null) {
-            mapIntent.setClassName("com.google.android.apps.maps", "com.google.android.maps.MapsActivity")
-            startActivity(mapIntent)
-        }
-    }
+
 
     fun setUi() {
         tvLocationName.text = locationName
@@ -771,7 +763,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                     try {
                                         map.clear()
                                         addMapMarker()
-                                        getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
+                                     //   getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
                                         placeMarkerVectorOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
                                     } catch (e: KotlinNullPointerException) {
                                         e.printStackTrace()
@@ -785,7 +777,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                 if (isAdded) {
                                     map.clear()
                                     addMapMarker()
-                                    getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+                                  //  getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
                                     placeMarkerVectorOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
                                 }
                         }, DRAW_DIRECTION_DELAY_TIME)

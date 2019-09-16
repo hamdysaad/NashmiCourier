@@ -73,7 +73,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , View.OnClickListener, OnToggledListener
         , OrderDetailsAdapter.OnItemClickListener
         , View.OnTouchListener
-        , GestureDetector.OnDoubleTapListener {
+        , GestureDetector.OnDoubleTapListener, GoogleMap.OnInfoWindowClickListener {
+
 
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -244,7 +245,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 }
 
                 if (direction === Direction.down) {
-                    //do your stuff
+
                     Log.d(TAG, "onSwipe: down")
                     moveViewDownVertically(orderItemsContainer)
                     isOrderDetailsExpanded = false
@@ -426,11 +427,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         observeOrderDetails.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 setUIData()
-                if (map != null && pickupItemLocation != null && currentLatLng != null && activity != null) {
-                    getDirections(currentLatLng!!, pickupItemLocation!!, activity!!, map!!)
-//                    activeMarkerId = placeMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, ACTIVE_MARKER_ID).tag as Int
-//                   storeMarker = placeStoreMarkerVectorOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
-                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
+                if (map != null && pickupItemLocation != null && dropOffItemLocation != null&&currentLatLng != null && activity != null) {
+                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
+                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client)
                 } else {
                     isMapInitialized = false
                 }
@@ -440,13 +439,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onResume() {
         super.onResume()
-        if (isOrderFromSocket) {
-            if (NetworkingUtils.isNetworkConnected) {
-                mainActivityViewModel.mLDDriverStateResponse.postValue(null)
-                mainActivityViewModel.getDriverStates()
-            } else {
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
+
+        if (NetworkingUtils.isNetworkConnected) {
+            mainActivityViewModel.mLDDriverStateResponse.postValue(null)
+            mainActivityViewModel.getDriverStates()
+        } else {
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
 
         Handler().postDelayed({
@@ -558,6 +556,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         setMapStyle(map!!, activity!!, TAG)
         setUpMap(isFirstLaunch)
         map!!.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
+
+        map!!.setOnInfoWindowClickListener(this)
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
@@ -643,14 +643,30 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         return false
     }
 
-    private fun showOrHideMarkerInfoWindow(marker :Marker){
-        /*if (isInfoWindowShown) {
-            marker.hideInfoWindow()
-            isInfoWindowShown = false
-        } else {*/
-            marker.showInfoWindow()
-           /* isInfoWindowShown = true
-        }*/
+
+
+    override fun onInfoWindowClick(marker: Marker?) {
+        when(marker?.tag){
+            pickupItemLocation ->{
+
+                loadNavigationView(
+                        "" + currentLatLng?.latitude,
+                        "" + currentLatLng?.longitude,
+                        "" + pickupItemLocation?.latitude,
+                        "" + pickupItemLocation?.longitude
+                        ,activity!!)
+            }
+
+            dropOffItemLocation ->{
+
+                loadNavigationView(
+                        "" + currentLatLng?.latitude,
+                        "" + currentLatLng?.longitude,
+                        "" + dropOffItemLocation?.latitude,
+                        "" + dropOffItemLocation?.longitude
+                        ,activity!!)
+            }
+        }
     }
 
     override fun onClick(v: View?) {
@@ -867,7 +883,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     override fun onPause() {
         super.onPause()
         try {
-            mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
+//            mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
             activity!!.unregisterReceiver(gpsReceiver)
             fusedLocationClient.removeLocationUpdates(locationCallback)
         } catch (e: RuntimeException) {

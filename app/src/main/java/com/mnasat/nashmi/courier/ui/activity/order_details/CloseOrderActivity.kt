@@ -305,18 +305,22 @@ class CloseOrderActivity : BaseActivity(),
         map?.uiSettings?.isCompassEnabled = false
         map?.uiSettings?.isZoomControlsEnabled = false
         map?.uiSettings?.isScrollGesturesEnabled = false
+        map?.uiSettings?.setAllGesturesEnabled(false)
         setMapStyle(map!!, this, TAG)
 //        detectLocation(false)
 
         storeLocationLiveData.observe(this, Observer {
             if(it != null){
                 placeCustomMarkerOnMap(storeLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_store)
+                map?.animateCamera(CameraUpdateFactory.newLatLngZoom(storeLatLng, 15f))
             }
         })
 
         clientLocationLiveData.observe(this, Observer {
             if (it != null){
                 placeCustomMarkerOnMap(clientLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_client)
+                map?.animateCamera(CameraUpdateFactory.newLatLngZoom(clientLatLng, 15f))
+
             }
         })
     }

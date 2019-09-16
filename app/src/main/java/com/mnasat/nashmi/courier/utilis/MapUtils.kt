@@ -242,6 +242,18 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
         return false
 }
 
+
+
+fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String,activity: Activity) {
+    val uri = """http://maps.google.com/maps?saddr=$sourceLat,$sourceLng&daddr=$destinationLat,$destinationLng"""
+    val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
+    mapIntent.setPackage("com.google.android.apps.maps")
+    if (mapIntent.resolveActivity(activity!!.packageManager) != null) {
+        mapIntent.setClassName("com.google.android.apps.maps", "com.google.android.maps.MapsActivity")
+        activity.startActivity(mapIntent)
+    }
+}
+
 /* @SuppressLint("LogNotTimber")
      fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
          model.getDirectionLiveData(pickupLocation.latitude.toString()
