@@ -83,6 +83,7 @@ object Parser {
                 order.id = orderId
 
                 order.pickupGeoLocation = pickupGeoLocation.toString()
+                order.pickupLocationDetails = pickupGeoLocation.toString()
                 order.dropOffGeoLocation = dropOffGeoLocation.toString()
                 response.order = order
 

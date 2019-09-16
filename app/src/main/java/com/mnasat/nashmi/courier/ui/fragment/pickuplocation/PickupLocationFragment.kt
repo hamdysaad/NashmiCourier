@@ -268,16 +268,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
-        if (NetworkingUtils.isNetworkConnected)
-            model.subscribeSocketError()
 
         if (NetworkingUtils.isNetworkConnected) {
             model.listenToDeclineOrder()
-            model.listenToOrderDismiss()
+            Handler().postDelayed({ model.listenToOrderDismiss() },3000)
             model.listenToOrderAssigned()
+            model.subscribeSocketError()
         } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
@@ -766,9 +764,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     .placeholder(R.drawable.ic_logo)
                     .into(civClientImage)
         }
-        val pickupGeoLocation = response?.order?.pickupGeoLocation
+        val pickupGeoLocation = response?.order?.pickupLocationDetails
         val dropOffGeoLocation = response?.order?.dropOffGeoLocation
-        tvPlaceName?.text = pickupGeoLocation.toString()
+        tvPlaceName?.text = response?.order.pickupGeoLocation.toString()
         tvPlaceAddress?.text = dropOffGeoLocation.toString()
         tvLocationName.text = pickupGeoLocation
 
