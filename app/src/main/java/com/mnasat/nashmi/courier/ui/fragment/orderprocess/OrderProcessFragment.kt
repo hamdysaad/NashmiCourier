@@ -179,6 +179,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
 
         } catch (e: java.lang.Exception) {
+
+        } catch (e : IllegalStateException){
+
         }
 
     }

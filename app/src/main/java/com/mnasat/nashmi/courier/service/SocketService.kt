@@ -124,16 +124,18 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         if (mTimer == null)
             mTimer = Timer()
 
-        try {
-            Handler(LOOPER).postDelayed({
+
+        Handler(LOOPER).postDelayed({
+            try {
                 mTimer?.schedule(TimerTaskToGetLocation(), TIMER_DELAY, notify_interval)
-            }, SEND_MESSAGE_DELAY)
-        } catch (e: IllegalStateException) {
-            e.printStackTrace()
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        } catch (e: Exception) {
-        }
+            } catch (e: IllegalStateException) {
+                e.printStackTrace()
+            } catch (e: NullPointerException) {
+                e.printStackTrace()
+            } catch (e: Exception) {
+            }
+        }, SEND_MESSAGE_DELAY)
+
         subscribeSocketError()
     }
 
