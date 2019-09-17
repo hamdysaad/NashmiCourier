@@ -132,7 +132,7 @@ fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Acti
     map.addMarker(markerOptions)
 }
 
-fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int): Marker {
+fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int,markerTag : Int): Marker {
     val markerOptions = MarkerOptions().position(location)
     val titleStr = getAddress(location, activity)  // add these two lines
     markerOptions.title(titleStr)
@@ -141,7 +141,7 @@ fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity
     markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
 //    }
     val marker = map.addMarker(markerOptions)
-    marker.tag = location
+    marker.tag = markerTag
     return marker
 }
 

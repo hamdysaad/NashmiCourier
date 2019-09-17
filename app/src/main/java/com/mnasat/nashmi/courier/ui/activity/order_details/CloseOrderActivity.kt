@@ -38,6 +38,10 @@ import java.math.BigDecimal
 const val USER_CURRENT_LOCATION_TYPE = 1
 const val INVOICE_NOT_ISSUED = "-1.0"
 
+const val CURRENT_LOCATION_MARKER = 1
+const val PICKUP_LOCATION_MARKER = 2
+const val DROP_OFF_LOCATION_MARKER = 3
+
 class CloseOrderActivity : BaseActivity(),
         OnMapReadyCallback,
         LocationListener,
@@ -116,7 +120,7 @@ class CloseOrderActivity : BaseActivity(),
     }
 
     private var clientLatLng: LatLng? = null
-    private var storeLatLng: LatLng? =null
+    private var storeLatLng: LatLng? = null
     private val TAG = CloseOrderActivity::class.java.simpleName
     private var locationManager: LocationManager? = null
     private var locationProvider: String? = null
@@ -130,7 +134,6 @@ class CloseOrderActivity : BaseActivity(),
     private var issueInvoiceImage = ""
     private var storeLocationLiveData = MutableLiveData<LatLng>()
     private var clientLocationLiveData = MutableLiveData<LatLng>()
-
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -167,8 +170,6 @@ class CloseOrderActivity : BaseActivity(),
         ivBack.setOnClickListener(this)
         tvOrderPrice.setOnClickListener(this)
         ivOrderPrice.setOnClickListener(this)
-
-
 
 
         val userDataIntent = intent
@@ -231,7 +232,7 @@ class CloseOrderActivity : BaseActivity(),
         if (user != null) {
             if (user!!.user != null && user!!.user.fullName != null) {
                 tvName.text = user!!.user.fullName
-                tvRating.text = round(user!!.user.rate.toFloat(),1).toString()
+                tvRating.text = round(user!!.user.rate.toFloat(), 1).toString()
             }
             tvPickUp.text = user!!.order.pickupGeoLocation
             tvDestination.text = user!!.order.dropOffGeoLocation
@@ -273,7 +274,10 @@ class CloseOrderActivity : BaseActivity(),
                 tvOrderSum.text = "" + (FastSave.getInstance().getString(DELIVERY_FEE, "").toDouble() + user!!.price) + " " + getString(R.string.sar)
             else {
                 val totalPrice = user?.order!!.deliveryFee + user?.order!!.price
-                tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                if (user?.order!!.price.toDouble() != INVOICE_NOT_ISSUED.toDouble())
+                    tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                else
+                    tvOrderSum.text = user?.order!!.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
 
                 if (user?.order?.notes != null)
                     tvNotes.text = user?.order?.notes
@@ -310,15 +314,15 @@ class CloseOrderActivity : BaseActivity(),
 //        detectLocation(false)
 
         storeLocationLiveData.observe(this, Observer {
-            if(it != null){
-                placeCustomMarkerOnMap(storeLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_store)
+            if (it != null) {
+                placeCustomMarkerOnMap(storeLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(storeLatLng, 15f))
             }
         })
 
         clientLocationLiveData.observe(this, Observer {
-            if (it != null){
-                placeCustomMarkerOnMap(clientLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_client)
+            if (it != null) {
+                placeCustomMarkerOnMap(clientLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(clientLatLng, 15f))
 
             }

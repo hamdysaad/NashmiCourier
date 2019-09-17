@@ -187,7 +187,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
 //                    imageBitmapData(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
-                    Picasso.with(context).load(imageFiles[0].absoluteFile).into(ivImage)
+                    Picasso.with(activity).load(imageFiles[0].absoluteFile).into(ivImage)
                 }
 
             }

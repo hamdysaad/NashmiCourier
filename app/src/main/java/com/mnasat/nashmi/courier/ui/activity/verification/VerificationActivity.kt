@@ -252,8 +252,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                         Log.d(TAG, "signInWithCredential:success")
                         model!!.observableLoginResponse.observe(this, Observer {
                             user.token = it!!.response.access_token
-//                            registerIntercomUser(phoneNumber!!)
-//                            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+
                             if (it.response.isComplete) {
                                 FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
                             }

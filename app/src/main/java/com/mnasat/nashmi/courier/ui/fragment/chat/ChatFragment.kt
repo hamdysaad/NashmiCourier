@@ -73,7 +73,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
             ISSUING_INVOICE -> {
                 when {
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (user?.stepNumber == 2 || user?.stepNumber == 3)
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (stepNumber == 2 || stepNumber == 3)
 
                     -> {
                         (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
@@ -156,8 +156,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     private lateinit var orderProcessViewModel: OrderProcessViewModel
     private var mainActivityViewModel: MainActivityViewModel? = null
-
-
+    private var stepNumber = 0
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -268,6 +267,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     if (it.response.order.deliveryFee != null)
                         tvCost.text = it.response.order.deliveryFee.toString()
                     user?.stepNumber = it.response.order.orderStatus - 2
+                    stepNumber = it.response.order.orderStatus - 2
 
                     tv_order_id_header_chat.text =it.response.order.orderNumber
                 }
@@ -320,7 +320,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     if (NetworkingUtils.isNetworkConnected) {
                         val openChatActions = ChatActionsDialog()
                         if (user != null)
-                            openChatActions.showDialog(activity!!, this, user!!.isDisableCancelOrder, user!!.stepNumber)
+                            openChatActions.showDialog(activity!!, this, user!!.isDisableCancelOrder, stepNumber)
                     } else {
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 

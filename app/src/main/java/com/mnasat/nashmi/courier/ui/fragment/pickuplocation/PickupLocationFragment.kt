@@ -65,6 +65,7 @@ import kotlin.coroutines.CoroutineContext
 const val CURRENT_LOCATION_MARKER = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
+const val DIMMED_MARKER_TAG = 4
 
 open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
@@ -319,7 +320,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 //                    placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
                     try {
 //                        inactiveMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location, INACTIVE_MARKER_ID).tag as Int
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location,DIMMED_MARKER_TAG)
                     } catch (e: Exception) {
 
                     }
@@ -426,8 +427,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (it != null) {
                 setUIData()
                 if (map != null && pickupItemLocation != null && dropOffItemLocation != null&&currentLatLng != null && activity != null) {
-                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store)
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client)
+                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
                 } else {
                     isMapInitialized = false
                 }
@@ -646,7 +647,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onInfoWindowClick(marker: Marker?) {
         when(marker?.tag){
-            pickupItemLocation ->{
+            PICKUP_LOCATION_MARKER ->{
 
                 loadNavigationView(
                         "" + currentLatLng?.latitude,
@@ -656,7 +657,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         ,activity!!)
             }
 
-            dropOffItemLocation ->{
+            DROP_OFF_LOCATION_MARKER ->{
 
                 loadNavigationView(
                         "" + currentLatLng?.latitude,
@@ -819,7 +820,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
                             )
 //                            activeMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                            mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location)
+                            mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
                         }
 
                     } catch (e: NullPointerException) {
@@ -953,7 +954,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (resultCode == Activity.RESULT_OK) {
                 val place = PlacePicker.getPlace(data, activity)
 //                activeMarkerId = placeMarkerVectorOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                mapMarker = placeCustomMarkerOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location)
+                mapMarker = placeCustomMarkerOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
         }
@@ -1010,7 +1011,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     if (map != null && activity != null)
 //                        activeMarkerId = placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
 
 
                     if (isDrawPolygon) {

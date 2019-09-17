@@ -284,8 +284,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             return false
         }
         //collect data and save it in user object
-        user.name = et_full_name.text.toString()
-        user.email = et_email.text.toString()
+        user.name = et_full_name.text.toString().trim()
+        user.email = et_email.text.toString().trim()
 //        user.token = getTokenFromsharedPreference(context = baseContext)
         user.token = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         user.gender = if (radioMale.isChecked) GENDER_MALE else GENDER_FEMALE

@@ -79,6 +79,9 @@ import kotlin.coroutines.CoroutineContext
 const val ORDER_PRICE = "-1.0"
 const val DELIVERY_FEE = "0.0"
 const val DRAW_DIRECTION_DELAY_TIME = 1000L
+const val CURRENT_LOCATION_MARKER = 1
+const val PICKUP_LOCATION_MARKER = 2
+const val DROP_OFF_LOCATION_MARKER = 3
 
 class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallback,
         Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
@@ -86,7 +89,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
     override fun onInfoWindowClick(marker: Marker?) {
         when (marker?.tag) {
-            pickupItemLocation -> {
+            PICKUP_LOCATION_MARKER -> {
 
                 loadNavigationView(
                         "" + currentLatLng?.latitude,
@@ -96,7 +99,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         , activity!!)
             }
 
-            dropOffItemLocation -> {
+            DROP_OFF_LOCATION_MARKER -> {
 
                 loadNavigationView(
                         "" + oldLocationLat,
@@ -156,8 +159,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 if (!isDirectionDrawn && step > 2) {
                     if (isAdded && !isRemoving) {
                         map.clear()
-                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location)
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
                     }
                 }
 
@@ -763,7 +766,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                     map.clear()
                                     addMapMarker()
                                     //   getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-                                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client)
+                                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
                                 } catch (e: KotlinNullPointerException) {
                                     e.printStackTrace()
                                 }
@@ -775,7 +778,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                 map.clear()
                             addMapMarker()
                             //  getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
-                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store)
+                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
 
                             /* }, DRAW_DIRECTION_DELAY_TIME)*/
                         }
@@ -793,7 +796,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun addMapMarker() {
         //add marker
         currentLatLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location)
+        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
     }
 
@@ -906,7 +909,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun detectLocation() {
         if (activity != null) {
             currentLatLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location)
+            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng!!, 15f))
         }
     }
