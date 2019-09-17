@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="@string/set_a_price_for_the_order"
-            android:textColor="@color/outer_space"
+            android:textColor="@color/yellow_orange"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
@@ -47,16 +47,61 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView25" />
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/promoCodeContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@+id/etPrice"
+            app:layout_constraintStart_toStartOf="@+id/etPrice"
+            app:layout_constraintTop_toBottomOf="@+id/etPrice">
+
+
+            <ImageView
+                android:id="@+id/ivPromoCode"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_marginStart="20dp"
+                android:src="@drawable/ic_promo"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/textView32"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:text="@string/the_customer_have_promo_code"
+                android:textColor="@color/outer_space"
+                app:layout_constraintStart_toEndOf="@+id/ivPromoCode"
+                app:layout_constraintTop_toTopOf="@+id/ivPromoCode" />
+
+            <TextView
+                android:id="@+id/textView33"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/will_be_added_through_the_wallet_and_deducted_from_the_cash"
+                android:textColor="@color/outer_space"
+                android:textSize="10sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/textView32"
+                app:layout_constraintTop_toBottomOf="@+id/textView32" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         <FrameLayout
             android:id="@+id/uploadPhoto"
             android:layout_width="102.0dp"
             android:layout_height="68.0dp"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="15dp"
             android:layout_marginEnd="30dp"
             android:background="@drawable/ic_image_upload"
             app:layout_constraintEnd_toEndOf="@+id/etPrice"
-            app:layout_constraintTop_toBottomOf="@+id/etPrice">
+            app:layout_constraintTop_toBottomOf="@+id/promoCodeContainer">
 
 
             <ImageView

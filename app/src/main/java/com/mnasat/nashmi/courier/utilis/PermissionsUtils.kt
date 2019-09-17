@@ -36,3 +36,12 @@ fun hasCallPermission(activity: Activity) :Boolean  {
     }
     return true
 }
+
+fun checkCallPermission(activity: Activity){
+    if (ContextCompat.checkSelfPermission(activity,
+                    Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+        ActivityCompat.requestPermissions(activity,
+                arrayOf(Manifest.permission.CALL_PHONE),
+                REQUEST_CALL_PERMISSIONS)
+    }
+}

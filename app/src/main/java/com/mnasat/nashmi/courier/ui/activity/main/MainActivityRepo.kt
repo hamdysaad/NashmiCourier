@@ -12,10 +12,6 @@ import retrofit2.Response
 import java.lang.RuntimeException
 
 class MainActivityRepo {
-    private val mDisposable = CompositeDisposable()
-    var driverStateResponse = GetDriverOrderStatesResponse()
-    var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse>()
-
 
 
     suspend fun getDriverStates(responseListener: ResponseListener) {

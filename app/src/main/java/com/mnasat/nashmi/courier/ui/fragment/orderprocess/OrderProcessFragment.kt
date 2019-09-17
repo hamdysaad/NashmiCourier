@@ -119,6 +119,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     }
 
 
+    private var deliveryFeeAfterDiscount = 0.0
+    private var isThereDiscount: Boolean = false
     private var currentLatLng: LatLng? = null
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
@@ -393,14 +395,22 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     orderNumber = response.order.orderNumber
                     (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
                 }
-                if (orderPrice != ORDER_PRICE) {
-                    tv_order_cost_driver_process.text = (orderPrice.toDouble() + deliveryFee.toDouble()).toString()
-                            .plus(" ")
-                            .plus(getString(R.string.sar))
-                } else {
-                    tv_order_cost_driver_process.text = (deliveryFee.toDouble()).toString()
-                            .plus(" ")
-                            .plus(getString(R.string.sar))
+
+                var totalPrice = 0.0
+                if (orderPrice != ORDER_PRICE){
+                    totalPrice = orderPrice.toDouble() + deliveryFee.toDouble()
+                }else{
+                    totalPrice = deliveryFee.toDouble()
+                }
+
+                //there is a discount
+                if (it.response.order.deliveryFeeAfterDiscount != it.response.order.deliveryFee) {
+                    isThereDiscount = true
+                    deliveryFeeAfterDiscount = it.response.order.deliveryFeeAfterDiscount
+                    tv_order_cost_driver_process.text = (totalPrice - it.response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                }else{
+                    tv_order_cost_driver_process.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                    isThereDiscount = false
                 }
 
 
@@ -460,7 +470,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         if (activity != null) {
             sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
                 if (isAdded && it != null) {
-                    tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble()).toString().plus(" ").plus(getString(R.string.sar))
+                    tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
                 }
             })
         }
@@ -858,6 +868,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
 
+       /* if (NetworkingUtils.isNetworkConnected){
+            mainActivityViewModel.getDriverStates()
+        }
+*/
         if (orderNumber != null) {
             (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
         } else {

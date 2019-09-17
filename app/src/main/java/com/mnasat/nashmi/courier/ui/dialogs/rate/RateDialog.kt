@@ -133,7 +133,6 @@ class RateDialog {
         rateInfo.notes = etNotes!!.text.toString()
         rateInfo.rate = ratebar!!.rating
         mListener.onSendRate(rateInfo)
-//        dialog!!.dismiss()
         dismissRateDialog()
     }
 

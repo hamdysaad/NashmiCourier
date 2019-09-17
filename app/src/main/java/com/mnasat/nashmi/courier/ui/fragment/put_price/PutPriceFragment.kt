@@ -28,7 +28,9 @@ import android.widget.Toast
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import android.app.Activity
+import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.ui.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import pl.tajchert.nammu.Nammu
 
@@ -46,6 +48,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String = ""
     private lateinit var sharedViewModel: SharedViewModel
+    lateinit var mainActivityViewModel: MainActivityViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,9 +63,16 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         v = inflater.inflate(R.layout.layout_put_price, container, false)
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
         Nammu.init(activity)
         askForWriteToExternalStoragePermission(activity!!)
+
+        if (NetworkingUtils.isNetworkConnected){
+            mainActivityViewModel.getDriverStates()
+        }
+
+        observeOrderState()
 
         return v
     }
@@ -71,7 +81,6 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         super.onViewCreated(view, savedInstanceState)
 
         if (isAdded) {
-//            mListener = OrderProcessFragment()
             keyboardAdjustResize(activity!!)
             RxTextView.textChanges(etPrice).observeOn(AndroidSchedulers.mainThread()).subscribe {
                 if (etPrice.text.toString().isNotEmpty()) {
@@ -88,6 +97,17 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             uploadPhoto?.setOnClickListener(this)
             ivClose?.setOnClickListener(this)
         }
+    }
+
+
+    private fun observeOrderState(){
+        mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
+            if (orderStateResponse != null && orderStateResponse.response != null) {
+                if (orderStateResponse.response.order.deliveryFeeAfterDiscount != orderStateResponse.response!!.order.deliveryFee){
+                    promoCodeContainer.visibility = View.VISIBLE
+                }
+            }
+        })
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {

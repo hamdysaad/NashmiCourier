@@ -489,8 +489,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             ib_menu_main_fragment -> {
                 if (drawerLayout.isDrawerOpen(GravityCompat.START))
                     drawerLayout.closeDrawer(GravityCompat.START)
-                else
+                else {
                     drawerLayout.openDrawer(GravityCompat.START)
+                    getDriverBalance()
+                }
             }
             ibNotification ->
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions)
