@@ -66,6 +66,10 @@ public class Order implements Serializable
     @Expose
     private Double deliveryFee;
 
+    @SerializedName("deliveryFeeAfterDiscount")
+    @Expose
+    private Double deliveryFeeAfterDiscount;
+
     @SerializedName("notes")
     @Expose
     private String notes;
@@ -85,6 +89,14 @@ public class Order implements Serializable
 
     public void setInvoiceImageUrl(String invoiceImageUrl) {
         this.invoiceImageUrl = invoiceImageUrl;
+    }
+
+    public Double getDeliveryFeeAfterDiscount() {
+        return deliveryFeeAfterDiscount;
+    }
+
+    public void setDeliveryFeeAfterDiscount(Double deliveryFeeAfterDiscount) {
+        this.deliveryFeeAfterDiscount = deliveryFeeAfterDiscount;
     }
 
     public void setDistance(Double distance) {

@@ -5,8 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layoutDirection="locale"
-    android:textDirection="locale"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:textDirection="locale">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"
@@ -68,8 +68,8 @@
                             android:layout_marginEnd="27dp"
                             android:background="@drawable/phone_oval"
                             android:paddingBottom="7dp"
-                            android:visibility="gone"
                             android:src="@drawable/ic_phone"
+                            android:visibility="gone"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -81,9 +81,9 @@
                             android:layout_marginStart="8dp"
                             android:layout_marginBottom="5dp"
                             android:textColor="@color/paynegrey"
-                            app:layout_constraintBottom_toBottomOf="@+id/imageView12"
-                            app:layout_constraintStart_toEndOf="@+id/imageView12"
-                            app:layout_constraintTop_toTopOf="@+id/imageView12"
+                            app:layout_constraintBottom_toBottomOf="@+id/ivUserPhoto"
+                            app:layout_constraintStart_toEndOf="@+id/ivUserPhoto"
+                            app:layout_constraintTop_toTopOf="@+id/ivUserPhoto"
                             tools:text="عزيز محمد" />
 
                         <ImageView
@@ -108,9 +108,9 @@
                             tools:text="4.9" />
 
                         <de.hdodenhof.circleimageview.CircleImageView
-                            android:id="@+id/imageView12"
+                            android:id="@+id/ivUserPhoto"
                             android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_height="24dp"
                             android:layout_marginStart="27dp"
                             android:src="@drawable/profile_default_image"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -310,7 +310,7 @@
                             android:layout_marginStart="22dp"
                             android:layout_marginTop="5dp"
                             android:layout_marginEnd="22dp"
-                            android:visibility="visible"
+                            android:visibility="gone"
                             tools:listitem="@layout/order_list_item">
 
                         </androidx.recyclerview.widget.RecyclerView>
@@ -348,9 +348,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="15dp"
-                            android:src="@drawable/ic_delivery_fee"
-                            android:elevation="1dp"
                             android:background="@android:color/transparent"
+                            android:elevation="1dp"
+                            android:src="@drawable/ic_delivery_fee"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -430,27 +430,151 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="18dp"
-                            android:textColor="@color/dimgray"
-                            android:textSize="11sp"
+                            android:paddingStart="10dp"
                             android:paddingTop="10dp"
                             android:paddingBottom="10dp"
-                            android:paddingStart="10dp"
+                            android:textColor="@color/dimgray"
+                            android:textSize="11sp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             tools:text="10 SAR" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
+
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/promoCodeContainer"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toEndOf="@+id/orderFeeContainer"
+                        app:layout_constraintStart_toStartOf="@+id/orderFeeContainer"
+                        app:layout_constraintTop_toBottomOf="@+id/orderFeeContainer">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/subTotalContainer"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/close_order_sum_bg"
+                            android:paddingTop="15dp"
+                            android:paddingBottom="15dp"
+                            android:visibility="visible"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+
+                            <TextView
+                                android:id="@+id/tvDummySubtotal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="21dp"
+                                android:text="@string/subtotal"
+                                android:textColor="@color/white"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tvSubtotal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="18dp"
+                                android:textColor="@color/white"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                tools:text="10 SAR" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/dummyPromoCost"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/bill_bg"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            app:layout_constraintEnd_toEndOf="@+id/subTotalContainer"
+                            app:layout_constraintStart_toStartOf="@+id/subTotalContainer"
+                            app:layout_constraintTop_toBottomOf="@+id/subTotalContainer">
+
+
+                            <ImageView
+                                android:id="@+id/ivPromoCode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="15dp"
+                                android:src="@drawable/ic_promo_code"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tvPromoCostDummy"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginBottom="5dp"
+                                android:text="@string/will_be_add_to_wallet"
+                                android:textColor="@color/yellow_orange"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@+id/ivPromoCode"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <TextView
+                                android:id="@+id/tvPromoCost"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="18dp"
+                                android:paddingStart="10dp"
+                                android:paddingTop="10dp"
+                                android:paddingBottom="10dp"
+                                android:textColor="@color/dimgray"
+                                android:textSize="11sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                tools:text="10 SAR" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <TextView
+                            android:id="@+id/textView9"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginEnd="5dp"
+                            android:text="@string/the_amount_will_be_added_to_the_wallet_after_delivery_complete"
+                            android:textColor="@color/cool_gray"
+                            android:textSize="10sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/dummyPromoCost" />
+
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/constraintLayout5"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
                         android:background="@drawable/close_order_sum_bg"
-                        android:paddingTop="10dp"
-                        android:paddingBottom="10dp"
+                        android:paddingTop="15dp"
+                        android:paddingBottom="15dp"
+                        android:visibility="visible"
                         app:layout_constraintEnd_toEndOf="@+id/orderFeeContainer"
                         app:layout_constraintStart_toStartOf="@+id/orderFeeContainer"
-                        app:layout_constraintTop_toBottomOf="@+id/orderFeeContainer">
+                        app:layout_constraintTop_toBottomOf="@+id/promoCodeContainer">
 
 
                         <TextView
@@ -460,6 +584,8 @@
                             android:layout_marginStart="21dp"
                             android:text="@string/sum"
                             android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -470,11 +596,25 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="18dp"
                             android:textColor="@color/white"
-                            android:textSize="11sp"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             tools:text="10 SAR" />
+
+                        <TextView
+                            android:id="@+id/tvCashRequirment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/cash_requirements"
+                            android:textSize="12sp"
+                            android:textColor="@color/white"
+                            android:visibility="gone"
+                            app:layout_constraintBottom_toBottomOf="@+id/tvSum"
+                            app:layout_constraintStart_toEndOf="@+id/tvSum"
+                            app:layout_constraintTop_toTopOf="@+id/tvSum" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -490,12 +630,12 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="40dp"
                 android:layout_marginEnd="16dp"
-                android:visibility="gone"
                 android:layout_marginBottom="20dp"
                 android:background="@drawable/unactive_button"
                 android:text="@string/close_order"
                 android:textAllCaps="false"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                android:visibility="gone" />
         </LinearLayout>
 
 

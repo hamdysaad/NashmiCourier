@@ -216,7 +216,7 @@
     <string name="sar">ريال</string>
     <string name="mapbox_">MapBox</string>
     <string name="google_map">Google map</string>
-    <string name="sum">المجموع</string>
+    <string name="sum">الأجمالى</string>
     <string name="products">المنتجات</string>
     <string name="please_select_reason">من فضلك اختر سبب</string>
     <string name="order_items">منتجات</string>
@@ -269,6 +269,10 @@
     <string name="signed_in_from_another_device">تم تسجيل الدخول من جهاز اخر</string>
     <string name="order_assigned_to_another_driver">تم اسناد هذا الطلب الى مندوب اخر</string>
     <string name="please_upload_invoice_image">يرجي رفع صورة الفاتورة</string>
+    <string name="subtotal">المجموع</string>
+    <string name="will_be_add_to_wallet">سيتم إضافتها إلى المحفظة</string>
+    <string name="the_amount_will_be_added_to_the_wallet_after_delivery_complete">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
+    <string name="cash_requirements">النقدية المطلوبة</string>
 
 
     <string-array name="arr_order_steps">
