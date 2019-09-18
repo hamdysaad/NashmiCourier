@@ -14,7 +14,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
 
     <application
         android:name=".ui.activity.base.NashmiApplication"
@@ -147,10 +147,12 @@
             android:name="androidx.core.content.FileProvider"
             android:authorities="@string/freshchat_file_provider_authority"
             android:exported="false"
-            android:grantUriPermissions="true">
+            android:grantUriPermissions="true"
+            tools:replace="android:authorities">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/freshchat_file_provider_paths" />
+                android:resource="@xml/freshchat_file_provider_paths"
+                tools:replace="android:resource"/>
         </provider>
 
         <activity

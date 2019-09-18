@@ -189,6 +189,9 @@ dependencies {
     //image capture
     implementation 'com.github.jkwiecien:EasyImage:2.1.0'
 
+    //image picker
+    implementation 'com.github.dhaval2404:imagepicker:1.4'
+
     //permission helper
     implementation 'com.github.tajchert:nammu:1.1.1'
 
