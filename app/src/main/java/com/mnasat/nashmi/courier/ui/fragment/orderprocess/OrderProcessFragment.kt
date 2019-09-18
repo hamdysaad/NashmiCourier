@@ -471,23 +471,33 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
 
         if (activity != null) {
-            sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
-                if (isAdded && it != null) {
-                    tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-                }
-            })
-
-            sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
-                if (isAdded && it != null) {
-                    if (mapMarker!!.tag == CURRENT_LOCATION_MARKER){
-                        Log.d(TAG,"Current location is updated")
-                        mapMarker?.remove()
-                        currentLatLng = LatLng(it.latitude,it.longitude)
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-
+            try {
+                sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
+                    if (isAdded && it != null) {
+                        tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
                     }
-                }
-            })
+                })
+
+            }catch (e :KotlinNullPointerException){
+
+            }
+
+            try {
+                sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
+                    if (isAdded && it != null) {
+                        currentLatLng = LatLng(it.latitude,it.longitude)
+                        Log.d(TAG,"Current location is updated")
+
+                        if (mapMarker!= null && mapMarker!!.tag == CURRENT_LOCATION_MARKER){
+                            mapMarker?.remove()
+                            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                        }
+                    }
+                })
+            }catch (e :KotlinNullPointerException){
+
+            }
+
         }
 
 
@@ -868,7 +878,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         .override(100, 100)
                         .placeholder(R.drawable.ic_logo)
                 Glide
-                        .with(activity)
+                        .with(activity!!)
                         .load(imageBaseUrl + response.user.profilePictureUrl)
                         .apply(options)
                         .into(iv_search_driver_loading)

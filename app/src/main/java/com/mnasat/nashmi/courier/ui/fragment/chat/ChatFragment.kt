@@ -212,7 +212,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                         .override(100, 100)
                         .placeholder(R.drawable.ic_logo)
                 Glide
-                        .with(activity)
+                        .with(activity!!)
                         .load(imageBaseUrl + userData!!.profilePictureUrl)
                         .apply(options)
                         .into(iv_search_driver_loading)

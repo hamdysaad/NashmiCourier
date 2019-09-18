@@ -114,7 +114,7 @@ class RateDialog {
                     .with(context)
                     .load(imageBaseUrl+orderState.user.profilePictureUrl)
                     .apply(options)
-                    .into(ivImage)
+                    .into(ivImage!!)
         }
 
         val window = dialog?.window

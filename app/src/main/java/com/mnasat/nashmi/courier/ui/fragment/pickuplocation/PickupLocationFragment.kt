@@ -439,16 +439,21 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
         if (activity != null) {
-            sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
-                if (isAdded && it != null) {
-                    if (mapMarker!!.tag == CURRENT_LOCATION_MARKER) {
-                        Log.d(TAG, "Current location is updated Lat: "+it.latitude+" Lng: "+it.longitude)
-                        mapMarker?.remove()
-                        currentLatLng = LatLng(it.latitude, it.longitude)
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+            try {
+                sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
+                    if (isAdded && !isRemoving && it != null) {
+                        if (mapMarker!!.tag == CURRENT_LOCATION_MARKER) {
+                            Log.d(TAG, "Current location is updated Lat: " + it.latitude + " Lng: " + it.longitude)
+                            mapMarker?.remove()
+                            currentLatLng = LatLng(it.latitude, it.longitude)
+                            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                        }
                     }
-                }
-            })
+                })
+            } catch (e: KotlinNullPointerException) {
+
+            }
+
         }
     }
 

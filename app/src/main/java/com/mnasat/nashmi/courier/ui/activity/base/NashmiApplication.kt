@@ -70,17 +70,11 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
         Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
         MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
-//        createNotificationChannel(CHANNEL_CLICK)
         FCMManager.prepareFCMToken(baseContext)
         subscribeMainTopic()
     }
 
-    /*fun relaunchNotificationService(){
-        val restartService = Intent(applicationContext, MyFirebaseMessagingService::class.java)
-        val pendingIntent = PendingIntent.getService(applicationContext, 1, restartService, PendingIntent.FLAG_ONE_SHOT)
-        val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        alarmManager.set(AlarmManager.ELAPSED_REALTIME, 5000, pendingIntent)
-    }*/
+
 
     private fun createNotificationChannel(channelType : String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

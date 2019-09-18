@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import androidx.core.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
@@ -26,12 +26,12 @@ import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent
 import android.widget.Toast
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
-import android.app.Activity
+
 import androidx.lifecycle.Observer
+import com.esafirm.imagepicker.features.ImagePicker
+import com.esafirm.imagepicker.features.ReturnMode
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import pl.tajchert.nammu.Nammu
 
 
@@ -68,7 +68,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         Nammu.init(activity)
         askForWriteToExternalStoragePermission(activity!!)
 
-        if (NetworkingUtils.isNetworkConnected){
+        if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getDriverStates()
         }
 
@@ -100,10 +100,10 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     }
 
 
-    private fun observeOrderState(){
+    private fun observeOrderState() {
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
             if (orderStateResponse != null && orderStateResponse.response != null) {
-                if (orderStateResponse.response.order.deliveryFeeAfterDiscount != orderStateResponse.response!!.order.deliveryFee){
+                if (orderStateResponse.response.order.deliveryFeeAfterDiscount != orderStateResponse.response!!.order.deliveryFee) {
                     promoCodeContainer.visibility = View.VISIBLE
                 }
             }
@@ -172,13 +172,24 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
 
     private fun initImageChooser() {
-        EasyImage.configuration(activity!!)
-                .setImagesFolderName("Nashmi images")
-                .setCopyTakenPhotosToPublicGalleryAppFolder(true)
-                .setCopyPickedImagesToPublicGalleryAppFolder(true)
-                .setAllowMultiplePickInGallery(false)
+        /*  EasyImage.configuration(activity!!)
+                  .setImagesFolderName("Nashmi images")
+                  .setCopyTakenPhotosToPublicGalleryAppFolder(true)
+                  .setCopyPickedImagesToPublicGalleryAppFolder(true)
+                  .setAllowMultiplePickInGallery(false)
 
-        EasyImage.openChooserWithGallery(this, "Pick Image", 0)
+          EasyImage.openChooserWithGallery(this, "Pick Image", 0)*/
+
+
+        ImagePicker.create(this)
+                .returnMode(ReturnMode.ALL) // set whether pick action or camera action should return immediate result or not. Only works in single mode for image picker
+                .folderMode(true) // set folder mode (false by default)
+                .single()
+                .toolbarFolderTitle("Choose Image") // folder selection title
+                .toolbarImageTitle("Tap to select")
+                .toolbarDoneButtonText("DONE") // done button text
+                .start(0); // image selection title
+
     }
 
 
@@ -189,30 +200,15 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+
+        val images = ImagePicker.getImages(data)
+        if (images != null && !images.isEmpty()) {
+            ivImage.setImageBitmap(BitmapFactory.decodeFile(images[0].path))
+            base64Image = encodeToBase64(BitmapFactory.decodeFile(images[0].path), Bitmap.CompressFormat.JPEG, 10)
+        }
         super.onActivityResult(requestCode, resultCode, data)
-        handleEasyImageResult(requestCode, resultCode, data)
     }
 
-
-    private fun handleEasyImageResult(requestCode: Int, resultCode: Int, intent: Intent?) {
-        EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
-            override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
-                e!!.printStackTrace()
-            }
-
-            override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
-                val imagePath = imageFiles[0].absoluteFile.toString()
-                base64Image = encodeToBase64(imagePath)!!
-
-
-                if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
-//                    imageBitmapData(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
-                    Picasso.with(activity).load(imageFiles[0].absoluteFile).into(ivImage)
-                }
-
-            }
-        })
-    }
 
     override fun onResume() {
         super.onResume()
