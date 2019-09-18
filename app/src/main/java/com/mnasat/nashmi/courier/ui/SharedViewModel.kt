@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui
 
 import android.annotation.SuppressLint
+import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import android.util.Log
@@ -29,9 +30,17 @@ class SharedViewModel : ViewModel() {
     val issueInvoicePriceLiveData = MutableLiveData<String>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
     val mSocketService = SocketService.instance
+    val updatedLocationLiveData = MutableLiveData<Location>()
 
     fun issueInvoicePrice(price : String){
         issueInvoicePriceLiveData.postValue(price)
+    }
+
+    fun locationUpdated(locationLat: String,locationLng: String){
+        val driverUpdatedLocation = Location("")
+        driverUpdatedLocation.latitude = locationLat.toDouble()
+        driverUpdatedLocation.longitude = locationLng.toDouble()
+        updatedLocationLiveData.postValue(driverUpdatedLocation)
     }
 
     fun listenReceiveMessage() {

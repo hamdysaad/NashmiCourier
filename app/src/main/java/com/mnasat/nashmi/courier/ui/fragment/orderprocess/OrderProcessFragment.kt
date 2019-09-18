@@ -476,6 +476,18 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
                 }
             })
+
+            sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
+                if (isAdded && it != null) {
+                    if (mapMarker!!.tag == CURRENT_LOCATION_MARKER){
+                        Log.d(TAG,"Current location is updated")
+                        mapMarker?.remove()
+                        currentLatLng = LatLng(it.latitude,it.longitude)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+
+                    }
+                }
+            })
         }
 
 

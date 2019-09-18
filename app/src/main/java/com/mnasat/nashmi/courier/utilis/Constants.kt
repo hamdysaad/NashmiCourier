@@ -66,8 +66,11 @@ const val CHANNEL_ID = "NOTIFICATION_CHANNEL"
 const val CHANNEL_CLICK = "NOTIFICATION_CLICK"
 const val NOTIFICATION_INTENT = "NOTIFICATION_INTENT"
 const val ORDER_DETAILS = "order_details"
+const val UPDATE_LOCATION = "update_location"
 const val PENDING_INTENT_REQUEST_CODE = 5
 const val NOTIFICATION_DATA = "notification_data"
+const val UPDATED_LOCATION_LAT = "updated_location_lat"
+const val UPDATED_LOCATION_LNG = "updated_location_lng"
 const val CLIENT_DATA = "cleint_data"
 const val NOTIFICATION_TYPE = "notification_type"
 

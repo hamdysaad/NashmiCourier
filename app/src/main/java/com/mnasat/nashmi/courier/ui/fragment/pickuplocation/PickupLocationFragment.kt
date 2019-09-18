@@ -46,6 +46,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.*
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
+import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.LocationPermissionActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -75,7 +76,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OrderDetailsAdapter.OnItemClickListener
         , View.OnTouchListener
         , GestureDetector.OnDoubleTapListener, GoogleMap.OnInfoWindowClickListener {
-
 
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -148,6 +148,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var mapMarker: Marker? = null
     private var isInfoWindowShown = false
     private var lastClickedMarker = -1
+    private lateinit var sharedViewModel: SharedViewModel
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -271,10 +272,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         super.onActivityCreated(savedInstanceState)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
+        sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
 
         if (NetworkingUtils.isNetworkConnected) {
             model.listenToDeclineOrder()
-            Handler().postDelayed({ model.listenToOrderDismiss() },3000)
+            Handler().postDelayed({ model.listenToOrderDismiss() }, 3000)
             model.listenToOrderAssigned()
             model.subscribeSocketError()
         } else
@@ -320,7 +322,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 //                    placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location)
                     try {
 //                        inactiveMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location, INACTIVE_MARKER_ID).tag as Int
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location,DIMMED_MARKER_TAG)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location, DIMMED_MARKER_TAG)
                     } catch (e: Exception) {
 
                     }
@@ -377,9 +379,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastLocation!!*/)
 
                         } else {
-                          /*  val lastKnownLocation = Location("")
-                            lastKnownLocation.latitude = lastKnownLatLng!!.latitude
-                            lastKnownLocation.longitude = lastKnownLatLng!!.longitude*/
+                            /*  val lastKnownLocation = Location("")
+                              lastKnownLocation.latitude = lastKnownLatLng!!.latitude
+                              lastKnownLocation.longitude = lastKnownLatLng!!.longitude*/
                             mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastKnownLocation*/)
                         }
                     }
@@ -426,14 +428,28 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         observeOrderDetails.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 setUIData()
-                if (map != null && pickupItemLocation != null && dropOffItemLocation != null&&currentLatLng != null && activity != null) {
-                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                if (map != null && pickupItemLocation != null && dropOffItemLocation != null && currentLatLng != null && activity != null) {
+                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
                 } else {
                     isMapInitialized = false
                 }
             }
         })
+
+
+        if (activity != null) {
+            sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
+                if (isAdded && it != null) {
+                    if (mapMarker!!.tag == CURRENT_LOCATION_MARKER) {
+                        Log.d(TAG, "Current location is updated Lat: "+it.latitude+" Lng: "+it.longitude)
+                        mapMarker?.remove()
+                        currentLatLng = LatLng(it.latitude, it.longitude)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                    }
+                }
+            })
+        }
     }
 
     override fun onResume() {
@@ -601,39 +617,39 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (marker != null) {
             try {
                 marker.showInfoWindow()
-               /* if (marker.tag == currentLatLng) {
-                    if (lastClickedMarker != CURRENT_LOCATION_MARKER) {
-                        isInfoWindowShown = true
-                        showOrHideMarkerInfoWindow(marker)
-                    }else{
+                /* if (marker.tag == currentLatLng) {
+                     if (lastClickedMarker != CURRENT_LOCATION_MARKER) {
+                         isInfoWindowShown = true
+                         showOrHideMarkerInfoWindow(marker)
+                     }else{
 
-                        showOrHideMarkerInfoWindow(marker)
-                    }
+                         showOrHideMarkerInfoWindow(marker)
+                     }
 
-                    lastClickedMarker = CURRENT_LOCATION_MARKER
+                     lastClickedMarker = CURRENT_LOCATION_MARKER
 
-                } else if (marker.tag == pickupItemLocation) {
-                    if (lastClickedMarker != PICKUP_LOCATION_MARKER) {
-                        isInfoWindowShown = true
-                        showOrHideMarkerInfoWindow(marker)
-                    }else{
+                 } else if (marker.tag == pickupItemLocation) {
+                     if (lastClickedMarker != PICKUP_LOCATION_MARKER) {
+                         isInfoWindowShown = true
+                         showOrHideMarkerInfoWindow(marker)
+                     }else{
 
-                        showOrHideMarkerInfoWindow(marker)
-                    }
-                    lastClickedMarker = PICKUP_LOCATION_MARKER
+                         showOrHideMarkerInfoWindow(marker)
+                     }
+                     lastClickedMarker = PICKUP_LOCATION_MARKER
 
 
-                } else if (marker.tag == dropOffItemLocation) {
-                    if (lastClickedMarker != DROP_OFF_LOCATION_MARKER) {
-                        isInfoWindowShown = true
-                        showOrHideMarkerInfoWindow(marker)
-                    }else{
+                 } else if (marker.tag == dropOffItemLocation) {
+                     if (lastClickedMarker != DROP_OFF_LOCATION_MARKER) {
+                         isInfoWindowShown = true
+                         showOrHideMarkerInfoWindow(marker)
+                     }else{
 
-                        showOrHideMarkerInfoWindow(marker)
-                    }
-                    lastClickedMarker = DROP_OFF_LOCATION_MARKER
+                         showOrHideMarkerInfoWindow(marker)
+                     }
+                     lastClickedMarker = DROP_OFF_LOCATION_MARKER
 
-                }*/
+                 }*/
             } catch (e: NullPointerException) {
 
             }
@@ -644,27 +660,26 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-
     override fun onInfoWindowClick(marker: Marker?) {
-        when(marker?.tag){
-            PICKUP_LOCATION_MARKER ->{
+        when (marker?.tag) {
+            PICKUP_LOCATION_MARKER -> {
 
                 loadNavigationView(
                         "" + currentLatLng?.latitude,
                         "" + currentLatLng?.longitude,
                         "" + pickupItemLocation?.latitude,
                         "" + pickupItemLocation?.longitude
-                        ,activity!!)
+                        , activity!!)
             }
 
-            DROP_OFF_LOCATION_MARKER ->{
+            DROP_OFF_LOCATION_MARKER -> {
 
                 loadNavigationView(
                         "" + currentLatLng?.latitude,
                         "" + currentLatLng?.longitude,
                         "" + dropOffItemLocation?.latitude,
                         "" + dropOffItemLocation?.longitude
-                        ,activity!!)
+                        , activity!!)
             }
         }
     }

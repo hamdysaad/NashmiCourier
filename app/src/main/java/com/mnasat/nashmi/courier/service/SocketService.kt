@@ -33,6 +33,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 Log.d(TAG, "Update driver location from location changed")
                 fn_update(location!!)
             }, LOCATION_CHANGE_DELAY)
+
+        if (location != null)
+            onLocationUpdated(location)
     }
 
     override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {
@@ -71,8 +74,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
-        val SERVER_URL = "https://api.nashmi.co/socket"
-        //        val SERVER_URL = "http://stage.nashmi.co/socket"
+        //        val SERVER_URL = "https://api.nashmi.co/socket"
+        val SERVER_URL = "http://stage.nashmi.co/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
@@ -297,6 +300,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
+    private fun onLocationUpdated(location: Location) {
+        val mainActivityIntent = Intent(UPDATE_LOCATION)
+        mainActivityIntent.putExtra(UPDATED_LOCATION_LAT, location.latitude.toString())
+        mainActivityIntent.putExtra(UPDATED_LOCATION_LNG, location.longitude.toString())
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+    }
+
 
     private fun subscribeToConnectionInfo() {
         val connectionListner = HubEventListener {
@@ -384,8 +394,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                     if (isSocketConnected)
                         mHandler.post {
                             Log.d(TAG, "Update driver location from timer")
-                            if (location != null)
+                            if (location != null) {
                                 fn_update(location!!)
+                                onLocationUpdated(location!!)
+                            }
+
                         }
                 } catch (e: NullPointerException) {
                     e.printStackTrace()

@@ -38,6 +38,7 @@ import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
@@ -119,7 +120,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     }
 
 
-                    NotificationType.INTERCOM_NOTIFICATION ->{
+                    NotificationType.INTERCOM_NOTIFICATION -> {
                         Intercom.client().displayMessenger()
                         FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
                     }
@@ -178,7 +179,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     override fun onPickupLocationFragmentInteract(orderDetails: Response/*, lastLocation: Location*/) {
-       /* this.lastLocation = lastLocation*/
+        /* this.lastLocation = lastLocation*/
 
         try {
             if (SocketService.instance == null) {
@@ -329,12 +330,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private var isOrderFinishedLiveData = MutableLiveData<Boolean>()
+    private lateinit var sharedViewModel: SharedViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
+        sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
+
         job = Job()
 
         remoteConfig = initFireBaseRemoteConfig()
@@ -381,13 +385,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
-    fun setToolbarOrderNumber(orderNumber : String){
+    fun setToolbarOrderNumber(orderNumber: String) {
         tvToolbarOrderNumber.visibility = View.VISIBLE
         ibNotification.visibility = View.GONE
         tvToolbarOrderNumber.text = orderNumber
     }
 
-    fun hideToolbarOrderNumber(){
+    fun hideToolbarOrderNumber() {
         tvToolbarOrderNumber.visibility = View.GONE
         ibNotification.visibility = View.VISIBLE
     }
@@ -420,15 +424,23 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
+                mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
+
         if (isOrderFinished) {
             setFloatingButtonVisibility(false)
         }
-//        checkFloatingButtonVisibility(null)
     }
 
-    override fun onStop() {
-        super.onStop()
 
+    private val mSocketLocationUpdated = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            counter = 0
+            val locationLat = intent.getStringExtra(UPDATED_LOCATION_LAT)
+            val locationLng = intent.getStringExtra(UPDATED_LOCATION_LNG)
+            sharedViewModel.locationUpdated(locationLat,locationLng)
+            Log.d(TAG, "location updated")
+        }
     }
 
     private val mSocketOrderReceived = object : BroadcastReceiver() {
@@ -491,7 +503,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     drawerLayout.closeDrawer(GravityCompat.START)
                 else {
                     drawerLayout.openDrawer(GravityCompat.START)
-                    getDriverBalance()
+                    if (NetworkingUtils.isNetworkConnected)
+                        getDriverBalance()
                 }
             }
             ibNotification ->
@@ -528,6 +541,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         super.onPause()
         try {
             unregisterReceiver(mSocketOrderReceived)
+            unregisterReceiver(mSocketLocationUpdated)
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
@@ -783,14 +797,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun launchService() {
         if (NetworkingUtils.isNetworkConnected) {
             socketServiceIntent = Intent(this, SocketService::class.java)
-           /* val b = Bundle()
-            when {
-                lastLocation != null -> {
-                    b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
-                    b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-                }
-            }
-            socketServiceIntent!!.putExtras(b)*/
+            /* val b = Bundle()
+             when {
+                 lastLocation != null -> {
+                     b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
+                     b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
+                 }
+             }
+             socketServiceIntent!!.putExtras(b)*/
             ContextCompat.startForegroundService(this.baseContext, socketServiceIntent!!)
             //for taking an object from service
             bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
