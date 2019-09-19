@@ -28,6 +28,7 @@ class ChatViewModel : ViewModel() {
 
     fun sendMessage(request: MessageRequest) {
         request.connectionId = SocketService.connectionId
+        request.isDriver = true
         SocketService.instance!!.sendMessage(SEND_MESSAGE, request)
     }
 

@@ -12,7 +12,7 @@ class User {
     var deviceId: String
     var phoneNumber: String
     var nationalIdPicture: String
-
+    var nationalId: String
     var profilePictureImg: Bitmap
     var imgLocalPath: String
     var profilePictureUrl: String
@@ -21,14 +21,15 @@ class User {
     var cityId: Int
 
     init {
-        email = "m.ahmed.taha251@gmail.com"
+        email = ""
         gender = "Male"
 //        profilePicture = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)
         profilePicture = ""
         token = ""
         deviceId = ""
-        phoneNumber = "01117178454"
+        phoneNumber = ""
         nationalIdPicture = ""
+        nationalId = ""
 
         profilePictureImg = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)
         token = ""

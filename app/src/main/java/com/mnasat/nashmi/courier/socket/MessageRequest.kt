@@ -22,6 +22,10 @@ class MessageRequest() : Serializable {
     @Expose
     var type: Int = 0
 
+    @SerializedName("isDriver")
+    @Expose
+    var isDriver: Boolean = true
+
     @SerializedName("imageBase64")
     @Expose
     var imageBase64: String = ""

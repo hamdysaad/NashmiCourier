@@ -289,6 +289,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 //        user.token = getTokenFromsharedPreference(context = baseContext)
         user.token = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         user.gender = if (radioMale.isChecked) GENDER_MALE else GENDER_FEMALE
+        user.nationalId = et_idNumber.text.toString().trim()
 
         return true
     }
