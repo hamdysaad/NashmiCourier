@@ -19,7 +19,6 @@ import android.location.LocationListener;
 import android.location.LocationManager
 import android.net.ConnectivityManager
 import androidx.lifecycle.LifecycleService
-import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import java.util.*
 
@@ -74,8 +73,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
-        //        val SERVER_URL = "https://api.nashmi.co/socket"
-        val SERVER_URL = "http://stage.nashmi.co/socket"
+        val SERVER_URL = "https://api.nashmi.co/socket"
+        //        val SERVER_URL = "http://stage.nashmi.co/socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
@@ -162,14 +161,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             } catch (e: InterruptedException) {
             }
         }
-
     }
 
     override fun onError(exception: Exception?) {
         Log.e(TAG, "onError :Socket Exception Error")
         exception!!.printStackTrace()
         isSocketConnected = false
-
 
         if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {
             try {
@@ -181,7 +178,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             } catch (e: InterruptedException) {
                 e.printStackTrace()
             }
-
         }
     }
 
@@ -206,7 +202,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         fn_getlocation()
         connection!!.connect()
         connection?.addListener(this)
-
 
         //for first connection
         isFirstLaunch = RESET_COUNTER
@@ -279,7 +274,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             connection!!.connect()
             connection?.addListener(this)
-
         }
     }
 
@@ -300,6 +294,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
+    //to update map
     private fun onLocationUpdated(location: Location) {
         val mainActivityIntent = Intent(UPDATE_LOCATION)
         mainActivityIntent.putExtra(UPDATED_LOCATION_LAT, location.latitude.toString())
