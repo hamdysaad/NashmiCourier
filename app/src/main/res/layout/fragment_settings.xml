@@ -329,4 +329,52 @@
 
     </LinearLayout>
 
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_footer_setting_fragment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:layout_gravity="center_horizontal|bottom"
+        >
+
+        <ImageView
+            android:id="@+id/iv_version_icon_setting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            android:layout_marginTop="3dp"
+            android:src="@drawable/icon_metro_versions_en"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_vesrion_setting"
+            app:layout_constraintBottom_toBottomOf="@id/tv_vesrion_setting"
+            />
+
+        <TextView
+            android:id="@+id/tv_vesrion_setting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/version_no"
+            android:textSize="12sp"
+            android:textColor="@color/manatee"
+            app:layout_constraintBottom_toBottomOf="@id/iv_version_icon_setting"
+            app:layout_constraintStart_toEndOf="@id/iv_version_icon_setting"
+            />
+
+        <TextView
+            android:id="@+id/tv_version_no_setting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/manatee"
+            android:layout_marginStart="5dp"
+            tools:text="1.1"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@id/tv_vesrion_setting"
+            app:layout_constraintTop_toTopOf="@id/tv_vesrion_setting"
+            app:layout_constraintStart_toEndOf="@id/tv_vesrion_setting"
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
 </LinearLayout>

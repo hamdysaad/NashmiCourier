@@ -26,7 +26,7 @@
     <string name="i_agree_to_the">I agree to the</string>
     <string name="terms_and_conditions">Terms and condtions</string>
     <string name="in_addition_to">and</string>
-
+    <string name="version_no">Version No.</string>
     <string name="policy_of_privacy">Privacy Policy</string>
     <string name="logo_txt">With Nashmi..Dont Worry</string>
     <string name="complete_personl_profile">complete personl profile</string>
@@ -177,7 +177,7 @@
     <string name="update">New update is available</string>
     <string name="please_update">There\'s a new version of the app, please update the app by visiting your app store</string>
     <string name="update_btn">Update</string>
-    <string name="region">region</string>
+    <string name="region">Region</string>
     <string name="city">City</string>
     <string name="account_suspended">Account suspended</string>
     <string name="make_sure_account_is_activated">Make sure your account is Activated</string>

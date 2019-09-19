@@ -78,11 +78,12 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
             }
         }
 
+        tv_version_no_setting.text = context!!.getVersionName()
+
 
         RxView.clicks(legalContainer).subscribe {
             if (isAdded) {
                 mListener?.onSettingsFragmentInteract(NAVIGATE_TO_LEGAL)
-//                startActivity(Intent(activity, LegalActivity::class.java))
             }
         }
 
