@@ -247,41 +247,48 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 .addOnCompleteListener(fragmentActivity) { task ->
                     btnVerify.isEnabled = true
                     if (task.isSuccessful) {
-                        FastSave.getInstance().saveString(IS_MOBILE_VERIFIED,"true")
-                        // Sign in success, update UI with the signed-in user's information
-                        Log.d(TAG, "signInWithCredential:success")
-                        model!!.observableLoginResponse.observe(this, Observer {
-                            user.token = it!!.response.access_token
-
-                            if (it.response.isComplete) {
-                                FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
-                            }
-                            if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
-                                verificationViewModel?.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
-
-
-                            } else if (it.response.isComplete && !it.response.isActivated) {
-                                startCertainActivity(PendingActivity::class.java)
-                            } else if (it.response.isComplete && it.response.isSuspended) {
-                                startCertainActivity(PendingActivity::class.java)
-                            } else {
-                                startCertainActivity(CompleteProfileActivity::class.java)
-                            }
-                        })
-
+                       observeLoginResponse()
                     } else {
-                        // Sign in failed, display a message and update the UI
-                        Log.w("Unable to login", "signInWithCredential:failure", task.exception)
-                        Toast.makeText(fragmentActivity, getString(R.string.unable_to_login), Toast.LENGTH_LONG).show()
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
                             Toast.makeText(fragmentActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
+                            return@addOnCompleteListener
                         }
+
+                       /* // Sign in failed, display a message and update the UI
+                        Log.w("Unable to login", "signInWithCredential:failure", task.exception)
+                        Toast.makeText(fragmentActivity, getString(R.string.unable_to_login), Toast.LENGTH_LONG).show()*/
+                        observeLoginResponse()
                     }
                 }
     }
 
+
+    private fun observeLoginResponse(){
+        FastSave.getInstance().saveString(IS_MOBILE_VERIFIED,"true")
+        // Sign in success, update UI with the signed-in user's information
+        Log.d(TAG, "signInWithCredential:success")
+        model!!.observableLoginResponse.observe(this, Observer {
+            user.token = it!!.response.access_token
+
+            if (it.response.isComplete) {
+                FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
+            }
+            if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
+                verificationViewModel?.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
+
+
+            } else if (it.response.isComplete && !it.response.isActivated) {
+                startCertainActivity(PendingActivity::class.java)
+            } else if (it.response.isComplete && it.response.isSuspended) {
+                startCertainActivity(PendingActivity::class.java)
+            } else {
+                startCertainActivity(CompleteProfileActivity::class.java)
+            }
+        })
+
+    }
 
 
     private fun observeProfileInfo(){

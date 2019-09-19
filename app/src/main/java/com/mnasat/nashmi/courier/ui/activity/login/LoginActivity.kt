@@ -185,21 +185,29 @@ class LoginActivity : BaseActivity() {
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
                         // Sign in success, update UI with the signed-in user's information
-                        model!!.addUser(user)
-                        btnNext.isEnabled = true
-                        FastSave.getInstance().saveString(IS_MOBILE_VERIFIED, "true")
+                        login()
                     } else {
-                        btnNext.isEnabled = true
-                        // Sign in failed, display a message and update the UI
-                        Log.w("Unable to login", "signInWithCredential:failure", task.exception)
-                        Toast.makeText(this@LoginActivity, getString(R.string.unable_to_login), Toast.LENGTH_LONG).show()
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
                             Toast.makeText(this@LoginActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
+                            return@addOnCompleteListener
                         }
+
+                        login()
+                        /* btnNext.isEnabled = true
+                         // Sign in failed, display a message and update the UI
+                         Log.w("Unable to login", "signInWithCredential:failure", task.exception)
+ //                        Toast.makeText(this@LoginActivity, getString(R.string.unable_to_login), Toast.LENGTH_LONG).show()
+                         Toast.makeText(this@LoginActivity, task.exception?.message.toString(), Toast.LENGTH_LONG).show()*/
                     }
                 }
+    }
+
+    private fun login() {
+        model!!.addUser(user)
+        btnNext.isEnabled = true
+        FastSave.getInstance().saveString(IS_MOBILE_VERIFIED, "true")
     }
 
 
