@@ -29,17 +29,17 @@
     <string name="version_no">Version No.</string>
     <string name="policy_of_privacy">Privacy Policy</string>
     <string name="logo_txt">With Nashmi..Dont Worry</string>
-    <string name="complete_personl_profile">complete personl profile</string>
-    <string name="afar_one_step">you are afar one step complete data to start</string>
-    <string name="profile_picture">profile picture</string>
-    <string name="full_name">full name</string>
-    <string name="email">email</string>
+    <string name="complete_personl_profile">Complete personal profile</string>
+    <string name="afar_one_step">You are afar one step complete data to start</string>
+    <string name="profile_picture">Profile picture</string>
+    <string name="full_name">Full name</string>
+    <string name="email">Email</string>
     <string name="male">Male</string>
     <string name="female">Female</string>
     <string name="finish_profile">Finish</string>
     <string name="skip_now">Skip now</string>
     <string name="gallery">Gallery</string>
-    <string name="camera">camera</string>
+    <string name="camera">Camera</string>
 
     <!-- TODO: Remove or change this placeholder text -->
 

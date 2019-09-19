@@ -16,6 +16,7 @@ import kotlinx.android.synthetic.main.activity_complete_profile.*
 import android.graphics.BitmapFactory
 import pl.tajchert.nammu.Nammu
 import android.graphics.Bitmap
+import android.util.Log
 import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.model.regions.City
@@ -25,7 +26,6 @@ import com.squareup.picasso.Picasso
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
-
 
 class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListener {
 
@@ -45,7 +45,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         }
     }
 
-
+     val TAG = CompleteProfileActivity::class.java.simpleName
     var user: User = User()
     var type: Int = 0
     var base64Image: String = ""
@@ -105,6 +105,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                 return@setOnClickListener
             }
             model.callUserCompleteProfile(user = user)
+            Log.d(TAG, user.nationalId)
         }
 
 
