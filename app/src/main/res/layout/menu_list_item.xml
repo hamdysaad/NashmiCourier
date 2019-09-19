@@ -18,10 +18,10 @@
         android:id="@+id/txt_menu_item"
         android:layout_width="0dp"
         android:layout_height="match_parent"
+        android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
         android:layout_marginStart="20dp"
-        android:layout_marginEnd="40dp"
-        android:layout_toStartOf="@+id/txtMoney"
+        android:layout_marginEnd="0dp"
         android:layout_toEndOf="@+id/img_menu_icon"
         android:gravity="center_vertical"
         android:textColor="@color/outer_space"
@@ -35,9 +35,11 @@
         android:layout_alignTop="@+id/txt_menu_item"
         android:layout_alignParentEnd="true"
         android:layout_marginEnd="30dp"
+        android:visibility="gone"
         android:gravity="center_vertical"
         android:paddingTop="10dp"
         android:textSize="10sp"
+
         android:textColor="@color/ashgrey"
         tools:text="290 KD" />
 </RelativeLayout>
