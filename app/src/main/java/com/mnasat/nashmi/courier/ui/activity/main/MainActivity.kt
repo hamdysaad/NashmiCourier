@@ -344,9 +344,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
         initIntercomUserData()
-        initializeMapBox()
         initNavOptions()
-//        launchService()
         customizeSideMenu()
         if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getUser()
@@ -617,7 +615,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
-        menuList.add(MenuModel(getString(R.string.my_wallet), R.drawable.ic_menu_5, driverBalance))
+        menuList.add(MenuModel(getString(R.string.my_wallet).plus("   ").plus(driverBalance), R.drawable.ic_menu_5, ""))
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
@@ -797,14 +795,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun launchService() {
         if (NetworkingUtils.isNetworkConnected) {
             socketServiceIntent = Intent(this, SocketService::class.java)
-            /* val b = Bundle()
-             when {
-                 lastLocation != null -> {
-                     b.putDouble(USER_CURRENT_LAT, lastLocation!!.latitude)
-                     b.putDouble(USER_CURRENT_LONG, lastLocation!!.longitude)
-                 }
-             }
-             socketServiceIntent!!.putExtras(b)*/
             ContextCompat.startForegroundService(this.baseContext, socketServiceIntent!!)
             //for taking an object from service
             bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
@@ -854,16 +844,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
-    private fun initializeMapBox() {
-        var mapBoxIntent = Intent(this@MainActivity, MapBoxActivity::class.java)
-    }
 
     fun removeMarginBetweenToolbarAndFrag() {
         emptyView.visibility = View.GONE
-    }
-
-    fun hideFragmentContainer() {
-        fragContainer.visibility = View.GONE
     }
 
 

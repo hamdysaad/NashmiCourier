@@ -48,4 +48,17 @@
         app:layout_constraintTop_toBottomOf="@+id/imageView"
         app:layout_constraintVertical_bias="0.41000003" />
 
+    <Button
+        android:id="@+id/btnLogout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="30dp"
+        android:text="@string/logout"
+        android:textAllCaps="false"
+        android:background="@drawable/active_btn_rounded_bg"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/tvWaiting"
+        app:layout_constraintStart_toStartOf="@+id/tvWaiting" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

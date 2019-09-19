@@ -198,9 +198,6 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-/*
-            FastSave.getInstance().saveString(FIREBASE_TOKEN, fcmToken)
-*/
             val restartApp = Intent(activity, LoginActivity::class.java)
             restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
