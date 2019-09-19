@@ -152,7 +152,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         if (NetworkingUtils.isNetworkConnected) {
             viewModel.getDriverActivationState().observe(this, Observer { driverStatusResponse ->
                 if (driverStatusResponse != null) {
-                    val isCompleted: Boolean
+                    val isCompleted: Boolean = driverStatusResponse!!.response.isCompleted
                     val isActivated = driverStatusResponse!!.response.isActivated
                     val isSuspended = driverStatusResponse!!.response.isSuspended
                     val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
@@ -165,7 +165,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                                 finish()
                             }, 3000)
                         } else {
-                            isCompleted = FastSave.getInstance().getBoolean(IS_PROFILE_COMPLETED, false)
+//                            isCompleted = FastSave.getInstance().getBoolean(IS_PROFILE_COMPLETED, false)
 
                             when {
                                 !isCompleted -> Handler().postDelayed({
