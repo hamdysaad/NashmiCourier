@@ -297,6 +297,14 @@ dependencies {
 
     //core ktx
     implementation 'androidx.core:core-ktx:1.1.0'
+
+
+    //Sliding Up Panel
+    implementation 'com.sothree.slidinguppanel:library:3.4.0'
+
+    //AnimatedRecyclerView
+    implementation "com.mlsdev.animatedrv:library:2.0.0"
+
 }
 repositories {
     mavenCentral()

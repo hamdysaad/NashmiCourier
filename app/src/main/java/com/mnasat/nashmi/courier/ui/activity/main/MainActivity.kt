@@ -87,6 +87,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         CoroutineScope, View.OnClickListener {
 
 
+    private var walletValue: Double = 0.0
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
@@ -407,6 +408,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             mainActivityViewModel.balanceResponseLiveData.observe(this, Observer {
                 if (it.response != null) {
                     prepareLoggedInMenuItems(it.response.balance.toString().plus(" ").plus(getString(R.string.sar)))
+                    walletValue = it.response.balance
                 }
             })
         }
@@ -668,6 +670,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
 
             3 -> {
+
+                val bundle = Bundle()
+                bundle.putDouble(ARG_WALLET_VALUE, walletValue)
+                setFragmentDestination(R.id.walletFragment, bundle)
                 //setFragmentDestination(R.id.myWalletFragment, null)
 
             }

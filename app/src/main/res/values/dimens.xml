@@ -11,4 +11,6 @@
 
     <dimen name="speed_text_size">50sp</dimen>
     <dimen name="mph_text_size">10sp</dimen>
+
+    <dimen name="wallet_transcation_history_panel_height">68dp</dimen>
 </resources>

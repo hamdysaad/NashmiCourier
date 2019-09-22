@@ -115,6 +115,9 @@ var IS_FIRST_LOGIN: String = "is_first_login"
 const val FROM_COMPLETE_PROFILE: String = "from_complete_profile"
 const val TRUE: Int = 10289
 const val FALSE: String = "false"
+var ARG_TRANASCTION_DETAILS: String = "arg_tranasction_details"
+var ARG_WALLET_VALUE: String = "arg_wallet_value"
+
 
 
 @kotlin.jvm.JvmField

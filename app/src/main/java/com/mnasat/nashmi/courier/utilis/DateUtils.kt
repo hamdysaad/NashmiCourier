@@ -58,3 +58,29 @@ fun convertDateToDayOfWeek(date: String): String {
     val day = format2.format(c.time)
     return day
 }
+
+
+
+/** Converting from String to Date **/
+fun String.getDateWithServerTimeStamp(): Date? {
+    val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS",
+            Locale.getDefault())
+    dateFormat.timeZone = TimeZone.getDefault()  // IMP !!!
+    return try {
+        dateFormat.parse(this)
+    } catch (e: ParseException) {
+        null
+    }
+}
+
+/** Converting from Date to String**/
+fun Date.getStringTimeStampWithDate(): String {
+    val dateFormat = SimpleDateFormat("hh:mm a",
+            Locale.getDefault())
+    dateFormat.timeZone = TimeZone.getDefault()
+    return dateFormat.format(this)
+}
+
+fun String.toLocalTime(): String {
+    return this.getDateWithServerTimeStamp()!!.getStringTimeStampWithDate()
+}

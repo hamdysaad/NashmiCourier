@@ -16,10 +16,6 @@ import android.opengl.ETC1.getHeight
 
 
 
-
-
-
-
 fun flipRootView(view: View, applicationContext: Context, duration: Long) {
     val scale = applicationContext.resources.displayMetrics.density
     val distance = view.cameraDistance * (scale + scale / 3)

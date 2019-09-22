@@ -292,6 +292,15 @@
     <string name="the_customer_have_promo_code">The customer have promo code</string>
     <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
 
+    <string name="details">Transactions details</string>
+    <string name="wallet_deposit">Wallet Deposit</string>
+    <string name="transaction_id">Transaction ID : </string>
+    <string name="recent_transaction">Recent transaction</string>
+    <string name="transaction_history">Transaction history</string>
+    <string name="wallet">Wallet</string>
+
+
+    <string name="currency_unit">SAR</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

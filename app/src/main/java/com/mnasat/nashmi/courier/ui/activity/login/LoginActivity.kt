@@ -196,7 +196,10 @@ class LoginActivity : BaseActivity() {
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
-                            Toast.makeText(this@LoginActivity,""+ (task.exception as FirebaseAuthInvalidCredentialsException).errorCode+": " + (task.exception as FirebaseAuthInvalidCredentialsException).message,Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@LoginActivity,""
+                                    + (task.exception as FirebaseAuthInvalidCredentialsException).errorCode+": "
+                                    + (task.exception as FirebaseAuthInvalidCredentialsException).message
+                                    ,Toast.LENGTH_LONG).show()
 //                            Toast.makeText(this@LoginActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
                             return@addOnCompleteListener
                         }

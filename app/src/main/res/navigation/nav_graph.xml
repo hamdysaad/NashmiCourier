@@ -160,4 +160,10 @@
         android:label="fragment_notifications"
         tools:layout="@layout/fragment_notifications" />
 
+    <fragment
+        android:id="@+id/walletFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletFragment"
+        android:label="fragment_wallet"
+        tools:layout="@layout/fragment_wallet" />
+
 </navigation>

@@ -16,6 +16,7 @@
     <uses-permission android:name="android.permission.VIBRATE" />
 
 
+
     <application
         android:name=".ui.activity.base.NashmiApplication"
         android:allowBackup="false"
@@ -170,6 +171,8 @@
             android:screenOrientation="portrait"
             android:theme="@style/activityTheme" />
         <activity android:name=".ui.activity.forceUpdate.ForceUpdateActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity"
             android:screenOrientation="portrait"/>
     </application>
 

@@ -28,6 +28,7 @@ import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
@@ -158,4 +159,10 @@ interface ApiEndpointInterface {
 
     @GET("/common/api/1.0/MobileSupport/driver/androidversion")
     fun getAppVersion(): Deferred<Response<AppVersionResponse>>
+
+    @GET("/nwallet/api/1/NWallet/TransactionsByYearMonth")
+    fun getTransactionHistory(
+            @Query("PageIndex") PageIndex: Int = 1,
+            @Query("PageSize") PageSize: Int = 100000
+    ): Deferred<Response<TransactionHistoryResponse>>
 }

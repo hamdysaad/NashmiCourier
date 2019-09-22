@@ -35,6 +35,7 @@
   <color name="selectiveyellow">#ffb701</color>
   <color name="outerspace_3">#494a4a</color>
   <color name="platinum_2">#e1e0e1</color>
+  <color name="taupe_gray">#898989</color>
   <color name="manatee_1">#a1a1a1</color>
   <color name="munsell_1">#e9ebf4</color>
   <color name="ashgrey">#aeb8c0</color>
@@ -75,6 +76,11 @@
   <color name="snow">#fcfcfc</color>
   <color name="dimgray_3">#707070</color>
   <color name="cool_gray">#FF8890A9</color>
+  <color name="snow_1">#fcfcfc</color>
+  <color name="black_1">#0A000000</color>
+  <color name="black_2">#1E000000</color>
+  <color name="ashgrey_1">#bababa</color>
+  <color name="rifle_green">#3e3e3e</color>
 
 </resources>
 
