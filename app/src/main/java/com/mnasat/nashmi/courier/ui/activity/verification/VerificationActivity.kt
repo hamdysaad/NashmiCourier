@@ -78,29 +78,17 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
 
         if (phoneNumber !=null && countryCode !=null) {
-            tvPhoneNumber.text = countryCode + "" + phoneNumber
+            tvPhoneNumber.text ="+" + countryCode + "" + phoneNumber
 
-            when {
-                phoneNumber!!.length > 10 && phoneNumber!!.startsWith("0") ->
-                    user.phoneNumber ="+"+ countryCode + "" + phoneNumber!!.substring(1)
-
-                else -> user.phoneNumber ="+"+ countryCode + "" + phoneNumber!!
-            }
-//            user.phoneNumber = countryCode + "" + phoneNumber!!
-
+            setUserPhoneNumber()
         }else{
+
             countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE,"")
             phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER,"")
             storedVerificationId = FastSave.getInstance().getString(USER_VERIFICATION_ID,"")
 
             tvPhoneNumber.text ="+"+ countryCode + "" + phoneNumber
-            when {
-                phoneNumber!!.length > 10 && phoneNumber!!.startsWith("0") ->
-                    user.phoneNumber ="+"+ countryCode + "" + phoneNumber!!.substring(1)
-
-                else -> user.phoneNumber ="+"+ countryCode + "" + phoneNumber!!
-            }
-//            user.phoneNumber = countryCode + "" +phoneNumber!!
+            setUserPhoneNumber()
         }
 
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
@@ -156,6 +144,16 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     }
 
 
+    private fun setUserPhoneNumber(){
+        when {
+//                phoneNumber!!.length > 10 && phoneNumber!!.startsWith("0") ->
+            phoneNumber!!.length > 9 && phoneNumber!!.startsWith("0") ->
+                user.phoneNumber ="+"+ countryCode + "" + phoneNumber!!.substring(1)
+
+            else -> user.phoneNumber ="+"+ countryCode + "" + phoneNumber!!
+        }
+    }
+
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.btnVerify -> {
@@ -183,8 +181,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     btnVerify.isEnabled = true
                     Toast.makeText(this, getString(R.string.verification_code_is_not_correct), Toast.LENGTH_SHORT).show()
                 }
-
-
             }
             R.id.btnEdit -> {
                 finish()
@@ -252,7 +248,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
-                            Toast.makeText(fragmentActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
+//                            Toast.makeText(fragmentActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
+                            Toast.makeText(this@VerificationActivity,""+ (task.exception as FirebaseAuthInvalidCredentialsException).errorCode+": " + (task.exception as FirebaseAuthInvalidCredentialsException).message,Toast.LENGTH_SHORT).show()
                             return@addOnCompleteListener
                         }
 

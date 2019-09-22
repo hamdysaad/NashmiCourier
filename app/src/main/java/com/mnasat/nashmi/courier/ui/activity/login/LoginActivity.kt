@@ -138,6 +138,12 @@ class LoginActivity : BaseActivity() {
                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, tvCountryCode.selectedCountryCode.toString())
                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, etPhoneNumber.text.toString())
 
+                    when {
+                        etPhoneNumber.text.toString().length > 10 && etPhoneNumber.text.toString().startsWith("0") ->{
+                            phoneNumber = etPhoneNumber.text.toString().substring(1)
+                        }
+                    }
+
                     loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
 
                 } else {
@@ -190,7 +196,8 @@ class LoginActivity : BaseActivity() {
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
-                            Toast.makeText(this@LoginActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
+                            Toast.makeText(this@LoginActivity,""+ (task.exception as FirebaseAuthInvalidCredentialsException).errorCode+": " + (task.exception as FirebaseAuthInvalidCredentialsException).message,Toast.LENGTH_SHORT).show()
+//                            Toast.makeText(this@LoginActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
                             return@addOnCompleteListener
                         }
 

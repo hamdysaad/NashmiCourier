@@ -133,7 +133,7 @@ fun placeMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Acti
     map.addMarker(markerOptions)
 }
 
-fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int,markerTag : Int): Marker {
+fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity: Activity, icon: Int, markerTag: Int): Marker {
     val markerOptions = MarkerOptions().position(location)
     val titleStr = getAddress(location, activity)  // add these two lines
     markerOptions.title(titleStr)
@@ -229,7 +229,7 @@ fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double?, pickupLocationLn
 
 fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
                     dropoffLocationLat: Double?, dropoffLocationLng: Double?): Boolean {
-    val firstLocation = Location("")
+    /*val firstLocation = Location("")
     if (pickupLocationLat != null && pickupLocationLng != null && dropoffLocationLat != null && dropoffLocationLng != null) {
         firstLocation.latitude = pickupLocationLat
         firstLocation.longitude = pickupLocationLng
@@ -240,12 +240,17 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
 
         return firstLocation.distanceTo(secondLocation) <= 500
     } else
-        return false
+        return false*/
+
+    val distance = FloatArray(2)
+    Location.distanceBetween(pickupLocationLat!!, pickupLocationLng!!,
+            dropoffLocationLat!!, dropoffLocationLng!!, distance)
+
+    return distance[0] <= 500
 }
 
 
-
-fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String,activity: Activity) {
+fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String, activity: Activity) {
 //    val uri = """http://maps.google.com/maps?saddr=$sourceLat,$sourceLng&daddr=$destinationLat,$destinationLng"""
     val uri = """http://maps.google.com/maps?daddr=$destinationLat,$destinationLng"""
     val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))

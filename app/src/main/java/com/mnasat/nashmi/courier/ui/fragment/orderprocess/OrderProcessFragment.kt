@@ -140,8 +140,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 }
 
                 if (step == 4) {
-                    val isDriverInLocationRange = isDriverInRange(easyWayLocation.latitude,
-                            easyWayLocation.longitude, dropOffItemLocation?.latitude, dropOffItemLocation?.longitude)
+                    val isDriverInLocationRange = isDriverInRange(currentLatLng!!.latitude,
+                            currentLatLng!!.longitude, dropOffItemLocation?.latitude, dropOffItemLocation?.longitude)
 
                     if (!isDriverInLocationRange) {
                         step--
@@ -161,7 +161,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 if (!isDirectionDrawn && step > 2) {
                     if (isAdded && !isRemoving) {
                         map.clear()
-                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+//                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
                         mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
                     }
                 }
@@ -488,10 +489,21 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         currentLatLng = LatLng(it.latitude,it.longitude)
                         Log.d(TAG,"Current location is updated")
 
-                        if (mapMarker!= null && mapMarker!!.tag == CURRENT_LOCATION_MARKER){
+                        map.clear()
+                        if (step > 2) {
+                            if (isAdded && !isRemoving) {
+                                mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                                mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                            }
+                        }else{
+                            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store, DROP_OFF_LOCATION_MARKER)
+                        }
+
+                       /* if (mapMarker!= null && mapMarker!!.tag == CURRENT_LOCATION_MARKER){
                             mapMarker?.remove()
                             mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                        }
+                        }*/
                     }
                 })
             }catch (e :KotlinNullPointerException){

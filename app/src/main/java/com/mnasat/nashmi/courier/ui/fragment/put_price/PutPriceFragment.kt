@@ -172,14 +172,6 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
 
     private fun initImageChooser() {
-        /*  EasyImage.configuration(activity!!)
-                  .setImagesFolderName("Nashmi images")
-                  .setCopyTakenPhotosToPublicGalleryAppFolder(true)
-                  .setCopyPickedImagesToPublicGalleryAppFolder(true)
-                  .setAllowMultiplePickInGallery(false)
-
-          EasyImage.openChooserWithGallery(this, "Pick Image", 0)*/
-
 
         ImagePicker.create(this)
                 .returnMode(ReturnMode.ALL) // set whether pick action or camera action should return immediate result or not. Only works in single mode for image picker
