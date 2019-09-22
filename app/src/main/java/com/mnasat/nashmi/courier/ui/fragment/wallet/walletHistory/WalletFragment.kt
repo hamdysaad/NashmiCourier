@@ -92,7 +92,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             override fun onPanelStateChanged(panel: View?, previousState: SlidingUpPanelLayout.PanelState?, newState: SlidingUpPanelLayout.PanelState?) {
                 if (newState == SlidingUpPanelLayout.PanelState.COLLAPSED) {
                     try {
-                        cl_wallet_panel.setBackgroundResource(R.drawable.order_process_orange_header)
+                        cl_wallet_panel.setBackgroundResource(R.drawable.top_cornered_yellow)
                         emptyView!!.visibility = View.GONE
                         if (isExpanded){
                             AnimationsUtils.rotateUp(ic_ic_slide_up_wallet_panel)

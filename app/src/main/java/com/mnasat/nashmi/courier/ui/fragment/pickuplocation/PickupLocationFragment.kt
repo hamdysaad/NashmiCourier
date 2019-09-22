@@ -442,11 +442,15 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             try {
                 sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
                     if (isAdded && !isRemoving && it != null) {
-                        if (mapMarker!!.tag == CURRENT_LOCATION_MARKER) {
-                            Log.d(TAG, "Current location is updated Lat: " + it.latitude + " Lng: " + it.longitude)
-                            mapMarker?.remove()
-                            currentLatLng = LatLng(it.latitude, it.longitude)
-                            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                        try {
+                            if (mapMarker!!.tag == CURRENT_LOCATION_MARKER) {
+                                Log.d(TAG, "Current location is updated Lat: " + it.latitude + " Lng: " + it.longitude)
+                                mapMarker?.remove()
+                                currentLatLng = LatLng(it.latitude, it.longitude)
+                                mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                            }
+                        } catch (e: KotlinNullPointerException) {
+
                         }
                     }
                 })
@@ -830,26 +834,31 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private
     val gpsReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == "android.location.PROVIDERS_CHANGED") {
-                val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-                if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-                    try {
-                        if (map != null) {
-                            tvEnableGps.visibility = View.GONE
-                            val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
-                            map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
-                            )
+            try {
+                if (intent.action == "android.location.PROVIDERS_CHANGED") {
+                    val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+                    if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+                        try {
+                            if (map != null) {
+                                tvEnableGps.visibility = View.GONE
+                                val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
+                                map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
+                                )
 //                            activeMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                            mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                        }
+                                mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                            }
 
-                    } catch (e: NullPointerException) {
-                        e.printStackTrace()
+                        } catch (e: NullPointerException) {
+                            e.printStackTrace()
+                        }
+                    } else {
+                        tvEnableGps.visibility = View.VISIBLE
                     }
-                } else {
-                    tvEnableGps.visibility = View.VISIBLE
                 }
+            } catch (e: java.lang.RuntimeException) {
+
             }
+
         }
     }
 

@@ -160,10 +160,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
                 if (!isDirectionDrawn && step > 2) {
                     if (isAdded && !isRemoving) {
-                        map.clear()
+                        map?.clear()
 //                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
                         mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
                     }
                 }
 
@@ -181,7 +181,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         } catch (e: java.lang.Exception) {
 
-        } catch (e : IllegalStateException){
+        } catch (e: IllegalStateException) {
 
         }
 
@@ -265,7 +265,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private val TAG = OrderProcessFragment::class.java.simpleName
 
     private var job: Job? = null
-    private lateinit var map: GoogleMap
+    private var map: GoogleMap? = null
     private lateinit var model: OrderProcessViewModel
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
@@ -401,9 +401,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 }
 
                 var totalPrice = 0.0
-                if (orderPrice != ORDER_PRICE){
+                if (orderPrice != ORDER_PRICE) {
                     totalPrice = orderPrice.toDouble() + deliveryFee.toDouble()
-                }else{
+                } else {
                     totalPrice = deliveryFee.toDouble()
                 }
 
@@ -412,7 +412,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     isThereDiscount = true
                     deliveryFeeAfterDiscount = it.response.order.deliveryFeeAfterDiscount
                     tv_order_cost_driver_process.text = (totalPrice - it.response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-                }else{
+                } else {
                     tv_order_cost_driver_process.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                     isThereDiscount = false
                 }
@@ -479,34 +479,51 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     }
                 })
 
-            }catch (e :KotlinNullPointerException){
+            } catch (e: KotlinNullPointerException) {
 
             }
 
             try {
                 sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
                     if (isAdded && it != null) {
-                        currentLatLng = LatLng(it.latitude,it.longitude)
-                        Log.d(TAG,"Current location is updated")
+                        currentLatLng = LatLng(it.latitude, it.longitude)
 
-                        map.clear()
+                        map?.clear()
                         if (step > 2) {
-                            if (isAdded && !isRemoving) {
+                            if (isAdded && !isRemoving && currentLatLng != null && dropOffItemLocation != null && map != null) {
                                 mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                                mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                                mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+
+                                Log.d(TAG, "Current location is updated,Lat: "
+                                        + currentLatLng!!.latitude
+                                        + " Lng: "
+                                        + currentLatLng!!.longitude
+                                        + ","
+                                        + " Step: " + step)
+
                             }
-                        }else{
-                            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store, DROP_OFF_LOCATION_MARKER)
+                        } else {
+                            if (isAdded && !isRemoving && currentLatLng != null && pickupItemLocation != null && map != null) {
+                                mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                                mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, DROP_OFF_LOCATION_MARKER)
+
+                                Log.d(TAG, "Current location is updated,Lat: "
+                                        + currentLatLng!!.latitude
+                                        + " Lng: "
+                                        + currentLatLng!!.longitude
+                                        + ","
+                                        + " Step: " + step)
+
+                            }
                         }
 
-                       /* if (mapMarker!= null && mapMarker!!.tag == CURRENT_LOCATION_MARKER){
-                            mapMarker?.remove()
-                            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                        }*/
+                        /* if (mapMarker!= null && mapMarker!!.tag == CURRENT_LOCATION_MARKER){
+                             mapMarker?.remove()
+                             mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                         }*/
                     }
                 })
-            }catch (e :KotlinNullPointerException){
+            } catch (e: KotlinNullPointerException) {
 
             }
 
@@ -677,18 +694,20 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     when {
                         step < 2 -> {
 
-                            loadNavigationView("" + oldLocationLat,
-                                    "" + oldLocationLong,
-                                    "" + response?.order.pickupLocation.latitude,
-                                    "" + response?.order.pickupLocation.longitude
-                                    , activity!!)
+                            if (response.order != null)
+                                loadNavigationView("" + oldLocationLat,
+                                        "" + oldLocationLong,
+                                        "" + response?.order.pickupLocation.latitude,
+                                        "" + response?.order.pickupLocation.longitude
+                                        , activity!!)
                         }
                         else -> {
-                            loadNavigationView("" + response?.order.pickupLocation.latitude,
-                                    "" + response?.order.pickupLocation.longitude,
-                                    "" + response?.order.dropOffLocation.latitude,
-                                    "" + response?.order.dropOffLocation.longitude
-                                    , activity!!)
+                            if (response.order != null)
+                                loadNavigationView("" + response?.order.pickupLocation.latitude,
+                                        "" + response?.order.pickupLocation.longitude,
+                                        "" + response?.order.dropOffLocation.latitude,
+                                        "" + response?.order.dropOffLocation.longitude
+                                        , activity!!)
                         }
                     }
                 } else {
@@ -701,19 +720,21 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     when {
                         step < 2 ->
 
-                            startActivity(Intent(activity, MapBoxActivity::class.java)
-                                    .putExtra(CURRENT_LAT, oldLocationLat)
-                                    .putExtra(CURRENT_LNG, oldLocationLong)
-                                    .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
-                                    .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
-                            )
+                            if (response.order != null)
+                                startActivity(Intent(activity, MapBoxActivity::class.java)
+                                        .putExtra(CURRENT_LAT, oldLocationLat)
+                                        .putExtra(CURRENT_LNG, oldLocationLong)
+                                        .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
+                                        .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                                )
                         else ->
-                            startActivity(Intent(activity, MapBoxActivity::class.java)
-                                    .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
-                                    .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
-                                    .putExtra(DROPOFF_LAT, response?.order.dropOffLocation.latitude)
-                                    .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
-                            )
+                            if (response.order != null)
+                                startActivity(Intent(activity, MapBoxActivity::class.java)
+                                        .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
+                                        .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                                        .putExtra(DROPOFF_LAT, response?.order.dropOffLocation.latitude)
+                                        .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
+                                )
                     }
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
@@ -788,13 +809,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
-        setMapStyle(map, activity!!, TAG)
+        setMapStyle(map!!, activity!!, TAG)
 
         addMapMarker()
         Log.d(TAG, "Order Process update driver location")
         updateDriverLocation()
-        map.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
-        map.setOnInfoWindowClickListener(this)
+        map?.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
+        map?.setOnInfoWindowClickListener(this)
 
 
         // map.mapType = GoogleMap.MAP_TYPE_NORMAL
@@ -810,10 +831,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         step >= 3 -> /*Handler().postDelayed({*/
                             if (NetworkingUtils.isNetworkConnected && isAdded) {
                                 try {
-                                    map.clear()
+                                    map?.clear()
                                     addMapMarker()
                                     //   getDirections(pickupItemLocation!!, dropOffItemLocation!!, activity!!, map)
-                                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
                                 } catch (e: KotlinNullPointerException) {
                                     e.printStackTrace()
                                 }
@@ -822,10 +843,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         else -> {
                             /*  Handler().postDelayed({*/
                             if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null)
-                                map.clear()
+                                map?.clear()
                             addMapMarker()
                             //  getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
-                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
 
                             /* }, DRAW_DIRECTION_DELAY_TIME)*/
                         }
@@ -843,8 +864,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun addMapMarker() {
         //add marker
         currentLatLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-        map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+        map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
     }
 
     private fun updateDriverLocation() {
@@ -905,10 +926,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
 
-       /* if (NetworkingUtils.isNetworkConnected){
-            mainActivityViewModel.getDriverStates()
-        }
-*/
+        /* if (NetworkingUtils.isNetworkConnected){
+             mainActivityViewModel.getDriverStates()
+         }
+ */
         if (orderNumber != null) {
             (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
         } else {
@@ -960,8 +981,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     private fun detectLocation() {
         if (activity != null) {
             currentLatLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-            map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng!!, 15f))
+            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+            map!!.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng!!, 15f))
         }
     }
 
