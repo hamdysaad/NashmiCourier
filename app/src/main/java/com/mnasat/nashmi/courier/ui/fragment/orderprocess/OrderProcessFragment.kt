@@ -514,6 +514,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                         + ","
                                         + " Step: " + step)
 
+
                             }
                         }
 
@@ -720,18 +721,18 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                     when {
                         step < 2 ->
 
-                            if (response.order != null)
+                            if (response.order != null && currentLatLng != null)
                                 startActivity(Intent(activity, MapBoxActivity::class.java)
-                                        .putExtra(CURRENT_LAT, oldLocationLat)
-                                        .putExtra(CURRENT_LNG, oldLocationLong)
+                                        .putExtra(CURRENT_LAT, currentLatLng!!.latitude)
+                                        .putExtra(CURRENT_LNG, currentLatLng!!.longitude)
                                         .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
                                         .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
                                 )
                         else ->
-                            if (response.order != null)
+                            if (response.order != null && currentLatLng != null)
                                 startActivity(Intent(activity, MapBoxActivity::class.java)
-                                        .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
-                                        .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                                        .putExtra(PICKUP_LAT, currentLatLng!!.latitude)
+                                        .putExtra(PICKUP_LNG, currentLatLng!!.longitude)
                                         .putExtra(DROPOFF_LAT, response?.order.dropOffLocation.latitude)
                                         .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
                                 )
