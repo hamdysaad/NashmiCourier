@@ -207,7 +207,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 btnVerify.isEnabled = true
                 dialog?.dismiss()
                 Log.d("Sh", "onVerificationCompleted:" + credential)
-                Toast.makeText(this@VerificationActivity, "Verification failed", Toast.LENGTH_LONG).show()
+
+                signInWithPhoneAuthCredential(credential,this@VerificationActivity,auth)
             }
 
             override fun onVerificationFailed(e: FirebaseException) {
@@ -217,7 +218,12 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 e.printStackTrace()
                 if (e is FirebaseAuthInvalidCredentialsException) {
                     e.printStackTrace()
-                    Toast.makeText(this@VerificationActivity, "Invalid request", Toast.LENGTH_LONG).show()
+//                    Toast.makeText(this@VerificationActivity, "Invalid request", Toast.LENGTH_LONG).show()
+
+                    Toast.makeText(this@VerificationActivity,""
+                            + e.errorCode+": "
+                            + e.message
+                            ,Toast.LENGTH_LONG).show()
                 } else if (e is FirebaseTooManyRequestsException) {
 
                 }

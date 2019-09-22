@@ -144,6 +144,7 @@ class LoginActivity : BaseActivity() {
                         }
                     }
 
+                    //send verification code
                     loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
 
                 } else {
