@@ -24,6 +24,7 @@ import kotlinx.android.synthetic.main.fragment_settings.*
 import java.util.*
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersArrow
@@ -84,6 +85,15 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
         RxView.clicks(legalContainer).subscribe {
             if (isAdded) {
                 mListener?.onSettingsFragmentInteract(NAVIGATE_TO_LEGAL)
+            }
+        }
+
+
+        RxView.clicks(tutorialContainer).subscribe {
+            if (isAdded) {
+                activity!!.startActivity(Intent(activity!!,TutorialActivity::class.java)
+                        .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL))
+
             }
         }
 

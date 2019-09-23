@@ -30,6 +30,7 @@ import com.mnasat.nashmi.courier.utilis.logView
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 import com.mnasat.nashmi.courier.utilis.restartApp
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
+import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 import kotlinx.android.synthetic.main.force_update_view.*
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +43,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     private var mainIntent: Intent? = null
     private var SPLASH_DISPLAY_LENGTH = 2500
-//    private var mTask: ForceUpdateAsync? = null
+    //    private var mTask: ForceUpdateAsync? = null
     private lateinit var currentVersion: String
     private lateinit var viewModel: SplashActivityViewModel
     private var mFirebaseAnalytics: FirebaseAnalytics? = null
@@ -142,8 +143,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
     override fun onDestroy() {
-      /*  if (mTask != null && mTask!!.status != AsyncTask.Status.FINISHED)
-            mTask!!.cancel(true)*/
+        /*  if (mTask != null && mTask!!.status != AsyncTask.Status.FINISHED)
+              mTask!!.cancel(true)*/
         super.onDestroy()
         disableFullScreen(this)
     }
@@ -299,14 +300,14 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     private fun checkValidation() {
         val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
-        val isFirstLogin = FastSave.getInstance().getString(IS_FIRST_LOGIN, "")
+        val isFirstLogin = FastSave.getInstance().getString(TUTORIAL_STATE, "")
 
         if (userAccessToken.isNotEmpty())
             observeDriverActivationState()
-        /* else if (userAccessToken.isEmpty() && isFirstLogin.isEmpty()) {
-             startActivity(Intent(this, TutorialActivity::class.java))
-             finish()
-         }*/ else {
+        else if (userAccessToken.isEmpty() && isFirstLogin.isEmpty()) {
+            startActivity(Intent(this, TutorialActivity::class.java))
+            finish()
+        } else {
             startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
             finish()
         }

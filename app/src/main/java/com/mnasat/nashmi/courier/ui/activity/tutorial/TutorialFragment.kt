@@ -3,10 +3,13 @@ package com.mnasat.nashmi.courier.ui.activity.tutorial
 
 import android.content.Intent
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 
@@ -14,6 +17,10 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.utilis.ARG_SETTING_TUTORIAL
+import com.mnasat.nashmi.courier.utilis.DISPLAYED
+import com.mnasat.nashmi.courier.utilis.TUTORIALS_BUNDLE
+import com.mnasat.nashmi.courier.utilis.TUTORIAL_STATE
 
 import com.ramotion.paperonboarding.PaperOnboardingFragment
 import com.ramotion.paperonboarding.PaperOnboardingPage
@@ -21,6 +28,9 @@ import kotlinx.android.synthetic.main.fragment_tutorial.*
 
 
 class TutorialFragment : BaseFragment() {
+
+    private lateinit var tutorialType: String
+
 
     override fun onCreateView(
             inflater: LayoutInflater, container: ViewGroup?,
@@ -38,12 +48,29 @@ class TutorialFragment : BaseFragment() {
         onBoardingFragment.setOnRightOutListener {
         }
 
+
+        getTypeofTutorial()
+
+
         onBoardingFragment.setOnChangeListener { x, index ->
 
-            if (index == 1) {
-                YoYo.with(Techniques.ZoomInUp).onStart { btn_star_no_tutorial.visibility = View.VISIBLE }.duration(1000).playOn(btn_star_no_tutorial)
+
+            if (index == 0)
+                btn_star_no_tutorial.visibility = View.VISIBLE
+
+            if (index > 0) {
+                YoYo.with(Techniques.ZoomInUp).onStart {
+                    //                     btn_star_no_tutorial.visibility = View.GONE
+                    btn_star_no_tutorial.visibility = View.GONE
+                }.duration(0).playOn(btn_star_no_tutorial)
+            }
+
+            if (index == 4) {
+                YoYo.with(Techniques.ZoomInUp).onStart {
+                    btn_star_tutorial.visibility = View.VISIBLE
+                }.duration(1000).playOn(btn_star_tutorial)
             } else {
-                btn_star_no_tutorial.visibility = View.GONE
+                btn_star_tutorial.visibility = View.GONE
             }
         }
 
@@ -57,29 +84,48 @@ class TutorialFragment : BaseFragment() {
         return true
     }
 
+
+    private fun getTypeofTutorial() {
+        try {
+            tutorialType = activity!!.intent!!.extras!!.getString(TUTORIALS_BUNDLE)!!
+        } catch (e: Exception) {
+            tutorialType = ""
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         btn_star_no_tutorial.bringToFront()
-//        btn_star_no_tutorial.text = if (activity is TutorialActivity) "ابدا الان" else "انهاء"
+        btn_star_no_tutorial.visibility = View.VISIBLE
+        btn_star_tutorial.text = if (tutorialType == ARG_SETTING_TUTORIAL) getString(R.string.exit) else getString(R.string.start_now)
 
 
-       /* btn_star_no_tutorial.setOnClickListener {
+        btn_star_tutorial.setOnClickListener {
             finishTutorial()
-        }*/
+        }
     }
 
     private fun finishTutorial() {
-        if (activity is MainActivity) {
-            activity!!.supportFragmentManager.popBackStack()
-        }
-
-        if (activity is TutorialActivity) {
+        if (tutorialType == ARG_SETTING_TUTORIAL) {
+            activity!!.finish()
+        } else {
             startActivity(Intent(context!!, LoginActivity::class.java))
             activity!!.finish()
         }
+
+        FastSave.getInstance().saveString(TUTORIAL_STATE, DISPLAYED)
     }
 
+
     private fun getDataForOnboarding(): ArrayList<PaperOnboardingPage> {
+
+        var colorString = ""
+        colorString = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            "#ffffff"//white
+        } else {
+            "#000000"//black
+        }
+
         // prepare data
         val scr1 = PaperOnboardingPage(
                 getString(R.string.tutorial_header_1), getString(R.string.tutorial_body_1),
@@ -88,7 +134,7 @@ class TutorialFragment : BaseFragment() {
 
         val scr2 = PaperOnboardingPage(
                 getString(R.string.tutorial_header_2), getString(R.string.tutorial_body_2),
-                Color.parseColor("#333333"), R.drawable.group_649, R.drawable.money
+                Color.parseColor(colorString), R.drawable.group_649, R.drawable.money
         )
 
         val scr3 = PaperOnboardingPage(
@@ -98,7 +144,7 @@ class TutorialFragment : BaseFragment() {
 
         val scr4 = PaperOnboardingPage(
                 getString(R.string.tutorial_header_4), getString(R.string.tutorial_body_4),
-                Color.parseColor("#333333"), R.drawable.group_637, R.drawable._45944
+                Color.parseColor(colorString), R.drawable.group_637, R.drawable._45944
         )
 
         val scr5 = PaperOnboardingPage(

@@ -240,7 +240,7 @@
     <string name="are_you_sure_you_want_to_change_the_status">Are you sure you want to change the status?</string>
     <string name="confirmation_message">Confirmation message</string>
     <string name="tutorial_header_1">Earn in your spare time</string>
-    <string name="tutorial_body_1">Switch your status from (offline) to offline without having to close the application</string>
+    <string name="tutorial_body_1">Switch your status from (offline) to online without having to close the application</string>
     <string name="tutorial_header_2">Delivery without commission</string>
     <string name="tutorial_body_2">Received full refund without commission deduction</string>
     <string name="tutorial_header_3">Tracking maps</string>
@@ -259,6 +259,8 @@
     <string name="please_write_your_feedback">Please write your feedback</string>
     <string name="you_must_complete_order">To logout you must complete your order</string>
 
+    <string name="exit">Exit</string>
+    <string name="start_now">Start now</string>
 
     <string name="order_submit">Submitted</string>
     <string name="order_assiging">Assigning</string>
@@ -301,6 +303,7 @@
 
 
     <string name="currency_unit">SAR</string>
+    <string name="tutorial">Tutorial</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

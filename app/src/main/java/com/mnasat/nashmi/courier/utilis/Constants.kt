@@ -137,6 +137,11 @@ const val IS_ISSUE_INVOICED = "is_issue_invoiced"
 const val DRIVER_HAS_ORDER_ASSIGNED = "driver_has_order_assigned"
 const val DRIVER_DOESNT_HAVE_ORDER = "driver_doesnt_have_order"
 
+var TUTORIALS_BUNDLE: String = "tutorials_bundle"
+var ARG_SETTING_TUTORIAL: String = "arg_setting_tutorial"
+var TUTORIAL_STATE: String = "tutorial_state"
+var DISPLAYED: String = "displayed"
+
 
 
 
