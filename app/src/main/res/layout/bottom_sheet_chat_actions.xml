@@ -240,7 +240,8 @@
             android:id="@+id/cancelOrder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:visibility="gone">
 
             <ImageView
                 android:id="@+id/ivCancelOrder"
@@ -272,7 +273,7 @@
             android:id="@+id/cancelOrderLine"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="visible"
+            android:visibility="gone"
             android:orientation="vertical">
 
 

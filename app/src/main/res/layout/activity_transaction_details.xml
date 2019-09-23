@@ -122,12 +122,13 @@
 
         <TextView
             android:id="@+id/tv_transaction_desc_transaction_details"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Wallet Deposit"
             android:textColor="@color/ashgrey"
             android:textSize="11sp"
             android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@id/iv_transaction_type_transaction_details"
             app:layout_constraintTop_toBottomOf="@id/iv_transaction_type_transaction_details" />
 

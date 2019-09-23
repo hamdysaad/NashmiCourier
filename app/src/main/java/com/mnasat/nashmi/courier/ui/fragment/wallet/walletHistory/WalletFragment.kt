@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory
 
-
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
@@ -17,7 +16,6 @@ import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
@@ -33,10 +31,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     var transactions: MutableList<Any> = mutableListOf()
     private lateinit var rootView: View
     private var isExpanded: Boolean = false
-
     private var walletValue: Double = 0.0
     val model by viewModels<WalletViewModel>()
-
     var emptyView :View? = null
 
     @SuppressLint("WrongConstant")
@@ -57,6 +53,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
         tv_wallet_value_wallet_main.text = walletValue.toString()
         (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
+        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
 
         if (NetworkingUtils.isNetworkConnected)
             model.getTransactionHistory()
@@ -75,12 +72,12 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             activity!!.onBackPressed()
         }
 
+
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             if (sliding_layout.panelState == SlidingUpPanelLayout.PanelState.EXPANDED) {
                 sliding_layout.panelState = SlidingUpPanelLayout.PanelState.COLLAPSED
                 return@addCallback
             }
-
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.pickupLocationFragment)
         })
@@ -93,7 +90,6 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 if (newState == SlidingUpPanelLayout.PanelState.COLLAPSED) {
                     try {
                         cl_wallet_panel.setBackgroundResource(R.drawable.top_cornered_yellow)
-                        emptyView!!.visibility = View.GONE
                         if (isExpanded){
                             AnimationsUtils.rotateUp(ic_ic_slide_up_wallet_panel)
                         }
@@ -106,10 +102,9 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 if (newState == SlidingUpPanelLayout.PanelState.EXPANDED) {
                     try {
                         cl_wallet_panel.setBackgroundResource(R.color.yellow_orange)
-//                        cl_wallet_panel.setBackgroundResource(R.drawable.bottom_corned_yellow)
-                        emptyView!!.visibility = View.VISIBLE
                         if (!isExpanded) {
                             AnimationsUtils.rotateDown(ic_ic_slide_up_wallet_panel)
+                            sliding_layout.setScrollableView(rvHistory)
                         }
                         isExpanded = true
                     } catch (e: Exception) {
@@ -120,18 +115,16 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
     }
 
-    private fun parseTransactionHistoryResponse(response: TransactionHistoryResponse): MutableList<Any> {
-        response.response.forEach {
-            val transactionMonthItemItem = TransactionMonthItem()
-            transactionMonthItemItem.yearName = it.year.toString()
-            transactions.add(transactionMonthItemItem)
-            it.monthData.forEach {
-                val transactionDayItem = TransactionDayItem()
-                //transactionDayItem.dayName= it.month.toString()
-                transactions.add(transactionDayItem)
-                it.dayData.forEach {
-                    val transactionItem = TransactionItem()
 
+    private fun parseTransactionHistoryResponse(response: TransactionHistoryResponse): MutableList<Any> {
+        response.response.forEach { yearResponse ->
+            yearResponse.monthData.forEach { monthResponse ->
+                val monthItem = TransactionMonthItem()
+                monthItem.yearName = yearResponse.year.toString()
+                monthItem.monthName = monthResponse.month.getMonthName()
+                transactions.add(monthItem)
+                monthResponse.dayData.forEach {
+                    val transactionItem = TransactionItem()
                     try {
                         transactionItem.amount = it.amount
                         transactionItem.createdAt = it.createdAt
@@ -149,6 +142,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         }
         return transactions
     }
+
 
     @SuppressLint("WrongConstant")
     private fun displayAllTransactionHistory() {
@@ -168,13 +162,10 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         }
 
         val adapterRecent = TransactionHistoryAdapter(context!!, recentTransactions, this)
-
-
         val rvRecent = rootView.findViewById(R.id.rv_recent_transaction) as AnimatedRecyclerView
         rvRecent.adapter = adapterRecent
         adapterRecent.notifyDataSetChanged()
         rvRecent.scheduleLayoutAnimation()
-
     }
 
     override fun onTransactionItemClick(transaction: Any) {
@@ -185,6 +176,5 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         intent.putExtra(ARG_TRANASCTION_DETAILS, transaction)
         startActivity(intent)
     }
-
 
 }

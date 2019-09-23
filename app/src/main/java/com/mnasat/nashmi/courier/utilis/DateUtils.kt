@@ -16,6 +16,12 @@ fun convertDateToDay(currentDate: String): String {
     return date
 }
 
+fun Int.getMonthName(): String {
+    val cal = Calendar.getInstance()
+    val month_date = SimpleDateFormat("MMMM")
+    cal.set(Calendar.MONTH, this)
+    return month_date.format(cal.time)
+}
 
 @SuppressLint("SimpleDateFormat")
 fun convertDateToMonth(currentDate: String): String {
