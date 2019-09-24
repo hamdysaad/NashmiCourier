@@ -138,17 +138,16 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     var currentLatLng: LatLng? = null
     private var isFirstLaunch = false
-    private var inactiveMarkerId = 0
-    private var activeMarkerId = -1
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var orderItems: ArrayList<Item> = ArrayList()
     private var isOrderDetailsExpanded = false
     private var gestureDetector: GestureDetector? = null
-    private var markerTag = ""
     private var mapMarker: Marker? = null
-    private var isInfoWindowShown = false
-    private var lastClickedMarker = -1
     private lateinit var sharedViewModel: SharedViewModel
+    private var currentLocationMarker : Marker? = null
+    private var pickupLocationMarker : Marker? = null
+    private var dropOffLocationMarker : Marker? = null
+
 
     companion object {
         const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -268,6 +267,23 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
+    private fun zoomMapOnAllMarkers(map: GoogleMap,curretLocationMarker: Marker,pickupLocationMarker:Marker,dropoffLocationMarker : Marker){
+        val builder = LatLngBounds.Builder()
+
+        builder.include(curretLocationMarker.position)
+        builder.include(pickupLocationMarker.position)
+        builder.include(dropoffLocationMarker.position)
+
+        val bounds = builder.build()
+
+        val width = resources.displayMetrics.widthPixels
+        val height = resources.displayMetrics.heightPixels
+        val padding = (width * 0.10).toInt() // offset from edges of the map 10% of screen
+
+        val cu = CameraUpdateFactory.newLatLngBounds(bounds, width, height, padding)
+        map.animateCamera(cu)
+    }
+
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
@@ -323,6 +339,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     try {
 //                        inactiveMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location, INACTIVE_MARKER_ID).tag as Int
                         mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_dis_location, DIMMED_MARKER_TAG)
+                        currentLocationMarker = mapMarker
                     } catch (e: Exception) {
 
                     }
@@ -429,8 +446,15 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (it != null) {
                 setUIData()
                 if (map != null && pickupItemLocation != null && dropOffItemLocation != null && currentLatLng != null && activity != null) {
-                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
-                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+
+
+                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 2, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                    pickupLocationMarker = mapMarker
+                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 2, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                    dropOffLocationMarker = mapMarker
+
+                   /* if (currentLocationMarker != null && pickupLocationMarker != null && dropOffLocationMarker != null)
+                        zoomMapOnAllMarkers(map!!,currentLocationMarker!!,pickupLocationMarker!!,dropOffLocationMarker!!)*/
                 } else {
                     isMapInitialized = false
                 }
@@ -448,6 +472,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                                 mapMarker?.remove()
                                 currentLatLng = LatLng(it.latitude, it.longitude)
                                 mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                                currentLocationMarker = mapMarker
                             }
                         } catch (e: KotlinNullPointerException) {
 
@@ -473,7 +498,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         Handler().postDelayed({
             detectLocation(false, true)
-            activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
+//            activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
         }, 100)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
@@ -831,7 +856,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private
+   /* private
     val gpsReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             try {
@@ -860,7 +885,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
 
         }
-    }
+    }*/
 
     private fun setUpMap(isFirstLaunch: Boolean) {
         if (ActivityCompat.checkSelfPermission(activity!!,
@@ -915,7 +940,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         super.onPause()
         try {
 //            mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
-            activity!!.unregisterReceiver(gpsReceiver)
+//            activity!!.unregisterReceiver(gpsReceiver)
             fusedLocationClient.removeLocationUpdates(locationCallback)
         } catch (e: RuntimeException) {
             e.printStackTrace()
@@ -984,6 +1009,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 val place = PlacePicker.getPlace(data, activity)
 //                activeMarkerId = placeMarkerVectorOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
                 mapMarker = placeCustomMarkerOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                currentLocationMarker = mapMarker
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
         }
@@ -1038,11 +1064,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
                     else
                         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-                    if (map != null && activity != null)
+                    if (map != null && activity != null) {
 //                        activeMarkerId = placeMarkerVectorOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
                         mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-
-
+                        currentLocationMarker = mapMarker
+                    }
                     if (isDrawPolygon) {
                         Handler().postDelayed({
                             launch(Dispatchers.Main) {

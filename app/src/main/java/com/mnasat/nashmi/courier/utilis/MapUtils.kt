@@ -143,6 +143,9 @@ fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity
     marker.tag = markerTag
     if (markerTag == CURRENT_LOCATION_MARKER)
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(location, 15f))
+
+    if (type != 1)
+        map.animateCamera(CameraUpdateFactory.newLatLngZoom(location, 14f))
     return marker
 }
 

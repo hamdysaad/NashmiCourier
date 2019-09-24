@@ -10,7 +10,7 @@ import java.lang.RuntimeException
 class NotificationsViewModel : ViewModel() {
 
     private val PageIndex = 0
-    private val PageSize = 20
+    private val PageSize = 50
 
     val notificationsResponse = MutableLiveData<NotificationsResponse>()
     val errorMesage = MutableLiveData<String>()
@@ -18,7 +18,7 @@ class NotificationsViewModel : ViewModel() {
     suspend fun getNotifications() {
         if (NetworkingUtils.isNetworkConnected) {
             try {
-                val response = ApiManager().networkInterface.getNotifications(/*PageIndex, PageSize*/).await()
+                val response = ApiManager().networkInterface.getNotifications(PageIndex, PageSize).await()
                 if (response.isSuccessful) {
                     notificationsResponse.postValue(response.body())
                 } else {

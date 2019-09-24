@@ -141,8 +141,8 @@ interface ApiEndpointInterface {
 
 
     @GET("/notifications/api/1/Notification/Driver/Notifications")
-    fun getNotifications(/*@Query("PageIndex") PageIndex: Int,
-                         @Query("PageSize") PageSize: Int*/
+    fun getNotifications(@Query("PageIndex") PageIndex: Int,
+                         @Query("PageSize") PageSize: Int
     ): Deferred<Response<NotificationsResponse>>
 
 

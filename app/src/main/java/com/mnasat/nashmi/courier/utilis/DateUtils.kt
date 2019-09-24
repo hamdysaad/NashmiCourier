@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
+import java.text.DateFormatSymbols
 
 
 @SuppressLint("SimpleDateFormat")
@@ -17,10 +18,7 @@ fun convertDateToDay(currentDate: String): String {
 }
 
 fun Int.getMonthName(): String {
-    val cal = Calendar.getInstance()
-    val month_date = SimpleDateFormat("MMMM")
-    cal.set(Calendar.MONTH, this)
-    return month_date.format(cal.time)
+    return DateFormatSymbols().months[this - 1]
 }
 
 @SuppressLint("SimpleDateFormat")
