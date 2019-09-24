@@ -44,8 +44,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
 
-
-
     override fun onMessageReceived(remoteMessage: RemoteMessage?) {
 
 //        wakeScreenWhenNotificationReceived()
@@ -88,54 +86,62 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
 
-        val notificationSound: Uri? = if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER){
+        val notificationSound: Uri? = if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
             Uri.parse("android.resource://" +
                     applicationContext.packageName +
                     "/" + R.raw.order)
-        }else {
+        } else {
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
         }
 
-        val ringTone  = RingtoneManager.getRingtone(this, notificationSound)
-        val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle(remoteMessage.notification!!.title)
-                .setContentText(remoteMessage.notification!!.body)
-                .setAutoCancel(true)
-                .setOngoing(true)
-                .setLights(Color.RED, 1000, 1000)
-                .setDefaults(DEFAULT_SOUND and DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
-                .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-                .setSound(notificationSound)
-                .setContentIntent(pendingIntent)
+        val ringTone = RingtoneManager.getRingtone(this, notificationSound)
 
-        val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+//        if (remoteMessage.notification != null && remoteMessage.notification!!.title != null )
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val attributes = AudioAttributes.Builder()
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                    .build()
+        try {
+            val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
+                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setContentTitle(remoteMessage.notification!!.title)
+                    .setContentText(remoteMessage.notification!!.body)
+                    .setAutoCancel(true)
+                    .setOngoing(true)
+                    .setLights(Color.RED, 1000, 1000)
+                    .setDefaults(DEFAULT_SOUND and DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
+                    .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
+                    .setSound(notificationSound)
+                    .setContentIntent(pendingIntent)
 
-            val importance = NotificationManager.IMPORTANCE_HIGH
-            val notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL_ID, getString(R.string.app_name2), importance)
-            notificationChannel.enableLights(true)
-            notificationChannel.lightColor = Color.RED
-            notificationChannel.enableVibration(true)
-            notificationChannel.setSound(notificationSound, attributes)
-            notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-            notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
-            assert(notificationManager != null)
-            notificationBuilder.setChannelId(NOTIFICATION_CHANNEL_ID)
-            notificationManager.createNotificationChannel(notificationChannel)
+            val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val attributes = AudioAttributes.Builder()
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                        .build()
+
+                val importance = NotificationManager.IMPORTANCE_HIGH
+                val notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL_ID, getString(R.string.app_name2), importance)
+                notificationChannel.enableLights(true)
+                notificationChannel.lightColor = Color.RED
+                notificationChannel.enableVibration(true)
+                notificationChannel.setSound(notificationSound, attributes)
+                notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
+                assert(notificationManager != null)
+                notificationBuilder.setChannelId(NOTIFICATION_CHANNEL_ID)
+                notificationManager.createNotificationChannel(notificationChannel)
+            }
+
+            ringTone.play()
+            notificationManager.notify(mNotificationId, notificationBuilder.build())
+
+        } catch (e: Exception) {
+
         }
-
-        ringTone.play()
-        notificationManager.notify(mNotificationId, notificationBuilder.build())
     }
 
 
-    private fun wakeScreenWhenNotificationReceived(){
+    private fun wakeScreenWhenNotificationReceived() {
         val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
         val isScreenOn = pm.isScreenOn
         Log.e("screen on.................................", "" + isScreenOn)

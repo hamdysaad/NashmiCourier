@@ -5,6 +5,7 @@ import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 
 
@@ -48,7 +49,7 @@ class OrderDetailsAdapter(var items : ArrayList<Item>, var mContext: Context, in
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
         val tvQuantity: TextView = itemView.tvQuantity
         val tvDetails: TextView = itemView.tvDetails
-        val ivOrderImage: CircleImageView = itemView.ivOrderImage
+        val ivOrderImage: ImageView = itemView.ivOrderImage
     }
 
     interface OnItemClickListener {

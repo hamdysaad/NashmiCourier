@@ -36,6 +36,7 @@ import androidx.core.content.ContextCompat.startActivity
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.Navigation
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction
@@ -48,6 +49,7 @@ import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.model.*
+import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
@@ -85,7 +87,10 @@ const val DROP_OFF_LOCATION_MARKER = 3
 
 class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallback,
         Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
-        , CoroutineScope, View.OnClickListener, GoogleMap.OnInfoWindowClickListener {
+        , CoroutineScope, View.OnClickListener, GoogleMap.OnInfoWindowClickListener, OrderDetailsAdapter.OnItemClickListener {
+    override fun onOrderDetailsItemClick(pos: Int) {
+
+    }
 
     override fun onInfoWindowClick(marker: Marker?) {
         when (marker?.tag) {
@@ -119,9 +124,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     }
 
 
+    private var isExpanded: Boolean = false
     private var deliveryFeeAfterDiscount = 0.0
     private var isThereDiscount: Boolean = false
     private var currentLatLng: LatLng? = null
+    private var orderDetailsAdapter: OrderDetailsAdapter? = null
+
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
@@ -366,9 +374,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
             if (it.response != null) {
                 orderItems.clear()
-                if (it.response.order != null && it.response.order.items != null)
+                if (it.response.order != null && it.response.order.items != null) {
                     orderItems.addAll(it.response.order.items)
-
+                    initOrderDetailsList(orderItems)
+                }
                 response = it.response
                 userData = it.response
                 FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
@@ -607,6 +616,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         tvMapbox.setOnClickListener(this)
         btnChangeStatus.setOnClickListener(this)
         btn_detect_location.setOnClickListener(this)
+        tvLocationName.setOnClickListener(this)
     }
 
 
@@ -619,7 +629,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
             btnOrderDetails -> {
                 if (isAdded)
-                    if (NetworkingUtils.isNetworkConnected) {
+                   /* if (NetworkingUtils.isNetworkConnected) {
                         val orderDetailsDialog = OrderDetailsDialog()
                         orderDetailsDialog.showDialog(activity!!, orderItems, object : OrderDetailsDialog.OrderDetailsListener {
                             override fun onOrderDetailsInteraction(reasonId: Int) {
@@ -628,7 +638,25 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                         })
                     } else {
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    }*/
+
+                    if (isExpanded){
+                        rvDetails.visibility = View.GONE
+                        isExpanded = false
+                    }else{
+                        rvDetails.visibility = View.VISIBLE
+                        isExpanded = true
                     }
+            }
+
+            tvLocationName ->{
+                if (isExpanded){
+                    rvDetails.visibility = View.GONE
+                    isExpanded = false
+                }else{
+                    rvDetails.visibility = View.VISIBLE
+                    isExpanded = true
+                }
             }
 
             ibIssueInvoice -> {
@@ -764,6 +792,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         }
     }
 
+
+    private fun initOrderDetailsList(orderItems: ArrayList<Item>){
+        rvDetails?.layoutManager = LinearLayoutManager(context)
+        orderDetailsAdapter = OrderDetailsAdapter(orderItems, activity!!, this)
+        rvDetails?.adapter = orderDetailsAdapter
+    }
 
     override fun onStop() {
         super.onStop()
