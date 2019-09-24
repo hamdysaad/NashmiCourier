@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
     android:padding="15dp">
 
 
@@ -11,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="30dp"
-        android:text="Monday"
+        tools:text="Monday"
         android:textColor="@color/yellow_orange"
         android:textSize="13sp"
         android:textStyle="bold"
@@ -24,7 +25,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:text="25,July"
+        tools:text="25,July"
         android:textColor="@color/taupe"
         android:textSize="13sp"
         app:layout_constraintStart_toEndOf="@id/tv_day_name_item_transaction_day"

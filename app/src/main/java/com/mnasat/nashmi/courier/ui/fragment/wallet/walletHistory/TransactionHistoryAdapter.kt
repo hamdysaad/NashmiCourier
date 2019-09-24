@@ -94,7 +94,6 @@ class TransactionHistoryAdapter(
                 TransactionItemType.ITEM -> {
                     ivIcon = itemView.findViewById(R.id.iv_icon_transaction_history_item)
                     tvDesc = itemView.findViewById(R.id.tv_transaction_desc_transaction_details)
-//                    tvDesc = itemView.findViewById(R.id.iv_desc_transaction_history_item)
                     tvTime = itemView.findViewById(R.id.iv_time_transaction_history_item)
                     tvType = itemView.findViewById(R.id.iv_desc_transaction_history_item)
                     tvValue = itemView.findViewById(R.id.tv_transaction_value_transaction_history_item)

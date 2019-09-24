@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,7 +34,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     private var isExpanded: Boolean = false
     private var walletValue: Double = 0.0
     val model by viewModels<WalletViewModel>()
-    var emptyView :View? = null
+    var emptyView: View? = null
+    val TAG = WalletFragment::class.java.simpleName
 
     @SuppressLint("WrongConstant")
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -90,7 +92,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 if (newState == SlidingUpPanelLayout.PanelState.COLLAPSED) {
                     try {
                         cl_wallet_panel.setBackgroundResource(R.drawable.top_cornered_yellow)
-                        if (isExpanded){
+                        if (isExpanded) {
                             AnimationsUtils.rotateUp(ic_ic_slide_up_wallet_panel)
                         }
                         isExpanded = false
@@ -125,17 +127,30 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 transactions.add(monthItem)
                 monthResponse.dayData.forEach {
                     val transactionItem = TransactionItem()
-                    try {
+                    if (it.amount != null)
                         transactionItem.amount = it.amount
+
+                    if (it.createdAt != null)
                         transactionItem.createdAt = it.createdAt
+
+                    if (it.description != null)
                         transactionItem.description = it.description
-                        transactionItem.transactionNumber = it.transactionNumber
+
+                    if (it.transactionNumber != null)
+                        transactionItem.transactionNumber = it!!.transactionNumber as String
+
+                    if (it.transactionType != null)
                         transactionItem.transactionType = it.transactionType
+
+                    if (it.transactionTypeId != null)
                         transactionItem.transactionTypeId = it.transactionTypeId
+
+                    if (it.paymentId != null)
                         transactionItem.paymentId = it.paymentId as String
+
+                    if (it.orderId != null)
                         transactionItem.orderId = it.orderId as String
-                    } catch (e: java.lang.Exception) {
-                    }
+
                     transactions.add(transactionItem)
                 }
             }
