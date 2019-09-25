@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
@@ -11,6 +12,10 @@ import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.isInternetConnected
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
+import android.content.Intent
+import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
+import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.CREATE_BANK_ACCOUNT_REQUEST_CODE
+
 
 class CreateBankAccount : AppCompatActivity(), View.OnClickListener {
 
@@ -20,6 +25,8 @@ class CreateBankAccount : AppCompatActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_bank_account)
         model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
+
+        observeCreateBankAccountResponse()
 
         ivBack.setOnClickListener(this)
         btnSave.setOnClickListener(this)
@@ -36,10 +43,18 @@ class CreateBankAccount : AppCompatActivity(), View.OnClickListener {
                 if (validate()) {
                     createBankAccount()
                 }
-
             }
         }
+    }
 
+    private fun observeCreateBankAccountResponse(){
+        model.bankAccountLiveData.observe(this, Observer {
+            if (it!= null){
+                val intent = Intent()
+                setResult(CREATE_BANK_ACCOUNT_REQUEST_CODE, intent) // You can also send result without any data using setResult(int resultCode)
+                finish()
+            }
+        })
     }
 
     private fun createBankAccount() {

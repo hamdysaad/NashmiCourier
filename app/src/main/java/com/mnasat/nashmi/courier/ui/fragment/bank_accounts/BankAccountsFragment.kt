@@ -1,16 +1,23 @@
 package com.mnasat.nashmi.courier.ui.fragment.bank_accounts
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import kotlinx.android.synthetic.main.fragment_bank_accounts.*
+import android.widget.Toast
 
 
-class BankAccountsFragment : Fragment() {
+const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
+class BankAccountsFragment : Fragment(), View.OnClickListener {
+
+
     private var listener: OnBankAccountsFragmentInteractionListener? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -22,7 +29,28 @@ class BankAccountsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+
+        btnAddAccount.setOnClickListener(this)
     }
+
+
+
+    override fun onClick(v: View?) {
+        when(v){
+            btnAddAccount ->{
+                val intent = Intent(activity,CreateBankAccount::class.java)
+                startActivityForResult(intent,CREATE_BANK_ACCOUNT_REQUEST_CODE)
+            }
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
+           Toast.makeText(activity,"Data Updated",Toast.LENGTH_LONG).show()
+        }
+    }
+
 
     override fun onResume() {
         super.onResume()
@@ -51,7 +79,6 @@ class BankAccountsFragment : Fragment() {
 
 
     interface OnBankAccountsFragmentInteractionListener {
-
         fun onBankAccountsFragmentInteraction()
     }
 

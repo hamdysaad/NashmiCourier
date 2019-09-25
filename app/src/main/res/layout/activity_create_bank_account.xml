@@ -1,211 +1,212 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.activity.bank.CreateBankAccount">
+    android:fillViewport="true">
 
-    <ImageView
-        android:id="@+id/ivBack"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:padding="10dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_small_back" />
+        tools:context=".ui.activity.bank.CreateBankAccount">
 
-    <ImageView
-        android:id="@+id/imageView20"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="15dp"
-        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-        app:layout_constraintEnd_toStartOf="@+id/textView37"
-        app:layout_constraintTop_toTopOf="@+id/ivBack"
-        app:srcCompat="@drawable/icon_payment_card" />
+        <ImageView
+            android:id="@+id/ivBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:padding="10dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_small_back" />
 
-    <TextView
-        android:id="@+id/textView37"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="7dp"
-        android:text="@string/bank_account"
-        android:textColor="@color/outer_space"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/ivBack" />
+        <ImageView
+            android:id="@+id/imageView20"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="15dp"
+            app:layout_constraintBottom_toBottomOf="@+id/ivBack"
+            app:layout_constraintEnd_toStartOf="@+id/textView37"
+            app:layout_constraintTop_toTopOf="@+id/ivBack"
+            app:srcCompat="@drawable/icon_payment_card" />
 
-    <View
-        android:id="@+id/view8"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="40dp"
-        android:background="@color/outer_space"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/ivBack"
-        app:layout_constraintTop_toBottomOf="@+id/ivBack" />
+        <TextView
+            android:id="@+id/textView37"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="7dp"
+            android:text="@string/bank_account"
+            android:textColor="@color/outer_space"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/ivBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/ivBack" />
 
-    <TextView
-        android:id="@+id/tvFullName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:text="@string/full_name"
-        android:textColor="@color/yellow_orange"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/view8"
-        app:layout_constraintTop_toBottomOf="@+id/view8" />
+        <View
+            android:id="@+id/view8"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="40dp"
+            android:background="@color/outer_space"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/ivBack"
+            app:layout_constraintTop_toBottomOf="@+id/ivBack" />
 
-
-    <EditText
-        android:id="@+id/etFullName"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="8dp"
-        android:background="@drawable/gray_border_cornered_bg"
-        android:elevation="5dp"
-        android:ems="10"
-        android:hint="@string/full_name"
-        android:inputType="textPersonName"
-        android:paddingStart="15dp"
-        android:paddingTop="5dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="8dp"
-        android:textColor="@color/outer_space"
-        android:textColorHint="@color/ashgrey"
-        app:layout_constraintEnd_toEndOf="@+id/view8"
-        app:layout_constraintStart_toStartOf="@+id/tvFullName"
-        app:layout_constraintTop_toBottomOf="@+id/tvFullName" />
+        <TextView
+            android:id="@+id/tvFullName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="@string/full_name"
+            android:textColor="@color/yellow_orange"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/view8"
+            app:layout_constraintTop_toBottomOf="@+id/view8" />
 
 
-
-    <TextView
-        android:id="@+id/tvBankName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:text="@string/bank_name_"
-        android:textColor="@color/yellow_orange"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/etFullName"
-        app:layout_constraintTop_toBottomOf="@+id/etFullName" />
-
-    <EditText
-        android:id="@+id/etBankName"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="8dp"
-        android:ems="10"
-        android:inputType="textPersonName"
-        android:elevation="5dp"
-        android:background="@drawable/gray_border_cornered_bg"
-        android:hint="@string/enter_your_bank_name"
-        android:paddingStart="15dp"
-        android:paddingTop="5dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="8dp"
-        android:textColor="@color/outer_space"
-        android:textColorHint="@color/ashgrey"
-        app:layout_constraintEnd_toEndOf="@+id/etFullName"
-        app:layout_constraintStart_toStartOf="@+id/etFullName"
-        app:layout_constraintTop_toBottomOf="@+id/tvBankName" />
+        <EditText
+            android:id="@+id/etFullName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/gray_border_cornered_bg"
+            android:elevation="5dp"
+            android:ems="10"
+            android:hint="@string/full_name"
+            android:inputType="textPersonName"
+            android:paddingStart="15dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/outer_space"
+            android:textColorHint="@color/ashgrey"
+            app:layout_constraintEnd_toEndOf="@+id/view8"
+            app:layout_constraintStart_toStartOf="@+id/tvFullName"
+            app:layout_constraintTop_toBottomOf="@+id/tvFullName" />
 
 
+        <TextView
+            android:id="@+id/tvBankName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="@string/bank_name_"
+            android:textColor="@color/yellow_orange"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/etFullName"
+            app:layout_constraintTop_toBottomOf="@+id/etFullName" />
+
+        <EditText
+            android:id="@+id/etBankName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/gray_border_cornered_bg"
+            android:elevation="5dp"
+            android:ems="10"
+            android:hint="@string/enter_your_bank_name"
+            android:inputType="textPersonName"
+            android:paddingStart="15dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/outer_space"
+            android:textColorHint="@color/ashgrey"
+            app:layout_constraintEnd_toEndOf="@+id/etFullName"
+            app:layout_constraintStart_toStartOf="@+id/etFullName"
+            app:layout_constraintTop_toBottomOf="@+id/tvBankName" />
 
 
-    <TextView
-        android:id="@+id/tvAccountNo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:text="@string/account_no"
-        android:textColor="@color/yellow_orange"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/etBankName"
-        app:layout_constraintTop_toBottomOf="@+id/etBankName" />
+        <TextView
+            android:id="@+id/tvAccountNo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="@string/account_no"
+            android:textColor="@color/yellow_orange"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/etBankName"
+            app:layout_constraintTop_toBottomOf="@+id/etBankName" />
 
-    <EditText
-        android:id="@+id/etAccountNumber"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="8dp"
-        android:ems="10"
-        android:inputType="numberPassword"
-        android:elevation="5dp"
-        android:background="@drawable/gray_border_cornered_bg"
-        android:hint="XXXX XXXX XXXX XXXX"
-        android:paddingStart="15dp"
-        android:paddingTop="5dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="8dp"
-        android:textColor="@color/outer_space"
-        android:textColorHint="@color/ashgrey"
-        app:layout_constraintEnd_toEndOf="@+id/etFullName"
-        app:layout_constraintStart_toStartOf="@+id/etFullName"
-        app:layout_constraintTop_toBottomOf="@+id/tvAccountNo" />
-
-
+        <EditText
+            android:id="@+id/etAccountNumber"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/gray_border_cornered_bg"
+            android:elevation="5dp"
+            android:ems="10"
+            android:hint="XXXX XXXX XXXX XXXX"
+            android:inputType="numberPassword"
+            android:paddingStart="15dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/outer_space"
+            android:textColorHint="@color/ashgrey"
+            app:layout_constraintEnd_toEndOf="@+id/etFullName"
+            app:layout_constraintStart_toStartOf="@+id/etFullName"
+            app:layout_constraintTop_toBottomOf="@+id/tvAccountNo" />
 
 
-    <TextView
-        android:id="@+id/tvIBAN"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:text="@string/iban"
-        android:textColor="@color/yellow_orange"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/etAccountNumber"
-        app:layout_constraintTop_toBottomOf="@+id/etAccountNumber" />
+        <TextView
+            android:id="@+id/tvIBAN"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="@string/iban"
+            android:textColor="@color/yellow_orange"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/etAccountNumber"
+            app:layout_constraintTop_toBottomOf="@+id/etAccountNumber" />
 
-    <EditText
-        android:id="@+id/etIBAN"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="8dp"
-        android:ems="10"
-        android:inputType="numberPassword"
-        android:elevation="5dp"
-        android:background="@drawable/gray_border_cornered_bg"
-        android:hint="XXXX XXXX XXXX XXXX"
-        android:paddingStart="15dp"
-        android:paddingTop="5dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="8dp"
-        android:textColor="@color/outer_space"
-        android:textColorHint="@color/ashgrey"
-        app:layout_constraintEnd_toEndOf="@+id/etFullName"
-        app:layout_constraintStart_toStartOf="@+id/etFullName"
-        app:layout_constraintTop_toBottomOf="@+id/tvIBAN" />
+        <EditText
+            android:id="@+id/etIBAN"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/gray_border_cornered_bg"
+            android:elevation="5dp"
+            android:ems="10"
+            android:hint="XXXX XXXX XXXX XXXX"
+            android:inputType="numberPassword"
+            android:paddingStart="15dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/outer_space"
+            android:textColorHint="@color/ashgrey"
+            app:layout_constraintEnd_toEndOf="@+id/etFullName"
+            app:layout_constraintStart_toStartOf="@+id/etFullName"
+            app:layout_constraintTop_toBottomOf="@+id/tvIBAN" />
 
-    <Button
-        android:id="@+id/btnSave"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="50dp"
-        android:text="@string/save"
-        android:background="@drawable/yellow_cornered_btn"
-        android:textColor="@color/white"
-        android:textAllCaps="false"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/etIBAN"
-        app:layout_constraintStart_toStartOf="@+id/etIBAN" />
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="60dp"
+            android:background="@drawable/yellow_cornered_btn"
+            android:text="@string/save"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            app:layout_constraintEnd_toEndOf="@+id/etIBAN"
+            app:layout_constraintStart_toStartOf="@+id/etIBAN"
+            app:layout_constraintTop_toBottomOf="@+id/etIBAN" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
