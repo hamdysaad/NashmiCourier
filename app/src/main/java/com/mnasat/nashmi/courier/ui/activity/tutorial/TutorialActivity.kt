@@ -4,6 +4,7 @@ import android.os.Bundle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.enableFullScreen
+import java.lang.Exception
 
 class TutorialActivity : BaseActivity() {
 
@@ -13,12 +14,17 @@ class TutorialActivity : BaseActivity() {
             supportActionBar!!.hide()
         }
         enableFullScreen(this)
-        setContentView(R.layout.activity_tutorial)
+        try {
+            setContentView(R.layout.activity_tutorial)
 
-        supportFragmentManager.beginTransaction()
-                .replace(R.id.nav_host_fragment_tutorial, TutorialFragment())
-                .addToBackStack(null)
-                .commit()
+            supportFragmentManager.beginTransaction()
+                    .replace(R.id.nav_host_fragment_tutorial, TutorialFragment())
+                    .addToBackStack(null)
+                    .commit()
+        }catch (e: Exception){
+
+        }
+
     }
 
     override fun onBackPressed() {

@@ -12,13 +12,32 @@ import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import android.widget.Toast
+import androidx.activity.addCallback
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
+import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
+import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 
 
 const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
-class BankAccountsFragment : Fragment(), View.OnClickListener {
 
+class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapter.OnBankAccountAdapterListener {
+
+
+    override fun onItemRemoved(position: Int) {
+
+    }
 
     private var listener: OnBankAccountsFragmentInteractionListener? = null
+    lateinit var model: BankAccountViewModel
+    private var bankAccountsAdapter: BankAccountsAdapter? = null
+    private var layoutManager: RecyclerView.LayoutManager? = null
+    private var helper: SwipeOpenItemTouchHelper? = null
+    private var bankAccountsList: ArrayList<Item> = ArrayList()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -28,38 +47,93 @@ class BankAccountsFragment : Fragment(), View.OnClickListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
 
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            listener?.onBankAccountsFragmentInteraction()
+        })
+        initBankAccountList()
         btnAddAccount.setOnClickListener(this)
     }
 
 
-
     override fun onClick(v: View?) {
-        when(v){
-            btnAddAccount ->{
-                val intent = Intent(activity,CreateBankAccount::class.java)
-                startActivityForResult(intent,CREATE_BANK_ACCOUNT_REQUEST_CODE)
+        when (v) {
+            btnAddAccount -> {
+                val intent = Intent(activity, CreateBankAccount::class.java)
+                startActivityForResult(intent, CREATE_BANK_ACCOUNT_REQUEST_CODE)
             }
         }
     }
 
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
+
+        if (NetworkingUtils.isNetworkConnected) {
+            model.getBankAccounts()
+        }
+        observeGetBankAccountsLiveData()
+    }
+
+
+    private fun initBankAccountList() {
+        layoutManager = LinearLayoutManager(activity)
+        bankAccountsAdapter = BankAccountsAdapter(bankAccountsList, this)
+        rvBankAccounts.layoutManager = layoutManager
+        rvBankAccounts.setHasFixedSize(true)
+        rvBankAccounts.adapter = bankAccountsAdapter
+        helper = SwipeOpenItemTouchHelper(SwipeOpenItemTouchHelper.SimpleCallback(
+                SwipeOpenItemTouchHelper.END or SwipeOpenItemTouchHelper.START))
+        helper?.attachToRecyclerView(rvBankAccounts)
+        helper?.setCloseOnAction(false)
+    }
+
+    private fun observeGetBankAccountsLiveData() {
+        model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
+            if (it != null && it.response != null) {
+                if (it.response.items.isEmpty()) {
+                    emptyViewContainer.visibility = View.VISIBLE
+                    rvBankAccounts.visibility = View.GONE
+                } else {
+                    bankAccountsList.clear()
+                    bankAccountsList.addAll(it.response.items)
+                    bankAccountsAdapter?.notifyDataSetChanged()
+                }
+            }
+        })
+    }
+
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
-           Toast.makeText(activity,"Data Updated",Toast.LENGTH_LONG).show()
+            try {
+                if (NetworkingUtils.isNetworkConnected) {
+                    model.getBankAccounts()
+                }
+            } catch (e: Exception) {
+
+            }
+
         }
     }
 
 
     override fun onResume() {
         super.onResume()
+        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.bank_account))
+        (activity as MainActivity).setNotificationIcon(R.drawable.ic_add_bank_account)
+        MainActivity.isBankAccountFragment = true
     }
 
     override fun onStop() {
         super.onStop()
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+        (activity as MainActivity).setNotificationIcon(R.drawable.ic_nav_bell)
+
+        MainActivity.isBankAccountFragment = false
     }
 
 

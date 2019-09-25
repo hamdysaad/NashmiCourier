@@ -4,6 +4,7 @@ import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
+import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
@@ -170,4 +171,8 @@ interface ApiEndpointInterface {
 
     @POST(ApiUrls.BANK_ACCOUNT)
     fun createBankAccount(@Body request: BankAccountModel): Observable<Response<CreateBankAccountResponse>>
+
+    @GET(ApiUrls.GET_BANK_ACCOUNT)
+    fun getBankAccount( @Query("PageIndex") PageIndex: Int = 1,
+                        @Query("PageSize") PageSize: Int = 10): Observable<Response<GetBankAccountsResponse>>
 }

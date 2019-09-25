@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.drawable.Drawable
 import android.location.Location
 import android.net.ConnectivityManager
 import android.os.Bundle
@@ -39,6 +40,7 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
@@ -296,7 +298,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     override fun onBankAccountsFragmentInteraction() {
-
+        popUpFragment()
     }
 
     override fun onFaqFragmentInteract() {
@@ -312,6 +314,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isFcmSent = false
         var isNotificationChat = false
         var isOrderFinished = true
+        var isBankAccountFragment = false
     }
 
     private var counter = 0
@@ -340,6 +343,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private var isOrderFinishedLiveData = MutableLiveData<Boolean>()
     private lateinit var sharedViewModel: SharedViewModel
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -384,12 +388,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         })
 
-        //is order finished should be updated in shared view model
-//        observeIsHasOrder()
+
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+    }
+
+
+    fun setNotificationIcon(drawable: Int){
+        ibNotification.setImageResource(drawable)
     }
 
     fun setToolbarOrderNumber(orderNumber: String) {
@@ -516,7 +524,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
             ibNotification ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions)
+                if (isBankAccountFragment){
+                    startActivity(Intent(this,CreateBankAccount::class.java))
+                }else{
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions)
+                }
 
         }
 

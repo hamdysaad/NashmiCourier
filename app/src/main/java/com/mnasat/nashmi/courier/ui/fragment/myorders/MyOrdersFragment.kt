@@ -51,7 +51,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
         }
     }
 
-    private var layoutManager: androidx.recyclerview.widget.RecyclerView.LayoutManager? = null
+    private var layoutManager: RecyclerView.LayoutManager? = null
     private var myOrdersAdapter: MyOrdersRecyclerAdapter? = null
     private lateinit var viewModel: MyOrdersViewModel
     var myOrdersList = ArrayList<Response>()

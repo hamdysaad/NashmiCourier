@@ -3,7 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="15dp"
+    android:background="@drawable/bank_item_account_bg"
+    android:elevation="5dp">
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -43,12 +46,12 @@
             android:layout_marginStart="20dp"
             android:text="@string/bank_name"
             android:textColor="@color/outer_space"
-            app:layout_constraintBottom_toBottomOf="@+id/etBankName"
+            app:layout_constraintBottom_toBottomOf="@+id/tvBankName"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/etBankName" />
+            app:layout_constraintTop_toTopOf="@+id/tvBankName" />
 
-        <EditText
-            android:id="@+id/etBankName"
+        <TextView
+            android:id="@+id/tvBankName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
@@ -56,7 +59,6 @@
             android:background="@drawable/gray_border_cornered_bg"
             android:ems="10"
             android:hint="@string/bank_name_"
-            android:inputType="textPersonName"
             android:paddingStart="15dp"
             android:paddingTop="5dp"
             android:paddingEnd="15dp"
@@ -74,12 +76,12 @@
             android:layout_marginStart="20dp"
             android:text="@string/acc_no"
             android:textColor="@color/outer_space"
-            app:layout_constraintBottom_toBottomOf="@+id/etAccountNumber"
+            app:layout_constraintBottom_toBottomOf="@+id/tvAccountNumber"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/etAccountNumber" />
+            app:layout_constraintTop_toTopOf="@+id/tvAccountNumber" />
 
-        <EditText
-            android:id="@+id/etAccountNumber"
+        <TextView
+            android:id="@+id/tvAccountNumber"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
@@ -88,7 +90,6 @@
             android:background="@drawable/gray_border_cornered_bg"
             android:ems="10"
             android:hint="@string/bank_name_"
-            android:inputType="numberPassword"
             android:paddingStart="15dp"
             android:paddingTop="5dp"
             android:paddingEnd="15dp"
@@ -97,7 +98,7 @@
             android:textColorHint="@color/whitesmoke"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/textView36"
-            app:layout_constraintTop_toBottomOf="@+id/etBankName" />
+            app:layout_constraintTop_toBottomOf="@+id/tvBankName" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

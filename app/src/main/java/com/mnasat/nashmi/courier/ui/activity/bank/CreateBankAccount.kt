@@ -13,7 +13,6 @@ import com.mnasat.nashmi.courier.utilis.isInternetConnected
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import android.content.Intent
-import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.CREATE_BANK_ACCOUNT_REQUEST_CODE
 
 

@@ -353,6 +353,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             model.listenReceiveMessage()
             model.listenOrderStatus()
             model.listenToOrderCanceled()
+            model.listenCloseOrderBySystem()
         } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
@@ -539,6 +540,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
         }
 
+
+        model.closeOrderBySystemResponse.observe(this, Observer {
+            doToast(context!!, "order canceled by system")
+            finishOrder()
+            mListener?.onOrderProcessFragmentInteract()
+        })
 
         //socket update order status
         model.orderStatusResponse.observe(this, Observer {
