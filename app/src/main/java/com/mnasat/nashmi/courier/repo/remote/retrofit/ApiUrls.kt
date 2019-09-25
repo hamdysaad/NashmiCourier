@@ -39,6 +39,7 @@ object ApiUrls {
     const val ORDER_ID = "orderId"
 //    const val ORDER_DETAILS = "commonquery/api/1/CommonQuery/Order/GetOrder/{" + ORDER_ID + "}"
     const val ORDER_DETAILS = "commonquery/api/1/CommonQuery/Order/GetOrder"
+    const val BANK_ACCOUNT = "payments/api/1/BankAccount"
 
 
 }

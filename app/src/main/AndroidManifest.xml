@@ -15,8 +15,6 @@
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
-
-
     <application
         android:name=".ui.activity.base.NashmiApplication"
         android:allowBackup="false"
@@ -30,16 +28,13 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity android:name=".ui.activity.photoviewer.PhotoViewActivity"
-            android:screenOrientation="portrait">
-
-        </activity>
+        <activity android:name=".ui.activity.bank.CreateBankAccount"></activity>
+        <activity
+            android:name=".ui.activity.photoviewer.PhotoViewActivity"
+            android:screenOrientation="portrait"></activity>
         <activity
             android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity"
-            android:screenOrientation="portrait">
-
-        </activity>
-
+            android:screenOrientation="portrait"></activity>
         <activity
             android:name=".ui.activity.order_details.CloseOrderActivity"
             android:screenOrientation="portrait" />
@@ -153,7 +148,7 @@
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/freshchat_file_provider_paths"
-                tools:replace="android:resource"/>
+                tools:replace="android:resource" />
         </provider>
 
         <activity
@@ -170,10 +165,12 @@
             android:name=".ui.activity.tutorial.TutorialActivity"
             android:screenOrientation="portrait"
             android:theme="@style/activityTheme" />
-        <activity android:name=".ui.activity.forceUpdate.ForceUpdateActivity"
-            android:screenOrientation="portrait"/>
-        <activity android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity"
-            android:screenOrientation="portrait"/>
+        <activity
+            android:name=".ui.activity.forceUpdate.ForceUpdateActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>

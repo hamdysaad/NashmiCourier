@@ -304,6 +304,20 @@
 
     <string name="currency_unit">SAR</string>
     <string name="tutorial">Tutorial</string>
+    <string name="no_account_found">No account found</string>
+    <string name="add_your_account">Add your account</string>
+    <string name="bank_account">Bank account</string>
+    <string name="delete">Delete</string>
+    <string name="bank_name">Bank name:</string>
+    <string name="bank_name_">Bank name</string>
+    <string name="acc_no">Acc no.</string>
+    <string name="enter_your_bank_name">Enter your bank name</string>
+    <string name="account_no">Account No.</string>
+    <string name="iban">IBAN</string>
+    <string name="min">Minimum characters must be 15</string>
+    <string name="max">Maximum characters are 100</string>
+    <string name="max_30">Maximum characters are 30</string>
+    <string name="max_60">Maximum characters are 60</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

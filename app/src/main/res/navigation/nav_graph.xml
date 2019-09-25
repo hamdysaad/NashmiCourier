@@ -165,5 +165,10 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletFragment"
         android:label="fragment_wallet"
         tools:layout="@layout/fragment_wallet" />
+    <fragment
+        android:id="@+id/bankAccountsFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment"
+        android:label="fragment_bank_accounts"
+        tools:layout="@layout/fragment_bank_accounts" />
 
 </navigation>

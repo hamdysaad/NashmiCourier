@@ -286,6 +286,20 @@
     <string name="currency_unit">ريال</string>
     <string name="wallet">المحفظة</string>
     <string name="tutorial">استخدام التطبيق</string>
+    <string name="no_account_found">لم يتم العثور على حساب</string>
+    <string name="add_your_account">أضف حسابك</string>
+    <string name="bank_account">حساب البنك</string>
+    <string name="delete">حذف</string>
+    <string name="bank_name">اسم البنك:</string>
+    <string name="bank_name_">اسم البنك</string>
+    <string name="acc_no">رقم الحساب:</string>
+    <string name="enter_your_bank_name">أدخل اسم البنك الخاص بك</string>
+    <string name="account_no">رقم الحساب</string>
+    <string name="iban">اى بان</string>
+    <string name="min">يجب أن يكون الحد الأدنى لعدد الأحرف هو 15</string>
+    <string name="max">الحد الأقصى لعدد الأحرف هو 100</string>
+    <string name="max_30">الحد الأقصى لعدد الأحرف هو 30</string>
+    <string name="max_60">الحد الأقصى لعدد الأحرف هو 60</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

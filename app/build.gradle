@@ -32,7 +32,7 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             debuggable true
         }
-       /* demo {
+        /* demo {
             debuggable true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             *//*applicationIdSuffix ".demo"
@@ -304,6 +304,9 @@ dependencies {
 
     //AnimatedRecyclerView
     implementation "com.mlsdev.animatedrv:library:2.0.0"
+
+    //swipe to delete recyclerview
+    implementation 'com.github.alex-townsend:SwipeOpenItemTouchHelper:1.4.0'
 
 }
 repositories {

@@ -2,6 +2,8 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
+import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
+import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
@@ -26,7 +28,6 @@ import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
@@ -165,4 +166,8 @@ interface ApiEndpointInterface {
             @Query("PageIndex") PageIndex: Int = 1,
             @Query("PageSize") PageSize: Int = 100000
     ): Deferred<Response<TransactionHistoryResponse>>
+
+
+    @POST(ApiUrls.BANK_ACCOUNT)
+    fun createBankAccount(@Body request: BankAccountModel): Observable<Response<CreateBankAccountResponse>>
 }

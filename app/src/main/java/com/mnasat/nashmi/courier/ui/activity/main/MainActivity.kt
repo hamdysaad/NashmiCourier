@@ -48,6 +48,7 @@ import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplain
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
+import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
@@ -84,7 +85,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
         LegalFragment.OnLegalFragmentInteractionListener,
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
+        BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         CoroutineScope, View.OnClickListener {
+
 
 
     private var walletValue: Double = 0.0
@@ -289,6 +292,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .putExtra(PHOTO_URL, imgPath))
             }
         }
+    }
+
+
+    override fun onBankAccountsFragmentInteraction() {
+
     }
 
     override fun onFaqFragmentInteract() {
