@@ -54,8 +54,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         }
 
         tv_wallet_value_wallet_main.text = walletValue.toString()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
-        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+
 
         if (NetworkingUtils.isNetworkConnected)
             model.getTransactionHistory()
@@ -156,6 +155,17 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             }
         }
         return transactions
+    }
+
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
+        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }
 
 
