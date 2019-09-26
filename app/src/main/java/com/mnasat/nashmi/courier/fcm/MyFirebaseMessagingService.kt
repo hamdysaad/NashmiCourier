@@ -28,6 +28,7 @@ import com.mnasat.nashmi.courier.BuildConfig
 import android.os.PowerManager
 import android.media.Ringtone
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
+import com.mnasat.nashmi.courier.ui.activity.main.refreshMainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import io.intercom.android.sdk.push.IntercomPushClient
 
@@ -60,9 +61,24 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             sendNotification(remoteMessage)
         }
 
+
+        //silent notification
         if (remoteMessage.data["Action"] == "logout") {
             doHandlerToast(this, this.getString(R.string.signed_in_from_another_device))
             logOut()
+            return
+        }
+
+
+        //order canceled by system
+        if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
+            try {
+                doHandlerToast(this, "order canceled by system")
+                refreshMainActivity()
+            }catch (e :Exception){
+                e.printStackTrace()
+            }
+
             return
         }
 

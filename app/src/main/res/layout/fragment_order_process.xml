@@ -193,6 +193,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
+                <View
+                    android:layout_width="50dp"
+                    android:layout_height="4dp"
+                    android:background="@drawable/gray_cornered_bg"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="5dp"/>
 
                 <TextView
                     android:id="@+id/tvLocationName"
@@ -328,6 +334,7 @@
         android:src="@drawable/ic_map_box"
         android:textColor="@color/yellow_orange"
         android:textSize="20sp"
+        android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/btn_detect_location"
         app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
         app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
@@ -344,7 +351,8 @@
         android:src="@drawable/ic_google"
         android:textColor="@color/yellow_orange"
         app:layout_constraintBottom_toTopOf="@+id/tvMapbox"
-        app:layout_constraintStart_toStartOf="@+id/tvMapbox"
+        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
+        app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
         tools:text="@string/google_map"
         tools:textSize="20sp" />
 

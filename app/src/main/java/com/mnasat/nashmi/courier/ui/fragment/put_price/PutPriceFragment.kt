@@ -81,16 +81,18 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         super.onViewCreated(view, savedInstanceState)
 
         if (isAdded) {
+
             keyboardAdjustResize(activity!!)
-            RxTextView.textChanges(etPrice).observeOn(AndroidSchedulers.mainThread()).subscribe {
-                if (etPrice.text.toString().isNotEmpty()) {
-                    btnSend.isEnabled = true
-                    btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
-                } else {
-                    btnSend.isEnabled = false
-                    btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.unactive_btn_rounded_bg)
+            if (etPrice != null)
+                RxTextView.textChanges(etPrice).observeOn(AndroidSchedulers.mainThread()).subscribe {
+                    if (etPrice.text.toString().isNotEmpty()) {
+                        btnSend.isEnabled = true
+                        btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
+                    } else {
+                        btnSend.isEnabled = false
+                        btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.unactive_btn_rounded_bg)
+                    }
                 }
-            }
 
             btnSend.isEnabled = false
             btnSend?.setOnClickListener(this)

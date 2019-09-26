@@ -43,6 +43,7 @@ import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
@@ -948,6 +949,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
         job?.cancel()
     }
+}
+
+fun refreshMainActivity() {
+    val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    NashmiApplication.instance!!.startActivity(intent)
 }
 
 

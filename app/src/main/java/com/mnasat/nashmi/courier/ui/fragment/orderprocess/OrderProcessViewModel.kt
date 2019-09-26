@@ -95,6 +95,7 @@ class OrderProcessViewModel : ViewModel() {
 
      fun listenCloseOrderBySystem() {
         mSocketService?.subscribe(CLOSE_ORDER_BY_SYSTEM, HubEventListener {
+            Log.d(TAG,"Order closed by system")
             closeOrderBySystemResponse.postValue(true)
         })
     }
