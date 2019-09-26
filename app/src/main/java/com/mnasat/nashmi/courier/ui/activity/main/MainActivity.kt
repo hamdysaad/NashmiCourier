@@ -639,7 +639,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_wallet).plus("      ").plus(driverBalance), R.drawable.ic_menu_5, ""))
-        menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
+       // menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
@@ -699,22 +699,22 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 //setFragmentDestination(R.id.myWalletFragment, null)
 
             }
-            4 -> {
+           /* 4 -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.bankAccountsFragment, null)
                     isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
-            }
-            5 -> {
+            }*/
+            4 -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     Intercom.client().displayMessenger()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
-            6 -> {
+            5 -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     makeCall(this, callUs!!)
                     remoteConfig.fetch(cacheExpiration!!)
@@ -722,7 +722,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
-            7 -> {
+            6 -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.settingsFragment, null)
                     isOrderRunning()
