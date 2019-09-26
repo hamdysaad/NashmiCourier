@@ -318,6 +318,7 @@
     <string name="max">Maximum characters are 100</string>
     <string name="max_30">Maximum characters are 30</string>
     <string name="max_60">Maximum characters are 60</string>
+    <string name="code_expired">Code expired, please try to resend code</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

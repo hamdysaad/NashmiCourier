@@ -300,6 +300,7 @@
     <string name="max">الحد الأقصى لعدد الأحرف هو 100</string>
     <string name="max_30">الحد الأقصى لعدد الأحرف هو 30</string>
     <string name="max_60">الحد الأقصى لعدد الأحرف هو 60</string>
+    <string name="code_expired">كود التحقق غير صالح,يرجى اعادة ارسال الكود</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

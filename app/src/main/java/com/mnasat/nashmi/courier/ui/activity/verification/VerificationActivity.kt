@@ -253,18 +253,26 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     } else {
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
-                            // The verification code entered was invalid
-//                            Toast.makeText(fragmentActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
-                            Toast.makeText(this@VerificationActivity,""
-                                    + (task.exception as FirebaseAuthInvalidCredentialsException).errorCode+": "
-                                    + (task.exception as FirebaseAuthInvalidCredentialsException).message
-                                    ,Toast.LENGTH_LONG).show()
+
+                            if ((task.exception as FirebaseAuthInvalidCredentialsException)
+                                            .message
+                                            .toString()
+                                            .toLowerCase()
+                                            .trim()
+                                            .contains("the sms code has expired")){
+
+                                Toast.makeText(this@VerificationActivity,getString(R.string.code_expired)
+                                        ,Toast.LENGTH_LONG).show()
+                            }else {
+                                // The verification code entered was invalid
+                                Toast.makeText(this@VerificationActivity, ""
+                                        + (task.exception as FirebaseAuthInvalidCredentialsException).errorCode + ": "
+                                        + (task.exception as FirebaseAuthInvalidCredentialsException).message
+                                        , Toast.LENGTH_LONG).show()
+                            }
                             return@addOnCompleteListener
                         }
 
-                       /* // Sign in failed, display a message and update the UI
-                        Log.w("Unable to login", "signInWithCredential:failure", task.exception)
-                        Toast.makeText(fragmentActivity, getString(R.string.unable_to_login), Toast.LENGTH_LONG).show()*/
                         observeLoginResponse()
                     }
                 }
