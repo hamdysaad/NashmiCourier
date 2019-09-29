@@ -76,6 +76,18 @@ import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
 
+
+
+const val MENU_HOME = 0
+const val MENU_MY_ORDERS = 1
+const val MENU_MY_BALANCE = 2
+const val MENU_MY_WALLET = 3
+const val MENU_BANK_ACCOUNT = 4
+const val MENU_LIVE_SUPPORT = 4
+const val MENU_CALL_US = 5
+const val MENU_SETTINGS = 6
+
+
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         SettingsFragment.OnSettingsFragmentInteract,
         FaqFragment.OnFaqFragmentInteract,
@@ -664,9 +676,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         })
     }
 
+
     override fun menuItemClicked(position: Int) {
         when (position) {
-            0 -> {
+            MENU_HOME -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     if (navController!!.graph.startDestination != navController!!.currentDestination?.id) {
                         setFragmentDestination(R.id.pickupLocationFragment, null)
@@ -675,7 +688,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
-            1 -> {
+            MENU_MY_ORDERS -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.myOrdersFragment, null)
                     isOrderRunning()
@@ -683,7 +696,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
 
-            2 -> {
+            MENU_MY_BALANCE -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.blanceFragment, null)
                     isOrderRunning()
@@ -691,12 +704,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
 
-            3 -> {
+            MENU_MY_WALLET -> {
 
                 val bundle = Bundle()
                 bundle.putDouble(ARG_WALLET_VALUE, walletValue)
                 setFragmentDestination(R.id.walletFragment, bundle)
-                //setFragmentDestination(R.id.myWalletFragment, null)
+
 
             }
            /* 4 -> {
@@ -707,14 +720,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }*/
-            4 -> {
+            MENU_LIVE_SUPPORT -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     Intercom.client().displayMessenger()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
-            5 -> {
+            MENU_CALL_US -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     makeCall(this, callUs!!)
                     remoteConfig.fetch(cacheExpiration!!)
@@ -722,7 +735,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
-            6 -> {
+            MENU_SETTINGS -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.settingsFragment, null)
                     isOrderRunning()

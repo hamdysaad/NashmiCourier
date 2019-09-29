@@ -362,218 +362,30 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
-        mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
-            if (it == null) {
-                return@Observer
-            }
+        observeDriverStateLiveData()
+        observeSocketError()
+        observeOrderStatusLiveData()
+        observeSocketOrderClosedBySystem()
+        //socket update order status
+        observeSocketUpdateOrderStatus()
 
-            if (it.response == null) {
-                Toast.makeText(activity, getString(R.string.order_assigned_to_another_driver), Toast.LENGTH_SHORT).show()
-                FastSave.getInstance().deleteValue(ORDER_ID)
-                mListener?.onOrderProcessFragmentInteract()
-                return@Observer;
-            }
-            if (it.response != null) {
-                orderItems.clear()
-                if (it.response.order != null && it.response.order.items != null) {
-                    orderItems.addAll(it.response.order.items)
-                    initOrderDetailsList(orderItems)
-                }
-                response = it.response
-                userData = it.response
-                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
-
-                if (response.order != null) {
-                    pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
-                    dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
-                }
-                status = it.response.order.orderStatus
-                if (status <= 2) {
-                    finishOrder()
-                    mListener?.onOrderProcessFragmentInteract()
-                    return@Observer
-                }
-
-                orderId = it.response.order.id
-                if (orderId == null) {
-                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                }
-
-                orderPrice = ORDER_PRICE
-                deliveryFee = DELIVERY_FEE
-                orderPrice = it.response.order.price.toString()
-                deliveryFee = it.response.order.deliveryFee.toString()
-
-
-                if (response.order.orderNumber != null) {
-                    orderNumber = response.order.orderNumber
-                    (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
-                }
-
-                var totalPrice = 0.0
-                if (orderPrice != ORDER_PRICE) {
-                    totalPrice = orderPrice.toDouble() + deliveryFee.toDouble()
-                } else {
-                    totalPrice = deliveryFee.toDouble()
-                }
-
-                //there is a discount
-                if (it.response.order.deliveryFeeAfterDiscount != it.response.order.deliveryFee) {
-                    isThereDiscount = true
-                    deliveryFeeAfterDiscount = it.response.order.deliveryFeeAfterDiscount
-                    tv_order_cost_driver_process.text = (totalPrice - it.response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-                } else {
-                    tv_order_cost_driver_process.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-                    isThereDiscount = false
-                }
-
-
-                updateOrderStatusModel.orderId = it.response.order.id
-                FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
-                step = status - 2
-                updateOrderStatusModel.status = status
-                Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-                if (step < 4)
-                    step_view_order_process.go(step, true)
-                else
-                    step_view_order_process.done(true)
-
-                orderStatus.postValue(step)
-                orderStep.postValue(step)
-                observeOrderDetails.postValue(response)
-            }
-        })
-        model.socketErrorType.observe(this, Observer {
-            if (it != null && it == DISALLOWED_OPERATION) {
-                Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
-                finishOrder()
-                mListener?.onOrderProcessFragmentInteract()
-            }
-        })
-
-        orderStatus.observe(this, Observer {
-            if (it != null) {
-                if (it >= 2) {
-                    cancelOrderContainer.visibility = View.GONE
-                }
-                if (it == 4) {
-                    if (NetworkingUtils.isNetworkConnected) {
-                        if (orderId.isNullOrEmpty())
-                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""))
-                        else
-                            mListener?.onOrderProcessFragmentInteractRate(orderId!!)
-
-                        finishOrder()
-                        mListener?.onOrderProcessFragmentInteract()
-
-                    } else
-                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
-                try {
-                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[it - 1].toString()
-                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[it - 1].toString()
-                } catch (e: ArrayIndexOutOfBoundsException) {
-
-                }
-
-            }
-        })
 
 
         if (activity != null) {
             try {
-                sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
-                    if (isAdded && it != null) {
-                        tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-                    }
-                })
-
+                observeIssueInvoiceUpdate()
             } catch (e: KotlinNullPointerException) {
 
             }
 
             try {
-                sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
-                    if (isAdded && it != null) {
-                        currentLatLng = LatLng(it.latitude, it.longitude)
-
-                        map?.clear()
-                        if (step > 2) {
-                            if (isAdded && !isRemoving && currentLatLng != null && dropOffItemLocation != null && map != null) {
-                                mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                                mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
-
-                                Log.d(TAG, "Current location is updated,Lat: "
-                                        + currentLatLng!!.latitude
-                                        + " Lng: "
-                                        + currentLatLng!!.longitude
-                                        + ","
-                                        + " Step: " + step)
-
-                            }
-                        } else {
-                            if (isAdded && !isRemoving && currentLatLng != null && pickupItemLocation != null && map != null) {
-                                mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                                mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, DROP_OFF_LOCATION_MARKER)
-
-                                Log.d(TAG, "Current location is updated,Lat: "
-                                        + currentLatLng!!.latitude
-                                        + " Lng: "
-                                        + currentLatLng!!.longitude
-                                        + ","
-                                        + " Step: " + step)
-
-
-                            }
-                        }
-
-                        /* if (mapMarker!= null && mapMarker!!.tag == CURRENT_LOCATION_MARKER){
-                             mapMarker?.remove()
-                             mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                         }*/
-                    }
-                })
+                observeDriverCurrentLocationUpdate()
             } catch (e: KotlinNullPointerException) {
 
             }
 
         }
 
-
-        model.closeOrderBySystemResponse.observe(this, Observer {
-            doToast(context!!, "order canceled by system")
-            finishOrder()
-            mListener?.onOrderProcessFragmentInteract()
-        })
-
-        //socket update order status
-        model.orderStatusResponse.observe(this, Observer {
-            updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
-
-
-            this.step = updateOrderStatusModel.status - 2
-            orderStatusDriverObj.orderStatus = updateOrderStatusModel.status
-            response.order = orderStatusDriverObj
-            orderStatusResponse.response = response
-
-            FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
-            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[Parser.getOrderStatusFromJson(it) - 3].toString()
-
-            if (updateOrderStatusModel.status == 6) {
-                step_view_order_process.done(true)
-
-                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
-                btnChangeStatus.isEnabled = false
-
-                val mainActivityIntent = Intent(activity, MainActivity::class.java)
-                mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                activity!!.finish()
-                startActivity(mainActivityIntent)
-            } else {
-                moveToNextStep(step)
-            }
-        })
 
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
@@ -588,6 +400,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
         })
     }
+
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -797,6 +611,204 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 }
             }
         }
+    }
+
+
+    private fun observeDriverStateLiveData() {
+        mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
+            if (it == null) {
+                return@Observer
+            }
+
+            if (it.response == null) {
+                Toast.makeText(activity, getString(R.string.order_assigned_to_another_driver), Toast.LENGTH_SHORT).show()
+                FastSave.getInstance().deleteValue(ORDER_ID)
+                mListener?.onOrderProcessFragmentInteract()
+                return@Observer;
+            }
+            if (it.response != null) {
+                orderItems.clear()
+                if (it.response.order != null && it.response.order.items != null) {
+                    orderItems.addAll(it.response.order.items)
+                    initOrderDetailsList(orderItems)
+                }
+                response = it.response
+                userData = it.response
+                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
+
+                if (response.order != null) {
+                    pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
+                    dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+                }
+                status = it.response.order.orderStatus
+                if (status <= 2) {
+                    finishOrder()
+                    mListener?.onOrderProcessFragmentInteract()
+                    return@Observer
+                }
+
+                orderId = it.response.order.id
+                if (orderId == null) {
+                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                }
+
+                orderPrice = ORDER_PRICE
+                deliveryFee = DELIVERY_FEE
+                orderPrice = it.response.order.price.toString()
+                deliveryFee = it.response.order.deliveryFee.toString()
+
+
+                if (response.order.orderNumber != null) {
+                    orderNumber = response.order.orderNumber
+                    (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
+                }
+
+                var totalPrice = 0.0
+                if (orderPrice != ORDER_PRICE) {
+                    totalPrice = orderPrice.toDouble() + deliveryFee.toDouble()
+                } else {
+                    totalPrice = deliveryFee.toDouble()
+                }
+
+                //there is a discount
+                if (it.response.order.deliveryFeeAfterDiscount != it.response.order.deliveryFee) {
+                    isThereDiscount = true
+                    deliveryFeeAfterDiscount = it.response.order.deliveryFeeAfterDiscount
+                    tv_order_cost_driver_process.text = (totalPrice - it.response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                } else {
+                    tv_order_cost_driver_process.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                    isThereDiscount = false
+                }
+
+
+                updateOrderStatusModel.orderId = it.response.order.id
+                FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
+                step = status - 2
+                updateOrderStatusModel.status = status
+                Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
+                if (step < 4)
+                    step_view_order_process.go(step, true)
+                else
+                    step_view_order_process.done(true)
+
+                orderStatus.postValue(step)
+                orderStep.postValue(step)
+                observeOrderDetails.postValue(response)
+            }
+        })    }
+    private fun observeOrderStatusLiveData() {
+        orderStatus.observe(this, Observer {
+            if (it != null) {
+                if (it >= 2) {
+                    cancelOrderContainer.visibility = View.GONE
+                }
+                if (it == 4) {
+                    if (NetworkingUtils.isNetworkConnected) {
+                        if (orderId.isNullOrEmpty())
+                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""))
+                        else
+                            mListener?.onOrderProcessFragmentInteractRate(orderId!!)
+
+                        finishOrder()
+                        mListener?.onOrderProcessFragmentInteract()
+
+                    } else
+                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                }
+                try {
+                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[it - 1].toString()
+                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[it - 1].toString()
+                } catch (e: ArrayIndexOutOfBoundsException) {
+
+                }
+
+            }
+        })
+    }
+    private fun observeSocketUpdateOrderStatus() {
+        model.orderStatusResponse.observe(this, Observer {
+            updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
+            this.step = updateOrderStatusModel.status - 2
+            orderStatusDriverObj.orderStatus = updateOrderStatusModel.status
+            response.order = orderStatusDriverObj
+            orderStatusResponse.response = response
+
+            FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
+            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[Parser.getOrderStatusFromJson(it) - 3].toString()
+
+            if (updateOrderStatusModel.status == 6) {
+                step_view_order_process.done(true)
+
+                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
+                btnChangeStatus.isEnabled = false
+
+                val mainActivityIntent = Intent(activity, MainActivity::class.java)
+                mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                activity!!.finish()
+                startActivity(mainActivityIntent)
+            } else {
+                moveToNextStep(step)
+            }
+        })
+    }
+    private fun observeSocketOrderClosedBySystem() {
+        model.closeOrderBySystemResponse.observe(this, Observer {
+            doToast(context!!, "order canceled by system")
+            finishOrder()
+            mListener?.onOrderProcessFragmentInteract()
+        })
+    }
+    private fun observeSocketError() {
+        model.socketErrorType.observe(this, Observer {
+            if (it != null && it == DISALLOWED_OPERATION) {
+                Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
+                finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
+            }
+        })
+    }
+    private fun observeDriverCurrentLocationUpdate() {
+        sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
+            if (isAdded && it != null) {
+                currentLatLng = LatLng(it.latitude, it.longitude)
+
+                map?.clear()
+                if (step > 2) {
+                    if (isAdded && !isRemoving && currentLatLng != null && dropOffItemLocation != null && map != null) {
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+
+                        Log.d(TAG, "Current location is updated,Lat: "
+                                + currentLatLng!!.latitude
+                                + " Lng: "
+                                + currentLatLng!!.longitude
+                                + ","
+                                + " Step: " + step)
+
+                    }
+                } else {
+                    if (isAdded && !isRemoving && currentLatLng != null && pickupItemLocation != null && map != null) {
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, DROP_OFF_LOCATION_MARKER)
+
+                        Log.d(TAG, "Current location is updated,Lat: "
+                                + currentLatLng!!.latitude
+                                + " Lng: "
+                                + currentLatLng!!.longitude
+                                + ","
+                                + " Step: " + step)
+                    }
+                }
+            }
+        })
+    }
+    private fun observeIssueInvoiceUpdate() {
+        sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
+            if (isAdded && it != null) {
+                tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+            }
+        })
     }
 
 

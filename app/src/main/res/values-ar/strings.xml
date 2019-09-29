@@ -253,6 +253,7 @@
     <string name="order_delivered">تم التوصيل</string>
     <string name="order_cancelled">تم الإلغاء</string>
     <string name="order_cancelled_by_system">لا يوجد نشمى</string>
+    <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
     <string name="notes">ملاحظات</string>
     <string name="delivery_fee">رسوم التوصيل</string>
     <string name="cant_issue_invoice">لا يمكن إصدار الفاتورة قبل استلام الطلب</string>

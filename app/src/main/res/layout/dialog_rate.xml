@@ -8,13 +8,12 @@
     android:background="@color/transparent">
 
 
-    <ImageView
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="50dp"
-        android:background="@color/timberwolf"
+        android:background="@drawable/top_cornered_white"
         android:contentDescription="@null"
-        android:src="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="@id/cardview_driver_image_rate" />
 

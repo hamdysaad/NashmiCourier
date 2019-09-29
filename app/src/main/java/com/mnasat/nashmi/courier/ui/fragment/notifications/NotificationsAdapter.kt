@@ -59,9 +59,19 @@ class NotificationsAdapter(
                     itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.red_oval)
 
                 }
+                NotificationType.ORDER_CANCELED_BY_SYSTEM -> {
+                    itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_notify_cancel)
+                    itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.red_oval)
+
+                }
                 NotificationType.INVOICE_ISSUED -> {
                     itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_notify_cancel_payment)
                     itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.yello_orange_oval)
+                }
+
+                NotificationType.PAYMENT -> {
+                    itemView.iv_notification_item_icon.setImageResource(R.drawable.icon_material_payment)
+                    itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.white_oval)
                 }
 
                 NotificationType.ORDER_ARRIVED_TO_DROP -> {

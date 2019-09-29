@@ -27,6 +27,7 @@ const val ORDER_DELIVERING = "5"
 const val ORDER_DELIVERED = "6"
 const val ORDER_CANCELLED = "7"
 const val ORDER_CANCELLED_BY_SYSTEM = "8"
+const val ORDER_CANCELLED_BY_SUPPORT = "9"
 
 class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext: Context, var mListener: OnItemClickListener) : RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
 
@@ -44,7 +45,8 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
         holder.tvPickUp.text = myOrderList[position].pickupDetails
         holder.tvDistination.text = myOrderList[position].dropOffDetails
         holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus, mContext)
-        if (myOrderList[position].orderStatus == ORDER_CANCELLED || myOrderList[position].orderStatus == ORDER_CANCELLED_BY_SYSTEM)
+        val ORDER_STATUS = myOrderList[position].orderStatus
+        if (ORDER_STATUS == ORDER_CANCELLED || ORDER_STATUS == ORDER_CANCELLED_BY_SYSTEM || ORDER_STATUS == ORDER_CANCELLED_BY_SUPPORT)
             holder.ivStatusIcon.setImageDrawable(ContextCompat.getDrawable(mContext, R.drawable.ic_cancel))
         else
             holder.ivStatusIcon.setImageDrawable(ContextCompat.getDrawable(mContext, R.drawable.ic_recived))
@@ -98,6 +100,8 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
                 return mContext.getString(R.string.order_cancelled)
             ORDER_CANCELLED_BY_SYSTEM ->
                 return mContext.getString(R.string.order_cancelled_by_system)
+            ORDER_CANCELLED_BY_SUPPORT ->
+                return mContext.getString(R.string.order_cancelled_by_support)
             else ->
                 return ""
         }
