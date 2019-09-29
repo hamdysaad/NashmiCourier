@@ -41,6 +41,7 @@ fun openGoogleMap(context: Context, latitude: Double, longitude: Double) {
     context.startActivity(intent)
 }
 
+
 fun setMapStyle(googleMap: GoogleMap, activity: Activity, TAG: String) {
     try {
         // Customise the styling of the base map using a JSON object defined
@@ -55,51 +56,40 @@ fun setMapStyle(googleMap: GoogleMap, activity: Activity, TAG: String) {
     }
 }
 
-/**
- * Method to animate marker to destination location
- * @param destination destination location (must contain bearing attribute, to ensure
- *                    marker rotation will work correctly)
- * @param marker marker to be animated
- */
-fun animateMarker(destination: Location, marker: Marker?) {
-    if (marker != null) {
-        val startPosition = marker.position
-        val endPosition = LatLng(destination.latitude, destination.longitude)
 
-        val startRotation = marker.rotation
+fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng, activity: Activity, map: GoogleMap) {
+    GoogleDirection.withServerKey(activity.getString(R.string.google_maps_server_key_for_directions))
+            .from(pickupLocation)
+            .to(dropOffLocation)
+            .execute(object : DirectionCallback {
 
-        val latLngInterpolator = LatLngInterpolator.LinearFixed()
-        val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
-        valueAnimator.duration = 1000 // duration 1 second
-        valueAnimator.interpolator = LinearInterpolator()
-        valueAnimator.addUpdateListener { animation ->
-            try {
-                val v = animation.animatedFraction
-                val newPosition = latLngInterpolator.interpolate(v, startPosition, endPosition)
-                marker.position = newPosition
-                marker.rotation = computeRotation(v, startRotation, destination.bearing)
-            } catch (ex: Exception) {
-                // I don't care atm..
-            }
-        }
+                override fun onDirectionSuccess(direction: Direction, rawBody: String) {
+                    if (direction.isOK) {
+                        // Do something
 
-        valueAnimator.start()
-    }
+//                            addIconToMap(dropOffLocation, R.drawable.ic_home_pin)
+                        Log.d("PickupLocation fragment", "Direction success")
+                        val leg: Leg = direction.routeList[0].legList[0]
+                        val directionPositionList: java.util.ArrayList<LatLng> = leg.directionPoint
+                        val polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
+                        map.addPolyline(polylineOptions)
+                       // isDirectionDrawn = true
+
+                    } else {
+                        // Do something
+                        Log.d("PickupLocation fragment", "" + direction.errorMessage)
+                    }
+                }
+
+                override fun onDirectionFailure(t: Throwable) {
+                    // Do something
+                    Log.d("PickupLocation fragment", "" + t.localizedMessage)
+                }
+            })
 }
 
-private fun computeRotation(fraction: Float, start: Float, end: Float): Float {
-    val normalizeEnd = end - start // rotate start to 0
-    val normalizedEndAbs = (normalizeEnd + 360) % 360
-    val direction = (if (normalizedEndAbs > 180) -1 else 1).toFloat() // -1 = anticlockwise, 1 = clockwise
-    val rotation: Float
-    if (direction > 0) {
-        rotation = normalizedEndAbs
-    } else {
-        rotation = normalizedEndAbs - 360
-    }
-    val result = fraction * rotation + start
-    return (result + 360) % 360
-}
+
+
 
 
 @SuppressLint("LogNotTimber")

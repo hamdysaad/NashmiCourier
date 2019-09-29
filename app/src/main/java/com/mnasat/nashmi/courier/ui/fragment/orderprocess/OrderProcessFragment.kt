@@ -169,7 +169,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 if (!isDirectionDrawn && step > 2) {
                     if (isAdded && !isRemoving) {
                         map?.clear()
-//                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
                         mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
                         mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
                     }
@@ -234,40 +233,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     }
 
     override fun onPositionChanged() {
-        newLocationLat = easyWayLocation.latitude
-        newLocationLong = easyWayLocation.longitude
-
-//        mapMarker?.remove()
-
-
-        /* val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
-         valueAnimator.duration = 3000
-         valueAnimator.interpolator = LinearInterpolator()
-         valueAnimator.addUpdateListener {
-
-             mapMarker = map.addMarker(MarkerOptions()
-                     .position(LatLng(newLocationLat!!, newLocationLong!!))
-                     .anchor(0.5f, 0.5f)
-                     .rotation(getBearing(
-                             LatLng(oldLocationLat!!, oldLocationLong!!),
-                             LatLng(newLocationLat!!, newLocationLong!!))
-                     )
-             )
-             map.animateCamera(CameraUpdateFactory
-                     .newCameraPosition(CameraPosition.Builder().target(LatLng(newLocationLat!!, newLocationLong!!)
-                     ).zoom(15.5f).build()))
-         }*/
-
-//        mapMarker = map.addMarker(MarkerOptions().position(LatLng(newLocationLat!!, newLocationLong!!)).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_map_pin_1)))
-
-//        drawPolyline(oldLocationLat!!, oldLocationLong!!, newLocationLat!!, newLocationLong!!)
-
-
-//        placeCustomMarkerOnMap(LatLng(newLocationLat!!, newLocationLong!!), 1, map, activity!!, R.drawable.ic_my_location)
-
         oldLocationLat = easyWayLocation.latitude
         oldLocationLong = easyWayLocation.longitude
-
     }
 
     private val TAG = OrderProcessFragment::class.java.simpleName
@@ -295,7 +262,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var clientPhoneNumber: String? = null
     var updateOrderStatusModel = UpdateOrderStatusModel()
     var tvOrderPrice: TextView? = null
-    var isMessagesObserved = false
 
     var pickupItemLocation: LatLng? = null
     var dropOffItemLocation: LatLng? = null
@@ -402,7 +368,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     }
 
 
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -450,31 +415,20 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
 
             btnOrderDetails -> {
                 if (isAdded)
-                   /* if (NetworkingUtils.isNetworkConnected) {
-                        val orderDetailsDialog = OrderDetailsDialog()
-                        orderDetailsDialog.showDialog(activity!!, orderItems, object : OrderDetailsDialog.OrderDetailsListener {
-                            override fun onOrderDetailsInteraction(reasonId: Int) {
-
-                            }
-                        })
-                    } else {
-                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                    }*/
-
-                    if (isExpanded){
+                    if (isExpanded) {
                         rvDetails.visibility = View.GONE
                         isExpanded = false
-                    }else{
+                    } else {
                         rvDetails.visibility = View.VISIBLE
                         isExpanded = true
                     }
             }
 
-            tvLocationName ->{
-                if (isExpanded){
+            tvLocationName -> {
+                if (isExpanded) {
                     rvDetails.visibility = View.GONE
                     isExpanded = false
-                }else{
+                } else {
                     rvDetails.visibility = View.VISIBLE
                     isExpanded = true
                 }
@@ -696,7 +650,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 orderStep.postValue(step)
                 observeOrderDetails.postValue(response)
             }
-        })    }
+        })
+    }
+
     private fun observeOrderStatusLiveData() {
         orderStatus.observe(this, Observer {
             if (it != null) {
@@ -726,6 +682,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
         })
     }
+
     private fun observeSocketUpdateOrderStatus() {
         model.orderStatusResponse.observe(this, Observer {
             updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
@@ -752,6 +709,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
         })
     }
+
     private fun observeSocketOrderClosedBySystem() {
         model.closeOrderBySystemResponse.observe(this, Observer {
             doToast(context!!, "order canceled by system")
@@ -759,6 +717,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             mListener?.onOrderProcessFragmentInteract()
         })
     }
+
     private fun observeSocketError() {
         model.socketErrorType.observe(this, Observer {
             if (it != null && it == DISALLOWED_OPERATION) {
@@ -768,12 +727,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
         })
     }
+
     private fun observeDriverCurrentLocationUpdate() {
         sharedViewModel.updatedLocationLiveData.observe(activity!!, Observer {
             if (isAdded && it != null) {
                 currentLatLng = LatLng(it.latitude, it.longitude)
-
                 map?.clear()
+
                 if (step > 2) {
                     if (isAdded && !isRemoving && currentLatLng != null && dropOffItemLocation != null && map != null) {
                         mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
@@ -803,6 +763,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             }
         })
     }
+
     private fun observeIssueInvoiceUpdate() {
         sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
             if (isAdded && it != null) {
@@ -812,7 +773,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     }
 
 
-    private fun initOrderDetailsList(orderItems: ArrayList<Item>){
+    private fun initOrderDetailsList(orderItems: ArrayList<Item>) {
         rvDetails?.layoutManager = LinearLayoutManager(context)
         orderDetailsAdapter = OrderDetailsAdapter(orderItems, activity!!, this)
         rvDetails?.adapter = orderDetailsAdapter
@@ -882,7 +843,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             if (it != null) {
                 try {
                     when {
-                        step >= 3 -> /*Handler().postDelayed({*/
+                        step >= 3 ->
                             if (NetworkingUtils.isNetworkConnected && isAdded) {
                                 try {
                                     map?.clear()
@@ -893,16 +854,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                     e.printStackTrace()
                                 }
                             }
-                        /*}, DRAW_DIRECTION_DELAY_TIME)*/
+
                         else -> {
-                            /*  Handler().postDelayed({*/
+
                             if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null)
                                 map?.clear()
                             addMapMarker()
                             //  getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
                             mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
 
-                            /* }, DRAW_DIRECTION_DELAY_TIME)*/
+
                         }
                     }
                 } catch (e: NullPointerException) {
@@ -980,10 +941,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
 
-        /* if (NetworkingUtils.isNetworkConnected){
-             mainActivityViewModel.getDriverStates()
-         }
- */
         if (orderNumber != null) {
             (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
         } else {
@@ -1045,85 +1002,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             LOCATION_SETTING_REQUEST_CODE ->
                 easyWayLocation.onActivityResult(resultCode);
         }
-    }
-
-
-    fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng, activity: Activity, map: GoogleMap) {
-        GoogleDirection.withServerKey(activity.getString(R.string.google_maps_server_key_for_directions))
-                .from(pickupLocation)
-                .to(dropOffLocation)
-                .execute(object : DirectionCallback {
-
-                    override fun onDirectionSuccess(direction: Direction, rawBody: String) {
-                        if (direction.isOK) {
-                            // Do something
-
-//                            addIconToMap(dropOffLocation, R.drawable.ic_home_pin)
-                            Log.d("PickupLocation fragment", "Direction success")
-                            val leg: Leg = direction.routeList[0].legList[0]
-                            val directionPositionList: java.util.ArrayList<LatLng> = leg.directionPoint
-                            val polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
-                            map.addPolyline(polylineOptions)
-                            isDirectionDrawn = true
-
-                        } else {
-                            // Do something
-                            Log.d("PickupLocation fragment", "" + direction.errorMessage)
-                        }
-                    }
-
-                    override fun onDirectionFailure(t: Throwable) {
-                        // Do something
-                        Log.d("PickupLocation fragment", "" + t.localizedMessage)
-                    }
-                })
-    }
-
-
-    /**
-     * Method to animate marker to destination location
-     * @param destination destination location (must contain bearing attribute, to ensure
-     *                    marker rotation will work correctly)
-     * @param marker marker to be animated
-     */
-    fun animateMarker(destination: Location, marker: Marker?) {
-        if (marker != null) {
-            val startPosition = marker.position
-            val endPosition = LatLng(destination.latitude, destination.longitude)
-
-            val startRotation = marker.rotation
-
-            val latLngInterpolator = LatLngInterpolator.LinearFixed()
-            val valueAnimator = ValueAnimator.ofFloat(0f, 1f)
-            valueAnimator.duration = DRAW_DIRECTION_DELAY_TIME // duration 1 second
-            valueAnimator.interpolator = LinearInterpolator()
-            valueAnimator.addUpdateListener { animation ->
-                try {
-                    val v = animation.animatedFraction
-                    val newPosition = latLngInterpolator.interpolate(v, startPosition, endPosition)
-                    marker.position = newPosition
-                    marker.rotation = computeRotation(v, startRotation, destination.getBearing())
-                } catch (ex: Exception) {
-                    // I don't care atm..
-                }
-            }
-
-            valueAnimator.start()
-        }
-    }
-
-    private fun computeRotation(fraction: Float, start: Float, end: Float): Float {
-        val normalizeEnd = end - start // rotate start to 0
-        val normalizedEndAbs = (normalizeEnd + 360) % 360
-        val direction = (if (normalizedEndAbs > 180) -1 else 1).toFloat() // -1 = anticlockwise, 1 = clockwise
-        val rotation: Float
-        if (direction > 0) {
-            rotation = normalizedEndAbs
-        } else {
-            rotation = normalizedEndAbs - 360
-        }
-        val result = fraction * rotation + start
-        return (result + 360) % 360
     }
 
 }

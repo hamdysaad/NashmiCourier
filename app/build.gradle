@@ -308,6 +308,9 @@ dependencies {
     //swipe to delete recyclerview
     implementation 'com.github.alex-townsend:SwipeOpenItemTouchHelper:1.4.0'
 
+
+//    implementation 'com.github.tintinscorpion:CarMarker-Animation:1.1'
+
 }
 repositories {
     mavenCentral()
