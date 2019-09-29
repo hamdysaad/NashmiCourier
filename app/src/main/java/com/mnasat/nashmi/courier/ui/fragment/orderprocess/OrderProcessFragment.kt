@@ -2,19 +2,14 @@ package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 
 import android.Manifest
-import android.animation.ValueAnimator
 import android.annotation.SuppressLint
-import android.app.Activity
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.location.Location
-import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -23,25 +18,15 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.maps.GeoApiContext
 import com.mnasat.nashmi.courier.R
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import android.view.animation.LinearInterpolator
-import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
-import androidx.core.content.ContextCompat.startActivity
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.akexorcist.googledirection.DirectionCallback
-import com.akexorcist.googledirection.GoogleDirection
-import com.akexorcist.googledirection.model.Direction
-import com.akexorcist.googledirection.model.Leg
-import com.akexorcist.googledirection.util.DirectionConverter
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
@@ -56,11 +41,8 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.rate.RateInfo
-import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -69,7 +51,6 @@ import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.dialogs.order_details.OrderDetailsDialog
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
@@ -88,6 +69,14 @@ const val DROP_OFF_LOCATION_MARKER = 3
 class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallback,
         Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
         , CoroutineScope, View.OnClickListener, GoogleMap.OnInfoWindowClickListener, OrderDetailsAdapter.OnItemClickListener {
+
+
+    interface OnOrderProcessFragmentInteract {
+        fun onOrderProcessFragmentInteract()
+        fun onOrderProcessFragmentInteract(userData: Response)
+        fun onOrderProcessFragmentInteractRate(orderId: String)
+    }
+
     override fun onOrderDetailsItemClick(pos: Int) {
 
     }
@@ -95,32 +84,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     override fun onInfoWindowClick(marker: Marker?) {
         when (marker?.tag) {
             PICKUP_LOCATION_MARKER -> {
-
                 loadNavigationView(
-                        "" + currentLatLng?.latitude,
-                        "" + currentLatLng?.longitude,
-                        "" + pickupItemLocation?.latitude,
-                        "" + pickupItemLocation?.longitude
-                        , activity!!)
+                        "" + currentLatLng?.latitude, "" + currentLatLng?.longitude,
+                        "" + pickupItemLocation?.latitude, "" + pickupItemLocation?.longitude, activity!!)
             }
 
             DROP_OFF_LOCATION_MARKER -> {
-
-                loadNavigationView(
-                        "" + oldLocationLat,
-                        "" + oldLocationLong,
-                        "" + dropOffItemLocation!!.latitude,
-                        "" + dropOffItemLocation!!.longitude
-                        , activity!!)
+                loadNavigationView("" + oldLocationLat, "" + oldLocationLong,
+                        "" + dropOffItemLocation!!.latitude, "" + dropOffItemLocation!!.longitude, activity!!)
             }
         }
-    }
-
-
-    interface OnOrderProcessFragmentInteract {
-        fun onOrderProcessFragmentInteract()
-        fun onOrderProcessFragmentInteract(userData: Response)
-        fun onOrderProcessFragmentInteractRate(orderId: String)
     }
 
 
@@ -257,12 +230,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     var isDirectionDrawn = false
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
-    var newLocationLat: Double? = null
-    var newLocationLong: Double? = null
     var clientPhoneNumber: String? = null
     var updateOrderStatusModel = UpdateOrderStatusModel()
     var tvOrderPrice: TextView? = null
-
     var pickupItemLocation: LatLng? = null
     var dropOffItemLocation: LatLng? = null
     private var mapMarker: Marker? = null
@@ -332,26 +302,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         observeSocketError()
         observeOrderStatusLiveData()
         observeSocketOrderClosedBySystem()
-        //socket update order status
         observeSocketUpdateOrderStatus()
-
-
 
         if (activity != null) {
             try {
                 observeIssueInvoiceUpdate()
-            } catch (e: KotlinNullPointerException) {
-
-            }
-
-            try {
                 observeDriverCurrentLocationUpdate()
             } catch (e: KotlinNullPointerException) {
 
             }
-
         }
-
 
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
@@ -734,8 +694,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 currentLatLng = LatLng(it.latitude, it.longitude)
                 map?.clear()
 
-                if (step > 2) {
-                    if (isAdded && !isRemoving && currentLatLng != null && dropOffItemLocation != null && map != null) {
+                when {
+                    step > 2 -> if (isAdded && !isRemoving && currentLatLng != null && dropOffItemLocation != null && map != null) {
                         mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
                         mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
 
@@ -747,8 +707,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                                 + " Step: " + step)
 
                     }
-                } else {
-                    if (isAdded && !isRemoving && currentLatLng != null && pickupItemLocation != null && map != null) {
+                    else -> if (isAdded && !isRemoving && currentLatLng != null && pickupItemLocation != null && map != null) {
                         mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
                         mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, DROP_OFF_LOCATION_MARKER)
 
@@ -856,23 +815,18 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                             }
 
                         else -> {
-
                             if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null)
                                 map?.clear()
                             addMapMarker()
                             //  getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
                             mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
-
-
                         }
                     }
                 } catch (e: NullPointerException) {
                     e.printStackTrace()
                 }
-
             }
         })
-
     }
 
 

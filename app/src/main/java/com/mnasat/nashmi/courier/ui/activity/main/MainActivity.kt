@@ -26,6 +26,9 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
+import com.facebook.network.connectionclass.ConnectionClassManager
+import com.facebook.network.connectionclass.ConnectionQuality
+import com.facebook.network.connectionclass.DeviceBandwidthSampler
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
@@ -76,8 +79,6 @@ import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
 
-
-
 const val MENU_HOME = 0
 const val MENU_MY_ORDERS = 1
 const val MENU_MY_BALANCE = 2
@@ -103,6 +104,29 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         CoroutineScope, View.OnClickListener {
 
+
+    private inner class ConnectionChangedListener : ConnectionClassManager.ConnectionClassStateChangeListener {
+
+        override fun onBandwidthStateChange(bandwidthState: ConnectionQuality) {
+            mConnectionClass = bandwidthState
+
+            when (mConnectionClass) {
+                ConnectionQuality.POOR -> {
+                    runOnUiThread {
+                        startActivity(Intent(this@MainActivity, NoInternetConnection::class.java))
+                    }
+
+                }
+
+
+                ConnectionQuality.MODERATE -> TODO()
+                ConnectionQuality.GOOD -> TODO()
+                ConnectionQuality.EXCELLENT -> TODO()
+                ConnectionQuality.UNKNOWN -> TODO()
+            }
+
+        }
+    }
 
 
     private var walletValue: Double = 0.0
@@ -356,7 +380,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private var isOrderFinishedLiveData = MutableLiveData<Boolean>()
     private lateinit var sharedViewModel: SharedViewModel
-
+    private var mConnectionClass = ConnectionQuality.UNKNOWN
+    private var mConnectionClassManager: ConnectionClassManager? = null
+    private var mDeviceBandwidthSampler: DeviceBandwidthSampler? = null
+    private var connectionChangedListener: ConnectionChangedListener? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -364,6 +391,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
+
+
+        initFacebookConnectivityStrength()
+
 
         job = Job()
 
@@ -408,8 +439,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
+    private fun initFacebookConnectivityStrength() {
+        mConnectionClassManager = ConnectionClassManager.getInstance()
+        mDeviceBandwidthSampler = DeviceBandwidthSampler.getInstance()
+        connectionChangedListener = ConnectionChangedListener()
+    }
 
-    fun setNotificationIcon(drawable: Int){
+
+    fun setNotificationIcon(drawable: Int) {
         ibNotification.setImageResource(drawable)
     }
 
@@ -450,6 +487,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onResume() {
         super.onResume()
+        mConnectionClassManager?.register(connectionChangedListener)
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
@@ -467,7 +505,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             counter = 0
             val locationLat = intent.getStringExtra(UPDATED_LOCATION_LAT)
             val locationLng = intent.getStringExtra(UPDATED_LOCATION_LNG)
-            sharedViewModel.locationUpdated(locationLat,locationLng)
+            sharedViewModel.locationUpdated(locationLat, locationLng)
             Log.d(TAG, "location updated")
         }
     }
@@ -537,9 +575,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
             ibNotification ->
-                if (isBankAccountFragment){
-                    startActivity(Intent(this,CreateBankAccount::class.java))
-                }else{
+                if (isBankAccountFragment) {
+                    startActivity(Intent(this, CreateBankAccount::class.java))
+                } else {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions)
                 }
 
@@ -573,6 +611,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onPause() {
         super.onPause()
         try {
+            mConnectionClassManager?.remove(connectionChangedListener)
             unregisterReceiver(mSocketOrderReceived)
             unregisterReceiver(mSocketLocationUpdated)
         } catch (e: RuntimeException) {
@@ -651,7 +690,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_wallet).plus("      ").plus(driverBalance), R.drawable.ic_menu_5, ""))
-       // menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
+        // menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
@@ -712,14 +751,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
             }
-           /* 4 -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.bankAccountsFragment, null)
-                    isOrderRunning()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
+            /* 4 -> {
+                 if (NetworkingUtils.isNetworkConnected) {
+                     setFragmentDestination(R.id.bankAccountsFragment, null)
+                     isOrderRunning()
+                 } else
+                     startActivity(Intent(this, NoInternetConnection::class.java))
 
-            }*/
+             }*/
             MENU_LIVE_SUPPORT -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     Intercom.client().displayMessenger()

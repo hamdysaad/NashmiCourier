@@ -67,7 +67,7 @@ class OrderProcessFragmentRefactor : androidx.fragment.app.Fragment(), OnMapRead
         val targetLocation = Location("")
         targetLocation.latitude = newLocationLat!!
         targetLocation.longitude = newLocationLong!!
-        animateMarker(targetLocation,mapMarker)
+//        animateMarker(targetLocation,mapMarker)
 
         //commented recently
 //        mapMarker?.remove()
