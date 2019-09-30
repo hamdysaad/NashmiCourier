@@ -241,8 +241,8 @@ dependencies {
     //Easyway location
     implementation 'com.github.prabhat1707:EasyWayLocation:1.0'
 
-    //fresh chat
-    implementation 'com.github.freshdesk:freshchat-android:1.5.3'
+    /*//fresh chat
+    implementation 'com.github.freshdesk:freshchat-android:1.5.3'*/
 
     //dagger
     implementation 'com.google.dagger:dagger-android:2.20'

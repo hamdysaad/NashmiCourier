@@ -12,7 +12,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
-import com.freshchat.consumer.sdk.Freshchat
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
@@ -59,14 +58,14 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
         super.onViewCreated(view, savedInstanceState)
         root.layoutDirection = setAppViewDirection()
         //Update user information
-        val user = Freshchat.getInstance(context!!.applicationContext).user
+//        val user = Freshchat.getInstance(context!!.applicationContext).user
         parseRemoteConfigStaticUrls()
         activity?.runOnUiThread {
-            user
+           /* user
                     .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
                     .setEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
                     .setPhone(FastSave.getInstance().getString(USER_COUNTRY_CODE, "")
-                            , FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
+                            , FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))*/
 
 
             if (Locale.getDefault().language == "en") {

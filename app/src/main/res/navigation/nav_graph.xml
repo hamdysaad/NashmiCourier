@@ -5,13 +5,9 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/pickupLocationFragment">
 
-    <fragment
-        android:id="@+id/homeFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment"
-        android:label="fragment_home"
-        tools:layout="@layout/fragment_home">
 
-    </fragment>
+
+
     <fragment
         android:id="@+id/faqFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment"
@@ -21,9 +17,6 @@
 
     </fragment>
 
-
-
-
     <fragment
         android:id="@+id/orderProcessFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment"
@@ -32,22 +25,15 @@
         <action
             android:id="@+id/action_orderProcessFragment_to_chatFragment"
             app:destination="@id/chatFragment" />
-        <action
-            android:id="@+id/action_orderProcessFragment_to_homeFragment"
-            app:destination="@id/homeFragment"
-            app:popUpTo="@id/homeFragment"
-            app:popUpToInclusive="true"/>
+
     </fragment>
     <fragment
         android:id="@+id/pickupLocationFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment"
         android:label="@string/app_name"
-
         >
 
     </fragment>
-
-
 
     <fragment
         android:id="@+id/personalProfileFragment"
