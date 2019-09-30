@@ -815,11 +815,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                             }
 
                         else -> {
-                            if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null)
+                            if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null) {
                                 map?.clear()
-                            addMapMarker()
-                            //  getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
-                            mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                                addMapMarker()
+                                //  getDirections(currentLocation, pickupItemLocation!!, activity!!, map)
+                                mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                            }
                         }
                     }
                 } catch (e: NullPointerException) {
@@ -945,11 +946,26 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
     @SuppressLint("MissingPermission")
     private fun detectLocation() {
         if (activity != null) {
-            currentLatLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-            mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-            map!!.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng!!, 15f))
+            if (step >= 3) {
+                if (isAdded) {
+                    try {
+                        map?.clear()
+                        addMapMarker()
+                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                    } catch (e: KotlinNullPointerException) {
+                        e.printStackTrace()
+                    }
+                }
+            } else {
+                if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null) {
+                    map?.clear()
+                    addMapMarker()
+                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, activity!!, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                }
+            }
         }
     }
+
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
