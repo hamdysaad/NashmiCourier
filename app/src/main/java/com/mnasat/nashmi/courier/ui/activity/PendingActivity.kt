@@ -4,26 +4,38 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.utilis.*
+import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.activity_pending.*
 
 class PendingActivity : AppCompatActivity(), View.OnClickListener {
 
     var isSuspended: String = ""
     private lateinit var model: SettingViewModel
+    lateinit var mainActivityViewModel: MainActivityViewModel
+    private lateinit var viewModel: SplashActivityViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pending)
         model = ViewModelProviders.of(this).get(SettingViewModel::class.java)
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+        viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
 
         val intent = intent
         if (intent?.getStringExtra(IS_SUSPENDED) != null) {
@@ -36,11 +48,24 @@ class PendingActivity : AppCompatActivity(), View.OnClickListener {
         }
 
 
+        when {
+            NetworkingUtils.isNetworkConnected ->{
+                mainActivityViewModel.getUser()
+                observeDriverActivationStatus()
+            }
+
+            else ->
+                startActivity(Intent(this, NoInternetConnection::class.java))
+        }
+
+        observeProfileInfo()
+
         model.isLoggedOut.observe(this, androidx.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
         })
 
         btnLogout.setOnClickListener(this)
+        btnIntercom.setOnClickListener(this)
     }
 
     override fun onClick(v: View?) {
@@ -53,10 +78,62 @@ class PendingActivity : AppCompatActivity(), View.OnClickListener {
                     }
                 })
             }
+
+            btnIntercom -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    Intercom.client().displayMessenger()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+            }
         }
     }
 
 
+    private fun observeDriverActivationStatus() {
+        viewModel.getDriverActivationState().observe(this, Observer { driverStatusResponse ->
+            if (driverStatusResponse != null) {
+                val isActivated = driverStatusResponse.response.isActivated
+                val isSuspended = driverStatusResponse.response.isSuspended
+                val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+
+                if (userAccessToken.isNotEmpty()) {
+                    if (isActivated && !isSuspended){
+                        val intent = Intent(this, MainActivity::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                    }else if(isSuspended){
+                        tvWaiting.text = getString(R.string.account_is_suspended)
+                    }
+                }else{
+                    startActivity(Intent(this,SplashActivity::class.java))
+                    finish()
+                }
+            }
+        })
+    }
+
+    private fun observeProfileInfo() {
+        mainActivityViewModel.profileInfo.observe(this, Observer {
+            if (it != null) {
+                FastSave.getInstance().saveString(USER_NAME, it.fullName)
+                FastSave.getInstance().saveString(USER_EMAIL, it.email)
+                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
+                initIntercomUserData()
+            }
+        })
+    }
+
+    private fun initIntercomUserData() {
+        val userAttributes = UserAttributes.Builder()
+                .withName(FastSave.getInstance().getString(USER_NAME, ""))
+                .withEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
+                .withPhone(FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
+                .withCustomAttribute(INTERCOM_ORDER_ID, FastSave.getInstance().getString(ORDER_ID, ""))
+                .withCustomAttribute(INTERCOM_USER_TYPE, USER_TYPE)
+                .build()
+        Intercom.client().updateUser(userAttributes)
+        Intercom.client().handlePushMessage()
+    }
 
     private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {

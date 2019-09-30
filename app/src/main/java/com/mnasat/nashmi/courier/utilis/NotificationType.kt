@@ -9,6 +9,8 @@ object NotificationType {
     const val ORDER_CANCELED = "4"
     const val ORDER_ARRIVED_TO_DROP = "5"
     const val order_status_updated = "6"
+    const val USER_SUSPENDED = "8"
+    const val USER_ACTIVATED = "9"
     const val ORDER_CANCELED_BY_SYSTEM= "11"
     const val PAYMENT= "10"
     const val INTERCOM_NOTIFICATION = "intercomNotification"

@@ -28,6 +28,8 @@ import com.mnasat.nashmi.courier.BuildConfig
 import android.os.PowerManager
 import android.media.Ringtone
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.refreshMainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import io.intercom.android.sdk.push.IntercomPushClient
@@ -46,9 +48,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
     override fun onMessageReceived(remoteMessage: RemoteMessage?) {
-
-//        wakeScreenWhenNotificationReceived()
-
 
         //intercom notification
         if (intercomPushClient.isIntercomPush(remoteMessage!!.data)) {
@@ -75,6 +74,31 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             try {
                 doHandlerToast(this, "order canceled by system")
                 refreshMainActivity()
+            }catch (e :Exception){
+                e.printStackTrace()
+            }
+
+            return
+        }
+
+        if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
+            try {
+                val intent = Intent(NashmiApplication.instance, PendingActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                NashmiApplication.instance!!.startActivity(intent)
+            }catch (e :Exception){
+                e.printStackTrace()
+            }
+
+            return
+        }
+
+
+        if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
+            try {
+                val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                NashmiApplication.instance!!.startActivity(intent)
             }catch (e :Exception){
                 e.printStackTrace()
             }
@@ -111,8 +135,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         val ringTone = RingtoneManager.getRingtone(this, notificationSound)
-
-//        if (remoteMessage.notification != null && remoteMessage.notification!!.title != null )
 
         try {
             val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID)

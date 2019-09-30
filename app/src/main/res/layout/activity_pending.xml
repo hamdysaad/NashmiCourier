@@ -48,6 +48,20 @@
         app:layout_constraintTop_toBottomOf="@+id/imageView"
         app:layout_constraintVertical_bias="0.41000003" />
 
+
+    <Button
+        android:id="@+id/btnIntercom"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="30dp"
+        android:text="@string/call_custom_support"
+        android:textAllCaps="false"
+        android:background="@drawable/unactive_btn_rounded_bg"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/btnLogout"
+        app:layout_constraintEnd_toEndOf="@+id/tvWaiting"
+        app:layout_constraintStart_toStartOf="@+id/tvWaiting" />
+
     <Button
         android:id="@+id/btnLogout"
         android:layout_width="0dp"

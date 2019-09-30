@@ -117,14 +117,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     }
 
                 }
-
-
                 ConnectionQuality.MODERATE -> TODO()
                 ConnectionQuality.GOOD -> TODO()
                 ConnectionQuality.EXCELLENT -> TODO()
                 ConnectionQuality.UNKNOWN -> TODO()
             }
-
         }
     }
 
