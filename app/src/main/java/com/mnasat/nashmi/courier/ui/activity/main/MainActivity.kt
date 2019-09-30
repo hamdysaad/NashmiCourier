@@ -112,9 +112,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             when (mConnectionClass) {
                 ConnectionQuality.POOR -> {
-                    runOnUiThread {
+                   /* runOnUiThread {
                         startActivity(Intent(this@MainActivity, NoInternetConnection::class.java))
-                    }
+                    }*/
 
                 }
                 ConnectionQuality.MODERATE -> TODO()
