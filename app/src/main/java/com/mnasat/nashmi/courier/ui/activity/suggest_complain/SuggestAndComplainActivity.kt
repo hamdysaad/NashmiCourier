@@ -59,7 +59,7 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener, OrderNu
 
         when (getAppLanguage()) {
             "en-US" -> {
-                ib_menu_main_fragment.rotationY = -180f
+              //  ib_menu_main_fragment.rotationY = -180f
             }
             "ar-SA" -> {
                 ib_menu_main_fragment.rotationY = 180f

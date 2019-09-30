@@ -22,13 +22,7 @@
     </fragment>
 
 
-    <fragment
-        android:id="@+id/newOrderFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.neworder.NewOrderFragment"
-        android:label="fragment_new_order"
-        tools:layout="@layout/fragment_new_order">
 
-    </fragment>
 
     <fragment
         android:id="@+id/orderProcessFragment"
@@ -48,19 +42,12 @@
         android:id="@+id/pickupLocationFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment"
         android:label="@string/app_name"
-        tools:layout="@layout/fragment_pickup_location"
+
         >
 
     </fragment>
 
-    <fragment
-        android:id="@+id/acceptOrRejectFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.AccOrRejOrderFragment"
-        android:label="@string/app_name"
-        tools:layout="@layout/fragment_pickup_location"
-        >
 
-    </fragment>
 
     <fragment
         android:id="@+id/personalProfileFragment"
@@ -72,31 +59,8 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment"
         android:label="@string/my_orders"
         tools:layout="@layout/fragment_my_orders" />
-    <!--<fragment
-        android:id="@+id/helpFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.help.HelpFragment"
-        android:label="@string/help"
-        tools:layout="@layout/fragment_help" >
 
-        <action
-            android:id="@+id/action_settingsFragment_to_faqFragment"
-            app:destination="@id/faqFragment"
-            app:enterAnim="@anim/anim_slide_in_from_right"
-            app:exitAnim="@anim/anim_slide_out_from_right"
-            app:popEnterAnim="@anim/anim_slide_in_from_left"
-            app:popExitAnim="@anim/anim_slide_out_from_left"
-            />
 
-        <action
-            android:id="@+id/action_settingsFragment_to_contactUsFragment"
-            app:destination="@id/contactUsFragment" />
-
-    </fragment>-->
-    <fragment
-        android:id="@+id/callUsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.callus.CallUsFragment"
-        android:label="@string/contact_us"
-        tools:layout="@layout/fragment_call_us" />
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment"
@@ -130,11 +94,7 @@
 
 
     </fragment>
-    <fragment
-        android:id="@+id/contactUsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.contact_us.ContactUsFragment"
-        android:label="fragment_contact_us"
-        tools:layout="@layout/fragment_contact_us" />
+
     <fragment
         android:id="@+id/blanceFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment"

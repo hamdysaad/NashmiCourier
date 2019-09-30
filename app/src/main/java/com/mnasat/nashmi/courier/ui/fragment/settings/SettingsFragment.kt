@@ -187,7 +187,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
-        (activity as MainActivity).showOrHideNotificationButton(false)
+//        (activity as MainActivity).showOrHideNotificationButton(false)
         (activity as MainActivity).showOrHideToolbar(true)
     }
 
