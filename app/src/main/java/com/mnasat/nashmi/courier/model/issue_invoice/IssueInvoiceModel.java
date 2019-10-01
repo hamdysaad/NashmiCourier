@@ -12,7 +12,7 @@ public class IssueInvoiceModel implements Serializable
     private String orderId;
     @SerializedName("invoicePrice")
     @Expose
-    private Integer invoicePrice;
+    private Float invoicePrice;
     @SerializedName("invoicePicture")
     @Expose
     private String invoicePicture;
@@ -26,11 +26,11 @@ public class IssueInvoiceModel implements Serializable
         this.orderId = orderId;
     }
 
-    public Integer getInvoicePrice() {
+    public Float getInvoicePrice() {
         return invoicePrice;
     }
 
-    public void setInvoicePrice(Integer invoicePrice) {
+    public void setInvoicePrice(Float invoicePrice) {
         this.invoicePrice = invoicePrice;
     }
 

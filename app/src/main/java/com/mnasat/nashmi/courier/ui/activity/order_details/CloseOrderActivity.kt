@@ -257,7 +257,7 @@ class CloseOrderActivity : BaseActivity(),
                 tvCashRequirment.visibility = View.VISIBLE
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                 tvPromoCost.text = (user?.order!!.deliveryFee - user!!.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-                tvOrderSum.text = (totalPrice - user!!.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                tvOrderSum.text = (user?.order!!.price + user!!.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
             }else{
                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
             }

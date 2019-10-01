@@ -131,15 +131,8 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                     sendIssueInvoice()
                     when (activity) {
                         is MainActivity -> {
-
-                            val price = etPrice.text.toString()
-                           /* price = replaceCommaAndRemoveDuplication(price)
-                            if (price.contains(".") && price.contains(",")) {
-                                Toast.makeText(activity, "Invalid number", Toast.LENGTH_SHORT).show()
-                            } else {*/
-                                sharedViewModel.issueInvoicePrice(price)
-                                (activity as MainActivity).removeFragment(this)
-//                            }
+                            sharedViewModel.issueInvoicePrice(etPrice.text.toString())
+                            (activity as MainActivity).removeFragment(this)
                         }
                         else -> (activity as CloseOrderActivity).removeFragment(this)
                     }
@@ -161,7 +154,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
     }
 
     private fun sendIssueInvoice() {
-        issueInvoiceModel.invoicePrice = etPrice.text.toString().toInt()
+        issueInvoiceModel.invoicePrice = etPrice.text.toString().toFloat()
         issueInvoiceModel.invoicePicture = base64Image
         issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
         FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
