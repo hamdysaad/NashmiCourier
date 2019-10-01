@@ -337,9 +337,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         locationManager?.removeUpdates(this)
         unregisterReceiver(connectivityReceiver)
 
-        stopForeground(true)
-        stopSelf()
-        Log.d(TAG, "OnDestroy : Service is destroyed")
+        //to make sure that stopSelf and StopForeground gets called after notification is shown
+        Handler().postDelayed({
+            stopForeground(true)
+            stopSelf()
+            Log.d(TAG, "OnDestroy : Service is destroyed")
+        },300)
+
     }
 
     private fun cancelTimer() {
@@ -366,17 +370,22 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         locationManager = applicationContext.getSystemService(LOCATION_SERVICE) as LocationManager
         isGPSEnable = locationManager!!.isProviderEnabled(LocationManager.GPS_PROVIDER)
 
-        if (isGPSEnable) {
-            location = null
-            locationManager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 50f, this)
-            if (locationManager != null) {
-                location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
-                if (location != null) {
-                    Log.e("latitude", location!!.getLatitude().toString() + "")
-                    Log.e("longitude", location!!.getLongitude().toString() + "")
+        try {
+            if (isGPSEnable) {
+                location = null
+                locationManager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 50f, this)
+                if (locationManager != null) {
+                    location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+                    if (location != null) {
+                        Log.e("latitude", location!!.getLatitude().toString() + "")
+                        Log.e("longitude", location!!.getLongitude().toString() + "")
+                    }
                 }
             }
+        }catch (e : RuntimeException){
+            e.printStackTrace()
         }
+
     }
 
 

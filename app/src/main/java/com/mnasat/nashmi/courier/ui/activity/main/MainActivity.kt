@@ -608,6 +608,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onPause() {
         super.onPause()
         try {
+            rateDialog = null
             mConnectionClassManager?.remove(connectionChangedListener)
             unregisterReceiver(mSocketOrderReceived)
             unregisterReceiver(mSocketLocationUpdated)
