@@ -131,9 +131,15 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                     sendIssueInvoice()
                     when (activity) {
                         is MainActivity -> {
-//                            mListener?.onIssueInvoiceFragmentInteraction(etPrice.text.toString())
-                            sharedViewModel.issueInvoicePrice(etPrice.text.toString())
-                            (activity as MainActivity).removeFragment(this)
+
+                            val price = etPrice.text.toString()
+                           /* price = replaceCommaAndRemoveDuplication(price)
+                            if (price.contains(".") && price.contains(",")) {
+                                Toast.makeText(activity, "Invalid number", Toast.LENGTH_SHORT).show()
+                            } else {*/
+                                sharedViewModel.issueInvoicePrice(price)
+                                (activity as MainActivity).removeFragment(this)
+//                            }
                         }
                         else -> (activity as CloseOrderActivity).removeFragment(this)
                     }
