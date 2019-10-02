@@ -146,8 +146,8 @@ object Parser {
     }
 
     fun getOrderStatusFromJson(jsonObject: JsonObject): Int {
-        val currentStatus = jsonObject.get("status").asInt
-        return currentStatus
+        return jsonObject.get("status").asInt
+
     }
 
 

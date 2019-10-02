@@ -21,8 +21,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 22
         targetSdkVersion 28
-        versionCode 26
-        versionName "1.83"
+        versionCode 27
+        versionName "1.84"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,7 +30,7 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            debuggable true
+            debuggable false
         }
         /* demo {
             debuggable true

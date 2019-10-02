@@ -101,6 +101,14 @@ class OrderProcessViewModel : ViewModel() {
     }
 
 
+    fun listenOrderReassignedBySupport() {
+        mSocketService?.subscribe(ORDER_REASSIGNED_BY_SUPPORT, HubEventListener {
+            Log.d(TAG,"Order closed by system")
+            closeOrderBySystemResponse.postValue(true)
+        })
+    }
+
+
 
     fun issueInvoicePrice(price : String){
         issueInvoicePriceLiveData.postValue(price)

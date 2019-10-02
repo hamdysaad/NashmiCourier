@@ -24,4 +24,5 @@ const val DECLINE_ORDER = "DeclineOrder"
 //Tags
 const val SOCKET_TAG = "testSocket"
 const val CLOSE_ORDER_BY_SYSTEM = "CloseOrderBySystem"
+const val ORDER_REASSIGNED_BY_SUPPORT = "OrderReAssignedBySupport"
 

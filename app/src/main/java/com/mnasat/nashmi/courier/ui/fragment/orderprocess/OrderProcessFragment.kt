@@ -66,8 +66,9 @@ const val CURRENT_LOCATION_MARKER = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
 
-class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallback,
-        Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
+class OrderProcessFragment : androidx.fragment.app.Fragment()
+        , OnMapReadyCallback
+        , Listener, ChangeDriverStatusCustomDialog.ChangeStatusListener
         , CoroutineScope, View.OnClickListener, GoogleMap.OnInfoWindowClickListener, OrderDetailsAdapter.OnItemClickListener {
 
 
@@ -110,53 +111,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         try {
             if (id == 1) {
                 Log.d(TAG, "step " + step)
-
-                val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
-                if (step == 3) {
-                    if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
-                        step--
-                        (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
-                        return
-                    }
-                }
-
-                if (step == 4) {
-                    val isDriverInLocationRange = isDriverInRange(currentLatLng!!.latitude,
-                            currentLatLng!!.longitude, dropOffItemLocation?.latitude, dropOffItemLocation?.longitude)
-
-                    if (!isDriverInLocationRange) {
-                        step--
-                        Log.d(TAG, "Step: " + step)
-                        Toast.makeText(activity, getString(R.string.change_status_customer), Toast.LENGTH_SHORT).show()
-                        return;
-                    }
-
-                    if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
-                        step--
-                        (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
-                        return
-                    }
-                }
-
-
-                if (!isDirectionDrawn && step > 2) {
-                    if (isAdded && !isRemoving) {
-                        map?.clear()
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
-                    }
-                }
-
-                updateOrderStatusModel.status = step + 2
-                updateOrderStatusModel.orderId = response?.order?.id
-                Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-                model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
-                moveToNextStep(step)
-                if (cancelOrderContainer != null)
-                    cancelOrderContainer.visibility = View.GONE
-                userData?.isDisableCancelOrder = true
-                orderStatus.postValue(step)
+                updateOrderState(true)
             }
 
         } catch (e: java.lang.Exception) {
@@ -176,8 +131,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         (activity as MainActivity).setFloatingButtonVisibility(false)
         MainActivity.isOrderFinished = true
         btnChangeStatus.isEnabled = false
-        FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
-        FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
+//        FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
+//        FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
         FastSave.getInstance().deleteValue(ORDER_ID)
         FastSave.getInstance().deleteValue(CLIENT_DATA)
         FastSave.getInstance().deleteValue(DELIVERY_FEE)
@@ -290,6 +245,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
             model.listenOrderStatus()
             model.listenToOrderCanceled()
             model.listenCloseOrderBySystem()
+            model.listenOrderReassignedBySupport()
         } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
@@ -548,7 +504,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
                 }
                 response = it.response
                 userData = it.response
-                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
+//                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
 
                 if (response.order != null) {
                     pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
@@ -613,6 +569,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         })
     }
 
+
+
     private fun observeOrderStatusLiveData() {
         orderStatus.observe(this, Observer {
             if (it != null) {
@@ -643,30 +601,74 @@ class OrderProcessFragment : androidx.fragment.app.Fragment(), OnMapReadyCallbac
         })
     }
 
+    private fun updateOrderState(isWithRestrictions :Boolean){
+        val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
+
+        if (isWithRestrictions && step == 3) {
+            if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
+                step--
+                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+                return
+            }
+        }
+
+        if (isWithRestrictions && step == 4) {
+            val isDriverInLocationRange = isDriverInRange(currentLatLng!!.latitude,
+                    currentLatLng!!.longitude, dropOffItemLocation?.latitude, dropOffItemLocation?.longitude)
+
+            if (!isDriverInLocationRange) {
+                step--
+                Log.d(TAG, "Step: " + step)
+                Toast.makeText(activity, getString(R.string.change_status_customer), Toast.LENGTH_SHORT).show()
+                return;
+            }
+
+            if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
+                step--
+                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+                return
+            }
+        }
+
+        if (!isDirectionDrawn && step > 2) {
+            if (isAdded && !isRemoving) {
+                map?.clear()
+                mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+            }
+        }
+
+        if (isWithRestrictions) {
+            updateOrderStatusModel.status = step + 2
+            updateOrderStatusModel.orderId = response?.order?.id
+            Log.d(TAG, "Status " + updateOrderStatusModel.status)
+            Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
+            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+        }
+
+        moveToNextStep(step)
+        if (cancelOrderContainer != null)
+            cancelOrderContainer.visibility = View.GONE
+        userData?.isDisableCancelOrder = true
+        orderStatus.postValue(step)
+
+    }
+
     private fun observeSocketUpdateOrderStatus() {
         model.orderStatusResponse.observe(this, Observer {
-            updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
-            this.step = updateOrderStatusModel.status - 2
-            orderStatusDriverObj.orderStatus = updateOrderStatusModel.status
-            response.order = orderStatusDriverObj
-            orderStatusResponse.response = response
+            Log.d(TAG,"Socket: Order updated")
 
-            FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, orderStatusResponse)
-            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[Parser.getOrderStatusFromJson(it) - 3].toString()
+           /* updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
+            this.step = updateOrderStatusModel.status - 2*/
+            step++
 
-            if (updateOrderStatusModel.status == 6) {
-                step_view_order_process.done(true)
+            updateOrderState(false)
 
-                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
-                btnChangeStatus.isEnabled = false
-
-                val mainActivityIntent = Intent(activity, MainActivity::class.java)
-                mainActivityIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                activity!!.finish()
-                startActivity(mainActivityIntent)
-            } else {
-                moveToNextStep(step)
-            }
+           /* moveToNextStep(step)
+            if (cancelOrderContainer != null)
+                cancelOrderContainer.visibility = View.GONE
+            userData?.isDisableCancelOrder = true
+            orderStatus.postValue(step)*/
         })
     }
 

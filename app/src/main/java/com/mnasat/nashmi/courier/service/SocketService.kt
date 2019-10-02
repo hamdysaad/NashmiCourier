@@ -1,15 +1,12 @@
 package com.mnasat.nashmi.courier.service
 
 import android.app.*
-import android.content.Intent
+import android.content.*
 import android.util.Log
 import android.os.*
 import androidx.core.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.utilis.*
-import android.content.ComponentName
-import android.content.IntentFilter
-import android.content.ServiceConnection
 import android.location.Location
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
@@ -18,7 +15,9 @@ import java.lang.Exception
 import android.location.LocationListener;
 import android.location.LocationManager
 import android.net.ConnectivityManager
+import androidx.core.app.NotificationCompat
 import androidx.lifecycle.LifecycleService
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import java.util.*
@@ -74,8 +73,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
-//        val SERVER_URL = "https://api.nashmi.co/socket"
-                val SERVER_URL = ApiUrls.BASE_URL+"socket"
+        //        val SERVER_URL = "https://api.nashmi.co/socket"
+        val SERVER_URL = ApiUrls.BASE_URL + "socket"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
@@ -237,10 +236,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
     private fun startForegroundNotification() {
+
         val notificationIntent = Intent()
         val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
         val foregroundNotification =
                 createNotification(this, CHANNEL_ID, pendingIntent, "Nashmi Service", "Background service is running", false)
+
         notificationManager.notify(1, foregroundNotification)
         startForeground(1, foregroundNotification)
     }
@@ -343,7 +344,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             stopForeground(true)
             stopSelf()
             Log.d(TAG, "OnDestroy : Service is destroyed")
-        },300)
+        }, 300)
 
     }
 
@@ -383,7 +384,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                     }
                 }
             }
-        }catch (e : RuntimeException){
+        } catch (e: RuntimeException) {
             e.printStackTrace()
         }
 
