@@ -179,6 +179,9 @@ interface ApiEndpointInterface {
                         @Query("PageSize") PageSize: Int = 10): Observable<Response<GetBankAccountsResponse>>
 
 
+    @PUT("/identity/api/2.0/Account/Profile")
+    fun updateProfile(@Body profileInfo: ProfileResponse.ProfileInfo)
+            : Call<CompleteProfileResponse>
 
     @POST(ApiUrls.SET_BANK_ACCOUNT_PRIMARY)
     fun setPrimaryBankAccount(@Body request: SetBankAccAsPrimaryModel): Observable<Response<SetBankAccAsPrimaryResponse>>

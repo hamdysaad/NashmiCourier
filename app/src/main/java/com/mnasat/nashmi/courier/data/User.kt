@@ -20,10 +20,14 @@ class User {
     var areaId: Int
     var cityId: Int
 
+    var accessToken: String
+    var refreshToken: String
+
     init {
         email = ""
         gender = "Male"
-//        profilePicture = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)
+        accessToken = ""
+        refreshToken = ""
         profilePicture = ""
         token = ""
         deviceId = ""

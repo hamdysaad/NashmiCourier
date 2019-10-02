@@ -4,40 +4,59 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:layout_marginTop="75dp"
     tools:context=".ui.activity.completeprofile.CompleteProfileActivity">
+
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:paddingBottom="10dp"
         android:focusableInTouchMode="true">
 
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@null"
+            android:elevation="5dp"
+            app:layout_constraintEnd_toStartOf="@+id/cardview_profile_picture_personal_profile"
+            app:layout_constraintHorizontal_bias="0.85"
+            app:layout_constraintStart_toEndOf="@+id/cardview_profile_picture_personal_profile"
+            app:layout_constraintTop_toTopOf="@+id/cardview_profile_picture_personal_profile"
+            app:srcCompat="@drawable/ic_edit" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardview_profile_picture_personal_profile"
             android:layout_width="100dp"
             android:layout_height="100dp"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="50dp"
             android:elevation="12dp"
             app:cardCornerRadius="50dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
-                android:id="@+id/iv_profile_picture_personal_profile"
+
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="30.0dp"
-                android:contentDescription="@null"
-                android:background="@color/colorPrimary"
-                android:src="@drawable/ic_avatar"  />
+                android:layout_marginTop="0dp"
+                android:background="@drawable/profile_default_image">
+
+                <ImageView
+                    android:id="@+id/iv_profile_picture_personal_profile"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY" />
+            </FrameLayout>
         </androidx.cardview.widget.CardView>
 
 
         <TextView
-            android:id="@+id/tv_profile_picture_personal_profile"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
@@ -93,16 +112,17 @@
 
         </com.google.android.material.textfield.TextInputEditText>
 
+
         <RadioGroup
             android:id="@+id/radiogroup_gender_personal_profile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
             android:layout_marginEnd="20dp"
-
             android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="@id/et_full_name_personal_profile"
-            app:layout_constraintStart_toStartOf="@id/et_full_name_personal_profile"
+            app:layout_constraintEnd_toEndOf="@id/et_email_personal_profile"
+            app:layout_constraintStart_toStartOf="@id/et_email_personal_profile"
             app:layout_constraintTop_toBottomOf="@id/et_email_personal_profile">
 
             <RadioButton
@@ -129,9 +149,9 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="40.0dp"
             android:layout_marginEnd="20dp"
-            android:text="@string/save"
+            android:background="@drawable/button_selector_confirm"
             android:enabled="false"
-            android:background="@drawable/button_selector"
+            android:text="@string/save"
             android:textColor="@color/white"
             android:textSize="20sp"
             app:layout_constraintEnd_toEndOf="@id/et_full_name_personal_profile"

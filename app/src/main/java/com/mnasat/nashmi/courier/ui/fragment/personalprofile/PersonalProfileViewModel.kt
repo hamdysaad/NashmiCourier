@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.personalprofile
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
@@ -15,42 +16,32 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class PersonalProfileViewModel : ViewModel() {
-    val profileInfo: MutableLiveData<ProfileResponse.ProfileInfo> = MutableLiveData()
-    val responseMessage: MutableLiveData<String> = MutableLiveData()
+    val completeProfileResponse: MutableLiveData<CompleteProfileResponse> = MutableLiveData()
+    private var profileInfo: ProfileResponse.ProfileInfo? = null
+    val failureMessage = MutableLiveData<String>()
 
-    fun getUser(token: String) {
+
+    fun updateUser(profileInfo: ProfileResponse.ProfileInfo) {
+        this.profileInfo = profileInfo
         //call Retrofit
-        val call: Call<ProfileResponse> = ApiManager().networkInterface.getProfile(/*"Bearer " + token*/)
-        call.enqueue(object : Callback<ProfileResponse> {
-            override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
-                responseMessage.value = t.toString()
+        val call: Call<CompleteProfileResponse> = ApiManager().networkInterface.updateProfile(profileInfo)
+        call.enqueue(object : Callback<CompleteProfileResponse> {
+            override fun onFailure(call: Call<CompleteProfileResponse>, t: Throwable) {
             }
 
-            override fun onResponse(call: Call<ProfileResponse>, response: Response<ProfileResponse>) {
-                if (response.isSuccessful) {
-                    profileInfo.value = response.body()!!.response
+            override fun onResponse(call: Call<CompleteProfileResponse>, response: Response<CompleteProfileResponse>) {
+
+
+
+                if (response.raw().code() == 200) {
+
+                    completeProfileResponse.value = response.body()
+
+
                 }
             }
-        })
-    }
 
 
-    fun updateUser(profileInfo: ProfileResponse.ProfileInfo, token: String) {
-        //call Retrofit
-        val service = RetrofitClient.instance!!.create(UserAPI::class.java)
-        val call: Call<BaseResponse> = service.updateProfile(profileInfo = profileInfo, authHeader = "Bearer " + token)
-        call.enqueue(object : Callback<BaseResponse> {
-            override fun onFailure(call: Call<BaseResponse>, t: Throwable) {
-                responseMessage.value = t.toString()
-            }
-
-            override fun onResponse(call: Call<BaseResponse>, response: Response<BaseResponse>) =
-                    if (response.isSuccessful) {
-                        responseMessage.value = response.body()!!.message
-                        FastSave.getInstance().saveString(USER_ACCESS_TOKEN,response.body()!!.accessToken)
-                    } else {
-                        responseMessage.value=response.message()
-                    }
         })
     }
 }

@@ -81,6 +81,7 @@ import kotlin.coroutines.CoroutineContext
 
 
 const val MENU_HOME = 0
+const val PERSONAL_PROFILE = 1
 const val MENU_MY_ORDERS = 1
 const val MENU_MY_BALANCE = 2
 const val MENU_MY_WALLET = 3
@@ -161,11 +162,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     }
 
 
-                   /* NotificationType.PAYMENT -> {
-                        if (NetworkingUtils.isNetworkConnected)
-                            getDriverBalance()
-                        FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
-                    }*/
+                    /* NotificationType.PAYMENT -> {
+                         if (NetworkingUtils.isNetworkConnected)
+                             getDriverBalance()
+                         FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
+                     }*/
 
                     NotificationType.INTERCOM_NOTIFICATION -> {
                         Intercom.client().displayMessenger()
@@ -451,7 +452,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-
     fun setNotificationIcon(drawable: Int) {
         ibNotification.setImageResource(drawable)
     }
@@ -506,7 +506,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private val mFCMWalletUpdated = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if(NetworkingUtils.isNetworkConnected) {
+            if (NetworkingUtils.isNetworkConnected) {
                 getDriverBalance()
                 Log.d(TAG, "Wallet updated")
             }
@@ -680,7 +680,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun navigateToHome() {
-//        navController?.popBackStack(R.id.pickupLocationFragment, false)
         navController?.popBackStack(R.id.pickupLocationFragment, true)
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment)
     }
@@ -692,6 +691,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun prepareLoggedInMenuItems(driverBalance: String) {
         menuList.clear()
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
+//        menuList.add(MenuModel(getString(R.string.personal_profile), R.drawable.ic_menu_1, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_wallet).plus("      ").plus(driverBalance), R.drawable.ic_menu_5, ""))
@@ -732,6 +732,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
+           /* PERSONAL_PROFILE -> {
+                setFragmentDestination(R.id.personalProfileFragment, null)
+            }*/
             MENU_MY_ORDERS -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.myOrdersFragment, null)

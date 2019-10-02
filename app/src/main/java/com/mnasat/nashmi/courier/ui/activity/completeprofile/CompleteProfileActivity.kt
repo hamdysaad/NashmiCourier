@@ -48,12 +48,13 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
      val TAG = CompleteProfileActivity::class.java.simpleName
     var user: User = User()
     var type: Int = 0
-    var base64Image: String = ""
-    var base64ImageId: String = ""
+
     var isPhotoIdSelected = false
     var isProfilePhotoSelected = false
 
     private var bitmap: Bitmap? = null
+    var base64Image: String = ""
+    var base64ImageId: String = ""
     var isSuccess = false
     var regionList: List<RegionResponse>? = null
     var cityId = 0

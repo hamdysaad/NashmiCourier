@@ -48,6 +48,12 @@ fun setImage(imgPath: String, imageView: ImageView, context: Context) {
 
 }
 
+fun encodeToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 50,dummyValue : String): String? {
+    val byteArrayOS = ByteArrayOutputStream()
+    bitmap.compress(compressFormat, quality, byteArrayOS)
+    return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
+}
+
 //add extention function to Bitmap Class
 fun Bitmap.toBase64(): String {
     val byteArrayOutputStream = ByteArrayOutputStream()
