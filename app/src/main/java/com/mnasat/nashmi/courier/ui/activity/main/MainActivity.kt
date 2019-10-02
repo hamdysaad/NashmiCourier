@@ -65,6 +65,7 @@ import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragme
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.activity_main.*
@@ -112,9 +113,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             when (mConnectionClass) {
                 ConnectionQuality.POOR -> {
-                   /* runOnUiThread {
-                        startActivity(Intent(this@MainActivity, NoInternetConnection::class.java))
-                    }*/
+                    /* runOnUiThread {
+                         startActivity(Intent(this@MainActivity, NoInternetConnection::class.java))
+                     }*/
 
                 }
                 ConnectionQuality.MODERATE -> TODO()
@@ -159,6 +160,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                     }
 
+
+                   /* NotificationType.PAYMENT -> {
+                        if (NetworkingUtils.isNetworkConnected)
+                            getDriverBalance()
+                        FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
+                    }*/
 
                     NotificationType.INTERCOM_NOTIFICATION -> {
                         Intercom.client().displayMessenger()
@@ -418,6 +425,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
         }
+
         getDriverBalance()
         checkNotification()
         registerBroadcastReceiver()
@@ -443,27 +451,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
+
     fun setNotificationIcon(drawable: Int) {
         ibNotification.setImageResource(drawable)
     }
 
-    fun setToolbarOrderNumber(orderNumber: String) {
-        tvToolbarOrderNumber.visibility = View.VISIBLE
-        ibNotification.visibility = View.GONE
-        tvToolbarOrderNumber.text = orderNumber
-    }
-
-    fun hideToolbarOrderNumber() {
-        tvToolbarOrderNumber.visibility = View.GONE
-        ibNotification.visibility = View.VISIBLE
-    }
-
-    private fun observeIsHasOrder() {
-        isOrderFinishedLiveData.postValue(isOrderFinished)
-        isOrderFinishedLiveData.observe(this, Observer {
-            checkFloatingButtonVisibility("")
-        })
-    }
 
     fun getDriverBalance() {
         if (NetworkingUtils.isNetworkConnected) {
@@ -472,6 +464,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 if (it.response != null) {
                     prepareLoggedInMenuItems(it.response.balance.toString().plus(" ").plus(getString(R.string.sar)))
                     walletValue = it.response.balance
+                    sharedViewModel.updateWalletValue(walletValue = walletValue)
                 }
             })
         }
@@ -491,6 +484,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
 
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
+                mFCMWalletUpdated, IntentFilter(PAYMENT))
+
         if (isOrderFinished) {
             setFloatingButtonVisibility(false)
         }
@@ -504,6 +500,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val locationLng = intent.getStringExtra(UPDATED_LOCATION_LNG)
             sharedViewModel.locationUpdated(locationLat, locationLng)
             Log.d(TAG, "location updated")
+        }
+    }
+
+
+    private val mFCMWalletUpdated = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if(NetworkingUtils.isNetworkConnected) {
+                getDriverBalance()
+                Log.d(TAG, "Wallet updated")
+            }
         }
     }
 
@@ -612,6 +618,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             mConnectionClassManager?.remove(connectionChangedListener)
             unregisterReceiver(mSocketOrderReceived)
             unregisterReceiver(mSocketLocationUpdated)
+            unregisterReceiver(mFCMWalletUpdated)
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
@@ -926,6 +933,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 drawerLayout.closeDrawer(GravityCompat.START)
             }
             navController!!.navigate(resId, bundle, navOptions)
+        }
+
+    }
+
+    private fun setFragmentDestinationWithNoTransition(@IdRes resId: Int, bundle: Bundle?) {
+        runOnUiThread {
+            if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                drawerLayout.closeDrawer(GravityCompat.START)
+            }
+            navController!!.navigate(resId, bundle, null)
         }
 
     }

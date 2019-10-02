@@ -11,11 +11,13 @@ import androidx.activity.addCallback
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
+import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
@@ -36,6 +38,15 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     val model by viewModels<WalletViewModel>()
     var emptyView: View? = null
     val TAG = WalletFragment::class.java.simpleName
+    private lateinit var sharedViewModel: SharedViewModel
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (activity is MainActivity)
+            sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
+
+    }
 
     @SuppressLint("WrongConstant")
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -64,6 +75,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
 
         model.transactionHistoryResponse.observe(this, Observer { response ->
+            transactions.clear()
             transactions = parseTransactionHistoryResponse(response)
             displayRecentTransactions()
             displayAllTransactionHistory()
@@ -113,6 +125,28 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 }
             }
 
+        })
+    }
+
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        if (activity != null) {
+            try {
+                observeWalletValueUpdate()
+            } catch (e: KotlinNullPointerException) {
+
+            }
+        }
+    }
+
+    private fun observeWalletValueUpdate() {
+        sharedViewModel.walletValueLiveData.observe(activity!!, Observer {
+            if (isAdded && it != null) {
+                tv_wallet_value_wallet_main.text = it.toString()
+                if (NetworkingUtils.isNetworkConnected)
+                    model.getTransactionHistory()
+            }
         })
     }
 

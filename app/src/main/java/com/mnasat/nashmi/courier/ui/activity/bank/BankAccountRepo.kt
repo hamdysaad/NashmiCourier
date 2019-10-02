@@ -1,10 +1,14 @@
 package com.mnasat.nashmi.courier.ui.activity.bank
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
+import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryModel
+import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
@@ -98,6 +102,42 @@ class BankAccountRepo {
                     }
                 })
     }
+
+
+
+
+    var _deleteBankAccountLiveData : MutableLiveData<SetBankAccAsPrimaryResponse> = MutableLiveData()
+    var deleteBankAccountLiveData :LiveData<SetBankAccAsPrimaryResponse> = _deleteBankAccountLiveData
+
+    fun deleteBankAccount(request : SetBankAccAsPrimaryModel) {
+        ApiManager().networkInterface.deleteBankAccount(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<SetBankAccAsPrimaryResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<SetBankAccAsPrimaryResponse>) {
+                        val deleteBankAccountResponse = response.body()
+                        _deleteBankAccountLiveData.postValue(deleteBankAccountResponse)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+                    }
+                })
+    }
+
+
+
+
+
 
 
     fun clearDisposables() {

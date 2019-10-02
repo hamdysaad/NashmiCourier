@@ -27,11 +27,13 @@ import android.net.Uri
 import com.mnasat.nashmi.courier.BuildConfig
 import android.os.PowerManager
 import android.media.Ringtone
+import androidx.navigation.NavDeepLinkBuilder
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.refreshMainActivity
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import io.intercom.android.sdk.push.IntercomPushClient
 
 
@@ -74,7 +76,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             try {
                 doHandlerToast(this, "order canceled by system")
                 refreshMainActivity()
-            }catch (e :Exception){
+            } catch (e: Exception) {
                 e.printStackTrace()
             }
 
@@ -86,7 +88,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 val intent = Intent(NashmiApplication.instance, PendingActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 NashmiApplication.instance!!.startActivity(intent)
-            }catch (e :Exception){
+            } catch (e: Exception) {
                 e.printStackTrace()
             }
 
@@ -99,7 +101,20 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 NashmiApplication.instance!!.startActivity(intent)
-            }catch (e :Exception){
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
+
+
+
+        if (remoteMessage.data["notificationType"] == PAYMENT) {
+            try {
+                onWalletUpdated()
+                sendNotification(remoteMessage)
+            } catch (e: Exception) {
                 e.printStackTrace()
             }
 
@@ -115,6 +130,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
 
+    private fun onWalletUpdated() {
+        val mainActivityIntent = Intent(PAYMENT)
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+    }
+
     private fun sendNotification(remoteMessage: RemoteMessage) {
         val intent = Intent(this, MainActivity::class.java)
 
@@ -124,7 +144,16 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             FastSave.getInstance().saveString(NOTIFICATION_TYPE, remoteMessage.data["notificationType"])
         }
 
-        val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
+        var pendingIntent: PendingIntent
+        if (remoteMessage.data["notificationType"] == PAYMENT) {
+            pendingIntent = NavDeepLinkBuilder(this)
+                    .setComponentName(MainActivity::class.java)
+                    .setGraph(R.navigation.nav_graph)
+                    .setDestination(R.id.walletFragment)
+                    .createPendingIntent()
+        } else {
+            pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
+        }
 
         val notificationSound: Uri? = if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
             Uri.parse("android.resource://" +

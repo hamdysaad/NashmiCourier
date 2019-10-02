@@ -28,6 +28,7 @@ import retrofit2.Response
 class SharedViewModel : ViewModel() {
     val TAG = SharedViewModel::class.java.simpleName
     val issueInvoicePriceLiveData = MutableLiveData<String>()
+    val walletValueLiveData = MutableLiveData<Double>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
     val mSocketService = SocketService.instance
     val updatedLocationLiveData = MutableLiveData<Location>()
@@ -41,6 +42,11 @@ class SharedViewModel : ViewModel() {
         driverUpdatedLocation.latitude = locationLat.toDouble()
         driverUpdatedLocation.longitude = locationLng.toDouble()
         updatedLocationLiveData.postValue(driverUpdatedLocation)
+    }
+
+
+    fun updateWalletValue(walletValue : Double){
+        walletValueLiveData.postValue(walletValue)
     }
 
     fun listenReceiveMessage() {

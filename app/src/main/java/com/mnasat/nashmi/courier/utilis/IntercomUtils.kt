@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.media.RingtoneManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.messaging.RemoteMessage
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
@@ -28,6 +29,8 @@ fun showIntercomNotification(remoteMessage: RemoteMessage) {
     val context = NashmiApplication.instance
     val intent = Intent("android.intent.action.MAIN_ACTIVITY")
     intent.putExtra("notificationType", INTERCOM_NOTIFICATION)
+
+    FastSave.getInstance().getString(NOTIFICATION_TYPE, INTERCOM_NOTIFICATION)
     val builder = NotificationCompat.Builder(context!!, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(remoteMessage.data["intercom_push_type"])
