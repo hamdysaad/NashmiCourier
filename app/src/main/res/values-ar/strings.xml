@@ -305,6 +305,8 @@
     <string name="code_expired">كود التحقق غير صالح,يرجى اعادة ارسال الكود</string>
     <string name="call_custom_support">الاتصال بالدعم الفنى</string>
     <string name="account_is_suspended">الحساب معلق</string>
+    <string name="nasmi_service">خدمة نشمى</string>
+    <string name="nashmi_service_running">خدمة نشمى تعمل</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

@@ -325,6 +325,8 @@
     <string name="code_expired">Code expired, please try to resend code</string>
     <string name="call_custom_support">Call custom support</string>
     <string name="account_is_suspended">Account is suspended</string>
+    <string name="nasmi_service">Nashmi Service</string>
+    <string name="nashmi_service_running">Background service is running</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

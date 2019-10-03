@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.service
 
 import android.app.*
 import android.content.*
+import android.graphics.Color
 import android.util.Log
 import android.os.*
 import androidx.core.app.NotificationManagerCompat
@@ -22,7 +23,7 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import java.util.*
 
-
+const val SERVICE_NOTIFICATION_ID = "8953"
 class SocketService : LifecycleService(), HubConnectionListener, LocationListener {
 
     override fun onLocationChanged(location: Location?) {
@@ -69,6 +70,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     val SEND_MESSAGE_DELAY = 500L
     val LOCATION_CHANGE_DELAY = 1000L
     val RESET_COUNTER = 0
+    val mNotificationId = 560
+
 
     companion object {
         var connectionId: String = ""
@@ -235,16 +238,43 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         return START_NOT_STICKY
     }
 
+
     private fun startForegroundNotification() {
+        val intent = Intent()
+        val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(intent), 0)
+        try {
+            val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
+                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setContentTitle(getString(R.string.nasmi_service))
+                    .setContentText(getString(R.string.nashmi_service_running))
+                    .setAutoCancel(false)
+                    .setLights(Color.RED, 1000, 1000)
+                    .setDefaults(0)
+                    .setContentIntent(pendingIntent)
 
-        val notificationIntent = Intent()
-        val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(notificationIntent), 0)
-        val foregroundNotification =
-                createNotification(this, CHANNEL_ID, pendingIntent, "Nashmi Service", "Background service is running", false)
+            val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        notificationManager.notify(1, foregroundNotification)
-        startForeground(1, foregroundNotification)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+
+                val importance = NotificationManager.IMPORTANCE_LOW
+                val notificationChannel = NotificationChannel(SERVICE_NOTIFICATION_ID, getString(R.string.app_name2), importance)
+                notificationChannel.enableLights(true)
+                notificationChannel.lightColor = Color.RED
+                notificationChannel.enableVibration(true)
+                notificationChannel.setSound(null, null)
+                notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                assert(notificationManager != null)
+                notificationBuilder.setChannelId(SERVICE_NOTIFICATION_ID)
+                notificationManager.createNotificationChannel(notificationChannel)
+            }
+
+            notificationManager.notify(mNotificationId, notificationBuilder.build())
+            startForeground(mNotificationId, notificationBuilder.build())
+        } catch (e: Exception) {
+
+        }
     }
+
 
     private fun subscribeSocketError() {
         val eventListener = HubEventListener {
