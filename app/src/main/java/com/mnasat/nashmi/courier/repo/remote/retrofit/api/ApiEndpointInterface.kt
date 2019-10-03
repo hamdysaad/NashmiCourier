@@ -179,7 +179,7 @@ interface ApiEndpointInterface {
                         @Query("PageSize") PageSize: Int = 10): Observable<Response<GetBankAccountsResponse>>
 
 
-    @PUT("/identity/api/2.0/Account/Profile")
+    @PUT(ApiUrls.UPDATE_PERSONAL_PROFILE)
     fun updateProfile(@Body profileInfo: ProfileResponse.ProfileInfo)
             : Call<CompleteProfileResponse>
 

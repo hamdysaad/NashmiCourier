@@ -74,13 +74,13 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
 
         //load info from local
         user = PrefsUtils.getUserInfo(activity!!)
-        rootView.et_full_name_personal_profile.setText(user.name)
+        rootView.et_full_name_personal_profile.setText(FastSave.getInstance().getString(USER_NAME,""))
         rootView.et_email_personal_profile.setText(FastSave.getInstance().getString(USER_EMAIL,""))
         if (user.gender == GENDER_MALE)
             rootView.radioMale_personal_profile.isChecked = true
         else
             rootView.radioFemale_personal_profile.isChecked = true
-        setImage(user.profilePicturePath, rootView.iv_profile_picture_personal_profile, context = this.context!!)
+        setImage(FastSave.getInstance().getString(USER_IMAGE,""), rootView.iv_profile_picture_personal_profile, context = this.context!!)
 
         //update profile
         rootView.btn_save_profile_edits.setOnClickListener {
@@ -101,6 +101,8 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
                     val bitmap = (rootView.iv_profile_picture_personal_profile.drawable as BitmapDrawable).bitmap
                     profileInfo.profilePicture = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 50, "")!!
                 }
+
+                profileInfo.nationalIdPicture = FastSave.getInstance().getString(USER_IMAGE,"")
                 //save in backend
                 model.updateUser(profileInfo)
 
@@ -113,6 +115,9 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
                     user.email = profileInfo.email
                     user.gender = profileInfo.gender
                     user.profilePicturePath = profileInfo.profilePicture
+
+                    FastSave.getInstance().saveString(USER_ACCESS_TOKEN,it.response.accessToken)
+                    FastSave.getInstance().saveString(REFRESH_TOKEN,it.response.refreshToken)
 
                     PrefsUtils.setUserInfo(user, activity!!)
 

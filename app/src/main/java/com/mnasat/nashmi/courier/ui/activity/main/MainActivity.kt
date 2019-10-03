@@ -732,7 +732,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
-           /* PERSONAL_PROFILE -> {
+            /*PERSONAL_PROFILE -> {
                 setFragmentDestination(R.id.personalProfileFragment, null)
             }*/
             MENU_MY_ORDERS -> {
@@ -837,6 +837,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 FastSave.getInstance().saveString(USER_NAME, it.fullName)
                 FastSave.getInstance().saveString(USER_EMAIL, it.email)
                 FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
+                FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 tvName.text = it.fullName
                 initIntercomUserData()
