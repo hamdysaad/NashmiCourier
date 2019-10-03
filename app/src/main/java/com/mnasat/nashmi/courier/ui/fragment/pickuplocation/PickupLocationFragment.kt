@@ -94,15 +94,20 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
     override fun onMainActivityInteract(orderDetails: String) {
-        if (NetworkingUtils.isNetworkConnected) {
-            isOrderFromSocket = true
-            isOrderAccepted = false
-            clientData = orderDetails
-            acceptOrRejectUi()
-            model.listenToDeclineOrder()
-            model.listenToOrderDismiss()
-        } else
-            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+        try {
+            if (NetworkingUtils.isNetworkConnected) {
+                isOrderFromSocket = true
+                isOrderAccepted = false
+                clientData = orderDetails
+                acceptOrRejectUi()
+                model.listenToDeclineOrder()
+                model.listenToOrderDismiss()
+            } else
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+        }  catch (e: Exception){
+
+        }
+
     }
 
     private var storeMarker: Marker? = null
@@ -581,6 +586,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         }
                     } catch (e: ClassCastException) {
                         e.printStackTrace()
+                    }catch (e : OutOfMemoryError){
+
                     }
                 } else {
                     observeOrderDetails.postValue(response)
