@@ -33,6 +33,7 @@ import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.refreshMainActivity
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import io.intercom.android.sdk.push.IntercomPushClient
 
@@ -75,7 +76,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
             try {
                 doHandlerToast(this, "order canceled by system")
-                refreshMainActivity()
+//                refreshMainActivity()
+                orderCancelledBySystem()
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -135,6 +137,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
+    private fun orderCancelledBySystem() {
+        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM)
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+    }
+
     private fun sendNotification(remoteMessage: RemoteMessage) {
         val intent = Intent(this, MainActivity::class.java)
 
@@ -186,7 +193,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                         .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                         .build()
 
-                val importance = NotificationManager.IMPORTANCE_HIGH
+                val importance = NotificationManager.IMPORTANCE_MAX
                 val notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL_ID, getString(R.string.app_name2), importance)
                 notificationChannel.enableLights(true)
                 notificationChannel.lightColor = Color.RED

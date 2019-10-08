@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -75,7 +76,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
         fun onOrderProcessFragmentInteract(userData: Response)
-        fun onOrderProcessFragmentInteractRate(orderId: String,userProfileImage: String)
+        fun onOrderProcessFragmentInteractRate(orderId: String, userProfileImage: String)
     }
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -243,6 +244,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             model.listenToOrderCanceled()
             model.listenCloseOrderBySystem()
             model.listenOrderReassignedBySupport()
+
+
         } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
@@ -255,7 +258,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         observeSocketError()
         observeOrderStatusLiveData()
         observeSocketOrderClosedBySystem()
+        observeFCMOrderCancelledBySystem()
         observeSocketUpdateOrderStatus()
+
 
         if (activity != null) {
             try {
@@ -579,9 +584,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (it == 4) {
                     if (NetworkingUtils.isNetworkConnected) {
                         if (orderId.isNullOrEmpty())
-                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""),userImage)
+                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""), userImage)
                         else
-                            mListener?.onOrderProcessFragmentInteractRate(orderId!!,userImage)
+                            mListener?.onOrderProcessFragmentInteractRate(orderId!!, userImage)
 
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()
@@ -673,9 +678,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     private fun observeSocketOrderClosedBySystem() {
         model.closeOrderBySystemResponse.observe(this, Observer {
-            doToast(context!!, "order canceled by system")
-            finishOrder()
-            mListener?.onOrderProcessFragmentInteract()
+            if (it) {
+                sharedViewModel.orderCancelledBySystemLiveData.value= false
+                doToast(context!!, "order canceled by system")
+                finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
+            }
         })
     }
 
@@ -728,6 +736,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
             if (isAdded && it != null) {
                 tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+            }
+        })
+    }
+
+    private fun observeFCMOrderCancelledBySystem() {
+        sharedViewModel.orderCancelledBySystemLiveData.value = false
+        sharedViewModel.orderCancelledBySystemLiveData.observe(activity!!, Observer {
+            if (isAdded && !isRemoving && it != null && it) {
+                Log.d(TAG, "FCM order cancelled by system")
+                doToast(context!!, "order canceled by system")
+                sharedViewModel.orderCancelledBySystemLiveData.removeObservers(activity!!)
+                finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
             }
         })
     }

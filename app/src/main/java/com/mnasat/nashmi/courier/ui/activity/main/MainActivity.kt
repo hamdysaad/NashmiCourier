@@ -65,6 +65,7 @@ import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragme
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
@@ -268,6 +269,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     override fun onOrderProcessFragmentInteract() {
+        sharedViewModel.orderCancelledBySystemLiveData.value= false
         restartOrderCycle()
     }
 
@@ -278,13 +280,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun onOrderProcessFragmentInteractRate(orderId: String,userProfileImage: String) {
+    override fun onOrderProcessFragmentInteractRate(orderId: String, userProfileImage: String) {
         if (NetworkingUtils.isNetworkConnected) {
             this.orderId = orderId
             rateDialog = RateDialog()
             counter++
             if (counter < 2)
-                rateDialog?.showDialog(this,userProfileImage, object : RateDialog.RateDialogListener {
+                rateDialog?.showDialog(this, userProfileImage, object : RateDialog.RateDialogListener {
                     override fun onSendRate(rateInfo: RateInfo) {
                         callRateUser(rateInfo)
                     }
@@ -397,6 +399,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
 
 
+
+
         initFacebookConnectivityStrength()
 
 
@@ -437,6 +441,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         })
 
+
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
+                mFCMOrderCancelledBySystem, IntentFilter(ORDER_CANCELED_BY_SYSTEM))
 
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
@@ -486,6 +493,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mFCMWalletUpdated, IntentFilter(PAYMENT))
 
+
+
+
         if (isOrderFinished) {
             setFloatingButtonVisibility(false)
         }
@@ -508,6 +518,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (NetworkingUtils.isNetworkConnected) {
                 getDriverBalance()
                 Log.d(TAG, "Wallet updated")
+            }
+        }
+    }
+
+
+    private val mFCMOrderCancelledBySystem = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (NetworkingUtils.isNetworkConnected) {
+                sharedViewModel.orderCancelledBySystem(true)
+                Log.d(TAG, "Order Cancelled by system")
             }
         }
     }
@@ -1014,6 +1034,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         stopService()
         try {
             unregisterReceiver(connectivityReceiver)
+            unregisterReceiver(mFCMOrderCancelledBySystem)
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }
