@@ -75,7 +75,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
         fun onOrderProcessFragmentInteract(userData: Response)
-        fun onOrderProcessFragmentInteractRate(orderId: String)
+        fun onOrderProcessFragmentInteractRate(orderId: String,userProfileImage: String)
     }
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -103,6 +103,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private var isThereDiscount: Boolean = false
     private var currentLatLng: LatLng? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
+    private var userImage = ""
 
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
@@ -131,8 +132,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         (activity as MainActivity).setFloatingButtonVisibility(false)
         MainActivity.isOrderFinished = true
         btnChangeStatus.isEnabled = false
-//        FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, null)
-//        FastSave.getInstance().deleteValue(REQUESTED_ORDER_DETAILS)
         FastSave.getInstance().deleteValue(ORDER_ID)
         FastSave.getInstance().deleteValue(CLIENT_DATA)
         FastSave.getInstance().deleteValue(DELIVERY_FEE)
@@ -181,7 +180,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     var status = 0
     private var orderStatus = MutableLiveData<Int>()
     lateinit var pickupLocationViewModel: PickupLocationViewModel
-    private var mListener: OrderProcessFragment.OnOrderProcessFragmentInteract? = null
+    private var mListener: OnOrderProcessFragmentInteract? = null
     var isDirectionDrawn = false
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
@@ -192,8 +191,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     var dropOffItemLocation: LatLng? = null
     private var mapMarker: Marker? = null
     private var observeOrderDetails = MutableLiveData<Response>()
-    private var orderStatusResponse = GetDriverOrderStatesResponse()
-    private var orderStatusDriverObj = Order()
     private var response = Response()
     var clientName: String? = null
     var orderPrice: String = ORDER_PRICE
@@ -502,9 +499,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     orderItems.addAll(it.response.order.items)
                     initOrderDetailsList(orderItems)
                 }
+
+                if (it.response.user != null && it.response.user.profilePictureUrl != null)
+                    userImage = it.response.user.profilePictureUrl
+
                 response = it.response
                 userData = it.response
-//                FastSave.getInstance().saveObject(REQUESTED_ORDER_DETAILS, it)
 
                 if (response.order != null) {
                     pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
@@ -570,7 +570,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
-
     private fun observeOrderStatusLiveData() {
         orderStatus.observe(this, Observer {
             if (it != null) {
@@ -580,9 +579,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (it == 4) {
                     if (NetworkingUtils.isNetworkConnected) {
                         if (orderId.isNullOrEmpty())
-                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""))
+                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""),userImage)
                         else
-                            mListener?.onOrderProcessFragmentInteractRate(orderId!!)
+                            mListener?.onOrderProcessFragmentInteractRate(orderId!!,userImage)
 
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()
@@ -601,7 +600,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         })
     }
 
-    private fun updateOrderState(isWithRestrictions :Boolean){
+    private fun updateOrderState(isWithRestrictions: Boolean) {
         val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
 
         if (isWithRestrictions && step == 3) {
@@ -656,19 +655,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     private fun observeSocketUpdateOrderStatus() {
         model.orderStatusResponse.observe(this, Observer {
-            Log.d(TAG,"Socket: Order updated")
+            Log.d(TAG, "Socket: Order updated")
 
-           /* updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
-            this.step = updateOrderStatusModel.status - 2*/
+            /* updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
+             this.step = updateOrderStatusModel.status - 2*/
             step++
 
             updateOrderState(false)
 
-           /* moveToNextStep(step)
-            if (cancelOrderContainer != null)
-                cancelOrderContainer.visibility = View.GONE
-            userData?.isDisableCancelOrder = true
-            orderStatus.postValue(step)*/
+            /* moveToNextStep(step)
+             if (cancelOrderContainer != null)
+                 cancelOrderContainer.visibility = View.GONE
+             userData?.isDisableCancelOrder = true
+             orderStatus.postValue(step)*/
         })
     }
 

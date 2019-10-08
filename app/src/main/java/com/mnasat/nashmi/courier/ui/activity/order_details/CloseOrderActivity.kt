@@ -262,8 +262,11 @@ class CloseOrderActivity : BaseActivity(),
                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
             }
 
-            if (user?.order?.notes != null)
+            if (user?.order?.notes != null) {
+                tvNotes.visibility = View.VISIBLE
+                tvNotesDummy.visibility = View.VISIBLE
                 tvNotes.text = user?.order?.notes
+            }
 
 
             tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)

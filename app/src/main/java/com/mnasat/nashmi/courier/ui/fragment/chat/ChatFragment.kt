@@ -168,7 +168,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
         checkCallPermission(activity!!)
-        //  disableBackButton(rootView, true, activity!!)
         connectivityReceiver = ConnectivityReceiver()
 
 

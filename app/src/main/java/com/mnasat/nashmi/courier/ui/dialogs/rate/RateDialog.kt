@@ -57,7 +57,7 @@ class RateDialog {
     }
 
 
-    fun showDialog(context: Activity, listener: RateDialogListener) {
+    fun showDialog(context: Activity,userProfileImage: String, listener: RateDialogListener) {
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_rate)
@@ -103,16 +103,14 @@ class RateDialog {
             btnSend.isEnabled = rating > 0f
         }
 
-        val orderState = FastSave.getInstance().getObject(CLIENT_DATA, Response::class.java)
-        if (orderState.user != null) {
-            tvName!!.text = orderState.user.fullName
+        if (userProfileImage != "") {
 
             val options = RequestOptions()
                     .centerCrop()
                     .placeholder(R.drawable.ic_logo)
             Glide
                     .with(context)
-                    .load(imageBaseUrl+orderState.user.profilePictureUrl)
+                    .load(imageBaseUrl+userProfileImage)
                     .apply(options)
                     .into(ivImage!!)
         }

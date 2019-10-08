@@ -278,14 +278,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun onOrderProcessFragmentInteractRate(orderId: String) {
+    override fun onOrderProcessFragmentInteractRate(orderId: String,userProfileImage: String) {
         if (NetworkingUtils.isNetworkConnected) {
-//            finishOrder()
             this.orderId = orderId
             rateDialog = RateDialog()
             counter++
             if (counter < 2)
-                rateDialog?.showDialog(this, object : RateDialog.RateDialogListener {
+                rateDialog?.showDialog(this,userProfileImage, object : RateDialog.RateDialogListener {
                     override fun onSendRate(rateInfo: RateInfo) {
                         callRateUser(rateInfo)
                     }
