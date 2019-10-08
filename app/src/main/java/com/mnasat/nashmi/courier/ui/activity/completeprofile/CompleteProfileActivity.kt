@@ -26,6 +26,7 @@ import com.squareup.picasso.Picasso
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
+import java.io.FileNotFoundException
 
 class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListener {
 
@@ -174,6 +175,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                     } catch (e: ArrayIndexOutOfBoundsException) {
                         e.printStackTrace()
                     } catch (e : RuntimeException){
+                        e.printStackTrace()
+                    } catch (e : FileNotFoundException){
                         e.printStackTrace()
                     }
 

@@ -111,6 +111,7 @@ fun handleSamplingAndRotationBitmap(context: Context, selectedImage: Uri): Bitma
     // First decode with inJustDecodeBounds=true to check dimensions
     val options = BitmapFactory.Options()
     options.inJustDecodeBounds = true
+
     var imageStream = context.contentResolver.openInputStream(selectedImage)
     BitmapFactory.decodeStream(imageStream, null, options)
     imageStream!!.close()
