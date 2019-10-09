@@ -19,6 +19,8 @@ import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.RecyclerView
@@ -266,7 +268,7 @@ class CloseOrderActivity : BaseActivity(),
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
             }
 
-            if (user?.order?.notes != null) {
+            if (user?.order?.notes != null && user!!.order?.notes!!.isNotEmpty() ) {
                 tvNotes.visibility = View.VISIBLE
                 tvNotesDummy.visibility = View.VISIBLE
                 tvNotes.text = user?.order?.notes
@@ -285,26 +287,36 @@ class CloseOrderActivity : BaseActivity(),
             }
 
             if (user!!.order != null && user!!.order.orderType != null){
+
                 if (user!!.order.orderType == EXTRA_FEES){
-                    setServiceColor(R.color.international_orange)
+                    setServiceColor(R.color.dark_pink,R.drawable.close_order_pink_bg)
+
                 }else if(user!!.order.orderType == ORDER_PACKAGE){
-                    setServiceColor(R.color.dark_pink)
+                    setServiceColor(R.color.international_orange,R.drawable.close_order_orange_bg)
                 }
+            }
+
+            if (user!!.order != null && user!!.order.extraFee != null){
+                tvExtraFees.text = user!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
             }
         }
     }
 
 
-    private fun setServiceColor(@ColorRes colorId: Int){
+    private fun setServiceColor(@ColorRes colorId: Int,@DrawableRes drawableId: Int){
         setTextColor(colorId,tvNotesDummy)
-        setTextColor(colorId,tvSubtotal)
-        setTextColor(colorId,tvOrderSum)
         setTextColor(colorId,tvBill)
         setTextColor(colorId,tvProductsDummy)
+        setContainersBackground(subTotalContainer,drawableId)
+        setContainersBackground(totalContainer,drawableId)
     }
 
     private fun setTextColor(@ColorRes colorId: Int,text: TextView){
         text.setTextColor(ContextCompat.getColor(this, colorId))
+    }
+
+    private fun setContainersBackground(container: ConstraintLayout,@DrawableRes drawableId: Int){
+        container.background = ContextCompat.getDrawable(this, drawableId)
     }
 
     override fun onBackPressed() {
