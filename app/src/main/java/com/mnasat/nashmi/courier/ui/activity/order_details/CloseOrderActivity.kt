@@ -212,6 +212,22 @@ class CloseOrderActivity : BaseActivity(),
     @SuppressLint("SetTextI18n")
     private fun setUserData() {
         if (user != null) {
+
+            if (user!!.order != null && user!!.order.orderType != null){
+                if (user!!.order.orderType == EXTRA_FEES){
+                    setServiceColor(R.color.dark_pink,R.drawable.close_order_pink_bg)
+                    hideViews()
+
+                }else if(user!!.order.orderType == ORDER_PACKAGE){
+                    setServiceColor(R.color.international_orange,R.drawable.close_order_orange_bg)
+                }
+            }
+
+            if (user!!.order != null && user!!.order.extraFee != null){
+                tvExtraFees.text = user!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
+            }
+
+
             if (user!!.user != null && user!!.user.fullName != null) {
                 tvName.text = user!!.user.fullName
                 tvRating.text = round(user!!.user.rate.toFloat(), 1).toString()
@@ -286,20 +302,15 @@ class CloseOrderActivity : BaseActivity(),
                 Picasso.with(this).load(imageBaseUrl + user!!.user.profilePictureUrl).into(ivUserPhoto)
             }
 
-            if (user!!.order != null && user!!.order.orderType != null){
 
-                if (user!!.order.orderType == EXTRA_FEES){
-                    setServiceColor(R.color.dark_pink,R.drawable.close_order_pink_bg)
-
-                }else if(user!!.order.orderType == ORDER_PACKAGE){
-                    setServiceColor(R.color.international_orange,R.drawable.close_order_orange_bg)
-                }
-            }
-
-            if (user!!.order != null && user!!.order.extraFee != null){
-                tvExtraFees.text = user!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
-            }
         }
+    }
+
+
+    private fun hideViews(){
+        tvFee.text = getString(R.string.service_fees)
+        orderFeeContainer.visibility = View.GONE
+        extraFeesContainer.visibility = View.GONE
     }
 
 

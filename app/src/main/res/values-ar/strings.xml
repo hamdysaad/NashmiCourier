@@ -310,6 +310,7 @@
     <string name="extra">اضافى</string>
     <string name="_0_sar">ريال 0</string>
     <string name="extra_fees">رسوم اضافية</string>
+    <string name="service_fees">رسوم الخدمة</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

@@ -330,6 +330,7 @@
     <string name="extra">Extra</string>
     <string name="_0_sar">0 SAR</string>
     <string name="extra_fees">Extra fees</string>
+    <string name="service_fees">Service fees</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>
