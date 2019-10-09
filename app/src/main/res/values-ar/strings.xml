@@ -307,6 +307,9 @@
     <string name="account_is_suspended">الحساب معلق</string>
     <string name="nasmi_service">خدمة نشمى</string>
     <string name="nashmi_service_running">خدمة نشمى تعمل</string>
+    <string name="extra">اضافى</string>
+    <string name="_0_sar">ريال 0</string>
+    <string name="extra_fees">رسوم اضافية</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

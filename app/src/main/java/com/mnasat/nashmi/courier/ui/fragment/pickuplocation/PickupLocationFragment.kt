@@ -18,6 +18,7 @@ import android.util.Log
 import android.view.*
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.os.postDelayed
 import androidx.core.view.MotionEventCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -71,6 +72,10 @@ const val CURRENT_LOCATION_MARKER = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
 const val DIMMED_MARKER_TAG = 4
+const val EXTRA_FEES = "3"
+const val ORDER_PACKAGE = "2"
+const val IS_EXTRA = "0.0"
+
 
 open class PickupLocationFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
@@ -110,7 +115,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     }
 
-    private var storeMarker: Marker? = null
     private var isInBolygon: Boolean? = null
     private var isInBolygonLiveData = MutableLiveData<Boolean>()
     private var isOrderAccepted = false
@@ -405,9 +409,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastLocation!!*/)
 
                         } else {
-                            /*  val lastKnownLocation = Location("")
-                              lastKnownLocation.latitude = lastKnownLatLng!!.latitude
-                              lastKnownLocation.longitude = lastKnownLatLng!!.longitude*/
                             mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastKnownLocation*/)
                         }
                     }
@@ -671,44 +672,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (marker != null) {
             try {
                 marker.showInfoWindow()
-                /* if (marker.tag == currentLatLng) {
-                     if (lastClickedMarker != CURRENT_LOCATION_MARKER) {
-                         isInfoWindowShown = true
-                         showOrHideMarkerInfoWindow(marker)
-                     }else{
-
-                         showOrHideMarkerInfoWindow(marker)
-                     }
-
-                     lastClickedMarker = CURRENT_LOCATION_MARKER
-
-                 } else if (marker.tag == pickupItemLocation) {
-                     if (lastClickedMarker != PICKUP_LOCATION_MARKER) {
-                         isInfoWindowShown = true
-                         showOrHideMarkerInfoWindow(marker)
-                     }else{
-
-                         showOrHideMarkerInfoWindow(marker)
-                     }
-                     lastClickedMarker = PICKUP_LOCATION_MARKER
-
-
-                 } else if (marker.tag == dropOffItemLocation) {
-                     if (lastClickedMarker != DROP_OFF_LOCATION_MARKER) {
-                         isInfoWindowShown = true
-                         showOrHideMarkerInfoWindow(marker)
-                     }else{
-
-                         showOrHideMarkerInfoWindow(marker)
-                     }
-                     lastClickedMarker = DROP_OFF_LOCATION_MARKER
-
-                 }*/
             } catch (e: NullPointerException) {
 
             }
-
-
         }
         return false
     }
@@ -794,6 +760,32 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     private fun setUIData() {
+
+        if (response.order.extraFee.toString() != IS_EXTRA){
+            extraFeesContainer.visibility = View.VISIBLE
+            tvExtraFees.text = response.order.extraFee
+        }else{
+            extraFeesContainer.visibility = View.GONE
+        }
+
+        when {
+            response.order.orderType == EXTRA_FEES -> {
+
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_dark_pink_view)
+
+            }
+            response.order.orderType == ORDER_PACKAGE -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_orange_view)
+
+            }
+            else -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_orange_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_yellow_view)
+            }
+        }
+
         orderItems.clear()
         if (response.items == null) {
             orderItems.addAll(response.order.items)

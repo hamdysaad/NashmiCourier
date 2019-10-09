@@ -94,15 +94,12 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayout4"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="90dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="0dp"
             android:layout_marginEnd="20dp"
             android:background="@drawable/driver_new_order_red_border"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/extraFeesContainer"
             app:layout_constraintTop_toBottomOf="@+id/headerContainer">
 
 
@@ -186,6 +183,61 @@
                 app:srcCompat="@drawable/ic_action_pay" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/extraFeesContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_marginStart="20dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/constraintLayout4"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/constraintLayout4">
+
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.5" />
+
+            <TextView
+                android:id="@+id/tvExtraFeesDummy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/extra"
+                android:textColor="@color/outer_space"
+                app:layout_constraintEnd_toStartOf="@+id/ivExtraFees"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/guideline3" />
+
+            <ImageView
+                android:id="@+id/ivExtraFees"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="8dp"
+                app:layout_constraintBottom_toTopOf="@+id/tvExtraFeesDummy"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvExtraFees"
+                app:srcCompat="@drawable/ic_extra_fees" />
+
+            <TextView
+                android:id="@+id/tvExtraFees"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ashgrey"
+                app:layout_constraintBottom_toTopOf="@+id/guideline3"
+                app:layout_constraintEnd_toEndOf="@+id/tvExtraFeesDummy"
+                tools:text="35 ريال" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
 
 
         <LinearLayout

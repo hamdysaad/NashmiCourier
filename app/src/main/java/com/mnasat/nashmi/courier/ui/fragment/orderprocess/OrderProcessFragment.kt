@@ -25,6 +25,7 @@ import androidx.core.content.ContextCompat
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.annotation.ColorRes
 import androidx.fragment.app.viewModels
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -66,6 +67,8 @@ const val DRAW_DIRECTION_DELAY_TIME = 1000L
 const val CURRENT_LOCATION_MARKER = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
+const val EXTRA_FEES = "3"
+const val ORDER_PACKAGE = "2"
 
 class OrderProcessFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
@@ -499,6 +502,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 return@Observer;
             }
             if (it.response != null) {
+
+
                 orderItems.clear()
                 if (it.response.order != null && it.response.order.items != null) {
                     orderItems.addAll(it.response.order.items)
@@ -514,6 +519,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (response.order != null) {
                     pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
                     dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+
+
+                    if (response.order.orderType != null){
+                        if (response.order.orderType == EXTRA_FEES){
+                            orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
+                            setStepsColors(R.color.dark_pink)
+
+
+                        }else if(response.order.orderType == ORDER_PACKAGE){
+                            orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
+                            setStepsColors(R.color.international_orange)
+                        }
+                    }
                 }
                 status = it.response.order.orderStatus
                 if (status <= 2) {
@@ -574,6 +592,18 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         })
     }
 
+
+    private fun setStepsColors(@ColorRes colorId:Int){
+        step_view_order_process.state
+                .selectedStepNumberColor(ContextCompat.getColor(activity!!, R.color.white))
+                .selectedCircleColor(ContextCompat.getColor(activity!!, colorId))
+                .selectedTextColor(ContextCompat.getColor(activity!!, R.color.white))
+                .nextStepLineColor(ContextCompat.getColor(activity!!, colorId))
+                .nextTextColor(ContextCompat.getColor(activity!!, R.color.darkgray))
+                .doneStepLineColor(ContextCompat.getColor(activity!!, colorId))
+                .doneCircleColor(ContextCompat.getColor(activity!!, colorId))
+                .commit()
+    }
 
     private fun observeOrderStatusLiveData() {
         orderStatus.observe(this, Observer {

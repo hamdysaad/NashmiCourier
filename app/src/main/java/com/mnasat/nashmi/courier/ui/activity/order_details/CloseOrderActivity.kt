@@ -16,7 +16,9 @@ import com.google.android.gms.maps.model.LatLng
 import android.location.LocationListener
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
+import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.RecyclerView
@@ -38,9 +40,10 @@ import java.math.BigDecimal
 
 const val USER_CURRENT_LOCATION_TYPE = 1
 const val INVOICE_NOT_ISSUED = "-1.0"
-const val CURRENT_LOCATION_MARKER = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
+const val EXTRA_FEES = "3"
+const val ORDER_PACKAGE = "2"
 
 class CloseOrderActivity : BaseActivity(),
         OnMapReadyCallback,
@@ -246,9 +249,9 @@ class CloseOrderActivity : BaseActivity(),
 
 
             if (user?.order!!.price.toDouble() != INVOICE_NOT_ISSUED.toDouble()) {
-                totalPrice = user?.order!!.deliveryFee + user?.order!!.price
+                totalPrice = user?.order!!.deliveryFee + user?.order!!.price+ user?.order!!.extraFee.toFloat()
             } else {
-                totalPrice = user?.order!!.deliveryFee
+                totalPrice = user?.order!!.deliveryFee + user?.order!!.extraFee.toFloat()
             }
 
             //there is a discount
@@ -260,6 +263,7 @@ class CloseOrderActivity : BaseActivity(),
                 tvOrderSum.text = (user?.order!!.price + user!!.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
             }else{
                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
             }
 
             if (user?.order?.notes != null) {
@@ -279,7 +283,28 @@ class CloseOrderActivity : BaseActivity(),
             if (user!!.user.profilePictureUrl != null && user!!.user.profilePictureUrl.isNotEmpty()){
                 Picasso.with(this).load(imageBaseUrl + user!!.user.profilePictureUrl).into(ivUserPhoto)
             }
+
+            if (user!!.order != null && user!!.order.orderType != null){
+                if (user!!.order.orderType == EXTRA_FEES){
+                    setServiceColor(R.color.international_orange)
+                }else if(user!!.order.orderType == ORDER_PACKAGE){
+                    setServiceColor(R.color.dark_pink)
+                }
+            }
         }
+    }
+
+
+    private fun setServiceColor(@ColorRes colorId: Int){
+        setTextColor(colorId,tvNotesDummy)
+        setTextColor(colorId,tvSubtotal)
+        setTextColor(colorId,tvOrderSum)
+        setTextColor(colorId,tvBill)
+        setTextColor(colorId,tvProductsDummy)
+    }
+
+    private fun setTextColor(@ColorRes colorId: Int,text: TextView){
+        text.setTextColor(ContextCompat.getColor(this, colorId))
     }
 
     override fun onBackPressed() {

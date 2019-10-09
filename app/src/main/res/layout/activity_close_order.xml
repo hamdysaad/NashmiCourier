@@ -270,6 +270,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="15dp"
                         android:orientation="vertical"
+                        android:visibility="visible"
                         app:layout_constraintEnd_toEndOf="@+id/linearLayout"
                         app:layout_constraintStart_toStartOf="@+id/linearLayout"
                         app:layout_constraintTop_toBottomOf="@+id/linearLayout">
@@ -296,6 +297,7 @@
                             tools:text="1 sea food without food, 1 orange juice without orange so we need to eat" />
 
                         <TextView
+                            android:id="@+id/tvProductsDummy"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
@@ -444,14 +446,77 @@
 
 
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/extraFeesContainer"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:background="@drawable/bill_bg"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        app:layout_constraintEnd_toEndOf="@+id/orderFeeContainer"
+                        app:layout_constraintStart_toStartOf="@+id/orderFeeContainer"
+                        app:layout_constraintTop_toBottomOf="@+id/orderFeeContainer">
+
+
+                        <ImageView
+                            android:id="@+id/ivExtraFees"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="15dp"
+                            android:src="@drawable/ic_extra_fees"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/extra"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginBottom="5dp"
+                            android:text="@string/extra_fees"
+                            android:textColor="@color/yellow_orange"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toEndOf="@+id/ivExtraFees"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <View
+                            android:id="@+id/view13"
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="3dp"
+                            android:visibility="gone"
+                            android:background="@color/yellow_orange"
+                            app:layout_constraintEnd_toEndOf="@+id/extra"
+                            app:layout_constraintStart_toStartOf="@+id/extra"
+                            app:layout_constraintTop_toBottomOf="@+id/extra" />
+
+                        <TextView
+                            android:id="@+id/tvExtraFees"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="18dp"
+                            android:paddingStart="10dp"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:textColor="@color/dimgray"
+                            android:textSize="11sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:text="10 SAR" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/promoCodeContainer"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
-                        android:visibility="gone"
-                        app:layout_constraintEnd_toEndOf="@+id/orderFeeContainer"
-                        app:layout_constraintStart_toStartOf="@+id/orderFeeContainer"
-                        app:layout_constraintTop_toBottomOf="@+id/orderFeeContainer">
+                        android:visibility="visible"
+                        app:layout_constraintEnd_toEndOf="@+id/extraFeesContainer"
+                        app:layout_constraintStart_toStartOf="@+id/extraFeesContainer"
+                        app:layout_constraintTop_toBottomOf="@+id/extraFeesContainer">
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/subTotalContainer"
@@ -484,13 +549,13 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginEnd="18dp"
+                                android:text="@string/_0_sar"
                                 android:textColor="@color/white"
                                 android:textSize="18sp"
                                 android:textStyle="bold"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                tools:text="10 SAR" />
+                                app:layout_constraintTop_toTopOf="parent" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -538,12 +603,12 @@
                                 android:paddingStart="10dp"
                                 android:paddingTop="10dp"
                                 android:paddingBottom="10dp"
+                                android:text="@string/_0_sar"
                                 android:textColor="@color/dimgray"
                                 android:textSize="11sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                tools:text="10 SAR" />
+                                app:layout_constraintTop_toTopOf="parent" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
                         <TextView

@@ -74,6 +74,14 @@ public class Order implements Serializable
     @Expose
     private String notes;
 
+    @SerializedName("orderType")
+    @Expose
+    private String orderType;
+
+    @SerializedName("extraFee")
+    @Expose
+    private String extraFee;
+
     @SerializedName("items")
     @Expose
     private List<Item> items = null;
@@ -163,6 +171,22 @@ public class Order implements Serializable
 
     public void setPickupLocation(PickupLocation pickupLocation) {
         this.pickupLocation = pickupLocation;
+    }
+
+    public String getOrderType() {
+        return orderType;
+    }
+
+    public void setOrderType(String orderType) {
+        this.orderType = orderType;
+    }
+
+    public String getExtraFee() {
+        return extraFee;
+    }
+
+    public void setExtraFee(String extraFee) {
+        this.extraFee = extraFee;
     }
 
     public String getOrderNumber() {
