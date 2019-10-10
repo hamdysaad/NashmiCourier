@@ -524,11 +524,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     if (response.order.orderType != null){
                         if (response.order.orderType == EXTRA_FEES){
                             orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
+                            btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_darkpink)
                             setStepsColors(R.color.dark_pink)
 
 
                         }else if(response.order.orderType == ORDER_PACKAGE){
                             orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
+                            btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered__international_yellow)
                             setStepsColors(R.color.international_orange)
                         }
                     }
