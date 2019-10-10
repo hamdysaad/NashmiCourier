@@ -311,6 +311,9 @@ dependencies {
 
     implementation 'com.facebook.network.connectionclass:connectionclass:1.0.1'
 
+
+    implementation 'com.github.andremion:counterfab:1.0.1'
+
 }
 repositories {
     mavenCentral()

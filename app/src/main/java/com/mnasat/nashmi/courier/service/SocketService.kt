@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.service
 import android.app.*
 import android.content.*
 import android.graphics.Color
+import android.graphics.PixelFormat
+import android.graphics.Point
 import android.util.Log
 import android.os.*
 import androidx.core.app.NotificationManagerCompat
@@ -16,15 +18,23 @@ import java.lang.Exception
 import android.location.LocationListener;
 import android.location.LocationManager
 import android.net.ConnectivityManager
+import android.provider.Settings
+import android.view.*
 import androidx.core.app.NotificationCompat
-import androidx.lifecycle.LifecycleService
+import com.andremion.counterfab.CounterFab
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import java.util.*
+import android.view.WindowManager
+import android.widget.RelativeLayout
+import androidx.lifecycle.*
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+
 
 const val SERVICE_NOTIFICATION_ID = "8953"
-class SocketService : LifecycleService(), HubConnectionListener, LocationListener {
+
+class SocketService : LifecycleService(), HubConnectionListener, LocationListener,LifecycleObserver {
 
     override fun onLocationChanged(location: Location?) {
         this.location = location
@@ -72,6 +82,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     val RESET_COUNTER = 0
     val mNotificationId = 560
 
+    private var mWindowManager: WindowManager? = null
+    private var mOverlayView: View? = null
+    internal var counterFab: CounterFab? = null
+    var mWidth: Int? = null
+    var fbCount = 0
 
     companion object {
         var connectionId: String = ""
@@ -228,6 +243,30 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         })
 
         startForegroundNotification()
+        setTheme(R.style.AppTheme)
+
+        if (Settings.canDrawOverlays(this.applicationContext))
+            setFloatingButtonOverlay()
+
+        ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+        onAppForegrounded()
+        onAppBackgrounded()
+    }
+
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
+    fun onAppBackgrounded() {
+        //App in background
+         if (fbCount > 0) {
+             counterFab?.visibility = View.VISIBLE
+         }
+        fbCount++
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    fun onAppForegrounded() {
+        // App in foreground
+        counterFab?.visibility = View.GONE
     }
 
 
@@ -376,6 +415,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             Log.d(TAG, "OnDestroy : Service is destroyed")
         }, 300)
 
+        if (mOverlayView != null)
+            mWindowManager!!.removeView(mOverlayView)
+
     }
 
     private fun cancelTimer() {
@@ -446,4 +488,125 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         if (isSocketConnected)
             updateDriverLocation(location.latitude, location.longitude)
     }
+
+
+    private fun setFloatingButtonOverlay() {
+        mOverlayView = LayoutInflater.from(this).inflate(R.layout.overlay_layout, null)
+
+        val params: WindowManager.LayoutParams = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> WindowManager.LayoutParams(
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                    PixelFormat.TRANSLUCENT)
+            else -> WindowManager.LayoutParams(
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.TYPE_PHONE,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                    PixelFormat.TRANSLUCENT)
+        }
+
+
+        //Specify the view position
+        params.gravity = Gravity.TOP or Gravity.START        //Initially view will be added to top-left corner
+        params.x = 0
+        params.y = 100
+
+
+        mWindowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        mWindowManager!!.addView(mOverlayView, params)
+
+        val display = mWindowManager!!.getDefaultDisplay()
+        val size = Point()
+        display.getSize(size)
+
+        counterFab = mOverlayView!!.findViewById(R.id.fabHead) as CounterFab
+
+        val layout = mOverlayView!!.findViewById(R.id.layout) as RelativeLayout
+        val vto = layout.viewTreeObserver
+        vto.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
+            override fun onGlobalLayout() {
+                layout.viewTreeObserver.removeOnGlobalLayoutListener(this)
+                val width = layout.measuredWidth
+
+                //To get the accurate middle of the screen we subtract the width of the floating widget.
+                mWidth = size.x - width
+            }
+        })
+
+
+        counterFab!!.setOnTouchListener(object : View.OnTouchListener {
+            private var initialX: Int = 0
+            private var initialY: Int = 0
+            private var initialTouchX: Float = 0.toFloat()
+            private var initialTouchY: Float = 0.toFloat()
+
+            override fun onTouch(v: View, event: MotionEvent): Boolean {
+                when (event.action) {
+                    MotionEvent.ACTION_DOWN -> {
+
+                        //remember the initial position.
+                        initialX = params.x
+                        initialY = params.y
+
+
+                        //get the touch location
+                        initialTouchX = event.rawX
+                        initialTouchY = event.rawY
+
+
+                        return true
+                    }
+                    MotionEvent.ACTION_UP -> {
+
+                        /* //Only start the activity if the application is in background. Pass the current badge_count to the activity
+                         if (activity_background) {*/
+
+                        val xDiff = event.rawX - initialTouchX
+                        val yDiff = event.rawY - initialTouchY
+
+                        if (Math.abs(xDiff) < 5 && Math.abs(yDiff) < 5) {
+                            val intent = Intent(this@SocketService, MainActivity::class.java)
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            startActivity(intent)
+
+                        }
+
+//                        }
+                        //Logic to auto-position the widget based on where it is positioned currently w.r.t middle of the screen.
+                        val middle = mWidth?.div(2)
+                        val nearestXWall = (if (params.x >= middle!!) mWidth else 0)!!.toFloat()
+                        params.x = nearestXWall.toInt()
+
+
+                        mWindowManager!!.updateViewLayout(mOverlayView, params)
+
+
+                        return true
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+
+
+                        val xDiff = Math.round(event.rawX - initialTouchX)
+                        val yDiff = Math.round(event.rawY - initialTouchY)
+
+                        //Calculate the X and Y coordinates of the view.
+                        params.x = initialX + xDiff
+                        params.y = initialY + yDiff
+
+                        //Update the layout with new X & Y coordinates
+                        mWindowManager!!.updateViewLayout(mOverlayView, params)
+
+
+                        return true
+                    }
+                }
+                return false
+            }
+        })
+
+    }
+
 }

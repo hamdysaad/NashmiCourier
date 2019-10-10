@@ -8,8 +8,11 @@ import android.content.IntentFilter
 import android.graphics.drawable.Drawable
 import android.location.Location
 import android.net.ConnectivityManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
+import android.provider.Settings
 import androidx.annotation.IdRes
 import com.google.android.material.navigation.NavigationView
 import androidx.core.content.ContextCompat
@@ -90,6 +93,7 @@ const val MENU_BANK_ACCOUNT = 4
 const val MENU_LIVE_SUPPORT = 4
 const val MENU_CALL_US = 5
 const val MENU_SETTINGS = 6
+private val DRAW_OVER_OTHER_APP_PERMISSION = 123
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -394,6 +398,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        askForSystemOverlayPermission()
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
@@ -633,6 +638,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onPause() {
         super.onPause()
         try {
+
+            checkFloatingButtonOverlayPermission()
+
             rateDialog = null
             mConnectionClassManager?.remove(connectionChangedListener)
             unregisterReceiver(mSocketOrderReceived)
@@ -641,6 +649,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
+    }
+
+
+    private fun checkFloatingButtonOverlayPermission(){
+        // To prevent starting the service if the required permission is NOT granted.
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.M) {
+            if (!Settings.canDrawOverlays(this)) {
+                //Permission is not available. Display error text.
+               Toast.makeText(this,"Permission is not granted",Toast.LENGTH_SHORT).show()
+            }
+        } /*else {
+            super.onActivityResult(requestCode, resultCode, data)
+        }*/
     }
 
     private fun restartOrderCycle() {
@@ -1039,6 +1060,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             e.printStackTrace()
         }
         job?.cancel()
+    }
+
+
+
+    private fun askForSystemOverlayPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this.applicationContext)) {
+
+            //If the draw over permission is not available to open the settings screen
+            //to grant the permission.
+            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:$packageName"))
+            startActivityForResult(intent, DRAW_OVER_OTHER_APP_PERMISSION)
+        }
     }
 }
 
