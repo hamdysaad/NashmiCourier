@@ -32,10 +32,25 @@ public class Response implements Serializable
     @SerializedName("createdAt")
     @Expose
     private String createdAt;
+    @SerializedName("orderType")
+    @Expose
+    private String orderType;
+    @SerializedName("extraFee")
+    @Expose
+    private String extraFee;
     private final static long serialVersionUID = -731527462332311882L;
 
     public String getId() {
         return id;
+    }
+
+
+    public String getOrderType() {
+        return orderType;
+    }
+
+    public String getExtraFee() {
+        return extraFee;
     }
 
     public void setId(String id) {

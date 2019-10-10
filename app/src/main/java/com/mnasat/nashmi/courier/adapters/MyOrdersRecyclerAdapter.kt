@@ -8,6 +8,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.utilis.convertDateToDay
@@ -28,6 +31,9 @@ const val ORDER_DELIVERED = "6"
 const val ORDER_CANCELLED = "7"
 const val ORDER_CANCELLED_BY_SYSTEM = "8"
 const val ORDER_CANCELLED_BY_SUPPORT = "9"
+const val EXTRA_FEES = "3"
+const val ORDER_PACKAGE = "2"
+
 
 class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext: Context, var mListener: OnItemClickListener) : RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
 
@@ -40,11 +46,18 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
+        when (myOrderList[position].orderType) {
+            ORDER_PACKAGE -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_international_yellow_bg,R.drawable.date_rounded_orange_corners)
+            EXTRA_FEES -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_darkpink_bg,R.drawable.date_rounded_darkpink_corners)
+            else -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_yellow_bg,R.drawable.date_rounded_corners)
+        }
+
         holder.tvName.text = myOrderList[position].orderNumber
         holder.tvPrice.text = myOrderList[position].finalTotal.toString().plus(" ").plus(mContext.getString(R.string.sar))
         holder.tvPickUp.text = myOrderList[position].pickupDetails
         holder.tvDistination.text = myOrderList[position].dropOffDetails
         holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus, mContext)
+
         val ORDER_STATUS = myOrderList[position].orderStatus
         if (ORDER_STATUS == ORDER_CANCELLED || ORDER_STATUS == ORDER_CANCELLED_BY_SYSTEM || ORDER_STATUS == ORDER_CANCELLED_BY_SUPPORT)
             holder.ivStatusIcon.setImageDrawable(ContextCompat.getDrawable(mContext, R.drawable.ic_cancel))
@@ -75,6 +88,8 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
         val tvRecived: TextView = itemView.tvRecived
         val tvPrice: TextView = itemView.tvPrice
         val ivStatusIcon: ImageView = itemView.ivStatusIcon
+        val root: ConstraintLayout = itemView.root
+        val dateContainer: ConstraintLayout = itemView.dateContainer
     }
 
     interface OnItemClickListener {
@@ -105,5 +120,10 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
             else ->
                 return ""
         }
+    }
+
+    private fun setRootAndDateBackground(holder: ViewHolder,@DrawableRes rootDrawableId: Int,@DrawableRes dateDrawableId: Int){
+        holder.root.background = ContextCompat.getDrawable(mContext,rootDrawableId)
+        holder.dateContainer.background = ContextCompat.getDrawable(mContext,dateDrawableId)
     }
 }
