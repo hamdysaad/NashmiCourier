@@ -27,6 +27,9 @@ import android.net.Uri
 import com.mnasat.nashmi.courier.BuildConfig
 import android.os.PowerManager
 import android.media.Ringtone
+import android.provider.Settings
+import android.view.WindowManager
+import android.widget.RemoteViews
 import androidx.navigation.NavDeepLinkBuilder
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
@@ -63,6 +66,18 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             sendNotification(remoteMessage)
         }
 
+
+
+        if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER){
+           /* val pm = this.getSystemService(Context.POWER_SERVICE) as PowerManager
+            val isScreenOn = if (Build.VERSION.SDK_INT >= 20) pm.isInteractive else pm.isScreenOn // check if screen is on
+            if (!isScreenOn) {
+                val wl = pm.newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "myApp:notificationLock")
+                wl.acquire(3000) //set your time in milliseconds
+            }*/
+
+
+        }
 
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
@@ -151,7 +166,14 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             FastSave.getInstance().saveString(NOTIFICATION_TYPE, remoteMessage.data["notificationType"])
         }
 
-        var pendingIntent: PendingIntent
+
+        /*val contentView = RemoteViews(packageName, R.layout.push_notification_custom_view)
+        contentView.setImageViewResource(R.id.image, R.mipmap.ic_launcher)
+        contentView.setTextViewText(R.id.title, "Custom notification")
+        contentView.setTextViewText(R.id.text, "This is a custom layout")*/
+
+
+        val pendingIntent: PendingIntent
         if (remoteMessage.data["notificationType"] == PAYMENT) {
             pendingIntent = NavDeepLinkBuilder(this)
                     .setComponentName(MainActivity::class.java)
@@ -184,6 +206,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
                     .setSound(notificationSound)
                     .setContentIntent(pendingIntent)
+//                    .setContent(contentView)
+                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                    .setPriority(NotificationCompat.PRIORITY_MAX)
 
             val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
@@ -203,11 +228,14 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
                 assert(notificationManager != null)
                 notificationBuilder.setChannelId(NOTIFICATION_CHANNEL_ID)
+                notificationBuilder.build().flags = NotificationCompat.PRIORITY_HIGH
                 notificationManager.createNotificationChannel(notificationChannel)
+
             }
 
             ringTone.play()
             notificationManager.notify(mNotificationId, notificationBuilder.build())
+
 
         } catch (e: Exception) {
 
@@ -215,18 +243,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
 
-    private fun wakeScreenWhenNotificationReceived() {
-        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
-        val isScreenOn = pm.isScreenOn
-        Log.e("screen on.................................", "" + isScreenOn)
-        if (isScreenOn == false) {
-            val wl = pm.newWakeLock(PowerManager.FULL_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP or PowerManager.ON_AFTER_RELEASE, "MyLock")
-            wl.acquire(10000)
-            val wl_cpu = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MyCpuLock")
 
-            wl_cpu.acquire(10000)
-        }
-    }
 
     companion object {
         private val TAG = "FCM Service"

@@ -29,6 +29,7 @@ import java.util.*
 import android.view.WindowManager
 import android.widget.RelativeLayout
 import androidx.lifecycle.*
+import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import tyrantgit.explosionfield.ExplosionField
@@ -86,9 +87,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     private var mWindowManager: WindowManager? = null
     private var mOverlayView: View? = null
+    private var mNotificationOverlayView: View? = null
     internal var counterFab: CounterFab? = null
     var mWidth: Int? = null
     var fbCount = 0
+    var isOrderRecievedLiveData = MutableLiveData<Boolean>()
     private var mExplosionField: ExplosionField? = null
 
     companion object {
@@ -264,6 +267,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         //App in background
         if (fbCount > 0) {
             counterFab?.visibility = View.VISIBLE
+
+            isOrderRecievedLiveData.observe(this, Observer {
+                if (it)
+                    startMainActivity()
+            })
+
         }
         fbCount++
     }
@@ -272,6 +281,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     fun onAppForegrounded() {
         // App in foreground
         counterFab?.visibility = View.GONE
+        isOrderRecievedLiveData.postValue(false)
     }
 
 
@@ -359,6 +369,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             val jsonObject: JsonObject? = jsonData.asJsonObject
             Log.d(TAG, "Order received")
             onOrderReceived(jsonObject.toString())
+            isOrderRecievedLiveData.postValue(true)
         }
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
@@ -494,6 +505,34 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
+    private fun setNotificationOnLockScreen(){
+        mNotificationOverlayView = LayoutInflater.from(this).inflate(R.layout.push_notification_custom_view, null)
+
+        val params: WindowManager.LayoutParams = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> {
+
+                WindowManager.LayoutParams(
+                        WindowManager.LayoutParams.WRAP_CONTENT,
+                        WindowManager.LayoutParams.WRAP_CONTENT,
+                        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                                or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+//                                or WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                                or android.R.attr.showWhenLocked
+                                or WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                                or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
+                        PixelFormat.TRANSLUCENT)
+
+            }
+            else -> WindowManager.LayoutParams(
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.TYPE_PHONE,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                    PixelFormat.TRANSLUCENT)
+        }
+    }
+
     private fun setFloatingButtonOverlay() {
         mOverlayView = LayoutInflater.from(this).inflate(R.layout.overlay_layout, null)
 
@@ -526,8 +565,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         val size = Point()
         display.getSize(size)
         val maxYCoords = size.y
-
-
 
 
         counterFab = mOverlayView!!.findViewById(R.id.fabHead) as CounterFab
@@ -576,9 +613,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                         //floating button is pressed
                         if (Math.abs(xDiff) < 5 && Math.abs(yDiff) < 5) {
                             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"").isNotEmpty()) {
-                                val intent = Intent(this@SocketService, MainActivity::class.java)
-                                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                startActivity(intent)
+                              startMainActivity()
                             }else{
                                 val intent = Intent(this@SocketService, LoginActivity::class.java)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -631,6 +666,25 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             }
         })
 
+    }
+
+    private fun startMainActivity() {
+        val intent = Intent(this@SocketService, MainActivity::class.java)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(intent)
+    }
+
+    private fun wakeScreenWhenNotificationReceived() {
+        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+        val isScreenOn = pm.isInteractive
+        Log.e("screen on.................................", "" + isScreenOn)
+        if (isScreenOn == false) {
+            val wl = pm.newWakeLock(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or PowerManager.ACQUIRE_CAUSES_WAKEUP or PowerManager.ON_AFTER_RELEASE, "MyLock")
+            wl.acquire(10000)
+            val wl_cpu = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MyCpuLock")
+
+            wl_cpu.acquire(10000)
+        }
     }
 
 }
