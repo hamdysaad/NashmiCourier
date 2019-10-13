@@ -284,13 +284,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun onOrderProcessFragmentInteractRate(orderId: String, userProfileImage: String) {
+    override fun onOrderProcessFragmentInteractRate(orderId: String,userId: String,userName: String, userProfileImage: String) {
         if (NetworkingUtils.isNetworkConnected) {
             this.orderId = orderId
+            this.userId = userId
             rateDialog = RateDialog()
             counter++
             if (counter < 2)
-                rateDialog?.showDialog(this, userProfileImage, object : RateDialog.RateDialogListener {
+                rateDialog?.showDialog(this,userName, userProfileImage, object : RateDialog.RateDialogListener {
                     override fun onSendRate(rateInfo: RateInfo) {
                         callRateUser(rateInfo)
                     }
@@ -366,6 +367,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private var counter = 0
     private var orderId = ""
+    private var userId = ""
     private var TAG = MainActivity::class.java.simpleName
     private var job: Job? = null
     lateinit var navOptions: NavOptions
@@ -575,6 +577,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             it.value = rateInfo.rate
             it.comment = rateInfo.notes
             it.orderId = orderId
+            it.userId = userId
 
         }.apply {
             orderProcessViewModel.rateUser(rateUserModel)

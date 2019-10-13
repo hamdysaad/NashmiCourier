@@ -79,7 +79,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
         fun onOrderProcessFragmentInteract(userData: Response)
-        fun onOrderProcessFragmentInteractRate(orderId: String, userProfileImage: String)
+        fun onOrderProcessFragmentInteractRate(orderId: String,userId: String,userName: String, userProfileImage: String)
     }
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -208,6 +208,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private var numberOfMessages = 0
     val orderProcessViewModel by viewModels<OrderProcessViewModel>()
     private var orderNumber: String? = null
+    private var userId : String = ""
+    private var userName : String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -510,11 +512,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     initOrderDetailsList(orderItems)
                 }
 
-                if (it.response.user != null && it.response.user.profilePictureUrl != null)
+                if (it.response.user != null && it.response.user.profilePictureUrl != null) {
                     userImage = it.response.user.profilePictureUrl
-
+                    userId = it.response.user.id
+                    userName = it.response.user.fullName
+                }
                 response = it.response
                 userData = it.response
+
+
 
                 if (response.order != null) {
                     pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
@@ -616,9 +622,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (it == 4) {
                     if (NetworkingUtils.isNetworkConnected) {
                         if (orderId.isNullOrEmpty())
-                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""), userImage)
+                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""),userId,userName, userImage)
                         else
-                            mListener?.onOrderProcessFragmentInteractRate(orderId!!, userImage)
+                            mListener?.onOrderProcessFragmentInteractRate(orderId!!,userId,userName, userImage)
 
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()

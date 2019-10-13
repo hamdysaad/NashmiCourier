@@ -29,12 +29,14 @@ import java.util.*
 import android.view.WindowManager
 import android.widget.RelativeLayout
 import androidx.lifecycle.*
+import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import tyrantgit.explosionfield.ExplosionField
 
 
 const val SERVICE_NOTIFICATION_ID = "8953"
 
-class SocketService : LifecycleService(), HubConnectionListener, LocationListener,LifecycleObserver {
+class SocketService : LifecycleService(), HubConnectionListener, LocationListener, LifecycleObserver {
 
     override fun onLocationChanged(location: Location?) {
         this.location = location
@@ -87,6 +89,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     internal var counterFab: CounterFab? = null
     var mWidth: Int? = null
     var fbCount = 0
+    private var mExplosionField: ExplosionField? = null
 
     companion object {
         var connectionId: String = ""
@@ -215,6 +218,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     override fun onCreate() {
         super.onCreate()
+        mExplosionField = ExplosionField(this)
+
         notificationManager = NotificationManagerCompat.from(this)
         connectivityReceiver = ConnectivityReceiver()
         fn_getlocation()
@@ -257,9 +262,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
     fun onAppBackgrounded() {
         //App in background
-         if (fbCount > 0) {
-             counterFab?.visibility = View.VISIBLE
-         }
+        if (fbCount > 0) {
+            counterFab?.visibility = View.VISIBLE
+        }
         fbCount++
     }
 
@@ -409,11 +414,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         unregisterReceiver(connectivityReceiver)
 
         //to make sure that stopSelf and StopForeground gets called after notification is shown
-        Handler().postDelayed({
-            stopForeground(true)
-            stopSelf()
-            Log.d(TAG, "OnDestroy : Service is destroyed")
-        }, 300)
+        stopForeground(true)
+//        stopSelf()
+        Log.d(TAG, "OnDestroy : Service is destroyed")
+
 
         if (mOverlayView != null)
             mWindowManager!!.removeView(mOverlayView)
@@ -521,6 +525,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         val display = mWindowManager!!.getDefaultDisplay()
         val size = Point()
         display.getSize(size)
+        val maxYCoords = size.y
+
+
+
 
         counterFab = mOverlayView!!.findViewById(R.id.fabHead) as CounterFab
 
@@ -561,20 +569,23 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                     }
                     MotionEvent.ACTION_UP -> {
 
-                        /* //Only start the activity if the application is in background. Pass the current badge_count to the activity
-                         if (activity_background) {*/
 
                         val xDiff = event.rawX - initialTouchX
                         val yDiff = event.rawY - initialTouchY
 
+                        //floating button is pressed
                         if (Math.abs(xDiff) < 5 && Math.abs(yDiff) < 5) {
-                            val intent = Intent(this@SocketService, MainActivity::class.java)
-                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            startActivity(intent)
-
+                            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"").isNotEmpty()) {
+                                val intent = Intent(this@SocketService, MainActivity::class.java)
+                                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                startActivity(intent)
+                            }else{
+                                val intent = Intent(this@SocketService, LoginActivity::class.java)
+                                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                startActivity(intent)
+                            }
                         }
 
-//                        }
                         //Logic to auto-position the widget based on where it is positioned currently w.r.t middle of the screen.
                         val middle = mWidth?.div(2)
                         val nearestXWall = (if (params.x >= middle!!) mWidth else 0)!!.toFloat()
@@ -598,6 +609,19 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
                         //Update the layout with new X & Y coordinates
                         mWindowManager!!.updateViewLayout(mOverlayView, params)
+
+                        Log.d(TAG, "Action Move: " + "X: " + params.x + " Y:" + params.y)
+                        Log.d(TAG, "Max Y Coord:" + "Y:" + maxYCoords)
+                        Log.d(TAG, "Max X Coord:" + "X:" + mWidth!!.div(2))
+
+
+
+                        if ((params.y >= maxYCoords - 450)
+                                //fab x coordinates around the center
+                                && ((params.x >= (mWidth!!.div(2) - 100)) && (params.x <= (mWidth!!.div(2) + 100)))
+                        ) {
+                            counterFab!!.visibility = View.GONE
+                        }
 
 
                         return true

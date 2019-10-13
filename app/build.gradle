@@ -314,6 +314,10 @@ dependencies {
 
     implementation 'com.github.andremion:counterfab:1.0.1'
 
+
+    //explode view to dust
+    implementation 'tyrantgit:explosionfield:1.0.1'
+
 }
 repositories {
     mavenCentral()

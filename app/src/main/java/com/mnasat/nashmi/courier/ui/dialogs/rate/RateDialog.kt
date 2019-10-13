@@ -57,7 +57,7 @@ class RateDialog {
     }
 
 
-    fun showDialog(context: Activity,userProfileImage: String, listener: RateDialogListener) {
+    fun showDialog(context: Activity,userName: String,userProfileImage: String, listener: RateDialogListener) {
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_rate)
@@ -103,6 +103,7 @@ class RateDialog {
             btnSend.isEnabled = rating > 0f
         }
 
+        tvName?.text = userName
         if (userProfileImage != "") {
 
             val options = RequestOptions()
