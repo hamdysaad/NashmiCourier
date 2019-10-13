@@ -5,10 +5,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.graphics.drawable.Drawable
 import android.location.Location
 import android.net.ConnectivityManager
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -43,14 +41,11 @@ import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
@@ -65,7 +60,6 @@ import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
-import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
@@ -79,7 +73,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import org.json.JSONObject
-import pl.tajchert.nammu.Nammu
 import java.util.ArrayList
 import kotlin.coroutines.CoroutineContext
 
@@ -93,7 +86,6 @@ const val MENU_BANK_ACCOUNT = 4
 const val MENU_LIVE_SUPPORT = 4
 const val MENU_CALL_US = 5
 const val MENU_SETTINGS = 6
-private val DRAW_OVER_OTHER_APP_PERMISSION = 123
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -400,7 +392,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        askForSystemOverlayPermission()
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
@@ -1067,22 +1058,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
 
-    private fun askForSystemOverlayPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this.applicationContext)) {
 
-            //If the draw over permission is not available to open the settings screen
-            //to grant the permission.
-            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.parse("package:$packageName"))
-            startActivityForResult(intent, DRAW_OVER_OTHER_APP_PERMISSION)
-        }
-    }
 }
 
-fun refreshMainActivity() {
-    val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
-    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-    NashmiApplication.instance!!.startActivity(intent)
-}
 
 

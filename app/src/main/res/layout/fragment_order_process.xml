@@ -46,7 +46,6 @@
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_centerHorizontal="true"
-
             app:cardCornerRadius="25dp"
             app:layout_constraintStart_toStartOf="@+id/btnChangeStatus"
             app:layout_constraintTop_toTopOf="@+id/ib_call_driver_order_process">

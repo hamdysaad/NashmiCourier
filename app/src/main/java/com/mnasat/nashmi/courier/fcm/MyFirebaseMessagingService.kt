@@ -15,26 +15,15 @@ import android.media.RingtoneManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import android.util.Log
-import androidx.core.app.NotificationManagerCompat
 import com.appizona.yehiahd.fastsave.FastSave
-
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import android.content.ContentResolver
 import android.net.Uri
-import com.mnasat.nashmi.courier.BuildConfig
-import android.os.PowerManager
-import android.media.Ringtone
-import android.provider.Settings
-import android.view.WindowManager
-import android.widget.RemoteViews
 import androidx.navigation.NavDeepLinkBuilder
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.APICaller.context
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.ui.activity.main.refreshMainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT

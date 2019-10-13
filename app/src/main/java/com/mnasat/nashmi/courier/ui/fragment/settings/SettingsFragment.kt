@@ -1,11 +1,14 @@
 package com.mnasat.nashmi.courier.ui.fragment.settings
 
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -30,6 +33,7 @@ import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersArrow
 import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersContainer
 import org.json.JSONObject
 
+private val DRAW_OVER_OTHER_APP_PERMISSION = 123
 
 class SettingsFragment : androidx.fragment.app.Fragment() {
 
@@ -48,7 +52,6 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_settings, container, false)
         remoteConfig = initFireBaseRemoteConfig()
-
         model = SettingViewModel()
         return rootView
     }
@@ -57,22 +60,15 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         root.layoutDirection = setAppViewDirection()
-        //Update user information
-//        val user = Freshchat.getInstance(context!!.applicationContext).user
         parseRemoteConfigStaticUrls()
         activity?.runOnUiThread {
-           /* user
-                    .setFirstName(FastSave.getInstance().getString(USER_NAME, ""))
-                    .setEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
-                    .setPhone(FastSave.getInstance().getString(USER_COUNTRY_CODE, "")
-                            , FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))*/
-
 
             if (Locale.getDefault().language == "en") {
                 tvAppLangText.text = getString(R.string.english)
                 aboutAppArrow.rotationY = 180f
                 appLangArrow.rotationY = 180f
                 questionsAndAnswersArrow.rotationY = 180f
+                shqardyArrow.rotationY = 180f
             } else {
                 tvAppLangText.text = getString(R.string.arabic)
             }
@@ -90,7 +86,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
 
         RxView.clicks(tutorialContainer).subscribe {
             if (isAdded) {
-                activity!!.startActivity(Intent(activity!!,TutorialActivity::class.java)
+                activity!!.startActivity(Intent(activity!!, TutorialActivity::class.java)
                         .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL))
 
             }
@@ -135,6 +131,10 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
             }
         }
 
+        RxView.clicks(shqardyServiceContainer).subscribe {
+            askForSystemOverlayPermission()
+        }
+
         RxView.clicks(logoutContainer).subscribe {
             if (NetworkingUtils.isNetworkConnected) {
                 if (MainActivity.isOrderFinished) {
@@ -144,8 +144,8 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
                             model.logout()
                         }
                     })
-                }else
-                    Toast.makeText(activity,getString(R.string.you_must_complete_order),Toast.LENGTH_SHORT).show()
+                } else
+                    Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
             } else
                 Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
         }
@@ -232,5 +232,38 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
             }
         }
     }
+
+
+     private fun askForSystemOverlayPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M /*&& !Settings.canDrawOverlays(activity!!.applicationContext)*/) {
+            //If the draw over permission is not available to open the settings screen
+            //to grant the permission.
+            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:"+activity!!.packageName))
+            startActivityForResult(intent, DRAW_OVER_OTHER_APP_PERMISSION)
+        }
+    }
+
+
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
+        super.onActivityResult(requestCode, resultCode, intent)
+        if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
+            restartApplication()
+        }
+        if (resultCode == Activity.RESULT_OK) {
+
+        }
+    }
+
+    private fun restartApplication(){
+        val restartApp = Intent(activity, MainActivity::class.java)
+        restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+        restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+        activity?.finish()
+        activity?.startActivity(restartApp)
+    }
+
 
 }
