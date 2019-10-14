@@ -17,7 +17,7 @@ public class MyOrdersResponse implements Serializable
     private String message;
     @SerializedName("response")
     @Expose
-    private List<Response> response = null;
+    private Response response = null;
     private final static long serialVersionUID = -5886525012153149379L;
 
     public String getStatus() {
@@ -36,11 +36,13 @@ public class MyOrdersResponse implements Serializable
         this.message = message;
     }
 
-    public List<Response> getResponse() {
+    public Response getResponse() {
         return response;
     }
 
-    public void setResponse(List<Response> response) {
+
+
+    public void setResponse(Response response) {
         this.response = response;
     }
 

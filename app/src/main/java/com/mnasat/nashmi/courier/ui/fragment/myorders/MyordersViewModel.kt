@@ -23,9 +23,9 @@ class MyOrdersViewModel : ViewModel() {
 
 
 
-    fun getMyOrders() {
+    fun getMyOrders(pageIndex: Int, pageSize:Int) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            myOrdersRepo?.getMyOrders(object : ResponseListener {
+            myOrdersRepo?.getMyOrders(pageIndex,pageSize,object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
                     myOrdersResponse = response.body() as MyOrdersResponse
                     if (myOrdersResponse != null) {

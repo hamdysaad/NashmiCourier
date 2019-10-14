@@ -12,6 +12,7 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.utilis.convertDateToDay
 import com.mnasat.nashmi.courier.utilis.convertDateToMonth
@@ -31,11 +32,11 @@ const val ORDER_DELIVERED = "6"
 const val ORDER_CANCELLED = "7"
 const val ORDER_CANCELLED_BY_SYSTEM = "8"
 const val ORDER_CANCELLED_BY_SUPPORT = "9"
-const val EXTRA_FEES = "3"
-const val ORDER_PACKAGE = "2"
+const val EXTRA_FEES = 3
+const val ORDER_PACKAGE = 2
 
 
-class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext: Context, var mListener: OnItemClickListener) : RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
+class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Item>, var mContext: Context, var mListener: OnItemClickListener) : RecyclerView.Adapter<MyOrdersRecyclerAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -56,9 +57,9 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Response>, var mContext
         holder.tvPrice.text = myOrderList[position].finalTotal.toString().plus(" ").plus(mContext.getString(R.string.sar))
         holder.tvPickUp.text = myOrderList[position].pickupDetails
         holder.tvDistination.text = myOrderList[position].dropOffDetails
-        holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus, mContext)
+        holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus.toString(), mContext)
 
-        val ORDER_STATUS = myOrderList[position].orderStatus
+        val ORDER_STATUS = myOrderList[position].orderStatus.toString()
         if (ORDER_STATUS == ORDER_CANCELLED || ORDER_STATUS == ORDER_CANCELLED_BY_SYSTEM || ORDER_STATUS == ORDER_CANCELLED_BY_SUPPORT)
             holder.ivStatusIcon.setImageDrawable(ContextCompat.getDrawable(mContext, R.drawable.ic_cancel))
         else

@@ -355,6 +355,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isNotificationChat = false
         var isOrderFinished = true
         var isBankAccountFragment = false
+        var instance : MainActivity? = null
     }
 
     private var counter = 0
@@ -392,6 +393,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        instance = this
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)

@@ -221,7 +221,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     override fun onCreate() {
         super.onCreate()
-        mExplosionField = ExplosionField(this)
+        if (MainActivity.instance != null)
+            mExplosionField = ExplosionField.attach2Window(MainActivity.instance)
 
         notificationManager = NotificationManagerCompat.from(this)
         connectivityReceiver = ConnectivityReceiver()
@@ -505,7 +506,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
-    private fun setNotificationOnLockScreen(){
+    private fun setNotificationOnLockScreen() {
         mNotificationOverlayView = LayoutInflater.from(this).inflate(R.layout.push_notification_custom_view, null)
 
         val params: WindowManager.LayoutParams = when {
@@ -612,9 +613,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
                         //floating button is pressed
                         if (Math.abs(xDiff) < 5 && Math.abs(yDiff) < 5) {
-                            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"").isNotEmpty()) {
-                              startMainActivity()
-                            }else{
+                            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
+                                startMainActivity()
+                            } else {
                                 val intent = Intent(this@SocketService, LoginActivity::class.java)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 startActivity(intent)
@@ -655,7 +656,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                                 //fab x coordinates around the center
                                 && ((params.x >= (mWidth!!.div(2) - 100)) && (params.x <= (mWidth!!.div(2) + 100)))
                         ) {
-                            counterFab!!.visibility = View.GONE
+                           /* if (MainActivity.instance != null && mExplosionField != null)
+                                mExplosionField!!.explode(mOverlayView)
+                            else*/
+                                counterFab!!.visibility = View.GONE
                         }
 
 

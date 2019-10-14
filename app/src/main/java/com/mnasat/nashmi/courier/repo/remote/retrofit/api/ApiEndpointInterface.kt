@@ -111,7 +111,7 @@ interface ApiEndpointInterface {
     fun getOrdersId(): Deferred<Response<GetOrdersIdResponse>>
 
     @GET(ApiUrls.MY_ORDERS)
-    fun getMyOrders(): Deferred<Response<MyOrdersResponse>>
+    fun getMyOrders(@Query("PageIndex") pageIndex: Int,@Query("PageSize") pageSize: Int): Deferred<Response<MyOrdersResponse>>
 
 
     @GET(ApiUrls.PROFILE)

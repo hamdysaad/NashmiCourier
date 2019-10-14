@@ -1,116 +1,81 @@
-
 package com.mnasat.nashmi.courier.model.my_orders;
 
 import java.io.Serializable;
+import java.util.List;
+
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
 public class Response implements Serializable
 {
+    @SerializedName("pageIndex")
+    @Expose
+    private Integer pageIndex;
+    @SerializedName("totalPages")
+    @Expose
+    private Integer totalPages;
+    @SerializedName("totalCount")
+    @Expose
+    private Integer totalCount;
+    @SerializedName("hasPreviousPage")
+    @Expose
+    private Boolean hasPreviousPage;
+    @SerializedName("hasNextPage")
+    @Expose
+    private Boolean hasNextPage;
+    @SerializedName("items")
+    @Expose
+    private List<Item> items = null;
 
-    @SerializedName("id")
-    @Expose
-    private String id;
-    @SerializedName("orderStatus")
-    @Expose
-    private String orderStatus;
-    @SerializedName("pickup_Details")
-    @Expose
-    private String pickupDetails;
-    @SerializedName("dropOff_Details")
-    @Expose
-    private String dropOffDetails;
-    @SerializedName("name")
-    @Expose
-    private Object name;
-    @SerializedName("finalTotal")
-    @Expose
-    private Double finalTotal;
-    @SerializedName("orderNumber")
-    @Expose
-    private String orderNumber;
-    @SerializedName("createdAt")
-    @Expose
-    private String createdAt;
-    @SerializedName("orderType")
-    @Expose
-    private String orderType;
-    @SerializedName("extraFee")
-    @Expose
-    private String extraFee;
+
     private final static long serialVersionUID = -731527462332311882L;
 
-    public String getId() {
-        return id;
+
+    public Integer getPageIndex() {
+        return pageIndex;
     }
 
-
-    public String getOrderType() {
-        return orderType;
+    public void setPageIndex(Integer pageIndex) {
+        this.pageIndex = pageIndex;
     }
 
-    public String getExtraFee() {
-        return extraFee;
+    public Integer getTotalPages() {
+        return totalPages;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setTotalPages(Integer totalPages) {
+        this.totalPages = totalPages;
     }
 
-    public String getOrderStatus() {
-        return orderStatus;
+    public Integer getTotalCount() {
+        return totalCount;
     }
 
-    public void setOrderStatus(String orderStatus) {
-        this.orderStatus = orderStatus;
+    public void setTotalCount(Integer totalCount) {
+        this.totalCount = totalCount;
     }
 
-    public String getPickupDetails() {
-        return pickupDetails;
+    public Boolean getHasPreviousPage() {
+        return hasPreviousPage;
     }
 
-    public void setPickupDetails(String pickupDetails) {
-        this.pickupDetails = pickupDetails;
+    public void setHasPreviousPage(Boolean hasPreviousPage) {
+        this.hasPreviousPage = hasPreviousPage;
     }
 
-    public String getDropOffDetails() {
-        return dropOffDetails;
+    public Boolean getHasNextPage() {
+        return hasNextPage;
     }
 
-    public void setDropOffDetails(String dropOffDetails) {
-        this.dropOffDetails = dropOffDetails;
+    public void setHasNextPage(Boolean hasNextPage) {
+        this.hasNextPage = hasNextPage;
     }
 
-    public Object getName() {
-        return name;
+    public List<Item> getItems() {
+        return items;
     }
 
-    public void setName(Object name) {
-        this.name = name;
+    public void setItems(List<Item> items) {
+        this.items = items;
     }
-
-    public Double getFinalTotal() {
-        return finalTotal;
-    }
-
-    public void setFinalTotal(Double finalTotal) {
-        this.finalTotal = finalTotal;
-    }
-
-    public String getOrderNumber() {
-        return orderNumber;
-    }
-
-    public void setOrderNumber(String orderNumber) {
-        this.orderNumber = orderNumber;
-    }
-
-    public String getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
-    }
-
 }

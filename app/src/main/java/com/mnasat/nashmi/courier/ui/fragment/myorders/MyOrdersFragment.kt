@@ -17,12 +17,10 @@ import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyOrdersRecyclerAdapter
+import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.DRIVER_DOESNT_HAVE_ORDER
-import com.mnasat.nashmi.courier.utilis.DRIVER_HAS_ORDER_ASSIGNED
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
 
@@ -51,11 +49,15 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
         }
     }
 
-    private var layoutManager: RecyclerView.LayoutManager? = null
+    private var layoutManager: LinearLayoutManager? = null
     private var myOrdersAdapter: MyOrdersRecyclerAdapter? = null
     private lateinit var viewModel: MyOrdersViewModel
-    var myOrdersList = ArrayList<Response>()
+    var myOrdersList = ArrayList<Item>()
     private var mListener: OnMyOrdersFragmentInteractionListener? = null
+    private var scrollListener: EndlessRecyclerViewScrollListener? = null
+    private var isHasNextPage = false
+    private var pageIndex = 1
+    private var pageSize = 10
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -76,8 +78,9 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProviders.of(this).get(MyOrdersViewModel::class.java)
 
-        if (NetworkingUtils.isNetworkConnected)
-            viewModel.getMyOrders()
+        if (NetworkingUtils.isNetworkConnected) {
+            viewModel.getMyOrders(pageIndex, pageSize)
+        }
         else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
@@ -85,12 +88,18 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
             if (it == null || it.response == null) return@Observer
             progressBar.visibility = View.GONE
             when {
-                it.response.size > 0 -> {
-                    myOrdersList.addAll(it.response)
+                it.response.items.size > 0 -> {
+                    myOrdersList.addAll(it.response.items)
                     myOrdersAdapter?.notifyDataSetChanged()
+                    if (it.response.hasNextPage){
+                        isHasNextPage = true
+                        pageIndex++
+                    }else{
+                        isHasNextPage = false
+                    }
                 }
                 else -> {
-                    if (isAdded) {
+                    if (isAdded && it.response == null) {
                         noData?.visibility = View.VISIBLE
                         rvMyOrders.visibility = View.GONE
                     }
@@ -115,6 +124,22 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
         rvMyOrders.layoutManager = layoutManager
         rvMyOrders.setHasFixedSize(true)
         rvMyOrders.adapter = myOrdersAdapter
+
+
+        scrollListener = object : EndlessRecyclerViewScrollListener(layoutManager!!) {
+           override fun onLoadMore(page: Int, totalItemsCount: Int, view: RecyclerView) {
+               if (NetworkingUtils.isNetworkConnected && isHasNextPage) {
+                   viewModel.getMyOrders(pageIndex, pageSize)
+               }
+            }
+        }
+        rvMyOrders.addOnScrollListener(scrollListener!!)
+    }
+
+
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setToolbarTitle(getString(R.string.my_orders))
     }
 
     private fun activeAndDimmedBackground(activeView: TextView, dimmedView: TextView) {
@@ -122,11 +147,6 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
         activeView.setTextColor(ContextCompat.getColor(activity!!, R.color.white))
         dimmedView.background = ContextCompat.getDrawable(activity!!, R.drawable.curved_white_bg)
         dimmedView.setTextColor(ContextCompat.getColor(activity!!, R.color.outer_space))
-    }
-
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.my_orders))
     }
 
 

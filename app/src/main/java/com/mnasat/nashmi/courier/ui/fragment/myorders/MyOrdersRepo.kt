@@ -21,9 +21,9 @@ class MyOrdersRepo {
 
 
 
-    suspend fun getMyOrders(responseListener: ResponseListener) {
+    suspend fun getMyOrders(pageIndex: Int,pageSize: Int,responseListener: ResponseListener) {
         try {
-            val result = ApiManager().networkInterface.getMyOrders().await()
+            val result = ApiManager().networkInterface.getMyOrders(pageIndex,pageSize).await()
             when {
                 result.code() == 200 -> responseListener.onSuccess(result)
                 result.code() == 500 || result.code() == 400  -> responseListener.onFailure()
