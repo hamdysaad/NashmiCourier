@@ -119,7 +119,8 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
             ivClose -> {
                 if (NetworkingUtils.isNetworkConnected)
                     dialog?.dismiss()
-                Toast.makeText(context, context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                else
+                    Toast.makeText(context, context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
             }
         }
