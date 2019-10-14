@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Nashmi</string>
-    <string name="app_name2">Nashmi Courier</string>
+    <string name="app_name">Shgardia</string>
+    <string name="app_name2">Shgardia</string>
 
 
     <string name="freshchat_file_provider_authority" translatable="false">com.mnasat.nashmi.courier.provider</string>
@@ -98,7 +98,7 @@
     <string name="write_your_phone_number">Please write your phone number</string>
     <string name="phone_number">Phone number</string>
     <string name="verification_code_is_not_correct">The verification code is not correct</string>
-    <string name="with_nashmi_dont_worry">Nashmi Delivers Everything</string>
+    <string name="with_nashmi_dont_worry">Shgardia Deliver Everything</string>
     <string name="we_will_send_activitation_code" tools:ignore="MissingTranslation">We\'ll send you an activation code to document your account</string>
     <string name="id_number">Id number</string>
     <string name="identity_photo">Identity photo</string>
@@ -325,7 +325,7 @@
     <string name="code_expired">Code expired, please try to resend code</string>
     <string name="call_custom_support">Call custom support</string>
     <string name="account_is_suspended">Account is suspended</string>
-    <string name="nasmi_service">Nashmi Service</string>
+    <string name="nasmi_service">Shqardi Service</string>
     <string name="nashmi_service_running">Background service is running</string>
     <string name="extra">Extra</string>
     <string name="_0_sar">0 SAR</string>

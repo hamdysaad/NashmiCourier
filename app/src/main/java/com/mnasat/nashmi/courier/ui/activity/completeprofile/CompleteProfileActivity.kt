@@ -150,37 +150,41 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         if (resultCode == Activity.RESULT_OK) {
             if (requestCode == RC_OPEN_GALLERY) {
                 val mimeType = getMimeType(baseContext, data)
-                if (mimeType!!.contains("image")) {
-                    try {
+                if (mimeType != null) {
+                    if (mimeType.contains("image")) {
+                        try {
 
-                        bitmap = getImageFromGallery(this, data)
-                        if (bitmap != null) {
-                            base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                            bitmap = getImageFromGallery(this, data)
+                            if (bitmap != null) {
+                                base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                            }
+
+                            when (type) {
+                                1 -> {
+                                    isProfilePhotoSelected = true
+                                    userImageContainer.setBackgroundResource(android.R.color.transparent)
+                                    iv_profile_picture.setImageBitmap(bitmap)
+                                    user.profilePicture = base64Image
+
+                                }
+                                2 -> {
+                                    isPhotoIdSelected = true
+                                    ivIdPhoto.setImageBitmap(bitmap)
+                                    user.nationalIdPicture = base64Image
+                                }
+                            }
+                        } catch (e: ArrayIndexOutOfBoundsException) {
+                            e.printStackTrace()
+                        } catch (e: RuntimeException) {
+                            e.printStackTrace()
+                        } catch (e: FileNotFoundException) {
+                            e.printStackTrace()
                         }
 
-                        when (type) {
-                            1 -> {
-                                isProfilePhotoSelected = true
-                                userImageContainer.setBackgroundResource(android.R.color.transparent)
-                                iv_profile_picture.setImageBitmap(bitmap)
-                                user.profilePicture = base64Image
-
-                            }
-                            2 -> {
-                                isPhotoIdSelected = true
-                                ivIdPhoto.setImageBitmap(bitmap)
-                                user.nationalIdPicture = base64Image
-                            }
-                        }
-                    } catch (e: ArrayIndexOutOfBoundsException) {
-                        e.printStackTrace()
-                    } catch (e : RuntimeException){
-                        e.printStackTrace()
-                    } catch (e : FileNotFoundException){
-                        e.printStackTrace()
+                    } else {
+                        Toast.makeText(this@CompleteProfileActivity, "Invalid format", Toast.LENGTH_SHORT).show()
                     }
-
-                } else {
+                }else{
                     Toast.makeText(this@CompleteProfileActivity, "Invalid format", Toast.LENGTH_SHORT).show()
                 }
             } else {

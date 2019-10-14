@@ -13,8 +13,8 @@
     <string name="server_failure_message">رسالة خطا من الخادم</string>
     <string name="langauge_code">ar</string>
     <string name="change_langauge">English</string>
-    <string name="app_name">نشمي</string>
-    <string name="app_name2">مندوب نشمي</string>
+    <string name="app_name">الشقردية</string>
+    <string name="app_name2">الشقردية</string>
     <string name="login_with_phone">التسجيل برقم الجوال</string>
     <string name="or">او</string>
     <string name="skip_without_login">متابعة بدون تسجيل</string>
@@ -84,7 +84,7 @@
 
     <string name="mail_address_required">البريد الاكترونى مطلوب</string>
     <string name="verification_code_is_not_correct">الرقم التاكيدى غير صحيح</string>
-    <string name="with_nashmi_dont_worry">نشمى يوصل اى شئ</string>
+    <string name="with_nashmi_dont_worry">الشقردي يسوي أي شي</string>
     <string name="we_will_send_activitation_code">سنرسل لك رمز التفعيل لتوثيق حسابك</string>
     <string name="id_number">رقم الهوية</string>
     <string name="identity_photo">صورة الهوية</string>
@@ -253,7 +253,7 @@
     <string name="order_delivering">بالطريق</string>
     <string name="order_delivered">تم التوصيل</string>
     <string name="order_cancelled">تم الإلغاء</string>
-    <string name="order_cancelled_by_system">لا يوجد نشمى</string>
+    <string name="order_cancelled_by_system">لا يوجد شقردى</string>
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
     <string name="notes">ملاحظات</string>
     <string name="delivery_fee">رسوم التوصيل</string>
@@ -305,8 +305,8 @@
     <string name="code_expired">كود التحقق غير صالح,يرجى اعادة ارسال الكود</string>
     <string name="call_custom_support">الاتصال بالدعم الفنى</string>
     <string name="account_is_suspended">الحساب معلق</string>
-    <string name="nasmi_service">خدمة نشمى</string>
-    <string name="nashmi_service_running">خدمة نشمى تعمل</string>
+    <string name="nasmi_service">خدمة شقردى</string>
+    <string name="nashmi_service_running">خدمة شقردى تعمل</string>
     <string name="extra">اضافى</string>
     <string name="_0_sar">ريال 0</string>
     <string name="extra_fees">رسوم اضافية</string>

@@ -177,24 +177,23 @@
                 android:id="@+id/tvRecived"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="20dp"
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="8dp"
                 android:text="@string/received"
                 android:textColor="@color/manatee"
                 app:layout_constraintBottom_toBottomOf="@+id/ivStatusIcon"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/ivStatusIcon"
                 app:layout_constraintTop_toTopOf="@+id/ivStatusIcon" />
 
             <ImageView
                 android:id="@+id/ivStatusIcon"
-                android:layout_width="10dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="25dp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.29"
                 app:layout_constraintStart_toEndOf="@+id/guideline4"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ic_recived" />
