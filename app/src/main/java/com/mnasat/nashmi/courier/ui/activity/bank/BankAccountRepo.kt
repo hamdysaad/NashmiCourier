@@ -136,6 +136,9 @@ class BankAccountRepo {
 
     var _deleteBankAccountLiveData : MutableLiveData<BanksListResponse> = MutableLiveData()
     var deleteBankAccountLiveData :LiveData<BanksListResponse> = _deleteBankAccountLiveData
+
+    var messageLiveData : MutableLiveData<String> = MutableLiveData()
+
     fun deleteBankAccount(request : SetBankAccAsPrimaryModel) {
         ApiManager().networkInterface.deleteBankAccount(request)
                 .subscribeOn(Schedulers.io())
@@ -150,8 +153,11 @@ class BankAccountRepo {
                     }
 
                     override fun onNext(response: Response<BanksListResponse>) {
-                        val deleteBankAccountResponse = response.body()
+                        val deleteBankAccountResponse = response.body() as BanksListResponse
                         _deleteBankAccountLiveData.postValue(deleteBankAccountResponse)
+                        if (response.code() != 200){
+                            messageLiveData.postValue(deleteBankAccountResponse.message)
+                        }
 
                     }
 
@@ -161,6 +167,35 @@ class BankAccountRepo {
                 })
     }
 
+
+
+
+    var _primaryBankAccountLiveData : MutableLiveData<SetBankAccAsPrimaryResponse> = MutableLiveData()
+    var primaryBankAccountLiveData :LiveData<SetBankAccAsPrimaryResponse> = _primaryBankAccountLiveData
+    fun setPrimaryBankAccount(request : SetBankAccAsPrimaryModel) {
+        ApiManager().networkInterface.setPrimaryBankAccount(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<SetBankAccAsPrimaryResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<SetBankAccAsPrimaryResponse>) {
+                        val response = response.body()
+                        _primaryBankAccountLiveData.postValue(response)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+                    }
+                })
+    }
 
 
 

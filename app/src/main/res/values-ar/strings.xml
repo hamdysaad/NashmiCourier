@@ -314,6 +314,7 @@
     <string name="shgardi_service">خدمة شقردى</string>
     <string name="search_bank">بحث</string>
     <string name="bank_name_not_empty">من فضلك اختر البنك</string>
+    <string name="make_default">الاساسي</string>
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
         <item>التقاط الطلب</item>

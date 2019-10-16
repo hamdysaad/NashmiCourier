@@ -334,6 +334,7 @@
     <string name="service_fees">Service fees</string>
     <string name="shgardi_service">Shgardi service</string>
     <string name="search_bank">Search bank</string>
+    <string name="make_default">Make default</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -22,6 +23,7 @@ import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.STATUS_Failure
 import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
 import dmax.dialog.SpotsDialog
 
@@ -29,6 +31,13 @@ import dmax.dialog.SpotsDialog
 const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
 
 class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapter.OnBankAccountAdapterListener {
+
+    override fun onSetPrimary(position: Int, oldPosition: Int, accountId: String) {
+
+        oldPrimaryAccountPosition = oldPosition
+        newPrimaryAccountPosition = position
+        model.setPrimaryBankAccount(accountId)
+    }
 
     override fun onItemRemoved(position: Int, bankId: String) {
         dialog?.show()
@@ -45,6 +54,8 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
     private var bankAccountsList: ArrayList<Item> = ArrayList()
     private var deletedBankItemPosition = -1
     private var dialog: AlertDialog? = null
+    private var oldPrimaryAccountPosition = -1
+    private var newPrimaryAccountPosition = -1
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -81,13 +92,20 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
         observeGetBankAccountsLiveData()
         observeDeleteBankAccount()
+        observeSetPrimaryBankAccount()
     }
 
 
     private fun observeDeleteBankAccount() {
+        model.message.observe(viewLifecycleOwner, Observer {
+            if (it == STATUS_Failure){
+                dialog?.dismiss()
+                Toast.makeText(activity,it,Toast.LENGTH_SHORT).show()
+            }
+
+        })
         model.deleteBankLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
-
             dialog?.dismiss()
             if (it.status == STATUS_SUCCESS) {
                 bankAccountsList.removeAt(deletedBankItemPosition)
@@ -97,9 +115,24 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
     }
 
 
+    private fun observeSetPrimaryBankAccount(){
+        model.primaryLiveData.observe(viewLifecycleOwner, Observer {
+            if (it == null) return@Observer
+
+            if (it.status == STATUS_SUCCESS) {
+                if (oldPrimaryAccountPosition != -1) {
+                    bankAccountsList[oldPrimaryAccountPosition].isPrimary = false
+                    bankAccountsAdapter!!.notifyItemChanged(oldPrimaryAccountPosition)
+                }
+                bankAccountsList[newPrimaryAccountPosition].isPrimary = true
+                bankAccountsAdapter!!.notifyItemChanged(newPrimaryAccountPosition)
+            }
+        })
+    }
+
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = BankAccountsAdapter(bankAccountsList, this)
+        bankAccountsAdapter = BankAccountsAdapter(bankAccountsList, activity!!,this)
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter

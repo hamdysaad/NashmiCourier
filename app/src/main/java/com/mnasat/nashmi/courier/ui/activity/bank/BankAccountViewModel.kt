@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAcco
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryModel
+import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
 import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
 import com.mnasat.nashmi.courier.utilis.*
 import retrofit2.Response
@@ -43,10 +44,18 @@ class BankAccountViewModel : ViewModel() {
     }
 
     var deleteBankLiveData : LiveData<BanksListResponse> = repository!!.deleteBankAccountLiveData
+    var messageLiveData : LiveData<String> = repository!!.messageLiveData
     fun deleteBankAccount(bankId: String){
         val request = SetBankAccAsPrimaryModel()
         request.id = bankId
         repository!!.deleteBankAccount(request)
+    }
+
+    var primaryLiveData : LiveData<SetBankAccAsPrimaryResponse> = repository!!.primaryBankAccountLiveData
+    fun setPrimaryBankAccount(bankId: String){
+        val request = SetBankAccAsPrimaryModel()
+        request.id = bankId
+        repository!!.setPrimaryBankAccount(request)
     }
 
     fun getBankAccounts(): MutableLiveData<GetBankAccountsResponse> {
@@ -72,6 +81,8 @@ class BankAccountViewModel : ViewModel() {
     fun getBanksList(){
         repository!!.getBanksList()
     }
+
+
 
     override fun onCleared() {
         super.onCleared()
