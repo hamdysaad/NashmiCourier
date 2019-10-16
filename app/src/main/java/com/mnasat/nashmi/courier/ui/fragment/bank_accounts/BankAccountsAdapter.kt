@@ -22,7 +22,8 @@ import java.util.ArrayList
 class BankAccountsAdapter (var bankAccountsList: ArrayList<Item>, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>(){
 
     interface OnBankAccountAdapterListener {
-        fun onItemRemoved(position: Int)
+        fun onItemRemoved(position: Int,bankId: String)
+//        fun onBankTextItemClick(holder: ViewHolder,position: Int)
     }
 
 
@@ -38,8 +39,10 @@ class BankAccountsAdapter (var bankAccountsList: ArrayList<Item>, var mListener:
         holder.tvAccountNumber.text = bankAccountsList[position].number
 
         holder.itemView.setOnClickListener {
-            mListener.onItemRemoved(position)
+            mListener.onItemRemoved(position,bankAccountsList[position].id)
         }
+
+
     }
 
     override fun getItemCount(): Int {

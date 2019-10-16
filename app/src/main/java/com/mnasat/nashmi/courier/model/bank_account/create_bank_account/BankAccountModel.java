@@ -18,10 +18,22 @@ public class BankAccountModel implements Serializable
     @SerializedName("iban")
     @Expose
     private String iban;
+    @SerializedName("bankId")
+    @Expose
+    private String bankId;
+
     private final static long serialVersionUID = -1315099024757140692L;
 
     public String getName() {
         return name;
+    }
+
+    public String getBankId() {
+        return bankId;
+    }
+
+    public void setBankId(String bankId) {
+        this.bankId = bankId;
     }
 
     public void setName(String name) {

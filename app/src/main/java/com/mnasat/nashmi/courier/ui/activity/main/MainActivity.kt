@@ -79,13 +79,13 @@ import kotlin.coroutines.CoroutineContext
 
 const val MENU_HOME = 0
 const val PERSONAL_PROFILE = 1
-const val MENU_MY_ORDERS = 1
-const val MENU_MY_BALANCE = 2
-const val MENU_MY_WALLET = 3
-const val MENU_BANK_ACCOUNT = 4
-const val MENU_LIVE_SUPPORT = 4
-const val MENU_CALL_US = 5
-const val MENU_SETTINGS = 6
+const val MENU_MY_ORDERS = 2
+const val MENU_MY_BALANCE = 3
+const val MENU_MY_WALLET = 4
+const val MENU_BANK_ACCOUNT = 5
+const val MENU_LIVE_SUPPORT = 6
+const val MENU_CALL_US = 7
+const val MENU_SETTINGS = 8
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -265,7 +265,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     override fun onOrderProcessFragmentInteract() {
-        sharedViewModel.orderCancelledBySystemLiveData.value= false
+        sharedViewModel.orderCancelledBySystemLiveData.value = false
         restartOrderCycle()
     }
 
@@ -276,14 +276,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun onOrderProcessFragmentInteractRate(orderId: String,userId: String,userName: String, userProfileImage: String) {
+    override fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
         if (NetworkingUtils.isNetworkConnected) {
             this.orderId = orderId
             this.userId = userId
             rateDialog = RateDialog()
             counter++
             if (counter < 2)
-                rateDialog?.showDialog(this,userName, userProfileImage, object : RateDialog.RateDialogListener {
+                rateDialog?.showDialog(this, userName, userProfileImage, object : RateDialog.RateDialogListener {
                     override fun onSendRate(rateInfo: RateInfo) {
                         callRateUser(rateInfo)
                     }
@@ -355,7 +355,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isNotificationChat = false
         var isOrderFinished = true
         var isBankAccountFragment = false
-        var instance : MainActivity? = null
+        var instance: MainActivity? = null
     }
 
     private var counter = 0
@@ -648,12 +648,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    private fun checkFloatingButtonOverlayPermission(){
+    private fun checkFloatingButtonOverlayPermission() {
         // To prevent starting the service if the required permission is NOT granted.
         if (Build.VERSION.SDK_INT == Build.VERSION_CODES.M) {
             if (!Settings.canDrawOverlays(this)) {
                 //Permission is not available. Display error text.
-               Toast.makeText(this,"Permission is not granted",Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Permission is not granted", Toast.LENGTH_SHORT).show()
             }
         } /*else {
             super.onActivityResult(requestCode, resultCode, data)
@@ -727,11 +727,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun prepareLoggedInMenuItems(driverBalance: String) {
         menuList.clear()
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
-//        menuList.add(MenuModel(getString(R.string.personal_profile), R.drawable.ic_menu_1, ""))
+        menuList.add(MenuModel(getString(R.string.personal_profile), R.drawable.ic_menu_1, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_wallet).plus("      ").plus(driverBalance), R.drawable.ic_menu_5, ""))
-        // menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
+        menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
@@ -768,9 +768,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
-            /*PERSONAL_PROFILE -> {
+            PERSONAL_PROFILE -> {
                 setFragmentDestination(R.id.personalProfileFragment, null)
-            }*/
+            }
             MENU_MY_ORDERS -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.myOrdersFragment, null)
@@ -795,14 +795,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
             }
-            /* 4 -> {
-                 if (NetworkingUtils.isNetworkConnected) {
-                     setFragmentDestination(R.id.bankAccountsFragment, null)
-                     isOrderRunning()
-                 } else
-                     startActivity(Intent(this, NoInternetConnection::class.java))
+            MENU_BANK_ACCOUNT -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.bankAccountsFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
 
-             }*/
+            }
             MENU_LIVE_SUPPORT -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     Intercom.client().displayMessenger()
@@ -1057,8 +1057,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
         job?.cancel()
     }
-
-
 
 
 }

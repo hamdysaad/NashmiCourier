@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBa
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
+import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
@@ -186,6 +187,11 @@ interface ApiEndpointInterface {
     @POST(ApiUrls.SET_BANK_ACCOUNT_PRIMARY)
     fun setPrimaryBankAccount(@Body request: SetBankAccAsPrimaryModel): Observable<Response<SetBankAccAsPrimaryResponse>>
 
-    @DELETE(ApiUrls.DELETE_BANK_ACCOUNT)
-    fun deleteBankAccount(@Body request: SetBankAccAsPrimaryModel): Observable<Response<SetBankAccAsPrimaryResponse>>
+    @HTTP(method = "DELETE", path = ApiUrls.DELETE_BANK_ACCOUNT, hasBody = true)
+    fun deleteBankAccount(@Body request: SetBankAccAsPrimaryModel): Observable<Response<BanksListResponse>>
+
+
+    @GET(ApiUrls.GET_BANKS_LIST)
+    fun getBanksList( ): Observable<Response<BanksListResponse>>
+
 }

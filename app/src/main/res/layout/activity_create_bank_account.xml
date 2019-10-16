@@ -116,7 +116,7 @@
             android:elevation="5dp"
             android:ems="10"
             android:hint="@string/enter_your_bank_name"
-            android:inputType="textPersonName"
+            android:focusable="false"
             android:paddingStart="15dp"
             android:paddingTop="5dp"
             android:paddingEnd="15dp"

@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBa
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
+import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
@@ -104,16 +105,14 @@ class BankAccountRepo {
     }
 
 
+    var _banksListLiveData : MutableLiveData<BanksListResponse> = MutableLiveData()
+    var banksLitsLiveData :LiveData<BanksListResponse> = _banksListLiveData
 
-
-    var _deleteBankAccountLiveData : MutableLiveData<SetBankAccAsPrimaryResponse> = MutableLiveData()
-    var deleteBankAccountLiveData :LiveData<SetBankAccAsPrimaryResponse> = _deleteBankAccountLiveData
-
-    fun deleteBankAccount(request : SetBankAccAsPrimaryModel) {
-        ApiManager().networkInterface.deleteBankAccount(request)
+    fun getBanksList(){
+        ApiManager().networkInterface.getBanksList()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<SetBankAccAsPrimaryResponse>> {
+                .subscribe(object : Observer<Response<BanksListResponse>> {
                     override fun onComplete() {
 
                     }
@@ -122,7 +121,35 @@ class BankAccountRepo {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<SetBankAccAsPrimaryResponse>) {
+                    override fun onNext(response: Response<BanksListResponse>) {
+                        val banksListResponse = response.body()
+                        _banksListLiveData.postValue(banksListResponse)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+                    }
+                })
+    }
+
+
+    var _deleteBankAccountLiveData : MutableLiveData<BanksListResponse> = MutableLiveData()
+    var deleteBankAccountLiveData :LiveData<BanksListResponse> = _deleteBankAccountLiveData
+    fun deleteBankAccount(request : SetBankAccAsPrimaryModel) {
+        ApiManager().networkInterface.deleteBankAccount(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<BanksListResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<BanksListResponse>) {
                         val deleteBankAccountResponse = response.body()
                         _deleteBankAccountLiveData.postValue(deleteBankAccountResponse)
 

@@ -46,7 +46,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         }
     }
 
-     val TAG = CompleteProfileActivity::class.java.simpleName
+    val TAG = CompleteProfileActivity::class.java.simpleName
     var user: User = User()
     var type: Int = 0
 
@@ -77,7 +77,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                 .setAllowMultiplePickInGallery(true)
 
 
-        model.getRegions()
+        if (NetworkingUtils.isNetworkConnected)
+            model.getRegions()
         model.regionListResponse.observe(this, Observer {
             if (it != null)
                 regionList = it
@@ -184,7 +185,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                     } else {
                         Toast.makeText(this@CompleteProfileActivity, "Invalid format", Toast.LENGTH_SHORT).show()
                     }
-                }else{
+                } else {
                     Toast.makeText(this@CompleteProfileActivity, "Invalid format", Toast.LENGTH_SHORT).show()
                 }
             } else {

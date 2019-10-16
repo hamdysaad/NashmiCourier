@@ -319,6 +319,7 @@
     <string name="account_no">Account No.</string>
     <string name="iban">IBAN</string>
     <string name="min">Minimum characters must be 15</string>
+    <string name="bank_name_not_empty">Please select bank name</string>
     <string name="max">Maximum characters are 100</string>
     <string name="max_30">Maximum characters are 30</string>
     <string name="max_60">Maximum characters are 60</string>
@@ -332,6 +333,7 @@
     <string name="extra_fees">Extra fees</string>
     <string name="service_fees">Service fees</string>
     <string name="shgardi_service">Shgardi service</string>
+    <string name="search_bank">Search bank</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>
