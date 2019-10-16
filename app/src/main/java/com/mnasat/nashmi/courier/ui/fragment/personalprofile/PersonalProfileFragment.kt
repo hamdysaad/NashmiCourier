@@ -109,7 +109,8 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
 
 
                 model.completeProfileResponse.observe(this, Observer {
-                    user.accessToken = it!!.response.accessToken
+                    if (it == null || it.response == null) return@Observer
+                    user.accessToken = it.response.accessToken
                     user.refreshToken = it.response.refreshToken
                     user.name = profileInfo.fullName
                     user.email = profileInfo.email
@@ -127,6 +128,12 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
 
                 model.failureMessage.observe(this, Observer {
                     Toast.makeText(context, getString(R.string.server_failure_message).plus(R.string.new_line).plus(it), Toast.LENGTH_LONG).show()
+                })
+
+                model.status.observe(this, Observer {
+                    if (it == STATUS_SUCCESS){
+                        Toast.makeText(activity,getString(R.string.profile_updated),Toast.LENGTH_SHORT).show()
+                    }
                 })
 
                 rootView.btn_save_profile_edits.isEnabled = false
