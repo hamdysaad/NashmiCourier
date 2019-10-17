@@ -69,6 +69,7 @@ const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
 const val EXTRA_FEES = "3"
 const val ORDER_PACKAGE = "2"
+const val NORMAL_ORDER = "1"
 
 class OrderProcessFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
@@ -79,7 +80,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
         fun onOrderProcessFragmentInteract(userData: Response)
-        fun onOrderProcessFragmentInteractRate(orderId: String,userId: String,userName: String, userProfileImage: String)
+        fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String)
     }
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -102,6 +103,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
+    private var orderType = NORMAL_ORDER
     private var isExpanded: Boolean = false
     private var deliveryFeeAfterDiscount = 0.0
     private var isThereDiscount: Boolean = false
@@ -116,7 +118,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         try {
             if (id == 1) {
                 Log.d(TAG, "step " + step)
-                updateOrderState(true)
+
+                when {
+                    orderType != NORMAL_ORDER -> updateOrderState(false)
+                    else -> updateOrderState(true)
+                }
+
             }
 
         } catch (e: java.lang.Exception) {
@@ -208,8 +215,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private var numberOfMessages = 0
     val orderProcessViewModel by viewModels<OrderProcessViewModel>()
     private var orderNumber: String? = null
-    private var userId : String = ""
-    private var userName : String = ""
+    private var userId: String = ""
+    private var userName: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -527,14 +534,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
 
 
-                    if (response.order.orderType != null){
-                        if (response.order.orderType == EXTRA_FEES){
+                    if (response.order.orderType != null) {
+                        orderType = response.order.orderType
+                        if (response.order.orderType == EXTRA_FEES) {
                             orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
                             btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_darkpink)
                             setStepsColors(R.color.dark_pink)
 
 
-                        }else if(response.order.orderType == ORDER_PACKAGE){
+                        } else if (response.order.orderType == ORDER_PACKAGE) {
                             orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
                             btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered__international_yellow)
                             setStepsColors(R.color.international_orange)
@@ -601,7 +609,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private fun setStepsColors(@ColorRes colorId:Int){
+    private fun setStepsColors(@ColorRes colorId: Int) {
         step_view_order_process.state
                 .selectedStepNumberColor(ContextCompat.getColor(activity!!, R.color.white))
                 .selectedCircleColor(ContextCompat.getColor(activity!!, colorId))
@@ -622,9 +630,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (it == 4) {
                     if (NetworkingUtils.isNetworkConnected) {
                         if (orderId.isNullOrEmpty())
-                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""),userId,userName, userImage)
+                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""), userId, userName, userImage)
                         else
-                            mListener?.onOrderProcessFragmentInteractRate(orderId!!,userId,userName, userImage)
+                            mListener?.onOrderProcessFragmentInteractRate(orderId!!, userId, userName, userImage)
 
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()
@@ -700,24 +708,18 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         model.orderStatusResponse.observe(this, Observer {
             Log.d(TAG, "Socket: Order updated")
 
-            /* updateOrderStatusModel.status = Parser.getOrderStatusFromJson(it!!)
-             this.step = updateOrderStatusModel.status - 2*/
             step++
 
             updateOrderState(false)
 
-            /* moveToNextStep(step)
-             if (cancelOrderContainer != null)
-                 cancelOrderContainer.visibility = View.GONE
-             userData?.isDisableCancelOrder = true
-             orderStatus.postValue(step)*/
+
         })
     }
 
     private fun observeSocketOrderClosedBySystem() {
         model.closeOrderBySystemResponse.observe(this, Observer {
             if (it) {
-                sharedViewModel.orderCancelledBySystemLiveData.value= false
+                sharedViewModel.orderCancelledBySystemLiveData.value = false
                 doToast(context!!, "order canceled by system")
                 finishOrder()
                 mListener?.onOrderProcessFragmentInteract()
