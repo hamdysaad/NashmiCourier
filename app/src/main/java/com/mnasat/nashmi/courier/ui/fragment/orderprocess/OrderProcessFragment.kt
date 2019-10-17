@@ -70,6 +70,7 @@ const val DROP_OFF_LOCATION_MARKER = 3
 const val EXTRA_FEES = "3"
 const val ORDER_PACKAGE = "2"
 const val NORMAL_ORDER = "1"
+const val SPECIAL_ORDER = "4"
 
 class OrderProcessFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
@@ -312,7 +313,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         }
 
         FastSave.getInstance().saveObject(CLIENT_DATA, response)
-        step_view_order_process.go(step, true)
+        if (orderType != SPECIAL_ORDER)
+            step_view_order_process.go(step, true)
         btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()
 
 
@@ -536,16 +538,22 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                     if (response.order.orderType != null) {
                         orderType = response.order.orderType
-                        if (response.order.orderType == EXTRA_FEES) {
-                            orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
-                            btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_darkpink)
-                            setStepsColors(R.color.dark_pink)
-
-
-                        } else if (response.order.orderType == ORDER_PACKAGE) {
-                            orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
-                            btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered__international_yellow)
-                            setStepsColors(R.color.international_orange)
+                        when {
+                            response.order.orderType == EXTRA_FEES -> {
+                                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
+                                btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_darkpink)
+                                setStepsColors(R.color.dark_pink)
+                            }
+                            response.order.orderType == ORDER_PACKAGE -> {
+                                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
+                                btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered__international_yellow)
+                                setStepsColors(R.color.international_orange)
+                            }
+                            response.order.orderType == SPECIAL_ORDER -> {
+                                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_selective_yellow_header)
+                                btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_selective_yellow)
+                                setSpecialOrderStepsColors(R.color.selective_yellow)
+                            }
                         }
                     }
                 }
@@ -596,10 +604,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 updateOrderStatusModel.status = status
                 Log.d(TAG, "Status " + updateOrderStatusModel.status)
                 Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-                if (step < 4)
-                    step_view_order_process.go(step, true)
-                else
-                    step_view_order_process.done(true)
+
+                if (orderType != SPECIAL_ORDER) {
+                    if (step < 4)
+                        step_view_order_process.go(step, true)
+                    else
+                        step_view_order_process.done(true)
+                }
 
                 orderStatus.postValue(step)
                 orderStep.postValue(step)
@@ -621,32 +632,72 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 .commit()
     }
 
+    private fun setSpecialOrderStepsColors(@ColorRes colorId: Int) {
+        step_view_order_process.state
+                .stepsNumber(2)
+                .selectedStepNumberColor(ContextCompat.getColor(activity!!, R.color.white))
+                .selectedCircleColor(ContextCompat.getColor(activity!!, colorId))
+                .selectedTextColor(ContextCompat.getColor(activity!!, R.color.white))
+                .nextStepLineColor(ContextCompat.getColor(activity!!, colorId))
+                .nextTextColor(ContextCompat.getColor(activity!!, R.color.darkgray))
+                .doneStepLineColor(ContextCompat.getColor(activity!!, colorId))
+                .doneCircleColor(ContextCompat.getColor(activity!!, colorId))
+                .commit()
+    }
+
     private fun observeOrderStatusLiveData() {
         orderStatus.observe(this, Observer {
             if (it != null) {
-                if (it >= 2) {
-                    cancelOrderContainer.visibility = View.GONE
+                if (orderType != SPECIAL_ORDER) {
+                    if (it >= 2) {
+                        cancelOrderContainer.visibility = View.GONE
+                    }
+                    if (it == 4) {
+                        if (NetworkingUtils.isNetworkConnected) {
+                            if (orderId.isNullOrEmpty())
+                                mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""), userId, userName, userImage)
+                            else
+                                mListener?.onOrderProcessFragmentInteractRate(orderId!!, userId, userName, userImage)
+
+                            finishOrder()
+                            mListener?.onOrderProcessFragmentInteract()
+
+                        } else
+                            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    }
+                    try {
+                        tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[it - 1].toString()
+                        btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[it - 1].toString()
+                    } catch (e: ArrayIndexOutOfBoundsException) {
+
+                    }
+
+                }else{
+
+
+                    if (it == 2) {
+                        if (NetworkingUtils.isNetworkConnected) {
+                            if (orderId.isNullOrEmpty())
+                                mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""), userId, userName, userImage)
+                            else
+                                mListener?.onOrderProcessFragmentInteractRate(orderId!!, userId, userName, userImage)
+
+                            finishOrder()
+                            mListener?.onOrderProcessFragmentInteract()
+
+                        } else
+                            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    }
+                    try {
+                        tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.special_order_arr_order_steps)[it - 1].toString()
+                        btnChangeStatus.text = context!!.resources.getStringArray(R.array.special_btn_arr_order_steps)[it - 1].toString()
+                    } catch (e: ArrayIndexOutOfBoundsException) {
+
+                    }
+
+
+
                 }
-                if (it == 4) {
-                    if (NetworkingUtils.isNetworkConnected) {
-                        if (orderId.isNullOrEmpty())
-                            mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""), userId, userName, userImage)
-                        else
-                            mListener?.onOrderProcessFragmentInteractRate(orderId!!, userId, userName, userImage)
-
-                        finishOrder()
-                        mListener?.onOrderProcessFragmentInteract()
-
-                    } else
-                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
-                try {
-                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[it - 1].toString()
-                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[it - 1].toString()
-                } catch (e: ArrayIndexOutOfBoundsException) {
-
-                }
-
             }
         })
     }
@@ -834,9 +885,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun moveToNextStep(status: Int) {
         try {
             step_view_order_process.go(status, true)
-            if (status < 5) {
-                tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status - 1].toString()
-                btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status - 1].toString()
+            when {
+                orderType != SPECIAL_ORDER -> if (status < 5) {
+                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status - 1].toString()
+                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status - 1].toString()
+                }
+                else -> if (status < 5) {
+                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.special_order_arr_order_steps)[status - 1].toString()
+                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.special_btn_arr_order_steps)[status - 1].toString()
+                }
             }
         } catch (e: NullPointerException) {
             e.printStackTrace()

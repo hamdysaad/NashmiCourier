@@ -121,7 +121,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/ashgrey"
                 app:layout_constraintBottom_toTopOf="@+id/guideline2"
-                app:layout_constraintEnd_toEndOf="@+id/textView12"
+                app:layout_constraintEnd_toEndOf="@+id/tvDistanceDummy"
                 tools:text="2.5Km" />
 
             <androidx.constraintlayout.widget.Guideline
@@ -132,13 +132,13 @@
                 app:layout_constraintGuide_percent="0.5" />
 
             <TextView
-                android:id="@+id/textView12"
+                android:id="@+id/tvDistanceDummy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:text="@string/total_distance"
                 android:textColor="@color/outer_space"
-                app:layout_constraintEnd_toStartOf="@+id/imageView7"
+                app:layout_constraintEnd_toStartOf="@+id/ivLocation"
                 app:layout_constraintTop_toBottomOf="@+id/guideline2" />
 
             <TextView
@@ -162,11 +162,11 @@
                 app:layout_constraintTop_toBottomOf="@+id/guideline2" />
 
             <ImageView
-                android:id="@+id/imageView7"
+                android:id="@+id/ivLocation"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                app:layout_constraintBottom_toTopOf="@+id/textView12"
+                app:layout_constraintBottom_toTopOf="@+id/tvDistanceDummy"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvTotalDistance"
                 app:srcCompat="@drawable/ic_action_share_locationn" />

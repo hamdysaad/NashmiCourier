@@ -350,4 +350,17 @@
         <item>Completed delivery</item>
     </string-array>
 
+
+    <string-array name="special_order_arr_order_steps" tools:ignore="ExtraTranslation">
+        <item>Order Accepted</item>
+        <item>Completed delivery</item>
+    </string-array>
+
+
+    <string-array name="special_btn_arr_order_steps">
+        <item>Change status to completing delivery</item>
+        <item>Completed delivery</item>
+    </string-array>
+
+
 </resources>

@@ -18,6 +18,7 @@ import android.util.Log
 import android.view.*
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.Toast
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.os.postDelayed
 import androidx.core.view.MotionEventCompat
@@ -74,6 +75,7 @@ const val DROP_OFF_LOCATION_MARKER = 3
 const val DIMMED_MARKER_TAG = 4
 const val EXTRA_FEES = "3"
 const val ORDER_PACKAGE = "2"
+const val SPECIAL_SERVICE = "4"
 const val IS_EXTRA = "0.0"
 
 
@@ -770,15 +772,18 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         when {
             response.order.orderType == EXTRA_FEES -> {
-
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_dark_pink_view)
-
             }
             response.order.orderType == ORDER_PACKAGE -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_orange_view)
 
+            }
+            response.order.orderType == SPECIAL_SERVICE ->{
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_selective_yellow_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_selective_yellow_view)
+                setSpecialOrderViews()
             }
             else -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_orange_header)
@@ -868,36 +873,17 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-    /* private
-     val gpsReceiver = object : BroadcastReceiver() {
-         override fun onReceive(context: Context, intent: Intent) {
-             try {
-                 if (intent.action == "android.location.PROVIDERS_CHANGED") {
-                     val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-                     if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-                         try {
-                             if (map != null) {
-                                 tvEnableGps.visibility = View.GONE
-                                 val currentLatLng = LatLng(lastLocation!!.latitude, lastLocation!!.longitude)
-                                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f)
-                                 )
- //                            activeMarkerId = placeMarkerVectorOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                                 mapMarker = placeCustomMarkerOnMap(currentLatLng, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                             }
+    private fun setSpecialOrderViews(){
+        ivLocation.visibility = View.GONE
+        tvTotalDistance.visibility = View.GONE
+        tvDistanceDummy.visibility = View.GONE
+        extraFeesContainer.visibility = View.GONE
 
-                         } catch (e: NullPointerException) {
-                             e.printStackTrace()
-                         }
-                     } else {
-                         tvEnableGps.visibility = View.VISIBLE
-                     }
-                 }
-             } catch (e: java.lang.RuntimeException) {
+        val params = guideline.layoutParams as ConstraintLayout.LayoutParams
+        params.guidePercent = 1.0f // 100% // range: 0 <-> 1
+        guideline.layoutParams = params
+    }
 
-             }
-
-         }
-     }*/
 
     private fun setUpMap(isFirstLaunch: Boolean) {
         if (ActivityCompat.checkSelfPermission(activity!!,
@@ -951,8 +937,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     override fun onPause() {
         super.onPause()
         try {
-//            mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
-//            activity!!.unregisterReceiver(gpsReceiver)
+
             fusedLocationClient.removeLocationUpdates(locationCallback)
         } catch (e: RuntimeException) {
             e.printStackTrace()
