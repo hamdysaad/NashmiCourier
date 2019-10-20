@@ -270,8 +270,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             counterFab?.visibility = View.VISIBLE
 
             isOrderRecievedLiveData.observe(this, Observer {
-                if (it)
+                if (it) {
+                    Log.d(TAG,"App in background")
                     startMainActivity()
+                }
             })
 
         }
@@ -656,10 +658,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                                 //fab x coordinates around the center
                                 && ((params.x >= (mWidth!!.div(2) - 100)) && (params.x <= (mWidth!!.div(2) + 100)))
                         ) {
-                           /* if (MainActivity.instance != null && mExplosionField != null)
-                                mExplosionField!!.explode(mOverlayView)
-                            else*/
-                                counterFab!!.visibility = View.GONE
+
+//                                counterFab!!.visibility = View.GONE
                         }
 
 

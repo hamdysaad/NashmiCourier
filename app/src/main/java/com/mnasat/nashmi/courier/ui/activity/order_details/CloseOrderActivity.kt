@@ -45,6 +45,7 @@ const val INVOICE_NOT_ISSUED = "-1.0"
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
 const val EXTRA_FEES = "3"
+const val SPECIAL_ORDER = "4"
 const val ORDER_PACKAGE = "2"
 
 class CloseOrderActivity : BaseActivity(),
@@ -214,12 +215,19 @@ class CloseOrderActivity : BaseActivity(),
         if (user != null) {
 
             if (user!!.order != null && user!!.order.orderType != null){
-                if (user!!.order.orderType == EXTRA_FEES){
-                    setServiceColor(R.color.dark_pink,R.drawable.close_order_pink_bg)
-                    hideViews()
+                when {
+                    user!!.order.orderType == EXTRA_FEES -> {
+                        setServiceColor(R.color.dark_pink,R.drawable.close_order_pink_bg)
+                        hideViews()
 
-                }else if(user!!.order.orderType == ORDER_PACKAGE){
-                    setServiceColor(R.color.international_orange,R.drawable.close_order_orange_bg)
+                    }
+                    user!!.order.orderType == ORDER_PACKAGE -> setServiceColor(R.color.international_orange,R.drawable.close_order_orange_bg)
+
+
+                    user!!.order.orderType == SPECIAL_ORDER -> {
+                        setServiceColor(R.color.selective_yellow,R.drawable.close_order_selective_yellow_bg)
+                        hideViews()
+                    }
                 }
             }
 

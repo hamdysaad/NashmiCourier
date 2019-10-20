@@ -71,6 +71,7 @@ const val EXTRA_FEES = "3"
 const val ORDER_PACKAGE = "2"
 const val NORMAL_ORDER = "1"
 const val SPECIAL_ORDER = "4"
+const val COMPLETE_ORDER = 6
 
 class OrderProcessFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
@@ -553,6 +554,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_selective_yellow_header)
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_selective_yellow)
                                 setSpecialOrderStepsColors(R.color.selective_yellow)
+                                ibIssueInvoice.visibility = View.INVISIBLE
                             }
                         }
                     }
@@ -672,10 +674,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                     }
 
-                }else{
-
-
-                    if (it == 2) {
+                } else {
+                    if (it == COMPLETE_ORDER) {
                         if (NetworkingUtils.isNetworkConnected) {
                             if (orderId.isNullOrEmpty())
                                 mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""), userId, userName, userImage)
@@ -694,7 +694,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     } catch (e: ArrayIndexOutOfBoundsException) {
 
                     }
-
 
 
                 }
@@ -747,11 +746,29 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
         }
 
-        moveToNextStep(step)
+        if (orderType == SPECIAL_ORDER && !isWithRestrictions) {
+
+            updateOrderStatusModel.status = COMPLETE_ORDER
+            updateOrderStatusModel.orderId = response?.order?.id
+            Log.d(TAG, "Status " + updateOrderStatusModel.status)
+            Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
+            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+        }
+
+        when {
+            orderType != SPECIAL_ORDER -> moveToNextStep(step)
+            else -> {
+                step_view_order_process.done(true)
+                step = COMPLETE_ORDER
+            }
+        }
+
+
         if (cancelOrderContainer != null)
             cancelOrderContainer.visibility = View.GONE
         userData?.isDisableCancelOrder = true
         orderStatus.postValue(step)
+
 
     }
 
