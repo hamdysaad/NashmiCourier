@@ -102,21 +102,28 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onMainActivityInteract(orderDetails: String) {
         try {
-            if (NetworkingUtils.isNetworkConnected) {
-                isOrderFromSocket = true
-                isOrderAccepted = false
-                clientData = orderDetails
-                acceptOrRejectUi()
-                model.listenToDeclineOrder()
-                model.listenToOrderDismiss()
-            } else
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-        }  catch (e: Exception){
+            orderReceivedCounter++
+
+            if (orderReceivedCounter == 1) {
+                if (NetworkingUtils.isNetworkConnected) {
+                    isOrderFromSocket = true
+                    isOrderAccepted = false
+                    clientData = orderDetails
+                    acceptOrRejectUi()
+                    model.listenToDeclineOrder()
+                    model.listenToOrderDismiss()
+                } else
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
+            }
+        } catch (e: Exception) {
 
         }
 
+
     }
 
+    private var orderReceivedCounter: Int = 0
     private var isInBolygon: Boolean? = null
     private var isInBolygonLiveData = MutableLiveData<Boolean>()
     private var isOrderAccepted = false
@@ -499,7 +506,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-
     override fun onResume() {
         super.onResume()
 
@@ -589,7 +595,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         }
                     } catch (e: ClassCastException) {
                         e.printStackTrace()
-                    }catch (e : OutOfMemoryError){
+                    } catch (e: OutOfMemoryError) {
 
                     }
                 } else {
@@ -669,7 +675,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-
     override fun onMarkerClick(marker: Marker?): Boolean {
         if (marker != null) {
             try {
@@ -723,6 +728,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
                     isOrderAccepted = true
                     isOrderFromSocket = false
+                    orderReceivedCounter = 0
                     mListener?.onOrderAccepted(response)
                     resetMapData()
 
@@ -763,10 +769,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     private fun setUIData() {
 
-        if (response.order.extraFee.toString() != IS_EXTRA){
+        if (response.order.extraFee.toString() != IS_EXTRA) {
             extraFeesContainer.visibility = View.VISIBLE
             tvExtraFees.text = response.order.extraFee
-        }else{
+        } else {
             extraFeesContainer.visibility = View.GONE
         }
 
@@ -781,7 +787,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_orange_view)
                 resetReceivedOrderViews()
             }
-            response.order.orderType == SPECIAL_SERVICE ->{
+            response.order.orderType == SPECIAL_SERVICE -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_selective_yellow_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_selective_yellow_view)
                 setSpecialOrderViews()
@@ -875,7 +881,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private fun setSpecialOrderViews(){
+    private fun setSpecialOrderViews() {
         ivLocation.visibility = View.GONE
         tvTotalDistance.visibility = View.GONE
         tvDistanceDummy.visibility = View.GONE
@@ -887,7 +893,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private fun resetReceivedOrderViews(){
+    private fun resetReceivedOrderViews() {
         ivLocation.visibility = View.VISIBLE
         tvTotalDistance.visibility = View.VISIBLE
         tvDistanceDummy.visibility = View.VISIBLE
@@ -973,6 +979,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private fun dismissView() {
         Handler().postDelayed({
             try {
+                orderReceivedCounter = 0
                 disableBackButton(rootView, false, activity!!)
                 observeOrderDetails.postValue(null)
                 map!!.clear()
