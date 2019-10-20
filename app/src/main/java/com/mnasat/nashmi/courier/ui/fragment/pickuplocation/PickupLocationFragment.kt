@@ -409,7 +409,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 when {
                     orderStateResponse.response.order.orderStatus == 2 -> {
                         Handler().postDelayed({
-                            if (driver_new_order_footer.visibility == View.GONE)
+                            if (driver_new_order_footer?.visibility == View.GONE)
                                 acceptOrRejectUi()
                         }, 2000)
                     }

@@ -276,6 +276,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                     Log.d(TAG, "App in background")
                     startMainActivity()
                 }
+                isOrderRecievedLiveData.postValue(false)
             })
 
         }
@@ -622,6 +623,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                             } else {
                                 val intent = Intent(this@SocketService, LoginActivity::class.java)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
                                 startActivity(intent)
                             }
                         }
