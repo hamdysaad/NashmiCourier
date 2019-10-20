@@ -219,10 +219,10 @@ class CloseOrderActivity : BaseActivity(),
                     user!!.order.orderType == EXTRA_FEES -> {
                         setServiceColor(R.color.dark_pink,R.drawable.close_order_pink_bg)
                         hideViews()
-
                     }
-                    user!!.order.orderType == ORDER_PACKAGE -> setServiceColor(R.color.international_orange,R.drawable.close_order_orange_bg)
-
+                    user!!.order.orderType == ORDER_PACKAGE ->{
+                        setServiceColor(R.color.international_orange,R.drawable.close_order_orange_bg)
+                    }
 
                     user!!.order.orderType == SPECIAL_ORDER -> {
                         setServiceColor(R.color.selective_yellow,R.drawable.close_order_selective_yellow_bg)

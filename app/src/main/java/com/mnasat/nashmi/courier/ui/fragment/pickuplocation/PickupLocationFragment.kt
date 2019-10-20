@@ -891,7 +891,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         ivLocation.visibility = View.VISIBLE
         tvTotalDistance.visibility = View.VISIBLE
         tvDistanceDummy.visibility = View.VISIBLE
-        extraFeesContainer.visibility = View.VISIBLE
 
         val params = guideline.layoutParams as ConstraintLayout.LayoutParams
         params.guidePercent = 0.5f // 100% // range: 0 <-> 1

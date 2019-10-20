@@ -105,6 +105,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
+    private val isFromDashBoard = false
     private var orderType = NORMAL_ORDER
     private var isExpanded: Boolean = false
     private var deliveryFeeAfterDiscount = 0.0
@@ -122,8 +123,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 Log.d(TAG, "step " + step)
 
                 when {
-                    orderType != NORMAL_ORDER -> updateOrderState(false)
-                    else -> updateOrderState(true)
+                    orderType != NORMAL_ORDER -> updateOrderState(false,false)
+                    else -> updateOrderState(true,false)
                 }
 
             }
@@ -701,7 +702,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         })
     }
 
-    private fun updateOrderState(isWithRestrictions: Boolean) {
+    private fun updateOrderState(isWithRestrictions: Boolean,isFromDashBoard: Boolean) {
         val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
 
         if (isWithRestrictions && step == 3) {
@@ -738,7 +739,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
         }
 
-        if (isWithRestrictions) {
+        if (!isFromDashBoard && orderType != SPECIAL_ORDER) {
             updateOrderStatusModel.status = step + 2
             updateOrderStatusModel.orderId = response?.order?.id
             Log.d(TAG, "Status " + updateOrderStatusModel.status)
@@ -746,7 +747,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
         }
 
-        if (orderType == SPECIAL_ORDER && !isWithRestrictions) {
+        if (orderType == SPECIAL_ORDER && !isWithRestrictions && !isFromDashBoard) {
 
             updateOrderStatusModel.status = COMPLETE_ORDER
             updateOrderStatusModel.orderId = response?.order?.id
@@ -778,7 +779,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
             step++
 
-            updateOrderState(false)
+            updateOrderState(false,true)
 
 
         })
