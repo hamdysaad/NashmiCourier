@@ -483,6 +483,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onResume() {
         super.onResume()
+        isAppInForeground = true
         mConnectionClassManager?.register(connectionChangedListener)
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
@@ -501,6 +502,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
+    override fun onStop() {
+        super.onStop()
+        isAppInForeground = false
+    }
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {

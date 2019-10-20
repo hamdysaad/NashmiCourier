@@ -30,6 +30,7 @@ import android.view.WindowManager
 import android.widget.RelativeLayout
 import androidx.lifecycle.*
 import androidx.lifecycle.Observer
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import tyrantgit.explosionfield.ExplosionField
@@ -271,8 +272,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
             isOrderRecievedLiveData.observe(this, Observer {
                 if (it) {
-                    Log.d(TAG,"App in background")
-                    startMainActivity()
+                    if (!isAppInForeground) {
+                        Log.d(TAG, "App in background")
+                        startMainActivity()
+                    }
                 }
             })
 
