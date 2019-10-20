@@ -31,6 +31,7 @@ import android.widget.RelativeLayout
 import androidx.lifecycle.*
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import tyrantgit.explosionfield.ExplosionField
@@ -271,11 +272,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             counterFab?.visibility = View.VISIBLE
 
             isOrderRecievedLiveData.observe(this, Observer {
-                if (it) {
-                    if (!isAppInForeground) {
-                        Log.d(TAG, "App in background")
-                        startMainActivity()
-                    }
+                if (it && !isAppInForeground) {
+                    Log.d(TAG, "App in background")
+                    startMainActivity()
                 }
             })
 
@@ -677,7 +676,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     private fun startMainActivity() {
         val intent = Intent(this@SocketService, MainActivity::class.java)
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         startActivity(intent)
     }
 

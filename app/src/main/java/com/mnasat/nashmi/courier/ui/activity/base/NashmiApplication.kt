@@ -59,7 +59,7 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
 
     companion object {
         var instance: NashmiApplication? = null
-        var socketService: SocketService? = null
+        var isAppInForeground = true
     }
 
     override fun onCreate() {

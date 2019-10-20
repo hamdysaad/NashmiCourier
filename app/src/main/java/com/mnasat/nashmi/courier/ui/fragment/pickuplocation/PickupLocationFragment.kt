@@ -774,11 +774,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             response.order.orderType == EXTRA_FEES -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_dark_pink_view)
+                resetReceivedOrderViews()
             }
             response.order.orderType == ORDER_PACKAGE -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_orange_view)
-
+                resetReceivedOrderViews()
             }
             response.order.orderType == SPECIAL_SERVICE ->{
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_selective_yellow_header)
@@ -788,6 +789,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             else -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_yellow_view)
+                resetReceivedOrderViews()
             }
         }
 
@@ -884,6 +886,17 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         guideline.layoutParams = params
     }
 
+
+    private fun resetReceivedOrderViews(){
+        ivLocation.visibility = View.VISIBLE
+        tvTotalDistance.visibility = View.VISIBLE
+        tvDistanceDummy.visibility = View.VISIBLE
+        extraFeesContainer.visibility = View.VISIBLE
+
+        val params = guideline.layoutParams as ConstraintLayout.LayoutParams
+        params.guidePercent = 0.5f // 100% // range: 0 <-> 1
+        guideline.layoutParams = params
+    }
 
     private fun setUpMap(isFirstLaunch: Boolean) {
         if (ActivityCompat.checkSelfPermission(activity!!,
