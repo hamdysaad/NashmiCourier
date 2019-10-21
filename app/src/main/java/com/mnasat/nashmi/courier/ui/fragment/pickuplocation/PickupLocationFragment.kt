@@ -424,6 +424,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     }
                 }
             } else {
+                clientData = null
                 detectLocation(false, true)
                 MainActivity.isOrderFinished = true
                 (activity as MainActivity).setFloatingButtonVisibility(false)

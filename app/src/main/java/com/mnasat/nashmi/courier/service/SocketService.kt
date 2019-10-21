@@ -17,7 +17,9 @@ import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception
 import android.location.LocationListener;
 import android.location.LocationManager
+import android.media.RingtoneManager
 import android.net.ConnectivityManager
+import android.net.Uri
 import android.provider.Settings
 import android.view.*
 import androidx.core.app.NotificationCompat
@@ -64,7 +66,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onProviderDisabled(provider: String?) {
 
     }
-
+    var notificationSound: Uri?= null
     private var isServiceFinished: Boolean = false
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
@@ -88,8 +90,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     val mNotificationId = 560
 
     private var mWindowManager: WindowManager? = null
+
+
     private var mOverlayView: View? = null
-    private var mNotificationOverlayView: View? = null
     internal var counterFab: CounterFab? = null
     var mWidth: Int? = null
     var fbCount = 0
@@ -375,7 +378,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             val jsonObject: JsonObject? = jsonData.asJsonObject
             Log.d(TAG, "Order received")
             onOrderReceived(jsonObject.toString())
-            isOrderRecievedLiveData.postValue(true)
+            if (!isAppInForeground) {
+                isOrderRecievedLiveData.postValue(true)
+                notificationSound = Uri.parse("android.resource://" +
+                        applicationContext.packageName +
+                        "/" + R.raw.order)
+
+                val ringTone = RingtoneManager.getRingtone(this, notificationSound)
+                ringTone.play()
+            }
         }
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
@@ -511,33 +522,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
-    private fun setNotificationOnLockScreen() {
-        mNotificationOverlayView = LayoutInflater.from(this).inflate(R.layout.push_notification_custom_view, null)
 
-        val params: WindowManager.LayoutParams = when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> {
 
-                WindowManager.LayoutParams(
-                        WindowManager.LayoutParams.WRAP_CONTENT,
-                        WindowManager.LayoutParams.WRAP_CONTENT,
-                        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                                or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
-//                                or WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
-                                or android.R.attr.showWhenLocked
-                                or WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-                                or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
-                        PixelFormat.TRANSLUCENT)
 
-            }
-            else -> WindowManager.LayoutParams(
-                    WindowManager.LayoutParams.WRAP_CONTENT,
-                    WindowManager.LayoutParams.WRAP_CONTENT,
-                    WindowManager.LayoutParams.TYPE_PHONE,
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
-                    PixelFormat.TRANSLUCENT)
-        }
-    }
+
 
     private fun setFloatingButtonOverlay() {
         mOverlayView = LayoutInflater.from(this).inflate(R.layout.overlay_layout, null)
@@ -683,17 +671,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         startActivity(intent)
     }
 
-    private fun wakeScreenWhenNotificationReceived() {
-        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
-        val isScreenOn = pm.isInteractive
-        Log.e("screen on.................................", "" + isScreenOn)
-        if (isScreenOn == false) {
-            val wl = pm.newWakeLock(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or PowerManager.ACQUIRE_CAUSES_WAKEUP or PowerManager.ON_AFTER_RELEASE, "MyLock")
-            wl.acquire(10000)
-            val wl_cpu = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MyCpuLock")
 
-            wl_cpu.acquire(10000)
-        }
-    }
 
 }
