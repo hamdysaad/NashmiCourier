@@ -209,7 +209,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         try {
             val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
-                    .setSmallIcon(R.drawable.ic_launcher)
+                    .setSmallIcon(R.drawable.ic_notification)
                     .setLargeIcon(BitmapFactory.decodeResource(this.resources,
                             R.mipmap.ic_launcher))
                     .setContentTitle(remoteMessage.notification!!.title)

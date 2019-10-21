@@ -307,7 +307,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(intent), 0)
         try {
             val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
-                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setSmallIcon(R.drawable.ic_notification)
                     .setContentTitle(getString(R.string.nasmi_service))
                     .setContentText(getString(R.string.nashmi_service_running))
                     .setAutoCancel(false)
