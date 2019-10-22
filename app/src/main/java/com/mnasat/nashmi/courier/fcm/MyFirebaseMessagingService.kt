@@ -46,7 +46,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     private var mNotificationOverlayView: View? = null
     val LOOPER = Looper.getMainLooper()
     var notificationSound: Uri?= null
-
+    var notificationBuilder :NotificationCompat.Builder? = null
 
     override fun onNewToken(s: String?) {
         super.onNewToken(s)
@@ -195,38 +195,18 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
 
-         notificationSound = if (remoteMessage.data["notificationType"] != NotificationType.NEW_ORDER) {
+          if (remoteMessage.data["notificationType"] != NotificationType.NEW_ORDER) {
 
-            RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            notificationSound =  RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+             setNotificationBuilder(true,remoteMessage,pendingIntent)
 
         } else {
-             Uri.parse("android.resource://" +
-                    applicationContext.packageName +
-                    "/" + R.raw.order)
+             setNotificationBuilder(false,remoteMessage,pendingIntent)
         }
 
         val ringTone = RingtoneManager.getRingtone(this, notificationSound)
 
         try {
-            val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
-                    .setSmallIcon(R.drawable.ic_notification)
-                    .setLargeIcon(BitmapFactory.decodeResource(this.resources,
-                            R.mipmap.ic_launcher))
-                    .setContentTitle(remoteMessage.notification!!.title)
-                    .setContentText(remoteMessage.notification!!.body)
-                    .setAutoCancel(true)
-                    .setOngoing(false)
-                    .setLights(Color.RED, 1000, 1000)
-                    .setDefaults(DEFAULT_SOUND and DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
-                    .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-                    .setSound(notificationSound)
-                    .setContentIntent(pendingIntent)
-//                    .setContent(contentView)
-                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                    .setPriority(NotificationCompat.PRIORITY_MAX)
-                    .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
-                    .setColorized(false)
-            notificationBuilder.color = R.color.white
 
             val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
@@ -245,15 +225,15 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                 notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
                 assert(notificationManager != null)
-                notificationBuilder.setChannelId(NOTIFICATION_CHANNEL_ID)
-                notificationBuilder.build().flags = NotificationCompat.PRIORITY_HIGH
+                notificationBuilder!!.setChannelId(NOTIFICATION_CHANNEL_ID)
+                notificationBuilder!!.build().flags = NotificationCompat.PRIORITY_HIGH
                 notificationManager.createNotificationChannel(notificationChannel)
 
             }
 
 //            wl.release()
             ringTone.play()
-            notificationManager.notify(mNotificationId, notificationBuilder.build())
+            notificationManager.notify(mNotificationId, notificationBuilder!!.build())
             wakeScreenWhenNotificationReceived()
 
         } catch (e: Exception) {
@@ -261,6 +241,45 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
     }
 
+    private fun setNotificationBuilder(withSound: Boolean,remoteMessage: RemoteMessage,pendingIntent: PendingIntent){
+        when {
+            withSound -> notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
+                    .setSmallIcon(R.drawable.ic_notification)
+                    .setLargeIcon(BitmapFactory.decodeResource(this.resources,
+                            R.mipmap.ic_launcher))
+                    .setContentTitle(remoteMessage.notification!!.title)
+                    .setContentText(remoteMessage.notification!!.body)
+                    .setAutoCancel(true)
+                    .setOngoing(false)
+                    .setLights(Color.RED, 1000, 1000)
+                    .setDefaults(DEFAULT_SOUND and DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
+                    .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
+                    .setSound(notificationSound)
+                    .setContentIntent(pendingIntent)
+                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                    .setPriority(NotificationCompat.PRIORITY_MAX)
+                    .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
+                    .setColorized(false)
+
+            else -> notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
+                    .setSmallIcon(R.drawable.ic_notification)
+                    .setLargeIcon(BitmapFactory.decodeResource(this.resources,
+                            R.mipmap.ic_launcher))
+                    .setContentTitle(remoteMessage.notification!!.title)
+                    .setContentText(remoteMessage.notification!!.body)
+                    .setAutoCancel(true)
+                    .setOngoing(false)
+                    .setLights(Color.RED, 1000, 1000)
+                    .setDefaults(DEFAULT_SOUND and DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
+                    .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
+                    .setContentIntent(pendingIntent)
+                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                    .setPriority(NotificationCompat.PRIORITY_MAX)
+                    .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
+                    .setColorized(false)
+        }
+        notificationBuilder!!.color = R.color.white
+    }
 
     private fun setNotificationOnLockScreen() {
         mNotificationOverlayView = LayoutInflater.from(this).inflate(R.layout.push_notification_custom_view, null)
