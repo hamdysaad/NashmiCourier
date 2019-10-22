@@ -384,26 +384,27 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             Log.d(TAG, "Order received")
             onOrderReceived(jsonObject.toString())
 
-
-            if (!isAppInForeground) {
+            playNewOrderSound()
+            val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+            if (!isAppInForeground || !pm.isScreenOn) {
                 isOrderRecievedLiveData.postValue(true)
-                val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
                 val wl = pm.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "My Tag")
                 wl.acquire()
-
                 setHeadUpNotification()
-                notificationSound = Uri.parse("android.resource://" +
-                        applicationContext.packageName +
-                        "/" + R.raw.order)
-
-                val ringTone = RingtoneManager.getRingtone(this, notificationSound)
-                ringTone.play()
-
                 wl.release()
             }
 
         }
         subscribe(RECEIVED_ORDER, receiveMessageListner)
+    }
+
+    private fun playNewOrderSound() {
+        notificationSound = Uri.parse("android.resource://" +
+                applicationContext.packageName +
+                "/" + R.raw.order)
+
+        val ringTone = RingtoneManager.getRingtone(this, notificationSound)
+        ringTone.play()
     }
 
 
@@ -702,11 +703,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 .setContentIntent(pendingIntent)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setColorized(true)
+                .setColor(R.color.white)
                 .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
-                .setColorized(false)
-        notificationBuilder!!.color = R.color.white
-
-
 
         try {
 
@@ -727,6 +726,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                 notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
                 assert(notificationManager != null)
+
                 notificationBuilder!!.setChannelId(NOTIFICATION_CHANNEL_ID)
                 notificationBuilder!!.build().flags = NotificationCompat.PRIORITY_HIGH
                 notificationManager.createNotificationChannel(notificationChannel)
