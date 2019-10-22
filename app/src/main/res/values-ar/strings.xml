@@ -316,7 +316,8 @@
     <string name="bank_name_not_empty">من فضلك اختر البنك</string>
     <string name="make_default">الاساسي</string>
     <string name="profile_updated">تم تحديث الملف الشخصى بنجاح</string>
-
+    <string name="new_order_title_fcm">طلب جديد</string>
+    <string name="new_order_body">تم ارسال طلب جديد فى المنطقة المحيطة بك</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

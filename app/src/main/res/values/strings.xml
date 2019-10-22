@@ -336,6 +336,8 @@
     <string name="search_bank">Search bank</string>
     <string name="make_default">Make default</string>
     <string name="profile_updated">Profile updated successfully</string>
+    <string name="new_order_title_fcm">New order</string>
+    <string name="new_order_body">New order is sent nearby</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

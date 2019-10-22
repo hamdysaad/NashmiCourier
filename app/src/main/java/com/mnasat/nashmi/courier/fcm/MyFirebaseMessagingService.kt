@@ -39,14 +39,15 @@ import io.intercom.android.sdk.push.IntercomPushClient
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
+    private var withSound: Boolean = false
     internal var mNotificationId = 0
-    val NOTIFICATION_CHANNEL_ID = "100012"
     private val intercomPushClient = IntercomPushClient()
     private var mNotificationWindowManager: WindowManager? = null
     private var mNotificationOverlayView: View? = null
     val LOOPER = Looper.getMainLooper()
-    var notificationSound: Uri?= null
-    var notificationBuilder :NotificationCompat.Builder? = null
+    var notificationSound: Uri? = null
+    var notificationBuilder: NotificationCompat.Builder? = null
+    private val TAG = "FCM Service"
 
     override fun onNewToken(s: String?) {
         super.onNewToken(s)
@@ -69,17 +70,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
 
-        if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
-            /* val pm = this.getSystemService(Context.POWER_SERVICE) as PowerManager
-             val isScreenOn = if (Build.VERSION.SDK_INT >= 20) pm.isInteractive else pm.isScreenOn // check if screen is on
-             if (!isScreenOn) {
-                 val wl = pm.newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "myApp:notificationLock")
-                 wl.acquire(3000) //set your time in milliseconds
-             }*/
-
-
-        }
-
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
             doHandlerToast(this, this.getString(R.string.signed_in_from_another_device))
@@ -92,7 +82,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
             try {
                 doHandlerToast(this, "order canceled by system")
-//                refreshMainActivity()
                 orderCancelledBySystem()
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -168,21 +157,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
 
-       /* val contentView = RemoteViews(packageName, R.layout.push_notification_custom_view)
-        contentView.setImageViewResource(R.id.image, R.mipmap.ic_launcher)
-        contentView.setTextViewText(R.id.title, "Custom notification")
-        contentView.setTextViewText(R.id.text, "This is a custom layout")*/
-
-
-        /* val km = this.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
-         val kl = km.newKeyguardLock("IN")
-         kl.disableKeyguard()
-
-         val pm = this.getSystemService(Context.POWER_SERVICE) as PowerManager
-         val wl = pm.newWakeLock(PowerManager.ACQUIRE_CAUSES_WAKEUP or PowerManager.FULL_WAKE_LOCK, "SMOK Komunal")
-         wl.acquire()*/
-
-
         val pendingIntent: PendingIntent
         if (remoteMessage.data["notificationType"] == PAYMENT) {
             pendingIntent = NavDeepLinkBuilder(this)
@@ -195,13 +169,16 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
 
-          if (remoteMessage.data["notificationType"] != NotificationType.NEW_ORDER) {
+        if (remoteMessage.data["notificationType"] != NotificationType.NEW_ORDER) {
 
-            notificationSound =  RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-             setNotificationBuilder(true,remoteMessage,pendingIntent)
+            withSound = true
+            notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            setNotificationBuilder(withSound, remoteMessage, pendingIntent)
 
         } else {
-             setNotificationBuilder(false,remoteMessage,pendingIntent)
+            withSound = false
+
+            setNotificationBuilder(withSound, remoteMessage, pendingIntent)
         }
 
         val ringTone = RingtoneManager.getRingtone(this, notificationSound)
@@ -231,19 +208,19 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
             }
 
-//            wl.release()
-            ringTone.play()
+            if (withSound)
+                ringTone.play()
             notificationManager.notify(mNotificationId, notificationBuilder!!.build())
-            wakeScreenWhenNotificationReceived()
+//            wakeScreenWhenNotificationReceived()
 
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun setNotificationBuilder(withSound: Boolean,remoteMessage: RemoteMessage,pendingIntent: PendingIntent){
-        when {
-            withSound -> notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
+    private fun setNotificationBuilder(withSound: Boolean, remoteMessage: RemoteMessage, pendingIntent: PendingIntent) {
+        if (withSound) {
+            notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
                     .setSmallIcon(R.drawable.ic_notification)
                     .setLargeIcon(BitmapFactory.decodeResource(this.resources,
                             R.mipmap.ic_launcher))
@@ -259,9 +236,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                     .setPriority(NotificationCompat.PRIORITY_MAX)
                     .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
-                    .setColorized(false)
-
-            else -> notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
+                    .setColor(R.color.white)
+                    .setColorized(true)
+        } else {
+            notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
                     .setSmallIcon(R.drawable.ic_notification)
                     .setLargeIcon(BitmapFactory.decodeResource(this.resources,
                             R.mipmap.ic_launcher))
@@ -276,68 +254,13 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                     .setPriority(NotificationCompat.PRIORITY_MAX)
                     .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
-                    .setColorized(false)
+                    .setColor(R.color.white)
+                    .setColorized(true)
         }
-        notificationBuilder!!.color = R.color.white
+
     }
 
-    private fun setNotificationOnLockScreen() {
-        mNotificationOverlayView = LayoutInflater.from(this).inflate(R.layout.push_notification_custom_view, null)
 
-        val params: WindowManager.LayoutParams = when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> {
-
-                WindowManager.LayoutParams(
-                        WindowManager.LayoutParams.WRAP_CONTENT,
-                        WindowManager.LayoutParams.WRAP_CONTENT,
-                        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                                or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
-//                                or WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
-                                or android.R.attr.showWhenLocked
-                                or WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-                                or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
-                        PixelFormat.TRANSLUCENT)
-
-            }
-            else -> WindowManager.LayoutParams(
-                    WindowManager.LayoutParams.WRAP_CONTENT,
-                    WindowManager.LayoutParams.WRAP_CONTENT,
-                    WindowManager.LayoutParams.TYPE_PHONE,
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
-                    PixelFormat.TRANSLUCENT)
-        }
-
-        mNotificationOverlayView?.setOnClickListener {
-            startMainActivity()
-        }
-
-
-        mNotificationWindowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        Handler(LOOPER).post {
-            mNotificationWindowManager!!.addView(mNotificationOverlayView, params)
-        }
-    }
-
-    fun removeNow() {
-        if (mNotificationOverlayView != null) {
-            val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-            wm.removeView(mNotificationOverlayView)
-        }
-    }
-
-    private fun wakeScreenWhenNotificationReceived() {
-        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
-        val isScreenOn = pm.isInteractive
-        Log.e("screen on.................................", "" + isScreenOn)
-        if (isScreenOn == false) {
-            val wl = pm.newWakeLock(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or PowerManager.ACQUIRE_CAUSES_WAKEUP or PowerManager.ON_AFTER_RELEASE, "MyLock")
-            wl.acquire(10000)
-            val wl_cpu = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MyCpuLock")
-
-            wl_cpu.acquire(10000)
-        }
-    }
 
     private fun startMainActivity() {
         val intent = Intent(this, MainActivity::class.java)
@@ -346,6 +269,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     companion object {
-        private val TAG = "FCM Service"
+        val NOTIFICATION_CHANNEL_ID = "100012"
+
     }
 }

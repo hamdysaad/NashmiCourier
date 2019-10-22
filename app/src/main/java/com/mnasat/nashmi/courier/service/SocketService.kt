@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.service
 
 import android.app.*
 import android.content.*
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Point
@@ -17,6 +18,7 @@ import com.smartarmenia.dotnetcoresignalrclientjava.*
 import java.lang.Exception
 import android.location.LocationListener;
 import android.location.LocationManager
+import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.ConnectivityManager
 import android.net.Uri
@@ -32,6 +34,7 @@ import android.view.WindowManager
 import android.widget.RelativeLayout
 import androidx.lifecycle.*
 import androidx.lifecycle.Observer
+import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService.Companion.NOTIFICATION_CHANNEL_ID
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
@@ -66,7 +69,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onProviderDisabled(provider: String?) {
 
     }
-    var notificationSound: Uri?= null
+
+    var notificationSound: Uri? = null
     private var isServiceFinished: Boolean = false
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
@@ -88,6 +92,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     val LOCATION_CHANGE_DELAY = 1000L
     val RESET_COUNTER = 0
     val mNotificationId = 560
+    var notificationBuilder: NotificationCompat.Builder? = null
 
     private var mWindowManager: WindowManager? = null
 
@@ -378,15 +383,25 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             val jsonObject: JsonObject? = jsonData.asJsonObject
             Log.d(TAG, "Order received")
             onOrderReceived(jsonObject.toString())
+
+
             if (!isAppInForeground) {
                 isOrderRecievedLiveData.postValue(true)
+                val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+                val wl = pm.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "My Tag")
+                wl.acquire()
+
+                setHeadUpNotification()
                 notificationSound = Uri.parse("android.resource://" +
                         applicationContext.packageName +
                         "/" + R.raw.order)
 
                 val ringTone = RingtoneManager.getRingtone(this, notificationSound)
                 ringTone.play()
+
+                wl.release()
             }
+
         }
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
@@ -520,11 +535,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         if (isSocketConnected)
             updateDriverLocation(location.latitude, location.longitude)
     }
-
-
-
-
-
 
 
     private fun setFloatingButtonOverlay() {
@@ -671,6 +681,65 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         startActivity(intent)
     }
 
+
+    private fun setHeadUpNotification() {
+        val intent = Intent(this, MainActivity::class.java)
+        val pendingIntent: PendingIntent
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+        pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
+
+        notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setLargeIcon(BitmapFactory.decodeResource(this.resources,
+                        R.mipmap.ic_launcher))
+                .setContentTitle(getString(R.string.new_order_title_fcm))
+                .setContentText(getString(R.string.new_order_body))
+                .setAutoCancel(true)
+                .setOngoing(false)
+                .setLights(Color.RED, 1000, 1000)
+                .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
+                .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
+                .setContentIntent(pendingIntent)
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
+                .setColorized(false)
+        notificationBuilder!!.color = R.color.white
+
+
+
+        try {
+
+            val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val attributes = AudioAttributes.Builder()
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                        .build()
+
+                val importance = NotificationManager.IMPORTANCE_MAX
+                val notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL_ID, getString(R.string.app_name2), importance)
+                notificationChannel.enableLights(true)
+                notificationChannel.lightColor = Color.RED
+                notificationChannel.enableVibration(true)
+                notificationChannel.setSound(notificationSound, attributes)
+                notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
+                assert(notificationManager != null)
+                notificationBuilder!!.setChannelId(NOTIFICATION_CHANNEL_ID)
+                notificationBuilder!!.build().flags = NotificationCompat.PRIORITY_HIGH
+                notificationManager.createNotificationChannel(notificationChannel)
+
+            }
+
+            notificationManager.notify(mNotificationId, notificationBuilder!!.build())
+
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
 
 
 }
