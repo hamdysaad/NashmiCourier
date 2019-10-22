@@ -370,28 +370,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
         })
 
-        /*model.isOrderAssigned.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
-
-            btnAccept.isEnabled = true
-            if (it) {
-                isOrderAccepted = true
-                isOrderFromSocket = false
-                mListener?.onOrderAccepted(response)
-                resetMapData()
-
-            } else {
-                FastSave.getInstance().deleteValue(ORDER_ID)
-                MainActivity.isOrderFinished = true
-                pickupItemLocation = null
-                isOrderFromSocket = false
-                isOrderAccepted = false
-                clientData = null
-                dismissView()
-            }
-        })*/
-
-
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
 
             if (orderStateResponse != null && orderStateResponse.response != null) {

@@ -151,7 +151,7 @@ interface ApiEndpointInterface {
     ): Deferred<Response<NotificationsResponse>>
 
 
-    @GET("/location/api/1/SupportedLocation/AllPolygonsGeometry")
+    @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
     fun getPloygonsGeometry(): Deferred<Response<PolygonsResponse>>
 
 

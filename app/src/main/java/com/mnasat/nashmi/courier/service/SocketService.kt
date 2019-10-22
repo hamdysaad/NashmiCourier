@@ -23,6 +23,7 @@ import android.media.RingtoneManager
 import android.net.ConnectivityManager
 import android.net.Uri
 import android.provider.Settings
+import android.transition.TransitionManager
 import android.view.*
 import androidx.core.app.NotificationCompat
 import com.andremion.counterfab.CounterFab
@@ -31,6 +32,7 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import java.util.*
 import android.view.WindowManager
+import android.widget.ImageView
 import android.widget.RelativeLayout
 import androidx.lifecycle.*
 import androidx.lifecycle.Observer
@@ -573,6 +575,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 
         counterFab = mOverlayView!!.findViewById(R.id.fabHead) as CounterFab
+        val ivDelete = mOverlayView!!.findViewById(R.id.ivDelete) as ImageView
 
         val layout = mOverlayView!!.findViewById(R.id.layout) as RelativeLayout
         val vto = layout.viewTreeObserver
@@ -662,8 +665,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                                 //fab x coordinates around the center
                                 && ((params.x >= (mWidth!!.div(2) - 100)) && (params.x <= (mWidth!!.div(2) + 100)))
                         ) {
+                            Log.d(TAG, "Explode")
+//                            TransitionManager.beginDelayedTransition(root, makeExplodeTransition())
+                            ivDelete.visibility = View.VISIBLE
+                            counterFab!!.visibility = View.GONE
+                            ivDelete.visibility = View.GONE
 
-//                                counterFab!!.visibility = View.GONE
                         }
 
 

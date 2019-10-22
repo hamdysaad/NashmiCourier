@@ -4,16 +4,14 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ObjectAnimator
 import android.app.Activity
-import android.app.Application
 import android.content.Context
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.view.animation.TranslateAnimation
 import com.mnasat.nashmi.courier.R
-import android.view.animation.Animation
-import android.opengl.ETC1.getHeight
-import android.opengl.ETC1.getHeight
 
+import android.view.animation.AnticipateOvershootInterpolator
+import android.transition.Explode
 
 
 fun flipRootView(view: View, applicationContext: Context, duration: Long) {
@@ -151,6 +149,14 @@ fun hideViewWithSlideUp(view: View){
     animate.fillAfter = false
     view.startAnimation(animate)
     view.visibility = View.GONE
+}
+
+
+fun makeExplodeTransition(): Explode {
+    val explode = Explode()
+    explode.duration = 3000
+    explode.interpolator = AnticipateOvershootInterpolator()
+    return explode
 }
 
 fun hideViewWithSlideDown(view: View){
