@@ -33,6 +33,7 @@ class SharedViewModel : ViewModel() {
     val mSocketService = SocketService.instance
     val updatedLocationLiveData = MutableLiveData<Location>()
     val orderCancelledBySystemLiveData = MutableLiveData<Boolean>()
+    val acceptOrderAutomaticallyLiveData = MutableLiveData<Boolean>()
 
     fun issueInvoicePrice(price : String){
         issueInvoicePriceLiveData.postValue(price)
@@ -50,6 +51,12 @@ class SharedViewModel : ViewModel() {
         Log.d(TAG,"FCM order closed by system")
         orderCancelledBySystemLiveData.postValue(isOrderCancelled)
     }
+
+    fun acceptOrderAutomatically(isAcceptOrder: Boolean){
+        Log.d(TAG,"Accept order")
+        acceptOrderAutomaticallyLiveData.postValue(isAcceptOrder)
+    }
+
 
     fun updateWalletValue(walletValue : Double){
         walletValueLiveData.postValue(walletValue)

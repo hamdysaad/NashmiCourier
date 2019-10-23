@@ -42,6 +42,7 @@ import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
@@ -427,6 +428,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (intent != null) {
                 if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
                     isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
+                }else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER){
+                    sharedViewModel.acceptOrderAutomatically(true)
                 }
             }
         }

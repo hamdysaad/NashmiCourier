@@ -37,6 +37,7 @@ import android.widget.RelativeLayout
 import androidx.lifecycle.*
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService.Companion.NOTIFICATION_CHANNEL_ID
+import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
@@ -288,7 +289,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             isOrderRecievedLiveData.observe(this, Observer {
                 if (it && !isAppInForeground) {
                     Log.d(TAG, "App in background")
-                    startMainActivity()
+                    startMainActivity(false)
                 }
                 isOrderRecievedLiveData.postValue(false)
             })
@@ -393,12 +394,16 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
             playNewOrderSound()
             val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
-            if (!isAppInForeground || !pm.isScreenOn) {
+            if (!isAppInForeground) {
+                Log.d(TAG, "Order received in background")
                 isOrderRecievedLiveData.postValue(true)
-                val wl = pm.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "My Tag")
-                wl.acquire()
-                setHeadUpNotification()
-                wl.release()
+
+                if (!pm.isScreenOn) {
+                    val wl = pm.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "My Tag")
+                    wl.acquire()
+                    setHeadUpNotification()
+                    wl.release()
+                }
             }
 
         }
@@ -659,7 +664,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                         //floating button is pressed
                         if (Math.abs(xDiff) < 5 && Math.abs(yDiff) < 5) {
                             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
-                                startMainActivity()
+                                startMainActivity(false)
                             } else {
                                 val intent = Intent(this@SocketService, LoginActivity::class.java)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -730,9 +735,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     }
 
-    private fun startMainActivity() {
+    private fun startMainActivity(isSendData: Boolean) {
         val intent = Intent(this@SocketService, MainActivity::class.java)
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+//        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        if (isSendData)
+            intent.putExtra(ACCEPT_ORDER, ACCEPT_ORDER)
         startActivity(intent)
     }
 

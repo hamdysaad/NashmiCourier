@@ -169,6 +169,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var currentLocationMarker: Marker? = null
     private var pickupLocationMarker: Marker? = null
     private var dropOffLocationMarker: Marker? = null
+    private var isAccpetOrder = false
 
 
     companion object {
@@ -373,34 +374,54 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
 
             if (orderStateResponse != null && orderStateResponse.response != null) {
+
                 //should be centralized in MainActivity
                 isOrderFromSocket = false
                 response = orderStateResponse.response
                 clientData = response.toString()
 
-                if (orderStateResponse.response.order.items != null) {
-                    orderItems.clear()
-                    orderItems.addAll(orderStateResponse.response.order.items)
-                    orderDetailsAdapter!!.notifyDataSetChanged()
-
+                if (response.order.id != null) {
+                    orderId = response.order?.id
                 }
-                when {
-                    orderStateResponse.response.order.orderStatus == 2 -> {
-                        Handler().postDelayed({
-                            if (driver_new_order_footer?.visibility == View.GONE)
-                                acceptOrRejectUi()
-                        }, 2000)
+
+                if (isAdded && isAccpetOrder) {
+                    Handler().postDelayed({
+                        acceptOrder()
+                    }, 2000)
+                    return@Observer
+                }
+
+
+                if (!isAccpetOrder) {
+
+                    if (orderStateResponse.response.order.items != null) {
+                        orderItems.clear()
+                        orderItems.addAll(orderStateResponse.response.order.items)
+                        orderDetailsAdapter!!.notifyDataSetChanged()
+
                     }
-                    orderStateResponse.response.order.orderStatus in 3..5 -> {
 
-                        if (lastLocation != null) {
-                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastLocation!!*/)
-
-                        } else {
-                            mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastKnownLocation*/)
+                    when {
+                        orderStateResponse.response.order.orderStatus == 2 -> {
+                            Handler().postDelayed({
+                                if (driver_new_order_footer?.visibility == View.GONE)
+                                    acceptOrRejectUi()
+                            }, 2000)
                         }
+                        orderStateResponse.response.order.orderStatus in 3..5 -> {
+
+                            if (lastLocation != null) {
+                                mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastLocation!!*/)
+
+                            } else {
+                                mListener?.onPickupLocationFragmentInteract(orderStateResponse.response/*, lastKnownLocation*/)
+                            }
+                        }
+
                     }
                 }
+
+
             } else {
                 clientData = null
                 detectLocation(false, true)
@@ -481,6 +502,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             } catch (e: KotlinNullPointerException) {
 
             }
+
+            sharedViewModel.acceptOrderAutomaticallyLiveData.observe(activity!!, Observer {
+                if (it != null && it) {
+                    isAccpetOrder = true
+                }
+            })
 
         }
     }
@@ -700,21 +727,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     Toast.makeText(activity, activity!!.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
             btnAccept -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    acceptOrderModel.orderId = orderId
-                    SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
-//                    model.listenToOrderAssigned()
-//                    btnAccept.isEnabled = false
-
-                    isOrderAccepted = true
-                    isOrderFromSocket = false
-                    orderReceivedCounter = 0
-                    mListener?.onOrderAccepted(response)
-                    resetMapData()
-
-                } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
+                acceptOrder()
             }
             btnReject -> {
                 if (activity != null) {
@@ -736,6 +749,27 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
+        }
+    }
+
+    private fun acceptOrder() {
+        if (NetworkingUtils.isNetworkConnected) {
+            acceptOrderModel.orderId = orderId
+            SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
+//                    model.listenToOrderAssigned()
+//                    btnAccept.isEnabled = false
+
+            isOrderAccepted = true
+            isOrderFromSocket = false
+            isAccpetOrder = false
+            sharedViewModel.acceptOrderAutomatically(false)
+            orderReceivedCounter = 0
+            mListener?.onOrderAccepted(response)
+            resetMapData()
+
+
+        } else {
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
     }
 
