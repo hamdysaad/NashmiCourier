@@ -23,9 +23,9 @@ class CancellationReasonsViewModel : ViewModel() {
 
 
 
-    fun getCancellationReasons() {
+    fun getCancellationReasons(orderType: Int) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            cancellationOrdersRepo?.cancellationReasons(object : ResponseListener {
+            cancellationOrdersRepo?.cancellationReasons(orderType,object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
                     cancellationReasonResponse = response.body() as CancellationReasonResponse
                     if (cancellationReasonResponse != null) {

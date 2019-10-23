@@ -120,7 +120,7 @@ interface ApiEndpointInterface {
             : Call<ProfileResponse>
 
     @GET(ApiUrls.CANCELLATION_REASONS)
-    fun getCancellationReason(): Deferred<Response<CancellationReasonResponse>>
+    fun getCancellationReason(@Query("orderType") orderType: Int): Deferred<Response<CancellationReasonResponse>>
 
     @POST(ApiUrls.RATE)
     fun rateUser(@Body rateUserModel: RateUserModel): Deferred<Response<RateUserResponse>>

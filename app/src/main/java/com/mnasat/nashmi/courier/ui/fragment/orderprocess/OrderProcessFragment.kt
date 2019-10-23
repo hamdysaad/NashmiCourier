@@ -105,7 +105,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private val isFromDashBoard = false
     private var orderType = NORMAL_ORDER
     private var isExpanded: Boolean = false
     private var deliveryFeeAfterDiscount = 0.0
@@ -406,7 +405,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             cancelOrderContainer -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     val cancelOrderDialog = CancelOrderDialog()
-                    cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
+                    cancelOrderDialog.showDialog(activity!!,orderType.toInt(),object : CancelOrderDialog.CancelOrderListener {
 
                         override fun cancelOrder(reasonId: Int) {
 

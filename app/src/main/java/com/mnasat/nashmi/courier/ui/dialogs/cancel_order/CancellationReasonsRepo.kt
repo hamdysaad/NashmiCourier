@@ -22,9 +22,9 @@ class CancellationReasonsRepo {
 
 
 
-    suspend fun cancellationReasons(responseListener: ResponseListener) {
+    suspend fun cancellationReasons(orderType: Int,responseListener: ResponseListener) {
         try {
-            val result = ApiManager().networkInterface.getCancellationReason().await()
+            val result = ApiManager().networkInterface.getCancellationReason(orderType).await()
             when {
                 result.code() == 200 -> responseListener.onSuccess(result)
                 else -> responseListener.onFailure()

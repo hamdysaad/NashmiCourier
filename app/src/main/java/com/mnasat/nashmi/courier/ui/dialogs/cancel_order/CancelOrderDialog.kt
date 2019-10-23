@@ -51,7 +51,7 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
 
     private lateinit var viewModel: CancellationReasonsViewModel
 
-    fun showDialog(activity: androidx.fragment.app.FragmentActivity, listener: CancelOrderListener) {
+    fun showDialog(activity: FragmentActivity,orderType: Int, listener: CancelOrderListener) {
 
         reasonsList = ArrayList()
         dialog = Dialog(activity)
@@ -61,7 +61,7 @@ class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListe
         dialog?.setCancelable(false)
 
         viewModel = ViewModelProviders.of(activity).get(CancellationReasonsViewModel::class.java)
-        viewModel.getCancellationReasons()
+        viewModel.getCancellationReasons(orderType)
 
         mListener = listener
         btnProcceed = dialog?.findViewById(R.id.btnProcceed)

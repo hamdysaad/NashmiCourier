@@ -49,7 +49,7 @@ import pl.tajchert.nammu.Nammu
 import java.io.File
 import kotlin.collections.ArrayList
 
-
+const val NORMAL_ORDER = "1"
 class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener, MessageAdapter.ChatImageClickListener {
 
     override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
@@ -102,7 +102,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             CANCEL_ORDER -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     val cancelOrderDialog = CancelOrderDialog()
-                    cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.CancelOrderListener {
+                    cancelOrderDialog.showDialog(activity!!,orderType.toInt(), object : CancelOrderDialog.CancelOrderListener {
                         override fun cancelOrder(reasonId: Int) {
                             val cancelOrder = CancelOrderModel()
                             cancelOrder.orderId = user?.order?.id
@@ -157,6 +157,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private lateinit var orderProcessViewModel: OrderProcessViewModel
     private var mainActivityViewModel: MainActivityViewModel? = null
     private var stepNumber = 0
+    var orderType = NORMAL_ORDER
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -270,6 +271,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     stepNumber = it.response.order.orderStatus - 2
 
                     tv_order_id_header_chat.text =it.response.order.orderNumber
+
+
+                    orderType = it.response.order.orderType
                 }
 
                 user = it.response
