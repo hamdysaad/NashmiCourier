@@ -334,6 +334,21 @@
     </string-array>
 
 
+    <string-array name="arr_order_service_steps">
+        <item>تم قبول الطلب</item>
+        <item>التقاط الطلب</item>
+        <item>تقديم الخدمة للعميل</item>
+        <item>اكتمل التسليم</item>
+    </string-array>
+
+
+    <string-array name="btn_arr_order_service_steps">
+        <item>تغيير الحالة الى التقاط الطلب</item>
+        <item>تغيير الحالة الى فى الطريق</item>
+        <item>تغيير الحالة الى اكتمل التسليم</item>
+        <item>اكتمل التسليم</item>
+    </string-array>
+
     <string-array name="special_order_arr_order_steps" tools:ignore="ExtraTranslation">
         <item>تم قبول الطلب</item>
         <item>اكتمل التسليم</item>

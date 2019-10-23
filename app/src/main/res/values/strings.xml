@@ -345,7 +345,25 @@
         <item>Completed delivery</item>
     </string-array>
 
+
+
     <string-array name="btn_arr_order_steps">
+        <item>Change status to picking up order</item>
+        <item>Change status to on the way</item>
+        <item>Change status to completing delivery</item>
+        <item>Completed delivery</item>
+    </string-array>
+
+
+    <string-array name="arr_order_service_steps">
+        <item>Order Accepted</item>
+        <item>Picking up the order</item>
+        <item>Serving client</item>
+        <item>Completed delivery</item>
+    </string-array>
+
+
+    <string-array name="btn_arr_order_service_steps">
         <item>Change status to picking up order</item>
         <item>Change status to on the way</item>
         <item>Change status to completing delivery</item>

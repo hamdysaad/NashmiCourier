@@ -290,23 +290,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private fun zoomMapOnAllMarkers(map: GoogleMap, curretLocationMarker: Marker, pickupLocationMarker: Marker, dropoffLocationMarker: Marker) {
-        val builder = LatLngBounds.Builder()
-
-        builder.include(curretLocationMarker.position)
-        builder.include(pickupLocationMarker.position)
-        builder.include(dropoffLocationMarker.position)
-
-        val bounds = builder.build()
-
-        val width = resources.displayMetrics.widthPixels
-        val height = resources.displayMetrics.heightPixels
-        val padding = (width * 0.10).toInt() // offset from edges of the map 10% of screen
-
-        val cu = CameraUpdateFactory.newLatLngBounds(bounds, width, height, padding)
-        map.animateCamera(cu)
-    }
-
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)

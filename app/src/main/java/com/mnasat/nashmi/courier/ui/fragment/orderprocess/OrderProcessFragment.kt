@@ -122,8 +122,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 Log.d(TAG, "step " + step)
 
                 when {
-                    orderType != NORMAL_ORDER -> updateOrderState(false,false)
-                    else -> updateOrderState(true,false)
+                    orderType != NORMAL_ORDER -> updateOrderState(false, false)
+                    else -> updateOrderState(true, false)
                 }
 
             }
@@ -405,7 +405,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             cancelOrderContainer -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     val cancelOrderDialog = CancelOrderDialog()
-                    cancelOrderDialog.showDialog(activity!!,orderType.toInt(),object : CancelOrderDialog.CancelOrderListener {
+                    cancelOrderDialog.showDialog(activity!!, orderType.toInt(), object : CancelOrderDialog.CancelOrderListener {
 
                         override fun cancelOrder(reasonId: Int) {
 
@@ -668,8 +668,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                     }
                     try {
-                        tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[it - 1].toString()
-                        btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[it - 1].toString()
+                        if (orderType != EXTRA_FEES) {
+                            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[it - 1].toString()
+                            btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[it - 1].toString()
+
+                        } else {
+                            tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_service_steps)[it - 1].toString()
+                            btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_service_steps)[it - 1].toString()
+                        }
                     } catch (e: ArrayIndexOutOfBoundsException) {
 
                     }
@@ -701,7 +707,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         })
     }
 
-    private fun updateOrderState(isWithRestrictions: Boolean,isFromDashBoard: Boolean) {
+    private fun updateOrderState(isWithRestrictions: Boolean, isFromDashBoard: Boolean) {
         val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
 
         if (isWithRestrictions && step == 3) {
@@ -738,6 +744,20 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
         }
 
+        when {
+            orderType != SPECIAL_ORDER && orderType != EXTRA_FEES -> moveToNextStep(step)
+            orderType == EXTRA_FEES -> {
+                if (step == 2) {
+                    step++
+                    moveToNextStep(step)
+                }
+            }
+            else -> {
+                step_view_order_process.done(true)
+                step = COMPLETE_ORDER
+            }
+        }
+
         if (!isFromDashBoard && orderType != SPECIAL_ORDER) {
             updateOrderStatusModel.status = step + 2
             updateOrderStatusModel.orderId = response?.order?.id
@@ -755,13 +775,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
         }
 
-        when {
-            orderType != SPECIAL_ORDER -> moveToNextStep(step)
-            else -> {
-                step_view_order_process.done(true)
-                step = COMPLETE_ORDER
-            }
-        }
+
 
 
         if (cancelOrderContainer != null)
@@ -775,10 +789,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun observeSocketUpdateOrderStatus() {
         model.orderStatusResponse.observe(this, Observer {
             Log.d(TAG, "Socket: Order updated")
-
             step++
-
-            updateOrderState(false,true)
+            updateOrderState(false, true)
 
 
         })
@@ -894,24 +906,34 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         try {
             mListener = activity as OnOrderProcessFragmentInteract?
         } catch (e: ClassCastException) {
-            throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
+            throw ClassCastException(activity!!.toString() + " must implement OnOrderProcessFragmentInteract")
         }
     }
 
 
     private fun moveToNextStep(status: Int) {
         try {
-            step_view_order_process.go(status, true)
+            val orderStaus = status
+            step_view_order_process.go(orderStaus, true)
+
             when {
-                orderType != SPECIAL_ORDER -> if (status < 5) {
-                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[status - 1].toString()
-                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[status - 1].toString()
+                orderType != SPECIAL_ORDER && orderType != EXTRA_FEES -> if (orderStaus < 5) {
+                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_steps)[orderStaus - 1].toString()
+                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_steps)[orderStaus - 1].toString()
+                }
+                orderType == EXTRA_FEES -> {
+                    if (orderStaus < 5) {
+                        tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.arr_order_service_steps)[orderStaus].toString()
+                        btnChangeStatus.text = context!!.resources.getStringArray(R.array.btn_arr_order_service_steps)[orderStaus].toString()
+                    }
                 }
                 else -> if (status < 5) {
-                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.special_order_arr_order_steps)[status - 1].toString()
-                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.special_btn_arr_order_steps)[status - 1].toString()
+                    tv_on_way_to_client.text = context!!.resources.getStringArray(R.array.special_order_arr_order_steps)[orderStaus - 1].toString()
+                    btnChangeStatus.text = context!!.resources.getStringArray(R.array.special_btn_arr_order_steps)[orderStaus - 1].toString()
                 }
+
             }
+
         } catch (e: NullPointerException) {
             e.printStackTrace()
         }
