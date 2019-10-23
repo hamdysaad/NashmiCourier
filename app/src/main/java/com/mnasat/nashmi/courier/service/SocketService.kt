@@ -95,11 +95,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     val RESET_COUNTER = 0
     val mNotificationId = 560
     var notificationBuilder: NotificationCompat.Builder? = null
-
+    var ivDelete: ImageView? = null
     private var mWindowManager: WindowManager? = null
+    private var mDeleteWindowManager: WindowManager? = null
 
 
     private var mOverlayView: View? = null
+    private var mDeleteOverlayView: View? = null
     internal var counterFab: CounterFab? = null
     var mWidth: Int? = null
     var fbCount = 0
@@ -266,8 +268,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         startForegroundNotification()
         setTheme(R.style.AppTheme)
 
-        if (Settings.canDrawOverlays(this.applicationContext))
+        if (Settings.canDrawOverlays(this.applicationContext)) {
+            setDeleteOverlay()
             setFloatingButtonOverlay()
+        }
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
         onAppForegrounded()
@@ -297,6 +301,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     fun onAppForegrounded() {
         // App in foreground
         counterFab?.visibility = View.GONE
+        ivDelete?.visibility = View.GONE
         isOrderRecievedLiveData.postValue(false)
     }
 
@@ -436,7 +441,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 
     fun disConnectSocket() {
-        if (connection != null/* && connection!!.isConnected*/) {
+        if (connection != null) {
             connection!!.disconnect()
             Log.d(TAG, "OnDestroy : Connection is closed")
         }
@@ -466,7 +471,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 
         if (mOverlayView != null)
-            mWindowManager!!.removeView(mOverlayView)
+            mWindowManager?.removeView(mOverlayView)
+
+        if (mDeleteOverlayView != null) {
+            mDeleteWindowManager?.removeView(mDeleteOverlayView)
+        }
 
     }
 
@@ -540,6 +549,35 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
+    private fun setDeleteOverlay() {
+        mDeleteOverlayView = LayoutInflater.from(this).inflate(R.layout.delete_floating_button_overlay_layout, null)
+
+        val params: WindowManager.LayoutParams = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> WindowManager.LayoutParams(
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                    PixelFormat.TRANSLUCENT)
+            else -> WindowManager.LayoutParams(
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.TYPE_PHONE,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                    PixelFormat.TRANSLUCENT)
+        }
+
+        //Specify the view position
+        params.gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL        //Initially view will be added to top-left corner
+
+        ivDelete = mDeleteOverlayView!!.findViewById(R.id.ivDelete) as ImageView
+
+        mDeleteWindowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        mDeleteWindowManager!!.addView(mDeleteOverlayView, params)
+
+
+    }
+
     private fun setFloatingButtonOverlay() {
         mOverlayView = LayoutInflater.from(this).inflate(R.layout.overlay_layout, null)
 
@@ -575,7 +613,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 
         counterFab = mOverlayView!!.findViewById(R.id.fabHead) as CounterFab
-        val ivDelete = mOverlayView!!.findViewById(R.id.ivDelete) as ImageView
+
 
         val layout = mOverlayView!!.findViewById(R.id.layout) as RelativeLayout
         val vto = layout.viewTreeObserver
@@ -665,12 +703,21 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                                 //fab x coordinates around the center
                                 && ((params.x >= (mWidth!!.div(2) - 100)) && (params.x <= (mWidth!!.div(2) + 100)))
                         ) {
-                            Log.d(TAG, "Explode")
-//                            TransitionManager.beginDelayedTransition(root, makeExplodeTransition())
-                            ivDelete.visibility = View.VISIBLE
-                            counterFab!!.visibility = View.GONE
-                            ivDelete.visibility = View.GONE
+                            ivDelete?.setImageResource(R.drawable.ic_delete)
+                            if (ivDelete?.visibility == View.GONE)
+                                ivDelete!!.visibility = View.VISIBLE
 
+
+                            ivDelete?.setImageResource(R.drawable.ic_delete_red)
+
+                            Handler().postDelayed({
+                                counterFab!!.visibility = View.GONE
+                                ivDelete!!.visibility = View.GONE
+                            }, 500)
+
+                        } else {
+                            if (ivDelete!!.visibility == View.VISIBLE)
+                                ivDelete!!.visibility = View.GONE
                         }
 
 

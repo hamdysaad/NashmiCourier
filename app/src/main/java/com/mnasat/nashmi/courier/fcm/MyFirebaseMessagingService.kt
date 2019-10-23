@@ -262,12 +262,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
 
-    private fun startMainActivity() {
-        val intent = Intent(this, MainActivity::class.java)
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        startActivity(intent)
-    }
-
     companion object {
         val NOTIFICATION_CHANNEL_ID = "100012"
 

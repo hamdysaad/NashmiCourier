@@ -19,14 +19,5 @@
         app:fabSize="normal" />
 
 
-    <ImageView
-        android:id="@+id/ivDelete"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:src="@drawable/ic_delete"
-        android:visibility="gone"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"/>
-    <!--android:src="@android:drawable/ic_input_add"-->
 
 </RelativeLayout>

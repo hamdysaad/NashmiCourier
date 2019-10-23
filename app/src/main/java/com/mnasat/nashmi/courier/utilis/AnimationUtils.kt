@@ -177,7 +177,8 @@ fun slideViewDown(view: View){
             0f,
             0f,
             view.height.toFloat())
-    animate.duration = 500
+    animate.duration = 1000
     animate.fillAfter = false
     view.startAnimation(animate)
+    view.visibility = View.GONE
 }
