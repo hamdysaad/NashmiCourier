@@ -72,6 +72,7 @@ const val ORDER_PACKAGE = "2"
 const val NORMAL_ORDER = "1"
 const val SPECIAL_ORDER = "4"
 const val COMPLETE_ORDER = 6
+const val FINISH = 4
 
 class OrderProcessFragment : androidx.fragment.app.Fragment()
         , OnMapReadyCallback
@@ -744,17 +745,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
         }
 
-        when {
-            orderType != SPECIAL_ORDER && orderType != EXTRA_FEES -> moveToNextStep(step)
-            orderType == EXTRA_FEES -> {
-                if (step == 2) {
-                    step++
-                    moveToNextStep(step)
-                }
-            }
-            else -> {
-                step_view_order_process.done(true)
-                step = COMPLETE_ORDER
+
+        if (orderType == EXTRA_FEES) {
+            if (step == 2) {
+                step++
+//                moveToNextStep(step)
             }
         }
 
@@ -776,7 +771,34 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         }
 
 
+        when {
+            orderType == EXTRA_FEES -> {
+                if (step == 3){
+                    moveToNextStep(step)
+                }else {
+                    step_view_order_process.done(true)
+                    step = FINISH
+                }
+            }
+            orderType != SPECIAL_ORDER -> moveToNextStep(step)
 
+            else -> {
+                step_view_order_process.done(true)
+                step = COMPLETE_ORDER
+            }
+        }
+
+        /*when {
+            orderType != SPECIAL_ORDER && orderType != EXTRA_FEES -> moveToNextStep(step)
+
+            else -> {
+                //special order
+//                if (orderType != EXTRA_FEES) {
+                    step_view_order_process.done(true)
+                    step = COMPLETE_ORDER
+//                }
+            }
+        }*/
 
         if (cancelOrderContainer != null)
             cancelOrderContainer.visibility = View.GONE
