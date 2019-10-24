@@ -211,7 +211,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             if (withSound)
                 ringTone.play()
             notificationManager.notify(mNotificationId, notificationBuilder!!.build())
-//            wakeScreenWhenNotificationReceived()
 
         } catch (e: Exception) {
             e.printStackTrace()
@@ -236,8 +235,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                     .setPriority(NotificationCompat.PRIORITY_MAX)
                     .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
-                    .setColor(R.color.white)
-                    .setColorized(true)
+
         } else {
             notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
                     .setSmallIcon(R.drawable.ic_notification)
@@ -254,8 +252,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                     .setPriority(NotificationCompat.PRIORITY_MAX)
                     .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
-                    .setColor(R.color.white)
-                    .setColorized(true)
+
         }
 
     }

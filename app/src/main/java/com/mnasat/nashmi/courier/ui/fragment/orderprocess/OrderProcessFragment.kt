@@ -788,17 +788,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
         }
 
-        /*when {
-            orderType != SPECIAL_ORDER && orderType != EXTRA_FEES -> moveToNextStep(step)
-
-            else -> {
-                //special order
-//                if (orderType != EXTRA_FEES) {
-                    step_view_order_process.done(true)
-                    step = COMPLETE_ORDER
-//                }
-            }
-        }*/
 
         if (cancelOrderContainer != null)
             cancelOrderContainer.visibility = View.GONE
