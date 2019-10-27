@@ -142,7 +142,12 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                 }
             }
             uploadPhoto -> {
-                initImageChooser()
+                try {
+                    initImageChooser()
+                }catch (e: SecurityException){
+                    Toast.makeText(activity,"Permission denied",Toast.LENGTH_SHORT).show()
+                }
+
             }
             ivClose -> {
                 when (activity) {

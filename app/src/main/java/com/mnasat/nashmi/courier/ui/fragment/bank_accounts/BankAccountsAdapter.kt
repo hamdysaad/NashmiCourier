@@ -45,7 +45,12 @@ class BankAccountsAdapter (var bankAccountsList: ArrayList<Item>,var mContext: C
         }
 
         holder.deleteButton.setOnClickListener {
-            mListener.onItemRemoved(position,bankAccountsList[position].id)
+            try {
+                mListener.onItemRemoved(position,bankAccountsList[position].id)
+
+            }catch (e: IndexOutOfBoundsException){
+                e.printStackTrace()
+            }
         }
 
         holder.setPrimaryBtn.setOnClickListener {

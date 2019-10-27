@@ -69,7 +69,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
 
-
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
             doHandlerToast(this, this.getString(R.string.signed_in_from_another_device))
@@ -173,12 +172,23 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
             withSound = true
             notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-            setNotificationBuilder(withSound, remoteMessage, pendingIntent)
+            try {
+                setNotificationBuilder(withSound, remoteMessage, pendingIntent)
+
+            } catch (e: KotlinNullPointerException) {
+                e.printStackTrace()
+            }
 
         } else {
             withSound = false
 
-            setNotificationBuilder(withSound, remoteMessage, pendingIntent)
+            try {
+                setNotificationBuilder(withSound, remoteMessage, pendingIntent)
+
+            } catch (e: KotlinNullPointerException) {
+                e.printStackTrace()
+            }
+
         }
 
         val ringTone = RingtoneManager.getRingtone(this, notificationSound)
@@ -256,7 +266,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
     }
-
 
 
     companion object {

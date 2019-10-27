@@ -24,6 +24,7 @@ import android.net.ConnectivityManager
 import android.net.Uri
 import android.provider.Settings
 import android.transition.TransitionManager
+import android.util.AndroidRuntimeException
 import android.view.*
 import androidx.core.app.NotificationCompat
 import com.andremion.counterfab.CounterFab
@@ -269,10 +270,16 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         startForegroundNotification()
         setTheme(R.style.AppTheme)
 
-        if (Settings.canDrawOverlays(this.applicationContext)) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+            if (Settings.canDrawOverlays(this.applicationContext)) {
+                setDeleteOverlay()
+                setFloatingButtonOverlay()
+            }
+        } else{
             setDeleteOverlay()
             setFloatingButtonOverlay()
         }
+
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
         onAppForegrounded()
@@ -736,12 +743,16 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
     private fun startMainActivity(isSendData: Boolean) {
-        val intent = Intent(this@SocketService, MainActivity::class.java)
-        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-//        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        if (isSendData)
-            intent.putExtra(ACCEPT_ORDER, ACCEPT_ORDER)
-        startActivity(intent)
+        try {
+            val intent = Intent(this@SocketService, MainActivity::class.java)
+            intent .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+            if (isSendData)
+                intent.putExtra(ACCEPT_ORDER, ACCEPT_ORDER)
+            startActivity(intent)
+        }catch (e: AndroidRuntimeException){
+          e.printStackTrace()
+        }
     }
 
 

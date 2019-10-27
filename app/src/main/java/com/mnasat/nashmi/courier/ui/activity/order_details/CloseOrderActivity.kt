@@ -236,9 +236,16 @@ class CloseOrderActivity : BaseActivity(),
             }
 
 
-            if (user!!.user != null && user!!.user.fullName != null) {
-                tvName.text = user!!.user.fullName
-                tvRating.text = round(user!!.user.rate.toFloat(), 1).toString()
+            if (user!!.user != null ) {
+                if (user!!.user.fullName != null) {
+                    tvName.text = user!!.user.fullName
+                    tvRating.text = round(user!!.user.rate.toFloat(), 1).toString()
+
+                }
+
+                if (user!!.user.profilePictureUrl != null && user!!.user.profilePictureUrl.isNotEmpty()){
+                    Picasso.with(this).load(imageBaseUrl + user!!.user.profilePictureUrl).into(ivUserPhoto)
+                }
             }
             tvPickUp.text = user!!.order.pickupGeoLocation
             tvDestination.text = user!!.order.dropOffGeoLocation
@@ -306,9 +313,7 @@ class CloseOrderActivity : BaseActivity(),
                 initListItems(user!!.order.items as ArrayList<Item>)
             }
 
-            if (user!!.user.profilePictureUrl != null && user!!.user.profilePictureUrl.isNotEmpty()){
-                Picasso.with(this).load(imageBaseUrl + user!!.user.profilePictureUrl).into(ivUserPhoto)
-            }
+
 
 
         }
