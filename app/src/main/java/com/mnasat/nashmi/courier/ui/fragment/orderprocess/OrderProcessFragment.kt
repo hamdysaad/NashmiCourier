@@ -106,6 +106,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
+    private var extraFee = 0.0
     private var orderType = NORMAL_ORDER
     private var isExpanded: Boolean = false
     private var deliveryFeeAfterDiscount = 0.0
@@ -574,6 +575,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                 orderPrice = ORDER_PRICE
                 deliveryFee = DELIVERY_FEE
+                if (it.response.order.extraFee != null)
+                extraFee = it.response.order.extraFee.toDouble()
                 orderPrice = it.response.order.price.toString()
                 deliveryFee = it.response.order.deliveryFee.toString()
 
@@ -585,9 +588,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                 var totalPrice = 0.0
                 if (orderPrice != ORDER_PRICE) {
-                    totalPrice = orderPrice.toDouble() + deliveryFee.toDouble()
+                    totalPrice = orderPrice.toDouble() + deliveryFee.toDouble() + extraFee
                 } else {
-                    totalPrice = deliveryFee.toDouble()
+                    totalPrice = deliveryFee.toDouble() + extraFee
                 }
 
                 //there is a discount
@@ -866,7 +869,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun observeIssueInvoiceUpdate() {
         sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
             if (isAdded && it != null) {
-                tvOrderPrice!!.text = (it.toDouble() + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                tvOrderPrice!!.text = (it.toDouble()+extraFee + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
             }
         })
     }
