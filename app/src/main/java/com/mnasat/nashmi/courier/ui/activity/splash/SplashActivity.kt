@@ -231,21 +231,25 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
 
     private suspend fun isLatestVersion() {
-        val currentVersion = applicationContext.getVersionName()
-        val storeVersion = viewModel.getStoreVersion()
-        val minimumVersion = viewModel.getMinimumVersion()
+        try {
+            val currentVersion = applicationContext.getVersionName()
+            val storeVersion = viewModel.getStoreVersion()
+            val minimumVersion = viewModel.getMinimumVersion()
 
-        if (currentVersion < storeVersion) {
-            val intent = Intent(this, ForceUpdateActivity::class.java)
-            intent.putExtra("storeVersion", storeVersion)
-            intent.putExtra("minimumVersion", minimumVersion)
-            startActivity(intent)
-            finish()
-//            lastAppVersionLiveData.postValue(false)
-            return
+            if (currentVersion < storeVersion) {
+                val intent = Intent(this, ForceUpdateActivity::class.java)
+                intent.putExtra("storeVersion", storeVersion)
+                intent.putExtra("minimumVersion", minimumVersion)
+                startActivity(intent)
+                finish()
+                return
+            }
+
+            lastAppVersionLiveData.postValue(true)
+        }catch (e :KotlinNullPointerException){
+            e.printStackTrace()
         }
 
-        lastAppVersionLiveData.postValue(true)
     }
 
 

@@ -517,11 +517,16 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         (activity as MainActivity).passOrderDetails(this)
 
-        Handler().postDelayed({
-            if (!locationUpdateState) {
-                startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
-            }
-        }, 500)
+        try{
+            Handler().postDelayed({
+                if (!locationUpdateState) {
+                    startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
+                }
+            }, 500)
+        }catch (e: KotlinNullPointerException){
+            e.printStackTrace()
+        }
+
 
         if (MainActivity.isUpdateLocationOn) {
             toggleSwitch.isOn = true

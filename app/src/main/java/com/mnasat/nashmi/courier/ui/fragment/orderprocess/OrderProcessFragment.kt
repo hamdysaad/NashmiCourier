@@ -143,15 +143,21 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun finishOrder() {
-        mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
-        (activity as MainActivity).setFloatingButtonVisibility(false)
-        MainActivity.isOrderFinished = true
-        btnChangeStatus.isEnabled = false
-        FastSave.getInstance().deleteValue(ORDER_ID)
-        FastSave.getInstance().deleteValue(CLIENT_DATA)
-        FastSave.getInstance().deleteValue(DELIVERY_FEE)
-        FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
-        FastSave.getInstance().deleteValue(ORDER_NUMBER)
+        try {
+            mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
+            if (activity != null)
+                (activity as MainActivity).setFloatingButtonVisibility(false)
+            MainActivity.isOrderFinished = true
+            btnChangeStatus.isEnabled = false
+            FastSave.getInstance().deleteValue(ORDER_ID)
+            FastSave.getInstance().deleteValue(CLIENT_DATA)
+            FastSave.getInstance().deleteValue(DELIVERY_FEE)
+            FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
+            FastSave.getInstance().deleteValue(ORDER_NUMBER)
+        }catch (e :TypeCastException){
+            e.printStackTrace()
+        }
+
     }
 
     override fun locationCancelled() {
@@ -576,7 +582,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 orderPrice = ORDER_PRICE
                 deliveryFee = DELIVERY_FEE
                 if (it.response.order.extraFee != null)
-                extraFee = it.response.order.extraFee.toDouble()
+                    extraFee = it.response.order.extraFee.toDouble()
                 orderPrice = it.response.order.price.toString()
                 deliveryFee = it.response.order.deliveryFee.toString()
 
@@ -776,9 +782,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         when {
             orderType == EXTRA_FEES -> {
-                if (step == 3){
+                if (step == 3) {
                     moveToNextStep(step)
-                }else {
+                } else {
                     step_view_order_process.done(true)
                     step = FINISH
                 }
@@ -869,7 +875,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun observeIssueInvoiceUpdate() {
         sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
             if (isAdded && it != null) {
-                tvOrderPrice!!.text = (it.toDouble()+extraFee + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                tvOrderPrice!!.text = (it.toDouble() + extraFee + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
             }
         })
     }

@@ -153,12 +153,13 @@ class BankAccountRepo {
                     }
 
                     override fun onNext(response: Response<BanksListResponse>) {
-                        val deleteBankAccountResponse = response.body() as BanksListResponse
-                        _deleteBankAccountLiveData.postValue(deleteBankAccountResponse)
-                        if (response.code() != 200){
-                            messageLiveData.postValue(deleteBankAccountResponse.message)
+                        if (response.body() != null) {
+                            val deleteBankAccountResponse = response.body() as BanksListResponse
+                            _deleteBankAccountLiveData.postValue(deleteBankAccountResponse)
+                            if (response.code() != 200) {
+                                messageLiveData.postValue(deleteBankAccountResponse.message)
+                            }
                         }
-
                     }
 
                     override fun onError(e: Throwable) {
