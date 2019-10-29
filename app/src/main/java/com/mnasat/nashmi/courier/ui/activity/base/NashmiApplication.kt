@@ -67,7 +67,7 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
         registerActivityLifecycleCallbacks(this)
         FastSave.init(applicationContext)
         instance = this
-        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
+//        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
         MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
         FCMManager.prepareFCMToken(baseContext)

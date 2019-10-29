@@ -154,7 +154,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             FastSave.getInstance().deleteValue(DELIVERY_FEE)
             FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
             FastSave.getInstance().deleteValue(ORDER_NUMBER)
-        }catch (e :TypeCastException){
+        } catch (e: TypeCastException) {
             e.printStackTrace()
         }
 
@@ -530,13 +530,17 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     initOrderDetailsList(orderItems)
                 }
 
-                if (it.response.user != null && it.response.user.profilePictureUrl != null) {
-                    userImage = it.response.user.profilePictureUrl
-                    userId = it.response.user.id
+                if (it.response.user != null) {
+
                     userName = it.response.user.fullName
+
+                    if (it.response.user.profilePictureUrl != null)
+                        userImage = it.response.user.profilePictureUrl
+
                 }
                 response = it.response
                 userData = it.response
+
 
 
 
@@ -544,6 +548,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
                     dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
 
+
+                    if (response.order.buyerId != null)
+                        userId = it.response.order.buyerId
 
                     if (response.order.orderType != null) {
                         orderType = response.order.orderType

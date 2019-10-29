@@ -45,6 +45,11 @@ public class Order implements Serializable
     @SerializedName("imageUrl")
     @Expose
     private String imageUrl;
+
+    @SerializedName("BuyerId")
+    @Expose
+    private String buyerId;
+
     @SerializedName("invoiceImageUrl")
     @Expose
     private String invoiceImageUrl;
@@ -86,6 +91,10 @@ public class Order implements Serializable
     @Expose
     private List<Item> items = null;
 
+
+    public String getBuyerId() {
+        return buyerId;
+    }
 
     public void setOrderNumber(String orderNumber) {
         this.orderNumber = orderNumber;

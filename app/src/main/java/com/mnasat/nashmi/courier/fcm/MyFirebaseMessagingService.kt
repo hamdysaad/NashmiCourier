@@ -58,10 +58,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage?) {
 
         //intercom notification
-        if (intercomPushClient.isIntercomPush(remoteMessage!!.data)) {
+        /*if (intercomPushClient.isIntercomPush(remoteMessage!!.data)) {
             showIntercomNotification(remoteMessage)
             return
-        }
+        }*/
 
         if (remoteMessage!!.data.isNotEmpty()) {
             Log.d(TAG, "Message data : " + remoteMessage.data)
