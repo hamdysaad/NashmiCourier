@@ -417,16 +417,18 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                         override fun cancelOrder(reasonId: Int) {
 
-                            val cancelOrder = CancelOrderModel()
-                            if (orderId != null)
-                                cancelOrder.orderId = orderId
-                            else
-                                cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                            cancelOrder.cancellationReasonId = "" + reasonId
+                            if (isAdded) {
+                                val cancelOrder = CancelOrderModel()
+                                if (orderId != null)
+                                    cancelOrder.orderId = orderId
+                                else
+                                    cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                                cancelOrder.cancellationReasonId = "" + reasonId
 
-                            model.sendCancelReason(cancelOrder)
-                            finishOrder()
-                            mListener?.onOrderProcessFragmentInteract()
+                                model.sendCancelReason(cancelOrder)
+                                finishOrder()
+                                mListener?.onOrderProcessFragmentInteract()
+                            }
                         }
                     })
                 } else {
