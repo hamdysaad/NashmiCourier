@@ -533,7 +533,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 }
 
                 if (it.response.user != null) {
-
+                    if (it.response.user.fullName != null)
                     userName = it.response.user.fullName
 
                     if (it.response.user.profilePictureUrl != null)
