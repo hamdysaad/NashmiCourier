@@ -11,20 +11,9 @@ public class Test extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_test);
-
-
-
-
-
-
     }
 
-
-
-
     }
-
-
 
     /**
      * Check if the connection is fast

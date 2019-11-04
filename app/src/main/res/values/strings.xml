@@ -338,6 +338,7 @@
     <string name="profile_updated">Profile updated successfully</string>
     <string name="new_order_title_fcm">New order</string>
     <string name="new_order_body">New order is sent nearby</string>
+    <string name="extra_store">Extra store</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

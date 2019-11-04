@@ -247,9 +247,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         Log.d(TAG, "onSingleTapConfirmed: $event")
         isOrderDetailsExpanded = if (!isOrderDetailsExpanded) {
             moveViewUpVertically(orderItemsContainer)
+            tvProductsDummy.visibility = View.VISIBLE
+
             true
         } else {
             moveViewDownVertically(orderItemsContainer)
+            tvProductsDummy.visibility = View.GONE
+
             false
         }
         return true
@@ -263,6 +267,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     //do your stuff
                     Log.d(TAG, "onSwipe: up")
                     moveViewUpVertically(orderItemsContainer)
+                    tvProductsDummy.visibility = View.VISIBLE
                     isOrderDetailsExpanded = true
                     orderItemsContainer.performClick()
 
@@ -272,6 +277,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
                     Log.d(TAG, "onSwipe: down")
                     moveViewDownVertically(orderItemsContainer)
+                    tvProductsDummy.visibility = View.GONE
                     isOrderDetailsExpanded = false
                     orderItemsContainer.performClick()
 
@@ -575,7 +581,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (clientData != null) {
 
             try {
-
                 disableBackButton(rootView, true, activity!!)
                 header?.slideDown()
                 showViewWithSlideUp(driver_new_order_footer)
