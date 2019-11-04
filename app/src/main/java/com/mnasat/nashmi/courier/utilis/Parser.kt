@@ -23,6 +23,7 @@ object Parser {
                 val user = User()
                 val order = Order()
                 val items = ArrayList<Item>()
+                val extraStoreitems = ArrayList<Item>()
 
                 val pickupLocationObj = PickupLocation()
                 val dropOffLocationObj = DropOffLocation()
@@ -38,22 +39,28 @@ object Parser {
 
                 val userItems = jsonObject?.getJSONArray("items") as JSONArray
                 for (i in 0 until userItems!!.length()) {
+
                     val item = userItems.getJSONObject(i)
                     val orderId = item.getString("orderId")
                     val name = item.getString("name")
                     val quantity = item.getString("quantity")
                     val imageUrl = item.getString("imageUrl")
                     val note = item.getString("note")
+                    val isExtra = item.getBoolean("isExtra")
                     val userItem = Item()
                     userItem.orderId = orderId
                     userItem.name = name
                     userItem.quantity = quantity.toInt()
                     userItem.imageUrl = imageUrl
                     userItem.note = note
-                    items.add(userItem)
+
+                    when {
+                        !isExtra -> items.add(userItem)
+                        else -> extraStoreitems.add(userItem)
+                    }
                 }
                 response.items = items
-
+                order.extraStoreItems = extraStoreitems
 
                 var pickupLocation: JSONObject? = null
                 if (jsonObject?.get("pickupLocation") != null)
@@ -71,15 +78,12 @@ object Parser {
                 dropOffLocationObj.longitude = dropOffLong?.toString()?.toDouble()
 
 
-
-                /*val pickupGeoLocation = jsonObject?.get("pickupGeoLocation")
-         val dropOffGeoLocation = jsonObject?.get("dropOffGeoLocation")*/
-
                 val pickupLocationDetails = jsonObject?.get("pickupLocationDetails")
                 val pickupGeoLocation = jsonObject?.get("pickupGeoLocation")
                 val dropOffGeoLocation = jsonObject?.get("dropOffLocationDetails")
                 val orderType = jsonObject?.get("orderType").toString()
                 val extraFee = jsonObject?.get("extraFee").toString()
+                val extraStoreFee = jsonObject?.get("extraStoreFee").toString()
                 val orderId = jsonObject?.get("id").toString()
 
                 order.pickupLocation = pickupLocationObj
@@ -87,6 +91,7 @@ object Parser {
                 order.id = orderId
 
                 order.extraFee = extraFee
+                order.extraStoreFee = extraStoreFee.toDouble()
                 order.orderType = orderType
                 order.pickupGeoLocation = pickupGeoLocation.toString()
                 order.pickupLocationDetails = pickupLocationDetails.toString()
@@ -108,7 +113,6 @@ object Parser {
             }catch (e: JSONException){
 
             }
-//           return response
         }
     }
 

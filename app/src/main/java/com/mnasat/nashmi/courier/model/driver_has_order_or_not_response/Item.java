@@ -18,10 +18,23 @@ public class Item implements Serializable
     @SerializedName("imageUrl")
     @Expose
     private String imageUrl;
+
+    @SerializedName("isExtra")
+    @Expose
+    private Boolean isExtra;
+
     @SerializedName("note")
     @Expose
     private Object note;
     private final static long serialVersionUID = 6074804418469143350L;
+
+    public Boolean getExtra() {
+        return isExtra;
+    }
+
+    public void setExtra(Boolean extra) {
+        isExtra = extra;
+    }
 
     public String getOrderId() {
         return orderId;

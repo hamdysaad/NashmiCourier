@@ -7,8 +7,7 @@ import java.util.List;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class Order implements Serializable
-{
+public class Order implements Serializable {
 
     @SerializedName("id")
     @Expose
@@ -86,14 +85,37 @@ public class Order implements Serializable
     @SerializedName("extraFee")
     @Expose
     private String extraFee;
-
+    @SerializedName("extraStoreFee")
+    @Expose
+    private double extraStoreFee;
     @SerializedName("items")
     @Expose
     private List<Item> items = null;
 
+    private List<Item> extraStoreItems = null;
+
+    public List<Item> getExtraStoreItems() {
+        return extraStoreItems;
+    }
+
+    public void setExtraStoreItems(List<Item> extraStoreItems) {
+        this.extraStoreItems = extraStoreItems;
+    }
 
     public String getBuyerId() {
         return buyerId;
+    }
+
+    public void setBuyerId(String buyerId) {
+        this.buyerId = buyerId;
+    }
+
+    public double getExtraStoreFee() {
+        return extraStoreFee;
+    }
+
+    public void setExtraStoreFee(double extraStoreFee) {
+        this.extraStoreFee = extraStoreFee;
     }
 
     public void setOrderNumber(String orderNumber) {

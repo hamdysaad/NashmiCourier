@@ -149,6 +149,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     var lastKnownLatLng: LatLng? = null
     var response = Response()
     var observeOrderDetails = MutableLiveData<Response>()
+
     var counter = 0
     lateinit var rootView: View
     var clientData: String? = null
@@ -161,7 +162,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     var currentLatLng: LatLng? = null
     private var isFirstLaunch = false
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
+    private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
+    private var extraStoreFee = 0.0
     private var orderItems: ArrayList<Item> = ArrayList()
+    private var extraStoresItems: ArrayList<Item> = ArrayList()
     private var isOrderDetailsExpanded = false
     private var gestureDetector: GestureDetector? = null
     private var mapMarker: Marker? = null
@@ -216,6 +220,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         detectGestureSwipe()
         initOrderDetailsList()
+        initExtraStoreOrderDetailsList()
 
         btn_detect_location.setOnClickListener(this)
         btnAccept.setOnClickListener(this)
@@ -295,6 +300,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         rvOrderItems?.adapter = orderDetailsAdapter
     }
 
+    private fun initExtraStoreOrderDetailsList() {
+        rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
+        extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraStoresItems, context!!, this)
+        rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+    }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
@@ -388,6 +398,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         orderItems.addAll(orderStateResponse.response.order.items)
                         orderDetailsAdapter!!.notifyDataSetChanged()
 
+                    }
+
+                    if (orderStateResponse.response.order.extraStoreItems != null) {
+                        extraStoresItems.clear()
+                        extraStoresItems.addAll(orderStateResponse.response.order.extraStoreItems)
+                        extraStoreOrderDetailsAdapter?.notifyDataSetChanged()
                     }
 
                     when {
@@ -523,13 +539,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         (activity as MainActivity).passOrderDetails(this)
 
-        try{
+        try {
             Handler().postDelayed({
                 if (!locationUpdateState) {
                     startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
                 }
             }, 500)
-        }catch (e: KotlinNullPointerException){
+        } catch (e: KotlinNullPointerException) {
             e.printStackTrace()
         }
 
@@ -587,19 +603,19 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 showViewWithSlideUp(orderItemsContainer)
                 driverOnOrOffContainer?.visibility = View.GONE
                 btn_detect_location?.visibility = View.GONE
-                if (isOrderFromSocket) {
-                    try {
-                        launch(Dispatchers.IO) {
-                            response = Parser.getClientDataFromJson(clientData!!)
-                            observeOrderDetails.postValue(response)
-                        }
-                    } catch (e: ClassCastException) {
-                        e.printStackTrace()
-                    } catch (e: OutOfMemoryError) {
+                when {
+                    isOrderFromSocket ->
+                        try {
+                            launch(Dispatchers.IO) {
+                                response = Parser.getClientDataFromJson(clientData!!)
+                                observeOrderDetails.postValue(response)
+                            }
+                        } catch (e: ClassCastException) {
+                            e.printStackTrace()
+                        } catch (e: OutOfMemoryError) {
 
-                    }
-                } else {
-                    observeOrderDetails.postValue(response)
+                        }
+                    else -> observeOrderDetails.postValue(response)
                 }
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
@@ -776,12 +792,28 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     private fun setUIData() {
 
-        if (response.order.extraFee.toString() != IS_EXTRA) {
-            extraFeesContainer.visibility = View.VISIBLE
-            tvExtraFees.text = response.order.extraFee
-        } else {
-            extraFeesContainer.visibility = View.GONE
+        when {
+            response.order.extraFee.toString() != IS_EXTRA -> {
+                extraFeesContainer.visibility = View.VISIBLE
+                tvExtraFees.text = response.order.extraFee
+            }
+            else -> extraFeesContainer.visibility = View.GONE
         }
+
+
+
+        when {
+            response.order.extraStoreFee.toString() != IS_EXTRA -> {
+                extraStoreContainer.visibility = View.VISIBLE
+                rvExtraStoreItems.visibility = View.VISIBLE
+            }
+            else -> {
+                extraStoreContainer.visibility = View.GONE
+                rvExtraStoreItems.visibility = View.GONE
+            }
+        }
+
+
 
         when {
             response.order.orderType == EXTRA_FEES -> {
@@ -807,12 +839,19 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
 
         orderItems.clear()
+        extraStoresItems.clear()
+
         if (response.items == null) {
             orderItems.addAll(response.order.items)
         } else {
             orderItems.addAll(response.items)
         }
+
+        if (response.order.extraStoreItems != null) {
+            extraStoresItems.addAll(response.order.extraStoreItems)
+        }
         orderDetailsAdapter!!.notifyDataSetChanged()
+        extraStoreOrderDetailsAdapter!!.notifyDataSetChanged()
 
         tvClientName.text = response?.user?.fullName
         tvRating.text = response?.user?.rate?.toString()
@@ -820,14 +859,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
         if (isOrderFromSocket) {
-            tvTotalCost.text = "" + response?.price
+            tvTotalCost.text = "" + (response?.price + response.order.extraStoreFee)
             if (response?.distance != null) {
                 val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
                 tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
             }
 
         } else {
-            tvTotalCost.text = "" + response?.order.deliveryFee
+            tvTotalCost.text = "" + (response?.order.deliveryFee + response.order.extraStoreFee)
             if (response?.order?.distance != null) {
                 val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
                 tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
