@@ -221,6 +221,7 @@
         android:background="@drawable/order_process_orange_header"
         android:orientation="vertical"
         android:visibility="gone"
+        android:elevation="5dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
@@ -255,7 +256,7 @@
             android:layout_height="wrap_content"
             android:background="@drawable/driver_new_order_bg"
             android:orientation="vertical"
-            android:paddingBottom="80dp">
+            android:paddingBottom="200dp">
 
             <TextView
                 android:id="@+id/tvProductsDummy"
@@ -263,28 +264,30 @@
                 android:layout_height="54dp"
                 android:background="@drawable/cornered_pickup_location_products_bg"
                 android:gravity="center"
-                android:visibility="gone"
-                android:text="@string/products" />
+                android:text="@string/products"
+                android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvOrderItems"
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
+                android:layout_height="wrap_content"
                 android:padding="15dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvLocationName">
-            </androidx.recyclerview.widget.RecyclerView>
 
+            </androidx.recyclerview.widget.RecyclerView>
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/extraStoreContainer"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:visibility="gone"
-                android:background="@drawable/unactive_btn_rounded_bg">
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/unactive_btn_rounded_bg"
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/textView12"
@@ -313,12 +316,12 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvExtraStoreItems"
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:layout_marginBottom="80dp"
-                android:padding="15dp"
-                android:visibility="gone"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                >
+                android:layout_marginBottom="10dp"
+                android:padding="15dp"
+                android:visibility="gone">
+
             </androidx.recyclerview.widget.RecyclerView>
 
         </LinearLayout>

@@ -11,6 +11,7 @@ import android.widget.TextView
 
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.squareup.picasso.Picasso
 import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.order_details_item.view.*
@@ -20,7 +21,7 @@ import java.util.ArrayList
 /**
  * Created by shehab on 1/29/2018.
  */
-
+const val orderItemsImageBaseUrl = ApiUrls.BASE_URL + "ordering/"
 class OrderDetailsAdapter(var items : ArrayList<Item>, var mContext: Context, internal var mListener: OnItemClickListener) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -34,7 +35,7 @@ class OrderDetailsAdapter(var items : ArrayList<Item>, var mContext: Context, in
         holder.tvQuantity.text = items[position].quantity.toString()
         holder.tvDetails.text = items[position].name
         if (items[position].imageUrl != null && items[position].imageUrl.isNotEmpty()){
-            Picasso.with(mContext).load(items[position].imageUrl).into(holder.ivOrderImage)
+            Picasso.with(mContext).load(orderItemsImageBaseUrl+ items[position].imageUrl).into(holder.ivOrderImage)
         }
         holder.itemView.setOnClickListener {
             mListener.onOrderDetailsItemClick(position)

@@ -250,17 +250,20 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onSingleTapConfirmed(event: MotionEvent?): Boolean {
         Log.d(TAG, "onSingleTapConfirmed: $event")
-        isOrderDetailsExpanded = if (!isOrderDetailsExpanded) {
-            moveViewUpVertically(orderItemsContainer)
-            tvProductsDummy.visibility = View.VISIBLE
+        isOrderDetailsExpanded =
+                if (!isOrderDetailsExpanded) {
+                    moveViewUpVertically(orderItemsContainer)
+                    tvProductsDummy.visibility = View.VISIBLE
 
-            true
-        } else {
-            moveViewDownVertically(orderItemsContainer)
-            tvProductsDummy.visibility = View.GONE
+                    extraStoreVisibility()
+                    true
+                } else {
+                    moveViewDownVertically(orderItemsContainer)
+                    tvProductsDummy.visibility = View.GONE
+                    hideExtraStore()
 
-            false
-        }
+                    false
+                }
         return true
     }
 
@@ -273,9 +276,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     Log.d(TAG, "onSwipe: up")
                     moveViewUpVertically(orderItemsContainer)
                     tvProductsDummy.visibility = View.VISIBLE
+                    extraStoreVisibility()
                     isOrderDetailsExpanded = true
                     orderItemsContainer.performClick()
-
                 }
 
                 if (direction === Direction.down) {
@@ -283,7 +286,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     Log.d(TAG, "onSwipe: down")
                     moveViewDownVertically(orderItemsContainer)
                     tvProductsDummy.visibility = View.GONE
+                    hideExtraStore()
                     isOrderDetailsExpanded = false
+
                     orderItemsContainer.performClick()
 
                 }
@@ -292,6 +297,26 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         })
         orderItemsContainer.setOnTouchListener(this)
         gestureDetector!!.setOnDoubleTapListener(this)
+    }
+
+
+    private fun extraStoreVisibility(){
+        when {
+            response.order.extraStoreFee.toString() != IS_EXTRA -> {
+                extraStoreContainer.visibility = View.VISIBLE
+                rvExtraStoreItems.visibility = View.VISIBLE
+
+            }
+            else -> {
+                extraStoreContainer.visibility = View.GONE
+                rvExtraStoreItems.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun hideExtraStore(){
+        extraStoreContainer.visibility = View.GONE
+        rvExtraStoreItems.visibility = View.GONE
     }
 
     private fun initOrderDetailsList() {
@@ -395,9 +420,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
                     if (orderStateResponse.response.order.items != null) {
                         orderItems.clear()
-                        orderItems.addAll(orderStateResponse.response.order.items)
+                        for (i in 0 until orderStateResponse.response.order.items.size){
+                            if (!response.order.items[i].extra){
+                                orderItems.add(response.order.items[i])
+                            }
+                        }
+//                        orderItems.addAll(orderStateResponse.response.order.items)
                         orderDetailsAdapter!!.notifyDataSetChanged()
-
                     }
 
                     if (orderStateResponse.response.order.extraStoreItems != null) {
@@ -801,20 +830,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
 
 
-
-        when {
-            response.order.extraStoreFee.toString() != IS_EXTRA -> {
-                extraStoreContainer.visibility = View.VISIBLE
-                rvExtraStoreItems.visibility = View.VISIBLE
-            }
-            else -> {
-                extraStoreContainer.visibility = View.GONE
-                rvExtraStoreItems.visibility = View.GONE
-            }
-        }
-
-
-
         when {
             response.order.orderType == EXTRA_FEES -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
@@ -842,12 +857,19 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         extraStoresItems.clear()
 
         if (response.items == null) {
-            orderItems.addAll(response.order.items)
+            for (i in 0 until response.order.items.size){
+                if (!response.order.items[i].extra){
+                    orderItems.add(response.order.items[i])
+                }else{
+                    extraStoresItems.add(response.order.items[i])
+                }
+            }
         } else {
             orderItems.addAll(response.items)
         }
 
         if (response.order.extraStoreItems != null) {
+            extraStoresItems.clear()
             extraStoresItems.addAll(response.order.extraStoreItems)
         }
         orderDetailsAdapter!!.notifyDataSetChanged()
