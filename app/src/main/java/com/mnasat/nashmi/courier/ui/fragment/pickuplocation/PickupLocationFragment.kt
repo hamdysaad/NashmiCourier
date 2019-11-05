@@ -887,6 +887,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (response?.distance != null) {
                 val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
                 tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                tvHeaderTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
             }
 
         } else {
@@ -894,6 +895,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (response?.order?.distance != null) {
                 val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
                 tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                tvHeaderTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
 
             }
 
@@ -914,8 +916,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
         val pickupGeoLocation = response?.order?.pickupLocationDetails
         val dropOffGeoLocation = response?.order?.dropOffGeoLocation
-        tvPlaceName?.text = response?.order.pickupGeoLocation.toString()
-        tvPlaceAddress?.text = dropOffGeoLocation.toString()
+        /*tvPlaceName?.text = response?.order.pickupGeoLocation.toString()
+        tvPlaceAddress?.text = dropOffGeoLocation.toString()*/
         tvLocationName.text = pickupGeoLocation
 
         Handler().postDelayed({

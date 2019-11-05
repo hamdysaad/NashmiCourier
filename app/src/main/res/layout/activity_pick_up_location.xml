@@ -7,16 +7,18 @@
     android:focusableInTouchMode="true">
 
 
+<!--
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
-        android:layout_width="match_parent"
-        android:layout_height="100dp"
-        android:layout_marginStart="15dp"
         android:layout_marginTop="70dp"
         android:layout_marginEnd="15dp"
         android:layout_marginBottom="16dp"
-        android:background="@drawable/driver_new_order_card_bg"
+        android:layout_marginStart="15dp"
         android:elevation="1dp"
+
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:background="@drawable/driver_new_order_card_bg"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
@@ -118,6 +120,10 @@
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+-->
+
+
+
 
 
     <fragment
@@ -129,7 +135,150 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:context=".ui.activity.pickuplocation.PickUpLocationActivity" />
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:background="@drawable/cornered_transparent_gray_bg"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:id="@+id/header"
+        android:visibility="gone"
+        android:layout_marginTop="70dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="15dp"
+        android:elevation="1dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
+        <ImageView
+            android:id="@+id/ivHome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="25dp"
+            android:src="@drawable/ic_home_location"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.32999998" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layerType="software"
+            android:background="@drawable/stroke_line"
+            app:layout_constraintBottom_toBottomOf="@+id/ivHome"
+            app:layout_constraintEnd_toStartOf="@+id/ivNashmi"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@+id/ivHome"
+            app:layout_constraintTop_toTopOf="@+id/ivHome" />
+
+        <TextView
+            android:id="@+id/tvAddressDistance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
+            android:background="@drawable/cornered_white_bg"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="3dp"
+            android:textColor="@color/black"
+            android:textSize="11sp"
+            app:layout_constraintBottom_toBottomOf="@+id/ivHome"
+            app:layout_constraintEnd_toStartOf="@+id/ivNashmi"
+            app:layout_constraintStart_toEndOf="@+id/ivHome"
+            app:layout_constraintTop_toTopOf="@+id/ivHome"
+            tools:text="2.5Km" />
+
+
+        <ImageView
+            android:id="@+id/ivNashmi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_nashmi_location"
+            app:layout_constraintBottom_toBottomOf="@+id/ivHome"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/ivHome" />
+
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layerType="software"
+            android:background="@drawable/stroke_line"
+            app:layout_constraintBottom_toBottomOf="@+id/ivStore"
+            app:layout_constraintEnd_toStartOf="@+id/ivStore"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@+id/ivNashmi"
+            app:layout_constraintTop_toTopOf="@+id/ivStore" />
+
+        <TextView
+            android:id="@+id/tvPlaceDistance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:background="@drawable/cornered_black_bg"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="3dp"
+            android:textColor="@color/yellow_orange"
+            android:textSize="11sp"
+            app:layout_constraintBottom_toBottomOf="@+id/tvAddressDistance"
+            app:layout_constraintStart_toEndOf="@+id/ivNashmi"
+            app:layout_constraintTop_toTopOf="@+id/tvAddressDistance"
+            tools:text="2.5Km" />
+
+        <ImageView
+            android:id="@+id/ivStore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="25dp"
+            android:src="@drawable/ic_store_location"
+            app:layout_constraintBottom_toBottomOf="@+id/ivHome"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/tvPlaceDistance"
+            app:layout_constraintTop_toTopOf="@+id/ivHome" />
+
+
+        <FrameLayout
+            android:id="@+id/frameLayout2"
+            android:layout_width="0dp"
+            android:layout_height="15dp"
+            android:layout_marginStart="26dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="22dp"
+            android:background="@drawable/stroke_cornered_bg"
+            app:layout_constraintEnd_toEndOf="@+id/ivStore"
+            app:layout_constraintStart_toStartOf="@+id/ivHome"
+            app:layout_constraintTop_toBottomOf="@+id/ivNashmi">
+
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvHeaderTotalDistance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/cornered_yellow"
+            android:elevation="1dp"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="3dp"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            app:layout_constraintBottom_toTopOf="@+id/frameLayout2"
+            app:layout_constraintEnd_toEndOf="@+id/ivStore"
+            app:layout_constraintStart_toStartOf="@+id/ivHome"
+            app:layout_constraintTop_toBottomOf="@+id/frameLayout2"
+            app:layout_constraintVertical_bias="0.34"
+            tools:text="2.5Km" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
     <ProgressBar
         android:id="@+id/progress_bar_pickup_location"
         android:layout_width="wrap_content"
