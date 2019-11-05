@@ -319,6 +319,7 @@
     <string name="new_order_title_fcm">طلب جديد</string>
     <string name="new_order_body">تم ارسال طلب جديد فى المنطقة المحيطة بك</string>
     <string name="extra_store">متجر اضافى</string>
+    <string name="extra_store_fees">رسوم متجر اضافى</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

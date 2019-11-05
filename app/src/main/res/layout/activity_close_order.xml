@@ -515,14 +515,78 @@
 
 
                         <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/extraStoresContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/bill_bg"
+                            android:paddingTop="10dp"
+                            android:visibility="gone"
+                            android:paddingBottom="10dp"
+                            app:layout_constraintEnd_toEndOf="@+id/extraFeesContainer"
+                            app:layout_constraintStart_toStartOf="@+id/extraFeesContainer"
+                            app:layout_constraintTop_toBottomOf="@+id/extraFeesContainer">
+
+
+                            <ImageView
+                                android:id="@+id/ivExtraStore"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="15dp"
+                                android:src="@drawable/ic_extra_store_fees_active_1240"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tvExtraStoreFeesDummy"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginBottom="5dp"
+                                android:text="@string/extra_store_fees"
+                                android:textColor="@color/yellow_orange"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@+id/ivExtraStore"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <View
+                                android:id="@+id/view14"
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_marginTop="3dp"
+                                android:background="@color/yellow_orange"
+                                android:visibility="gone"
+                                app:layout_constraintEnd_toEndOf="@+id/tvExtraStoreFeesDummy"
+                                app:layout_constraintStart_toStartOf="@+id/tvExtraStoreFeesDummy"
+                                app:layout_constraintTop_toBottomOf="@+id/tvExtraStoreFeesDummy" />
+
+                            <TextView
+                                android:id="@+id/tvExtraStoreFees"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="18dp"
+                                android:paddingStart="10dp"
+                                android:paddingTop="10dp"
+                                android:paddingBottom="10dp"
+                                android:textColor="@color/dimgray"
+                                android:textSize="11sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                tools:text="10 SAR" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/promoCodeContainer"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="20dp"
                             android:visibility="visible"
-                            app:layout_constraintEnd_toEndOf="@+id/extraFeesContainer"
-                            app:layout_constraintStart_toStartOf="@+id/extraFeesContainer"
-                            app:layout_constraintTop_toBottomOf="@+id/extraFeesContainer">
+                            app:layout_constraintEnd_toEndOf="@+id/extraStoresContainer"
+                            app:layout_constraintStart_toStartOf="@+id/extraStoresContainer"
+                            app:layout_constraintTop_toBottomOf="@+id/extraStoresContainer">
 
                             <androidx.constraintlayout.widget.ConstraintLayout
                                 android:id="@+id/subTotalContainer"

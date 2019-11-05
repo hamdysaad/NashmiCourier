@@ -51,7 +51,7 @@
             android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity"
             android:screenOrientation="portrait"></activity>
         <activity
-            android:name=".ui.activity.order_details.CloseOrderActivity"
+            android:name=".ui.activity.order_details.OrderDetailsActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name=".ui.activity.LocationPermissionActivity"

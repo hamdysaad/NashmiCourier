@@ -22,7 +22,6 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.RecyclerView
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -47,8 +46,10 @@ const val DROP_OFF_LOCATION_MARKER = 3
 const val EXTRA_FEES = "3"
 const val SPECIAL_ORDER = "4"
 const val ORDER_PACKAGE = "2"
+const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
 
-class CloseOrderActivity : BaseActivity(),
+
+class OrderDetailsActivity : BaseActivity(),
         OnMapReadyCallback,
         LocationListener,
         View.OnClickListener,
@@ -119,7 +120,7 @@ class CloseOrderActivity : BaseActivity(),
     private var totalPrice: Double = 0.0
     private var clientLatLng: LatLng? = null
     private var storeLatLng: LatLng? = null
-    private val TAG = CloseOrderActivity::class.java.simpleName
+    private val TAG = OrderDetailsActivity::class.java.simpleName
     private var locationManager: LocationManager? = null
     private var locationProvider: String? = null
     private var lastLocation: Location? = null
@@ -276,15 +277,19 @@ class CloseOrderActivity : BaseActivity(),
                 storeLatLng = LatLng(user!!.order.pickupLocation!!.latitude, user!!.order.pickupLocation!!.longitude)
                 clientLatLng = LatLng(user!!.order.dropOffLocation!!.latitude, user!!.order.dropOffLocation!!.longitude)
 
+                if (user?.order?.extraStoreFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD){
+                    extraStoresContainer.visibility = View.VISIBLE
+                    tvExtraStoreFees.text = user?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
+                }
                 storeLocationLiveData.postValue(storeLatLng)
                 clientLocationLiveData.postValue(clientLatLng)
             }
 
 
             if (user?.order!!.price.toDouble() != INVOICE_NOT_ISSUED.toDouble()) {
-                totalPrice = user?.order!!.deliveryFee + user?.order!!.price+ user?.order!!.extraFee.toFloat()
+                totalPrice = user?.order!!.deliveryFee + user?.order!!.price+ user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
             } else {
-                totalPrice = user?.order!!.deliveryFee + user?.order!!.extraFee.toFloat()
+                totalPrice = user?.order!!.deliveryFee + user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
             }
 
             //there is a discount
@@ -293,7 +298,7 @@ class CloseOrderActivity : BaseActivity(),
                 tvCashRequirment.visibility = View.VISIBLE
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                 tvPromoCost.text = (user?.order!!.deliveryFee - user!!.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-                tvOrderSum.text = (user?.order!!.price + user!!.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                tvOrderSum.text = (user?.order!!.price + user!!.order.deliveryFeeAfterDiscount + user!!.order.extraStoreFee).toString().plus(" ").plus(getString(R.string.sar))
             }else{
                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))

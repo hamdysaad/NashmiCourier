@@ -10,7 +10,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -38,9 +37,7 @@ import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
@@ -50,7 +47,7 @@ import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
-import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationViewModel
@@ -402,7 +399,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                             (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
                         FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
-                            startActivity(Intent(activity, CloseOrderActivity::class.java)
+                            startActivity(Intent(activity, OrderDetailsActivity::class.java)
                                     .putExtra(ORDER_ID, orderId))
 
                         else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
@@ -643,9 +640,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                 var totalPrice = 0.0
                 if (orderPrice != ORDER_PRICE) {
-                    totalPrice = orderPrice.toDouble() + deliveryFee.toDouble() + extraFee
+                    totalPrice = orderPrice.toDouble() + deliveryFee.toDouble() + extraFee + extraStoreFee
                 } else {
-                    totalPrice = deliveryFee.toDouble() + extraFee
+                    totalPrice = deliveryFee.toDouble() + extraFee + extraStoreFee
                 }
 
                 //there is a discount

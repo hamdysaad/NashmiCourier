@@ -16,16 +16,12 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
-import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.layout_put_price.*
-import pl.aprilapps.easyphotopicker.DefaultCallback
-import pl.aprilapps.easyphotopicker.EasyImage
 import rx.android.schedulers.AndroidSchedulers
-import java.io.File
 import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent
 import android.widget.Toast
-import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 
 import androidx.lifecycle.Observer
 import com.esafirm.imagepicker.features.ImagePicker
@@ -134,7 +130,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                             sharedViewModel.issueInvoicePrice(etPrice.text.toString())
                             (activity as MainActivity).removeFragment(this)
                         }
-                        else -> (activity as CloseOrderActivity).removeFragment(this)
+                        else -> (activity as OrderDetailsActivity).removeFragment(this)
                     }
                     isFragmentIsPopped = true
                 } else {
@@ -152,7 +148,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             ivClose -> {
                 when (activity) {
                     is MainActivity -> (activity as MainActivity).removeFragment(this)
-                    else -> (activity as CloseOrderActivity).removeFragment(this)
+                    else -> (activity as OrderDetailsActivity).removeFragment(this)
                 }
             }
         }
@@ -223,7 +219,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                 if (backStackEntryCount > 0) {
                     when (activity) {
                         is MainActivity -> (activity as MainActivity).removeFragment(this)
-                        else -> (activity as CloseOrderActivity).removeFragment(this)
+                        else -> (activity as OrderDetailsActivity).removeFragment(this)
                     }
                 }
                 true

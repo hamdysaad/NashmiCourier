@@ -49,7 +49,7 @@ import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.ui.activity.order_details.CloseOrderActivity
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
@@ -138,7 +138,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
 
             DRIVER_DOESNT_HAVE_ORDER ->
-                startActivity(Intent(this, CloseOrderActivity::class.java)
+                startActivity(Intent(this, OrderDetailsActivity::class.java)
                         .putExtra(ORDER_ID, orderId))
         }
     }
