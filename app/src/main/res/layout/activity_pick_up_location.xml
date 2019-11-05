@@ -267,6 +267,8 @@
                 android:text="@string/products"
                 android:visibility="gone" />
 
+
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvOrderItems"
                 android:layout_width="match_parent"

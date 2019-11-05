@@ -163,7 +163,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var isFirstLaunch = false
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
-    private var extraStoreFee = 0.0
     private var orderItems: ArrayList<Item> = ArrayList()
     private var extraStoresItems: ArrayList<Item> = ArrayList()
     private var isOrderDetailsExpanded = false
@@ -300,7 +299,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private fun extraStoreVisibility(){
+    private fun extraStoreVisibility() {
         when {
             response.order.extraStoreFee.toString() != IS_EXTRA -> {
                 extraStoreContainer.visibility = View.VISIBLE
@@ -314,7 +313,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
     }
 
-    private fun hideExtraStore(){
+    private fun hideExtraStore() {
         extraStoreContainer.visibility = View.GONE
         rvExtraStoreItems.visibility = View.GONE
     }
@@ -404,8 +403,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 response = orderStateResponse.response
                 clientData = response.toString()
 
-                if (response.order.id != null) {
-                    orderId = response.order?.id
+                if (response.order != null) {
+                    if (response.order.id != null) {
+                        orderId = response.order?.id
+                    }
                 }
 
                 if (isAdded && isAccpetOrder) {
@@ -416,12 +417,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 }
 
 
+
                 if (!isAccpetOrder) {
 
                     if (orderStateResponse.response.order.items != null) {
                         orderItems.clear()
-                        for (i in 0 until orderStateResponse.response.order.items.size){
-                            if (!response.order.items[i].extra){
+                        for (i in 0 until orderStateResponse.response.order.items.size) {
+                            if (!response.order.items[i].extra) {
                                 orderItems.add(response.order.items[i])
                             }
                         }
@@ -857,10 +859,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         extraStoresItems.clear()
 
         if (response.items == null) {
-            for (i in 0 until response.order.items.size){
-                if (!response.order.items[i].extra){
+            for (i in 0 until response.order.items.size) {
+                if (!response.order.items[i].extra) {
                     orderItems.add(response.order.items[i])
-                }else{
+                } else {
                     extraStoresItems.add(response.order.items[i])
                 }
             }

@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
+import kotlinx.coroutines.withTimeout
 import retrofit2.Response
 import java.lang.RuntimeException
 
@@ -69,7 +70,9 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
     }
 
     suspend fun getStoreVersion(): String {
-        return ApiManager().networkInterface.getAppVersion().await().body()!!.response.lastVersion
+
+        return /*withTimeout(9000){*/ApiManager().networkInterface.getAppVersion().await().body()!!.response.lastVersion
+//        }
     }
 
 }

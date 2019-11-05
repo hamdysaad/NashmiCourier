@@ -63,6 +63,7 @@ import kotlin.coroutines.CoroutineContext
 
 const val ORDER_PRICE = "-1.0"
 const val DELIVERY_FEE = "0.0"
+const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
 const val DRAW_DIRECTION_DELAY_TIME = 1000L
 const val CURRENT_LOCATION_MARKER = 1
 const val PICKUP_LOCATION_MARKER = 2
@@ -113,6 +114,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private var isThereDiscount: Boolean = false
     private var currentLatLng: LatLng? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
+    private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
     private var userImage = ""
 
     override val coroutineContext: CoroutineContext
@@ -222,11 +224,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
     var locationName = ""
     var orderItems: ArrayList<Item> = ArrayList()
+    var extraStoresItems: ArrayList<Item> = ArrayList()
+
     private var numberOfMessages = 0
     val orderProcessViewModel by viewModels<OrderProcessViewModel>()
     private var orderNumber: String? = null
     private var userId: String = ""
     private var userName: String = ""
+    private var extraStoreFee: Double = 0.0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -347,6 +352,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
+
     override fun onClick(v: View?) {
         when (v) {
             ib_call_driver_order_process -> {
@@ -358,9 +364,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (isAdded)
                     if (isExpanded) {
                         rvDetails.visibility = View.GONE
+
+                        if (extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                            setOrderDetailsVisibility(false)
+                        }
                         isExpanded = false
                     } else {
                         rvDetails.visibility = View.VISIBLE
+                        if (extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                            setOrderDetailsVisibility(true)
+                        }
                         isExpanded = true
                     }
             }
@@ -368,9 +381,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             tvLocationName -> {
                 if (isExpanded) {
                     rvDetails.visibility = View.GONE
+                    if (extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                        setOrderDetailsVisibility(false)
+                    }
                     isExpanded = false
                 } else {
                     rvDetails.visibility = View.VISIBLE
+                    if (extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                        setOrderDetailsVisibility(true)
+                    }
                     isExpanded = true
                 }
             }
@@ -510,6 +529,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         }
     }
 
+    private fun setOrderDetailsVisibility(isVisible: Boolean){
+        rvDetails.background = ContextCompat.getDrawable(activity!!,R.drawable.solid_white_bg)
+        if (isVisible){
+            extraStoreContainer.visibility = View.VISIBLE
+            rvExtraStoreItems.visibility = View.VISIBLE
+            tvProductsDummy.visibility = View.VISIBLE
+        }else{
+            extraStoreContainer.visibility = View.GONE
+            rvExtraStoreItems.visibility = View.GONE
+            tvProductsDummy.visibility = View.GONE
+        }
+
+    }
 
     private fun observeDriverStateLiveData() {
         mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
@@ -528,8 +560,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                 orderItems.clear()
                 if (it.response.order != null && it.response.order.items != null) {
-                    orderItems.addAll(it.response.order.items)
+                    for (i in 0 until it.response.order.items.size){
+                        if (it.response.order.items[i].extra){
+                            extraStoresItems.add(it.response.order.items[i])
+                        }else{
+                            orderItems.add(it.response.order.items[i])
+                        }
+                    }
+//                    orderItems.addAll(it.response.order.items)
                     initOrderDetailsList(orderItems)
+                    initExtraStoreOrderDetailsList(extraStoresItems)
                 }
 
                 if (it.response.user != null) {
@@ -549,7 +589,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (response.order != null) {
                     pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
                     dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
-
+                    extraStoreFee = response.order.extraStoreFee
 
                     if (response.order.buyerId != null)
                         userId = it.response.order.buyerId
@@ -907,6 +947,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         rvDetails?.layoutManager = LinearLayoutManager(context)
         orderDetailsAdapter = OrderDetailsAdapter(orderItems, activity!!, this)
         rvDetails?.adapter = orderDetailsAdapter
+    }
+
+
+    private fun initExtraStoreOrderDetailsList(orderItems: ArrayList<Item>) {
+        rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
+        extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraStoresItems, context!!, this)
+        rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
     }
 
     override fun onStop() {
