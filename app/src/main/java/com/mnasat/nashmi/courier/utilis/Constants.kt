@@ -12,7 +12,7 @@ const val TERMS_AND_CONDITIONS_URL: String = "https://www.mnasat.com/"
 const val PRVACY_POLICY_URL: String = "https://www.mnasat.com/"
 const val PHOTO_URL: String = "photoURL"
 const val PHOTO_VIEW: Int = 2103
-
+const val TIMEOUT = 9000L
 const val ARABIC_SAUDIA = "ar-SA"
 const val ENGLISH_US = "en-US"
 

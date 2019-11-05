@@ -5,11 +5,14 @@ import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
 import retrofit2.Response
 import java.lang.RuntimeException
 
@@ -42,8 +45,8 @@ class OrderProcessRepo {
                             orderStatusCounter = 0
                         } else {
                             orderStatusCounter++
-                          /*  if (orderStatusCounter < 2)
-                                getOrdersPerYear()*/
+                            /*  if (orderStatusCounter < 2)
+                                  getOrdersPerYear()*/
                         }
 
                     }
@@ -61,15 +64,19 @@ class OrderProcessRepo {
 
     suspend fun rateUser(rateUserModel: RateUserModel, responseListener: ResponseListener) {
         try {
-            val result = ApiManager().networkInterface.rateUser(rateUserModel).await()
-            when {
-                result.code() == 200 -> responseListener.onSuccess(result)
-                result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-                else -> responseListener.onFailure(result)
+            withTimeout(TIMEOUT) {
+                val result = ApiManager().networkInterface.rateUser(rateUserModel).await()
+                when {
+                    result.code() == 200 -> responseListener.onSuccess(result)
+                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                    else -> responseListener.onFailure(result)
+                }
             }
-        }catch (e: RuntimeException){
+        } catch (e: RuntimeException) {
             e.printStackTrace()
-        }catch (e: Throwable){
+        } catch (e: Throwable) {
+            e.printStackTrace()
+        } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
         }
 

@@ -4,6 +4,9 @@ import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainRepo
+import com.mnasat.nashmi.courier.utilis.TIMEOUT
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
 import java.lang.RuntimeException
 
 
@@ -20,18 +23,21 @@ class OrderDetailsRepo {
         }
 
 
-
-    suspend fun getOrdersDetails(orderId: String,responseListener: ResponseListener) {
+    suspend fun getOrdersDetails(orderId: String, responseListener: ResponseListener) {
         try {
-            val result = ApiManager().networkInterface.getOrdersDetails(orderId).await()
-            when {
-                result.code() == 200 -> responseListener.onSuccess(result)
-                result.code() == 500 || result.code() == 400  -> responseListener.onFailure()
-                else -> responseListener.onFailure(result)
+            withTimeout(TIMEOUT) {
+                val result = ApiManager().networkInterface.getOrdersDetails(orderId).await()
+                when {
+                    result.code() == 200 -> responseListener.onSuccess(result)
+                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                    else -> responseListener.onFailure(result)
+                }
             }
-        }catch (e: RuntimeException){
+        } catch (e: RuntimeException) {
             e.printStackTrace()
-        }catch (e: Throwable){
+        } catch (e: Throwable) {
+            e.printStackTrace()
+        } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
         }
 

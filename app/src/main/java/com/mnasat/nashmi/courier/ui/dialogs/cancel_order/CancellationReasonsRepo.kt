@@ -5,6 +5,9 @@ import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainRepo
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.TIMEOUT
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
 import java.lang.RuntimeException
 
 
@@ -21,17 +24,20 @@ class CancellationReasonsRepo {
         }
 
 
-
-    suspend fun cancellationReasons(orderType: Int,responseListener: ResponseListener) {
+    suspend fun cancellationReasons(orderType: Int, responseListener: ResponseListener) {
         try {
-            val result = ApiManager().networkInterface.getCancellationReason(orderType).await()
-            when {
-                result.code() == 200 -> responseListener.onSuccess(result)
-                else -> responseListener.onFailure()
+            withTimeout(TIMEOUT) {
+                val result = ApiManager().networkInterface.getCancellationReason(orderType).await()
+                when {
+                    result.code() == 200 -> responseListener.onSuccess(result)
+                    else -> responseListener.onFailure()
+                }
             }
-        }catch (e: RuntimeException){
+        } catch (e: RuntimeException) {
             e.printStackTrace()
-        }catch (e: Throwable){
+        } catch (e: Throwable) {
+            e.printStackTrace()
+        } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
         }
     }

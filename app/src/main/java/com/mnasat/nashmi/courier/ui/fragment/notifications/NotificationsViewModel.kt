@@ -4,7 +4,10 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
 import java.lang.RuntimeException
 
 class NotificationsViewModel : ViewModel() {
@@ -18,15 +21,19 @@ class NotificationsViewModel : ViewModel() {
     suspend fun getNotifications() {
         if (NetworkingUtils.isNetworkConnected) {
             try {
-                val response = ApiManager().networkInterface.getNotifications(PageIndex, PageSize).await()
-                if (response.isSuccessful) {
-                    notificationsResponse.postValue(response.body())
-                } else {
-                    errorMesage.postValue(response.message())
+                withTimeout(TIMEOUT) {
+                    val response = ApiManager().networkInterface.getNotifications(PageIndex, PageSize).await()
+                    if (response.isSuccessful) {
+                        notificationsResponse.postValue(response.body())
+                    } else {
+                        errorMesage.postValue(response.message())
+                    }
                 }
-            }catch (e: RuntimeException){
+            } catch (e: RuntimeException) {
                 e.printStackTrace()
-            }catch (e: Throwable){
+            } catch (e: Throwable) {
+                e.printStackTrace()
+            } catch (e: TimeoutCancellationException) {
                 e.printStackTrace()
             }
 

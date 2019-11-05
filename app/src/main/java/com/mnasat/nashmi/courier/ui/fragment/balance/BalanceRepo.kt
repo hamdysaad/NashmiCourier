@@ -2,6 +2,9 @@ package com.mnasat.nashmi.courier.ui.fragment.balance
 
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.utilis.TIMEOUT
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
 import java.lang.RuntimeException
 
 class BalanceRepo {
@@ -17,50 +20,62 @@ class BalanceRepo {
             return repository
         }
 
-    suspend fun getOrdersPerYear(currentYear : String, responseListener: ResponseListener) {
+    suspend fun getOrdersPerYear(currentYear: String, responseListener: ResponseListener) {
         try {
-            val result = ApiManager().networkInterface.getOrdersPerYear(currentYear).await()
-            when {
-                result.code() == 200 -> responseListener.onSuccess(result)
-                result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-                else -> responseListener.onFailure(result)
+            withTimeout(TIMEOUT) {
+                val result = ApiManager().networkInterface.getOrdersPerYear(currentYear).await()
+                when {
+                    result.code() == 200 -> responseListener.onSuccess(result)
+                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                    else -> responseListener.onFailure(result)
+                }
             }
-        }catch (e: RuntimeException){
+        } catch (e: RuntimeException) {
             e.printStackTrace()
-        }catch (e: Throwable){
+        } catch (e: Throwable) {
+            e.printStackTrace()
+        } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
         }
 
     }
 
 
-    suspend fun getOrdersPerWeek(dateFrom : String,dateTo : String, responseListener: ResponseListener) {
+    suspend fun getOrdersPerWeek(dateFrom: String, dateTo: String, responseListener: ResponseListener) {
         try {
-            val result = ApiManager().networkInterface.getOrdersPerWeek(dateFrom,dateTo).await()
-            when {
-                result.code() == 200 -> responseListener.onSuccess(result)
-                result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-                else -> responseListener.onFailure(result)
+            withTimeout(TIMEOUT) {
+                val result = ApiManager().networkInterface.getOrdersPerWeek(dateFrom, dateTo).await()
+                when {
+                    result.code() == 200 -> responseListener.onSuccess(result)
+                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                    else -> responseListener.onFailure(result)
+                }
             }
-        }catch (e: RuntimeException){
+        } catch (e: RuntimeException) {
             e.printStackTrace()
-        }catch (e: Throwable){
+        } catch (e: Throwable) {
+            e.printStackTrace()
+        } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
         }
 
     }
 
-    suspend fun getOrdersPerDay(createdAt : String, responseListener: ResponseListener) {
+    suspend fun getOrdersPerDay(createdAt: String, responseListener: ResponseListener) {
         try {
-            val result = ApiManager().networkInterface.getOrdersPerDay(createdAt).await()
-            when {
-                result.code() == 200 -> responseListener.onSuccess(result)
-                result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-                else -> responseListener.onFailure(result)
+            withTimeout(TIMEOUT) {
+                val result = ApiManager().networkInterface.getOrdersPerDay(createdAt).await()
+                when {
+                    result.code() == 200 -> responseListener.onSuccess(result)
+                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+                    else -> responseListener.onFailure(result)
+                }
             }
-        }catch (e: RuntimeException){
+        } catch (e: RuntimeException) {
             e.printStackTrace()
-        }catch (e: Throwable){
+        } catch (e: Throwable) {
+            e.printStackTrace()
+        } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
         }
 

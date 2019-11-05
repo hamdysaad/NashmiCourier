@@ -70,9 +70,8 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
     }
 
     suspend fun getStoreVersion(): String {
+        return ApiManager().networkInterface.getAppVersion().await().body()!!.response.lastVersion
 
-        return /*withTimeout(9000){*/ApiManager().networkInterface.getAppVersion().await().body()!!.response.lastVersion
-//        }
     }
 
 }
