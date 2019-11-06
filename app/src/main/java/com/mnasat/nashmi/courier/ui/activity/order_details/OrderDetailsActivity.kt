@@ -128,12 +128,15 @@ class OrderDetailsActivity : BaseActivity(),
     private var map: GoogleMap? = null
     private var user: Response? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
+    private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
     private lateinit var viewModel: OrderDetailsViewModel
     private var isImageInvoiced = false
     private var issueInvoiceImage = ""
     private var storeLocationLiveData = MutableLiveData<LatLng>()
     private var clientLocationLiveData = MutableLiveData<LatLng>()
     private var imageBaseUrl = ApiUrls.BASE_URL + "identity/"
+    var extraStoresItems: ArrayList<Item> = ArrayList()
+    var orderItems: ArrayList<Item> = ArrayList()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -211,6 +214,12 @@ class OrderDetailsActivity : BaseActivity(),
         itemsList?.adapter = orderDetailsAdapter
     }
 
+    private fun initExtraStoreOrderDetailsList(extraStoresItems: ArrayList<Item>) {
+        rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
+        extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraStoresItems, this, this)
+        rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+    }
+
     @SuppressLint("SetTextI18n")
     private fun setUserData() {
         if (user != null) {
@@ -278,6 +287,8 @@ class OrderDetailsActivity : BaseActivity(),
                 clientLatLng = LatLng(user!!.order.dropOffLocation!!.latitude, user!!.order.dropOffLocation!!.longitude)
 
                 if (user?.order?.extraStoreFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD){
+                    tvExtraStoresDummy.visibility = View.VISIBLE
+                    rvExtraStoreItems.visibility = View.VISIBLE
                     extraStoresContainer.visibility = View.VISIBLE
                     tvExtraStoreFees.text = user?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
                 }
@@ -312,14 +323,21 @@ class OrderDetailsActivity : BaseActivity(),
 
 
             tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
-            if (user!!.items != null) {
-                initListItems(user!!.items as ArrayList<Item>)
-            } else {
-                initListItems(user!!.order.items as ArrayList<Item>)
+
+            extraStoresItems.clear()
+            orderItems.clear()
+
+            if (user!!.order.items != null){
+                for (i in 0 until user!!.order.items.size){
+                    if (user!!.order.items[i].extra){
+                        extraStoresItems.add(user!!.order.items[i])
+                    }else{
+                        orderItems.add(user!!.order.items[i])
+                    }
+                }
+                initListItems(orderItems)
+                initExtraStoreOrderDetailsList(extraStoresItems)
             }
-
-
-
 
         }
     }

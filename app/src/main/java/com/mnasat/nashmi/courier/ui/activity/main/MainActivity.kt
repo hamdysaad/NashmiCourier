@@ -741,7 +741,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
         menuList.add(MenuModel(getString(R.string.my_wallet).plus("      ").plus(driverBalance), R.drawable.ic_menu_5, ""))
         menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
-//        menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
+        menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
 

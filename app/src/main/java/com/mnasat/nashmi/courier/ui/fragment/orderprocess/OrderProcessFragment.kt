@@ -564,7 +564,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                             orderItems.add(it.response.order.items[i])
                         }
                     }
-//                    orderItems.addAll(it.response.order.items)
                     initOrderDetailsList(orderItems)
                     initExtraStoreOrderDetailsList(extraStoresItems)
                 }
