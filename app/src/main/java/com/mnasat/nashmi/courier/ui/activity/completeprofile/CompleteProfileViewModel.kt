@@ -56,6 +56,8 @@ class CompleteProfileViewModel : ViewModel() {
         req.gender = user.gender
         req.profilePicture = user.profilePicture
         req.nationalIdPicture = user.nationalIdPicture
+        req.areaId = user.areaId.toString()
+        req.cityId = user.cityId.toString()
         val call: Call<CompleteProfileResponse> = ApiManager().networkInterface.completeProfile(req/*,"Bearer "+ FastSave.getInstance().getString(USER_ACCESS_TOKEN,"")*/)
         call.enqueue(object : Callback<CompleteProfileResponse> {
             override fun onFailure(call: Call<CompleteProfileResponse>, t: Throwable) {
