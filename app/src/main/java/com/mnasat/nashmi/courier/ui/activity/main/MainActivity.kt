@@ -86,8 +86,8 @@ const val MENU_MY_BALANCE = 3
 const val MENU_MY_WALLET = 4
 const val MENU_BANK_ACCOUNT = 5
 const val MENU_LIVE_SUPPORT = 6
-const val MENU_CALL_US = 6
-const val MENU_SETTINGS = 7
+const val MENU_CALL_US = 7
+const val MENU_SETTINGS = 8
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -410,7 +410,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
-//        initIntercomUserData()
+        initIntercomUserData()
         initNavOptions()
         customizeSideMenu()
         if (NetworkingUtils.isNetworkConnected) {
@@ -812,13 +812,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
-           /* MENU_LIVE_SUPPORT -> {
+            MENU_LIVE_SUPPORT -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     Intercom.client().displayMessenger()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
-            }*/
+            }
             MENU_CALL_US -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     makeCall(this, callUs!!)
@@ -885,7 +885,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 tvName.text = it.fullName
-//                initIntercomUserData()
+                initIntercomUserData()
             }
         })
     }

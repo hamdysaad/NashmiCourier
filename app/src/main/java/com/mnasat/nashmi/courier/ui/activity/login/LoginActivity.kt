@@ -134,7 +134,7 @@ class LoginActivity : BaseActivity() {
                     dialog?.show()
                     countryCode = tvCountryCode.selectedCountryCode.toString()
                     phoneNumber = etPhoneNumber.text.toString()
-//                    registerIntercomUser(phoneNumber!!)
+                    registerIntercomUser(phoneNumber!!)
                     FastSave.getInstance().saveString(USER_COUNTRY_CODE, tvCountryCode.selectedCountryCode.toString())
                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, etPhoneNumber.text.toString())
 
