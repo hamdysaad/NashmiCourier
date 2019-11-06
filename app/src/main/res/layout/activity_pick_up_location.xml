@@ -135,13 +135,15 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:context=".ui.activity.pickuplocation.PickUpLocationActivity" />
 
+
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:background="@drawable/cornered_transparent_gray_bg"
         android:layout_width="match_parent"
         android:layout_height="100dp"
         android:id="@+id/header"
-        android:visibility="gone"
-        android:layout_marginTop="70dp"
+        android:visibility="visible"
+        android:layout_marginTop="80dp"
         android:layout_marginEnd="15dp"
         android:layout_marginBottom="16dp"
         android:layout_marginStart="15dp"
@@ -279,6 +281,25 @@
             tools:text="2.5Km" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <TextView
+        android:id="@+id/tvGeoLocation"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:visibility="gone"
+        android:background="@drawable/cornered_black_header_bg"
+        android:gravity="center_horizontal|top"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/header"
+        app:layout_constraintEnd_toEndOf="@+id/header"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="@+id/header"
+        app:layout_constraintTop_toBottomOf="@+id/header"
+        app:layout_constraintVertical_bias="0.903"
+        tools:text="TextView" />
+
+
     <ProgressBar
         android:id="@+id/progress_bar_pickup_location"
         android:layout_width="wrap_content"

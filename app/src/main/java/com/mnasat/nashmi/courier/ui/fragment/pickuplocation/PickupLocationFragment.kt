@@ -77,6 +77,7 @@ const val EXTRA_FEES = "3"
 const val ORDER_PACKAGE = "2"
 const val SPECIAL_SERVICE = "4"
 const val IS_EXTRA = "0.0"
+const val FIVE_SECONDS = 5000L
 
 
 open class PickupLocationFragment : androidx.fragment.app.Fragment()
@@ -225,6 +226,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         btnAccept.setOnClickListener(this)
         btnReject.setOnClickListener(this)
         toggleSwitch.setOnToggledListener(this)
+        ivHome.setOnClickListener(this)
+        ivStore.setOnClickListener(this)
 
     }
 
@@ -788,6 +791,22 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     } else
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
+            }
+
+            ivHome -> {
+//                tvGeoLocation.visibility = View.VISIBLE
+                tvGeoLocation.text = response?.order?.dropOffGeoLocation
+                Handler().postDelayed({
+                    tvGeoLocation.visibility = View.GONE
+                }, FIVE_SECONDS)
+            }
+
+            ivStore -> {
+//                tvGeoLocation.visibility = View.VISIBLE
+                tvGeoLocation.text = response.order?.pickupLocationDetails
+                Handler().postDelayed({
+                    tvGeoLocation.visibility = View.GONE
+                }, FIVE_SECONDS)
             }
         }
     }

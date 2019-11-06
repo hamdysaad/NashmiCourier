@@ -139,7 +139,7 @@ class LoginActivity : BaseActivity() {
                     FastSave.getInstance().saveString(USER_PHONE_NUMBER, etPhoneNumber.text.toString())
 
                     when {
-                        etPhoneNumber.text.toString().length > 10 && etPhoneNumber.text.toString().startsWith("0") ->{
+                        etPhoneNumber.text.toString().length > 10 && etPhoneNumber.text.toString().startsWith("0") -> {
                             phoneNumber = etPhoneNumber.text.toString().substring(1)
                         }
                     }
@@ -197,10 +197,10 @@ class LoginActivity : BaseActivity() {
 
                         if (task.exception is FirebaseAuthInvalidCredentialsException) {
                             // The verification code entered was invalid
-                            Toast.makeText(this@LoginActivity,""
-                                    + (task.exception as FirebaseAuthInvalidCredentialsException).errorCode+": "
+                            Toast.makeText(this@LoginActivity, ""
+                                    + (task.exception as FirebaseAuthInvalidCredentialsException).errorCode + ": "
                                     + (task.exception as FirebaseAuthInvalidCredentialsException).message
-                                    ,Toast.LENGTH_LONG).show()
+                                    , Toast.LENGTH_LONG).show()
 //                            Toast.makeText(this@LoginActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
                             return@addOnCompleteListener
                         }
@@ -227,7 +227,9 @@ class LoginActivity : BaseActivity() {
         callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
 
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
-                dialog?.dismiss()
+
+                if (!this@LoginActivity.isFinishing && dialog != null)
+                    dialog?.dismiss()
                 Log.d("Sh", "onVerificationCompleted:" + credential)
                 user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                 when {

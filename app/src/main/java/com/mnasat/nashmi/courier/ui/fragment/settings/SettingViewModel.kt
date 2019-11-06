@@ -52,7 +52,7 @@ class SettingViewModel : ViewModel() {
                 .subscribeWith(object : DisposableSingleObserver<Response<LoginResponse>>() {
                     override fun onSuccess(response: Response<LoginResponse>) {
                         val statusCode = response.code()
-                        if (statusCode != 400 && statusCode != 401) {
+                        if (statusCode != 400 && statusCode != 401 && response.body()!= null) {
                             loginResponse = response.body() as LoginResponse
                             changeLanguageStatus.postValue(loginResponse.status)
                             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse.response.access_token)
