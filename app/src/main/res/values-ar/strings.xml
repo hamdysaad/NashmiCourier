@@ -322,7 +322,10 @@
     <string name="extra_store_fees">رسوم متجر اضافى</string>
     <string name="what_is_your_complaint">ما هي شكواك؟</string>
     <string name="what_is_the_details_of_your_complain">ما هي تفاصيل شكواك؟</string>
-    <string name="talk_to_a_customer_service">Talk to a customer service</string>
+    <string name="talk_to_a_customer_service">التحدث إلى خدمة العملاء</string>
+    <string name="the_complaint_will_be_resolved_as_soon_as_possible">سيتم حل الشكوى في أسرع وقت ممكن</string>
+    <string name="the_complaint_number">رقم الشكوى</string>
+    <string name="submit">ارسال</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

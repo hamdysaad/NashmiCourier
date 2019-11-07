@@ -311,6 +311,9 @@
   <string name="what_is_your_complaint">What is your Complaint?</string>
   <string name="what_is_the_details_of_your_complain">What is the details of your complain?</string>
   <string name="talk_to_a_customer_service">Talk to a customer service</string>
+    <string name="the_complaint_will_be_resolved_as_soon_as_possible">The complaint will be resolved as soon as possible</string>
+    <string name="the_complaint_number">The complaint Number</string>
+  <string name="submit">Submit</string>
   <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
     <item>Order Accepted</item>
     <item>Picking up the order</item>
