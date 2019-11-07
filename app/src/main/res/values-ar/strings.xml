@@ -320,6 +320,9 @@
     <string name="new_order_body">تم ارسال طلب جديد فى المنطقة المحيطة بك</string>
     <string name="extra_store">متجر اضافى</string>
     <string name="extra_store_fees">رسوم متجر اضافى</string>
+    <string name="what_is_your_complaint">ما هي شكواك؟</string>
+    <string name="what_is_the_details_of_your_complain">ما هي تفاصيل شكواك؟</string>
+    <string name="talk_to_a_customer_service">Talk to a customer service</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
