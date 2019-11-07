@@ -3,16 +3,33 @@
   <component name="assetNames">
     <option name="mapping">
       <map>
+        <entry key="contact" value="_45944" />
+        <entry key="group_1090" value="ic_nashmi_logo" />
+        <entry key="group_1091" value="ic_shqardy_service" />
         <entry key="group_116" value="ic_chat_msg" />
+        <entry key="group_1231" value="ic_extra_fees" />
+        <entry key="group_1240" value="ic_extra_store_fees_active_1240" />
+        <entry key="group_1814" value="ic_extra_store" />
+        <entry key="group_1944" value="ic_store_location" />
+        <entry key="group_1945" value="ic_home_location" />
+        <entry key="group_1946" value="ic_nashmi_location" />
         <entry key="group_354" value="ic_order_price" />
         <entry key="group_355" value="ic_delivery_fee" />
         <entry key="group_365" value="ic_order_price_dimmed" />
+        <entry key="group_416" value="ic_promo" />
+        <entry key="group_442" value="ic_promo_code" />
+        <entry key="group_482" value="empty_bank_accounts_image" />
+        <entry key="group_72" value="ic_small_back" />
         <entry key="group_94" value="ic_phone_call" />
         <entry key="ic_cancel" value="ic_white_cancel" />
         <entry key="ic_close" value="ic_close_bg_gray" />
         <entry key="ic_location_pin" value="ic_location" />
         <entry key="ic_map_pin" value="ic_map_pin_yellow" />
-        <entry key="s_11" value="s_5" />
+        <entry key="icon_awesome_check_circle" value="ic_primary_active" />
+        <entry key="icon_awesome_check_circle_1" value="ic_primary_dimmed" />
+        <entry key="icon_ionic_md_add_circle_outline" value="ic_add_bank_account" />
+        <entry key="line_59" value="gray_line" />
+        <entry key="s_11" value="group_637" />
       </map>
     </option>
   </component>
