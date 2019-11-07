@@ -64,6 +64,7 @@
         android:background="@drawable/extra_rounded_yellow_orange"
         android:paddingBottom="5dp"
         android:text="@string/submit"
+        android:textAllCaps="false"
         android:textColor="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/textView22"

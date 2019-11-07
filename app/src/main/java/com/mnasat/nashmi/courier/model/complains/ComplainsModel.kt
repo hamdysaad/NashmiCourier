@@ -16,6 +16,10 @@ class ComplainsModel : Serializable {
     @Expose
     var orderId: String? = null
 
+    @SerializedName("ComplaintTypeId ")
+    @Expose
+    var ComplaintTypeId : String? = null
+
     companion object {
         private const val serialVersionUID = 2418572664846172441L
     }

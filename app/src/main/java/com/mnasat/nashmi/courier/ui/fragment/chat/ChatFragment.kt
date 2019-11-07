@@ -58,6 +58,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     interface OnChatFragmentInteract {
         fun onChatFragmentInteract(type: Int)
         fun onChatFragmentInteract(type: Int, imgPath: String)
+        fun onChatFragmentInteract(orderNumber: String,orderId: String,orderType:Int)
     }
 
     override fun onChatActionsInteraction(type: Int) {
@@ -115,7 +116,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
             MAKE_COMPLAINT -> {
-                mListener?.onChatFragmentInteract(MAKE_COMPLAINT)
+                mListener?.onChatFragmentInteract(orderNumber,orderId,orderType.toInt())
             }
             CURRENT_ORDER_DETAILS -> {
                 val orderDetailsDialog = OrderDetailsDialog()
@@ -157,6 +158,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private var mainActivityViewModel: MainActivityViewModel? = null
     private var stepNumber = 0
     var orderType = NORMAL_ORDER
+    var orderId = ""
+    var orderNumber = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -271,7 +274,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
                     tv_order_id_header_chat.text =it.response.order.orderNumber
 
-
+                    orderId = it.response.order.id
+                    orderNumber = it.response.order.orderNumber
                     orderType = it.response.order.orderType
                 }
 

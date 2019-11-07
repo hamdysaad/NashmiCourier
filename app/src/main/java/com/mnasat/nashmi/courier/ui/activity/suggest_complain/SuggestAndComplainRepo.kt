@@ -1,9 +1,16 @@
 package com.mnasat.nashmi.courier.ui.activity.suggest_complain
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import kotlinx.coroutines.withTimeout
+import io.reactivex.Observer
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import retrofit2.Response
 import java.lang.RuntimeException
 
 
@@ -68,5 +75,36 @@ class SuggestAndComplainRepo {
         }
 
     }
+
+
+
+    var _complainReasonsListLiveData : MutableLiveData<ComplainReasonsResponse> = MutableLiveData()
+    var complainReasonsLiveData : LiveData<ComplainReasonsResponse> = _complainReasonsListLiveData
+
+    fun getComplainReasonsList(orderType: Int){
+        ApiManager().networkInterface.getComplainReasonsList(orderType)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<ComplainReasonsResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                    //    disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<ComplainReasonsResponse>) {
+                        val banksListResponse = response.body()
+                        _complainReasonsListLiveData.postValue(banksListResponse)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+                    }
+                })
+    }
+
 
 }

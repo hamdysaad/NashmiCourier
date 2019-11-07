@@ -52,6 +52,7 @@ import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConn
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
+import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
@@ -103,6 +104,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         LegalFragment.OnLegalFragmentInteractionListener,
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
+        ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
         CoroutineScope, View.OnClickListener {
 
 
@@ -159,13 +161,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
                         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                     }
-
-
-                    /* NotificationType.PAYMENT -> {
-                         if (NetworkingUtils.isNetworkConnected)
-                             getDriverBalance()
-                         FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
-                     }*/
 
                     NotificationType.INTERCOM_NOTIFICATION -> {
                         Intercom.client().displayMessenger()
@@ -297,6 +292,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
+
+    override fun onComplainRunningOrderInteraction() {
+
+    }
+
     override fun onChatFragmentInteract(type: Int) {
         when (type) {
             BACK -> {
@@ -305,16 +305,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.orderProcessFragment)
             }
-            MAKE_COMPLAINT -> {
+         /*   MAKE_COMPLAINT -> {
                 startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
                         .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
-            }
+
+            }*/
             CANCEL_ORDER -> {
                 restartOrderCycle()
             }
 
             PUSH_NOTIFICATION_BACK -> {
-//                popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.orderProcessFragment)
@@ -327,6 +327,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .navigate(R.id.pickupLocationFragment)
             }
         }
+    }
+
+    override fun onChatFragmentInteract(orderNumber: String,orderId: String,orderType: Int) {
+        val args = Bundle()
+        args.putSerializable(ORDER_NUMBER, orderNumber)
+        args.putSerializable(ORDER_ID, orderId)
+        args.putSerializable(ORDER_TYPE, orderType)
+        args.putSerializable(PHONE_NUMBER, callUs)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.complainRunningOrderFragment, args, navOptions)
     }
 
     override fun onChatFragmentInteract(type: Int, imgPath: String) {

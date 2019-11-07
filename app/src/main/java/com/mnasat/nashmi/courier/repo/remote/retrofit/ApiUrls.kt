@@ -41,6 +41,7 @@ object ApiUrls {
     const val GET_BANK_ACCOUNT = "payments/api/1/BankAccount/page"
 //    const val GET_BANK_ACCOUNT = "payments/api/1/BankAccount/GetByUser"
     const val GET_BANKS_LIST = "payments/api/1/Bank/All"
+    const val GET_COMPLAIN_REASONS = "Ordring/ComplaintTypes/GetAllLight"
     const val UPDATE_PERSONAL_PROFILE = "identity/api/2.0/Account/driver/profile"
     const val SET_BANK_ACCOUNT_PRIMARY= "payments/api/1.0/BankAccount/setAsPrimary"
     const val DELETE_BANK_ACCOUNT= "payments/api/1.0/BankAccount"

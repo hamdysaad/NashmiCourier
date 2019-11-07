@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBank
 import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
+import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
@@ -194,4 +195,7 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.GET_BANKS_LIST)
     fun getBanksList( ): Observable<Response<BanksListResponse>>
 
+
+    @GET(ApiUrls.GET_COMPLAIN_REASONS)
+    fun getComplainReasonsList(@Query("orderType") orderType: Int): Observable<Response<ComplainReasonsResponse>>
 }

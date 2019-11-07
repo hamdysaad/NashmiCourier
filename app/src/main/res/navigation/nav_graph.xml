@@ -14,6 +14,14 @@
         android:label="@string/questions_and_answers"
         tools:layout="@layout/fragment_faq">
 
+    </fragment>
+
+    <fragment
+        android:id="@+id/complainRunningOrderFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder"
+        android:label="@string/complains"
+        tools:layout="@layout/fragment_complain_running_order">
+
 
     </fragment>
 
