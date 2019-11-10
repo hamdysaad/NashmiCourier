@@ -12,7 +12,34 @@ import com.mnasat.nashmi.courier.R
 
 import android.view.animation.AnticipateOvershootInterpolator
 import android.transition.Explode
+import android.R.attr.translationY
 
+
+
+fun slideViewDownWithAlpha(view: View){
+    view.visibility = View.VISIBLE;
+    view.alpha = 0.0f;
+
+// Start the animation
+    view.animate()
+            .translationY(0f)
+            .alpha(1.0f)
+            .setDuration(300)
+            .setListener(null)
+}
+
+fun slideViewUpWithAlpha(view: View){
+    view.animate()
+            .translationY(-100f)
+            .alpha(0.0f)
+            .setDuration(300)
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    super.onAnimationEnd(animation)
+                    view.visibility = View.GONE
+                }
+            })
+}
 
 fun flipRootView(view: View, applicationContext: Context, duration: Long) {
     val scale = applicationContext.resources.displayMetrics.density

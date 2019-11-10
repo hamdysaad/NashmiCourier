@@ -318,6 +318,10 @@ dependencies {
     //explode view to dust
     implementation 'tyrantgit:explosionfield:1.0.1'
 
+
+    //circular floating button
+//    implementation 'com.oguzdev:CircularFloatingActionMenu:1.0.2'
+//    implementation 'com.rany.albeg.wein:spring-fab-menu:1.0.1'
 }
 repositories {
     mavenCentral()

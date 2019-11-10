@@ -221,7 +221,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     override fun onPickupLocationFragmentInteract(orderDetails: Response/*, lastLocation: Location*/) {
-        /* this.lastLocation = lastLocation*/
 
         try {
             if (SocketService.instance == null) {
@@ -272,6 +271,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args/*, navOptions*/)
     }
 
+    override fun onOrderProcessFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
+        navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
+    }
+
 
     override fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
         if (NetworkingUtils.isNetworkConnected) {
@@ -305,11 +308,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.orderProcessFragment)
             }
-         /*   MAKE_COMPLAINT -> {
-                startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
-                        .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
+            /*   MAKE_COMPLAINT -> {
+                   startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
+                           .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
 
-            }*/
+               }*/
             CANCEL_ORDER -> {
                 restartOrderCycle()
             }
@@ -329,14 +332,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    override fun onChatFragmentInteract(orderNumber: String,orderId: String,orderType: Int) {
-        val args = Bundle()
-        args.putSerializable(ORDER_NUMBER, orderNumber)
-        args.putSerializable(ORDER_ID, orderId)
-        args.putSerializable(ORDER_TYPE, orderType)
-        args.putSerializable(PHONE_NUMBER, callUs)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.complainRunningOrderFragment, args, navOptions)
+    override fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
+        navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
     }
+
 
     override fun onChatFragmentInteract(type: Int, imgPath: String) {
         when (type) {
@@ -437,7 +436,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (intent != null) {
                 if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
                     isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
-                }else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER){
+                } else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER) {
                     sharedViewModel.acceptOrderAutomatically(true)
                 }
             }
@@ -740,6 +739,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun popUpFragment() {
         navController?.popBackStack()
+    }
+
+    private fun navigateToComplainCurrentOrder(orderNumber: String, orderId: String, orderType: Int) {
+        val args = Bundle()
+        args.putSerializable(ORDER_NUMBER, orderNumber)
+        args.putSerializable(ORDER_ID, orderId)
+        args.putSerializable(ORDER_TYPE, orderType)
+        args.putSerializable(PHONE_NUMBER, callUs)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.complainRunningOrderFragment, args, navOptions)
     }
 
     private fun prepareLoggedInMenuItems(driverBalance: String) {

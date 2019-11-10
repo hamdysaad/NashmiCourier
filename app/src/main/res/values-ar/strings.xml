@@ -326,6 +326,7 @@
     <string name="the_complaint_will_be_resolved_as_soon_as_possible">سيتم حل الشكوى في أسرع وقت ممكن</string>
     <string name="the_complaint_number">رقم الشكوى</string>
     <string name="submit">ارسال</string>
+    <string name="complaint">شكوى</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
