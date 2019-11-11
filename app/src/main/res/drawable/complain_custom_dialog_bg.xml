@@ -2,6 +2,8 @@
 <inset
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/complain_dialog_bg"
-    android:insetRight="40dp"
-    android:insetLeft="40dp">
+    >
+<!--
+    android:insetRight="20dp"
+    android:insetLeft="20dp"-->
 </inset>

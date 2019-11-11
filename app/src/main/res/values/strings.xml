@@ -315,6 +315,8 @@
     <string name="the_complaint_number">The complaint Number</string>
     <string name="submit">Submit</string>
     <string name="complaint">Complaint</string>
+    <string name="select_complain_reason">Please select a complain reason</string>
+    <string name="minimum_destrcition">Minimum description is 15 characters</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

@@ -327,6 +327,8 @@
     <string name="the_complaint_number">رقم الشكوى</string>
     <string name="submit">ارسال</string>
     <string name="complaint">شكوى</string>
+    <string name="select_complain_reason">يرجى اختيار سبب الشكوى</string>
+    <string name="minimum_destrcition">الحد الأدنى للوصف هو 15 حرفا</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

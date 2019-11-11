@@ -31,11 +31,13 @@ import com.mnasat.nashmi.courier.utilis.showErrorToast
 import com.mnasat.nashmi.courier.utilis.restartApp
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
+import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 import kotlinx.android.synthetic.main.force_update_view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import retrofit2.Response
 
 class SplashActivity : BaseActivity(), View.OnClickListener {
     companion object {
@@ -50,6 +52,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     private var lastAppVersion = ""
     //    private var lastAppVersionLiveData = MutableLiveData<String>()
     private var lastAppVersionLiveData = MutableLiveData<Boolean>()
+    private var response: Response<CheckSessionResponse>? = null
+
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,18 +94,23 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
             return true
 
-        val response = viewModel.checkSession()
+        try {
+            response = viewModel.checkSession()
+            if (!response!!.isSuccessful) {
+                logOut()
+                return false
+            }
 
-        if (!response.isSuccessful) {
-            logOut()
-            return false
+            if (!response!!.body()!!.response.refreshTokenIsValid) {
+                doToast(this, getString(R.string.signed_in_from_another_device))
+                logOut()
+                return false
+            }
+        } catch (e: Exception) {
+            checkValidation()
         }
 
-        if (!response.body()!!.response.refreshTokenIsValid) {
-            doToast(this, getString(R.string.signed_in_from_another_device))
-            logOut()
-            return false
-        }
+
 
         return true
     }
@@ -246,7 +255,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             }
 
             lastAppVersionLiveData.postValue(true)
-        }catch (e :KotlinNullPointerException){
+        } catch (e: KotlinNullPointerException) {
             e.printStackTrace()
         }
 

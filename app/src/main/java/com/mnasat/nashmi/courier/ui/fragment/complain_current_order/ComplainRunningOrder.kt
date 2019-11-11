@@ -7,8 +7,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.ComplainReasonsAdapter
 import com.mnasat.nashmi.courier.adapters.RadioAdapter
@@ -19,6 +21,8 @@ import com.mnasat.nashmi.courier.ui.dialogs.ComplainCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import io.intercom.android.sdk.Intercom
 import kotlinx.android.synthetic.main.layout_complain_order.*
+import rx.android.schedulers.AndroidSchedulers
+import java.util.concurrent.TimeUnit
 
 class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, View.OnClickListener {
 
@@ -26,7 +30,11 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
         when (v) {
             btnSend -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    complain()
+                    when {
+                        isValidReason && isValidDescription -> complain()
+                        !isValidDescription -> Toast.makeText(activity!!,getString(R.string.minimum_destrcition),Toast.LENGTH_SHORT).show()
+                        !isValidReason -> Toast.makeText(activity!!,getString(R.string.select_complain_reason),Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
 
@@ -45,7 +53,12 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     }
 
     override fun onRadioButtonItemClick(position: Int) {
-        complainReasonId = reasonsList!![position].id.toString()
+        complainReasonId = reasonsList[position].id.toString()
+        complainTitle = reasonsList[position].name
+        isValidReason = true
+        if (isValidDescription){
+            btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
+        }
     }
 
     private var mListener: OnComplainRunningOrderInteractionListener? = null
@@ -57,7 +70,10 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     private lateinit var viewModel: SuggestAndComplainViewModel
     private var modelRequest: ComplainsModel? = null
     private var complainReasonsAdapter: ComplainReasonsAdapter? = null
-    private var reasonsList: ArrayList<Response>? = null
+    private var reasonsList: ArrayList<Response> = ArrayList()
+    private var complainTitle = ""
+    private var isValidDescription = false
+    private var isValidReason = false
 
     var rootView: View? = null
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -77,6 +93,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initComplainReasonsList()
+        checkValidation()
 
         btnSend.setOnClickListener(this)
         ibCall.setOnClickListener(this)
@@ -97,10 +114,23 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
         viewModel.complainReasonsLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
 
-            reasonsList?.clear()
-            reasonsList?.addAll(it.response)
+            reasonsList.clear()
+            reasonsList.addAll(it.response)
             complainReasonsAdapter?.notifyDataSetChanged()
         })
+    }
+
+    private fun checkValidation() {
+        RxTextView.textChanges(etComment!!).debounce(0, TimeUnit.SECONDS)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe {
+                    isValidDescription = etComment!!.text.toString().trim().length >= 15
+
+                    when {
+                        isValidReason && isValidDescription -> btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
+                        else -> btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.unactive_btn_rounded_bg)
+                    }
+                }
     }
 
 
@@ -123,6 +153,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     private fun complain() {
         modelRequest = ComplainsModel()
         modelRequest?.description = etComment.text.toString()
+        modelRequest?.title = complainTitle
         modelRequest?.orderId = orderId
         modelRequest?.ComplaintTypeId = complainReasonId
         viewModel.sendComplain(modelRequest!!)

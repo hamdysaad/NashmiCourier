@@ -21,6 +21,11 @@ import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.model.regions.City
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import com.squareup.picasso.Picasso
 import pl.aprilapps.easyphotopicker.EasyImage
@@ -61,12 +66,16 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     var cityId = 0
     var regionId = 0
     var citiesList: List<RegionResponse>? = null
+    lateinit var mainActivityViewModel: MainActivityViewModel
+    private lateinit var viewModel: SplashActivityViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_complete_profile)
         Nammu.init(this)
         val model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+        viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
 
         askForWriteToExternalStoragePermission(this)
 
@@ -88,11 +97,12 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         emptyView.visibility = View.GONE
         model.state.observe(this, Observer<String> {
             if (it == STATUS_SUCCESS) {
+                if (NetworkingUtils.isNetworkConnected){
+                    mainActivityViewModel.getUser()
+                }
                 isSuccess = true
                 Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
-                this.finish()
-                startActivity(Intent(this, EnableLocationActivity::class.java)
-                        .putExtra(FROM_COMPLETE_PROFILE, TRUE))
+                observeDriverActivationStatus()
             }
         })
 
@@ -139,6 +149,31 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         }
     }
 
+
+    private fun observeDriverActivationStatus() {
+        viewModel.getDriverActivationState().observe(this, Observer { driverStatusResponse ->
+            if (driverStatusResponse != null) {
+
+                val isActivated = driverStatusResponse.response.isActivated
+                val isSuspended = driverStatusResponse.response.isSuspended
+                val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+
+                if (userAccessToken.isNotEmpty()) {
+                    if (isActivated && !isSuspended){
+                        val intent = Intent(this, MainActivity::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                    }else if(isSuspended || !isActivated){
+                        startActivity(Intent(this, PendingActivity::class.java))
+                        this.finish()
+                    }
+                }else{
+                    startActivity(Intent(this, SplashActivity::class.java))
+                    finish()
+                }
+            }
+        })
+    }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)

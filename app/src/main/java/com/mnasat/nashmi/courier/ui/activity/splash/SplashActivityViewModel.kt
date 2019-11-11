@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
+import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import kotlinx.coroutines.withTimeout
@@ -61,7 +62,9 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
     suspend fun checkSession(): Response<CheckSessionResponse> {
         val request = CheckSessionRequest()
         request.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
-        return ApiManager().networkInterface.checkSession(request).await()
+        return withTimeout(TIMEOUT){
+            ApiManager().networkInterface.checkSession(request).await()
+        }
     }
 
 
