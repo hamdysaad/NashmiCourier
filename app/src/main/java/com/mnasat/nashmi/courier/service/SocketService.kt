@@ -86,11 +86,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     var location: Location? = null
     private val mHandler = Handler()
     private var mTimer: Timer? = null
-    var notify_interval: Long = 20000
+    var notify_interval: Long = 60000
     var isGPSEnable = false
     private lateinit var connectivityReceiver: ConnectivityReceiver
     val LOOPER = Looper.getMainLooper()
-    val TIMER_DELAY = 20000L
+    val TIMER_DELAY = 60000L
     val RECONNECT_DELAY = 3000L
     val SEND_MESSAGE_DELAY = 500L
     val LOCATION_CHANGE_DELAY = 1000L
