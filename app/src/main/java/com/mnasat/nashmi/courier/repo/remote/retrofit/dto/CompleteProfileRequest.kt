@@ -8,6 +8,8 @@ class CompleteProfileRequest {
     var nationalIdPicture: String
     var areaId: String
     var cityId: String
+    var nationalId: String
+
 
     init {
         email = ""
@@ -16,5 +18,7 @@ class CompleteProfileRequest {
         nationalIdPicture = ""
         areaId = ""
         cityId = ""
+        nationalId = ""
+
     }
 }

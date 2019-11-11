@@ -359,6 +359,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         btn_cancel_order_order_process.setOnClickListener(this)
         tvCancelOrder.setOnClickListener(this)
         ivIssueInvoice.setOnClickListener(this)
+        tvComplain.setOnClickListener(this)
+        btn_complain.setOnClickListener(this)
 
     }
 
@@ -406,17 +408,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
             ibIssueInvoice -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    when {
-                        FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (step == 2 || step == 3)
-                        ->
-                            (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
-
-                        FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
-                            startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                                    .putExtra(ORDER_ID, orderId))
-
-                        else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
-                    }
+                  setIssueInvoice()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -438,12 +430,22 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 }
             }
 
+            ivIssueInvoice -> {
+              setIssueInvoice()
+            }
+            tvComplain ->{
+                mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
+            }
+            btn_complain ->{
+                mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
+            }
 
             tvCancelOrder -> {
                 if (ivIssueInvoice.visibility == View.GONE) {
                     cancelOrder()
                 }else{
-                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
+//                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
+                    setIssueInvoice()
                 }
             }
 
@@ -451,10 +453,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (ivIssueInvoice.visibility == View.GONE) {
                     cancelOrder()
                 }
-            }
-
-            ivIssueInvoice -> {
-                mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
             }
 
             tvGoogleMap -> {
@@ -550,6 +548,20 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             tvProductsDummy.visibility = View.GONE
         }
 
+    }
+
+    private fun setIssueInvoice(){
+        when {
+            FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (step == 2 || step == 3)
+            ->
+                (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
+
+            FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
+                startActivity(Intent(activity, OrderDetailsActivity::class.java)
+                        .putExtra(ORDER_ID, orderId))
+
+            else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun cancelOrder() {
