@@ -22,7 +22,7 @@ android {
         minSdkVersion 22
         targetSdkVersion 28
         versionCode 33
-        versionName "1.98"
+        versionName "1.97"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,7 +30,7 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            debuggable true
+            debuggable false
         }
         /* demo {
             debuggable true

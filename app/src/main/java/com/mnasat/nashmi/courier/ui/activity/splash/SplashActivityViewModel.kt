@@ -69,7 +69,6 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
 
 
     suspend fun getMinimumVersion(): String {
-
         return withTimeout(TIMEOUT) {
             ApiManager().networkInterface.getAppVersion().await().body()!!.response.minimumSupportVersion
         }
