@@ -62,18 +62,23 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
     suspend fun checkSession(): Response<CheckSessionResponse> {
         val request = CheckSessionRequest()
         request.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
-        return withTimeout(TIMEOUT){
+        return withTimeout(TIMEOUT) {
             ApiManager().networkInterface.checkSession(request).await()
         }
     }
 
 
     suspend fun getMinimumVersion(): String {
-        return ApiManager().networkInterface.getAppVersion().await().body()!!.response.minimumSupportVersion
+
+        return withTimeout(TIMEOUT) {
+            ApiManager().networkInterface.getAppVersion().await().body()!!.response.minimumSupportVersion
+        }
     }
 
     suspend fun getStoreVersion(): String {
-        return ApiManager().networkInterface.getAppVersion().await().body()!!.response.lastVersion
+        return withTimeout(TIMEOUT) {
+            ApiManager().networkInterface.getAppVersion().await().body()!!.response.lastVersion
+        }
 
     }
 
