@@ -417,11 +417,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
             ib_chat_driver_order_process -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    if (SocketService.instance == null) {
+                   /* if (SocketService.instance == null) {
                         val customServiceIntent = Intent(activity, SocketService::class.java)
                         ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
                         activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-                    }
+                    }*/
                     userData?.stepNumber = step
                     args?.putSerializable(ARG_COURIER, userData)
                     Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)

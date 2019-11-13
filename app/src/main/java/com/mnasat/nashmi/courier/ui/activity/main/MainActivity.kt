@@ -952,15 +952,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     fun launchService() {
-        if (NetworkingUtils.isNetworkConnected) {
-            socketServiceIntent = Intent(this, SocketService::class.java)
-            ContextCompat.startForegroundService(this.baseContext, socketServiceIntent!!)
-            //for taking an object from service
-            bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
+        try {
+            if (NetworkingUtils.isNetworkConnected) {
+                socketServiceIntent = Intent(this, SocketService::class.java)
+                ContextCompat.startForegroundService(this.baseContext, socketServiceIntent!!)
+                //for taking an object from service
+                bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
 
-        } else {
-            isUpdateLocationOn = false
+            } else {
+                isUpdateLocationOn = false
+            }
+        }catch (e: Exception){
+            e.printStackTrace()
         }
+
     }
 
 

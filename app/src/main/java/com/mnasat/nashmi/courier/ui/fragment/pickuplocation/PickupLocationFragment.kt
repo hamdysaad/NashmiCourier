@@ -226,8 +226,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         btnAccept.setOnClickListener(this)
         btnReject.setOnClickListener(this)
         toggleSwitch.setOnToggledListener(this)
-        ivHome.setOnClickListener(this)
-        ivStore.setOnClickListener(this)
+       /* ivHome.setOnClickListener(this)
+        ivStore.setOnClickListener(this)*/
 
     }
 
@@ -794,18 +794,16 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
 
             ivHome -> {
-//                tvGeoLocation.visibility = View.VISIBLE
-                tvGeoLocation.text = response?.order?.dropOffGeoLocation
+                tvGeoLocation?.text = response?.order?.dropOffGeoLocation
                 Handler().postDelayed({
-                    tvGeoLocation.visibility = View.GONE
+                    tvGeoLocation?.visibility = View.GONE
                 }, FIVE_SECONDS)
             }
 
             ivStore -> {
-//                tvGeoLocation.visibility = View.VISIBLE
-                tvGeoLocation.text = response.order?.pickupLocationDetails
+                tvGeoLocation?.text = response.order?.pickupLocationDetails
                 Handler().postDelayed({
-                    tvGeoLocation.visibility = View.GONE
+                    tvGeoLocation?.visibility = View.GONE
                 }, FIVE_SECONDS)
             }
         }
