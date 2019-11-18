@@ -38,6 +38,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import java.net.ConnectException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 
 class SplashActivity : BaseActivity(), View.OnClickListener {
     companion object {
@@ -108,6 +112,14 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             }
         } catch (e: Exception) {
             checkValidation()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
+            e.printStackTrace()
         }
 
 
@@ -256,6 +268,14 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
             lastAppVersionLiveData.postValue(true)
         } catch (e: KotlinNullPointerException) {
+            e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
             e.printStackTrace()
         }
 

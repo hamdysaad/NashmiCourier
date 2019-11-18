@@ -46,6 +46,10 @@ import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
 import java.io.File
+import java.net.ConnectException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 import kotlin.collections.ArrayList
 
 const val NORMAL_ORDER = "1"
@@ -234,7 +238,17 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         if (NetworkingUtils.isNetworkConnected) {
             reListenOnReceiveMessage()
-            model.getChat()
+            try {
+                model.getChat()
+            }catch (e: SSLHandshakeException){
+                e.printStackTrace()
+            } catch(e : UnknownHostException){
+                e.printStackTrace()
+            } catch(e : SSLException){
+                e.printStackTrace()
+            } catch(e : ConnectException){
+                e.printStackTrace()
+            }
         } else {
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
