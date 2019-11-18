@@ -12,6 +12,10 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import retrofit2.Response
 import java.lang.RuntimeException
+import java.net.ConnectException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 
 
 class SuggestAndComplainRepo {
@@ -40,6 +44,14 @@ class SuggestAndComplainRepo {
             e.printStackTrace()
         } catch (e: Throwable) {
             e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
+            e.printStackTrace()
         }
     }
 
@@ -56,6 +68,14 @@ class SuggestAndComplainRepo {
             e.printStackTrace()
         } catch (e: Throwable) {
             e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
+            e.printStackTrace()
         }
 
     }
@@ -71,6 +91,14 @@ class SuggestAndComplainRepo {
         } catch (e: RuntimeException) {
             e.printStackTrace()
         } catch (e: Throwable) {
+            e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
             e.printStackTrace()
         }
 

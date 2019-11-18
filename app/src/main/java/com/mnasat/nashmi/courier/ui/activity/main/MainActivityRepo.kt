@@ -13,6 +13,10 @@ import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 import retrofit2.Response
 import java.lang.RuntimeException
+import java.net.ConnectException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 
 class MainActivityRepo {
 
@@ -32,6 +36,14 @@ class MainActivityRepo {
         } catch (e: Throwable) {
             e.printStackTrace()
         } catch (e: TimeoutCancellationException) {
+            e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
             e.printStackTrace()
         }
 
@@ -53,6 +65,14 @@ class MainActivityRepo {
         } catch (e: Throwable) {
             e.printStackTrace()
         } catch (e: TimeoutCancellationException) {
+            e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
             e.printStackTrace()
         }
     }

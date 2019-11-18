@@ -6,6 +6,10 @@ import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 import java.lang.RuntimeException
+import java.net.ConnectException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 
 class BalanceRepo {
 
@@ -36,6 +40,14 @@ class BalanceRepo {
             e.printStackTrace()
         } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
+            e.printStackTrace()
         }
 
     }
@@ -57,6 +69,14 @@ class BalanceRepo {
             e.printStackTrace()
         } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
+            e.printStackTrace()
         }
 
     }
@@ -76,6 +96,14 @@ class BalanceRepo {
         } catch (e: Throwable) {
             e.printStackTrace()
         } catch (e: TimeoutCancellationException) {
+            e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
             e.printStackTrace()
         }
 
