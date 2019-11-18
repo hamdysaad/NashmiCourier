@@ -226,8 +226,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         btnAccept.setOnClickListener(this)
         btnReject.setOnClickListener(this)
         toggleSwitch.setOnToggledListener(this)
-       /* ivHome.setOnClickListener(this)
-        ivStore.setOnClickListener(this)*/
+        /* ivHome.setOnClickListener(this)
+         ivStore.setOnClickListener(this)*/
 
     }
 
@@ -573,15 +573,17 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         (activity as MainActivity).passOrderDetails(this)
 
-        try {
-            Handler().postDelayed({
+
+        Handler().postDelayed({
+            try {
                 if (!locationUpdateState) {
                     startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
                 }
-            }, 500)
-        } catch (e: KotlinNullPointerException) {
-            e.printStackTrace()
-        }
+            } catch (e: KotlinNullPointerException) {
+                e.printStackTrace()
+            }
+        }, 500)
+
 
 
         if (MainActivity.isUpdateLocationOn) {

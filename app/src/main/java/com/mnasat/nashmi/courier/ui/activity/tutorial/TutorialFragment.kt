@@ -25,6 +25,7 @@ import com.mnasat.nashmi.courier.utilis.TUTORIAL_STATE
 import com.ramotion.paperonboarding.PaperOnboardingFragment
 import com.ramotion.paperonboarding.PaperOnboardingPage
 import kotlinx.android.synthetic.main.fragment_tutorial.*
+import java.lang.RuntimeException
 
 
 class TutorialFragment : BaseFragment() {
@@ -32,51 +33,56 @@ class TutorialFragment : BaseFragment() {
     private lateinit var tutorialType: String
 
 
+    var rootView: View? = null
     override fun onCreateView(
             inflater: LayoutInflater, container: ViewGroup?,
             savedInstanceState: Bundle?
     ): View? {
 
+        rootView = inflater.inflate(R.layout.fragment_tutorial, container, false)
 
-        // Inflate the layout for this fragment
-        val onBoardingFragment = PaperOnboardingFragment.newInstance(getDataForOnboarding())
+        try {
+            // Inflate the layout for this fragment
+            val onBoardingFragment = PaperOnboardingFragment.newInstance(getDataForOnboarding())
 
-        val fragmentTransaction = fragmentManager!!.beginTransaction()
-        fragmentTransaction.add(R.id.cl_main_frame_tutorial, onBoardingFragment)
-        fragmentTransaction.commit()
+            val fragmentTransaction = fragmentManager!!.beginTransaction()
+            fragmentTransaction.add(R.id.cl_main_frame_tutorial, onBoardingFragment)
+            fragmentTransaction.commit()
 
-        onBoardingFragment.setOnRightOutListener {
-        }
-
-
-        getTypeofTutorial()
-
-
-        onBoardingFragment.setOnChangeListener { x, index ->
-
-
-            if (index == 0)
-                btn_star_no_tutorial.visibility = View.VISIBLE
-
-            if (index > 0) {
-                YoYo.with(Techniques.ZoomInUp).onStart {
-                    //                     btn_star_no_tutorial.visibility = View.GONE
-                    btn_star_no_tutorial.visibility = View.GONE
-                }.duration(0).playOn(btn_star_no_tutorial)
+            onBoardingFragment.setOnRightOutListener {
             }
 
-            if (index == 4) {
-                YoYo.with(Techniques.ZoomInUp).onStart {
-                    btn_star_tutorial.visibility = View.VISIBLE
-                }.duration(1000).playOn(btn_star_tutorial)
-            } else {
-                btn_star_tutorial.visibility = View.GONE
+
+            getTypeofTutorial()
+
+
+            onBoardingFragment.setOnChangeListener { x, index ->
+
+
+                if (index == 0)
+                    btn_star_no_tutorial.visibility = View.VISIBLE
+
+                if (index > 0) {
+                    YoYo.with(Techniques.ZoomInUp).onStart {
+                        //                     btn_star_no_tutorial.visibility = View.GONE
+                        btn_star_no_tutorial.visibility = View.GONE
+                    }.duration(0).playOn(btn_star_no_tutorial)
+                }
+
+                if (index == 4) {
+                    YoYo.with(Techniques.ZoomInUp).onStart {
+                        btn_star_tutorial.visibility = View.VISIBLE
+                    }.duration(1000).playOn(btn_star_tutorial)
+                } else {
+                    btn_star_tutorial.visibility = View.GONE
+                }
             }
+
+
+        } catch (e: RuntimeException) {
+            e.printStackTrace()
         }
-
-
-
-        return inflater.inflate(R.layout.fragment_tutorial, container, false)
+        return rootView
     }
 
     override fun onBackPressed(): Boolean {
