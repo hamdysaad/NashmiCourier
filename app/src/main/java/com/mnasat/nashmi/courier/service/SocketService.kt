@@ -231,16 +231,19 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         return myBinder
     }
 
-    private lateinit var notificationManager: NotificationManagerCompat
     var sendDriverLocationModel = SendDriverLocationModel()
 
 
     override fun onCreate() {
         super.onCreate()
+
+        startForegroundNotification()
+
         if (MainActivity.instance != null)
             mExplosionField = ExplosionField.attach2Window(MainActivity.instance)
 
-        notificationManager = NotificationManagerCompat.from(this)
+
+
         connectivityReceiver = ConnectivityReceiver()
         fn_getlocation()
         connection!!.connect()
@@ -267,7 +270,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             }
         })
 
-        startForegroundNotification()
+
         setTheme(R.style.AppTheme)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
