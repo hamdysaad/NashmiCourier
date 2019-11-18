@@ -2,17 +2,11 @@ package com.mnasat.nashmi.courier.ui.activity.login
 
 import android.app.Application
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
-import android.content.Context
 import android.util.Log
-import android.widget.Toast
 import androidx.lifecycle.AndroidViewModel
-import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.utilis.*

@@ -19,6 +19,7 @@ public class Test extends AppCompatActivity {
 
     }
 
+
     /**
      * Check if the connection is fast
      * @param type

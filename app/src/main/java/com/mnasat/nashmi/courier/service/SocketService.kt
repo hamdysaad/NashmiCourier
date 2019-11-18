@@ -43,6 +43,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import org.java_websocket.exceptions.WebsocketNotConnectedException
 import tyrantgit.explosionfield.ExplosionField
 
 
@@ -55,7 +56,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         if (isSocketConnected)
             Handler(LOOPER).postDelayed({
                 Log.d(TAG, "Update driver location from location changed")
-                fn_update(location!!)
+                try {
+                    fn_update(location!!)
+                }catch (e: WebsocketNotConnectedException){
+                    e.printStackTrace()
+                }
             }, LOCATION_CHANGE_DELAY)
 
         if (location != null)
@@ -236,8 +241,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     override fun onCreate() {
         super.onCreate()
-
-        startForegroundNotification()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            startForegroundNotification()
 
         if (MainActivity.instance != null)
             mExplosionField = ExplosionField.attach2Window(MainActivity.instance)
@@ -273,12 +278,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
         setTheme(R.style.AppTheme)
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (Settings.canDrawOverlays(this.applicationContext)) {
                 setDeleteOverlay()
                 setFloatingButtonOverlay()
             }
-        } else{
+        } else {
             setDeleteOverlay()
             setFloatingButtonOverlay()
         }
@@ -320,7 +325,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
 
-        startForegroundNotification()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            startForegroundNotification()
         return START_NOT_STICKY
     }
 
@@ -547,7 +553,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                         mHandler.post {
                             Log.d(TAG, "Update driver location from timer")
                             if (location != null) {
-                                fn_update(location!!)
+                                try {
+                                    fn_update(location!!)
+                                }catch (e :WebsocketNotConnectedException){
+                                    e.printStackTrace()
+                                }
                                 onLocationUpdated(location!!)
                             }
 
@@ -748,13 +758,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private fun startMainActivity(isSendData: Boolean) {
         try {
             val intent = Intent(this@SocketService, MainActivity::class.java)
-            intent .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
             if (isSendData)
                 intent.putExtra(ACCEPT_ORDER, ACCEPT_ORDER)
             startActivity(intent)
-        }catch (e: AndroidRuntimeException){
-          e.printStackTrace()
+        } catch (e: AndroidRuntimeException) {
+            e.printStackTrace()
         }
     }
 
