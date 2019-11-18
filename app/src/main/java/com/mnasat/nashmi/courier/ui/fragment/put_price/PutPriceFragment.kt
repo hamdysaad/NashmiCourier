@@ -195,11 +195,16 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
 
-        val images = ImagePicker.getImages(data)
-        if (images != null && !images.isEmpty()) {
-            ivImage.setImageBitmap(BitmapFactory.decodeFile(images[0].path))
-            base64Image = encodeToBase64(BitmapFactory.decodeFile(images[0].path), Bitmap.CompressFormat.JPEG, 10)
+        try {
+            val images = ImagePicker.getImages(data)
+            if (images != null && !images.isEmpty()) {
+                ivImage.setImageBitmap(BitmapFactory.decodeFile(images[0].path))
+                base64Image = encodeToBase64(BitmapFactory.decodeFile(images[0].path), Bitmap.CompressFormat.JPEG, 10)
+            }
+        }catch (e :OutOfMemoryError){
+            Toast.makeText(activity,"Out of memory",Toast.LENGTH_SHORT).show()
         }
+
         super.onActivityResult(requestCode, resultCode, data)
     }
 

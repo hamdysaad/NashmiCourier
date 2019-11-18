@@ -1050,6 +1050,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             fusedLocationClient.removeLocationUpdates(locationCallback)
         } catch (e: RuntimeException) {
             e.printStackTrace()
+        } catch (e : NullPointerException){
+            e.printStackTrace()
         }
 
     }

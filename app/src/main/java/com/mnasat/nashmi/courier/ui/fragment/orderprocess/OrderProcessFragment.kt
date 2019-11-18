@@ -408,7 +408,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
             ibIssueInvoice -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                  setIssueInvoice()
+                    setIssueInvoice()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -417,11 +417,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
             ib_chat_driver_order_process -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                   /* if (SocketService.instance == null) {
-                        val customServiceIntent = Intent(activity, SocketService::class.java)
-                        ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
-                        activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-                    }*/
+                    /* if (SocketService.instance == null) {
+                         val customServiceIntent = Intent(activity, SocketService::class.java)
+                         ContextCompat.startForegroundService(activity!!.baseContext, customServiceIntent)
+                         activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
+                     }*/
                     userData?.stepNumber = step
                     args?.putSerializable(ARG_COURIER, userData)
                     Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
@@ -431,19 +431,23 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
 
             ivIssueInvoice -> {
-              setIssueInvoice()
+                setIssueInvoice()
             }
-            tvComplain ->{
+            tvComplain -> {
                 mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
             }
-            btn_complain ->{
-                mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
+            btn_complain -> {
+                try {
+                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
+                } catch (e: KotlinNullPointerException) {
+
+                }
             }
 
             tvCancelOrder -> {
                 if (ivIssueInvoice.visibility == View.GONE) {
                     cancelOrder()
-                }else{
+                } else {
 //                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
                     setIssueInvoice()
                 }
@@ -550,7 +554,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     }
 
-    private fun setIssueInvoice(){
+    private fun setIssueInvoice() {
         when {
             FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (step == 2 || step == 3)
             ->
@@ -849,9 +853,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         if (!isDirectionDrawn && step > 2) {
             if (isAdded && !isRemoving) {
-                map?.clear()
-                mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                try {
+                    map?.clear()
+                    mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, activity!!, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                } catch (e: KotlinNullPointerException) {
+                    e.printStackTrace()
+                }
+
             }
         }
 
@@ -912,6 +921,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         model.orderStatusResponse.observe(this, Observer {
             Log.d(TAG, "Socket: Order updated")
             step++
+
             updateOrderState(false, true)
 
 

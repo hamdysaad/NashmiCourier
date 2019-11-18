@@ -175,12 +175,17 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
 
                 val mimeType = getMimeType(activity!!.baseContext, intent)
                 if (mimeType!!.contains("image")) {
-                    bitmap = getSelectedImageFromGallery(activity!!, intent)
-                    if (bitmap != null) {
-                        base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                    try {
+                        bitmap = getSelectedImageFromGallery(activity!!, intent)
+                        if (bitmap != null) {
+                            base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                        }
+                        iv_profile_picture_personal_profile.setImageBitmap(bitmap)
+                        user.profilePicture = base64Image
+                    }catch (e: RuntimeException){
+                        Toast.makeText(activity,"Can't load image",Toast.LENGTH_SHORT).show()
                     }
-                    iv_profile_picture_personal_profile.setImageBitmap(bitmap)
-                    user.profilePicture = base64Image
+
                 }else {
                     Toast.makeText(activity!!, "Invalid format", Toast.LENGTH_SHORT).show()
                 }
