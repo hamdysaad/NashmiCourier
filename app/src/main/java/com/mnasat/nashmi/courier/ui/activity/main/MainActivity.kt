@@ -59,6 +59,7 @@ import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
+import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
@@ -105,7 +106,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
+        NearbyOrdersFragment.OnNearbyOrdersFragmentInteractionListener,
         CoroutineScope, View.OnClickListener {
+
 
 
     private inner class ConnectionChangedListener : ConnectionClassManager.ConnectionClassStateChangeListener {
@@ -129,10 +132,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
+
+
     private var walletValue: Double = 0.0
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
+
+
+    override fun onNearbyOrdersFragmentInteraction() {
+
+    }
 
     override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
         when (type) {
