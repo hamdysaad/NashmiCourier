@@ -329,6 +329,8 @@
     <string name="complaint">شكوى</string>
     <string name="select_complain_reason">يرجى اختيار سبب الشكوى</string>
     <string name="minimum_destrcition">الحد الأدنى للوصف هو 15 حرفا</string>
+    <string name="nearby">الاقرب</string>
+    <string name="highest_price">الاعلى سعرا</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
