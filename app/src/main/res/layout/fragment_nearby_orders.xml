@@ -55,7 +55,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:background="@drawable/snow_top_cornered_bg"
-        android:padding="17dp"
+        android:padding="20dp"
+        tools:listitem="@layout/item_nearby_orders"
         app:layout_constraintTop_toBottomOf="@+id/tvHighestPrice">
 
     </androidx.recyclerview.widget.RecyclerView>
