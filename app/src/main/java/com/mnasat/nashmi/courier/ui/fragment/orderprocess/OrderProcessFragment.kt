@@ -448,7 +448,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (ivIssueInvoice.visibility == View.GONE) {
                     cancelOrder()
                 } else {
-//                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
                     setIssueInvoice()
                 }
             }
