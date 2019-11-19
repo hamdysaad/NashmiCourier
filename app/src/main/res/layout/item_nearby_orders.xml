@@ -146,7 +146,7 @@
         android:id="@+id/tvName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@drawable/top_cornered_yellow"
+        android:background="@drawable/top_yellow_cornered_bg"
         android:gravity="center"
         android:paddingBottom="5dp"
         android:textColor="@color/white"

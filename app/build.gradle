@@ -324,6 +324,9 @@ dependencies {
     //explode view to dust
     implementation 'tyrantgit:explosionfield:1.0.1'
 
+    //Groupie Recyclerview
+    implementation 'com.xwray:groupie:2.1.0'
+    implementation 'com.xwray:groupie-kotlin-android-extensions:2.1.0'
 
     //circular floating button
 //    implementation 'com.oguzdev:CircularFloatingActionMenu:1.0.2'
