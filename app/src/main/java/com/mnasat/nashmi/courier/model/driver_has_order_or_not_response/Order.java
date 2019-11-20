@@ -45,7 +45,7 @@ public class Order implements Serializable {
     @Expose
     private String imageUrl;
 
-    @SerializedName("BuyerId")
+    @SerializedName("buyerId")
     @Expose
     private String buyerId;
 
