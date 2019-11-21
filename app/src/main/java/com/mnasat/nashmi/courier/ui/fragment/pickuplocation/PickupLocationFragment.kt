@@ -815,9 +815,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (NetworkingUtils.isNetworkConnected) {
             acceptOrderModel.orderId = orderId
             SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
-//                    model.listenToOrderAssigned()
-//                    btnAccept.isEnabled = false
-
             isOrderAccepted = true
             isOrderFromSocket = false
             isAccpetOrder = false

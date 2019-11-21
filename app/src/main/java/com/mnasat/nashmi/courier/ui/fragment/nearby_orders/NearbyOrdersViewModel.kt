@@ -1,14 +1,44 @@
 package com.mnasat.nashmi.courier.ui.fragment.nearby_orders
 
+import android.util.Log
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.utilis.Parser
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
-class NearbyOrdersViewModel : ViewModel(){
-
+class NearbyOrdersViewModel : ViewModel() {
+    private var myJob: Job? = null
+    private val TAG = NearbyOrdersViewModel::class.java.simpleName
     private var nearbyOrdersRepo = NearbyOrdersRepo()
 
-  /*  var nearbyOrdersLiveData : LiveData<ChatSessionsResponse> = nearbyOrdersRepo.chatSessionsLiveData
-    fun getChatSessionsList(){
-        chatRepo.getChatSessionsList()
-    }*/
+
+
+    fun requestListQueue(isHighestPrice: Boolean) {
+        nearbyOrdersRepo.requestListQueue(isHighestPrice)
+        Log.d(TAG,"List queue is requested")
+    }
+
+    var _nearbyOrdersLiveData: MutableLiveData<ArrayList<Response>> = MutableLiveData()
+    var nearbyOrdersLiveData: LiveData<ArrayList<Response>> = _nearbyOrdersLiveData
+
+    fun getListQueue() {
+        nearbyOrdersRepo.receiveListQueue(object : NearbyOrdersRepo.DelegateListQueue {
+            override fun onReceivedListQueue(listQueueJsonString: String) {
+                myJob = CoroutineScope(Dispatchers.IO).launch(Dispatchers.IO) {
+                    _nearbyOrdersLiveData.value = Parser.getOrdersListQueueFromJson(listQueueJsonString)
+                }
+            }
+        })
+    }
+
+
+    override fun onCleared() {
+        super.onCleared()
+        myJob?.cancel()
+    }
 }

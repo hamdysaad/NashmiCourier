@@ -331,6 +331,7 @@
     <string name="minimum_destrcition">الحد الأدنى للوصف هو 15 حرفا</string>
     <string name="nearby">الاقرب</string>
     <string name="highest_price">الاعلى سعرا</string>
+    <string name="no_orders_now">لا يوجد طلبات حاليا</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

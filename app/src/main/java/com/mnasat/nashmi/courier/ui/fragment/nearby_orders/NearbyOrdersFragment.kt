@@ -1,52 +1,115 @@
 package com.mnasat.nashmi.courier.ui.fragment.nearby_orders
 
 import android.content.Context
-import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
-import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.xwray.groupie.GroupAdapter
+import com.xwray.groupie.ViewHolder
 import kotlinx.android.synthetic.main.fragment_nearby_orders.*
 
 const val NEARBY = 1
 const val HIGHEST_PRICE = 2
 
-class NearbyOrdersFragment : Fragment(), View.OnClickListener {
+class NearbyOrdersFragment : Fragment()
+        , View.OnClickListener
+        , ListQueueAdapter.OnListQueueOrdersItemClickListener {
+
 
     private var listener: OnNearbyOrdersFragmentInteractionListener? = null
+    private lateinit var viewModel: NearbyOrdersViewModel
+    private var listQueueAdapter = GroupAdapter<ViewHolder>()
+    private var listQueueData = ArrayList<Response>()
+    private var listQueueType = NEARBY
 
+    var rootView: View? = null
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.fragment_nearby_orders, container, false)
+        rootView = inflater.inflate(R.layout.fragment_nearby_orders, container, false)
+        viewModel = ViewModelProviders.of(activity!!).get(NearbyOrdersViewModel::class.java)
+        return rootView
     }
-
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
+        initListQueue()
         tvNearby.setOnClickListener(this)
         tvHighestPrice.setOnClickListener(this)
     }
 
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
 
+        getListQueue(false)
+        observeListQueue()
+    }
+
+    private fun initListQueue(){
+        rvListQueue.apply {
+            layoutManager = LinearLayoutManager(activity)
+            adapter = listQueueAdapter
+        }
+    }
+
+    private fun getListQueue(isHighestPrice : Boolean){
+        if (NetworkingUtils.isNetworkConnected)
+            viewModel.requestListQueue(isHighestPrice)
+    }
+
+    private fun observeListQueue(){
+        viewModel.nearbyOrdersLiveData.observe(viewLifecycleOwner, Observer {
+            if (it == null) return@Observer
+
+            when {
+                it.isEmpty() -> {
+                    rvListQueue.visibility = View.GONE
+                    emptyViewContainer.visibility = View.VISIBLE
+                }
+                else -> setListQueueData(it)
+            }
+        })
+    }
+
+    private fun setListQueueData(listQueueOrders: ArrayList<Response>) {
+        listQueueData.clear()
+        listQueueAdapter.clear()
+        listQueueData.addAll(listQueueOrders)
+        listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!,this))
+        viewModel.nearbyOrdersLiveData.removeObservers(viewLifecycleOwner)
+    }
 
     override fun onClick(v: View?) {
         when (v) {
             tvNearby -> {
-                setTapsBackground(tvNearby,tvHighestPrice,NEARBY,activity!!)
+                if (listQueueType != NEARBY) {
+                    listQueueType = NEARBY
+                    getListQueue(false)
+                    setTapsBackground(tvNearby,tvHighestPrice,NEARBY,activity!!)
+                }
+
             }
             tvHighestPrice -> {
-                setTapsBackground(tvHighestPrice,tvNearby,HIGHEST_PRICE,activity!!)
-
+                if (listQueueType != HIGHEST_PRICE){
+                    listQueueType = HIGHEST_PRICE
+                    getListQueue(true)
+                    setTapsBackground(tvHighestPrice,tvNearby,HIGHEST_PRICE,activity!!)
+                }
             }
         }
     }
 
+    override fun onListQueueOrdersItemClick(position: Int) {
+
+    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)

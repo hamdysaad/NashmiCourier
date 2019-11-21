@@ -319,6 +319,7 @@
     <string name="minimum_destrcition">Minimum description is 15 characters</string>
     <string name="nearby">Nearby</string>
     <string name="highest_price">Highest price</string>
+    <string name="no_orders_now">No orders now</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

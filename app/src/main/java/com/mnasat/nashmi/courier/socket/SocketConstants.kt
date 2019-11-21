@@ -25,4 +25,6 @@ const val DECLINE_ORDER = "DeclineOrder"
 const val SOCKET_TAG = "testSocket"
 const val CLOSE_ORDER_BY_SYSTEM = "CloseOrderBySystem"
 const val ORDER_REASSIGNED_BY_SUPPORT = "OrderReAssignedBySupport"
+const val ORDER_LIST_QUEUE = "OrderQueue"
+const val RECEIVE_LIST_QUEUE = "ReceiveQueueOrder"
 

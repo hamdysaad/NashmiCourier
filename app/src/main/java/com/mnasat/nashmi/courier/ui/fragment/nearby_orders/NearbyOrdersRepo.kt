@@ -1,47 +1,34 @@
 package com.mnasat.nashmi.courier.ui.fragment.nearby_orders
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import io.reactivex.Observer
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
-import retrofit2.Response
+import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.ORDER_LIST_QUEUE
+import com.mnasat.nashmi.courier.socket.RECEIVE_LIST_QUEUE
+import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 
 
 class NearbyOrdersRepo {
-    private var repository: NearbyOrdersRepo? = null
+    val TAG = NearbyOrdersRepo::class.java.simpleName
+    val mSocketService = SocketService.instance
+
+    fun requestListQueue(isHighestPrice: Boolean) {
+        mSocketService?.sendMessage(ORDER_LIST_QUEUE, isHighestPrice)
+        Log.d(TAG,"List queue is requested")
+    }
 
 
-   /* var _nearbyOrdersLiveData: MutableLiveData<ChatSessionsResponse> = MutableLiveData()
-    var nearbyOrdersLiveData: LiveData<ChatSessionsResponse> = _chatSessionsListLiveData
+    fun receiveListQueue(delegateListQueue: DelegateListQueue){
+        mSocketService?.subscribe(RECEIVE_LIST_QUEUE, HubEventListener {
+            val listQueueJsonArray = it!!.arguments[0].asJsonArray
+            delegateListQueue.onReceivedListQueue(listQueueJsonArray.toString())
+            Log.d(TAG,it.toString())
+        })
+    }
 
-    fun getChatSessionsList() {
-        ApiManager().networkInterface.getChatSessions()
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<ChatSessionsResponse>> {
-                    override fun onComplete() {
-
-                    }
-
-                    override fun onSubscribe(d: Disposable) {
-
-                    }
-
-                    override fun onNext(response: Response<ChatSessionsResponse>) {
-                        val chatSessionsResponse = response.body()
-                        _nearbyOrdersLiveData.postValue(chatSessionsResponse)
-
-                    }
-
-                    override fun onError(e: Throwable) {
-                        e.printStackTrace()
-                    }
-                })
-
-    }*/
-
+    interface DelegateListQueue{
+        fun onReceivedListQueue(listQueueJsonString: String)
+    }
 
 }
