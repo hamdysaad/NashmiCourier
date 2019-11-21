@@ -17,13 +17,12 @@ class NearbyOrdersViewModel : ViewModel() {
     private var nearbyOrdersRepo = NearbyOrdersRepo()
 
 
-
     fun requestListQueue(isHighestPrice: Boolean) {
         nearbyOrdersRepo.requestListQueue(isHighestPrice)
-        Log.d(TAG,"List queue is requested")
+        Log.d(TAG, "List queue is requested")
     }
 
-    var _nearbyOrdersLiveData: MutableLiveData<ArrayList<Response>> = MutableLiveData()
+    private var _nearbyOrdersLiveData: MutableLiveData<ArrayList<Response>> = MutableLiveData()
     var nearbyOrdersLiveData: LiveData<ArrayList<Response>> = _nearbyOrdersLiveData
 
     fun getListQueue() {
@@ -36,6 +35,19 @@ class NearbyOrdersViewModel : ViewModel() {
         })
     }
 
+    var itemRemovedLiveData: LiveData<String> = nearbyOrdersRepo.itemRemovedLiveData
+    fun listenToOrderRemovedFromQueue() {
+        nearbyOrdersRepo.removeOrderFromListQueue()
+    }
+
+    fun indexOfRemovedOrder(ordersList: ArrayList<Response>, orderId: String): Int {
+        for (i in 0 until ordersList.size) {
+            return if (ordersList[i].order.id == orderId)
+                i
+            else -1
+        }
+        return -1
+    }
 
     override fun onCleared() {
         super.onCleared()
