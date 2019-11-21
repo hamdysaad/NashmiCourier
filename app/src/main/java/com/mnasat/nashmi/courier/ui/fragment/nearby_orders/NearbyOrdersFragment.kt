@@ -50,6 +50,7 @@ class NearbyOrdersFragment : Fragment()
         super.onActivityCreated(savedInstanceState)
 
         getListQueue(false)
+        viewModel.getListQueue()
         observeListQueue()
     }
 
