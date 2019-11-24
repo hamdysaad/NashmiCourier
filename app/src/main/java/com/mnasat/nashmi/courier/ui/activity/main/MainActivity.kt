@@ -111,7 +111,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         CoroutineScope, View.OnClickListener {
 
 
-
     private inner class ConnectionChangedListener : ConnectionClassManager.ConnectionClassStateChangeListener {
 
         override fun onBandwidthStateChange(bandwidthState: ConnectionQuality) {
@@ -141,9 +140,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
 
-    override fun onNearbyOrdersFragmentInteraction() {
 
-    }
 
     override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
         when (type) {
@@ -251,6 +248,24 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }, 100)
     }
 
+
+
+    override fun onOrderPanelInterAction() {
+        Navigation
+                .findNavController(this, R.id.my_nav_host_fragment)
+                .navigate(R.id.nearbyOrdersFragment,null, navOptions)
+
+    }
+
+
+    override fun onNearbyOrdersFragmentInteraction(listQueueOrderDetails: Response) {
+        val args = Bundle()
+        args.putBoolean(ORDER_FROM_LIST_QUEUE, true)
+        args.putSerializable(LIST_QUEUE_ORDER_DETAILS,listQueueOrderDetails)
+        Navigation
+                .findNavController(this, R.id.my_nav_host_fragment)
+                .navigate(R.id.pickupLocationFragment,null, navOptions)
+    }
 
     override fun onNotificationsFragmentInteraction(type: Int) {
         when (type) {

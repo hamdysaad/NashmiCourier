@@ -51,6 +51,7 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.*
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.LocationPermissionActivity
@@ -98,6 +99,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location?)
         fun onPickupLocationFragmentInteract(orderDetails: Response/*, lastLocation: Location*/)
         fun onOrderAccepted(orderDetails: Response)
+        fun onOrderPanelInterAction()
     }
 
 
@@ -124,10 +126,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     }
 
+    private var isFromListQueue = false
     private var orderReceivedCounter: Int = 0
     private var isInBolygon: Boolean? = null
     private var isInBolygonLiveData = MutableLiveData<Boolean>()
     private var isOrderAccepted = false
+    private var listQueueOrderDetails: Response? = null
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
@@ -210,6 +214,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         mapFragment!!.getMapAsync(this)
         job = Job()
 
+        checkListQueueOrder()
         return rootView
     }
 
@@ -226,11 +231,23 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         btnAccept.setOnClickListener(this)
         btnReject.setOnClickListener(this)
         toggleSwitch.setOnToggledListener(this)
+        orderPanelContainer.setOnClickListener(this)
         /* ivHome.setOnClickListener(this)
          ivStore.setOnClickListener(this)*/
 
     }
 
+
+    private fun checkListQueueOrder() {
+        if (arguments?.getBoolean(ORDER_FROM_LIST_QUEUE) != null)
+        isFromListQueue = arguments?.getBoolean(ORDER_FROM_LIST_QUEUE)!!
+        if (arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) != null) {
+            listQueueOrderDetails = arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) as Response
+            clientData = listQueueOrderDetails.toString()
+            response = listQueueOrderDetails!!
+            acceptOrRejectUi()
+        }
+    }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouch(v: View?, event: MotionEvent?): Boolean {
@@ -430,7 +447,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                                 orderItems.add(response.order.items[i])
                             }
                         }
-//                        orderItems.addAll(orderStateResponse.response.order.items)
                         orderDetailsAdapter!!.notifyDataSetChanged()
                     }
 
@@ -620,12 +636,15 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             header.slideUp()
             hideViewWithSlideDown(driver_new_order_footer)
             hideViewWithSlideDown(orderItemsContainer)
+            orderPanelContainer.visibility = View.VISIBLE
         } else {
             header.visibility = View.GONE
             driver_new_order_footer.visibility = View.GONE
             orderItemsContainer.visibility = View.GONE
+            orderPanelContainer.visibility = View.VISIBLE
         }
         btnReject.isEnabled = true
+        isFromListQueue = false
     }
 
 
@@ -633,6 +652,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (clientData != null) {
 
             try {
+                orderPanelContainer.visibility = View.GONE
                 disableBackButton(rootView, true, activity!!)
                 header?.slideDown()
                 showViewWithSlideUp(driver_new_order_footer)
@@ -808,16 +828,26 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     tvGeoLocation?.visibility = View.GONE
                 }, FIVE_SECONDS)
             }
+
+            orderPanelContainer -> {
+                mListener?.onOrderPanelInterAction()
+            }
         }
     }
 
     private fun acceptOrder() {
         if (NetworkingUtils.isNetworkConnected) {
             acceptOrderModel.orderId = orderId
-            SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
+            if (isFromListQueue) {
+                SocketService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptOrderModel)
+            } else {
+                SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
+            }
+
             isOrderAccepted = true
             isOrderFromSocket = false
             isAccpetOrder = false
+            isFromListQueue = false
             sharedViewModel.acceptOrderAutomatically(false)
             orderReceivedCounter = 0
             mListener?.onOrderAccepted(response)
@@ -1047,7 +1077,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             fusedLocationClient.removeLocationUpdates(locationCallback)
         } catch (e: RuntimeException) {
             e.printStackTrace()
-        } catch (e : NullPointerException){
+        } catch (e: NullPointerException) {
             e.printStackTrace()
         }
 

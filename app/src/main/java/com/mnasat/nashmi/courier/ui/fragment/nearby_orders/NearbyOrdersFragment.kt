@@ -126,7 +126,7 @@ class NearbyOrdersFragment : Fragment()
     }
 
     override fun onListQueueOrdersItemClick(position: Int) {
-
+        listener?.onNearbyOrdersFragmentInteraction(listQueueData[position])
     }
 
     override fun onAttach(context: Context) {
@@ -145,7 +145,7 @@ class NearbyOrdersFragment : Fragment()
 
 
     interface OnNearbyOrdersFragmentInteractionListener {
-        fun onNearbyOrdersFragmentInteraction()
+        fun onNearbyOrdersFragmentInteraction(listQueueOrderDetails: Response)
     }
 
 }

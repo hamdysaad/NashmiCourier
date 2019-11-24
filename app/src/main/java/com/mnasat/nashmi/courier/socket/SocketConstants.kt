@@ -20,6 +20,7 @@ const val DRIVER_CANCEL_ORDER = "DriverCancelOrder"
 const val INVOICE_ISSUED = "InvoiceIssued"
 const val INVOICE_ISSUED_UPDATED = "InvoiceIssuedUpdated"
 const val ACCEPT_ORDER = "AcceptOrder"
+const val ACCEPT_ORDER_FROM_LIST_QUEUE = "AcceptOrderFromQueue"
 const val DECLINE_ORDER = "DeclineOrder"
 //Tags
 const val SOCKET_TAG = "testSocket"
