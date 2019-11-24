@@ -264,7 +264,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         args.putSerializable(LIST_QUEUE_ORDER_DETAILS,listQueueOrderDetails)
         Navigation
                 .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.pickupLocationFragment,null, navOptions)
+                .navigate(R.id.pickupLocationFragment,args, navOptions)
     }
 
     override fun onNotificationsFragmentInteraction(type: Int) {

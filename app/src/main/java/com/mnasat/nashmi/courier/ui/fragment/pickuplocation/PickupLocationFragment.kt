@@ -214,7 +214,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         mapFragment!!.getMapAsync(this)
         job = Job()
 
-        checkListQueueOrder()
         return rootView
     }
 
@@ -226,6 +225,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         detectGestureSwipe()
         initOrderDetailsList()
         initExtraStoreOrderDetailsList()
+
+        checkListQueueOrder()
 
         btn_detect_location.setOnClickListener(this)
         btnAccept.setOnClickListener(this)
@@ -240,12 +241,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     private fun checkListQueueOrder() {
         if (arguments?.getBoolean(ORDER_FROM_LIST_QUEUE) != null)
-        isFromListQueue = arguments?.getBoolean(ORDER_FROM_LIST_QUEUE)!!
+            isFromListQueue = arguments?.getBoolean(ORDER_FROM_LIST_QUEUE)!!
         if (arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) != null) {
             listQueueOrderDetails = arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) as Response
             clientData = listQueueOrderDetails.toString()
             response = listQueueOrderDetails!!
             acceptOrRejectUi()
+            Log.d(TAG, "Order from list queue: " + response.toString())
         }
     }
 
@@ -636,12 +638,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             header.slideUp()
             hideViewWithSlideDown(driver_new_order_footer)
             hideViewWithSlideDown(orderItemsContainer)
-            orderPanelContainer.visibility = View.VISIBLE
+            orderPanelContainer?.visibility = View.VISIBLE
         } else {
             header.visibility = View.GONE
             driver_new_order_footer.visibility = View.GONE
             orderItemsContainer.visibility = View.GONE
-            orderPanelContainer.visibility = View.VISIBLE
+            orderPanelContainer?.visibility = View.VISIBLE
         }
         btnReject.isEnabled = true
         isFromListQueue = false
@@ -652,7 +654,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (clientData != null) {
 
             try {
-                orderPanelContainer.visibility = View.GONE
+                orderPanelContainer?.visibility = View.GONE
                 disableBackButton(rootView, true, activity!!)
                 header?.slideDown()
                 showViewWithSlideUp(driver_new_order_footer)

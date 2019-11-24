@@ -33,15 +33,11 @@ class NearbyOrdersRepo {
     }
 
 
-    private var _itemRemovedLiveData: MutableLiveData<String> = MutableLiveData()
-    var itemRemovedLiveData: LiveData<String> = _itemRemovedLiveData
+    private var _itemRemovedLiveData: MutableLiveData<Boolean> = MutableLiveData()
+    var itemRemovedLiveData: LiveData<Boolean> = _itemRemovedLiveData
     fun removeOrderFromListQueue() {
         mSocketService?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
-            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
-            val orderId = infoObject?.get("OrderId")?.asString
-            Log.d(TAG, "item removed" + orderId)
-
-            _itemRemovedLiveData.value = orderId
+            _itemRemovedLiveData.postValue(true)
         })
     }
 

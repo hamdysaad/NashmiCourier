@@ -35,7 +35,7 @@ class NearbyOrdersViewModel : ViewModel() {
         })
     }
 
-    var itemRemovedLiveData: LiveData<String> = nearbyOrdersRepo.itemRemovedLiveData
+    var itemRemovedLiveData: LiveData<Boolean> = nearbyOrdersRepo.itemRemovedLiveData
     fun listenToOrderRemovedFromQueue() {
         nearbyOrdersRepo.removeOrderFromListQueue()
     }

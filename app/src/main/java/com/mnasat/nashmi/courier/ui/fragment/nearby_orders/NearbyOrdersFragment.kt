@@ -2,6 +2,8 @@ package com.mnasat.nashmi.courier.ui.fragment.nearby_orders
 
 import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -23,6 +25,7 @@ class NearbyOrdersFragment : Fragment()
         , View.OnClickListener
         , ListQueueAdapter.OnListQueueOrdersItemClickListener {
 
+    private val TAG = NearbyOrdersFragment::class.java.simpleName
     private var listener: OnNearbyOrdersFragmentInteractionListener? = null
     private lateinit var viewModel: NearbyOrdersViewModel
     private var listQueueAdapter = GroupAdapter<ViewHolder>()
@@ -48,8 +51,10 @@ class NearbyOrdersFragment : Fragment()
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
 
-        getListQueue(false)
         viewModel.getListQueue()
+        Handler().postDelayed({
+            requestListQueue(false)
+        },200)
         viewModel.listenToOrderRemovedFromQueue()
         observeListQueue()
         observeOnOrderRemoved()
@@ -58,13 +63,15 @@ class NearbyOrdersFragment : Fragment()
 
 
     private fun initListQueue() {
+        listQueueData.clear()
+        listQueueAdapter.clear()
         rvListQueue.apply {
             layoutManager = LinearLayoutManager(activity)
             adapter = listQueueAdapter
         }
     }
 
-    private fun getListQueue(isHighestPrice: Boolean) {
+    private fun requestListQueue(isHighestPrice: Boolean) {
         if (NetworkingUtils.isNetworkConnected)
             viewModel.requestListQueue(isHighestPrice)
     }
@@ -72,6 +79,7 @@ class NearbyOrdersFragment : Fragment()
     private fun observeListQueue() {
         viewModel.nearbyOrdersLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
+            Log.d(TAG,"Order received")
 
             when {
                 it.isEmpty() -> {
@@ -87,10 +95,13 @@ class NearbyOrdersFragment : Fragment()
         viewModel.itemRemovedLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
 
-            val removedItemPosition = viewModel.indexOfRemovedOrder(listQueueData, it)
-            if (removedItemPosition != -1) {
-                listQueueData.removeAt(removedItemPosition)
-                listQueueAdapter.notifyItemRemoved(removedItemPosition)
+            if (it){
+                Log.d(TAG,"Order removed")
+                observeListQueue()
+                when (listQueueType) {
+                    NEARBY -> requestListQueue(false)
+                    HIGHEST_PRICE -> requestListQueue(true)
+                }
             }
         })
     }
@@ -100,6 +111,7 @@ class NearbyOrdersFragment : Fragment()
         listQueueAdapter.clear()
         listQueueData.addAll(listQueueOrders)
         listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, this))
+        listQueueAdapter.notifyDataSetChanged()
         viewModel.nearbyOrdersLiveData.removeObservers(viewLifecycleOwner)
     }
 
@@ -109,7 +121,7 @@ class NearbyOrdersFragment : Fragment()
                 if (listQueueType != NEARBY) {
                     listQueueType = NEARBY
                     observeListQueue()
-                    getListQueue(false)
+                    requestListQueue(false)
                     setTapsBackground(tvNearby, tvHighestPrice, NEARBY, activity!!)
                 }
 
@@ -118,7 +130,7 @@ class NearbyOrdersFragment : Fragment()
                 if (listQueueType != HIGHEST_PRICE) {
                     listQueueType = HIGHEST_PRICE
                     observeListQueue()
-                    getListQueue(true)
+                    requestListQueue(true)
                     setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, activity!!)
                 }
             }
