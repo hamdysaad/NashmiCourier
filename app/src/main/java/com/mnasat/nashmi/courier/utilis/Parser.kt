@@ -213,10 +213,12 @@ object Parser {
                     if (!jsonObject.getDouble("deliveryFee").isNaN()) {
                         val price = jsonObject.getDouble("deliveryFee")
                         response.price = price
+                        order.deliveryFee = price
                     }
                     if (!jsonObject.getDouble("distance").isNaN()) {
                         val distance = jsonObject.getDouble("distance")
                         response.distance = distance
+                        order.distance = distance
                     }
                     val orderNumber = jsonObject?.get("orderNumber").toString()
                     response.orderNumber = orderNumber

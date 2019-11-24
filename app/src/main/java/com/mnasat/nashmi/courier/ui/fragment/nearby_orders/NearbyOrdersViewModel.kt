@@ -29,7 +29,7 @@ class NearbyOrdersViewModel : ViewModel() {
         nearbyOrdersRepo.receiveListQueue(object : NearbyOrdersRepo.DelegateListQueue {
             override fun onReceivedListQueue(listQueueJsonString: String) {
                 myJob = CoroutineScope(Dispatchers.IO).launch(Dispatchers.IO) {
-                    _nearbyOrdersLiveData.value = Parser.getOrdersListQueueFromJson(listQueueJsonString)
+                    _nearbyOrdersLiveData.postValue(Parser.getOrdersListQueueFromJson(listQueueJsonString))
                 }
             }
         })

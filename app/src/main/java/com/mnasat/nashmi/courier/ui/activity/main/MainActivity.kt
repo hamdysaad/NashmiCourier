@@ -82,14 +82,15 @@ import kotlin.coroutines.CoroutineContext
 
 
 const val MENU_HOME = 0
-const val PERSONAL_PROFILE = 1
-const val MENU_MY_ORDERS = 2
-const val MENU_MY_BALANCE = 3
-const val MENU_MY_WALLET = 4
-const val MENU_BANK_ACCOUNT = 5
-const val MENU_LIVE_SUPPORT = 6
-const val MENU_CALL_US = 7
-const val MENU_SETTINGS = 8
+const val ORDERS_PANEL = 1
+const val PERSONAL_PROFILE = 2
+const val MENU_MY_ORDERS = 3
+const val MENU_MY_BALANCE = 4
+const val MENU_MY_WALLET = 5
+const val MENU_BANK_ACCOUNT = 6
+const val MENU_LIVE_SUPPORT = 7
+const val MENU_CALL_US = 8
+const val MENU_SETTINGS = 9
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -763,6 +764,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun prepareLoggedInMenuItems(driverBalance: String) {
         menuList.clear()
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
+        menuList.add(MenuModel(getString(R.string.orders_panel), R.drawable.ic_orders_panel, ""))
         menuList.add(MenuModel(getString(R.string.personal_profile), R.drawable.ic_menu_1, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
@@ -803,6 +805,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     }
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+            ORDERS_PANEL ->{
+                setFragmentDestination(R.id.nearbyOrdersFragment, null)
             }
             PERSONAL_PROFILE -> {
                 setFragmentDestination(R.id.personalProfileFragment, null)

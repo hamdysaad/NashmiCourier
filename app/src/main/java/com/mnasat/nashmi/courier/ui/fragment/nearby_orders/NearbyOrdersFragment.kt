@@ -108,6 +108,7 @@ class NearbyOrdersFragment : Fragment()
             tvNearby -> {
                 if (listQueueType != NEARBY) {
                     listQueueType = NEARBY
+                    observeListQueue()
                     getListQueue(false)
                     setTapsBackground(tvNearby, tvHighestPrice, NEARBY, activity!!)
                 }
@@ -116,6 +117,7 @@ class NearbyOrdersFragment : Fragment()
             tvHighestPrice -> {
                 if (listQueueType != HIGHEST_PRICE) {
                     listQueueType = HIGHEST_PRICE
+                    observeListQueue()
                     getListQueue(true)
                     setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, activity!!)
                 }

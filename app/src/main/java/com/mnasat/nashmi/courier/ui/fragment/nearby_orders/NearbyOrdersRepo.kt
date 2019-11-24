@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ORDER_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.RECEIVE_LIST_QUEUE
@@ -16,7 +17,9 @@ class NearbyOrdersRepo {
     private val mSocketService = SocketService.instance
 
     fun requestListQueue(isHighestPrice: Boolean) {
-        mSocketService?.sendMessage(ORDER_LIST_QUEUE, isHighestPrice)
+        val requestListQueueModel = RequestListQueueModel()
+        requestListQueueModel.setIsHighestPrice(isHighestPrice)
+        mSocketService?.sendMessage(ORDER_LIST_QUEUE, requestListQueueModel)
         Log.d(TAG, "List queue is requested")
     }
 
