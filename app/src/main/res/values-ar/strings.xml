@@ -334,6 +334,12 @@
     <string name="no_orders_now">لا يوجد طلبات حاليا</string>
     <string name="orders_panel">لوحة الطلبات</string>
 
+    <string name="live_chat">الدعم الفنى</string>
+    <string name="sent_image" tools:ignore="ExtraTranslation">قام بارسال صورة</string>
+    <string name="sent_location" tools:ignore="ExtraTranslation">قام بارسال تحديد الموقع</string>
+    <string name="create_new_chat">اضافة محادثة جديدة</string>
+    <string name="chat_with">محادثة مع</string>
+
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
         <item>التقاط الطلب</item>

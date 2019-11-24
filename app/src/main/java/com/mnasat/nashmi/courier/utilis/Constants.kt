@@ -95,6 +95,7 @@ const val CURRENT_LAT = "current_lat"
 const val CURRENT_LNG = "current_lng"
 const val ORDER_NUMBER = "order_number"
 const val STOP_FOREGROUND_ACTION = "stop_foreground_action"
+var complaintURL = BASE_URL.plus("complaint/")
 
 
 var APP_LANGUAGE: String = "app_lang"
@@ -124,6 +125,10 @@ var ARG_TRANASCTION_DETAILS: String = "arg_tranasction_details"
 var ARG_WALLET_VALUE: String = "arg_wallet_value"
 
 
+var ARG_LAUNCH_SUPPORT: String = "SupportLauncherType"
+const val ARG_SET_PICKUP: String = "arg_set_pickup"
+const val ARG_SET_DROPOFF: String = "arg_set_dropoff"
+const val CHAT_SESSION_DATA: String = "chat_session_data"
 
 @kotlin.jvm.JvmField
 var IS_PROFILE_COMPLETED: String = "is_profile_completed"
@@ -149,6 +154,9 @@ var DISPLAYED: String = "displayed"
 
 
 
-
+//support Socket Methods
+const val SUPPORT_SEND_MESSAGE = "SendMessage"
+const val SUPPORT_RECEIVE_MESSAGE = "ReceiveMessage"
+const val SUPPORT_CLOSE_MESSAGE = "CloseMessage"
 
 

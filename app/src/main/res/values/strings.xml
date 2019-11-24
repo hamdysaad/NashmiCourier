@@ -321,6 +321,14 @@
     <string name="highest_price">Highest price</string>
     <string name="no_orders_now">No orders now</string>
     <string name="orders_panel">Orders panel</string>
+
+    <string name="live_chat">Live chat</string>
+    <string name="sent_image" tools:ignore="ExtraTranslation">Sent Image</string>
+    <string name="sent_location">Sent location</string>
+    <string name="create_new_chat">Create new chat</string>
+    <string name="chat_with">Chat with</string>
+
+
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>

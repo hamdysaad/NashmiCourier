@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.list_queue.recieve_list_queue.ListQueueResponse
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONObject
 import org.json.JSONArray
 import org.json.JSONException
@@ -116,6 +117,35 @@ object Parser {
 
             }
         }
+    }
+
+
+    fun getSupportChatMessageFromJson(jsonObject: JsonObject): ReceiveMessageResponse {
+        val messageResponse = ReceiveMessageResponse()
+        messageResponse.chatSessionId = jsonObject.get("chatSessionId").asString
+        messageResponse.chatSessionNumber = jsonObject.get("chatSessionNumber").asString
+        messageResponse.id = jsonObject.get("id").asString
+        messageResponse.meesageType = jsonObject.get("meesageType").asInt
+        messageResponse.senderType = jsonObject.get("senderType").asInt
+        messageResponse.messageDate = jsonObject.get("messageDate").asString
+
+        when (messageResponse.meesageType) {
+            MessageResponse.TEXT -> {
+                messageResponse.message = jsonObject.get("message").asString
+            }
+            MessageResponse.IMAGE -> {
+                messageResponse.imageUrl = jsonObject.get("imageUrl").asString
+
+            }
+            MessageResponse.LOCATION -> {
+                val locationObject = jsonObject.get("locationUrl").asJsonObject
+                messageResponse.locationUrl!!.latitude = locationObject.get("latitude").asDouble
+                messageResponse.locationUrl!!.longitude = locationObject.get("longitude").asDouble
+            }
+        }
+
+
+        return messageResponse
     }
 
 

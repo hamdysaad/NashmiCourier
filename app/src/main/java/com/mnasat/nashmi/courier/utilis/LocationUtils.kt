@@ -10,6 +10,8 @@ import androidx.core.app.ActivityCompat
 import android.widget.Toast
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 
 class LocationUtils {
     val currentLatLng = MutableLiveData<LatLng>()
@@ -67,6 +69,17 @@ class LocationUtils {
         }
 
     }
+
+
+
+
+
+
+
+
+
+
+
 
 
 }
