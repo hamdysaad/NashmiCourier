@@ -1,24 +1,27 @@
-package com.mnasat.nashmi.ui.supportChat.socket
+package com.mnasat.nashmi.courier.ui.supportChat.socket
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.PendingIntent
 import android.content.*
 import android.net.ConnectivityManager
 import android.os.Binder
 import android.os.IBinder
 import android.util.Log
+import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.Observer
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.service.receivers.SocketConnectivityReceiver
-import com.mnasat.nashmi.ui.activity.base.NashmiApp
-import com.mnasat.nashmi.utilis.CONNECTION_INFO
-import com.mnasat.nashmi.utilis.SOCKET_TAG
-import com.mnasat.nashmi.utilis.SUPPORT_SOCKET_URL
+import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SUPPORT_SOCKET_URL
+import com.mnasat.nashmi.courier.socket.SOCKET_TAG
+import com.mnasat.nashmi.courier.utilis.CONNECTION_INFO
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 
-@SuppressLint("Registered")
+//const val SUPPORT_CHAT_NOTIFICATION_ID = "support_chat_notification_id"
 class SupportChatSocketService : LifecycleService(), HubConnectionListener {
 
 
@@ -148,7 +151,7 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
 
     private fun doConnectSocket() {
         if (!isConnected) {
-            connection = WebSocketHubConnectionP2(SUPPORT_SOCKET_URL, "Bearer " + NashmiApp.accessToken)
+            connection = WebSocketHubConnectionP2(SUPPORT_SOCKET_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
             val connect = SocketConnection()
             Thread(connect).start()
             connection.addListener(this)
@@ -179,7 +182,45 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
     }
 
 
+/*
+    private fun startForegroundNotification() {
+        val intent = Intent()
+        val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(intent), 0)
+        try {
+            val notificationBuilder = NotificationCompat.Builder(this, SUPPORT_CHAT_NOTIFICATION_ID)
+                    .setSmallIcon(R.drawable.ic_notification)
+                    .setContentTitle(getString(R.string.nasmi_service))
+                    .setContentText(getString(R.string.nashmi_service_running))
+                    .setAutoCancel(false)
+                    .setLights(Color.RED, 1000, 1000)
+                    .setDefaults(0)
+                    .setContentIntent(pendingIntent)
+
+            val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+
+                val importance = NotificationManager.IMPORTANCE_LOW
+                val notificationChannel = NotificationChannel(SERVICE_NOTIFICATION_ID, getString(R.string.app_name2), importance)
+                notificationChannel.enableLights(true)
+                notificationChannel.lightColor = Color.RED
+                notificationChannel.enableVibration(true)
+                notificationChannel.setSound(null, null)
+                notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                assert(notificationManager != null)
+                notificationBuilder.setChannelId(SERVICE_NOTIFICATION_ID)
+                notificationManager.createNotificationChannel(notificationChannel)
+            }
+
+            notificationManager.notify(mNotificationId, notificationBuilder.build())
+            startForeground(mNotificationId, notificationBuilder.build())
+        } catch (e: Exception) {
+
+        }
+    }
+*/
 }
+
 
 //start service from any activity
 fun startSupportChatSocketService(activity: Activity) {

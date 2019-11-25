@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.ui.supportChat.model
+package com.mnasat.nashmi.courier.ui.supportChat.model
 
 object LauncherType {
     const val HOME_MENU = 0

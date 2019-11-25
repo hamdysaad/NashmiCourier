@@ -10,7 +10,7 @@ import com.mnasat.nashmi.courier.utilis.SUCCESS
 import com.mnasat.nashmi.courier.utilis.toTimeDate
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 
-import com.mnasat.nashmi.ui.supportChat.model.SenderType
+import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -44,7 +44,7 @@ class SupportChatFragmentViewModel : ViewModel() {
                     var messageType = item.meesageType
                     var messageBody: Any? = null
 
-                    if (item.senderType == SenderType.DRIVER || item.senderType == SenderType.SUPPORT)
+                    if (item.senderType == SenderType.USER || item.senderType == SenderType.SUPPORT)
                         messageType = item.meesageType * Message.RECEIVER_CONST
 
                     when (item.meesageType) {

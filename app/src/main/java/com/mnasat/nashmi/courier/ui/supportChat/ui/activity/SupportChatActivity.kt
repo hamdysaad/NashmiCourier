@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.os.Bundle
+import android.os.Handler
 import androidx.lifecycle.Observer
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
@@ -17,10 +18,10 @@ import com.mnasat.nashmi.courier.utilis.ARG_LAUNCH_SUPPORT
 import com.mnasat.nashmi.courier.utilis.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.SnackbarUtils
-import com.mnasat.nashmi.ui.supportChat.model.FloatingButtonObserver
-import com.mnasat.nashmi.ui.supportChat.model.LauncherType
-import com.mnasat.nashmi.ui.supportChat.socket.SupportChatSocketService
-import com.mnasat.nashmi.ui.supportChat.socket.startSupportChatSocketService
+import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
+import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
+import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
+import com.mnasat.nashmi.courier.ui.supportChat.socket.startSupportChatSocketService
 
 
 
@@ -37,16 +38,15 @@ class SupportChatActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_support_chat)
 
-
-        setupNavigation()
-
         openSocket()
 
-        determineLauncherType()
+        Handler().postDelayed({
+            setupNavigation()
+            determineLauncherType()
+            navigate()
+            registerBroadcastReceiver()
+        },200)
 
-        navigate()
-
-        registerBroadcastReceiver()
 
     }
 

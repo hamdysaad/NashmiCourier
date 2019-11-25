@@ -16,7 +16,7 @@ import com.mnasat.nashmi.courier.data.ChatMessageType
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
-import com.mnasat.nashmi.ui.supportChat.model.SessionStatus
+import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.utilis.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
@@ -59,13 +59,8 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
             activity!!.finish()
         })
 
-        Handler().postDelayed({
-            listenReceivedMessage()
-            listenCloseSession()
-        }, 400)
-
-
     }
+
 
     private fun listenReceivedMessage() {
         socketViewModel.listenReceiveMessage()
@@ -102,6 +97,10 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
+        Handler().postDelayed({
+            listenReceivedMessage()
+            listenCloseSession()
+        }, 600)
 
         initChatSessionList()
         if (NetworkingUtils.isNetworkConnected)

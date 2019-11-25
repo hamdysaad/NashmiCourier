@@ -25,13 +25,12 @@ import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message
-import com.mnasat.nashmi.courier.ui.fragment.chat.MessageAdapter
 
 
-import com.mnasat.nashmi.ui.supportChat.model.ReceiveMessageResponse
-import com.mnasat.nashmi.ui.supportChat.model.SendMessageRequest
-import com.mnasat.nashmi.ui.supportChat.model.SenderType
-import com.mnasat.nashmi.ui.supportChat.model.SessionStatus
+import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
+import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
+import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
+import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportChatActivity
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.utilis.*
@@ -293,7 +292,7 @@ class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListene
         //replace SenderType.USER with SenderType.DRIVER
         when (msgResponse.meesageType) {
             MessageResponse.TEXT -> {
-                val senderType = if (msgResponse.senderType == SenderType.USER) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
+                val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
                 mMessages.add(Message
                         .Builder(senderType)
                         .message(msgResponse.message)
@@ -302,13 +301,13 @@ class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListene
             }
 
             MessageResponse.IMAGE -> {
-                val senderType = if (msgResponse.senderType == SenderType.USER) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
+                val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
                 mMessages.add(Message.Builder(senderType).message(msgResponse.imageUrl)
                         .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.SUPPORT_CHAT).build())
 
             }
             MessageResponse.LOCATION -> {
-                val senderType = if (msgResponse.senderType == SenderType.USER) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
+                val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
                 mMessages.add(Message.Builder(senderType).message(msgResponse.locationUrl!!)
                         .time(msgResponse.messageDate.toTimeDate()).build())
             }
@@ -323,7 +322,24 @@ class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListene
 
         super.onActivityResult(requestCode, resultCode, intent)
 
-        if (requestCode == RC_OPEN_CAMERA) {
+
+        if (requestCode == RC_OPEN_GALLERY) {
+            val bitmap: Bitmap? = getImageFromGallery(this.activity!!, intent)
+            if (bitmap == null) {
+                Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            val req = SendMessageRequest()
+            req.chatSessionId = sessionInfo.id
+            req.imageBase64 = encodeBitmapToBase64(bitmap)!!
+            req.type = MessageResponse.IMAGE
+            socketViewModel.sendMessage(req)
+
+
+        }else
+
+       /* if (requestCode == RC_OPEN_CAMERA)*/ {
             EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
                     e!!.printStackTrace()
@@ -340,22 +356,6 @@ class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListene
                     socketViewModel.sendMessage(req)
                 }
             })
-
-
-        }
-
-        if (requestCode == RC_OPEN_GALLERY) {
-            val bitmap: Bitmap? = getSelectedImageFromGallery(this.activity!!, intent)
-            if (bitmap == null) {
-                Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
-                return
-            }
-
-            val req = SendMessageRequest()
-            req.chatSessionId = sessionInfo.id
-            req.imageBase64 = encodeBitmapToBase64(bitmap)!!
-            req.type = MessageResponse.IMAGE
-            socketViewModel.sendMessage(req)
 
 
         }

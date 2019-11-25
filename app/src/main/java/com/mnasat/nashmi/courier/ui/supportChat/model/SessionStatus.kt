@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.ui.supportChat.model
+package com.mnasat.nashmi.courier.ui.supportChat.model
 
 object SessionStatus {
     const val NEW_MESSAGE = 1

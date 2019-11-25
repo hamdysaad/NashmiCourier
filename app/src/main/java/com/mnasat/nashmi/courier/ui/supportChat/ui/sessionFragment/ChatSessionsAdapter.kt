@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.ui.supportChat.ui.sessionFragment
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
-import com.mnasat.nashmi.ui.supportChat.model.SessionStatus
+import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
 import com.xwray.groupie.Item
 import com.xwray.groupie.ViewHolder
 import kotlinx.android.synthetic.main.item_chat_session.view.*

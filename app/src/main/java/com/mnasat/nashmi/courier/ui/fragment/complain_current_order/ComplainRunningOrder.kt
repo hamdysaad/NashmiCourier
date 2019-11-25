@@ -18,8 +18,9 @@ import com.mnasat.nashmi.courier.model.complain_reasons.Response
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.ComplainCustomDialog
+import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
-import io.intercom.android.sdk.Intercom
+import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import kotlinx.android.synthetic.main.layout_complain_order.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
@@ -44,7 +45,9 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
 
             ibChat -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    Intercom.client().displayMessenger()
+//                    Intercom.client().displayMessenger()
+                    startSupportChat(activity!!, LauncherType.COMPLAIN_ORDER)
+
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }

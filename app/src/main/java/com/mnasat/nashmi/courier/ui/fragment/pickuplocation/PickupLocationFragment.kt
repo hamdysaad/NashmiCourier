@@ -222,6 +222,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         super.onViewCreated(view, savedInstanceState)
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
+        //wait until socket is connected
+        Handler().postDelayed({
+            orderPanelContainer.visibility = View.VISIBLE
+        },2000)
+
+
         detectGestureSwipe()
         initOrderDetailsList()
         initExtraStoreOrderDetailsList()

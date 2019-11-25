@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.ui.supportChat.model
+package com.mnasat.nashmi.courier.ui.supportChat.model
 
 import androidx.lifecycle.MutableLiveData
 

@@ -8,9 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.graphics.Color
-import android.graphics.PixelFormat
 import android.media.AudioAttributes
-import android.media.MediaPlayer
 import android.media.RingtoneManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -21,20 +19,18 @@ import com.google.firebase.messaging.RemoteMessage
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import android.net.Uri
-import android.os.Handler
 import android.os.Looper
-import android.os.PowerManager
-import android.provider.Settings
-import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
-import android.widget.RemoteViews
 import androidx.navigation.NavDeepLinkBuilder
+import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NotificationType.CHAT_SUPPORT_MESSAGE
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import io.intercom.android.sdk.push.IntercomPushClient
 
 
@@ -57,9 +53,18 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onMessageReceived(remoteMessage: RemoteMessage?) {
 
-        //intercom notification
+      /*  //intercom notification
         if (intercomPushClient.isIntercomPush(remoteMessage!!.data)) {
             showIntercomNotification(remoteMessage)
+            return
+        }*/
+
+        //chat support
+        if (remoteMessage!!.data[FCM_NOTIFICATION_TYPE] == CHAT_SUPPORT_MESSAGE) {
+            SupportChatPrefs.setSessionId(remoteMessage.data["chatSessionId"]!!)
+            FloatingButtonObserver.isVisible.postValue(true)
+            FloatingButtonObserver.notificationCount.postValue(++FloatingButtonObserver.count)
+
             return
         }
 
@@ -78,7 +83,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
         //order canceled by system
-        if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
+        if (remoteMessage.data["notificationType"] == ORDER_CANCELED_BY_SYSTEM) {
             try {
                 doHandlerToast(this, "order canceled by system")
                 orderCancelledBySystem()

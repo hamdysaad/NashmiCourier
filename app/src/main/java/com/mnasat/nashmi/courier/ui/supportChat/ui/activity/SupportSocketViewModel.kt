@@ -5,8 +5,8 @@ import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.utilis.*
-import com.mnasat.nashmi.ui.supportChat.model.SendMessageRequest
-import com.mnasat.nashmi.ui.supportChat.socket.SupportChatSocketService
+import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
+import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 

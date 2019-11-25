@@ -97,6 +97,7 @@ const val ORDER_NUMBER = "order_number"
 const val STOP_FOREGROUND_ACTION = "stop_foreground_action"
 var complaintURL = BASE_URL.plus("complaint/")
 
+var FCM_NOTIFICATION_TYPE: String = "notificationType"
 
 var APP_LANGUAGE: String = "app_lang"
 var IS_FCM_TOKEN_SENT: String = "is_fcm_token_sent"

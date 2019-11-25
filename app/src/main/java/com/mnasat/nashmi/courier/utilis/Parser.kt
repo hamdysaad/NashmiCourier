@@ -1,13 +1,11 @@
 package com.mnasat.nashmi.courier.utilis
 
 import com.appizona.yehiahd.fastsave.FastSave
-import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
-import com.mnasat.nashmi.courier.model.list_queue.recieve_list_queue.ListQueueResponse
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.ui.supportChat.model.ReceiveMessageResponse
+import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONObject
 import org.json.JSONArray
 import org.json.JSONException

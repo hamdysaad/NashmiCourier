@@ -13,6 +13,7 @@ object NotificationType {
     const val USER_ACTIVATED = "9"
     const val ORDER_CANCELED_BY_SYSTEM= "11"
     const val PAYMENT= "10"
+    const val CHAT_SUPPORT_MESSAGE = "13"
     const val INTERCOM_NOTIFICATION = "intercomNotification"
 
 }

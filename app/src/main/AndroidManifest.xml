@@ -137,6 +137,9 @@
             </intent-filter>
         </service>
 
+        <service
+            android:name=".ui.supportChat.socket.SupportChatSocketService"
+            android:enabled="true" />
         <!--<provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="@string/freshchat_file_provider_authority"

@@ -1,6 +1,6 @@
-package com.mnasat.nashmi.ui.supportChat.model
+package com.mnasat.nashmi.courier.ui.supportChat.model
 
-import com.mnasat.nashmi.service.socket.MessageResponse
+import com.mnasat.nashmi.courier.socket.MessageResponse
 
 class ReceiveMessageResponse {
     var chatSessionId: String = ""

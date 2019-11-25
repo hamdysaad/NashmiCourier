@@ -41,6 +41,8 @@ import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
+import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.SharedViewModel
@@ -65,13 +67,17 @@ import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
+import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
+import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
+import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.android.synthetic.main.nav_header_main.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -157,6 +163,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun checkNotification() {
         if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
             return
+
+        if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_SUPPORT_MESSAGE
+                && SupportChatPrefs.isLaunchFromNotification()) {
+            startSupportChat(this, LauncherType.NOTIFICATION)
+            NotificationPrefs.clear()
+            return
+        }
+
         try {
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
@@ -434,11 +448,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
 
-
-
-
         initFacebookConnectivityStrength()
-
 
         job = Job()
 
@@ -471,6 +481,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         getDriverBalance()
         checkNotification()
         registerBroadcastReceiver()
+        observeSupportNotifications()
+
 
         orderProcessViewModel.rateStatusCode.observe(this, Observer {
             if (it == null)
@@ -487,6 +499,28 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+    }
+
+
+    private fun observeSupportNotifications() {
+        if (SupportChatPrefs.getFloatingButtonCounter() > 0) {
+            include_floating_support.visibility = View.VISIBLE
+            tv_counter_support_floating.text = SupportChatPrefs.getFloatingButtonCounter().toString()
+        }
+
+        FloatingButtonObserver.isVisible.observe(this, Observer { isVisible ->
+            include_floating_support.visibility = if (isVisible) View.VISIBLE else View.GONE
+        })
+
+        FloatingButtonObserver.notificationCount.observe(this, Observer { counter ->
+            tv_counter_support_floating.text = counter.toString()
+            SupportChatPrefs.setFloatingButtonCounter(counter)
+
+        })
+
+        ib_floating_support.setOnClickListener {
+            startSupportChat(this, LauncherType.NOTIFICATION)
+        }
     }
 
     private fun initFacebookConnectivityStrength() {
@@ -861,7 +895,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
             MENU_LIVE_SUPPORT -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    Intercom.client().displayMessenger()
+//                    Intercom.client().displayMessenger()
+                    startSupportChat(this, LauncherType.HOME_MENU)
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
 

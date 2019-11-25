@@ -22,6 +22,8 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import io.fabric.sdk.android.Fabric
 import com.google.firebase.perf.FirebasePerformance
+import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
+import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.IS_MOBILE_VERIFIED
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
@@ -94,6 +96,9 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
 
+
+
+
     private suspend fun isSessionValidate(): Boolean {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
             return true
@@ -153,15 +158,26 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
+
     private fun checkNotificationAction() {
         try {
             val bundle = intent.extras
             val notificationType = bundle!!.getString("notificationType")
             FastSave.getInstance().saveString(NOTIFICATION_TYPE, notificationType)
+            NotificationPrefs.setNotificationType(notificationType!!)
+
+            when (notificationType) {
+                NotificationType.CHAT_SUPPORT_MESSAGE -> {
+                    SupportChatPrefs.setSessionId(bundle.getString("chatSessionId")!!)
+                    SupportChatPrefs.setLaunchFromNotification(true)
+                }
+            }
         } catch (e: Exception) {
         }
 
     }
+
+
 
     override fun onDestroy() {
         /*  if (mTask != null && mTask!!.status != AsyncTask.Status.FINISHED)
