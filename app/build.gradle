@@ -279,7 +279,7 @@ dependencies {
 
 
     //intercom
-    implementation 'io.intercom.android:intercom-sdk-base:5.+'
+//    implementation 'io.intercom.android:intercom-sdk-base:5.+'
 
 
     //tutorial

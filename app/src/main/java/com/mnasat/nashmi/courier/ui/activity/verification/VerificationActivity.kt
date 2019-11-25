@@ -31,8 +31,8 @@ import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
-import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.identity.Registration
+/*import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.identity.Registration*/
 import kotlinx.android.synthetic.main.verification_layout.*
 
 class VerificationActivity : BaseActivity(), View.OnClickListener {

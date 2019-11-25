@@ -24,7 +24,7 @@ import com.mnasat.nashmi.courier.utilis.CHANNEL_CLICK
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import io.fabric.sdk.android.Fabric
-import io.intercom.android.sdk.Intercom
+//import io.intercom.android.sdk.Intercom
 import android.app.AlarmManager
 import android.app.PendingIntent
 import com.mnasat.nashmi.courier.R
@@ -71,7 +71,7 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         instance = this
-        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
+//        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
         MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
         FCMManager.prepareFCMToken(baseContext)

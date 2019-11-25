@@ -31,13 +31,13 @@ import com.mnasat.nashmi.courier.utilis.NotificationType.CHAT_SUPPORT_MESSAGE
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
-import io.intercom.android.sdk.push.IntercomPushClient
+//import io.intercom.android.sdk.push.IntercomPushClient
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
     private var withSound: Boolean = false
     internal var mNotificationId = 0
-    private val intercomPushClient = IntercomPushClient()
+//    private val intercomPushClient = IntercomPushClient()
     private var mNotificationWindowManager: WindowManager? = null
     private var mNotificationOverlayView: View? = null
     val LOOPER = Looper.getMainLooper()

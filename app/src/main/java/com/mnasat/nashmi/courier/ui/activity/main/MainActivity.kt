@@ -73,8 +73,8 @@ import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTE
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
-import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.UserAttributes
+/*import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes*/
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -184,10 +184,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                     }
 
-                    NotificationType.INTERCOM_NOTIFICATION -> {
+                    /*NotificationType.INTERCOM_NOTIFICATION -> {
                         Intercom.client().displayMessenger()
                         FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
-                    }
+                    }*/
                 }
             }, 200)
 
@@ -454,7 +454,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
-        initIntercomUserData()
+//        initIntercomUserData()
         initNavOptions()
         customizeSideMenu()
         if (NetworkingUtils.isNetworkConnected) {
@@ -967,12 +967,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 tvName.text = it.fullName
-                initIntercomUserData()
+//                initIntercomUserData()
             }
         })
     }
 
 
+/*
     private fun initIntercomUserData() {
         val userAttributes = UserAttributes.Builder()
                 .withName(FastSave.getInstance().getString(USER_NAME, ""))
@@ -984,6 +985,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         Intercom.client().updateUser(userAttributes)
         Intercom.client().handlePushMessage()
     }
+*/
 
 
     private fun isOrderRunning() {

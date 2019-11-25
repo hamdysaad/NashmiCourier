@@ -18,9 +18,10 @@ import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
+import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
-import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.UserAttributes
+/*import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes*/
 import kotlinx.android.synthetic.main.activity_pending.*
 
 class PendingActivity : AppCompatActivity(), View.OnClickListener {
@@ -81,7 +82,8 @@ class PendingActivity : AppCompatActivity(), View.OnClickListener {
 
             btnIntercom -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    Intercom.client().displayMessenger()
+//                    Intercom.client().displayMessenger()
+                    startSupportChat(this)
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
@@ -118,11 +120,12 @@ class PendingActivity : AppCompatActivity(), View.OnClickListener {
                 FastSave.getInstance().saveString(USER_NAME, it.fullName)
                 FastSave.getInstance().saveString(USER_EMAIL, it.email)
                 FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
-                initIntercomUserData()
+//                initIntercomUserData()
             }
         })
     }
 
+/*
     private fun initIntercomUserData() {
         val userAttributes = UserAttributes.Builder()
                 .withName(FastSave.getInstance().getString(USER_NAME, ""))
@@ -134,6 +137,7 @@ class PendingActivity : AppCompatActivity(), View.OnClickListener {
         Intercom.client().updateUser(userAttributes)
         Intercom.client().handlePushMessage()
     }
+*/
 
     private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
