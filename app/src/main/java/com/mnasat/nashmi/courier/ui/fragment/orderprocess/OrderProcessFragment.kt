@@ -40,9 +40,12 @@ import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.model.send_driver_location.Location
+import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -325,11 +328,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             Log.d(TAG, "Back is pressed")
         })
 
-        /* if (getAppLanguage() == ENGLISH_US) {
-             btn_cancel_order_order_process.setImageResource(R.drawable.ic_cancel_en)
-         } else {
-             btn_cancel_order_order_process.setImageResource(R.drawable.ic_cancel_ar)
-         }*/
 
         FastSave.getInstance().saveObject(CLIENT_DATA, response)
         if (orderType != SPECIAL_ORDER)
@@ -342,7 +340,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
             tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()
         })
-
 
 
         ib_call_driver_order_process.setOnClickListener(this)
@@ -363,6 +360,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         btn_complain.setOnClickListener(this)
 
     }
+
 
 
     override fun onClick(v: View?) {
@@ -1134,8 +1132,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
     }
 
+    var sendDriverLocationModel = SendDriverLocationModel()
     private fun updateDriverLocation() {
         val driverStatusModel = ChangeDriverStatusModel()
+
+        val location = Location()
+        location.apply {
+            latitude = easyWayLocation.latitude
+            longitude = easyWayLocation.longitude
+            sendDriverLocationModel.location = this
+            model.updateDriverLocation(UPDATE_DRIVER_LOCATION,sendDriverLocationModel)
+        }
+
+
         driverStatusModel.let {
             it.isOnline = true
             it.latitude = easyWayLocation.latitude

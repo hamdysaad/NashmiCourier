@@ -39,6 +39,7 @@ import androidx.lifecycle.*
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService.Companion.NOTIFICATION_CHANNEL_ID
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
@@ -516,7 +517,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         Log.v("Send lat", location.latitude.toString())
         Log.v("Send long", location.longitude.toString())
         Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
-        sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+        sendMessage(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
     }
 
 
