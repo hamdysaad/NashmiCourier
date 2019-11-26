@@ -55,7 +55,7 @@ class NearbyOrdersFragment : Fragment()
         Handler().postDelayed({
             requestListQueue(false)
         }, 200)
-        viewModel.listenToOrderRemovedFromQueue()
+
         observeListQueue()
         observeOnOrderRemoved()
         observeOnOrderAddedToListQueue()
@@ -92,6 +92,7 @@ class NearbyOrdersFragment : Fragment()
     }
 
     private fun observeOnOrderRemoved() {
+        viewModel.listenToOrderRemovedFromQueue()
         viewModel.itemRemovedLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
 
@@ -107,6 +108,7 @@ class NearbyOrdersFragment : Fragment()
     }
 
     private fun observeOnOrderAddedToListQueue() {
+        viewModel.listenToOrderAddedToListQueue()
         viewModel.itemAddedLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
 
@@ -127,7 +129,7 @@ class NearbyOrdersFragment : Fragment()
         listQueueData.addAll(listQueueOrders)
         listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, this))
         listQueueAdapter.notifyDataSetChanged()
-        viewModel.nearbyOrdersLiveData.removeObservers(viewLifecycleOwner)
+//        viewModel.nearbyOrdersLiveData.removeObservers(viewLifecycleOwner)
     }
 
     override fun onClick(v: View?) {

@@ -42,7 +42,7 @@ class NearbyOrdersViewModel : ViewModel() {
 
 
     var itemAddedLiveData: LiveData<Boolean> = nearbyOrdersRepo.itemAddedLiveData
-    fun listenToOrderAddedToLisrQueue() {
+    fun listenToOrderAddedToListQueue() {
         nearbyOrdersRepo.onOrderAddedToListQueue()
     }
 
