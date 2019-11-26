@@ -222,10 +222,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         super.onViewCreated(view, savedInstanceState)
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
-        //wait until socket is connected
-        Handler().postDelayed({
-            orderPanelContainer.visibility = View.VISIBLE
-        },2000)
+
 
 
         detectGestureSwipe()
@@ -363,6 +360,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
+
+
+        //wait until socket is connected
+        Handler().postDelayed({
+            orderPanelContainer?.visibility = View.VISIBLE
+        },2000)
 
         if (NetworkingUtils.isNetworkConnected) {
             model.listenToDeclineOrder()

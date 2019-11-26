@@ -54,12 +54,12 @@ class NearbyOrdersFragment : Fragment()
         viewModel.getListQueue()
         Handler().postDelayed({
             requestListQueue(false)
-        },200)
+        }, 200)
         viewModel.listenToOrderRemovedFromQueue()
         observeListQueue()
         observeOnOrderRemoved()
+        observeOnOrderAddedToListQueue()
     }
-
 
 
     private fun initListQueue() {
@@ -79,7 +79,7 @@ class NearbyOrdersFragment : Fragment()
     private fun observeListQueue() {
         viewModel.nearbyOrdersLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
-            Log.d(TAG,"Order received")
+            Log.d(TAG, "Order received")
 
             when {
                 it.isEmpty() -> {
@@ -95,8 +95,23 @@ class NearbyOrdersFragment : Fragment()
         viewModel.itemRemovedLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
 
-            if (it){
-                Log.d(TAG,"Order removed")
+            if (it) {
+                Log.d(TAG, "Order removed")
+                observeListQueue()
+                when (listQueueType) {
+                    NEARBY -> requestListQueue(false)
+                    HIGHEST_PRICE -> requestListQueue(true)
+                }
+            }
+        })
+    }
+
+    private fun observeOnOrderAddedToListQueue() {
+        viewModel.itemAddedLiveData.observe(viewLifecycleOwner, Observer {
+            if (it == null) return@Observer
+
+            if (it) {
+                Log.d(TAG, "Order added")
                 observeListQueue()
                 when (listQueueType) {
                     NEARBY -> requestListQueue(false)

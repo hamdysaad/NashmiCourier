@@ -41,6 +41,15 @@ class NearbyOrdersRepo {
         })
     }
 
+
+    private var _itemAddedLiveData: MutableLiveData<Boolean> = MutableLiveData()
+    var itemAddedLiveData: LiveData<Boolean> = _itemAddedLiveData
+    fun onOrderAddedToListQueue() {
+        mSocketService?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
+            _itemAddedLiveData.postValue(true)
+        })
+    }
+
     interface DelegateListQueue {
         fun onReceivedListQueue(listQueueJsonString: String)
     }

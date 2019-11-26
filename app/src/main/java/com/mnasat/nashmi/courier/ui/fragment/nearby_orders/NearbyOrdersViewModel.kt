@@ -40,6 +40,12 @@ class NearbyOrdersViewModel : ViewModel() {
         nearbyOrdersRepo.removeOrderFromListQueue()
     }
 
+
+    var itemAddedLiveData: LiveData<Boolean> = nearbyOrdersRepo.itemAddedLiveData
+    fun listenToOrderAddedToLisrQueue() {
+        nearbyOrdersRepo.onOrderAddedToListQueue()
+    }
+
     fun indexOfRemovedOrder(ordersList: ArrayList<Response>, orderId: String): Int {
         for (i in 0 until ordersList.size) {
             return if (ordersList[i].order.id == orderId)

@@ -29,4 +29,5 @@ const val ORDER_REASSIGNED_BY_SUPPORT = "OrderReAssignedBySupport"
 const val ORDER_LIST_QUEUE = "OrderQueue"
 const val RECEIVE_LIST_QUEUE = "ReceiveQueueOrder"
 const val REMOVE_ORDER_FROM_LIST_QUEUE = "RemoveFromQueue"
+const val ITEM_ADDED_TO_LIST_QUEUE = "AddToQueue"
 
