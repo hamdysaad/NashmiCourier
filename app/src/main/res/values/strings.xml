@@ -63,7 +63,10 @@
     <string name="name_is_required">Name is required</string>
     <string name="id_number_is_required">Id number is required</string>
     <string name="enter_minimum_3_letters">Minimum 3 letters</string>
+    <string name="enter_minimum_5_letters" tools:ignore="ExtraTranslation">Minimum 5 letters</string>
     <string name="maximum_50_letter">Maximum 50 Letter</string>
+    <string name="maximum_40_letter">Maximum 40 Letter</string>
+
     <string name="name_must_be_only_letters">Name Must Be only letters</string>
     <string name="enter_valid_mail">Enter valid Email</string>
     <string name="mail_address_required">Email is required</string>
@@ -74,7 +77,7 @@
     <string name="close_order">Close order</string>
     <string name="close">Close</string>
     <string name="share_location">Share your location</string>
-    <string name="change_driver">Change driver</string>
+    <string name="change_driver">Change shqardi</string>
     <string name="create_complain">Create a complain</string>
     <string name="next">Next</string>
     <string name="skip_without_login_">Skip without login</string>
@@ -260,7 +263,7 @@
     <string name="change_status_pickungup">You can change the status only when arriving at the store</string>
     <string name="change_status_customer">You can change status only when arriving at the customer</string>
     <string name="signed_in_from_another_device">Signed in from another device</string>
-    <string name="order_assigned_to_another_driver">This order is assigned to another courier</string>
+    <string name="order_assigned_to_another_driver">This order is assigned to another shqardi</string>
     <string name="please_upload_invoice_image">Please upload invoice image</string>
     <string name="subtotal">Subtotal</string>
     <string name="will_be_add_to_wallet">Will be Added to wallet</string>
@@ -327,6 +330,9 @@
     <string name="sent_location">Sent location</string>
     <string name="create_new_chat">Create new chat</string>
     <string name="chat_with">Chat with</string>
+    <string name="max_full_name_letters">Maximum 50 letters</string>
+    <string name="if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers_if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers">If you do not receive an activation message, disable the message blocking feature by sending the following numbers</string>
+    <string name="etisalat_send_3322_to_900_mobily_send_continuation_to_604445">Etisalat send 3322 to 900 Mobily send continuation to 604445</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

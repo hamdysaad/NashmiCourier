@@ -31,16 +31,13 @@ import com.mnasat.nashmi.courier.utilis.NotificationType.CHAT_SUPPORT_MESSAGE
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
+
 //import io.intercom.android.sdk.push.IntercomPushClient
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
     private var withSound: Boolean = false
     internal var mNotificationId = 0
-//    private val intercomPushClient = IntercomPushClient()
-    private var mNotificationWindowManager: WindowManager? = null
-    private var mNotificationOverlayView: View? = null
-    val LOOPER = Looper.getMainLooper()
     var notificationSound: Uri? = null
     var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
@@ -53,15 +50,27 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onMessageReceived(remoteMessage: RemoteMessage?) {
 
-      /*  //intercom notification
-        if (intercomPushClient.isIntercomPush(remoteMessage!!.data)) {
-            showIntercomNotification(remoteMessage)
+        /*  //intercom notification
+          if (intercomPushClient.isIntercomPush(remoteMessage!!.data)) {
+              showIntercomNotification(remoteMessage)
+              return
+          }*/
+
+
+        if (remoteMessage!!.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
+            try {
+                SoundUtils.playReceiveChatMessageSound()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
             return
-        }*/
+        }
 
         //chat support
         if (remoteMessage!!.data[FCM_NOTIFICATION_TYPE] == CHAT_SUPPORT_MESSAGE) {
             SupportChatPrefs.setSessionId(remoteMessage.data["chatSessionId"]!!)
+            SoundUtils.playReceiveSupportMessageSound()
             FloatingButtonObserver.isVisible.postValue(true)
             FloatingButtonObserver.notificationCount.postValue(++FloatingButtonObserver.count)
 
@@ -118,6 +127,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
             return
         }
+
+
 
 
 
@@ -184,6 +195,18 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 e.printStackTrace()
             }
 
+        } else if (remoteMessage.data["notificationType"] != PAYMENT) {
+            withSound = false
+
+            try {
+                val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
+                val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
+
+                setNotificationBuilder(withSound, remoteMessage, pendingIntent)
+                ringTone.play()
+            } catch (e: KotlinNullPointerException) {
+                e.printStackTrace()
+            }
         } else {
             withSound = false
 

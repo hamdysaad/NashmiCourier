@@ -242,6 +242,11 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
             return false
         }
 
+        if (rootView.et_full_name_personal_profile.text!!.trim().length > 50) {
+            rootView.et_full_name_personal_profile.error = getString(R.string.maximum_50_letter)
+            return false
+        }
+
         // check email is entered but not valid
         val emailStr: String = rootView.et_email_personal_profile.text.toString()
         if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches() && emailStr != "") {

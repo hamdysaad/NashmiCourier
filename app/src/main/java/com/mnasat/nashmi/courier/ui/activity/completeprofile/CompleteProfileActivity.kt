@@ -289,8 +289,13 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         }
 
         //check is fullname is less than minimum
-        if (et_full_name.text!!.length < 3) {
+        if (et_full_name.text!!.trim().length < 3) {
             et_full_name.error = getString(R.string.enter_minimum_3_letters)
+            return false
+        }
+
+        if (et_full_name.text!!.trim().length > 50) {
+            et_full_name.error = getString(R.string.maximum_50_letter)
             return false
         }
 
@@ -299,22 +304,31 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             et_email.error = getString(R.string.enter_valid_mail)
             return false
         }
-        if (et_email.text.toString().isEmpty()) {
+        if (et_email.text.toString().trim().isEmpty()) {
             et_email.error = getString(R.string.mail_address_required)
         }
 
-        if (et_idNumber.text.toString() == "") {
+        if (et_idNumber.text.toString().trim() == "") {
             et_idNumber.error = getString(R.string.id_number_is_required)
+            return false
+        }
+
+        if (et_idNumber.text.toString().trim().length < 5) {
+            et_idNumber.error = getString(R.string.enter_minimum_5_letters)
+            return false
+        }
+
+        if (et_idNumber.text.toString().trim().length > 40) {
+            et_idNumber.error = getString(R.string.maximum_40_letter)
             return false
         }
 
         iv_profile_picture.isDrawingCacheEnabled = true
         ivIdPhoto.isDrawingCacheEnabled = true
 
-        val profilePictureBitmap = iv_profile_picture.drawingCache
-        val idPictureBitmap = ivIdPhoto.drawingCache
 
-        if (/*profilePictureBitmap == null || idPictureBitmap == null ||*/ !isProfilePhotoSelected || !this.isPhotoIdSelected) {
+
+        if (!isProfilePhotoSelected || !this.isPhotoIdSelected) {
             Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
             return false
         }

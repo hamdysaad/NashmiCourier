@@ -430,7 +430,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private fun playNewOrderSound() {
         notificationSound = Uri.parse("android.resource://" +
                 applicationContext.packageName +
-                "/" + R.raw.order)
+                "/" + R.raw.neworder)
 
         val ringTone = RingtoneManager.getRingtone(this, notificationSound)
         ringTone.play()

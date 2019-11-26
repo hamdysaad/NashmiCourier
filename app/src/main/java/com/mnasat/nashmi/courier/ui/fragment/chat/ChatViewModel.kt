@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.RECEIVER_CON
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SUCCESS
+import com.mnasat.nashmi.courier.utilis.SoundUtils
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.*
@@ -29,6 +30,7 @@ class ChatViewModel : ViewModel() {
     fun sendMessage(request: MessageRequest) {
         request.connectionId = SocketService.connectionId
         request.isDriver = true
+        SoundUtils.playSendChatMessageSound()
         SocketService.instance!!.sendMessage(SEND_MESSAGE, request)
     }
 

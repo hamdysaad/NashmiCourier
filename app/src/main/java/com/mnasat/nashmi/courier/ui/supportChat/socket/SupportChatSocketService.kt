@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SUPPORT_SOCKET_URL
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import com.mnasat.nashmi.courier.utilis.CONNECTION_INFO
+import com.mnasat.nashmi.courier.utilis.SoundUtils
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 
@@ -94,6 +95,7 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
 
         try {
             connection.invoke(event, parameters)
+            SoundUtils.playSendChatMessageSound()
             Log.e(SOCKET_TAG, "invoke Successfully")
         } catch (e: RuntimeException) {
             onInvokeError(e)
