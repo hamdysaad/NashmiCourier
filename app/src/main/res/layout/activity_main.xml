@@ -16,15 +16,7 @@
         android:background="@android:color/transparent"
         >
 
-        <include
-            android:id="@+id/include_floating_support"
-            layout="@layout/layout_floating_support_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+
 
         <LinearLayout
             android:id="@+id/viewContainer"
@@ -128,7 +120,15 @@
 
 
 
-
+        <include
+            android:id="@+id/include_floating_support"
+            layout="@layout/layout_floating_support_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -138,6 +138,7 @@
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:elevation="30dp"
+        android:visibility="visible"
         android:background="@drawable/ic_side_menu_right_bg"
         android:fitsSystemWindows="true"
         app:itemIconTint="@color/colorAccent">

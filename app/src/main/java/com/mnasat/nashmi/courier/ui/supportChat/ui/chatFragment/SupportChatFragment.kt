@@ -223,16 +223,22 @@ class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListene
     }
 
     private fun sendCurrentLocation() {
+
         GlobalScope.launch(Dispatchers.Main) {
             val lastLocationStr = getLastLocation(activity!!) ?: return@launch
-            val lastLat = lastLocationStr.split(",")[0].toDouble()
-            val lastLng = lastLocationStr.split(",")[1].toDouble()
-            val request = SendMessageRequest()
-            request.chatSessionId = sessionInfo.id
-            request.type = MessageResponse.LOCATION
-            request.location!!.latitude = lastLat
-            request.location!!.longitude = lastLng
-            socketViewModel.sendMessage(request)
+            try {
+                val lastLat = lastLocationStr.split(",")[0].toDouble()
+                val lastLng = lastLocationStr.split(",")[1].toDouble()
+                val request = SendMessageRequest()
+                request.chatSessionId = sessionInfo.id
+                request.type = MessageResponse.LOCATION
+                request.location!!.latitude = lastLat
+                request.location!!.longitude = lastLng
+                socketViewModel.sendMessage(request)
+            }catch (e: NumberFormatException){
+
+            }
+
         }
     }
 

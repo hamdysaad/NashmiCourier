@@ -274,20 +274,25 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onSingleTapConfirmed(event: MotionEvent?): Boolean {
         Log.d(TAG, "onSingleTapConfirmed: $event")
-        isOrderDetailsExpanded =
-                if (!isOrderDetailsExpanded) {
-                    moveViewUpVertically(orderItemsContainer)
-                    tvProductsDummy.visibility = View.VISIBLE
+        try {
+            isOrderDetailsExpanded =
+                    if (!isOrderDetailsExpanded) {
+                        moveViewUpVertically(orderItemsContainer)
+                        tvProductsDummy?.visibility = View.VISIBLE
 
-                    extraStoreVisibility()
-                    true
-                } else {
-                    moveViewDownVertically(orderItemsContainer)
-                    tvProductsDummy.visibility = View.GONE
-                    hideExtraStore()
+                        extraStoreVisibility()
+                        true
+                    } else {
+                        moveViewDownVertically(orderItemsContainer)
+                        tvProductsDummy.visibility = View.GONE
+                        hideExtraStore()
 
-                    false
-                }
+                        false
+                    }
+        } catch (e: IllegalStateException) {
+
+        }
+
         return true
     }
 
@@ -365,7 +370,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         //wait until socket is connected
         Handler().postDelayed({
             orderPanelContainer?.visibility = View.VISIBLE
-        },2000)
+        }, 2000)
 
         if (NetworkingUtils.isNetworkConnected) {
             model.listenToDeclineOrder()
@@ -1191,6 +1196,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                             REQUEST_CHECK_SETTINGS)
                 } catch (sendEx: IntentSender.SendIntentException) {
                     // Ignore the error.
+                } catch (e: NullPointerException) {
+
                 }
             }
         }

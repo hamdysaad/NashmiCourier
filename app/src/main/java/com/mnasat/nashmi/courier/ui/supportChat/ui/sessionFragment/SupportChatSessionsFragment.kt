@@ -63,7 +63,11 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
 
 
     private fun listenReceivedMessage() {
-        socketViewModel.listenReceiveMessage()
+        try {
+            socketViewModel.listenReceiveMessage()
+        }catch (e: KotlinNullPointerException){
+
+        }
         socketViewModel.receivedMessage.observe(this, androidx.lifecycle.Observer { responseObject ->
             val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
             for (i in 0 until chatSessionList.size) {
