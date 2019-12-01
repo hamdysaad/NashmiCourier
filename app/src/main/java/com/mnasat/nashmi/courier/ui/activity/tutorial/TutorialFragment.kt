@@ -41,6 +41,27 @@ class TutorialFragment : BaseFragment() {
 
         rootView = inflater.inflate(R.layout.fragment_tutorial, container, false)
 
+
+        return rootView
+    }
+
+
+    override fun onBackPressed(): Boolean {
+        finishTutorial()
+        return true
+    }
+
+
+    private fun getTypeofTutorial() {
+        try {
+            tutorialType = activity!!.intent!!.extras!!.getString(TUTORIALS_BUNDLE)!!
+        } catch (e: Exception) {
+            tutorialType = ""
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         try {
             // Inflate the layout for this fragment
             val onBoardingFragment = PaperOnboardingFragment.newInstance(getDataForOnboarding())
@@ -82,25 +103,7 @@ class TutorialFragment : BaseFragment() {
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
-        return rootView
-    }
 
-    override fun onBackPressed(): Boolean {
-        finishTutorial()
-        return true
-    }
-
-
-    private fun getTypeofTutorial() {
-        try {
-            tutorialType = activity!!.intent!!.extras!!.getString(TUTORIALS_BUNDLE)!!
-        } catch (e: Exception) {
-            tutorialType = ""
-        }
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
         btn_star_no_tutorial.bringToFront()
         btn_star_no_tutorial.visibility = View.VISIBLE
         btn_star_tutorial.text = if (tutorialType == ARG_SETTING_TUTORIAL) getString(R.string.exit) else getString(R.string.start_now)

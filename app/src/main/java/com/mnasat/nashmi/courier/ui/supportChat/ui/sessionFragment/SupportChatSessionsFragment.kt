@@ -87,16 +87,21 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
     }
 
     private fun listenCloseSession() {
-        socketViewModel.listenCloseSession()
-        socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
-            for (i in 0 until chatSessionList.size) {
-                if (chatSessionList[i].id == sessionId) {
-                    chatSessionList[i].status = SessionStatus.CLOSED
-                    chatSessionAdapter.notifyItemChanged(i)
-                    break
+        try {
+            socketViewModel.listenCloseSession()
+            socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
+                for (i in 0 until chatSessionList.size) {
+                    if (chatSessionList[i].id == sessionId) {
+                        chatSessionList[i].status = SessionStatus.CLOSED
+                        chatSessionAdapter.notifyItemChanged(i)
+                        break
+                    }
                 }
-            }
-        })
+            })
+        }catch (e:KotlinNullPointerException){
+
+        }
+
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {

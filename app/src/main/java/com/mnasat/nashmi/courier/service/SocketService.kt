@@ -152,6 +152,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 doConnectSocket()
         } catch (e: OutOfMemoryError) {
             e.printStackTrace()
+        } catch (e: WebsocketNotConnectedException){
+
         }
     }
 

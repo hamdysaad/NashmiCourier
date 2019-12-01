@@ -40,16 +40,15 @@ import kotlinx.android.synthetic.main.fragment_support_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.btnChatActions
 import kotlinx.android.synthetic.main.fragment_support_chat.btn_send_message
 import kotlinx.android.synthetic.main.fragment_support_chat.view.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
 import java.util.*
+import kotlin.coroutines.CoroutineContext
 
 
-class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
+class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatImageClickListener {
 
 
     private val TAG = SupportChatFragment::class.java.simpleName
@@ -63,13 +62,16 @@ class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListene
     private lateinit var orderState: OrderState
     private var isNeedRefresh: Boolean = false
     lateinit var rootView: View
-
+    private lateinit var mJob: Job
+    override val coroutineContext: CoroutineContext
+        get() = mJob + Dispatchers.Main
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
 //        orderState = OrderStatePrefs.getOrderState()
 
         mMessages = mutableListOf()
+        mJob = Job()
         socketViewModel = ViewModelProviders.of(this).get(SupportSocketViewModel::class.java)
         rootView = inflater.inflate(R.layout.fragment_support_chat, container, false)
         recyclerView = rootView.findViewById(R.id.recyclerSupportChat) as RecyclerView
@@ -224,7 +226,7 @@ class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListene
 
     private fun sendCurrentLocation() {
 
-        GlobalScope.launch(Dispatchers.Main) {
+        launch {
             val lastLocationStr = getLastLocation(activity!!) ?: return@launch
             try {
                 val lastLat = lastLocationStr.split(",")[0].toDouble()
@@ -284,13 +286,18 @@ class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListene
     }
 
     private fun listenCloseSession() {
-        socketViewModel.listenCloseSession()
-        socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
-            if (sessionId == sessionInfo.id) {
-                doToast(context!!, "session closed")
-                closeSession()
-            }
-        })
+        try {
+            socketViewModel.listenCloseSession()
+            socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
+                if (sessionId == sessionInfo.id) {
+                    doToast(context!!, "session closed")
+                    closeSession()
+                }
+            })
+        }catch (e: KotlinNullPointerException){
+
+        }
+
     }
 
     private fun addReceivedMessageToList(msgResponse: ReceiveMessageResponse) {
@@ -372,6 +379,7 @@ class SupportChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListene
     override fun onDestroy() {
         super.onDestroy()
         try {
+            mJob.cancel()
             hideKeyboardFromFragment(context!!, rootView)
             model.markAsRead(sessionInfo.id)
         } catch (e: java.lang.Exception) {

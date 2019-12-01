@@ -16,6 +16,7 @@ import com.mnasat.nashmi.courier.utilis.SoundUtils
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.*
+import java.net.UnknownHostException
 
 private var myJob: Job? = null
 
@@ -48,44 +49,49 @@ class ChatViewModel : ViewModel() {
 
     fun getChat() {
         orderId = FastSave.getInstance().getString(ORDER_ID,"")
-        myJob = CoroutineScope(Dispatchers.IO).launch {
-            val orderId = orderId
-            val response = ApiManager().networkInterface.getChats(orderId).await()
-            if (response.code() != SUCCESS) {
-                getChatErrorMessage.postValue(response.message().plus(response.code()))
-                return@launch
-            }
-
-            val messageItems = response.body()!!.response
-            val messages = mutableListOf<Message>()
-            for (item in messageItems) {
-                try {
-                    var messageType = item.type
-                    var messageBody: Any? = null
-
-                    if (!item.isDriver)
-                        messageType = item.type * RECEIVER_CONST
-
-                    when (item.type) {
-                        Message.TYPE_TEXT_SENT -> {
-                            messageBody = item.message
-                        }
-                        Message.TYPE_IMAGE_SEND -> {
-                            messageBody = item.imageUrl
-                        }
-                        Message.TYPE_LOCATION_SEND -> {
-                            messageBody = item.location
-                        }
-                    }
-
-                    val message = Message.Builder(messageType).message(messageBody!!).build()
-                    messages.add(message)
-                } catch (e: Exception) {
+        try {
+            myJob = CoroutineScope(Dispatchers.IO).launch {
+                val orderId = orderId
+                val response = ApiManager().networkInterface.getChats(orderId).await()
+                if (response.code() != SUCCESS) {
+                    getChatErrorMessage.postValue(response.message().plus(response.code()))
+                    return@launch
                 }
 
-            }
-            getAllMesseges.postValue(messages)
+                val messageItems = response.body()!!.response
+                val messages = mutableListOf<Message>()
+                for (item in messageItems) {
+                    try {
+                        var messageType = item.type
+                        var messageBody: Any? = null
 
+                        if (!item.isDriver)
+                            messageType = item.type * RECEIVER_CONST
+
+                        when (item.type) {
+                            Message.TYPE_TEXT_SENT -> {
+                                messageBody = item.message
+                            }
+                            Message.TYPE_IMAGE_SEND -> {
+                                messageBody = item.imageUrl
+                            }
+                            Message.TYPE_LOCATION_SEND -> {
+                                messageBody = item.location
+                            }
+                        }
+
+                        val message = Message.Builder(messageType).message(messageBody!!).build()
+                        messages.add(message)
+                    } catch (e: Exception) {
+                    }
+
+                }
+                getAllMesseges.postValue(messages)
+
+
+            }
+
+        }catch (e : UnknownHostException){
 
         }
     }
