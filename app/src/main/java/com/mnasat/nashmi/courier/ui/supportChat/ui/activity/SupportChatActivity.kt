@@ -24,13 +24,12 @@ import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
 import com.mnasat.nashmi.courier.ui.supportChat.socket.startSupportChatSocketService
 
 
-
 class SupportChatActivity : BaseActivity() {
 
 
     var navController: NavController? = null
     var launcherType: Int = LauncherType.HOME_MENU
-    private lateinit var connectivityReceiver: GeneralConnectivityReceiver
+    private var connectivityReceiver: GeneralConnectivityReceiver? = null
     private var isNeedRefresh: Boolean = false
 
 
@@ -45,7 +44,7 @@ class SupportChatActivity : BaseActivity() {
             determineLauncherType()
             navigate()
             registerBroadcastReceiver()
-        },200)
+        }, 200)
 
 
     }
@@ -54,7 +53,7 @@ class SupportChatActivity : BaseActivity() {
         connectivityReceiver = GeneralConnectivityReceiver()
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
-        connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
+        connectivityReceiver?.isConnect?.observe(this, Observer { isConnect ->
 
             if (isConnect) {
                 isNeedRefresh = isConnect
@@ -110,8 +109,10 @@ class SupportChatActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        SupportChatSocketService.instance!!.stopSelf()
-        unregisterReceiver(connectivityReceiver)
+        if (SupportChatSocketService.instance != null)
+            SupportChatSocketService.instance!!.stopSelf()
+        if (connectivityReceiver != null)
+            unregisterReceiver(connectivityReceiver)
     }
 }
 

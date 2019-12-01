@@ -257,8 +257,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         this.orderDetails = orderDetails
 
         Handler().postDelayed({
-            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
-            mainActivityViewModel.mLDDriverStateResponse.postValue(null)
+            try {
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
+                mainActivityViewModel.mLDDriverStateResponse.postValue(null)
+            }catch (e: NullPointerException){
+
+            }
+
         }, 100)
     }
 

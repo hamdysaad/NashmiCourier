@@ -944,24 +944,32 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
 
-        if (isOrderFromSocket) {
-            tvTotalCost.text = "" + (response?.price + response.order.extraStoreFee)
-            if (response?.distance != null) {
-                val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
-                tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
-                tvHeaderTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
-            }
+        try {
+            when {
+                isOrderFromSocket -> {
+                    tvTotalCost.text = "" + (response?.price + response.order.extraStoreFee)
+                    if (response?.distance != null) {
+                        val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
+                        tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                        tvHeaderTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                    }
 
-        } else {
-            tvTotalCost.text = "" + (response?.order.deliveryFee + response.order.extraStoreFee)
-            if (response?.order?.distance != null) {
-                val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
-                tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
-                tvHeaderTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                }
+                else -> {
+                    tvTotalCost.text = "" + (response?.order.deliveryFee + response.order.extraStoreFee)
+                    if (response?.order?.distance != null) {
+                        val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
+                        tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                        tvHeaderTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
 
+                    }
+
+                }
             }
+        }catch (e: KotlinNullPointerException){
 
         }
+
         orderId = response?.order?.id
 
 
