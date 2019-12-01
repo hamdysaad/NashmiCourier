@@ -362,7 +362,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
-
     override fun onClick(v: View?) {
         when (v) {
             ib_call_driver_order_process -> {
@@ -432,7 +431,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 setIssueInvoice()
             }
             tvComplain -> {
-                mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
+                if (orderNumber != null && orderId != null)
+                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
             }
             btn_complain -> {
                 try {
@@ -1141,7 +1141,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             latitude = easyWayLocation.latitude
             longitude = easyWayLocation.longitude
             sendDriverLocationModel.location = this
-            model.updateDriverLocation(UPDATE_DRIVER_LOCATION,sendDriverLocationModel)
+            model.updateDriverLocation(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
         }
 
 
