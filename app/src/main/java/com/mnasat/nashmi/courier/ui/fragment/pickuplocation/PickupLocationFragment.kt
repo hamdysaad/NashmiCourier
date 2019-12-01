@@ -57,6 +57,7 @@ import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.LocationPermissionActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PolygonUtils.areas
 import com.squareup.picasso.Picasso
@@ -178,6 +179,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var pickupLocationMarker: Marker? = null
     private var dropOffLocationMarker: Marker? = null
     private var isAccpetOrder = false
+    private lateinit var listQueueViewModel: NearbyOrdersViewModel
 
 
     companion object {
@@ -221,8 +223,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
-
-
 
 
         detectGestureSwipe()
@@ -365,6 +365,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
+        listQueueViewModel = ViewModelProviders.of(this).get(NearbyOrdersViewModel::class.java)
+
 
 
         //wait until socket is connected
@@ -581,6 +583,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             })
 
         }
+
+        observeOnOrderRemoved()
     }
 
 
@@ -705,6 +709,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         toggleSwitch.colorDisabled = activity!!.resources.getColor(R.color.platinum)
         toggleSwitch.colorBorder = activity!!.resources.getColor(R.color.platinum)
     }
+
 
 
     override fun onMapReady(googleMap: GoogleMap) {
@@ -875,6 +880,17 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
     }
 
+    private fun observeOnOrderRemoved() {
+        listQueueViewModel.listenToOrderRemovedFromQueue()
+        listQueueViewModel.itemRemovedLiveData.observe(viewLifecycleOwner, Observer {
+            if (it == null) return@Observer
+
+            if (it) {
+                Log.d(TAG, "Order removed")
+                dismissView()
+            }
+        })
+    }
     private fun resetMapData() {
         map?.clear()
         clientData = null

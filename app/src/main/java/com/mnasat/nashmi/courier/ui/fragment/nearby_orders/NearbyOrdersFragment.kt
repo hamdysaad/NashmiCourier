@@ -36,7 +36,7 @@ class NearbyOrdersFragment : Fragment()
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_nearby_orders, container, false)
-        viewModel = ViewModelProviders.of(activity!!).get(NearbyOrdersViewModel::class.java)
+        viewModel = ViewModelProviders.of(this).get(NearbyOrdersViewModel::class.java)
         return rootView
     }
 
