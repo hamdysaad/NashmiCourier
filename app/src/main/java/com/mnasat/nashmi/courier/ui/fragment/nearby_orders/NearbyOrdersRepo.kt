@@ -3,12 +3,14 @@ package com.mnasat.nashmi.courier.ui.fragment.nearby_orders
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ORDER_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.RECEIVE_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.REMOVE_ORDER_FROM_LIST_QUEUE
+import com.mnasat.nashmi.courier.utilis.REMOVED_ORDER_ID_FROM_LIST_QUEUE
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 
 
@@ -37,6 +39,8 @@ class NearbyOrdersRepo {
     var itemRemovedLiveData: LiveData<Boolean> = _itemRemovedLiveData
     fun removeOrderFromListQueue() {
         mSocketService?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
+            val removedListQueueJsonArray = it!!.arguments[0].asString
+            FastSave.getInstance().saveString(REMOVED_ORDER_ID_FROM_LIST_QUEUE,removedListQueueJsonArray.toString())
             _itemRemovedLiveData.postValue(true)
         })
     }

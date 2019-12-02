@@ -152,6 +152,7 @@ var TUTORIALS_BUNDLE: String = "tutorials_bundle"
 var ARG_SETTING_TUTORIAL: String = "arg_setting_tutorial"
 var TUTORIAL_STATE: String = "tutorial_state"
 var DISPLAYED: String = "displayed"
+var REMOVED_ORDER_ID_FROM_LIST_QUEUE: String = "removed_order_id_from_list_queue"
 
 
 

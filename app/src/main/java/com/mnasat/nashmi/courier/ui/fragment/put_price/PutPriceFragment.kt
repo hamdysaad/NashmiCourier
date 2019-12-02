@@ -198,8 +198,12 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         try {
             val images = ImagePicker.getImages(data)
             if (images != null && !images.isEmpty()) {
-                ivImage.setImageBitmap(BitmapFactory.decodeFile(images[0].path))
-                base64Image = encodeToBase64(BitmapFactory.decodeFile(images[0].path), Bitmap.CompressFormat.JPEG, 10)
+                if (images[0].path != null) {
+                    ivImage.setImageBitmap(BitmapFactory.decodeFile(images[0].path))
+                    base64Image = encodeToBase64(BitmapFactory.decodeFile(images[0].path), Bitmap.CompressFormat.JPEG, 10)
+                }
+            }else{
+                Toast.makeText(activity,"Error loading image",Toast.LENGTH_SHORT).show()
             }
         }catch (e :OutOfMemoryError){
             Toast.makeText(activity,"Out of memory",Toast.LENGTH_SHORT).show()

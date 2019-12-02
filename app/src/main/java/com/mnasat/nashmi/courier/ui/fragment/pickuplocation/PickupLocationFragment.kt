@@ -66,6 +66,7 @@ import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.coroutines.*
 import java.lang.ClassCastException
 import java.lang.Exception
+import java.lang.IllegalArgumentException
 import java.util.ArrayList
 import kotlin.NullPointerException
 import kotlin.coroutines.CoroutineContext
@@ -368,7 +369,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         listQueueViewModel = ViewModelProviders.of(this).get(NearbyOrdersViewModel::class.java)
 
 
-
         //wait until socket is connected
         Handler().postDelayed({
             orderPanelContainer?.visibility = View.VISIBLE
@@ -607,7 +607,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideToolbarButtonsButton(true)
 
-        (activity as MainActivity).passOrderDetails(this)
+        try {
+            (activity as MainActivity).passOrderDetails(this)
+        }catch (e: IllegalArgumentException){
+
+        }
+
 
 
         Handler().postDelayed({
@@ -709,7 +714,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         toggleSwitch.colorDisabled = activity!!.resources.getColor(R.color.platinum)
         toggleSwitch.colorBorder = activity!!.resources.getColor(R.color.platinum)
     }
-
 
 
     override fun onMapReady(googleMap: GoogleMap) {
@@ -886,11 +890,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (it == null) return@Observer
 
             if (it) {
-                Log.d(TAG, "Order removed")
-                dismissView()
+                if (response.order.id == FastSave.getInstance().getString(LIST_QUEUE_ORDER_DETAILS, "")) {
+                    Log.d(TAG, "Order removed")
+                    dismissView()
+                }
             }
         })
     }
+
     private fun resetMapData() {
         map?.clear()
         clientData = null
@@ -982,7 +989,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
                 }
             }
-        }catch (e: KotlinNullPointerException){
+        } catch (e: KotlinNullPointerException) {
 
         }
 

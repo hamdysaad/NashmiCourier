@@ -102,6 +102,8 @@ class TutorialFragment : BaseFragment() {
 
         } catch (e: RuntimeException) {
             e.printStackTrace()
+        } catch (e: IllegalArgumentException){
+            e.printStackTrace()
         }
 
         btn_star_no_tutorial.bringToFront()
