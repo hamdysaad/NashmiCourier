@@ -117,6 +117,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         CoroutineScope, View.OnClickListener {
 
 
+
     private inner class ConnectionChangedListener : ConnectionClassManager.ConnectionClassStateChangeListener {
 
         override fun onBandwidthStateChange(bandwidthState: ConnectionQuality) {
@@ -343,6 +344,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onComplainRunningOrderInteraction() {
 
+    }
+
+
+    override fun onChatFragmentInteract() {
+        launchService()
     }
 
     override fun onChatFragmentInteract(type: Int) {

@@ -60,6 +60,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     }
 
     interface OnChatFragmentInteract {
+        fun onChatFragmentInteract()
         fun onChatFragmentInteract(type: Int)
         fun onChatFragmentInteract(type: Int, imgPath: String)
         fun onChatFragmentInteract(orderNumber: String,orderId: String,orderType:Int)
@@ -171,6 +172,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         Nammu.init(activity)
         askForWriteToExternalStoragePermission(activity!!)
 
+        mListener?.onChatFragmentInteract()
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
