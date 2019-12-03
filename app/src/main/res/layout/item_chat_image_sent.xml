@@ -23,4 +23,17 @@
         app:layout_constraintTop_toTopOf="parent" />
 
 
+
+    <include
+        android:id="@+id/include_message_time"
+        layout="@layout/layout_chat_time_sent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="5dp"
+        app:layout_constraintEnd_toEndOf="@id/iv_chat_image_sent"
+        app:layout_constraintStart_toStartOf="@id/iv_chat_image_sent"
+        app:layout_constraintTop_toBottomOf="@id/iv_chat_image_sent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

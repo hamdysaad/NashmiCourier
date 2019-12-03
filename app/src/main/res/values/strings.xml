@@ -1,8 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Shgardia</string>
     <string name="app_name2">Shgardia</string>
-
-
     <string name="freshchat_file_provider_authority" translatable="false">com.mnasat.nashmi.courier.provider</string>
     <string name="fresh_chat_app_id" translatable="false" tools:ignore="TypographyDashes">d69f0e74-9b34-4fb9-9129-7730b9870328</string>
     <string name="fresh_chat_key" translatable="false" tools:ignore="TypographyDashes">c8cce4ec-11d1-4b6f-be21-5a6007b55d5b</string>
@@ -13,7 +12,7 @@
     <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Settings</string>
     <string name="google_maps_server_key_for_directions" translatable="false">AIzaSyARaBf1owyjXBkXNkZXiwby41rotF-Ay_4</string>
-    <string name="map_box_access_token" translatable="false">"pk.eyJ1Ijoic2hlaGFiMSIsImEiOiJjanV3cTYwN20wMXpsNGRwZzExbjk2c3hkIn0.q6ZkCV1ZpNAV5hEyQ6U3eQ"</string>
+    <string name="map_box_access_token" translatable="false">&quot;pk.eyJ1Ijoic2hlaGFiMSIsImEiOiJjanV3cTYwN20wMXpsNGRwZzExbjk2c3hkIn0.q6ZkCV1ZpNAV5hEyQ6U3eQ&quot;</string>
     <string name="write_your_notes_about_nashmi">Write your own notes if about Nashmi if found</string>
     <string name="you_have_running_order">You can not complete operation because have running order</string>
     <string name="server_failure_message">Server Failure Message</string>
@@ -42,14 +41,9 @@
     <string name="skip_now">Skip now</string>
     <string name="gallery">Gallery</string>
     <string name="camera">Camera</string>
-
-    <!-- TODO: Remove or change this placeholder text -->
-
     <string name="need_open_location">need open your location to can see the nearst places from you</string>
     <string name="enable_location">enable location</string>
     <string name="search_on_place">search on place</string>
-
-    <!-- NewOrder Screen-->
     <string name="new_order_title">new order</string>
     <string name="delivery_location">Delivery location</string>
     <string name="what_is_your_order_from_store">what is your order</string>
@@ -58,8 +52,6 @@
     <string name="discount_50_percenteage">dicount 50% (delivery fees)</string>
     <string name="order_now">order now</string>
     <string name="select_destination_address">select destination address</string>
-
-    <!-- PickupLocation Screen-->
     <string name="pickup_location_title">delivery place</string>
     <string name="search">search</string>
     <string name="send">send</string>
@@ -68,12 +60,13 @@
     <string name="make_sure_there_is_connection">Make sure there is a connection</string>
     <string name="no_internet_connection">No Internet connection</string>
     <string name="internet_connected">Internet connected</string>
-
-    <!-- completeProfile Screen-->
     <string name="name_is_required">Name is required</string>
     <string name="id_number_is_required">Id number is required</string>
     <string name="enter_minimum_3_letters">Minimum 3 letters</string>
+    <string name="enter_minimum_5_letters" tools:ignore="ExtraTranslation">Minimum 5 letters</string>
     <string name="maximum_50_letter">Maximum 50 Letter</string>
+    <string name="maximum_40_letter">Maximum 40 Letter</string>
+
     <string name="name_must_be_only_letters">Name Must Be only letters</string>
     <string name="enter_valid_mail">Enter valid Email</string>
     <string name="mail_address_required">Email is required</string>
@@ -84,11 +77,8 @@
     <string name="close_order">Close order</string>
     <string name="close">Close</string>
     <string name="share_location">Share your location</string>
-    <string name="change_driver">Change driver</string>
+    <string name="change_driver">Change shqardi</string>
     <string name="create_complain">Create a complain</string>
-
-    <!-- PickupLocation Screen-->
-
     <string name="next">Next</string>
     <string name="skip_without_login_">Skip without login</string>
     <string name="edit">Change</string>
@@ -108,11 +98,7 @@
     <string name="verification_code_entered_is_invalid">The verification code entered was invalid</string>
     <string name="connected">Connected</string>
     <string name="not_connected">Not connected</string>
-
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-
-
     <string name="menu_personal_profile">Personal Profile</string>
     <string name="menu_my_orders">My Orders</string>
     <string name="menu_help">Help</string>
@@ -120,27 +106,21 @@
     <string name="my_liver">Liver</string>
     <string name="menu_settings">Settings</string>
     <string name="menu_be_with_nashmi_team">Be with Nashmi team</string>
-
     <string name="contact_us">Contact us</string>
     <string name="save">Save</string>
-
     <string name="english">English</string>
     <string name="arabic">Arabic</string>
-
     <string name="privacy_policy">Privacy policy</string>
-
     <string name="questions_and_answers">Questions and answers</string>
     <string name="share_app">Share</string>
     <string name="about_us">About us</string>
     <string name="language">Language</string>
-
     <string name="server_error">Server error</string>
     <string name="something_went_wrong">Something went wrong</string>
     <string name="settings">Settings</string>
     <string name="help">Help</string>
     <string name="my_orders">My Orders</string>
     <string name="personal_profile">Profile</string>
-
     <string name="new_order">New order</string>
     <string name="accept">Accept</string>
     <string name="reject">Reject</string>
@@ -151,7 +131,6 @@
     <string name="my_wallet">My Wallet</string>
     <string name="total_distance">Total distance</string>
     <string name="total_cost">Total cost</string>
-
     <string name="order_number">Order number</string>
     <string name="user_action_typing">is typing</string>
     <string name="delivery_cost_35">Delivery cost 35 SAR</string>
@@ -159,8 +138,6 @@
     <string name="_4_9">4.9</string>
     <string name="done">Done</string>
     <string name="km">Km</string>
-
-
     <string name="on_way_to_client">On way to client</string>
     <string name="aziz_mohamed">Aziz Mohamed</string>
     <string name="_23_sar">23 SAR</string>
@@ -169,7 +146,6 @@
     <string name="cancel_order">Cancel order</string>
     <string name="processed">Proceed</string>
     <string name="order_accepted">Order Accepted</string>
-
     <string name="logout">Logout</string>
     <string name="failed_to_logout">failed to log out</string>
     <string name="unable_to_login">Unable to login</string>
@@ -261,10 +237,8 @@
     <string name="profit_today">Profit today</string>
     <string name="please_write_your_feedback">Please write your feedback</string>
     <string name="you_must_complete_order">To logout you must complete your order</string>
-
     <string name="exit">Exit</string>
     <string name="start_now">Start now</string>
-
     <string name="order_submit">Submitted</string>
     <string name="order_assiging">Assigning</string>
     <string name="order_is_accepted">Accepted</string>
@@ -289,7 +263,7 @@
     <string name="change_status_pickungup">You can change the status only when arriving at the store</string>
     <string name="change_status_customer">You can change status only when arriving at the customer</string>
     <string name="signed_in_from_another_device">Signed in from another device</string>
-    <string name="order_assigned_to_another_driver">This order is assigned to another courier</string>
+    <string name="order_assigned_to_another_driver">This order is assigned to another shqardi</string>
     <string name="please_upload_invoice_image">Please upload invoice image</string>
     <string name="subtotal">Subtotal</string>
     <string name="will_be_add_to_wallet">Will be Added to wallet</string>
@@ -297,15 +271,12 @@
     <string name="cash_requirements">Cash requirements</string>
     <string name="the_customer_have_promo_code">The customer have promo code</string>
     <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
-
     <string name="details">Transactions details</string>
     <string name="wallet_deposit">Wallet Deposit</string>
-    <string name="transaction_id">Transaction ID : </string>
+    <string name="transaction_id">Transaction ID :</string>
     <string name="recent_transaction">Recent transaction</string>
     <string name="transaction_history">Transaction history</string>
     <string name="wallet">Wallet</string>
-
-
     <string name="currency_unit">SAR</string>
     <string name="tutorial">Tutorial</string>
     <string name="no_account_found">No account found</string>
@@ -340,49 +311,61 @@
     <string name="new_order_body">New order is sent nearby</string>
     <string name="extra_store">Extra store</string>
     <string name="extra_store_fees">Extra Store fees</string>
+    <string name="what_is_your_complaint">What is your Complaint?</string>
+    <string name="what_is_the_details_of_your_complain">What is the details of your complain?</string>
+    <string name="talk_to_a_customer_service">Talk to a customer service</string>
+    <string name="the_complaint_will_be_resolved_as_soon_as_possible">The complaint will be resolved as soon as possible</string>
+    <string name="the_complaint_number">The complaint Number</string>
+    <string name="submit">Submit</string>
+    <string name="complaint">Complaint</string>
+    <string name="select_complain_reason">Please select a complain reason</string>
+    <string name="minimum_destrcition">Minimum description is 15 characters</string>
+    <string name="nearby">Nearby</string>
+    <string name="highest_price">Highest price</string>
+    <string name="no_orders_now">No orders now</string>
+    <string name="orders_panel">Orders panel</string>
+
+    <string name="live_chat">Live chat</string>
+    <string name="sent_image" tools:ignore="ExtraTranslation">Sent Image</string>
+    <string name="sent_location">Sent location</string>
+    <string name="create_new_chat">Create new chat</string>
+    <string name="chat_with">Chat with</string>
+    <string name="max_full_name_letters">Maximum 50 letters</string>
+    <string name="if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers_if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers">If you do not receive an activation message, disable the message blocking feature by sending the following numbers</string>
+    <string name="etisalat_send_3322_to_900_mobily_send_continuation_to_604445">Etisalat send 3322 to 900 Mobily send continuation to 604445</string>
+
+
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Picking up the order</item>
         <item>On the way</item>
         <item>Completed delivery</item>
     </string-array>
-
-
-
     <string-array name="btn_arr_order_steps">
         <item>Change status to picking up order</item>
         <item>Change status to on the way</item>
         <item>Change status to completing delivery</item>
         <item>Completed delivery</item>
     </string-array>
-
-
     <string-array name="arr_order_service_steps">
         <item>Order Accepted</item>
         <item>Picking up the order</item>
         <item>Serving client</item>
         <item>Completed delivery</item>
     </string-array>
-
-
     <string-array name="btn_arr_order_service_steps">
         <item>Change status to picking up order</item>
         <item>Change status to on the way</item>
         <item>Change status to completing delivery</item>
         <item>Completed delivery</item>
     </string-array>
-
-
     <string-array name="special_order_arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
         <item>Completed delivery</item>
     </string-array>
-
-
     <string-array name="special_btn_arr_order_steps">
         <item>Change status to completing delivery</item>
         <item>Completed delivery</item>
     </string-array>
-
-
 </resources>
+

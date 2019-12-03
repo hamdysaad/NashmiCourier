@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBank
 import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
+import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
@@ -27,6 +28,8 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.faq.FaqResponse
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
+import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadRequest
+import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadResponse
 import com.mnasat.nashmi.courier.model.order_details.OrderDetailsResponse
 import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
@@ -34,10 +37,12 @@ import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
+import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
+import com.mnasat.nashmi.repo.remote.retrofit.dto.supportChat.SupportChatResponse
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.Deferred
@@ -194,4 +199,18 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.GET_BANKS_LIST)
     fun getBanksList( ): Observable<Response<BanksListResponse>>
 
+
+    @GET(ApiUrls.GET_COMPLAIN_REASONS)
+    fun getComplainReasonsList(@Query("orderType") orderType: Int): Observable<Response<ComplainReasonsResponse>>
+
+
+    @GET("/complaint/api/1/ChatSupport/sessionMessages")
+    fun getSupportChatAsync(@Query("ChatSessionId") ChatSessionId: String): Deferred<Response<SupportChatResponse>>
+
+
+    @GET("/complaint/api/1/ChatSupport/newsessions")
+    fun getChatSessions(): Observable<Response<ChatSessionsResponse>>
+
+    @POST("/complaint/api/1/ChatSupport/markasreaded")
+    fun markAsReadAsync(@Body request: MarkAsReadRequest): Deferred<Response<MarkAsReadResponse>>
 }

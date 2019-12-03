@@ -22,6 +22,7 @@
   <color name="outerspace_1">#474747</color>
   <color name="gainsboro_1">#dcdcdc</color>
   <color name="platinum_1">#e6e6e6</color>
+  <color name="silver">#b9b9b9</color>
   <color name="unitednationsblue">#5282f0</color>
   <color name="quantum_vanillaredA700">#d50000</color>
   <color name="outerspace_2">#505050</color>
@@ -79,6 +80,8 @@
   <color name="dimgray_3">#707070</color>
   <color name="cool_gray">#FF8890A9</color>
   <color name="snow_1">#fcfcfc</color>
+  <color name="snow_2">#fdfdfd</color>
+  <color name="snow_3">#f0f0f0</color>
   <color name="black_1">#0A000000</color>
   <color name="black_2">#1E000000</color>
   <color name="ashgrey_1">#bababa</color>
@@ -86,6 +89,7 @@
   <color name="coral_red">#ff3636</color>
   <color name="international_orange">#fe6709</color>
   <color name="dark_pink">#FFE74B69</color>
+  <color name="chat_session_mask_color">#A8ffffff</color>
   <color name="selective_yellow">#feb703</color>
 
 </resources>

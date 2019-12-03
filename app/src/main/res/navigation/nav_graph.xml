@@ -14,6 +14,14 @@
         android:label="@string/questions_and_answers"
         tools:layout="@layout/fragment_faq">
 
+    </fragment>
+
+    <fragment
+        android:id="@+id/complainRunningOrderFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder"
+        android:label="@string/complains"
+        tools:layout="@layout/fragment_complain_running_order">
+
 
     </fragment>
 
@@ -33,6 +41,9 @@
         android:label="@string/app_name"
         >
 
+        <action
+            android:id="@+id/action_pickupLocationFragment_to_nearbyOrdersFragment"
+            app:destination="@id/nearbyOrdersFragment" />
     </fragment>
 
     <fragment
@@ -116,5 +127,10 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment"
         android:label="fragment_bank_accounts"
         tools:layout="@layout/fragment_bank_accounts" />
+    <fragment
+        android:id="@+id/nearbyOrdersFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment"
+        android:label="fragment_nearby_orders"
+        tools:layout="@layout/fragment_nearby_orders" />
 
 </navigation>

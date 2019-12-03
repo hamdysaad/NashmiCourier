@@ -22,6 +22,8 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import io.fabric.sdk.android.Fabric
 import com.google.firebase.perf.FirebasePerformance
+import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
+import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.IS_MOBILE_VERIFIED
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
@@ -31,11 +33,17 @@ import com.mnasat.nashmi.courier.utilis.showErrorToast
 import com.mnasat.nashmi.courier.utilis.restartApp
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
+import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 import kotlinx.android.synthetic.main.force_update_view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import retrofit2.Response
+import java.net.ConnectException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 
 class SplashActivity : BaseActivity(), View.OnClickListener {
     companion object {
@@ -50,6 +58,8 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     private var lastAppVersion = ""
     //    private var lastAppVersionLiveData = MutableLiveData<String>()
     private var lastAppVersionLiveData = MutableLiveData<Boolean>()
+    private var response: Response<CheckSessionResponse>? = null
+
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,22 +96,38 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
 
+
+
+
     private suspend fun isSessionValidate(): Boolean {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
             return true
 
-        val response = viewModel.checkSession()
+        try {
+            response = viewModel.checkSession()
+            if (!response!!.isSuccessful) {
+                logOut()
+                return false
+            }
 
-        if (!response.isSuccessful) {
-            logOut()
-            return false
+            if (!response!!.body()!!.response.refreshTokenIsValid) {
+                doToast(this, getString(R.string.signed_in_from_another_device))
+                logOut()
+                return false
+            }
+        } catch (e: Exception) {
+            checkValidation()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
+            e.printStackTrace()
         }
 
-        if (!response.body()!!.response.refreshTokenIsValid) {
-            doToast(this, getString(R.string.signed_in_from_another_device))
-            logOut()
-            return false
-        }
+
 
         return true
     }
@@ -132,15 +158,26 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
+
     private fun checkNotificationAction() {
         try {
             val bundle = intent.extras
             val notificationType = bundle!!.getString("notificationType")
             FastSave.getInstance().saveString(NOTIFICATION_TYPE, notificationType)
+            NotificationPrefs.setNotificationType(notificationType!!)
+
+            when (notificationType) {
+                NotificationType.CHAT_SUPPORT_MESSAGE -> {
+                    SupportChatPrefs.setSessionId(bundle.getString("chatSessionId")!!)
+                    SupportChatPrefs.setLaunchFromNotification(true)
+                }
+            }
         } catch (e: Exception) {
         }
 
     }
+
+
 
     override fun onDestroy() {
         /*  if (mTask != null && mTask!!.status != AsyncTask.Status.FINISHED)
@@ -246,7 +283,15 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             }
 
             lastAppVersionLiveData.postValue(true)
-        }catch (e :KotlinNullPointerException){
+        } catch (e: KotlinNullPointerException) {
+            e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
             e.printStackTrace()
         }
 

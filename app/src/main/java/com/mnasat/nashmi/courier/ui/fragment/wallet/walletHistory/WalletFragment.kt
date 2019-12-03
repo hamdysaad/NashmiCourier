@@ -25,6 +25,7 @@ import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import kotlinx.android.synthetic.main.fragment_wallet.*
 import kotlinx.android.synthetic.main.layout_wallet_main_content.*
 import kotlinx.android.synthetic.main.layout_wallet_transaction_history.*
+import java.net.UnknownHostException
 
 
 class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener {
@@ -67,8 +68,14 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         tv_wallet_value_wallet_main.text = walletValue.toString()
 
 
-        if (NetworkingUtils.isNetworkConnected)
-            model.getTransactionHistory()
+        if (NetworkingUtils.isNetworkConnected) {
+            try {
+                model.getTransactionHistory()
+            } catch (e: UnknownHostException) {
+
+            }
+
+        }
 
         model.errorMessage.observe(this, Observer { errorMessage ->
             doToast(context!!, errorMessage)

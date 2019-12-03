@@ -34,7 +34,16 @@ import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragme
 import java.io.IOException
 import java.util.*
 
+object MapUtils {
 
+    fun openGoogleMap(context: Context, latitude: Double, longitude: Double) {
+        val uri = String.format(Locale.ENGLISH, "geo:%f,%f", latitude, longitude)
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
+        context.startActivity(intent)
+    }
+
+
+}
 fun openGoogleMap(context: Context, latitude: Double, longitude: Double) {
     val uri = String.format(Locale.ENGLISH, "geo:%f,%f", latitude, longitude)
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))

@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
+import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.*
@@ -109,6 +110,9 @@ class OrderProcessViewModel : ViewModel() {
     }
 
 
+    fun updateDriverLocation(event: String,driverLocation: SendDriverLocationModel){
+        mSocketService?.sendMessage(event, driverLocation)
+    }
 
     fun issueInvoicePrice(price : String){
         issueInvoicePriceLiveData.postValue(price)

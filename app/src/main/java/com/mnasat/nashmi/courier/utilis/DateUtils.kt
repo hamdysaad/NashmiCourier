@@ -21,6 +21,24 @@ fun Int.getMonthName(): String {
     return DateFormatSymbols().months[this - 1]
 }
 
+fun String.toTimeDate(): String {
+    val splitDateArr = this.split("+")
+    val dateDay = extractDate(splitDateArr[0])
+    return convertDateToHour(splitDateArr[0]) + ", " + dateDay
+}
+
+fun convertDateToHour(currentDate: String): String {
+    var date = currentDate
+    var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault())
+    spf.timeZone = TimeZone.getTimeZone("UTC")
+    val newDate = spf.parse(date)
+
+    spf = SimpleDateFormat("hh:mm",Locale.getDefault())
+    spf.timeZone = TimeZone.getDefault()
+    date = spf.format(newDate)
+    return date
+}
+
 @SuppressLint("SimpleDateFormat")
 fun convertDateToMonth(currentDate: String): String {
     val validDate = extractDate(currentDate)
@@ -84,6 +102,8 @@ fun Date.getStringTimeStampWithDate(): String {
     dateFormat.timeZone = TimeZone.getDefault()
     return dateFormat.format(this)
 }
+
+
 
 fun String.toLocalTime(): String {
     return this.getDateWithServerTimeStamp()!!.getStringTimeStampWithDate()

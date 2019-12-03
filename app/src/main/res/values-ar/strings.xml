@@ -59,7 +59,9 @@
     <!-- completeProfile Screen-->
     <string name="name_is_required">الاسم مطلوب</string>
     <string name="enter_minimum_3_letters">ادخل علي الاقل 3 احرف</string>
+    <string name="enter_minimum_5_letters" tools:ignore="ExtraTranslation">ادخل علي الاقل 5 احرف</string>
     <string name="maximum_50_letter">الحد الاقصي 50 حرف</string>
+    <string name="maximum_40_letter">الحد الاقصي 40 حرف</string>
     <string name="name_must_be_only_letters">الاسم يجب ان يحتوي علي حروف فقط</string>
     <string name="enter_valid_mail">ادخل بريد الكتروني صحيح</string>
     <string name="toke_not_found">كود المرور غير موجود</string>
@@ -69,7 +71,7 @@
     <string name="close_order">غلق الطلب</string>
     <string name="close">غلق</string>
     <string name="share_location">شارك موقعك</string>
-    <string name="change_driver">تغيير السواق</string>
+    <string name="change_driver">تغيير الشقردى</string>
     <string name="create_complain">عمل شكوى</string>
 
 
@@ -271,7 +273,7 @@
     <string name="change_status_pickungup">يمكنك تغيير الحالة فقط عند الوصول إلى المتجر</string>
     <string name="change_status_customer">يمكنك تغيير الحالة فقط عند الوصول إلى العميل</string>
     <string name="signed_in_from_another_device">تم تسجيل الدخول من جهاز اخر</string>
-    <string name="order_assigned_to_another_driver">تم اسناد هذا الطلب الى مندوب اخر</string>
+    <string name="order_assigned_to_another_driver">تم اسناد هذا الطلب الى شقردى اخر</string>
     <string name="please_upload_invoice_image">يرجي رفع صورة الفاتورة</string>
     <string name="subtotal">المجموع</string>
     <string name="will_be_add_to_wallet">سيتم إضافتها إلى المحفظة</string>
@@ -320,6 +322,28 @@
     <string name="new_order_body">تم ارسال طلب جديد فى المنطقة المحيطة بك</string>
     <string name="extra_store">متجر اضافى</string>
     <string name="extra_store_fees">رسوم متجر اضافى</string>
+    <string name="what_is_your_complaint">ما هي شكواك؟</string>
+    <string name="what_is_the_details_of_your_complain">ما هي تفاصيل شكواك؟</string>
+    <string name="talk_to_a_customer_service">التحدث إلى خدمة العملاء</string>
+    <string name="the_complaint_will_be_resolved_as_soon_as_possible">سيتم حل الشكوى في أسرع وقت ممكن</string>
+    <string name="the_complaint_number">رقم الشكوى</string>
+    <string name="submit">ارسال</string>
+    <string name="complaint">شكوى</string>
+    <string name="select_complain_reason">يرجى اختيار سبب الشكوى</string>
+    <string name="minimum_destrcition">الحد الأدنى للوصف هو 15 حرفا</string>
+    <string name="nearby">الاقرب</string>
+    <string name="highest_price">الاعلى سعرا</string>
+    <string name="no_orders_now">لا يوجد طلبات حاليا</string>
+    <string name="orders_panel">لوحة الطلبات</string>
+
+    <string name="live_chat">الدعم الفنى</string>
+    <string name="sent_image" tools:ignore="ExtraTranslation">قام بارسال صورة</string>
+    <string name="sent_location" tools:ignore="ExtraTranslation">قام بارسال تحديد الموقع</string>
+    <string name="create_new_chat">اضافة محادثة جديدة</string>
+    <string name="chat_with">محادثة مع</string>
+    <string name="max_full_name_letters">Maximum 50 letters</string>
+    <string name="if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers_if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers">اذا لم تصلك رسالة كود التفعيل قم بالغاء خاصية حظر الرسائل عن طريق ارسال الارقام التالية</string>
+    <string name="etisalat_send_3322_to_900_mobily_send_continuation_to_604445">الاتصالات السعودية ارسل : 3322 الي 900 ، موبايلي ارسل : استمرار الي 60445</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

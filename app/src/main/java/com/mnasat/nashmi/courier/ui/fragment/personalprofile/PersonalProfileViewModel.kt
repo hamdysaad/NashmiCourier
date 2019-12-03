@@ -2,14 +2,9 @@ package com.mnasat.nashmi.courier.ui.fragment.personalprofile
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 
 import retrofit2.Call
 import retrofit2.Callback

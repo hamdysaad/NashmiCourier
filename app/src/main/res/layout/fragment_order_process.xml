@@ -358,35 +358,80 @@
         android:id="@+id/cancelOrderContainer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="18dp"
-        android:layout_marginTop="66dp"
         android:background="@android:color/transparent"
         android:elevation="1dp"
-        android:visibility="visible"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@+id/ivFloatingButton"
+        app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton">
+        <!--android:id="@+id/btn_cancel_order_order_process"-->
+
+
+        <TextView
+            android:id="@+id/tvCancelOrder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/rounded_text_bg_en"
+            android:paddingStart="35dp"
+            android:paddingTop="1dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="@string/cancel_order"
+            android:textColor="@color/outer_space"
+            android:textSize="13.5sp"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_cancel_order_order_process"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/ivIssueInvoice"
+            app:layout_constraintTop_toTopOf="@id/btn_cancel_order_order_process" />
 
         <ImageView
             android:id="@+id/btn_cancel_order_order_process"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@null"
-            android:src="@drawable/ic_cancel_en"
+            android:src="@drawable/ic_cancel_order"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
 
         <TextView
-            android:id="@+id/textView28"
-            android:layout_width="wrap_content"
+            android:id="@+id/tvComplain"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="55dp"
-            android:layout_marginTop="10dp"
-            android:text="@string/cancel_order"
+            android:layout_marginStart="20dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/rounded_text_bg_en"
+            android:paddingStart="35dp"
+            android:paddingTop="1dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="@string/complaint"
             android:textColor="@color/outer_space"
             android:textSize="13.5sp"
-            app:layout_constraintStart_toStartOf="@id/btn_cancel_order_order_process"
-            app:layout_constraintTop_toTopOf="@id/btn_cancel_order_order_process" />
+            app:layout_constraintBottom_toBottomOf="@+id/btn_complain"
+            app:layout_constraintEnd_toEndOf="@+id/tvCancelOrder"
+            app:layout_constraintStart_toStartOf="@id/btn_complain"
+            app:layout_constraintTop_toTopOf="@id/btn_complain" />
+
+        <ImageView
+            android:id="@+id/btn_complain"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_complain"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btn_cancel_order_order_process" />
+
+        <ImageView
+            android:id="@+id/ivIssueInvoice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/btn_complain"
+            app:layout_constraintStart_toStartOf="@+id/btn_cancel_order_order_process"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_issue_invoice" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -432,4 +477,14 @@
         android:visibility="visible"
         app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
         app:layout_constraintStart_toStartOf="@+id/constraintLayout9" />
+
+    <ImageView
+        android:id="@+id/ivFloatingButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="66dp"
+        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
+        app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_cancel_complain" />
 </androidx.constraintlayout.widget.ConstraintLayout>

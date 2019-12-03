@@ -115,6 +115,7 @@ class NetworkModule {
                     val newRequest = request.newBuilder() //modified request
                             .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                             .addHeader("Accept-Language", getAppLanguage())
+                            .header("Connection", "close")
                             .build()
 
                     var response: Response? = null
@@ -125,6 +126,7 @@ class NetworkModule {
                                 val newRequest = request.newBuilder() //modified request with the new access token
                                         .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
                                         .addHeader("Accept-Language", getAppLanguage())
+                                        .header("Connection", "close")
                                         .build()
 
                                 response = chain.proceed(newRequest) // proceed with the response

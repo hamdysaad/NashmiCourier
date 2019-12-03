@@ -46,6 +46,10 @@ import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
 import java.io.File
+import java.net.ConnectException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 import kotlin.collections.ArrayList
 
 const val NORMAL_ORDER = "1"
@@ -58,6 +62,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     interface OnChatFragmentInteract {
         fun onChatFragmentInteract(type: Int)
         fun onChatFragmentInteract(type: Int, imgPath: String)
+        fun onChatFragmentInteract(orderNumber: String,orderId: String,orderType:Int)
     }
 
     override fun onChatActionsInteraction(type: Int) {
@@ -115,7 +120,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
             MAKE_COMPLAINT -> {
-                mListener?.onChatFragmentInteract(MAKE_COMPLAINT)
+                mListener?.onChatFragmentInteract(orderNumber,orderId,orderType.toInt())
             }
             CURRENT_ORDER_DETAILS -> {
                 val orderDetailsDialog = OrderDetailsDialog()
@@ -157,6 +162,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private var mainActivityViewModel: MainActivityViewModel? = null
     private var stepNumber = 0
     var orderType = NORMAL_ORDER
+    var orderId = ""
+    var orderNumber = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -231,7 +238,17 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         if (NetworkingUtils.isNetworkConnected) {
             reListenOnReceiveMessage()
-            model.getChat()
+            try {
+                model.getChat()
+            }catch (e: SSLHandshakeException){
+                e.printStackTrace()
+            } catch(e : UnknownHostException){
+                e.printStackTrace()
+            } catch(e : SSLException){
+                e.printStackTrace()
+            } catch(e : ConnectException){
+                e.printStackTrace()
+            }
         } else {
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
@@ -271,7 +288,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
                     tv_order_id_header_chat.text =it.response.order.orderNumber
 
-
+                    orderId = it.response.order.id
+                    orderNumber = it.response.order.orderNumber
                     orderType = it.response.order.orderType
                 }
 

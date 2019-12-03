@@ -39,10 +39,12 @@ import androidx.lifecycle.*
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService.Companion.NOTIFICATION_CHANNEL_ID
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import org.java_websocket.exceptions.WebsocketNotConnectedException
 import tyrantgit.explosionfield.ExplosionField
 
 
@@ -55,7 +57,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         if (isSocketConnected)
             Handler(LOOPER).postDelayed({
                 Log.d(TAG, "Update driver location from location changed")
-                fn_update(location!!)
+                try {
+                    fn_update(location!!)
+                }catch (e: WebsocketNotConnectedException){
+                    e.printStackTrace()
+                }
             }, LOCATION_CHANGE_DELAY)
 
         if (location != null)
@@ -86,11 +92,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     var location: Location? = null
     private val mHandler = Handler()
     private var mTimer: Timer? = null
-    var notify_interval: Long = 20000
+    var notify_interval: Long = 60000
     var isGPSEnable = false
     private lateinit var connectivityReceiver: ConnectivityReceiver
     val LOOPER = Looper.getMainLooper()
-    val TIMER_DELAY = 20000L
+    val TIMER_DELAY = 60000L
     val RECONNECT_DELAY = 3000L
     val SEND_MESSAGE_DELAY = 500L
     val LOCATION_CHANGE_DELAY = 1000L
@@ -146,6 +152,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 doConnectSocket()
         } catch (e: OutOfMemoryError) {
             e.printStackTrace()
+        } catch (e: WebsocketNotConnectedException){
+
         }
     }
 
@@ -231,16 +239,19 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         return myBinder
     }
 
-    private lateinit var notificationManager: NotificationManagerCompat
     var sendDriverLocationModel = SendDriverLocationModel()
 
 
     override fun onCreate() {
         super.onCreate()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            startForegroundNotification()
+
         if (MainActivity.instance != null)
             mExplosionField = ExplosionField.attach2Window(MainActivity.instance)
 
-        notificationManager = NotificationManagerCompat.from(this)
+
+
         connectivityReceiver = ConnectivityReceiver()
         fn_getlocation()
         connection!!.connect()
@@ -267,15 +278,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             }
         })
 
-        startForegroundNotification()
+
         setTheme(R.style.AppTheme)
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (Settings.canDrawOverlays(this.applicationContext)) {
                 setDeleteOverlay()
                 setFloatingButtonOverlay()
             }
-        } else{
+        } else {
             setDeleteOverlay()
             setFloatingButtonOverlay()
         }
@@ -317,7 +328,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
 
-        startForegroundNotification()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            startForegroundNotification()
         return START_NOT_STICKY
     }
 
@@ -420,7 +432,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private fun playNewOrderSound() {
         notificationSound = Uri.parse("android.resource://" +
                 applicationContext.packageName +
-                "/" + R.raw.order)
+                "/" + R.raw.neworder)
 
         val ringTone = RingtoneManager.getRingtone(this, notificationSound)
         ringTone.play()
@@ -507,7 +519,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         Log.v("Send lat", location.latitude.toString())
         Log.v("Send long", location.longitude.toString())
         Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
-        sendMessage("UpdateDriverLocation", sendDriverLocationModel)
+        sendMessage(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
     }
 
 
@@ -544,7 +556,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                         mHandler.post {
                             Log.d(TAG, "Update driver location from timer")
                             if (location != null) {
-                                fn_update(location!!)
+                                try {
+                                    fn_update(location!!)
+                                }catch (e :WebsocketNotConnectedException){
+                                    e.printStackTrace()
+                                }
                                 onLocationUpdated(location!!)
                             }
 
@@ -745,13 +761,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private fun startMainActivity(isSendData: Boolean) {
         try {
             val intent = Intent(this@SocketService, MainActivity::class.java)
-            intent .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
             if (isSendData)
                 intent.putExtra(ACCEPT_ORDER, ACCEPT_ORDER)
             startActivity(intent)
-        }catch (e: AndroidRuntimeException){
-          e.printStackTrace()
+        } catch (e: AndroidRuntimeException) {
+            e.printStackTrace()
         }
     }
 

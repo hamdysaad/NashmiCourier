@@ -67,6 +67,7 @@ const val CHANNEL_ID2 = "NOTIFICATION_CHANNEL2"
 const val CHANNEL_CLICK = "NOTIFICATION_CLICK"
 const val NOTIFICATION_INTENT = "NOTIFICATION_INTENT"
 const val ORDER_DETAILS = "order_details"
+const val LIST_QUEUE_ORDER_DETAILS = "list_queue_order_details"
 const val UPDATE_LOCATION = "update_location"
 const val PENDING_INTENT_REQUEST_CODE = 5
 const val NOTIFICATION_DATA = "notification_data"
@@ -94,12 +95,15 @@ const val CURRENT_LAT = "current_lat"
 const val CURRENT_LNG = "current_lng"
 const val ORDER_NUMBER = "order_number"
 const val STOP_FOREGROUND_ACTION = "stop_foreground_action"
+var complaintURL = BASE_URL.plus("complaint/")
 
+var FCM_NOTIFICATION_TYPE: String = "notificationType"
 
 var APP_LANGUAGE: String = "app_lang"
 var IS_FCM_TOKEN_SENT: String = "is_fcm_token_sent"
 var IS_SUSPENDED: String = "is_suspended"
 var ORDER_ID: String = "order_id"
+var ORDER_TYPE: String = "order_type"
 var DELIVERY_FEE: String = "delivery_fee"
 var INTERCOM_ORDER_ID: String = "OrderId"
 var INTERCOM_USER_TYPE: String = "UserType"
@@ -113,6 +117,7 @@ var NAVIGATE_TO_LEGAL: String = "navigate_to_legal"
 var HTTP_401: String = "HTTP 401 Unauthorized"
 var HTTP_400: String = "HTTP 400 Unauthorized"
 var ARG_COURIER: String = "arg_courier"
+var ORDER_FROM_LIST_QUEUE: String = "order_from_list_queue"
 var IS_FIRST_LOGIN: String = "is_first_login"
 const val FROM_COMPLETE_PROFILE: String = "from_complete_profile"
 const val TRUE: Int = 10289
@@ -121,6 +126,10 @@ var ARG_TRANASCTION_DETAILS: String = "arg_tranasction_details"
 var ARG_WALLET_VALUE: String = "arg_wallet_value"
 
 
+var ARG_LAUNCH_SUPPORT: String = "SupportLauncherType"
+const val ARG_SET_PICKUP: String = "arg_set_pickup"
+const val ARG_SET_DROPOFF: String = "arg_set_dropoff"
+const val CHAT_SESSION_DATA: String = "chat_session_data"
 
 @kotlin.jvm.JvmField
 var IS_PROFILE_COMPLETED: String = "is_profile_completed"
@@ -143,9 +152,13 @@ var TUTORIALS_BUNDLE: String = "tutorials_bundle"
 var ARG_SETTING_TUTORIAL: String = "arg_setting_tutorial"
 var TUTORIAL_STATE: String = "tutorial_state"
 var DISPLAYED: String = "displayed"
+var REMOVED_ORDER_ID_FROM_LIST_QUEUE: String = "removed_order_id_from_list_queue"
 
 
 
-
+//support Socket Methods
+const val SUPPORT_SEND_MESSAGE = "SendMessage"
+const val SUPPORT_RECEIVE_MESSAGE = "ReceiveMessage"
+const val SUPPORT_CLOSE_MESSAGE = "CloseMessage"
 
 

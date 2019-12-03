@@ -41,6 +41,8 @@ import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
+import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.SharedViewModel
@@ -52,24 +54,30 @@ import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConn
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
+import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
+import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
+import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.UserAttributes
+import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
+import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
+/*import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes*/
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
+import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.android.synthetic.main.nav_header_main.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -80,14 +88,15 @@ import kotlin.coroutines.CoroutineContext
 
 
 const val MENU_HOME = 0
-const val PERSONAL_PROFILE = 1
-const val MENU_MY_ORDERS = 2
-const val MENU_MY_BALANCE = 3
-const val MENU_MY_WALLET = 4
-const val MENU_BANK_ACCOUNT = 5
-const val MENU_LIVE_SUPPORT = 6
-const val MENU_CALL_US = 7
-const val MENU_SETTINGS = 8
+const val ORDERS_PANEL = 1
+const val PERSONAL_PROFILE = 2
+const val MENU_MY_ORDERS = 3
+const val MENU_MY_BALANCE = 4
+const val MENU_MY_WALLET = 5
+const val MENU_BANK_ACCOUNT = 6
+const val MENU_LIVE_SUPPORT = 7
+const val MENU_CALL_US = 8
+const val MENU_SETTINGS = 9
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -103,6 +112,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         LegalFragment.OnLegalFragmentInteractionListener,
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
+        ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
+        NearbyOrdersFragment.OnNearbyOrdersFragmentInteractionListener,
         CoroutineScope, View.OnClickListener {
 
 
@@ -127,9 +138,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
+
+
     private var walletValue: Double = 0.0
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
+
+
+
 
 
     override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
@@ -147,6 +163,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun checkNotification() {
         if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
             return
+
+        if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_SUPPORT_MESSAGE
+                && SupportChatPrefs.isLaunchFromNotification()) {
+            startSupportChat(this, LauncherType.NOTIFICATION)
+            NotificationPrefs.clear()
+            return
+        }
+
         try {
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
@@ -160,17 +184,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                     }
 
-
-                    /* NotificationType.PAYMENT -> {
-                         if (NetworkingUtils.isNetworkConnected)
-                             getDriverBalance()
-                         FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
-                     }*/
-
-                    NotificationType.INTERCOM_NOTIFICATION -> {
+                    /*NotificationType.INTERCOM_NOTIFICATION -> {
                         Intercom.client().displayMessenger()
                         FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
-                    }
+                    }*/
                 }
             }, 200)
 
@@ -226,7 +243,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     override fun onPickupLocationFragmentInteract(orderDetails: Response/*, lastLocation: Location*/) {
-        /* this.lastLocation = lastLocation*/
 
         try {
             if (SocketService.instance == null) {
@@ -241,11 +257,34 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         this.orderDetails = orderDetails
 
         Handler().postDelayed({
-            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
-            mainActivityViewModel.mLDDriverStateResponse.postValue(null)
+            try {
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
+                mainActivityViewModel.mLDDriverStateResponse.postValue(null)
+            }catch (e: NullPointerException){
+
+            }
+
         }, 100)
     }
 
+
+
+    override fun onOrderPanelInterAction() {
+        Navigation
+                .findNavController(this, R.id.my_nav_host_fragment)
+                .navigate(R.id.nearbyOrdersFragment,null, navOptions)
+
+    }
+
+
+    override fun onNearbyOrdersFragmentInteraction(listQueueOrderDetails: Response) {
+        val args = Bundle()
+        args.putBoolean(ORDER_FROM_LIST_QUEUE, true)
+        args.putSerializable(LIST_QUEUE_ORDER_DETAILS,listQueueOrderDetails)
+        Navigation
+                .findNavController(this, R.id.my_nav_host_fragment)
+                .navigate(R.id.pickupLocationFragment,args, navOptions)
+    }
 
     override fun onNotificationsFragmentInteraction(type: Int) {
         when (type) {
@@ -277,6 +316,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args/*, navOptions*/)
     }
 
+    override fun onOrderProcessFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
+        navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
+    }
+
 
     override fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
         if (NetworkingUtils.isNetworkConnected) {
@@ -297,6 +340,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
+
+    override fun onComplainRunningOrderInteraction() {
+
+    }
+
     override fun onChatFragmentInteract(type: Int) {
         when (type) {
             BACK -> {
@@ -305,16 +353,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.orderProcessFragment)
             }
-            MAKE_COMPLAINT -> {
-                startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
-                        .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
-            }
+            /*   MAKE_COMPLAINT -> {
+                   startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
+                           .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
+
+               }*/
             CANCEL_ORDER -> {
                 restartOrderCycle()
             }
 
             PUSH_NOTIFICATION_BACK -> {
-//                popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.orderProcessFragment)
@@ -328,6 +376,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
         }
     }
+
+    override fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
+        navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
+    }
+
 
     override fun onChatFragmentInteract(type: Int, imgPath: String) {
         when (type) {
@@ -400,17 +453,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
 
-
-
-
         initFacebookConnectivityStrength()
-
 
         job = Job()
 
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
-        initIntercomUserData()
+//        initIntercomUserData()
         initNavOptions()
         customizeSideMenu()
         if (NetworkingUtils.isNetworkConnected) {
@@ -428,7 +477,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (intent != null) {
                 if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
                     isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
-                }else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER){
+                } else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER) {
                     sharedViewModel.acceptOrderAutomatically(true)
                 }
             }
@@ -437,6 +486,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         getDriverBalance()
         checkNotification()
         registerBroadcastReceiver()
+        observeSupportNotifications()
+
 
         orderProcessViewModel.rateStatusCode.observe(this, Observer {
             if (it == null)
@@ -453,6 +504,28 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+    }
+
+
+    private fun observeSupportNotifications() {
+        if (SupportChatPrefs.getFloatingButtonCounter() > 0) {
+            include_floating_support.visibility = View.VISIBLE
+            tv_counter_support_floating.text = SupportChatPrefs.getFloatingButtonCounter().toString()
+        }
+
+        FloatingButtonObserver.isVisible.observe(this, Observer { isVisible ->
+            include_floating_support.visibility = if (isVisible) View.VISIBLE else View.GONE
+        })
+
+        FloatingButtonObserver.notificationCount.observe(this, Observer { counter ->
+            tv_counter_support_floating.text = counter.toString()
+            SupportChatPrefs.setFloatingButtonCounter(counter)
+
+        })
+
+        ib_floating_support.setOnClickListener {
+            startSupportChat(this, LauncherType.NOTIFICATION)
+        }
     }
 
     private fun initFacebookConnectivityStrength() {
@@ -733,9 +806,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navController?.popBackStack()
     }
 
+    private fun navigateToComplainCurrentOrder(orderNumber: String, orderId: String, orderType: Int) {
+        val args = Bundle()
+        args.putSerializable(ORDER_NUMBER, orderNumber)
+        args.putSerializable(ORDER_ID, orderId)
+        args.putSerializable(ORDER_TYPE, orderType)
+        args.putSerializable(PHONE_NUMBER, callUs)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.complainRunningOrderFragment, args, navOptions)
+    }
+
     private fun prepareLoggedInMenuItems(driverBalance: String) {
         menuList.clear()
         menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
+        menuList.add(MenuModel(getString(R.string.orders_panel), R.drawable.ic_orders_panel, ""))
         menuList.add(MenuModel(getString(R.string.personal_profile), R.drawable.ic_menu_1, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
@@ -777,6 +860,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
+            ORDERS_PANEL ->{
+                setFragmentDestination(R.id.nearbyOrdersFragment, null)
+            }
             PERSONAL_PROFILE -> {
                 setFragmentDestination(R.id.personalProfileFragment, null)
             }
@@ -814,7 +900,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
             MENU_LIVE_SUPPORT -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    Intercom.client().displayMessenger()
+//                    Intercom.client().displayMessenger()
+                    startSupportChat(this, LauncherType.HOME_MENU)
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
@@ -885,12 +972,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 tvName.text = it.fullName
-                initIntercomUserData()
+//                initIntercomUserData()
             }
         })
     }
 
 
+/*
     private fun initIntercomUserData() {
         val userAttributes = UserAttributes.Builder()
                 .withName(FastSave.getInstance().getString(USER_NAME, ""))
@@ -902,6 +990,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         Intercom.client().updateUser(userAttributes)
         Intercom.client().handlePushMessage()
     }
+*/
 
 
     private fun isOrderRunning() {
@@ -935,15 +1024,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     fun launchService() {
-        if (NetworkingUtils.isNetworkConnected) {
-            socketServiceIntent = Intent(this, SocketService::class.java)
-            ContextCompat.startForegroundService(this.baseContext, socketServiceIntent!!)
-            //for taking an object from service
-            bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-
-        } else {
-            isUpdateLocationOn = false
+        try {
+            if (NetworkingUtils.isNetworkConnected) {
+                socketServiceIntent = Intent(this, SocketService::class.java)
+                ContextCompat.startForegroundService(this, socketServiceIntent!!)
+                //for taking an object from service
+                bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
+                setOnErrorFailedExceptionHandler()
+            } else {
+                isUpdateLocationOn = false
+            }
+        }catch (e: Exception){
+            e.printStackTrace()
         }
+
     }
 
 

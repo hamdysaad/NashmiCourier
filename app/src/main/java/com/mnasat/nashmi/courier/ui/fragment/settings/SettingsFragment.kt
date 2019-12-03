@@ -203,7 +203,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
         if (isLoggedOut) {
             val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
             FCMManager.deleteFCMToken()
-            logoutFromIntercom()
+//            logoutFromIntercom()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)

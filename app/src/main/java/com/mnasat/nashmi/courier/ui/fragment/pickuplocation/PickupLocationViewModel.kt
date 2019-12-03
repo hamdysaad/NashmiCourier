@@ -20,10 +20,15 @@ import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
+import kotlinx.coroutines.withTimeout
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.lang.RuntimeException
+import java.net.ConnectException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 
 class PickupLocationViewModel(application: Application) : AndroidViewModel(application)/*,ResponseListener*/ {
 
@@ -171,16 +176,26 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
     suspend fun getAllPolygonsGeometry(): MutableLiveData<PolygonsResponse>{
         try {
-            val response = ApiManager().networkInterface.getPloygonsGeometry().await()
-            if (response.isSuccessful) {
-                polygonsResponse.postValue(response.body())
+            withTimeout(TIMEOUT) {
+                val response = ApiManager().networkInterface.getPloygonsGeometry().await()
+                if (response.isSuccessful) {
+                    polygonsResponse.postValue(response.body())
 
-            } else {
-                errorMesage.postValue(response.message())
+                } else {
+                    errorMesage.postValue(response.message())
+                }
             }
         }catch (e: RuntimeException){
             e.printStackTrace()
         }catch (e: Throwable){
+            e.printStackTrace()
+        } catch (e: SSLHandshakeException){
+            e.printStackTrace()
+        } catch(e : UnknownHostException){
+            e.printStackTrace()
+        } catch(e : SSLException){
+            e.printStackTrace()
+        } catch(e : ConnectException){
             e.printStackTrace()
         }
 

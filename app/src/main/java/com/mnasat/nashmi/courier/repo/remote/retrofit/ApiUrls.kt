@@ -9,7 +9,12 @@ object ApiUrls {
 //    const val BASE_URL = "http://192.168.43.96/"
     const val BASE_URL = "https://api.nashmi.co/"
 //    const val BASE_URL = "http://dev.nashmi.co/"
+<<<<<<< HEAD
 //    const val BASE_URL = "http://stage.nashmi.co/"
+=======
+    const val BASE_URL = "http://stage.nashmi.co/"
+    const val SUPPORT_SOCKET_URL = BASE_URL + "chat"
+>>>>>>> dev
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val FAQ = "common/api/1.0/Faq/driver/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"
@@ -41,6 +46,7 @@ object ApiUrls {
     const val GET_BANK_ACCOUNT = "payments/api/1/BankAccount/page"
 //    const val GET_BANK_ACCOUNT = "payments/api/1/BankAccount/GetByUser"
     const val GET_BANKS_LIST = "payments/api/1/Bank/All"
+    const val GET_COMPLAIN_REASONS = "complaint/api/1/ComplaintTypes/GetAllLight"
     const val UPDATE_PERSONAL_PROFILE = "identity/api/2.0/Account/driver/profile"
     const val SET_BANK_ACCOUNT_PRIMARY= "payments/api/1.0/BankAccount/setAsPrimary"
     const val DELETE_BANK_ACCOUNT= "payments/api/1.0/BankAccount"

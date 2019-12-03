@@ -12,7 +12,33 @@ import com.mnasat.nashmi.courier.R
 
 import android.view.animation.AnticipateOvershootInterpolator
 import android.transition.Explode
+import android.R.attr.translationY
 
+
+fun slideViewDownWithAlpha(view: View) {
+    view.visibility = View.VISIBLE;
+    view.alpha = 0.0f;
+
+// Start the animation
+    view.animate()
+            .translationY(0f)
+            .alpha(1.0f)
+            .setDuration(300)
+            .setListener(null)
+}
+
+fun slideViewUpWithAlpha(view: View) {
+    view.animate()
+            .translationY(-100f)
+            .alpha(0.0f)
+            .setDuration(300)
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    super.onAnimationEnd(animation)
+                    view.visibility = View.GONE
+                }
+            })
+}
 
 fun flipRootView(view: View, applicationContext: Context, duration: Long) {
     val scale = applicationContext.resources.displayMetrics.density
@@ -32,7 +58,7 @@ fun flipRootView(view: View, applicationContext: Context, duration: Long) {
 }
 
 
-fun runFadeAnimation(activity: Activity,vararg views:View) {
+fun runFadeAnimation(activity: Activity, vararg views: View) {
     val aniFade = AnimationUtils.loadAnimation(activity, R.anim.fade_in)
     for (view in views) {
         view.startAnimation(aniFade)
@@ -43,7 +69,7 @@ fun runFadeAnimation(activity: Activity,vararg views:View) {
 fun View.slideUp(duration: Int = 500/*,activity: Activity,viewHeight : Float*/) {
     visibility = View.VISIBLE
 //    val animate = TranslateAnimation(0f, 0f, viewHeight, 0f)
-    val animate = TranslateAnimation(0f, 0f, 0f, 0f-height.toFloat())
+    val animate = TranslateAnimation(0f, 0f, 0f, 0f - height.toFloat())
     animate.duration = duration.toLong()
     animate.fillAfter = false
     this.startAnimation(animate)
@@ -52,7 +78,7 @@ fun View.slideUp(duration: Int = 500/*,activity: Activity,viewHeight : Float*/) 
 
 fun View.slideDown(duration: Int = 500) {
     visibility = View.VISIBLE
-    val animate = TranslateAnimation(0f, 0f,0-height.toFloat(), 0f)
+    val animate = TranslateAnimation(0f, 0f, 0 - height.toFloat(), 0f)
 //    val animate = TranslateAnimation(0f, 0f,0-height.toFloat(), 70f)
     animate.duration = duration.toLong()
     animate.fillAfter = false
@@ -61,9 +87,7 @@ fun View.slideDown(duration: Int = 500) {
 }
 
 
-
-
- fun slideUpAnimation(view: View) {
+fun slideUpAnimation(view: View) {
     view.animate()
             .translationY(0 - view.height.toFloat())
             /*.alpha(0.0f)*/
@@ -77,7 +101,7 @@ fun View.slideDown(duration: Int = 500) {
             })
 }
 
-fun slideDownAnimation(view: View){
+fun slideDownAnimation(view: View) {
     view.visibility = View.VISIBLE
     view.animate().translationY(view.height.toFloat())
 }
@@ -95,8 +119,7 @@ fun slideUpAnimation(view: View, viewHeight: Float) {
 }
 
 
-
-fun showViewWithSlideUp(view: View?){
+fun showViewWithSlideUp(view: View?) {
     if (view != null) {
         view.visibility = View.VISIBLE
         val animate = TranslateAnimation(
@@ -110,27 +133,27 @@ fun showViewWithSlideUp(view: View?){
     }
 }
 
-fun moveViewUpVertically(view :View){
-    ObjectAnimator.ofFloat(view, "translationY", -500f).apply {
-        duration = 100
-        start()
-    }
+fun moveViewUpVertically(view: View) {
+        ObjectAnimator.ofFloat(view, "translationY", -500f).apply {
+            duration = 100
+            start()
+        }
 }
 
-fun moveViewDownVertically(view :View){
-    ObjectAnimator.ofFloat(view, "translationY", 0f).apply {
-        duration = 100
-        start()
-    }
+fun moveViewDownVertically(view: View) {
+        ObjectAnimator.ofFloat(view, "translationY", 0f).apply {
+            duration = 100
+            start()
+        }
 }
 
-fun animateOrderDetailsWithSlideUp(view: View?){
+fun animateOrderDetailsWithSlideUp(view: View?) {
     if (view != null) {
         view.visibility = View.VISIBLE
         val animate = TranslateAnimation(
                 view.height.toFloat(),
                 0f,
-                view.height.toFloat()+200,
+                view.height.toFloat() + 200,
                 0f)
         animate.duration = 500
         animate.fillAfter = false
@@ -138,7 +161,7 @@ fun animateOrderDetailsWithSlideUp(view: View?){
     }
 }
 
-fun hideViewWithSlideUp(view: View){
+fun hideViewWithSlideUp(view: View) {
     view.visibility = View.VISIBLE
     val animate = TranslateAnimation(
             0f,
@@ -159,7 +182,7 @@ fun makeExplodeTransition(): Explode {
     return explode
 }
 
-fun hideViewWithSlideDown(view: View){
+fun hideViewWithSlideDown(view: View) {
     val animate = TranslateAnimation(
             0f,
             0f,
@@ -171,7 +194,7 @@ fun hideViewWithSlideDown(view: View){
     view.visibility = View.GONE
 }
 
-fun slideViewDown(view: View){
+fun slideViewDown(view: View) {
     val animate = TranslateAnimation(
             0f,
             0f,

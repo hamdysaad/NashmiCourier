@@ -175,12 +175,17 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
 
                 val mimeType = getMimeType(activity!!.baseContext, intent)
                 if (mimeType!!.contains("image")) {
-                    bitmap = getSelectedImageFromGallery(activity!!, intent)
-                    if (bitmap != null) {
-                        base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                    try {
+                        bitmap = getSelectedImageFromGallery(activity!!, intent)
+                        if (bitmap != null) {
+                            base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                        }
+                        iv_profile_picture_personal_profile.setImageBitmap(bitmap)
+                        user.profilePicture = base64Image
+                    }catch (e: RuntimeException){
+                        Toast.makeText(activity,"Can't load image",Toast.LENGTH_SHORT).show()
                     }
-                    iv_profile_picture_personal_profile.setImageBitmap(bitmap)
-                    user.profilePicture = base64Image
+
                 }else {
                     Toast.makeText(activity!!, "Invalid format", Toast.LENGTH_SHORT).show()
                 }
@@ -234,6 +239,11 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
         //check is fullname is less than minimum
         if (rootView.et_full_name_personal_profile.text!!.trim().length < 3) {
             rootView.et_full_name_personal_profile.error = getString(R.string.enter_minimum_3_letters)
+            return false
+        }
+
+        if (rootView.et_full_name_personal_profile.text!!.trim().length > 50) {
+            rootView.et_full_name_personal_profile.error = getString(R.string.maximum_50_letter)
             return false
         }
 

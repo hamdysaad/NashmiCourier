@@ -16,6 +16,7 @@ import java.io.IOException
 import java.net.URL
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
@@ -103,8 +104,14 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
         init {
 
             when (messageType) {
-                Message.TYPE_TEXT_SENT -> mMessageView = itemView.findViewById(R.id.tv_chat_message_sent) as TextView
-                Message.TYPE_TEXT_RECEIVED -> mMessageView = itemView.findViewById(R.id.tv_chat_message_received) as TextView
+                Message.TYPE_TEXT_SENT ->{
+                    mMessageView = itemView.findViewById(R.id.tv_chat_message_sent) as TextView
+                    itemView.findViewById<ConstraintLayout>(R.id.include_message_time).visibility = View.GONE
+                }
+                Message.TYPE_TEXT_RECEIVED -> {
+                    mMessageView = itemView.findViewById(R.id.tv_chat_message_received) as TextView
+                    itemView.findViewById<ConstraintLayout>(R.id.include_message_time).visibility = View.GONE
+                }
                 Message.TYPE_IMAGE_SEND -> mImageView = itemView.findViewById(R.id.iv_chat_image_sent) as RoundedImageView
                 Message.TYPE_IMAGE_RECEIVED -> mImageView = itemView.findViewById(R.id.iv_chat_image_received) as RoundedImageView
                 Message.TYPE_LOCATION_SEND -> mLocationView = itemView.findViewById(R.id.iv_chat_location_sent) as ImageView
