@@ -9,14 +9,15 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.RECEIVER_CONST
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.Parser
-import com.mnasat.nashmi.courier.utilis.SUCCESS
-import com.mnasat.nashmi.courier.utilis.SoundUtils
+import com.mnasat.nashmi.courier.utilis.*
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.*
+import java.lang.RuntimeException
+import java.net.ConnectException
 import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 
 private var myJob: Job? = null
 
@@ -48,51 +49,67 @@ class ChatViewModel : ViewModel() {
 
 
     fun getChat() {
-        orderId = FastSave.getInstance().getString(ORDER_ID,"")
-        try {
-            myJob = CoroutineScope(Dispatchers.IO).launch {
+        orderId = FastSave.getInstance().getString(ORDER_ID, "")
+
+
+        myJob = CoroutineScope(Dispatchers.IO).launch {
+            try {
                 val orderId = orderId
-                val response = ApiManager().networkInterface.getChats(orderId).await()
-                if (response.code() != SUCCESS) {
-                    getChatErrorMessage.postValue(response.message().plus(response.code()))
-                    return@launch
-                }
+                withTimeout(TIMEOUT) {
+                    val response = ApiManager().networkInterface.getChats(orderId).await()
 
-                val messageItems = response.body()!!.response
-                val messages = mutableListOf<Message>()
-                for (item in messageItems) {
-                    try {
-                        var messageType = item.type
-                        var messageBody: Any? = null
-
-                        if (!item.isDriver)
-                            messageType = item.type * RECEIVER_CONST
-
-                        when (item.type) {
-                            Message.TYPE_TEXT_SENT -> {
-                                messageBody = item.message
-                            }
-                            Message.TYPE_IMAGE_SEND -> {
-                                messageBody = item.imageUrl
-                            }
-                            Message.TYPE_LOCATION_SEND -> {
-                                messageBody = item.location
-                            }
-                        }
-
-                        val message = Message.Builder(messageType).message(messageBody!!).build()
-                        messages.add(message)
-                    } catch (e: Exception) {
+                    if (response.code() != SUCCESS) {
+                        getChatErrorMessage.postValue(response.message().plus(response.code()))
+                        return@withTimeout
                     }
 
+                    val messageItems = response.body()!!.response
+                    val messages = mutableListOf<Message>()
+                    for (item in messageItems) {
+                        try {
+                            var messageType = item.type
+                            var messageBody: Any? = null
+
+                            if (!item.isDriver)
+                                messageType = item.type * RECEIVER_CONST
+
+                            when (item.type) {
+                                Message.TYPE_TEXT_SENT -> {
+                                    messageBody = item.message
+                                }
+                                Message.TYPE_IMAGE_SEND -> {
+                                    messageBody = item.imageUrl
+                                }
+                                Message.TYPE_LOCATION_SEND -> {
+                                    messageBody = item.location
+                                }
+                            }
+
+                            val message = Message.Builder(messageType).message(messageBody!!).build()
+                            messages.add(message)
+                        } catch (e: Exception) {
+                        }
+
+                    }
+                    getAllMesseges.postValue(messages)
                 }
-                getAllMesseges.postValue(messages)
+            } catch (e: UnknownHostException) {
 
-
+            } catch (e: RuntimeException) {
+                e.printStackTrace()
+            } catch (e: Throwable) {
+                e.printStackTrace()
+            } catch (e: TimeoutCancellationException) {
+                e.printStackTrace()
+            } catch (e: SSLHandshakeException) {
+                e.printStackTrace()
+            } catch (e: UnknownHostException) {
+                e.printStackTrace()
+            } catch (e: SSLException) {
+                e.printStackTrace()
+            } catch (e: ConnectException) {
+                e.printStackTrace()
             }
-
-        }catch (e : UnknownHostException){
-
         }
     }
 
@@ -120,9 +137,6 @@ class ChatViewModel : ViewModel() {
         }
 
     }
-
-
-
 
 
     fun sendCancelReason(request: CancelOrderModel) {

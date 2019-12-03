@@ -893,6 +893,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (response.order.id == FastSave.getInstance().getString(REMOVED_ORDER_ID_FROM_LIST_QUEUE, "")) {
                     Log.d(TAG, "Order removed")
                     dismissView()
+                    FastSave.getInstance().deleteValue(REMOVED_ORDER_ID_FROM_LIST_QUEUE)
                 }
             }
         })
