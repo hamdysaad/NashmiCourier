@@ -65,7 +65,7 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
     private fun listenReceivedMessage() {
         try {
             socketViewModel.listenReceiveMessage()
-        }catch (e: KotlinNullPointerException){
+        } catch (e: KotlinNullPointerException) {
 
         }
         socketViewModel.receivedMessage.observe(this, androidx.lifecycle.Observer { responseObject ->
@@ -98,7 +98,7 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
                     }
                 }
             })
-        }catch (e:KotlinNullPointerException){
+        } catch (e: KotlinNullPointerException) {
 
         }
 
@@ -168,9 +168,14 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         if (!NetworkingUtils.isNetworkConnected)
             return
 
-        val args = Bundle()
-        args.putSerializable(CHAT_SESSION_DATA, chatSessionList[position])
-        Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment, args)
+        try {
+            val args = Bundle()
+            args.putSerializable(CHAT_SESSION_DATA, chatSessionList[position])
+            Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment, args)
+        } catch (e: IllegalArgumentException) {
+            e.printStackTrace()
+        }
+
     }
 
 

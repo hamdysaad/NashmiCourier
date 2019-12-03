@@ -331,15 +331,17 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
     private fun extraStoreVisibility() {
-        when {
-            response.order.extraStoreFee.toString() != IS_EXTRA -> {
-                extraStoreContainer.visibility = View.VISIBLE
-                rvExtraStoreItems.visibility = View.VISIBLE
+        if (response.order != null) {
+            when {
+                response.order.extraStoreFee.toString() != IS_EXTRA -> {
+                    extraStoreContainer.visibility = View.VISIBLE
+                    rvExtraStoreItems.visibility = View.VISIBLE
 
-            }
-            else -> {
-                extraStoreContainer.visibility = View.GONE
-                rvExtraStoreItems.visibility = View.GONE
+                }
+                else -> {
+                    extraStoreContainer.visibility = View.GONE
+                    rvExtraStoreItems.visibility = View.GONE
+                }
             }
         }
     }
