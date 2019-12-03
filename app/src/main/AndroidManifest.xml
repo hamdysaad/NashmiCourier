@@ -90,16 +90,24 @@
             android:name=".ui.activity.login.LoginActivity"
             android:label="Login"
             android:screenOrientation="portrait" />
+
+
         <activity
             android:name=".utilis.WebViewActivity"
             android:label="WebView"
+            android:exported="false"
             android:screenOrientation="portrait">
+
+            <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing"
+                android:value="true" />
             <intent-filter>
                 <action android:name="android.intent.action.webviewactivity" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+
         <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" />
         <activity
             android:name=".ui.activity.main.MainActivity"

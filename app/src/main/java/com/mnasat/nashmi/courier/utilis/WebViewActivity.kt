@@ -43,6 +43,8 @@ class WebViewActivity : AppCompatActivity(),View.OnClickListener {
         ib_menu_main_fragment.setOnClickListener(this)
 
         wv_policy.settings.javaScriptEnabled = true
+        wv_policy.settings.allowFileAccess = false
+        wv_policy.settings.setAppCacheEnabled(false)
         //load url
         wv_policy!!.loadUrl(url)
     }
