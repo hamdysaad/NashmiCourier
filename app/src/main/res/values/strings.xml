@@ -347,6 +347,8 @@
     <string name="user_id">User number</string>
     <string name="password">Password</string>
     <string name="forget_password">Forget password?</string>
+    <string name="create_your_password">Create your password</string>
+    <string name="confirm_password">Confirm password</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

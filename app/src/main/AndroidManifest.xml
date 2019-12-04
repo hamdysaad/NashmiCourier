@@ -31,7 +31,8 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity android:name=".ui.activity.SetPasswordActivity"></activity>
+        <activity android:name=".ui.activity.CreatePasswordActivity"></activity>
+        <activity android:name=".ui.activity.SetPasswordActivity" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"

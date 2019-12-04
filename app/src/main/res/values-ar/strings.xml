@@ -358,6 +358,8 @@
     <string name="user_id">رقم المستخدم</string>
     <string name="password">الرقم السرى</string>
     <string name="forget_password">نسيت كلمة المرور؟</string>
+    <string name="create_your_password">إنشاء كلمة المرور</string>
+    <string name="confirm_password">تأكيد الرقم السرى</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
