@@ -301,6 +301,7 @@
     <string name="account_no">رقم الحساب</string>
     <string name="iban">اى بان</string>
     <string name="min">يجب أن يكون الحد الأدنى لعدد الأحرف هو 15</string>
+    <string name="min_8">يجب أن يكون الحد الأدنى لعدد الأحرف هو 8</string>
     <string name="max">الحد الأقصى لعدد الأحرف هو 100</string>
     <string name="max_30">الحد الأقصى لعدد الأحرف هو 30</string>
     <string name="max_60">الحد الأقصى لعدد الأحرف هو 60</string>
@@ -344,6 +345,13 @@
     <string name="max_full_name_letters">Maximum 50 letters</string>
     <string name="if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers_if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers">اذا لم تصلك رسالة كود التفعيل قم بالغاء خاصية حظر الرسائل عن طريق ارسال الارقام التالية</string>
     <string name="etisalat_send_3322_to_900_mobily_send_continuation_to_604445">الاتصالات السعودية ارسل : 3322 الي 900 ، موبايلي ارسل : استمرار الي 60445</string>
+    <string name="change_password">تغيير كلمة السر</string>
+    <string name="enter_the_password_for_your_account">ادخل كلمة المرور الخاصة بحسابك</string>
+    <string name="enter_your_current_password">ادخل كلمة المرور الحالية</string>
+    <string name="enter_your_new_password">ادخل كلمة المرور الجديدة</string>
+    <string name="confirm_new_password">تاكيد كلمة المرور الجديدة</string>
+    <string name="confirm">تاكيد</string>
+    <string name="cancel">الغاء</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

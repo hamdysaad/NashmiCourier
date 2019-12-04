@@ -290,6 +290,7 @@
     <string name="account_no">Account No.</string>
     <string name="iban">IBAN</string>
     <string name="min">Minimum characters must be 15</string>
+    <string name="min_8">Minimum characters must be 8</string>
     <string name="bank_name_not_empty">Please select bank name</string>
     <string name="max">Maximum characters are 100</string>
     <string name="max_30">Maximum characters are 30</string>
@@ -333,6 +334,13 @@
     <string name="max_full_name_letters">Maximum 50 letters</string>
     <string name="if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers_if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers">If you do not receive an activation message, disable the message blocking feature by sending the following numbers</string>
     <string name="etisalat_send_3322_to_900_mobily_send_continuation_to_604445">Etisalat send 3322 to 900 Mobily send continuation to 604445</string>
+    <string name="change_password">Change password</string>
+    <string name="enter_the_password_for_your_account">Enter the password for your account</string>
+    <string name="enter_your_current_password">Enter your current password</string>
+    <string name="enter_your_new_password">Enter your new password</string>
+    <string name="confirm_new_password">Confirm new password</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
