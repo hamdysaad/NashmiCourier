@@ -353,6 +353,11 @@
     <string name="confirm">تاكيد</string>
     <string name="cancel">الغاء</string>
     <string name="password_changed_successfully">تم تغير الرقم السري بنجاح</string>
+    <string name="enter_the_password">ادخل كلمة المرور</string>
+    <string name="enter_your_account_password">ادخل كلمة المرور الخاصة بحسابك</string>
+    <string name="user_id">رقم المستخدم</string>
+    <string name="password">الرقم السرى</string>
+    <string name="forget_password">نسيت كلمة المرور؟</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

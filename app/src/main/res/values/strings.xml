@@ -342,6 +342,11 @@
     <string name="confirm">Confirm</string>
     <string name="cancel">Cancel</string>
     <string name="password_changed_successfully">Password changed successfully</string>
+    <string name="enter_the_password">Enter the password</string>
+    <string name="enter_your_account_password">Enter the password for your account</string>
+    <string name="user_id">User number</string>
+    <string name="password">Password</string>
+    <string name="forget_password">Forget password?</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
