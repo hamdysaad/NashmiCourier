@@ -341,6 +341,7 @@
     <string name="confirm_new_password">Confirm new password</string>
     <string name="confirm">Confirm</string>
     <string name="cancel">Cancel</string>
+    <string name="password_changed_successfully">Password changed successfully</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

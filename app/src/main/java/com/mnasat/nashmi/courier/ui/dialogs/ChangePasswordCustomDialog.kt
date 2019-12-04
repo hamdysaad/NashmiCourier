@@ -12,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.*
+import androidx.constraintlayout.widget.Group
 import com.jakewharton.rxbinding.widget.RxTextView
 
 import com.mnasat.nashmi.courier.R
@@ -38,6 +39,7 @@ class ChangePasswordCustomDialog : View.OnClickListener {
     private var btnConfirm: Button? = null
     private var ivCurrentPasswordVisibility: ImageView? = null
     private var ivNewPasswordVisibility: ImageView? = null
+    private var group: Group? = null
     private var isClicked = false
     var mListener: ChangePasswordListener? = null
     var context: Context? = null
@@ -58,6 +60,7 @@ class ChangePasswordCustomDialog : View.OnClickListener {
         ivCurrentPasswordVisibility = dialog?.findViewById(R.id.ivCurrentPasswordVisibility)
         ivNewPasswordVisibility = dialog?.findViewById(R.id.ivNewPasswordVisibility)
         btnConfirm = dialog?.findViewById(R.id.btnConfirm)
+        group = dialog?.findViewById(R.id.group)
 
 
         checkTextValidity(etCurrentPassword!!,etNewPassword!!,etConfirmPassword!!)
