@@ -1,0 +1,159 @@
+package com.mnasat.nashmi.courier.ui.activity.auth
+
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
+import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
+import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
+import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
+import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
+import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import io.reactivex.Observer
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import retrofit2.Response
+
+
+class AuthRepository {
+
+    private val disposables = CompositeDisposable()
+
+
+    var _userPasswordResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()
+    var userPasswordResponseLiveData: LiveData<SetUserPasswordResponse> = _userPasswordResponseLiveData
+
+    fun setUserPassword(request: SetUserPasswordModel) {
+        ApiManager().networkInterface.setUserPassword(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<SetUserPasswordResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<SetUserPasswordResponse>) {
+                        val userPasswordResponse = response.body()
+                        _userPasswordResponseLiveData.postValue(userPasswordResponse)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+
+                    }
+
+                })
+
+    }
+
+
+
+
+    var _validatePhoneNumberResponseLiveData: MutableLiveData<ValidatePhoneNumberResponse> = MutableLiveData()
+    var validatePhoneNumberLiveData: LiveData<ValidatePhoneNumberResponse> = _validatePhoneNumberResponseLiveData
+
+    fun validatePhoneNumber(request: ValidatePhoneNumberModel) {
+        ApiManager().networkInterface.validatePhoneNumber(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<ValidatePhoneNumberResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<ValidatePhoneNumberResponse>) {
+                        val validatePhoneNumberResponse = response.body()
+                        _validatePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+
+                    }
+
+                })
+
+    }
+
+
+
+
+    var _changePasswordResponseLiveData: MutableLiveData<ChangePasswordResponse> = MutableLiveData()
+    var changePasswordLiveData: LiveData<ChangePasswordResponse> = _changePasswordResponseLiveData
+
+    fun changePassword(request: ChangeUserPasswordModel) {
+        ApiManager().networkInterface.changePassword(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<ChangePasswordResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<ChangePasswordResponse>) {
+                        val changePasswordResponse = response.body()
+                        _changePasswordResponseLiveData.postValue(changePasswordResponse)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+
+                    }
+
+                })
+
+    }
+
+
+
+
+    var _loginWithPasswordResponseLiveData: MutableLiveData<ChangePasswordResponse> = MutableLiveData()
+    var loginWithPasswordResponseLiveData: LiveData<ChangePasswordResponse> = _loginWithPasswordResponseLiveData
+
+    fun loginWithPassword(request: LoginWithPasswordModel) {
+        ApiManager().networkInterface.loginWithPassword(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<ChangePasswordResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<ChangePasswordResponse>) {
+                        val changePasswordResponse = response.body()
+                        _loginWithPasswordResponseLiveData.postValue(changePasswordResponse)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+
+                    }
+
+                })
+
+    }
+
+}

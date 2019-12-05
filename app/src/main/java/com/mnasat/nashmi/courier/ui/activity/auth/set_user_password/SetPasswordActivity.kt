@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.activity
+package com.mnasat.nashmi.courier.ui.activity.auth.set_user_password
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -7,23 +7,22 @@ import android.view.View
 import android.widget.EditText
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
-import kotlinx.android.synthetic.main.activity_create_password.*
+import kotlinx.android.synthetic.main.activity_set_password.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 
-class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
+class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
+
 
     private var isClicked = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_create_password)
+        setContentView(R.layout.activity_set_password)
 
-
-        ivPasswordVisibility.setOnClickListener(this)
+        tvForgetPassword.setOnClickListener(this)
         btnConfirm.setOnClickListener(this)
     }
-
 
 
     private fun checkTextValidity(editTextChanges: EditText, editText1: EditText){
@@ -58,6 +57,9 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
 
     override fun onClick(v: View?) {
         when(v){
+            tvForgetPassword ->{
+
+            }
             btnConfirm ->{
 
             }

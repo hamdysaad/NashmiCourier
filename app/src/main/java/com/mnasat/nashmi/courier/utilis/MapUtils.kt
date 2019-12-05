@@ -231,24 +231,12 @@ fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double?, pickupLocationLn
 
 fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
                     dropoffLocationLat: Double?, dropoffLocationLng: Double?): Boolean {
-    /*val firstLocation = Location("")
-    if (pickupLocationLat != null && pickupLocationLng != null && dropoffLocationLat != null && dropoffLocationLng != null) {
-        firstLocation.latitude = pickupLocationLat
-        firstLocation.longitude = pickupLocationLng
-
-        val secondLocation = Location("")
-        secondLocation.latitude = dropoffLocationLat
-        secondLocation.longitude = dropoffLocationLng
-
-        return firstLocation.distanceTo(secondLocation) <= 500
-    } else
-        return false*/
 
     val distance = FloatArray(2)
     Location.distanceBetween(pickupLocationLat!!, pickupLocationLng!!,
             dropoffLocationLat!!, dropoffLocationLng!!, distance)
 
-    return distance[0] <= 500
+    return distance[0] <= 1200
 }
 
 

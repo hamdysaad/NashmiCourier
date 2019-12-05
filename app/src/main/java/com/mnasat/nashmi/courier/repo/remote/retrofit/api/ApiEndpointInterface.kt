@@ -1,6 +1,9 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
+import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
+import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
@@ -36,6 +39,10 @@ import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
+import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
+import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
+import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
+import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
@@ -213,4 +220,19 @@ interface ApiEndpointInterface {
 
     @POST("/complaint/api/1/ChatSupport/markasreaded")
     fun markAsReadAsync(@Body request: MarkAsReadRequest): Deferred<Response<MarkAsReadResponse>>
+
+
+    @POST(ApiUrls.SET_USER_PASSWORD)
+    fun setUserPassword(@Body request: SetUserPasswordModel): Observable<Response<SetUserPasswordResponse>>
+
+
+    @POST(ApiUrls.VALIDATE_PHONE_NUMBER)
+    fun validatePhoneNumber(@Body request: ValidatePhoneNumberModel): Observable<Response<ValidatePhoneNumberResponse>>
+
+
+    @POST(ApiUrls.CHANGE_PASSWORD)
+    fun changePassword(@Body request: ChangeUserPasswordModel): Observable<Response<ChangePasswordResponse>>
+
+    @POST(ApiUrls.LOGIN_WITH_PASSWORD)
+    fun loginWithPassword(@Body request: LoginWithPasswordModel): Observable<Response<ChangePasswordResponse>>
 }
