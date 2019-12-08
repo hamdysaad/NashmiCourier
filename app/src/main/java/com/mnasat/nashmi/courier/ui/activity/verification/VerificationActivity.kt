@@ -121,7 +121,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         model!!.isFCMTokenSent.observe(this, Observer<Boolean> {
             isFCMTokenSent = it
-
         })
 
 
@@ -146,7 +145,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
     private fun setUserPhoneNumber(){
         when {
-//                phoneNumber!!.length > 10 && phoneNumber!!.startsWith("0") ->
             phoneNumber!!.length > 9 && phoneNumber!!.startsWith("0") ->
                 user.phoneNumber ="+"+ countryCode + "" + phoneNumber!!.substring(1)
 
@@ -218,7 +216,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 e.printStackTrace()
                 if (e is FirebaseAuthInvalidCredentialsException) {
                     e.printStackTrace()
-//                    Toast.makeText(this@VerificationActivity, "Invalid request", Toast.LENGTH_LONG).show()
 
                     Toast.makeText(this@VerificationActivity,""
                             + e.errorCode+": "

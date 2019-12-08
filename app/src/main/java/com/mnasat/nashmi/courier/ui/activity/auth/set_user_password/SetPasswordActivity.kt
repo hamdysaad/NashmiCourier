@@ -1,12 +1,22 @@
 package com.mnasat.nashmi.courier.ui.activity.auth.set_user_password
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.widget.EditText
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextIsEmpty
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextLength
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
 import kotlinx.android.synthetic.main.activity_set_password.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
@@ -15,10 +25,15 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
 
 
     private var isClicked = false
+    private lateinit var viewModel: AuthViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_set_password)
+
+        viewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
+
+        observeLoginWithPasswordResponse()
 
         tvForgetPassword.setOnClickListener(this)
         btnConfirm.setOnClickListener(this)
@@ -31,10 +46,10 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
                 .subscribe {
                     when {
                         editTextChanges.text.toString().isNotEmpty() && editText1.text.toString().isNotEmpty() -> {
-
+                            btnConfirm.setBackgroundResource(R.drawable.active_btn_rounded_bg)
                         }
                         else -> {
-
+                            btnConfirm.setBackgroundResource(R.drawable.btn_confirm_inactive_bg)
                         }
                     }
                 }
@@ -61,7 +76,13 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
 
             }
             btnConfirm ->{
-
+                if (checkValidation()) {
+                    LoginWithPasswordModel().apply {
+                        password = etPassword.text.toString().trim()
+                        fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
+                        viewModel.loginWithPassword(this)
+                    }
+                }
             }
 
             ivPasswordVisibility ->{
@@ -69,4 +90,41 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
             }
         }
     }
+
+    private fun observeLoginWithPasswordResponse(){
+        viewModel.loginWithPasswordResponseLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
+
+            startActivity(Intent(this, MainActivity::class.java))
+        })
+    }
+
+
+    private fun checkValidation(): Boolean {
+        val userNameText = etUserNumber.text.toString().trim()
+        val password = etPassword.text.toString().trim()
+
+        when {
+            checkInputTextIsEmpty(userNameText) -> {
+                etUserNumber.error = getString(R.string.create_password_username_validation)
+                return false
+            }
+            checkInputTextIsEmpty(password) -> {
+                etPassword.error = getString(R.string.create_password_password_validation)
+                return false
+            }
+        }
+
+        when {
+            checkInputTextLength(password) -> {
+                etPassword.error = getString(R.string.minimum_length_should_be_6)
+                return false
+            }
+
+        }
+
+
+        return true
+    }
+
 }

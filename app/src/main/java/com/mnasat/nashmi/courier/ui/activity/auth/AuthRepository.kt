@@ -4,6 +4,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
@@ -76,6 +78,39 @@ class AuthRepository {
                     override fun onNext(response: Response<ValidatePhoneNumberResponse>) {
                         val validatePhoneNumberResponse = response.body()
                         _validatePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+
+                    }
+
+                })
+
+    }
+
+
+
+    var _checkPhoneWithPasswordResponseLiveData: MutableLiveData<CheckPhoneNumberWithPasswordResponse> = MutableLiveData()
+    var checkPhoneNumberLiveData: LiveData<CheckPhoneNumberWithPasswordResponse> = _checkPhoneWithPasswordResponseLiveData
+
+    fun checkPhoneNumberWithPassword(request: CheckPhoneNumberWithPasswordModel) {
+        ApiManager().networkInterface.checkPhoneNumberWithPassword(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<CheckPhoneNumberWithPasswordResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<CheckPhoneNumberWithPasswordResponse>) {
+                        val validatePhoneNumberResponse = response.body()
+                        _checkPhoneWithPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
 
                     }
 

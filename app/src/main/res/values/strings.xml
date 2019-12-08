@@ -349,6 +349,11 @@
     <string name="forget_password">Forget password?</string>
     <string name="create_your_password">Create your password</string>
     <string name="confirm_password">Confirm password</string>
+    <string name="create_password_username_validation">Username shouldn\'t be empty</string>
+    <string name="create_password_password_validation">Password shouldn\'t be empty</string>
+    <string name="create_password_confirm_password_validation">Confirm password shouldn\'t be empty</string>
+    <string name="minimum_length_should_be_6">Minimum length should be 6</string>
+    <string name="confirm_password_incorrect">Confirm password is incorrect</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

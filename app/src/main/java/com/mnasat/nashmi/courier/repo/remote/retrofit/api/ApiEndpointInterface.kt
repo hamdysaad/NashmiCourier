@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
@@ -235,4 +237,10 @@ interface ApiEndpointInterface {
 
     @POST(ApiUrls.LOGIN_WITH_PASSWORD)
     fun loginWithPassword(@Body request: LoginWithPasswordModel): Observable<Response<ChangePasswordResponse>>
+
+    @POST(ApiUrls.CHECK_PHONE_NUMBER_WITH_PASSWORD)
+    fun checkPhoneNumberWithPassword(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
+
+
+
 }

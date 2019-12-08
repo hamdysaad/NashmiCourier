@@ -22,6 +22,12 @@ class LoginWithPasswordModel : Serializable {
     @Expose
     var fcmToken: String? = null
 
+    init {
+        userType = "Driver"
+        deviceType = "Android"
+        fcmToken = ""
+    }
+
     companion object {
         private const val serialVersionUID = -6797684237720750212L
     }
