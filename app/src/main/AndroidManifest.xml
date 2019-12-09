@@ -31,8 +31,9 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity android:name="com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity"></activity>
-        <activity android:name="com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity" />
+        <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity"></activity>
+        <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
+        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"

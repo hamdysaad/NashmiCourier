@@ -52,6 +52,7 @@ object ApiUrls {
     const val HAS_PASSWORD= "identity/api/2.0/Account/profile/HasPassword"
     const val CHANGE_PASSWORD= "identity/api/2.0/Account/profile/ChangeUserPassword"
     const val LOGIN_WITH_PASSWORD= "identity/api/2.0/Account/LoginWithPassword"
+    const val CHANGE_PHONE_NUMBER= "identity/api/2.0/Account/profile/phoneNumber"
 
 
 }

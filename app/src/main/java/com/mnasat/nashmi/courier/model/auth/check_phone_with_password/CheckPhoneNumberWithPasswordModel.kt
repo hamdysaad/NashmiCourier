@@ -13,6 +13,10 @@ class CheckPhoneNumberWithPasswordModel : Serializable {
     @Expose
     var userType: String? = null
 
+    @SerializedName("fcmToken")
+    @Expose
+    var fcmToken: String? = null
+
     companion object {
         private const val serialVersionUID = -7496162937367799832L
     }
