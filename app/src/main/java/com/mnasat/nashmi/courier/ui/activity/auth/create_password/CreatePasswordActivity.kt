@@ -13,9 +13,14 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
+import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 import kotlinx.android.synthetic.main.activity_create_password.*
 import rx.android.schedulers.AndroidSchedulers
@@ -25,12 +30,15 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
 
     private var isClicked = false
     private lateinit var viewModel: AuthViewModel
+    private lateinit var mainActivityViewModel: MainActivityViewModel
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_password)
 
         viewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
 
         checkTextValidity(etUserNumber, etPassword, etConfirmPassword)
@@ -50,7 +58,7 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
                 if (checkValidation()) {
                     SetUserPasswordModel().apply {
                         password = etPassword.text.toString().trim()
-                        fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
+                        fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                         viewModel.setUserPassword(this)
                     }
                 }
@@ -61,7 +69,6 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
             }
         }
     }
-
 
 
     private fun checkTextValidity(editTextChanges: EditText, editText1: EditText, editText2: EditText) {
@@ -105,26 +112,26 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
         val confirmPassword = etConfirmPassword.text.toString().trim()
 
         when {
-            checkInputTextIsEmpty(userNameText) -> {
+            !checkInputTextIsEmpty(userNameText) -> {
                 etUserNumber.error = getString(R.string.create_password_username_validation)
                 return false
             }
-            checkInputTextIsEmpty(password) -> {
+            !checkInputTextIsEmpty(password) -> {
                 etPassword.error = getString(R.string.create_password_password_validation)
                 return false
             }
-            checkInputTextIsEmpty(confirmPassword) -> {
+            !checkInputTextIsEmpty(confirmPassword) -> {
                 etConfirmPassword.error = getString(R.string.create_password_confirm_password_validation)
                 return false
             }
         }
 
         when {
-            checkInputTextLength(password) -> {
+            !checkInputTextLength(password) -> {
                 etPassword.error = getString(R.string.minimum_length_should_be_6)
                 return false
             }
-            checkInputTextLength(confirmPassword) -> {
+            !checkInputTextLength(confirmPassword) -> {
                 etConfirmPassword.error = getString(R.string.minimum_length_should_be_6)
                 return false
             }
@@ -139,11 +146,34 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 
-    private fun observeSetUserPasswordResponse(){
+    private fun observeSetUserPasswordResponse() {
         viewModel.userPasswordLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
-            startActivity(Intent(this,MainActivity::class.java))
+            val isActivated = it.response!!.isActivated
+            val isSuspended = it.response!!.isSuspended
+            val userAccessToken = it.response!!.accessToken
+            val refreshToken = it.response!!.refreshToken
+
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
+
+            if (userAccessToken!!.isNotEmpty()) {
+                when {
+                    isActivated!! && !isSuspended!! -> {
+                        val intent = Intent(this, MainActivity::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                    }
+                    isSuspended!! || !isActivated -> {
+                        startActivity(Intent(this, PendingActivity::class.java))
+                        this.finish()
+                    }
+                }
+            } else {
+                startActivity(Intent(this, SplashActivity::class.java))
+                finish()
+            }
 
         })
     }

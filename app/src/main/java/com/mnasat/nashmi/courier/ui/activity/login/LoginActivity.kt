@@ -20,8 +20,11 @@ import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
@@ -54,6 +57,7 @@ class LoginActivity : BaseActivity() {
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var driverTerms: String? = null
     private var driverPrivacy: String? = null
+    private lateinit var authViewModel: AuthViewModel
 
 
     @SuppressLint("LogNotTimber")
@@ -63,6 +67,10 @@ class LoginActivity : BaseActivity() {
         remoteConfig = initFireBaseRemoteConfig()
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
         //init ViewModel
+
+        authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
+
+
         btn_langauge.setOnClickListener {
             changeLanguage()
         }
@@ -144,8 +152,12 @@ class LoginActivity : BaseActivity() {
                         }
                     }
 
-                    //send verification code
-                    loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+                    // Hereeeeeeeeeeeeeeee
+                    checkPhoneNumberWithPassword()
+                    observeCheckPhoneNumberLivedata()
+
+                   /* //send verification code
+                    loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)*/
 
                 } else {
                     Toast.makeText(this@LoginActivity, getString(R.string.incorrect_phone_number), Toast.LENGTH_SHORT).show()
@@ -158,6 +170,38 @@ class LoginActivity : BaseActivity() {
         parseRemoteConfigStaticUrls()
         //set policy and terms text
         customTextView(tv_terms_policy, this, remoteConfig, driverTerms!!, driverPrivacy!!)
+    }
+
+
+    private fun checkPhoneNumberWithPassword(){
+        CheckPhoneNumberWithPasswordModel().apply {
+            phoneNumber = "+"+ countryCode + "" + this@LoginActivity.phoneNumber
+            userType = USER_TYPE
+            authViewModel.checkPhoneNumberWithPassword(this)
+        }
+
+    }
+
+    private fun observeCheckPhoneNumberLivedata(){
+        authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
+
+            dialog?.dismiss()
+            if (!it.response!!.exists!!){
+                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+                return@Observer
+            }
+
+            if (!it.response!!.hasPassword!!){
+                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+                return@Observer
+            }
+
+            if (it.response!!.hasPassword!!){
+                startActivity(Intent(this@LoginActivity,SetPasswordActivity::class.java)
+                        .putExtra(COUNTRY_CODE,"+"+ countryCode))
+            }
+        })
     }
 
     private fun changeLanguage() {

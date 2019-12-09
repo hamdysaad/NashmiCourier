@@ -12,11 +12,16 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextIsEmpty
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextLength
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.utilis.COUNTRY_CODE
 import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
+import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import kotlinx.android.synthetic.main.activity_set_password.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
@@ -26,6 +31,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
 
     private var isClicked = false
     private lateinit var viewModel: AuthViewModel
+    private var countryCode: String? = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,10 +39,17 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
 
         viewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
+        val intent = intent
+        countryCode = intent.getStringExtra(COUNTRY_CODE)
+
         observeLoginWithPasswordResponse()
+
+        checkTextValidity(etUserNumber,etPassword)
+        checkTextValidity(etPassword,etUserNumber)
 
         tvForgetPassword.setOnClickListener(this)
         btnConfirm.setOnClickListener(this)
+        ivPasswordVisibility.setOnClickListener(this)
     }
 
 
@@ -78,6 +91,12 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
             btnConfirm ->{
                 if (checkValidation()) {
                     LoginWithPasswordModel().apply {
+                        phoneNumber = when {
+                            etUserNumber.text.toString().trim().length > 9 && etUserNumber.text.toString().trim().startsWith("0") ->
+                                 countryCode + "" + etUserNumber.text.toString().trim().substring(1)
+
+                            else -> countryCode + "" + etUserNumber.text.toString().trim()
+                        }
                         password = etPassword.text.toString().trim()
                         fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
                         viewModel.loginWithPassword(this)
@@ -95,7 +114,30 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
         viewModel.loginWithPasswordResponseLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
-            startActivity(Intent(this, MainActivity::class.java))
+            val isActivated = it.response!!.isActivated
+            val isSuspended = it.response!!.isSuspended
+            val userAccessToken = it.response!!.accessToken
+            val refreshToken = it.response!!.refreshToken
+
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
+
+            if (userAccessToken!!.isNotEmpty()) {
+                when {
+                    isActivated!! && !isSuspended!! -> {
+                        val intent = Intent(this, MainActivity::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                    }
+                    isSuspended!! || !isActivated -> {
+                        startActivity(Intent(this, PendingActivity::class.java))
+                        this.finish()
+                    }
+                }
+            } else {
+                startActivity(Intent(this, SplashActivity::class.java))
+                finish()
+            }
         })
     }
 
@@ -105,24 +147,23 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
         val password = etPassword.text.toString().trim()
 
         when {
-            checkInputTextIsEmpty(userNameText) -> {
+            !checkInputTextIsEmpty(userNameText) -> {
                 etUserNumber.error = getString(R.string.create_password_username_validation)
                 return false
             }
-            checkInputTextIsEmpty(password) -> {
+            !checkInputTextIsEmpty(password) -> {
                 etPassword.error = getString(R.string.create_password_password_validation)
                 return false
             }
         }
 
         when {
-            checkInputTextLength(password) -> {
+            !checkInputTextLength(password) -> {
                 etPassword.error = getString(R.string.minimum_length_should_be_6)
                 return false
             }
 
         }
-
 
         return true
     }

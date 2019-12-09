@@ -242,5 +242,7 @@ interface ApiEndpointInterface {
     fun checkPhoneNumberWithPassword(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
 
 
+    @GET(ApiUrls.HAS_PASSWORD)
+    fun checkHasPassword(): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
 
 }

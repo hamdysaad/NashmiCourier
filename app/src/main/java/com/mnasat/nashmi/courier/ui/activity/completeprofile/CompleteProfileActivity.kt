@@ -22,6 +22,8 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.model.regions.City
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
@@ -68,6 +70,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     var citiesList: List<RegionResponse>? = null
     lateinit var mainActivityViewModel: MainActivityViewModel
     private lateinit var viewModel: SplashActivityViewModel
+    private lateinit var authViewModel: AuthViewModel
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,6 +80,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         val model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
+        authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
+
 
         askForWriteToExternalStoragePermission(this)
 
@@ -98,11 +104,17 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         model.state.observe(this, Observer<String> {
             if (it == STATUS_SUCCESS) {
                 if (NetworkingUtils.isNetworkConnected){
-                    mainActivityViewModel.getUser()
+//                    mainActivityViewModel.getUser()
+                    authViewModel.checkHasPassword()
                 }
                 isSuccess = true
                 Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
-                observeDriverActivationStatus()
+
+
+
+                //Hereeeeeeeeeee
+                observeDriverHasPassword()
+//                observeDriverActivationStatus()
             }
         })
 
@@ -149,6 +161,20 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         }
     }
 
+
+    private fun observeDriverHasPassword(){
+        authViewModel.checkHasPasswordLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
+
+            if (it.response!!.hasPassword!!){
+                mainActivityViewModel.getUser()
+                observeDriverActivationStatus()
+            }else{
+                startActivity(Intent(this,CreatePasswordActivity::class.java))
+            }
+
+        })
+    }
 
     private fun observeDriverActivationStatus() {
         viewModel.getDriverActivationState().observe(this, Observer { driverStatusResponse ->

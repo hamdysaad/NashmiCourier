@@ -4,6 +4,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
@@ -38,4 +40,16 @@ class AuthViewModel() : ViewModel() {
         authRepository.loginWithPassword(request)
     }
 
+
+
+    var checkPhoneNumberLiveData : LiveData<CheckPhoneNumberWithPasswordResponse> = authRepository.checkPhoneNumberLiveData
+    fun checkPhoneNumberWithPassword(request: CheckPhoneNumberWithPasswordModel){
+        authRepository.checkPhoneNumberWithPassword(request)
+    }
+
+
+    var checkHasPasswordLiveData : LiveData<CheckPhoneNumberWithPasswordResponse> = authRepository.checkHasPasswordLiveData
+    fun checkHasPassword(){
+        authRepository.checkHasPassword()
+    }
 }

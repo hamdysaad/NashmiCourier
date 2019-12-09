@@ -25,6 +25,7 @@ import com.google.firebase.auth.PhoneAuthProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
@@ -285,6 +286,10 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
             if (it.response.isComplete) {
                 FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
+            }
+            if (it.response.isComplete && !it.response.hasPassword){
+                startActivity(Intent(this,CreatePasswordActivity::class.java))
+                return@Observer
             }
             if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
                 verificationViewModel?.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
