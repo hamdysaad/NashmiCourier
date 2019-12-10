@@ -18,10 +18,7 @@ import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
-import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
-import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
-import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import com.mnasat.nashmi.courier.utilis.showErrorToast
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_create_password.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
@@ -31,6 +28,7 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
     private var isClicked = false
     private lateinit var viewModel: AuthViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
+    private var phoneNumber = ""
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,7 +39,12 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
 
-        checkTextValidity(etUserNumber, etPassword, etConfirmPassword)
+        val intent = intent
+        phoneNumber = intent.getStringExtra(USER_PHONE_NUMBER)
+
+        etUserNumber.setText(phoneNumber)
+
+//        checkTextValidity(etUserNumber, etPassword, etConfirmPassword)
         checkTextValidity(etPassword, etUserNumber, etConfirmPassword)
         checkTextValidity(etConfirmPassword, etPassword, etUserNumber)
 
@@ -78,7 +81,7 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
                     when {
                         editTextChanges.text.toString().isNotEmpty()
                                 && editText1.text.toString().isNotEmpty()
-                                && editText2.text.toString().isNotEmpty()
+//                                && editText2.text.toString().isNotEmpty()
                         -> {
                             btnConfirm.setBackgroundResource(R.drawable.active_btn_rounded_bg)
                         }
@@ -112,10 +115,10 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
         val confirmPassword = etConfirmPassword.text.toString().trim()
 
         when {
-            !checkInputTextIsEmpty(userNameText) -> {
+           /* !checkInputTextIsEmpty(userNameText) -> {
                 etUserNumber.error = getString(R.string.create_password_username_validation)
                 return false
-            }
+            }*/
             !checkInputTextIsEmpty(password) -> {
                 etPassword.error = getString(R.string.create_password_password_validation)
                 return false

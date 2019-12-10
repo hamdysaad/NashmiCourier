@@ -71,7 +71,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     lateinit var mainActivityViewModel: MainActivityViewModel
     private lateinit var viewModel: SplashActivityViewModel
     private lateinit var authViewModel: AuthViewModel
-
+    private var phoneNumber = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,6 +82,9 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
+
+        val intent = intent
+        phoneNumber = intent.getStringExtra(USER_PHONE_NUMBER)
 
         askForWriteToExternalStoragePermission(this)
 
@@ -170,7 +173,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                 mainActivityViewModel.getUser()
                 observeDriverActivationStatus()
             }else{
-                startActivity(Intent(this,CreatePasswordActivity::class.java))
+                startActivity(Intent(this,CreatePasswordActivity::class.java)
+                        .putExtra(USER_PHONE_NUMBER,phoneNumber))
             }
 
         })

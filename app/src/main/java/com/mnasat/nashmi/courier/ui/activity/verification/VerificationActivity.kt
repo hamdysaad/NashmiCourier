@@ -6,14 +6,12 @@ import androidx.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
-import androidx.fragment.app.FragmentActivity
 import androidx.core.content.ContextCompat
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.View
 import android.widget.EditText
-import android.widget.ScrollView
 import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.FirebaseException
@@ -288,7 +286,18 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
             }
             if (it.response.isComplete && !it.response.hasPassword){
-                startActivity(Intent(this,CreatePasswordActivity::class.java))
+
+                when {
+                    phoneNumber!!.length > 9 && phoneNumber!!.startsWith("0") ->{
+                        startActivity(this,CreatePasswordActivity::class.java, "+"+ countryCode + "" + phoneNumber!!.substring(1))
+                    }
+
+                    else -> {
+                        startActivity(this,CreatePasswordActivity::class.java, "+"+ countryCode + "" + phoneNumber!!)
+                    }
+                }
+
+//                startActivity(Intent(this,CreatePasswordActivity::class.java))
                 return@Observer
             }
             if (it.response.isComplete && it.response.isActivated && !it.response.isSuspended) {
@@ -300,7 +309,18 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             } else if (it.response.isComplete && it.response.isSuspended) {
                 startCertainActivity(PendingActivity::class.java)
             } else {
-                startCertainActivity(CompleteProfileActivity::class.java)
+//                startCertainActivity(CompleteProfileActivity::class.java)
+
+                when {
+                    phoneNumber!!.length > 9 && phoneNumber!!.startsWith("0") ->{
+                        startActivity(this,CompleteProfileActivity::class.java, "+"+ countryCode + "" + phoneNumber!!.substring(1))
+                    }
+
+                    else -> {
+                        startActivity(this,CompleteProfileActivity::class.java, "+"+ countryCode + "" + phoneNumber!!)
+                    }
+                }
+
             }
         })
 
