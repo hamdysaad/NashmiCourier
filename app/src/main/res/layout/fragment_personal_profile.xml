@@ -5,87 +5,80 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginTop="75dp"
+    android:background="@color/white"
+    android:fillViewport="true"
     tools:context=".ui.activity.completeprofile.CompleteProfileActivity">
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="10dp"
-        android:focusableInTouchMode="true">
+        android:focusableInTouchMode="true"
+        android:layout_marginBottom="20dp"
+        android:paddingBottom="10dp">
 
-        <ImageView
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/frameLayout3"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="8dp"
-            android:contentDescription="@null"
-            android:elevation="5dp"
-            app:layout_constraintEnd_toStartOf="@+id/cardview_profile_picture_personal_profile"
-            app:layout_constraintHorizontal_bias="0.85"
-            app:layout_constraintStart_toEndOf="@+id/cardview_profile_picture_personal_profile"
-            app:layout_constraintTop_toTopOf="@+id/cardview_profile_picture_personal_profile"
-            app:srcCompat="@drawable/ic_edit" />
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardview_profile_picture_personal_profile"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_centerHorizontal="true"
-            android:elevation="12dp"
-            app:cardCornerRadius="50dp"
+            android:background="@color/snow"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardview_profile_picture_personal_profile"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp"
+                android:elevation="12dp"
+                app:cardCornerRadius="50dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="0dp"
-                android:background="@drawable/profile_default_image">
 
-                <ImageView
-                    android:id="@+id/iv_profile_picture_personal_profile"
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="@null"
-                    android:scaleType="fitXY" />
-            </FrameLayout>
-        </androidx.cardview.widget.CardView>
+                    android:layout_marginTop="0dp"
+                    android:background="@drawable/profile_default_image">
 
+                    <ImageView
+                        android:id="@+id/iv_profile_picture_personal_profile"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY" />
+                </FrameLayout>
+            </androidx.cardview.widget.CardView>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="@string/profile_picture"
-            android:textColor="@color/paynegrey"
-            android:textSize="20sp"
-            app:layout_constraintEnd_toEndOf="@id/cardview_profile_picture_personal_profile"
-            app:layout_constraintStart_toStartOf="@id/cardview_profile_picture_personal_profile"
-            app:layout_constraintTop_toBottomOf="@id/cardview_profile_picture_personal_profile" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_full_name_personal_profile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="70.0dp"
+            android:layout_marginTop="8dp"
             android:layout_marginEnd="16dp"
-            android:background="@drawable/edit_text_rounded_corner"
+            android:background="@drawable/cornered_snow_bg"
             android:digits="غظضذخثتشرقصجفعسنملةىكيطئءؤحزوهدبا abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-            android:hint="@string/full_name"
+            android:elevation="1dp"
+            android:gravity="center"
             android:imeOptions="actionNext"
             android:maxLength="50"
             android:maxLines="1"
-            android:padding="5dp"
+            android:paddingBottom="7dp"
             android:singleLine="true"
             android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cardview_profile_picture_personal_profile">
+            app:layout_constraintTop_toBottomOf="@+id/textView51">
 
 
         </com.google.android.material.textfield.TextInputEditText>
@@ -95,35 +88,48 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="10.0dp"
+            android:layout_marginTop="8dp"
             android:layout_marginEnd="16dp"
-            android:background="@drawable/edit_text_rounded_corner"
+            android:background="@drawable/cornered_snow_bg"
             android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@_.-"
-            android:hint="@string/email"
-            android:imeOptions="actionDone"
+            android:elevation="1dp"
+            android:gravity="center"
             android:maxLines="1"
-            android:padding="5dp"
+            android:paddingBottom="7dp"
             android:singleLine="true"
             android:textSize="15sp"
+            android:imeOptions="actionDone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_full_name_personal_profile">
+            app:layout_constraintTop_toBottomOf="@+id/textView52">
 
 
         </com.google.android.material.textfield.TextInputEditText>
 
+
+        <TextView
+            android:id="@+id/textView55"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/gender"
+            android:textColor="@color/dimgray"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/et_email_personal_profile"
+            app:layout_constraintTop_toBottomOf="@+id/et_email_personal_profile" />
 
         <RadioGroup
             android:id="@+id/radiogroup_gender_personal_profile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="8dp"
             android:layout_marginEnd="20dp"
             android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="@id/et_email_personal_profile"
             app:layout_constraintStart_toStartOf="@id/et_email_personal_profile"
-            app:layout_constraintTop_toBottomOf="@id/et_email_personal_profile">
+            app:layout_constraintTop_toBottomOf="@+id/textView55">
 
             <RadioButton
                 android:id="@+id/radioMale_personal_profile"
@@ -144,22 +150,159 @@
 
         <Button
             android:id="@+id/btn_save_profile_edits"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="40.0dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/button_selector_confirm"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/btn_confirm_inactive_bg"
             android:enabled="false"
             android:text="@string/save"
             android:textColor="@color/white"
             android:textSize="20sp"
-            app:layout_constraintEnd_toEndOf="@id/et_full_name_personal_profile"
-            app:layout_constraintStart_toStartOf="@id/et_full_name_personal_profile"
-            app:layout_constraintTop_toBottomOf="@id/radiogroup_gender_personal_profile"
+            app:layout_constraintEnd_toEndOf="@+id/passwordContainer"
+            app:layout_constraintStart_toStartOf="@+id/passwordContainer"
+            app:layout_constraintTop_toBottomOf="@+id/passwordContainer" />
 
-            />
+        <TextView
+            android:id="@+id/textView51"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="@string/full_name"
+            android:textColor="@color/dimgray"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="@+id/et_full_name_personal_profile"
+            app:layout_constraintTop_toBottomOf="@+id/frameLayout3" />
 
+        <TextView
+            android:id="@+id/textView52"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/email"
+            android:textColor="@color/dimgray"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/et_full_name_personal_profile"
+            app:layout_constraintTop_toBottomOf="@+id/et_full_name_personal_profile" />
+
+        <View
+            android:id="@+id/view12"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/yellow_line"
+            app:layout_constraintEnd_toEndOf="@+id/et_email_personal_profile"
+            app:layout_constraintStart_toStartOf="@+id/et_email_personal_profile"
+            app:layout_constraintTop_toBottomOf="@+id/radiogroup_gender_personal_profile" />
+
+
+        <TextView
+            android:id="@+id/textView53"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="@string/phone_number"
+            android:textColor="@color/dimgray"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/et_email_personal_profile"
+            app:layout_constraintTop_toBottomOf="@+id/view12" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/phoneNumberContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/cornered_snow_bg"
+            android:elevation="1dp"
+            app:layout_constraintEnd_toEndOf="@+id/et_email_personal_profile"
+            app:layout_constraintStart_toStartOf="@+id/textView53"
+            app:layout_constraintTop_toBottomOf="@+id/textView53">
+
+
+            <ImageView
+                android:id="@+id/imageView25"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="20dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/ic_pin_edit" />
+
+            <EditText
+                android:id="@+id/etPhoneNumber"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="8dp"
+                android:ems="10"
+                android:gravity="center"
+                android:maxLines="1"
+                android:background="@android:color/transparent"
+                android:paddingBottom="7dp"
+                android:singleLine="true"
+                android:textSize="15sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/imageView25"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <TextView
+            android:id="@+id/textView54"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/password"
+            android:textColor="@color/dimgray"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/phoneNumberContainer"
+            app:layout_constraintTop_toBottomOf="@+id/phoneNumberContainer" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/passwordContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/cornered_snow_bg"
+            android:elevation="1dp"
+            app:layout_constraintEnd_toEndOf="@+id/phoneNumberContainer"
+            app:layout_constraintStart_toStartOf="@+id/phoneNumberContainer"
+            app:layout_constraintTop_toBottomOf="@+id/textView54">
+
+
+            <ImageView
+                android:id="@+id/imageView26"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="20dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/ic_pin_edit" />
+
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="8dp"
+                android:ems="10"
+                android:gravity="center"
+                android:maxLines="1"
+                android:background="@android:color/transparent"
+                android:paddingBottom="7dp"
+                android:singleLine="true"
+                android:textSize="15sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/imageView26"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

@@ -13,9 +13,12 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.*
 import androidx.constraintlayout.widget.Group
+import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
@@ -28,7 +31,7 @@ class ChangePasswordCustomDialog : View.OnClickListener {
 
 
     interface ChangePasswordListener {
-        fun onChangePasswordDialogListener()
+        fun onChangePasswordDialogListener(changePasswordModel: ChangeUserPasswordModel)
     }
 
     var dialog: Dialog? = null
@@ -77,6 +80,9 @@ class ChangePasswordCustomDialog : View.OnClickListener {
         dialog?.show()
     }
 
+    fun dismissDialog(){
+        dialog?.dismiss()
+    }
     private fun checkTextValidity(editTextChanges: EditText,editText1: EditText,editText2: EditText){
         RxTextView.textChanges(editTextChanges).debounce(0, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
@@ -122,8 +128,14 @@ class ChangePasswordCustomDialog : View.OnClickListener {
 
             btnConfirm ->{
                 if (NetworkingUtils.isNetworkConnected) {
-                    mListener?.onChangePasswordDialogListener()
-                    dialog?.dismiss()
+                    ChangeUserPasswordModel().apply {
+                        currentPassword = etCurrentPassword?.text.toString().trim()
+                        newPassword = etNewPassword?.text.toString().trim()
+                        confirmPassword = etConfirmPassword?.text.toString().trim()
+                        fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
+                        mListener?.onChangePasswordDialogListener(this)
+                    }
+
                 }else{
                     Toast.makeText(context,context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }

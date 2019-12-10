@@ -19,12 +19,12 @@ fun checkInputPhoneLength(txt: String): Boolean{
     return txt.length in 9..11
 }
 
-fun checkTextValidity(editTextChanges: EditText, editText1: EditText,button: Button){
+fun checkTextValidity(editTextChanges: EditText, button: Button){
     RxTextView.textChanges(editTextChanges).debounce(0, TimeUnit.SECONDS)
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe {
                 when {
-                    editTextChanges.text.toString().trim().length in 9..11 && editText1.text.toString().trim().length in 9..11 -> {
+                    editTextChanges.text.toString().trim().length in 9..11-> {
                         button.setBackgroundResource(R.drawable.active_btn_rounded_bg)
                     }
                     else -> {

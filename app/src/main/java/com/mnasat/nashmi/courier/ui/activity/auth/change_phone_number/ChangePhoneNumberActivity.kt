@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputPhoneLength
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkTextValidity
 import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
+import com.mnasat.nashmi.courier.utilis.USER_PHONE_NUMBER
 import com.mnasat.nashmi.courier.utilis.USER_TYPE
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.activity_change_phone_number.*
@@ -38,31 +39,47 @@ class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
                 .setContext(this)
                 .build()
 
-        currentCountryCode = tvCurrentCountryCode.selectedCountryCode.toString()
-        newCountryCode = tvNewCountryCode.selectedCountryCode.toString()
+        currentCountryCode = FastSave.getInstance().getString(USER_PHONE_NUMBER,"")
 
-        checkTextValidity(etCurrentPhoneNumber,etNewPhoneNumber,btnNext)
-        checkTextValidity(etNewPhoneNumber,etCurrentPhoneNumber,btnNext)
+        if (currentCountryCode.isNotEmpty()){
+            when {
+                currentCountryCode.startsWith("+2") -> {
+                    tvCurrentCountryCode.text = "+20"
+                    etCurrentPhoneNumber.setText(currentCountryCode.substring(2))
+                }
+                else -> {
+                    tvCurrentCountryCode.text = "+966"
+                    etCurrentPhoneNumber.setText(currentCountryCode.substring(5))
+                }
+            }
+        }
 
+        checkTextValidity(etNewPhoneNumber,btnNext)
         observeChangePhoneNumberLiveData()
 
         btnNext.setOnClickListener(this)
+        ivBack.setOnClickListener(this)
     }
 
     override fun onClick(v: View?) {
         when(v){
             btnNext ->{
                 dialog?.show()
-                currentPhoneNumber = etCurrentPhoneNumber.text.toString().trim()
                 newPhoneNumber = etNewPhoneNumber.text.toString().trim()
-                if (checkInputPhoneLength(currentPhoneNumber) && checkInputPhoneLength(newPhoneNumber)){
+                newCountryCode = tvNewCountryCode.selectedCountryCode.toString()
+
+                if (checkInputPhoneLength(newPhoneNumber)){
                     ValidatePhoneNumberModel().apply {
-                        phoneNumber = newPhoneNumber
+                        phoneNumber ="+"+newCountryCode+ newPhoneNumber
                         viewModel.validatePhoneNumber(this)
                         observeValidatePhoneNumber()
                     }
 
                 }
+            }
+
+            ivBack ->{
+                finish()
             }
         }
     }

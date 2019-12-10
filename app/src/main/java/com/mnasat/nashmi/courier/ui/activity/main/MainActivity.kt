@@ -46,6 +46,7 @@ import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -65,6 +66,7 @@ import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
+import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
@@ -114,8 +116,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
         NearbyOrdersFragment.OnNearbyOrdersFragmentInteractionListener,
+        PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener {
 
+    override fun onPersonalProfileFragmentInteraction() {
+
+    }
 
 
     private inner class ConnectionChangedListener : ConnectionClassManager.ConnectionClassStateChangeListener {
@@ -293,11 +299,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    private fun navigateToChatFragment(orderDetails: Response) {
-        val args = Bundle()
-        args.putSerializable(ARG_COURIER, orderDetails)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args)
-    }
 
 
     override fun onOrderAccepted(orderDetails: Response) {
@@ -359,11 +360,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.orderProcessFragment)
             }
-            /*   MAKE_COMPLAINT -> {
-                   startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
-                           .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
 
-               }*/
             CANCEL_ORDER -> {
                 restartOrderCycle()
             }
@@ -444,7 +441,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
-    private var isOrderFinishedLiveData = MutableLiveData<Boolean>()
     private lateinit var sharedViewModel: SharedViewModel
     private var mConnectionClass = ConnectionQuality.UNKNOWN
     private var mConnectionClassManager: ConnectionClassManager? = null

@@ -358,6 +358,8 @@
     <string name="enter_an_available_number_to_change_the_account_number">Enter an available number to change the account number</string>
     <string name="the_current_user_number">The current user number</string>
     <string name="enter_the_new_number">Enter the new number</string>
+    <string name="gender">Gender</string>
+    <string name="the_number_is_registered_with_another_account">The number is registered with another account</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

@@ -369,6 +369,8 @@
     <string name="enter_an_available_number_to_change_the_account_number">ادخل رقم متاح لتغيير رقم الحساب</string>
     <string name="the_current_user_number">رقم المستخدم الحالي</string>
     <string name="enter_the_new_number">ادخل الرقم الجديد</string>
+    <string name="gender">النوع</string>
+    <string name="the_number_is_registered_with_another_account">الرقم مسجل بحساب اخر</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

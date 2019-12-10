@@ -64,21 +64,14 @@
         app:layout_constraintTop_toBottomOf="@+id/textView49">
 
 
-        <com.hbb20.CountryCodePicker
+        <TextView
             android:id="@+id/tvCurrentCountryCode"
             android:layout_width="80dp"
             android:layout_height="0dp"
             android:background="@drawable/edit_txt_rounded_bg"
             android:gravity="center"
             android:padding="5dp"
-            app:ccp_contentColor="@color/paynegrey"
-            app:ccp_customMasterCountries="SA,EG"
-            app:ccp_defaultPhoneCode="966"
-            app:ccp_showArrow="false"
-            app:ccp_showFlag="false"
-            app:ccp_showNameCode="false"
-            app:ccp_textGravity="CENTER"
-            app:ccp_textSize="12.42sp"
+
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -196,6 +189,17 @@
         app:layout_constraintEnd_toEndOf="@+id/constraintLayout2"
         app:layout_constraintStart_toStartOf="@+id/constraintLayout2"
         app:layout_constraintTop_toBottomOf="@+id/constraintLayout2" />
+
+    <ImageView
+        android:id="@+id/ivBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:padding="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_back_yellow" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 
