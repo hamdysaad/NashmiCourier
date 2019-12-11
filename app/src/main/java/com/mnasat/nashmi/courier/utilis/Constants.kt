@@ -160,5 +160,6 @@ var REMOVED_ORDER_ID_FROM_LIST_QUEUE: String = "removed_order_id_from_list_queue
 const val SUPPORT_SEND_MESSAGE = "SendMessage"
 const val SUPPORT_RECEIVE_MESSAGE = "ReceiveMessage"
 const val SUPPORT_CLOSE_MESSAGE = "CloseMessage"
+const val FORGET_PASSWORD = "forget_password"
 
 

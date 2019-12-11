@@ -92,9 +92,11 @@ class ChangePasswordCustomDialog : View.OnClickListener {
                                 && editText1.text.toString().isNotEmpty()
                                 &&editText2.text.toString().isNotEmpty() ->
                         {
+                            btnConfirm?.setBackgroundResource(R.drawable.active_btn_rounded_bg)
 
                         }
                         else -> {
+                            btnConfirm?.setBackgroundResource(R.drawable.btn_confirm_inactive_bg)
 
                         }
                     }

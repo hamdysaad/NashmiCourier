@@ -58,7 +58,7 @@ class LoginActivity : BaseActivity() {
     private var driverTerms: String? = null
     private var driverPrivacy: String? = null
     private lateinit var authViewModel: AuthViewModel
-
+    private var fromForgetPassword = ""
 
     @SuppressLint("LogNotTimber")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,6 +70,9 @@ class LoginActivity : BaseActivity() {
 
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
+        val forgetPasswordIntent = intent
+        if (forgetPasswordIntent != null)
+            fromForgetPassword = forgetPasswordIntent.getStringExtra(FORGET_PASSWORD)
 
         btn_langauge.setOnClickListener {
             changeLanguage()
@@ -156,8 +159,8 @@ class LoginActivity : BaseActivity() {
                     checkPhoneNumberWithPassword()
                     observeCheckPhoneNumberLivedata()
 
-                   /* //send verification code
-                    loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)*/
+                    /* //send verification code
+                     loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)*/
 
                 } else {
                     Toast.makeText(this@LoginActivity, getString(R.string.incorrect_phone_number), Toast.LENGTH_SHORT).show()
@@ -173,33 +176,33 @@ class LoginActivity : BaseActivity() {
     }
 
 
-    private fun checkPhoneNumberWithPassword(){
+    private fun checkPhoneNumberWithPassword() {
         CheckPhoneNumberWithPasswordModel().apply {
-            phoneNumber = "+"+ countryCode + "" + this@LoginActivity.phoneNumber
+            phoneNumber = "+" + countryCode + "" + this@LoginActivity.phoneNumber
             userType = USER_TYPE
             authViewModel.checkPhoneNumberWithPassword(this)
         }
 
     }
 
-    private fun observeCheckPhoneNumberLivedata(){
+    private fun observeCheckPhoneNumberLivedata() {
         authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
             dialog?.dismiss()
-            if (!it.response!!.exists!!){
+            if (!it.response!!.exists!!) {
                 loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
                 return@Observer
             }
 
-            if (!it.response!!.hasPassword!!){
+            if (!it.response!!.hasPassword!! || fromForgetPassword.isNotEmpty()) {
                 loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
                 return@Observer
             }
 
-            if (it.response!!.hasPassword!!){
-                startActivity(Intent(this@LoginActivity,SetPasswordActivity::class.java)
-                        .putExtra(COUNTRY_CODE,"+"+ countryCode))
+            if (it.response!!.hasPassword!!) {
+                startActivity(Intent(this@LoginActivity, SetPasswordActivity::class.java)
+                        .putExtra(COUNTRY_CODE, "+" + countryCode))
             }
         })
     }

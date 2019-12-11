@@ -16,12 +16,10 @@ import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextIsEmpty
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextLength
+import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
-import com.mnasat.nashmi.courier.utilis.COUNTRY_CODE
-import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
-import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
-import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_set_password.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
@@ -86,7 +84,8 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when(v){
             tvForgetPassword ->{
-
+                startActivity(Intent(this, LoginActivity::class.java)
+                        .putExtra(FORGET_PASSWORD,FORGET_PASSWORD))
             }
             btnConfirm ->{
                 if (checkValidation()) {

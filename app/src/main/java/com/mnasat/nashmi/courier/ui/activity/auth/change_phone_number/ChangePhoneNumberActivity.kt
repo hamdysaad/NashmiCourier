@@ -106,7 +106,7 @@ class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
         viewModel.changePhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
-            //show dialog
+
         })
     }
 

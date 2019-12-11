@@ -176,6 +176,8 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
             if (it?.response == null) return@Observer
 
             dialog.dismissDialog()
+
+            //show password changed dialog
         })
     }
 

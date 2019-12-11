@@ -68,10 +68,9 @@
             android:id="@+id/tvCurrentCountryCode"
             android:layout_width="80dp"
             android:layout_height="0dp"
-            android:background="@drawable/edit_txt_rounded_bg"
+            android:background="@drawable/edit_txt_dimmed_rounded_bg"
             android:gravity="center"
             android:padding="5dp"
-
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -81,7 +80,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginLeft="10dp"
-            android:background="@drawable/edit_txt_rounded_bg"
+            android:background="@drawable/edit_txt_dimmed_rounded_bg"
             android:gravity="left|center_vertical"
             android:hint="@string/phone_number"
             android:inputType="number"
