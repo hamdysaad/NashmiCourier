@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.Toast
@@ -12,6 +13,7 @@ import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
@@ -25,10 +27,12 @@ import java.util.concurrent.TimeUnit
 
 class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
 
+    private val TAG = CreatePasswordActivity::class.java.simpleName
     private var isClicked = false
     private lateinit var viewModel: AuthViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
     private var phoneNumber = ""
+    private var fromForgetPassword = ""
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,11 +44,14 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
 
 
         val intent = intent
+
         phoneNumber = intent.getStringExtra(USER_PHONE_NUMBER)
+        if (intent?.getStringExtra(FORGET_PASSWORD) != null) {
+            fromForgetPassword = intent.getStringExtra(FORGET_PASSWORD)
+        }
 
         etUserNumber.setText(phoneNumber)
 
-//        checkTextValidity(etUserNumber, etPassword, etConfirmPassword)
         checkTextValidity(etPassword, etUserNumber, etConfirmPassword)
         checkTextValidity(etConfirmPassword, etPassword, etUserNumber)
 
@@ -59,10 +66,14 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
         when (v) {
             btnConfirm -> {
                 if (checkValidation()) {
-                    SetUserPasswordModel().apply {
-                        password = etPassword.text.toString().trim()
-                        fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-                        viewModel.setUserPassword(this)
+                    if (fromForgetPassword.isNotEmpty()) {
+                        forgetPassword()
+                    }else {
+                        SetUserPasswordModel().apply {
+                            password = etPassword.text.toString().trim()
+                            fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
+                            viewModel.setUserPassword(this)
+                        }
                     }
                 }
             }
@@ -81,7 +92,6 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
                     when {
                         editTextChanges.text.toString().isNotEmpty()
                                 && editText1.text.toString().isNotEmpty()
-//                                && editText2.text.toString().isNotEmpty()
                         -> {
                             btnConfirm.setBackgroundResource(R.drawable.active_btn_rounded_bg)
                         }
@@ -110,15 +120,10 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
 
 
     private fun checkValidation(): Boolean {
-        val userNameText = etUserNumber.text.toString().trim()
         val password = etPassword.text.toString().trim()
         val confirmPassword = etConfirmPassword.text.toString().trim()
 
         when {
-           /* !checkInputTextIsEmpty(userNameText) -> {
-                etUserNumber.error = getString(R.string.create_password_username_validation)
-                return false
-            }*/
             !checkInputTextIsEmpty(password) -> {
                 etPassword.error = getString(R.string.create_password_password_validation)
                 return false
@@ -178,6 +183,27 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
                 finish()
             }
 
+        })
+    }
+
+
+
+    private fun forgetPassword() {
+        CheckPhoneNumberWithPasswordModel().apply {
+            newPassword = etPassword.text.toString().trim()
+            fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
+            viewModel.forgetPassword(this)
+        }
+        observeForgetPasswordLiveData()
+    }
+
+    private fun observeForgetPasswordLiveData() {
+        viewModel.forgetPasswordLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
+
+            Log.d(TAG,"Forget Password is called")
+            startActivity(Intent(this,MainActivity::class.java)
+            )
         })
     }
 }

@@ -39,6 +39,11 @@ class AuthViewModel() : ViewModel() {
         authRepository.changePhoneNumber(request)
     }
 
+    var forgetPasswordLiveData : LiveData<SetUserPasswordResponse> = authRepository.forgetPasswordLiveData
+    fun forgetPassword(request: CheckPhoneNumberWithPasswordModel){
+        authRepository.forgetPassword(request)
+    }
+
     var loginWithPasswordResponseLiveData : LiveData<ChangePasswordResponse> = authRepository.loginWithPasswordResponseLiveData
     fun loginWithPassword(request: LoginWithPasswordModel){
         authRepository.loginWithPassword(request)

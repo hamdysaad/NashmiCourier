@@ -244,6 +244,9 @@ interface ApiEndpointInterface {
     @POST(ApiUrls.CHANGE_PHONE_NUMBER)
     fun changePhoneNumber(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<SetUserPasswordResponse>>
 
+    @POST(ApiUrls.FORGET_PASSWORD)
+    fun forgetPassword(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<SetUserPasswordResponse>>
+
     @GET(ApiUrls.HAS_PASSWORD)
     fun checkHasPassword(): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
 

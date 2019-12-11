@@ -19,6 +19,7 @@ import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputText
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_set_password.*
 import rx.android.schedulers.AndroidSchedulers
@@ -30,6 +31,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
     private var isClicked = false
     private lateinit var viewModel: AuthViewModel
     private var countryCode: String? = ""
+    private var phoneNumber = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,6 +41,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
 
         val intent = intent
         countryCode = intent.getStringExtra(COUNTRY_CODE)
+        phoneNumber = intent.getStringExtra(PHONE_NUMBER)
 
         observeLoginWithPasswordResponse()
 
@@ -84,8 +87,10 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when(v){
             tvForgetPassword ->{
-                startActivity(Intent(this, LoginActivity::class.java)
-                        .putExtra(FORGET_PASSWORD,FORGET_PASSWORD))
+                startActivity(Intent(this, VerificationActivity::class.java)
+                        .putExtra(FORGET_PASSWORD,FORGET_PASSWORD)
+                        .putExtra(COUNTRY_CODE, countryCode)
+                        .putExtra(PHONE_NUMBER, phoneNumber))
             }
             btnConfirm ->{
                 if (checkValidation()) {

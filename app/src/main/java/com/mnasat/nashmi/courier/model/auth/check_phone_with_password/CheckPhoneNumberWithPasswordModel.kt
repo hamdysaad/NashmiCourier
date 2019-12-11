@@ -21,6 +21,9 @@ class CheckPhoneNumberWithPasswordModel : Serializable {
     @Expose
     var newPhoneNumber: String? = null
 
+    @SerializedName("newPassword")
+    @Expose
+    var newPassword: String? = null
     companion object {
         private const val serialVersionUID = -7496162937367799832L
     }

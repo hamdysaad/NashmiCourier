@@ -156,6 +156,39 @@ class AuthRepository {
     }
 
 
+
+    var _forgetPasswordResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()
+    var forgetPasswordLiveData: LiveData<SetUserPasswordResponse> = _forgetPasswordResponseLiveData
+
+    fun forgetPassword(request: CheckPhoneNumberWithPasswordModel) {
+        ApiManager().networkInterface.forgetPassword(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<SetUserPasswordResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<SetUserPasswordResponse>) {
+                        val validatePhoneNumberResponse = response.body()
+                        _forgetPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+
+                    }
+
+                })
+
+    }
+
+
     var _checkHasPasswordResponseLiveData: MutableLiveData<CheckPhoneNumberWithPasswordResponse> = MutableLiveData()
     var checkHasPasswordLiveData: LiveData<CheckPhoneNumberWithPasswordResponse> = _checkHasPasswordResponseLiveData
 

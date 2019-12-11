@@ -58,7 +58,6 @@ class LoginActivity : BaseActivity() {
     private var driverTerms: String? = null
     private var driverPrivacy: String? = null
     private lateinit var authViewModel: AuthViewModel
-    private var fromForgetPassword = ""
 
     @SuppressLint("LogNotTimber")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,9 +69,7 @@ class LoginActivity : BaseActivity() {
 
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
-        val forgetPasswordIntent = intent
-        if (forgetPasswordIntent?.getStringExtra(FORGET_PASSWORD) != null)
-            fromForgetPassword = forgetPasswordIntent.getStringExtra(FORGET_PASSWORD)
+
 
         btn_langauge.setOnClickListener {
             changeLanguage()
@@ -195,14 +192,17 @@ class LoginActivity : BaseActivity() {
                 return@Observer
             }
 
-            if (!it.response!!.hasPassword!! || fromForgetPassword.isNotEmpty()) {
+            if (!it.response!!.hasPassword!!) {
                 loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
                 return@Observer
             }
 
             if (it.response!!.hasPassword!!) {
                 startActivity(Intent(this@LoginActivity, SetPasswordActivity::class.java)
-                        .putExtra(COUNTRY_CODE, "+" + countryCode))
+                        .putExtra(COUNTRY_CODE, "+" + tvCountryCode.selectedCountryCode.toString())
+                        .putExtra(PHONE_NUMBER, etPhoneNumber.text.toString())
+                )
+
             }
         })
     }
