@@ -360,6 +360,7 @@
     <string name="enter_the_new_number">Enter the new number</string>
     <string name="gender">Gender</string>
     <string name="the_number_is_registered_with_another_account">The number is registered with another account</string>
+    <string name="phone_numbers_shouldnt_be_the_same">Current and new phone numbers shouldn\'t be the same</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

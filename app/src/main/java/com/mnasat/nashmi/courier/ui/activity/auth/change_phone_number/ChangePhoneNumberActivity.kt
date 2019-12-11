@@ -1,9 +1,11 @@
 package com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number
 
 import android.app.AlertDialog
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
@@ -12,10 +14,10 @@ import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhone
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputPhoneLength
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkIsTheSamePhoneNumber
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkTextValidity
-import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
-import com.mnasat.nashmi.courier.utilis.USER_PHONE_NUMBER
-import com.mnasat.nashmi.courier.utilis.USER_TYPE
+import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
+import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.activity_change_phone_number.*
 
@@ -39,7 +41,7 @@ class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
                 .setContext(this)
                 .build()
 
-        currentCountryCode = FastSave.getInstance().getString(USER_PHONE_NUMBER,"")
+        currentCountryCode = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER,"")
 
         if (currentCountryCode.isNotEmpty()){
             when {
@@ -67,7 +69,12 @@ class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
                 dialog?.show()
                 newPhoneNumber = etNewPhoneNumber.text.toString().trim()
                 newCountryCode = tvNewCountryCode.selectedCountryCode.toString()
+                currentCountryCode =  tvCurrentCountryCode.text.toString().trim()
+                currentPhoneNumber = etCurrentPhoneNumber.text.toString().trim()
 
+                if (checkIsTheSamePhoneNumber("+"+newCountryCode+ newPhoneNumber,"+"+currentCountryCode+currentPhoneNumber)){
+                    Toast.makeText(this,getString(R.string.phone_numbers_shouldnt_be_the_same),Toast.LENGTH_SHORT).show()
+                }
                 if (checkInputPhoneLength(newPhoneNumber)){
                     ValidatePhoneNumberModel().apply {
                         phoneNumber ="+"+newCountryCode+ newPhoneNumber
@@ -90,12 +97,17 @@ class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
 
             dialog?.dismiss()
             if (it.response!!.valid!!){
-                CheckPhoneNumberWithPasswordModel().apply {
+
+                startActivity(Intent(this,VerificationActivity::class.java)
+                        .putExtra(FROM_CHANGE_PHONE_NUMBER,FROM_CHANGE_PHONE_NUMBER)
+                        .putExtra(COUNTRY_CODE,newCountryCode)
+                        .putExtra(PHONE_NUMBER,newPhoneNumber))
+              /*  CheckPhoneNumberWithPasswordModel().apply {
                     phoneNumber = newPhoneNumber
                     userType = USER_TYPE
                     fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
                     viewModel.changePhoneNumber(this)
-                }
+                }*/
 
             }
 

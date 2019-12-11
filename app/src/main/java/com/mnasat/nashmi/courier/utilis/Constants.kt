@@ -82,6 +82,7 @@ const val USER_NAME = "user_name"
 const val USER_EMAIL = "user_email"
 const val USER_COUNTRY_CODE = "phone_country_code"
  var USER_PHONE_NUMBER = "user_phone_number"
+ var DRIVER_PHONE_NUMBER = "driver_phone_number"
  var USER_IMAGE = "user_image"
  var NATIONAL_ID_IMAGE = "user_phone_number"
  var IS_FIRST_INSTALL = "is_first_install"
@@ -161,5 +162,7 @@ const val SUPPORT_SEND_MESSAGE = "SendMessage"
 const val SUPPORT_RECEIVE_MESSAGE = "ReceiveMessage"
 const val SUPPORT_CLOSE_MESSAGE = "CloseMessage"
 const val FORGET_PASSWORD = "forget_password"
+const val FROM_CHANGE_PHONE_NUMBER = "from_change_phone_number"
+
 
 

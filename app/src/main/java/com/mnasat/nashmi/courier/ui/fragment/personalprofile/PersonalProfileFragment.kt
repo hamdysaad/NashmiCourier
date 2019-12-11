@@ -164,7 +164,6 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
             }
         }
 
-        phoneNumberContainer.setOnClickListener(this)
 
 
         return rootView
@@ -189,6 +188,9 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.pickupLocationFragment)
         })
+
+        phoneNumberContainer.setOnClickListener(this)
+
 
         observeChangePasswordLiveData()
     }

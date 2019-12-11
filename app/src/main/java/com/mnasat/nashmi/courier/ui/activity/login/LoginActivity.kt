@@ -71,7 +71,7 @@ class LoginActivity : BaseActivity() {
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
         val forgetPasswordIntent = intent
-        if (forgetPasswordIntent != null)
+        if (forgetPasswordIntent?.getStringExtra(FORGET_PASSWORD) != null)
             fromForgetPassword = forgetPasswordIntent.getStringExtra(FORGET_PASSWORD)
 
         btn_langauge.setOnClickListener {

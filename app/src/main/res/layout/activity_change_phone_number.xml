@@ -75,7 +75,7 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <EditText
+        <TextView
             android:id="@+id/etCurrentPhoneNumber"
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -83,7 +83,7 @@
             android:background="@drawable/edit_txt_dimmed_rounded_bg"
             android:gravity="left|center_vertical"
             android:hint="@string/phone_number"
-            android:inputType="number"
+            android:inputType="none"
             android:padding="5dp"
             android:textColor="@color/paynegrey"
             android:textSize="14.42sp"

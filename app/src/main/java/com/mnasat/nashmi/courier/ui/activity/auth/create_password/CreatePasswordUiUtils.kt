@@ -19,6 +19,10 @@ fun checkInputPhoneLength(txt: String): Boolean{
     return txt.length in 9..11
 }
 
+fun checkIsTheSamePhoneNumber(firstPhoneNumber: String,secondPhoneNumber:String): Boolean{
+    return firstPhoneNumber == secondPhoneNumber
+}
+
 fun checkTextValidity(editTextChanges: EditText, button: Button){
     RxTextView.textChanges(editTextChanges).debounce(0, TimeUnit.SECONDS)
             .observeOn(AndroidSchedulers.mainThread())

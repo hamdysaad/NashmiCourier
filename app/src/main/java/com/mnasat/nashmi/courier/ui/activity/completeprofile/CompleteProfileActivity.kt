@@ -84,7 +84,8 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
 
         val intent = intent
-        phoneNumber = intent.getStringExtra(USER_PHONE_NUMBER)
+        if (intent.getStringExtra(USER_PHONE_NUMBER) != null)
+            phoneNumber = intent.getStringExtra(USER_PHONE_NUMBER)
 
         askForWriteToExternalStoragePermission(this)
 
@@ -106,13 +107,12 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         emptyView.visibility = View.GONE
         model.state.observe(this, Observer<String> {
             if (it == STATUS_SUCCESS) {
-                if (NetworkingUtils.isNetworkConnected){
+                if (NetworkingUtils.isNetworkConnected) {
 //                    mainActivityViewModel.getUser()
                     authViewModel.checkHasPassword()
                 }
                 isSuccess = true
                 Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
-
 
 
                 //Hereeeeeeeeeee
@@ -165,16 +165,16 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     }
 
 
-    private fun observeDriverHasPassword(){
+    private fun observeDriverHasPassword() {
         authViewModel.checkHasPasswordLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
-            if (it.response!!.hasPassword!!){
+            if (it.response!!.hasPassword!!) {
                 mainActivityViewModel.getUser()
                 observeDriverActivationStatus()
-            }else{
-                startActivity(Intent(this,CreatePasswordActivity::class.java)
-                        .putExtra(USER_PHONE_NUMBER,phoneNumber))
+            } else {
+                startActivity(Intent(this, CreatePasswordActivity::class.java)
+                        .putExtra(USER_PHONE_NUMBER, phoneNumber))
             }
 
         })
@@ -189,15 +189,15 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                 val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 
                 if (userAccessToken.isNotEmpty()) {
-                    if (isActivated && !isSuspended){
+                    if (isActivated && !isSuspended) {
                         val intent = Intent(this, MainActivity::class.java)
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         startActivity(intent)
-                    }else if(isSuspended || !isActivated){
+                    } else if (isSuspended || !isActivated) {
                         startActivity(Intent(this, PendingActivity::class.java))
                         this.finish()
                     }
-                }else{
+                } else {
                     startActivity(Intent(this, SplashActivity::class.java))
                     finish()
                 }
@@ -254,7 +254,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                     } else {
                         Toast.makeText(this@CompleteProfileActivity, "Invalid format", Toast.LENGTH_SHORT).show()
                     }
-                }catch (e: IllegalStateException){
+                } catch (e: IllegalStateException) {
                     e.printStackTrace()
                 }
 

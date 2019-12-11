@@ -970,7 +970,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (it != null) {
                 FastSave.getInstance().saveString(USER_NAME, it.fullName)
                 FastSave.getInstance().saveString(USER_EMAIL, it.email)
-                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
+//                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
+                FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 tvName.text = it.fullName

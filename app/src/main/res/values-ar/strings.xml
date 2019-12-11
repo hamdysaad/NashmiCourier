@@ -371,6 +371,7 @@
     <string name="enter_the_new_number">ادخل الرقم الجديد</string>
     <string name="gender">النوع</string>
     <string name="the_number_is_registered_with_another_account">الرقم مسجل بحساب اخر</string>
+    <string name="phone_numbers_shouldnt_be_the_same">لا يمكن ادخال نفس الرقم</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
