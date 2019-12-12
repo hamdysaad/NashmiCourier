@@ -74,6 +74,7 @@ class ChangePasswordCustomDialog : View.OnClickListener {
         ivNewPasswordVisibility?.setOnClickListener(this)
         ivCurrentPasswordVisibility?.setOnClickListener(this)
         btnConfirm?.setOnClickListener(this)
+        tvCancel?.setOnClickListener(this)
 
         dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
@@ -141,6 +142,9 @@ class ChangePasswordCustomDialog : View.OnClickListener {
                 }else{
                     Toast.makeText(context,context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
+            }
+            tvCancel ->{
+                dismissDialog()
             }
         }
     }

@@ -28,14 +28,17 @@ import androidx.core.view.GravityCompat
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import com.squareup.picasso.Picasso
@@ -176,8 +179,36 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
 
             dialog.dismissDialog()
 
+            checkDriverState(it)
             //show password changed dialog
         })
+    }
+
+    private fun checkDriverState(it: ChangePasswordResponse){
+        val isActivated = it.response!!.isActivated
+        val isSuspended = it.response!!.isSuspended
+        val userAccessToken = it.response!!.accessToken
+        val refreshToken = it.response!!.refreshToken
+
+        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
+        FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
+
+        if (userAccessToken!!.isNotEmpty()) {
+            when {
+                isActivated!! && !isSuspended!! -> {
+                    val intent = Intent(activity, MainActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    startActivity(intent)
+                }
+                isSuspended!! || !isActivated -> {
+                    startActivity(Intent(activity, PendingActivity::class.java))
+                    activity?.finish()
+                }
+            }
+        } else {
+            startActivity(Intent(activity, SplashActivity::class.java))
+            activity?.finish()
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -190,7 +221,7 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
         })
 
         phoneNumberContainer.setOnClickListener(this)
-
+        passwordContainer.setOnClickListener(this)
 
         observeChangePasswordLiveData()
     }
