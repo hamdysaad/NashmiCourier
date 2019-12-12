@@ -153,6 +153,7 @@ class LoginActivity : BaseActivity() {
                     }
 
                     // Hereeeeeeeeeeeeeeee
+//                    login()
                     checkPhoneNumberWithPassword()
                     observeCheckPhoneNumberLivedata()
 

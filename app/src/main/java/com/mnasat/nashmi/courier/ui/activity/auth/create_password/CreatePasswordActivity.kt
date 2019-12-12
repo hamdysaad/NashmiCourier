@@ -13,10 +13,13 @@ import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
+import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
@@ -31,8 +34,9 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
     private var isClicked = false
     private lateinit var viewModel: AuthViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
-    private var phoneNumber = ""
+    private var phoneNumber: String? = ""
     private var fromForgetPassword = ""
+    private var model: LoginViewModel? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,18 +45,24 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
 
         viewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+        model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
 
 
         val intent = intent
 
-        phoneNumber = intent.getStringExtra(USER_PHONE_NUMBER)
+        phoneNumber = intent?.getStringExtra(USER_PHONE_NUMBER)
         if (intent?.getStringExtra(FORGET_PASSWORD) != null) {
             fromForgetPassword = intent.getStringExtra(FORGET_PASSWORD)
+            User().apply {
+                phoneNumber = this@CreatePasswordActivity.phoneNumber!!
+                model?.addUser(this)
+            }
+
         }
 
         etUserNumber.setText(phoneNumber)
 
-        checkTextValidity(etPassword, etUserNumber, etConfirmPassword)
+        checkTextValidity(etPassword, etConfirmPassword, etUserNumber)
         checkTextValidity(etConfirmPassword, etPassword, etUserNumber)
 
         observeSetUserPasswordResponse()
@@ -158,31 +168,7 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
         viewModel.userPasswordLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
-            val isActivated = it.response!!.isActivated
-            val isSuspended = it.response!!.isSuspended
-            val userAccessToken = it.response!!.accessToken
-            val refreshToken = it.response!!.refreshToken
-
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
-            FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
-
-            if (userAccessToken!!.isNotEmpty()) {
-                when {
-                    isActivated!! && !isSuspended!! -> {
-                        val intent = Intent(this, MainActivity::class.java)
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        startActivity(intent)
-                    }
-                    isSuspended!! || !isActivated -> {
-                        startActivity(Intent(this, PendingActivity::class.java))
-                        this.finish()
-                    }
-                }
-            } else {
-                startActivity(Intent(this, SplashActivity::class.java))
-                finish()
-            }
-
+            checkDriverState(it)
         })
     }
 
@@ -202,8 +188,35 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
             if (it?.response == null) return@Observer
 
             Log.d(TAG,"Forget Password is called")
-            startActivity(Intent(this,MainActivity::class.java)
-            )
+            checkDriverState(it)
+
         })
+    }
+
+    private fun checkDriverState(it: SetUserPasswordResponse){
+        val isActivated = it.response!!.isActivated
+        val isSuspended = it.response!!.isSuspended
+        val userAccessToken = it.response!!.accessToken
+        val refreshToken = it.response!!.refreshToken
+
+        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
+        FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
+
+        if (userAccessToken!!.isNotEmpty()) {
+            when {
+                isActivated!! && !isSuspended!! -> {
+                    val intent = Intent(this, MainActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    startActivity(intent)
+                }
+                isSuspended!! || !isActivated -> {
+                    startActivity(Intent(this, PendingActivity::class.java))
+                    this.finish()
+                }
+            }
+        } else {
+            startActivity(Intent(this, SplashActivity::class.java))
+            finish()
+        }
     }
 }

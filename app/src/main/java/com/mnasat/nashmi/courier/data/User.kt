@@ -4,7 +4,7 @@ import android.graphics.Bitmap
 
 class User {
     //collect data
-    var name: String = "Mohamed Taha"
+    var name: String = ""
     var email: String
     var gender: String
     var profilePicture: String

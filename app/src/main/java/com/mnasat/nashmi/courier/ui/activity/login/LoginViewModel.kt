@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
@@ -70,9 +71,12 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
                         //update token and it will update ui
                         tokenMutableLiveData.value = loginResponse.response.access_token
+                        FastSave.getInstance().saveString(USER_ACCESS_TOKEN,loginResponse.response.access_token)
                         Log.d("LoginViewModel", "access token: " + loginResponse.response.access_token)
 
+
                         refreshTokenMutableLiveData.value = loginResponse.response.refreshToken
+                        FastSave.getInstance().saveString(REFRESH_TOKEN,loginResponse.response.refreshToken)
                         Log.d("LoginViewModel", "refresh token: " + loginResponse.response.refreshToken)
 
                         isLogin.value = loginResponse.message

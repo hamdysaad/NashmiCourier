@@ -107,7 +107,11 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         Log.d(TAG, "ACCESS TOKEN " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
 
         if (phoneNumber != null && countryCode != null) {
-            tvPhoneNumber.text = "+" + countryCode + "" + phoneNumber
+
+            when {
+                countryCode!!.startsWith("+") -> tvPhoneNumber.text = countryCode + "" + phoneNumber
+                else -> tvPhoneNumber.text = "+$countryCode$phoneNumber"
+            }
 
             setUserPhoneNumber()
         } else {
@@ -116,7 +120,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER, "")
             storedVerificationId = FastSave.getInstance().getString(USER_VERIFICATION_ID, "")
 
-            tvPhoneNumber.text = "+" + countryCode + "" + phoneNumber
+            tvPhoneNumber.text = "+$countryCode$phoneNumber"
             setUserPhoneNumber()
         }
 
@@ -124,10 +128,9 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
 
-        if (intent.getStringExtra(FROM_CHANGE_PHONE_NUMBER) == null) {
+        if (intent.getStringExtra(FROM_CHANGE_PHONE_NUMBER) == null || intent.getStringExtra(FORGET_PASSWORD) == null) {
             Log.d(TAG, "Call login ")
             model!!.addUser(user)
-
         }
 
         model!!.isLogin.observe(this, Observer<String> {
@@ -207,22 +210,34 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             etFifthNumberFromLeft.text.toString() +
                             etSixthNumberFromLeft.text.toString()
 
-                    if (storedVerificationId != null && storedVerificationId!!.isNotEmpty() && code != null && fromChangePhoneNumber.isEmpty()) {
-                        val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
-                        signInWithPhoneAuthCredential(credential, this, auth, OTHER)
-
-                    } else if (fromChangePhoneNumber.isNotEmpty()) {
-                        if (!isInternetConnected(this)) {
-                            showErrorToast(this, getString(R.string.no_internet_connection))
-                            return
-                        }
-                        if (storedVerificationId != null && storedVerificationId!!.isNotEmpty() && code != null) {
+                    when {
+                        storedVerificationId != null && storedVerificationId!!.isNotEmpty() && code != null && fromChangePhoneNumber.isEmpty() && fromForgetPassword.isEmpty() -> {
                             val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
-                            signInWithPhoneAuthCredential(credential, this, auth, CHANGE_PHONE_NUMBER)
-                        }
+                            signInWithPhoneAuthCredential(credential, this, auth, OTHER)
 
-                    } else {
-                        restartApp(application)
+                        }
+                        fromChangePhoneNumber.isNotEmpty() -> {
+                            if (!isInternetConnected(this)) {
+                                showErrorToast(this, getString(R.string.no_internet_connection))
+                                return
+                            }
+                            if (storedVerificationId != null && storedVerificationId!!.isNotEmpty() && code != null) {
+                                val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+                                signInWithPhoneAuthCredential(credential, this, auth, CHANGE_PHONE_NUMBER)
+                            }
+
+                        }
+                        fromForgetPassword.isNotEmpty() -> {
+                            if (!isInternetConnected(this)) {
+                                showErrorToast(this, getString(R.string.no_internet_connection))
+                                return
+                            }
+                            if (storedVerificationId != null && storedVerificationId!!.isNotEmpty() && code != null) {
+                                val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+                                signInWithPhoneAuthCredential(credential, this, auth, DRIVER_FORGET_PASSWORD)
+                            }
+                        }
+                        else -> restartApp(application)
                     }
                 } else {
                     btnVerify.isEnabled = true
@@ -314,7 +329,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             OTHER -> observeLoginResponse()
                             CHANGE_PHONE_NUMBER -> changePhoneNumber()
                             DRIVER_FORGET_PASSWORD -> startActivity(Intent(this, CreatePasswordActivity::class.java)
-                                    .putExtra(FORGET_PASSWORD, FORGET_PASSWORD))
+                                    .putExtra(FORGET_PASSWORD, FORGET_PASSWORD)
+                                    .putExtra(USER_PHONE_NUMBER,phoneNumber))
                         }
                     } else {
 
