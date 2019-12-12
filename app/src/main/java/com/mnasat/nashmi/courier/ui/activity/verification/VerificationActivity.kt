@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.os.Handler
 import androidx.core.content.ContextCompat
 import android.text.Editable
 import android.text.TextWatcher
@@ -33,6 +34,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 /*import io.intercom.android.sdk.Intercom
@@ -404,8 +406,11 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         authViewModel.changePhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
-            Toast.makeText(this, "Phone number changed successfully", Toast.LENGTH_SHORT).show()
-            finish()
+            AuthCustomDialog().showDialog(this,CHANGE_PHONE_NUMBER)
+            Handler().postDelayed({
+                finish()
+            }, TWO_SECOND)
+
         })
     }
 

@@ -39,6 +39,7 @@ import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileView
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import com.squareup.picasso.Picasso
@@ -185,30 +186,14 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
     }
 
     private fun checkDriverState(it: ChangePasswordResponse){
-        val isActivated = it.response!!.isActivated
-        val isSuspended = it.response!!.isSuspended
+
         val userAccessToken = it.response!!.accessToken
         val refreshToken = it.response!!.refreshToken
 
+        AuthCustomDialog().showDialog(activity!!,CHANGE_PASSWORD)
+
         FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
         FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
-
-        if (userAccessToken!!.isNotEmpty()) {
-            when {
-                isActivated!! && !isSuspended!! -> {
-                    val intent = Intent(activity, MainActivity::class.java)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                    startActivity(intent)
-                }
-                isSuspended!! || !isActivated -> {
-                    startActivity(Intent(activity, PendingActivity::class.java))
-                    activity?.finish()
-                }
-            }
-        } else {
-            startActivity(Intent(activity, SplashActivity::class.java))
-            activity?.finish()
-        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

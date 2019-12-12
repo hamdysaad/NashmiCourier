@@ -52,7 +52,7 @@ class ChangePasswordCustomDialog : View.OnClickListener {
         context = activity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.custom_dialog_change_password)
-        dialog?.setCancelable(true)
+        dialog?.setCancelable(false)
 
         this.mListener = mListener
 

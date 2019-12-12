@@ -82,55 +82,6 @@ class LoginActivity : BaseActivity() {
             isFCMTokenSent = it
         })
 
-        model!!.observableLoginResponse.observe(this, Observer {
-            user.token = it!!.response.access_token
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
-            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
-
-            Log.d("LoginActivity", "Refresh token :" + FastSave.getInstance().getString(REFRESH_TOKEN, ""))
-            Log.d("LoginActivity", "Access token :" + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-
-            when {
-
-                it.response.isComplete && it.response.isActivated && !it.response.isSuspended -> {
-                    Log.d("LoginActivity", "IsComplete :" + it.response.isComplete)
-                    val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
-                    verificationViewModel.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                    verificationViewModel.profileInfo.observe(this, Observer {
-                        user.name = it!!.fullName
-                        user.gender = it.gender
-                        user.profilePicturePath = it.profilePictureUrl
-                        PrefsUtils.setUserInfo(user, applicationContext)
-                        FastSave.getInstance().saveString(USER_NAME, it.fullName)
-                        FastSave.getInstance().saveString(USER_EMAIL, it.email)
-
-                        FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
-
-                        Log.d("LoginActivity", "Start MainActivity")
-                        startCertainActivity(MainActivity::class.java, "")
-                    })
-
-                }
-                it.response.isComplete && !it.response.isActivated -> {
-                    Log.d("LoginActivity", "Start Pending Activity")
-                    startCertainActivity(PendingActivity::class.java, "")
-                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
-
-                }
-                it.response.isComplete && it.response.isSuspended -> {
-                    Log.d("LoginActivity", "Start Suspending Activity")
-                    startCertainActivity(PendingActivity::class.java, "1")
-                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
-
-                }
-                else -> {
-                    Log.d("LoginActivity", "Start Complete Profile Activity")
-                    startCertainActivity(CompleteProfileActivity::class.java, "")
-                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, false)
-
-                }
-            }
-        })
 
         btnNext.setOnClickListener {
             //check InternetConnection
@@ -183,12 +134,66 @@ class LoginActivity : BaseActivity() {
 
     }
 
+    private fun observeLoginResponse(){
+        model!!.observableLoginResponse.observe(this, Observer {
+            user.token = it!!.response.access_token
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+
+            Log.d("LoginActivity", "Refresh token :" + FastSave.getInstance().getString(REFRESH_TOKEN, ""))
+            Log.d("LoginActivity", "Access token :" + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+
+            when {
+
+                it.response.isComplete && it.response.isActivated && !it.response.isSuspended -> {
+                    Log.d("LoginActivity", "IsComplete :" + it.response.isComplete)
+                    val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
+                    verificationViewModel.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+                    verificationViewModel.profileInfo.observe(this, Observer {
+                        user.name = it!!.fullName
+                        user.gender = it.gender
+                        user.profilePicturePath = it.profilePictureUrl
+                        PrefsUtils.setUserInfo(user, applicationContext)
+                        FastSave.getInstance().saveString(USER_NAME, it.fullName)
+                        FastSave.getInstance().saveString(USER_EMAIL, it.email)
+
+                        FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
+
+                        Log.d("LoginActivity", "Start MainActivity")
+                        startCertainActivity(MainActivity::class.java, "")
+                    })
+
+                }
+                it.response.isComplete && !it.response.isActivated -> {
+                    Log.d("LoginActivity", "Start Pending Activity")
+                    startCertainActivity(PendingActivity::class.java, "")
+                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
+
+                }
+                it.response.isComplete && it.response.isSuspended -> {
+                    Log.d("LoginActivity", "Start Suspending Activity")
+                    startCertainActivity(PendingActivity::class.java, "1")
+                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
+
+                }
+                else -> {
+                    Log.d("LoginActivity", "Start Complete Profile Activity")
+                    startCertainActivity(CompleteProfileActivity::class.java, "")
+                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, false)
+
+                }
+            }
+        })
+
+    }
+
     private fun observeCheckPhoneNumberLivedata() {
         authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
             dialog?.dismiss()
             if (!it.response!!.exists!!) {
+                observeLoginResponse()
                 loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
                 return@Observer
             }
@@ -254,11 +259,7 @@ class LoginActivity : BaseActivity() {
                         }
 
                         login()
-                        /* btnNext.isEnabled = true
-                         // Sign in failed, display a message and update the UI
-                         Log.w("Unable to login", "signInWithCredential:failure", task.exception)
- //                        Toast.makeText(this@LoginActivity, getString(R.string.unable_to_login), Toast.LENGTH_LONG).show()
-                         Toast.makeText(this@LoginActivity, task.exception?.message.toString(), Toast.LENGTH_LONG).show()*/
+
                     }
                 }
     }
@@ -278,6 +279,7 @@ class LoginActivity : BaseActivity() {
 
                 if (!this@LoginActivity.isFinishing && dialog != null)
                     dialog?.dismiss()
+
                 Log.d("Sh", "onVerificationCompleted:" + credential)
                 user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                 when {

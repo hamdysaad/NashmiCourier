@@ -155,7 +155,7 @@ var TUTORIAL_STATE: String = "tutorial_state"
 var DISPLAYED: String = "displayed"
 var REMOVED_ORDER_ID_FROM_LIST_QUEUE: String = "removed_order_id_from_list_queue"
 
-
+const val TWO_SECOND = 2000L
 
 //support Socket Methods
 const val SUPPORT_SEND_MESSAGE = "SendMessage"

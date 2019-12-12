@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.activity.auth.create_password
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.os.Handler
 import android.text.InputType
 import android.util.Log
 import android.view.View
@@ -23,6 +24,7 @@ import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_create_password.*
 import rx.android.schedulers.AndroidSchedulers
@@ -201,22 +203,27 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
 
         FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
         FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
+        AuthCustomDialog().showDialog(this,ACCOUNTED_CREATED)
 
-        if (userAccessToken!!.isNotEmpty()) {
-            when {
-                isActivated!! && !isSuspended!! -> {
-                    val intent = Intent(this, MainActivity::class.java)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                    startActivity(intent)
+        Handler().postDelayed({
+            if (userAccessToken!!.isNotEmpty()) {
+                when {
+                    isActivated!! && !isSuspended!! -> {
+                        val intent = Intent(this, MainActivity::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                    }
+                    isSuspended!! || !isActivated -> {
+                        startActivity(Intent(this, PendingActivity::class.java))
+                        this.finish()
+                    }
                 }
-                isSuspended!! || !isActivated -> {
-                    startActivity(Intent(this, PendingActivity::class.java))
-                    this.finish()
-                }
+            } else {
+                startActivity(Intent(this, SplashActivity::class.java))
+                finish()
             }
-        } else {
-            startActivity(Intent(this, SplashActivity::class.java))
-            finish()
-        }
+        }, TWO_SECOND)
+
+
     }
 }

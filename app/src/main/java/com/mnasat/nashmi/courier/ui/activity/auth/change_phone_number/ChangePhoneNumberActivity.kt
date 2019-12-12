@@ -57,7 +57,6 @@ class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
         }
 
         checkTextValidity(etNewPhoneNumber,btnNext)
-        observeChangePhoneNumberLiveData()
 
         btnNext.setOnClickListener(this)
         ivBack.setOnClickListener(this)
@@ -102,22 +101,8 @@ class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
                         .putExtra(FROM_CHANGE_PHONE_NUMBER,FROM_CHANGE_PHONE_NUMBER)
                         .putExtra(COUNTRY_CODE,newCountryCode)
                         .putExtra(PHONE_NUMBER,newPhoneNumber))
-              /*  CheckPhoneNumberWithPasswordModel().apply {
-                    phoneNumber = newPhoneNumber
-                    userType = USER_TYPE
-                    fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
-                    viewModel.changePhoneNumber(this)
-                }*/
 
             }
-
-        })
-    }
-
-    private fun observeChangePhoneNumberLiveData(){
-        viewModel.changePhoneNumberLiveData.observe(this, Observer {
-            if (it?.response == null) return@Observer
-
 
         })
     }
