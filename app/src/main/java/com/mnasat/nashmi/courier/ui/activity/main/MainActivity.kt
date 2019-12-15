@@ -99,6 +99,8 @@ const val MENU_BANK_ACCOUNT = 6
 const val MENU_LIVE_SUPPORT = 7
 const val MENU_CALL_US = 8
 const val MENU_SETTINGS = 9
+const val MENU_VIDEO_TUTORIAL = 10
+const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -829,6 +831,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
+        menuList.add(MenuModel(getString(R.string.video_tutorial), R.drawable.ic_video, ""))
 
 
         val layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
@@ -922,6 +925,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+
+            MENU_VIDEO_TUTORIAL ->{
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
             }
 
         }

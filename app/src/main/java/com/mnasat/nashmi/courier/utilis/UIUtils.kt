@@ -174,7 +174,6 @@ fun openWebViewActivity(url: String, titleRes: String, activity: Activity) {
     intent.putExtra("URL", url)
     intent.putExtra("TITLE", titleRes)
     activity.startActivity(intent)
-
 }
 
 
