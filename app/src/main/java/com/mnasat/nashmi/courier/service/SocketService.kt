@@ -166,10 +166,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
 
-        Handler(LOOPER).postDelayed({
-            if (event != null && parameters != null)
-                sendMessage(event, parameters)
-        }, SEND_MESSAGE_DELAY)
+        try {
+            Handler(LOOPER).postDelayed({
+                if (event != null && parameters != null)
+                    sendMessage(event, parameters)
+            }, SEND_MESSAGE_DELAY)
+
+        }catch (e: WebsocketNotConnectedException){
+
+        }
 
         if (mTimer == null)
             mTimer = Timer()
@@ -381,11 +386,17 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             if (errorType == UNAUTHORIZED /*|| errorType == DISALLOWED_OPERATION*/) {
                 try {
                     syncRefreshToken()
-                    Handler(LOOPER).postDelayed({
-                        if (isSocketConnected && event != null && parameters != null) {
-                            sendMessage(event!!, parameters!!)
-                        }
-                    }, SEND_MESSAGE_DELAY)
+
+                    try {
+                        Handler(LOOPER).postDelayed({
+                            if (isSocketConnected && event != null && parameters != null) {
+                                sendMessage(event!!, parameters!!)
+                            }
+                        }, SEND_MESSAGE_DELAY)
+
+                    }catch (e: WebsocketNotConnectedException){
+
+                    }
                 } catch (e: InterruptedException) {
                     e.printStackTrace()
                 }
@@ -519,7 +530,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         Log.v("Send lat", location.latitude.toString())
         Log.v("Send long", location.longitude.toString())
         Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
-        sendMessage(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
+        try {
+            sendMessage(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
+
+        }catch (e: WebsocketNotConnectedException){
+
+        }
     }
 
 

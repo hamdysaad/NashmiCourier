@@ -216,8 +216,8 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         })
 
         if (!isInternetConnected(context!!)) {
-            include_no_internet_support_chat_fragment.visibility = View.VISIBLE
-            recyclerChat.visibility = View.GONE
+            include_no_internet_support_chat_fragment?.visibility = View.VISIBLE
+            recyclerChat?.visibility = View.GONE
             return
         }
 
