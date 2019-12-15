@@ -308,8 +308,9 @@ class OrderDetailsActivity : BaseActivity(),
                 promoCodeContainer.visibility = View.VISIBLE
                 tvCashRequirment.visibility = View.VISIBLE
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-                tvPromoCost.text = (user?.order!!.deliveryFee - user!!.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-                tvOrderSum.text = (user?.order!!.price + user!!.order.deliveryFeeAfterDiscount + user!!.order.extraStoreFee).toString().plus(" ").plus(getString(R.string.sar))
+                val discount = user?.order!!.deliveryFee - user!!.order.deliveryFeeAfterDiscount
+                tvPromoCost.text = (discount).toString().plus(" ").plus(getString(R.string.sar))
+                tvOrderSum.text = (totalPrice - discount).toString().plus(" ").plus(getString(R.string.sar))
             }else{
                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
