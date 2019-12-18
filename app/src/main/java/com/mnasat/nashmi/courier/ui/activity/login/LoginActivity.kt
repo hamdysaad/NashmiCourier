@@ -70,7 +70,6 @@ class LoginActivity : BaseActivity() {
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
 
-
         btn_langauge.setOnClickListener {
             changeLanguage()
         }
@@ -188,6 +187,7 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun observeCheckPhoneNumberLivedata() {
+        btnNext.isEnabled = true
         authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 

@@ -35,6 +35,9 @@ class AuthCustomDialog {
     var dialog: Dialog? = null
     var context: Context? = null
     var ivGif: GifImageView? = null
+    var tvText: TextView? = null
+    var tvPhoneIsRegistered: TextView? = null
+    var ivChecked: ImageView? = null
 
     fun showDialog(activity: Activity, type: Int) {
         dialog = Dialog(activity)
@@ -44,6 +47,9 @@ class AuthCustomDialog {
         dialog?.setCancelable(true)
 
         ivGif = dialog?.findViewById(R.id.ivGif)
+        tvText = dialog?.findViewById(R.id.tvText)
+        tvPhoneIsRegistered = dialog?.findViewById(R.id.tvPhoneIsRegistered)
+        ivChecked = dialog?.findViewById(R.id.ivChecked)
 
         checkDialogType(type)
 
@@ -56,7 +62,7 @@ class AuthCustomDialog {
         dialog?.show()
     }
 
-    fun dismissDialog() {
+    private fun dismissDialog() {
         dialog?.dismiss()
     }
 
@@ -67,20 +73,25 @@ class AuthCustomDialog {
                 ivGif?.setImageResource(R.drawable.ic_change_password_gif)
             }
             LOG_IN -> {
+                tvText?.text = context?.getString(R.string.sign_in_sucess)
                 ivGif?.setImageResource(R.drawable.login_gif)
 
             }
             CHANGE_PHONE_NUMBER -> {
+                tvText?.text = context?.getString(R.string.phone_number_changed_successfully)
                 ivGif?.setImageResource(R.drawable.change_phone_number_gif)
 
             }
             CANT_CHANGE_PHONE_NUMBER -> {
+                tvPhoneIsRegistered?.visibility = View.VISIBLE
+                tvText?.text = context?.getString(R.string.cant_change_phone_number)
+                tvText?.setTextColor(ContextCompat.getColor(context!!,R.color.flames))
                 ivGif?.setImageResource(R.drawable.not_changed_phone_number_gif)
-
+                ivChecked?.setImageResource(R.drawable.ic_error_red)
             }
             ACCOUNTED_CREATED -> {
                 ivGif?.setImageResource(R.drawable.create_password_gif)
-
+                tvText?.text = context?.getString(R.string.account_successfully_created)
             }
         }
     }

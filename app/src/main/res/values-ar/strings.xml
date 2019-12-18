@@ -373,6 +373,10 @@
     <string name="the_number_is_registered_with_another_account">الرقم مسجل بحساب اخر</string>
     <string name="phone_numbers_shouldnt_be_the_same">لا يمكن ادخال نفس الرقم</string>
     <string name="video_tutorial">فيديو تعليمي</string>
+    <string name="sign_in_sucess">تم تسجيل الدخول بنجاح</string>
+    <string name="phone_number_changed_successfully">تم تغيير رقم الحساب بنجاح</string>
+    <string name="cant_change_phone_number">لا يمكن تغير الرقم</string>
+    <string name="account_successfully_created">تم إنشاء الحساب بنجاح</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

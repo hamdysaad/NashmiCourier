@@ -362,6 +362,10 @@
     <string name="the_number_is_registered_with_another_account">The number is registered with another account</string>
     <string name="phone_numbers_shouldnt_be_the_same">Current and new phone numbers shouldn\'t be the same</string>
     <string name="video_tutorial">Video tutorial</string>
+    <string name="sign_in_sucess">Sign-in successful</string>
+    <string name="phone_number_changed_successfully">Account number changed successfully</string>
+    <string name="cant_change_phone_number">The number cannot be changed</string>
+    <string name="account_successfully_created">Account successfully created</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

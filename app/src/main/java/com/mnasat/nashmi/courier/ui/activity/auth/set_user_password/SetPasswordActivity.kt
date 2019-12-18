@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.auth.set_user_password
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -35,6 +36,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
     private var countryCode: String? = ""
     private var phoneNumber = ""
 
+    @SuppressLint("SetTextI18n")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_set_password)
@@ -45,10 +47,11 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
         countryCode = intent.getStringExtra(COUNTRY_CODE)
         phoneNumber = intent.getStringExtra(PHONE_NUMBER)
 
+        etUserNumber.text = /*countryCode+*/phoneNumber
+
         observeLoginWithPasswordResponse()
 
-        checkTextValidity(etUserNumber,etPassword)
-        checkTextValidity(etPassword,etUserNumber)
+        checkTextValidity(etPassword)
 
         tvForgetPassword.setOnClickListener(this)
         btnConfirm.setOnClickListener(this)
@@ -56,12 +59,12 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 
-    private fun checkTextValidity(editTextChanges: EditText, editText1: EditText){
+    private fun checkTextValidity(editTextChanges: EditText){
         RxTextView.textChanges(editTextChanges).debounce(0, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe {
                     when {
-                        editTextChanges.text.toString().isNotEmpty() && editText1.text.toString().isNotEmpty() -> {
+                        editTextChanges.text.toString().isNotEmpty() -> {
                             btnConfirm.setBackgroundResource(R.drawable.active_btn_rounded_bg)
                         }
                         else -> {
@@ -98,10 +101,10 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
                 if (checkValidation()) {
                     LoginWithPasswordModel().apply {
                         phoneNumber = when {
-                            etUserNumber.text.toString().trim().length > 9 && etUserNumber.text.toString().trim().startsWith("0") ->
+                            /*etUserNumber.text.toString()*/this@SetPasswordActivity.phoneNumber.trim().length > 9 && /*etUserNumber.text.toString()*/this@SetPasswordActivity.phoneNumber.trim().startsWith("0") ->
                                  countryCode + "" + etUserNumber.text.toString().trim().substring(1)
 
-                            else -> countryCode + "" + etUserNumber.text.toString().trim()
+                            else -> countryCode + "" + /*etUserNumber.text.toString()*/this@SetPasswordActivity.phoneNumber.trim()
                         }
                         password = etPassword.text.toString().trim()
                         fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
