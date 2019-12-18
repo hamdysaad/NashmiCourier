@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
@@ -46,7 +47,9 @@ import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -448,6 +451,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var mConnectionClassManager: ConnectionClassManager? = null
     private var mDeviceBandwidthSampler: DeviceBandwidthSampler? = null
     private var connectionChangedListener: ConnectionChangedListener? = null
+    private lateinit var authViewModel: AuthViewModel
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -456,6 +461,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
+        authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
         initFacebookConnectivityStrength()
 
@@ -986,9 +992,37 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 tvName.text = it.fullName
 //                initIntercomUserData()
+
+                checkPhoneNumberWithPassword(it.phoneNumber)
+                observeCheckPhoneNumberLiveData(it.phoneNumber)
             }
         })
     }
+
+
+    private fun checkPhoneNumberWithPassword(phoneNumber: String) {
+        CheckPhoneNumberWithPasswordModel().apply {
+            this.phoneNumber = phoneNumber
+            userType = USER_TYPE
+            authViewModel.checkPhoneNumberWithPassword(this)
+        }
+
+    }
+
+    private fun observeCheckPhoneNumberLiveData(phoneNumber: String) {
+        authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
+
+            if (!it.response!!.hasPassword!!) {
+                startActivity(Intent(this,CreatePasswordActivity::class.java)
+                        .putExtra(FROM_MAIN_ACTIVITY,FROM_MAIN_ACTIVITY)
+                        .putExtra(USER_PHONE_NUMBER,phoneNumber))
+                return@Observer
+            }
+
+        })
+    }
+
 
 
 /*
