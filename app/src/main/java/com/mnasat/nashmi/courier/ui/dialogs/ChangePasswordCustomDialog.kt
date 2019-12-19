@@ -105,18 +105,23 @@ class ChangePasswordCustomDialog : View.OnClickListener {
     }
 
     private fun setIcVisibilityIcon(){
-        if (isClicked) {
-            isClicked = false
-            ivCurrentPasswordVisibility?.setImageResource(R.drawable.ic_password_invisible)
-            ivNewPasswordVisibility?.setImageResource(R.drawable.ic_password_invisible)
-            etCurrentPassword?.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-            etNewPassword?.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-        } else {
-            isClicked = true
-            ivCurrentPasswordVisibility?.setImageResource(R.drawable.ic_password_visible)
-            ivNewPasswordVisibility?.setImageResource(R.drawable.ic_password_visible)
-            etNewPassword?.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-            etCurrentPassword?.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+        when {
+            isClicked -> {
+                isClicked = false
+                ivCurrentPasswordVisibility?.setImageResource(R.drawable.ic_password_invisible)
+                ivNewPasswordVisibility?.setImageResource(R.drawable.ic_password_invisible)
+                etCurrentPassword?.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                etNewPassword?.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                etConfirmPassword?.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            }
+            else -> {
+                isClicked = true
+                ivCurrentPasswordVisibility?.setImageResource(R.drawable.ic_password_visible)
+                ivNewPasswordVisibility?.setImageResource(R.drawable.ic_password_visible)
+                etNewPassword?.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                etCurrentPassword?.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                etConfirmPassword?.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            }
         }
     }
 
