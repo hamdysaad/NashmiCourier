@@ -140,6 +140,9 @@ object Parser {
                 messageResponse.locationUrl!!.latitude = locationObject.get("latitude").asDouble
                 messageResponse.locationUrl!!.longitude = locationObject.get("longitude").asDouble
             }
+            MessageResponse.VOICE -> {
+                messageResponse.voiceNoteUrl = jsonObject.get("voiceNoteUrl").asString
+            }
         }
 
 

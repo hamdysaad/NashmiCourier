@@ -28,7 +28,7 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
 
     private lateinit var connectivityReceiver: SocketConnectivityReceiver
     private val myBinder = LocalBinder()
-    private var isConnected: Boolean = false
+    var isConnected: Boolean = false
     private var event: String = ""
     private lateinit var parameters: Any
 
@@ -153,7 +153,7 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
 
     private fun doConnectSocket() {
         if (!isConnected) {
-            connection = WebSocketHubConnectionP2(SUPPORT_SOCKET_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN,""))
+            connection = WebSocketHubConnectionP2(SUPPORT_SOCKET_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
             val connect = SocketConnection()
             Thread(connect).start()
             connection.addListener(this)

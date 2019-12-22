@@ -98,7 +98,6 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
         editedEmail = PrefsUtils.getUserInfo(activity!!).email
         editedGender = PrefsUtils.getUserInfo(activity!!).gender
 
-
         //load info from local
         user = PrefsUtils.getUserInfo(activity!!)
         rootView.et_full_name_personal_profile.setText(FastSave.getInstance().getString(USER_NAME,""))
@@ -204,6 +203,8 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.pickupLocationFragment)
         })
+
+        etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER,"")
 
         phoneNumberContainer.setOnClickListener(this)
         passwordContainer.setOnClickListener(this)

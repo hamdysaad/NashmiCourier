@@ -53,6 +53,7 @@ class MessageResponse() : Serializable {
         const val TEXT = 1
         const val IMAGE = 2
         const val LOCATION = 3
+        const val VOICE = 4
 
     }
 }

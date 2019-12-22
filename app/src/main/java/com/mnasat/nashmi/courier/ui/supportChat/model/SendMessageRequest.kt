@@ -21,6 +21,10 @@ class SendMessageRequest {
     @Expose
     var type: Int = 0
 
+    @SerializedName("voiceNoteBase64")
+    @Expose
+    var voiceNoteBase64 : String? = null
+
     @SerializedName("imageBase64")
     @Expose
     var imageBase64: String = ""

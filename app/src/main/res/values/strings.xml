@@ -366,6 +366,8 @@
     <string name="phone_number_changed_successfully">Account number changed successfully</string>
     <string name="cant_change_phone_number">The number cannot be changed</string>
     <string name="account_successfully_created">Account successfully created</string>
+    <string name="swipe_to_cancel">Swipe to cancel</string>
+    <string name="hold_to_record">Hold to record</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

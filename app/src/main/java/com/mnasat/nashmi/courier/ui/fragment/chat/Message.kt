@@ -44,18 +44,20 @@ class Message private constructor() {
     }
 
     companion object {
-        val RECEIVER_CONST = 16
+        const val RECEIVER_CONST = 5
 
-        val TYPE_TEXT_SENT = 1
-        val TYPE_IMAGE_SEND = 2
-        val TYPE_LOCATION_SEND = 3
+        const  val TYPE_TEXT_SENT = 1
+        const val TYPE_IMAGE_SEND = 2
+        const  val TYPE_LOCATION_SEND = 3
+        const val TYPE_VOICE_SEND = 4
 
-        val TYPE_TEXT_RECEIVED = TYPE_TEXT_SENT * RECEIVER_CONST
-        val TYPE_IMAGE_RECEIVED = TYPE_IMAGE_SEND * RECEIVER_CONST
-        val TYPE_LOCATION_RECEIVED = TYPE_LOCATION_SEND * RECEIVER_CONST
+        const val TYPE_TEXT_RECEIVED = TYPE_TEXT_SENT * RECEIVER_CONST
+        const  val TYPE_IMAGE_RECEIVED = TYPE_IMAGE_SEND * RECEIVER_CONST
+        const val TYPE_LOCATION_RECEIVED = TYPE_LOCATION_SEND * RECEIVER_CONST
+        const val TYPE_VOICE_RECEIVED = TYPE_VOICE_SEND * RECEIVER_CONST
 
-        val TYPE_LOG = 7
-        val TYPE_ACTION = 8
+        const  val TYPE_LOG = 70
+        const val TYPE_ACTION = 80
 
 
 

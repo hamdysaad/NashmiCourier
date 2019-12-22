@@ -377,6 +377,8 @@
     <string name="phone_number_changed_successfully">تم تغيير رقم الحساب بنجاح</string>
     <string name="cant_change_phone_number">لا يمكن تغير الرقم</string>
     <string name="account_successfully_created">تم إنشاء الحساب بنجاح</string>
+    <string name="swipe_to_cancel">اسحب للإلغاء</string>
+    <string name="hold_to_record">اضغط مع الاستمرار للتسجيل</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
