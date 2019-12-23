@@ -264,7 +264,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="10dp"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
         <!--normal footer-->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/normal_footer_chat_screen"
@@ -292,6 +294,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true"
                 android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
                 android:layout_toStartOf="@id/cl_footer_chat_frame"
                 android:background="@drawable/send_message_background"
                 android:drawablePadding="20dp"
@@ -305,6 +308,7 @@
                 app:layout_constraintBottom_toBottomOf="@id/cl_footer_chat_frame"
                 app:layout_constraintEnd_toStartOf="@+id/cl_footer_chat_frame"
                 app:layout_constraintStart_toEndOf="@+id/btnChatActions"
+                app:layout_constraintTop_toTopOf="@+id/btnChatActions"
                 tools:ignore="Autofill" />
 
 
@@ -331,8 +335,10 @@
                     android:id="@+id/cl_chat_buttons_footer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="2dp"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent">
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
 
                     <ImageButton

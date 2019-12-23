@@ -38,6 +38,14 @@ class MessageResponse() : Serializable {
     @Expose
     var location: Location? = Location()
 
+    @SerializedName("voiceNoteUrl")
+    @Expose
+    var voiceNoteUrl: String? = null
+
+    @SerializedName("messageDate")
+    @Expose
+    var messageDate: String = ""
+
     inner class Location() {
         @SerializedName("latitude")
         @Expose

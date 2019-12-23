@@ -23,12 +23,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
+import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
@@ -57,9 +59,11 @@ import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
+import rx.android.schedulers.AndroidSchedulers
 import java.io.File
 import java.net.ConnectException
 import java.net.UnknownHostException
+import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 import kotlin.collections.ArrayList
@@ -82,11 +86,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         when (type) {
             SELECT_IMAGE -> {
-                if (NetworkingUtils.isNetworkConnected)
-                    openPickupImageDialog(this, activity!!)
-                else
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-
+               selectImage()
             }
             ISSUING_INVOICE -> {
                 when {
@@ -102,19 +102,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 }
             }
             SHARE_LOCATION -> {
-                val locationUtils = LocationUtils()
-                locationUtils.getCurrentLatLng(activity!!)
-                locationUtils.currentLatLng.observe(this, androidx.lifecycle.Observer {
-                    val messageRequest = MessageRequest()
-                    if (user?.order != null)
-                        messageRequest.orderId = user!!.order.id
-                    else
-                        messageRequest.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                    messageRequest.type = MessageResponse.LOCATION
-                    messageRequest.location!!.latitude = it!!.latitude
-                    messageRequest.location!!.longitude = it.longitude
-                    model.sendMessage(messageRequest)
-                })
+
+                shareLocation()
+
             }
             CANCEL_ORDER -> {
                 if (NetworkingUtils.isNetworkConnected) {
@@ -157,6 +147,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
         }
     }
+
+
 
 
     private var mAdapter: RecyclerView.Adapter<*>? = null
@@ -220,6 +212,22 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             } else
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
+
+        RxTextView.textChanges(et_write_message_chat_screen!!).debounce(0, TimeUnit.SECONDS)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe {
+                    try {
+                        if (et_write_message_chat_screen.text.toString().trim().isEmpty()) {
+                            btn_send_message.visibility = View.GONE
+                            cl_chat_buttons_footer.visibility = View.VISIBLE
+                        } else {
+                            btn_send_message.visibility = View.VISIBLE
+                            cl_chat_buttons_footer.visibility = View.GONE
+                        }
+
+                    } catch (e: java.lang.Exception) {
+                    }
+                }
 
 
 
@@ -286,6 +294,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         btn_send_message.setOnClickListener(this)
         iv_bill_headr_chat.setOnClickListener(this)
         btnLocation.setOnClickListener(this)
+        ib_image_chat_horizontal.setOnClickListener(this)
+        ib_location_chat_horizontal.setOnClickListener(this)
     }
 
 
@@ -471,9 +481,38 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
+            ib_location_chat_horizontal ->{
+                shareLocation()
+            }
+
+            ib_image_chat_horizontal ->{
+                selectImage()
+            }
         }
     }
 
+    private fun shareLocation() {
+        val locationUtils = LocationUtils()
+        locationUtils.getCurrentLatLng(activity!!)
+        locationUtils.currentLatLng.observe(this, androidx.lifecycle.Observer {
+            val messageRequest = MessageRequest()
+            if (user?.order != null)
+                messageRequest.orderId = user!!.order.id
+            else
+                messageRequest.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+            messageRequest.type = MessageResponse.LOCATION
+            messageRequest.location!!.latitude = it!!.latitude
+            messageRequest.location!!.longitude = it.longitude
+            model.sendMessage(messageRequest)
+        })
+    }
+
+    private fun selectImage() {
+        if (NetworkingUtils.isNetworkConnected)
+            openPickupImageDialog(this, activity!!)
+        else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+    }
 
     override fun onAttach(activity: Context) {
         super.onAttach(activity)

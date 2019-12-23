@@ -5,24 +5,22 @@
     android:layout_marginTop="3dp">
 
 
-    <ImageView
-        android:id="@+id/iv_chat_voice_received"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginEnd="5dp"
-        android:contentDescription="@null"
-        android:src="@drawable/icon_awesome_play_circle"
+    <include
+        android:id="@+id/include_chat_voice_player_received"
+        layout="@layout/layout_chat_voice_player"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <include
         android:id="@+id/include_message_time"
-        layout="@layout/layout_chat_time_received"
-        android:layout_width="match_parent"
+        layout="@layout/layout_chat_time_sent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="visible"
-        app:layout_constraintEnd_toEndOf="@id/iv_chat_voice_received"
-        app:layout_constraintStart_toStartOf="@id/iv_chat_voice_received"
-        app:layout_constraintTop_toBottomOf="@id/iv_chat_voice_received" />
+        app:layout_constraintStart_toStartOf="@id/include_chat_voice_player_received"
+        app:layout_constraintTop_toBottomOf="@id/include_chat_voice_player_received" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

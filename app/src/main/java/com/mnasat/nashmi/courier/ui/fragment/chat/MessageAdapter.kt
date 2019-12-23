@@ -72,6 +72,14 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
         val message = mMessages[position]
 
 
+        //message time
+        if (message.time.isNullOrEmpty()) {
+            viewHolder.mTimeView!!.visibility = View.GONE
+        } else {
+            viewHolder.mTimeView!!.visibility = View.VISIBLE
+            viewHolder.mTimeView!!.text = message.time
+        }
+
         when (message.type) {
             Message.TYPE_IMAGE_SEND -> {
                 viewHolder.setImageMessage(message.message!!)
@@ -101,7 +109,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
 
             Message.TYPE_VOICE_RECEIVED, Message.TYPE_VOICE_SEND -> {
                 disableSeekbarTouch(viewHolder)
-                viewHolder.ivVoicePause!!.setOnClickListener {
+                viewHolder.ivVoicePause?.setOnClickListener {
                     if (!hasPlayingVoice) {
                         initPlayer(message)
                         initClockHandler(viewHolder)
@@ -215,6 +223,8 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
         player!!.stop()
         hasPlayingVoice = false
     }
+
+
     override fun getItemViewType(position: Int): Int {
         messageType = mMessages[position].type
         return mMessages[position].type
@@ -227,17 +237,19 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
         var ivVoicePause: ImageView? = null
         var seekBarVoice: SeekBar? = null
         var tvVoiceTimer: TextView? = null
+        var mTimeView: TextView? = null
 
         init {
+            mTimeView = itemView.findViewById(R.id.tv_time_item_chat) as TextView
 
             when (messageType) {
                 Message.TYPE_TEXT_SENT ->{
                     mMessageView = itemView.findViewById(R.id.tv_chat_message_sent) as TextView
-                    itemView.findViewById<ConstraintLayout>(R.id.include_message_time).visibility = View.GONE
+//                    itemView.findViewById<ConstraintLayout>(R.id.include_message_time).visibility = View.GONE
                 }
                 Message.TYPE_TEXT_RECEIVED -> {
                     mMessageView = itemView.findViewById(R.id.tv_chat_message_received) as TextView
-                    itemView.findViewById<ConstraintLayout>(R.id.include_message_time).visibility = View.GONE
+//                    itemView.findViewById<ConstraintLayout>(R.id.include_message_time).visibility = View.GONE
                 }
                 Message.TYPE_IMAGE_SEND -> mImageView = itemView.findViewById(R.id.iv_chat_image_sent) as RoundedImageView
                 Message.TYPE_IMAGE_RECEIVED -> mImageView = itemView.findViewById(R.id.iv_chat_image_received) as RoundedImageView
@@ -288,8 +300,6 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
                 System.out.println(e)
             }
         }
-
-
         fun rotateImage(imgURL: String): Bitmap {
             val url = URL(imgURL)
             val image = BitmapFactory.decodeStream(url.openConnection().getInputStream())
@@ -298,7 +308,6 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
 
             return rotate(image, -90)
         }
-
         private fun rotate(bm: Bitmap, rotation: Int): Bitmap {
             if (rotation != 0) {
                 val matrix = Matrix()
