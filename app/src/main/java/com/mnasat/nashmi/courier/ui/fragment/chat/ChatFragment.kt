@@ -49,7 +49,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.order_details.OrderDetailsDialog
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.VoiceRecorderDelegate
-import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.fileConverter
+//import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.fileConverter
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
@@ -270,17 +270,17 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     val request = MessageRequest()
                     request.orderId = orderId
                     request.type = MessageResponse.VOICE
-                    fileConverter(activity!!, object : VoiceRecorderDelegate {
+                    /*fileConverter(activity!!, object : VoiceRecorderDelegate {
                         override fun onFileConverted(convertedFile: File) {
                             val bytes = convertedFile.readBytes()
                             request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
                             model.sendMessage(request)
                         }
-                    })
+                    })*/
 
-                    /*  val bytes = File(RecordHelper.fileName).readBytes()
+                      val bytes = File(RecordHelper.fileName).readBytes()
                       request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                      model.sendMessage(request)*/
+                      model.sendMessage(request)
 
                 }
             }

@@ -1,3 +1,4 @@
+/*
 package com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment
 
 import android.app.Activity
@@ -35,3 +36,4 @@ fun fileConverter(activity: Activity , voiceRecorderDelegate: VoiceRecorderDeleg
          // Start conversion
             .convert()
 }
+*/

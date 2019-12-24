@@ -44,6 +44,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportChatActivity
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
+import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.fileName
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.permissionToRecordAccepted
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.player
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.recorder
@@ -207,17 +208,17 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                     val request = SendMessageRequest()
                     request.chatSessionId = sessionInfo.id
                     request.type = MessageResponse.VOICE
-                    fileConverter(activity!!, object : VoiceRecorderDelegate {
+                  /*  fileConverter(activity!!, object : VoiceRecorderDelegate {
                         override fun onFileConverted(convertedFile: File) {
                             val bytes = convertedFile.readBytes()
                             request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
                             socketViewModel.sendMessage(request)
                             Log.d(TAG, "voice is sent " + request.voiceNoteBase64)
                         }
-                    })
-                    /* val bytes = File(fileName).readBytes()
+                    })*/
+                     val bytes = File(fileName).readBytes()
                      request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                     socketViewModel.sendMessage(request)*/
+                     socketViewModel.sendMessage(request)
 
                 }
             }
