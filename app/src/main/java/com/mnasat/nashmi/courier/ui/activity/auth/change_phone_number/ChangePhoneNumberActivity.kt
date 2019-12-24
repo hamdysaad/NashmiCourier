@@ -47,16 +47,17 @@ class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
             when {
                 currentCountryCode.startsWith("+2") -> {
                     tvCurrentCountryCode.text = "+20"
-                    etCurrentPhoneNumber.setText(currentCountryCode.substring(2))
+                    etCurrentPhoneNumber.text = currentCountryCode.substring(2)
                 }
                 else -> {
                     tvCurrentCountryCode.text = "+966"
-                    etCurrentPhoneNumber.setText(currentCountryCode.substring(5))
+                    etCurrentPhoneNumber.text = currentCountryCode.substring(5)
                 }
             }
         }
 
         checkTextValidity(etNewPhoneNumber,btnNext)
+        observeErrorMessage()
 
         btnNext.setOnClickListener(this)
         ivBack.setOnClickListener(this)
@@ -104,6 +105,13 @@ class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
 
             }
 
+        })
+    }
+
+    private fun observeErrorMessage(){
+        viewModel.errorMessageLiveData.observe(this, Observer {
+            if (it == null) return@Observer
+            Toast.makeText(this,it,Toast.LENGTH_SHORT).show()
         })
     }
 

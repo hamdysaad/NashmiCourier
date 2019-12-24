@@ -8,6 +8,7 @@ import android.os.Handler
 import android.text.InputType
 import android.view.View
 import android.widget.EditText
+import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
@@ -50,6 +51,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
         etUserNumber.text = /*countryCode+*/phoneNumber
 
         observeLoginWithPasswordResponse()
+        observeErrorMessage()
 
         checkTextValidity(etPassword)
 
@@ -88,6 +90,12 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+    private fun observeErrorMessage(){
+        viewModel.errorMessageLiveData.observe(this, Observer {
+            if (it == null) return@Observer
+            Toast.makeText(this,it, Toast.LENGTH_SHORT).show()
+        })
+    }
 
     override fun onClick(v: View?) {
         when(v){

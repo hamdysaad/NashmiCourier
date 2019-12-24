@@ -16,6 +16,7 @@ import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneN
 class AuthViewModel() : ViewModel() {
 
     private var authRepository = AuthRepository()
+    var errorMessageLiveData: LiveData<String> = authRepository.errorMessageLiveData
 
     var userPasswordLiveData : LiveData<SetUserPasswordResponse> = authRepository.userPasswordResponseLiveData
     fun setUserPassword(request: SetUserPasswordModel){

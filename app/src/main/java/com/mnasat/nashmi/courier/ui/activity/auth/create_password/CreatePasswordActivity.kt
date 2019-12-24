@@ -8,6 +8,7 @@ import android.text.InputType
 import android.util.Log
 import android.view.View
 import android.widget.EditText
+import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
@@ -70,6 +71,7 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
         checkTextValidity(etConfirmPassword, etPassword, etUserNumber)
 
         observeSetUserPasswordResponse()
+        observeErrorMessage()
 
         ivPasswordVisibility.setOnClickListener(this)
         btnConfirm.setOnClickListener(this)
@@ -177,6 +179,13 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
             if (it?.response == null) return@Observer
 
             checkDriverState(it)
+        })
+    }
+
+    private fun observeErrorMessage(){
+        viewModel.errorMessageLiveData.observe(this, Observer {
+            if (it == null) return@Observer
+            Toast.makeText(this,it,Toast.LENGTH_SHORT).show()
         })
     }
 

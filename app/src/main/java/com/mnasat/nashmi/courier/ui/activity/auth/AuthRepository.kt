@@ -23,6 +23,8 @@ import retrofit2.Response
 class AuthRepository {
 
     private val disposables = CompositeDisposable()
+    var _errorMessageLiveData: MutableLiveData<String> = MutableLiveData()
+    var errorMessageLiveData: LiveData<String> = _errorMessageLiveData
 
 
     var _userPasswordResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()
@@ -43,7 +45,10 @@ class AuthRepository {
 
                     override fun onNext(response: Response<SetUserPasswordResponse>) {
                         val userPasswordResponse = response.body()
-                        _userPasswordResponseLiveData.postValue(userPasswordResponse)
+                        when {
+                            response.isSuccessful -> _userPasswordResponseLiveData.postValue(userPasswordResponse)
+                            else -> _errorMessageLiveData.postValue(userPasswordResponse?.message)
+                        }
 
                     }
 
@@ -55,8 +60,6 @@ class AuthRepository {
                 })
 
     }
-
-
 
 
     var _validatePhoneNumberResponseLiveData: MutableLiveData<ValidatePhoneNumberResponse> = MutableLiveData()
@@ -77,7 +80,10 @@ class AuthRepository {
 
                     override fun onNext(response: Response<ValidatePhoneNumberResponse>) {
                         val validatePhoneNumberResponse = response.body()
-                        _validatePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
+                        when {
+                            response.isSuccessful -> _validatePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
+                            else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
+                        }
 
                     }
 
@@ -89,7 +95,6 @@ class AuthRepository {
                 })
 
     }
-
 
 
     var _checkPhoneWithPasswordResponseLiveData: MutableLiveData<CheckPhoneNumberWithPasswordResponse> = MutableLiveData()
@@ -110,8 +115,10 @@ class AuthRepository {
 
                     override fun onNext(response: Response<CheckPhoneNumberWithPasswordResponse>) {
                         val validatePhoneNumberResponse = response.body()
-                        _checkPhoneWithPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
-
+                        when {
+                            response.isSuccessful -> _checkPhoneWithPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
+                            else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
+                        }
                     }
 
                     override fun onError(e: Throwable) {
@@ -142,7 +149,10 @@ class AuthRepository {
 
                     override fun onNext(response: Response<SetUserPasswordResponse>) {
                         val validatePhoneNumberResponse = response.body()
-                        _changePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
+                        when {
+                            response.isSuccessful -> _changePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
+                            else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
+                        }
 
                     }
 
@@ -154,7 +164,6 @@ class AuthRepository {
                 })
 
     }
-
 
 
     var _forgetPasswordResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()
@@ -175,8 +184,10 @@ class AuthRepository {
 
                     override fun onNext(response: Response<SetUserPasswordResponse>) {
                         val validatePhoneNumberResponse = response.body()
-                        _forgetPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
-
+                        when {
+                            response.isSuccessful -> _forgetPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
+                            else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
+                        }
                     }
 
                     override fun onError(e: Throwable) {
@@ -207,8 +218,10 @@ class AuthRepository {
 
                     override fun onNext(response: Response<CheckPhoneNumberWithPasswordResponse>) {
                         val checkHasResponse = response.body()
-                        _checkHasPasswordResponseLiveData.postValue(checkHasResponse)
-
+                        when {
+                            response.isSuccessful -> _checkHasPasswordResponseLiveData.postValue(checkHasResponse)
+                            else -> _errorMessageLiveData.postValue(checkHasResponse?.message)
+                        }
                     }
 
                     override fun onError(e: Throwable) {
@@ -219,9 +232,6 @@ class AuthRepository {
                 })
 
     }
-
-
-
 
 
     var _changePasswordResponseLiveData: MutableLiveData<ChangePasswordResponse> = MutableLiveData()
@@ -242,8 +252,10 @@ class AuthRepository {
 
                     override fun onNext(response: Response<ChangePasswordResponse>) {
                         val changePasswordResponse = response.body()
-                        _changePasswordResponseLiveData.postValue(changePasswordResponse)
-
+                        when {
+                            response.isSuccessful -> _changePasswordResponseLiveData.postValue(changePasswordResponse)
+                            else -> _errorMessageLiveData.postValue(changePasswordResponse?.message)
+                        }
                     }
 
                     override fun onError(e: Throwable) {
@@ -254,8 +266,6 @@ class AuthRepository {
                 })
 
     }
-
-
 
 
     var _loginWithPasswordResponseLiveData: MutableLiveData<ChangePasswordResponse> = MutableLiveData()
@@ -276,7 +286,11 @@ class AuthRepository {
 
                     override fun onNext(response: Response<ChangePasswordResponse>) {
                         val changePasswordResponse = response.body()
-                        _loginWithPasswordResponseLiveData.postValue(changePasswordResponse)
+                        when {
+                            response.isSuccessful -> _loginWithPasswordResponseLiveData.postValue(changePasswordResponse)
+                            else -> _errorMessageLiveData.postValue(changePasswordResponse?.message)
+                        }
+
 
                     }
 

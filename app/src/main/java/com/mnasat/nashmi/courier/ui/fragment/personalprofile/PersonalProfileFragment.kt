@@ -184,6 +184,13 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
         })
     }
 
+    private fun observeErrorMessage(){
+        authViewModel.errorMessageLiveData.observe(this, Observer {
+            if (it == null) return@Observer
+            Toast.makeText(activity,it,Toast.LENGTH_SHORT).show()
+        })
+    }
+
     private fun checkDriverState(it: ChangePasswordResponse){
 
         val userAccessToken = it.response!!.accessToken
@@ -210,6 +217,7 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickLi
         passwordContainer.setOnClickListener(this)
 
         observeChangePasswordLiveData()
+        observeErrorMessage()
     }
 
 
