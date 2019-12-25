@@ -129,6 +129,7 @@ class LoginActivity : BaseActivity() {
             phoneNumber = "+" + countryCode + "" + this@LoginActivity.phoneNumber
             userType = USER_TYPE
             authViewModel.checkPhoneNumberWithPassword(this)
+            authViewModel.prepareFCMToken()
         }
 
     }

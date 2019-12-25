@@ -117,6 +117,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
                         password = etPassword.text.toString().trim()
                         fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
                         viewModel.loginWithPassword(this)
+
                     }
                 }
             }

@@ -27,8 +27,8 @@ import io.fabric.sdk.android.Fabric
 //import io.intercom.android.sdk.Intercom
 import android.app.AlarmManager
 import android.app.PendingIntent
-import cafe.adriel.androidaudioconverter.AndroidAudioConverter
-import cafe.adriel.androidaudioconverter.callback.ILoadCallback
+/*import cafe.adriel.androidaudioconverter.AndroidAudioConverter
+import cafe.adriel.androidaudioconverter.callback.ILoadCallback*/
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -79,11 +79,11 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
         FCMManager.prepareFCMToken(baseContext)
         subscribeMainTopic()
 
-        initAudioConverter()
+//        initAudioConverter()
 
     }
 
-    private fun initAudioConverter(){
+/*    private fun initAudioConverter(){
         AndroidAudioConverter.load(this, object : ILoadCallback {
             override fun onSuccess() {
                 // Great!
@@ -93,7 +93,7 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
                 // FFmpeg is not supported by device
             }
         })
-    }
+    }*/
 
     private fun createNotificationChannel(channelType : String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

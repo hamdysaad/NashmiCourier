@@ -2,6 +2,8 @@ package com.mnasat.nashmi.courier.ui.activity.auth
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
+import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
@@ -11,9 +13,22 @@ import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordMod
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
+import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 
 class AuthViewModel() : ViewModel() {
+    private var myJob: Job? = null
+
+    fun prepareFCMToken(){
+        myJob = CoroutineScope(Dispatchers.Main).launch {
+           FastSave.getInstance().saveString(FIREBASE_TOKEN,FCMManager.generateFCMToken())
+        }
+    }
+
 
     private var authRepository = AuthRepository()
     var errorMessageLiveData: LiveData<String> = authRepository.errorMessageLiveData
@@ -47,6 +62,7 @@ class AuthViewModel() : ViewModel() {
 
     var loginWithPasswordResponseLiveData : LiveData<ChangePasswordResponse> = authRepository.loginWithPasswordResponseLiveData
     fun loginWithPassword(request: LoginWithPasswordModel){
+
         authRepository.loginWithPassword(request)
     }
 
