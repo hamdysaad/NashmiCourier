@@ -19,6 +19,9 @@
         <entry key="group_416" value="ic_promo" />
         <entry key="group_442" value="ic_promo_code" />
         <entry key="group_482" value="empty_bank_accounts_image" />
+        <entry key="group_510" value="ic_change_password_gif" />
+        <entry key="group_563" value="ic_pin_edit" />
+        <entry key="group_570" value="header_change_phone_number" />
         <entry key="group_72" value="ic_small_back" />
         <entry key="group_94" value="ic_phone_call" />
         <entry key="ic_cancel" value="ic_white_cancel" />
@@ -27,8 +30,13 @@
         <entry key="ic_map_pin" value="ic_map_pin_yellow" />
         <entry key="icon_awesome_check_circle" value="ic_primary_active" />
         <entry key="icon_awesome_check_circle_1" value="ic_primary_dimmed" />
+        <entry key="icon_awesome_play_circle" value="ic_video" />
+        <entry key="icon_ionic_ios_close_circle" value="ic_error_red" />
+        <entry key="icon_ionic_ios_eye" value="ic_password_visible" />
+        <entry key="icon_ionic_ios_eye_off" value="ic_password_invisible" />
         <entry key="icon_ionic_md_add_circle_outline" value="ic_add_bank_account" />
         <entry key="line_59" value="gray_line" />
+        <entry key="path_568" value="yellow_line" />
         <entry key="s_11" value="group_637" />
       </map>
     </option>
