@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
@@ -46,6 +47,9 @@ import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -65,6 +69,7 @@ import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
+import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
@@ -97,6 +102,8 @@ const val MENU_BANK_ACCOUNT = 6
 const val MENU_LIVE_SUPPORT = 7
 const val MENU_CALL_US = 8
 const val MENU_SETTINGS = 9
+const val MENU_VIDEO_TUTORIAL = 10
+const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -114,7 +121,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
         NearbyOrdersFragment.OnNearbyOrdersFragmentInteractionListener,
+        PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener {
+
+    override fun onPersonalProfileFragmentInteraction() {
+
+    }
 
 
     private inner class ConnectionChangedListener : ConnectionClassManager.ConnectionClassStateChangeListener {
@@ -292,11 +304,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    private fun navigateToChatFragment(orderDetails: Response) {
-        val args = Bundle()
-        args.putSerializable(ARG_COURIER, orderDetails)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args)
-    }
 
 
     override fun onOrderAccepted(orderDetails: Response) {
@@ -345,6 +352,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
+
+    override fun onChatFragmentInteract() {
+        launchService()
+    }
+
     override fun onChatFragmentInteract(type: Int) {
         when (type) {
             BACK -> {
@@ -353,11 +365,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.orderProcessFragment)
             }
-            /*   MAKE_COMPLAINT -> {
-                   startActivity(Intent(this@MainActivity, SuggestAndComplainActivity::class.java)
-                           .putExtra(MAKE_COMPLAINT_BUNDLE, FROM_CHAT_ACTIONS))
 
-               }*/
             CANCEL_ORDER -> {
                 restartOrderCycle()
             }
@@ -438,12 +446,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
-    private var isOrderFinishedLiveData = MutableLiveData<Boolean>()
     private lateinit var sharedViewModel: SharedViewModel
     private var mConnectionClass = ConnectionQuality.UNKNOWN
     private var mConnectionClassManager: ConnectionClassManager? = null
     private var mDeviceBandwidthSampler: DeviceBandwidthSampler? = null
     private var connectionChangedListener: ConnectionChangedListener? = null
+    private lateinit var authViewModel: AuthViewModel
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -452,6 +461,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
+        authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
         initFacebookConnectivityStrength()
 
@@ -827,6 +837,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
+        menuList.add(MenuModel(getString(R.string.video_tutorial), R.drawable.ic_video, ""))
 
 
         val layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
@@ -922,6 +933,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
 
+            MENU_VIDEO_TUTORIAL ->{
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
+            }
+
         }
         selectedItemPos = position
         menuList[oldPosition].isSelected = false
@@ -968,14 +986,43 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (it != null) {
                 FastSave.getInstance().saveString(USER_NAME, it.fullName)
                 FastSave.getInstance().saveString(USER_EMAIL, it.email)
-                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
+//                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
+                FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 tvName.text = it.fullName
 //                initIntercomUserData()
+
+                checkPhoneNumberWithPassword(it.phoneNumber)
+                observeCheckPhoneNumberLiveData(it.phoneNumber)
             }
         })
     }
+
+
+    private fun checkPhoneNumberWithPassword(phoneNumber: String) {
+        CheckPhoneNumberWithPasswordModel().apply {
+            this.phoneNumber = phoneNumber
+            userType = USER_TYPE
+            authViewModel.checkPhoneNumberWithPassword(this)
+        }
+
+    }
+
+    private fun observeCheckPhoneNumberLiveData(phoneNumber: String) {
+        authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
+
+            if (!it.response!!.hasPassword!!) {
+                startActivity(Intent(this,CreatePasswordActivity::class.java)
+                        .putExtra(FROM_MAIN_ACTIVITY,FROM_MAIN_ACTIVITY)
+                        .putExtra(USER_PHONE_NUMBER,phoneNumber))
+                return@Observer
+            }
+
+        })
+    }
+
 
 
 /*

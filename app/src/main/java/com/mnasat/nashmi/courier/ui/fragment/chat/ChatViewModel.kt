@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.service.SocketService
@@ -83,9 +84,15 @@ class ChatViewModel : ViewModel() {
                                 Message.TYPE_LOCATION_SEND -> {
                                     messageBody = item.location
                                 }
+                                Message.TYPE_VOICE_SEND -> {
+                                    messageBody = item.voiceNoteUrl
+                                }
                             }
 
-                            val message = Message.Builder(messageType).message(messageBody!!).build()
+                            val message = Message.Builder(messageType).message(messageBody!!)
+                                    .time(item.messageDate.toTimeDate())
+                                    .build()
+
                             messages.add(message)
                         } catch (e: Exception) {
                         }
@@ -121,19 +128,32 @@ class ChatViewModel : ViewModel() {
         when (msgResponse.type) {
             MessageResponse.TEXT -> {
                 val senderType = if (msgResponse.connectionId == SocketService.connectionId) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
-                receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.message!!).build())
+                receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.message!!)
+                        .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .build())
             }
 
             MessageResponse.IMAGE -> {
                 val senderType = if (msgResponse.connectionId == SocketService.connectionId) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
-                receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.imageUrl!!).build())
+                receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.imageUrl!!)
+                        .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .build())
 
             }
             MessageResponse.LOCATION -> {
                 val senderType = if (msgResponse.connectionId == SocketService.connectionId) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
-                receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.location!!).build())
+                receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.location!!)
+                        .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .build())
             }
 
+            MessageResponse.VOICE -> {
+                val senderType = if (msgResponse.connectionId == SocketService.connectionId) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
+                receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.voiceNoteUrl!!)
+                        .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .build())
+
+            }
         }
 
     }

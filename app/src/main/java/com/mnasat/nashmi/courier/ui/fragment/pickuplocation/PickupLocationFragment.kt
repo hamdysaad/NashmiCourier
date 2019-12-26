@@ -331,7 +331,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
     private fun extraStoreVisibility() {
-        if (response.order != null) {
+        if (response?.order != null) {
             when {
                 response.order.extraStoreFee.toString() != IS_EXTRA -> {
                     extraStoreContainer.visibility = View.VISIBLE
@@ -611,7 +611,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         try {
             (activity as MainActivity).passOrderDetails(this)
-        }catch (e: IllegalArgumentException){
+        } catch (e: IllegalArgumentException) {
 
         }
 
@@ -683,7 +683,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 disableBackButton(rootView, true, activity!!)
                 header?.slideDown()
                 showViewWithSlideUp(driver_new_order_footer)
-                showViewWithSlideUp(orderItemsContainer)
+                if (orderItemsContainer != null)
+                    showViewWithSlideUp(orderItemsContainer)
                 driverOnOrOffContainer?.visibility = View.GONE
                 btn_detect_location?.visibility = View.GONE
                 when {

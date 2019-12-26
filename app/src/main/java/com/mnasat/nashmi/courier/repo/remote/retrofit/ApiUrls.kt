@@ -46,6 +46,14 @@ object ApiUrls {
     const val UPDATE_PERSONAL_PROFILE = "identity/api/2.0/Account/driver/profile"
     const val SET_BANK_ACCOUNT_PRIMARY= "payments/api/1.0/BankAccount/setAsPrimary"
     const val DELETE_BANK_ACCOUNT= "payments/api/1.0/BankAccount"
+    const val SET_USER_PASSWORD= "identity/api/2.0/Account/profile/SetUserPassword"
+    const val VALIDATE_PHONE_NUMBER= "identity/api/2.0/Account/profile/validatephoneNumber"
+    const val CHECK_PHONE_NUMBER_WITH_PASSWORD= "identity/api/2.0/Account/profile/CheckPhoneNumberWithPassword"
+    const val HAS_PASSWORD= "identity/api/2.0/Account/profile/HasPassword"
+    const val CHANGE_PASSWORD= "identity/api/2.0/Account/profile/ChangeUserPassword"
+    const val LOGIN_WITH_PASSWORD= "identity/api/2.0/Account/LoginWithPassword"
+    const val CHANGE_PHONE_NUMBER= "identity/api/2.0/Account/profile/phoneNumber"
+    const val FORGET_PASSWORD= "identity/api/2.0/Account/profile/ForgetUserPassword"
 
 
 }

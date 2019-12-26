@@ -140,6 +140,9 @@ object Parser {
                 messageResponse.locationUrl!!.latitude = locationObject.get("latitude").asDouble
                 messageResponse.locationUrl!!.longitude = locationObject.get("longitude").asDouble
             }
+            MessageResponse.VOICE -> {
+                messageResponse.voiceNoteUrl = jsonObject.get("voiceNoteUrl").asString
+            }
         }
 
 
@@ -276,6 +279,7 @@ object Parser {
         messageResponse.orderId = jsonObject.get("orderId").asString
         messageResponse.connectionId = jsonObject.get("connectionId").asString
         messageResponse.type = jsonObject.get("type").asInt
+        messageResponse.messageDate= jsonObject.get("messageDate").asString
 
         when (messageResponse.type) {
             MessageResponse.TEXT -> {
@@ -289,6 +293,9 @@ object Parser {
                 val locationObject = jsonObject.get("location").asJsonObject
                 messageResponse.location!!.latitude = locationObject.get("latitude").asDouble
                 messageResponse.location!!.longitude = locationObject.get("longitude").asDouble
+            }
+            MessageResponse.VOICE -> {
+                messageResponse.voiceNoteUrl = jsonObject.get("voiceNoteUrl").asString
             }
         }
 

@@ -124,6 +124,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
     private var userImage = ""
+    var totalPrice = 0.0
 
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
@@ -688,7 +689,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
                 }
 
-                var totalPrice = 0.0
+
                 if (orderPrice != ORDER_PRICE) {
                     totalPrice = orderPrice.toDouble() + deliveryFee.toDouble() + extraFee + extraStoreFee
                 } else {
@@ -984,7 +985,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun observeIssueInvoiceUpdate() {
         sharedViewModel.issueInvoicePriceLiveData.observe(activity!!, Observer {
             if (isAdded && it != null) {
-                tvOrderPrice!!.text = (it.toDouble() + extraFee + deliveryFee.toDouble() - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                tvOrderPrice!!.text = (it.toDouble() + totalPrice - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
             }
         })
     }

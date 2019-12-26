@@ -119,38 +119,38 @@ class CreateBankAccount : AppCompatActivity(), View.OnClickListener, BanksListDi
             return false
         }
 
-        if (etFullName.text.toString().length < 15) {
+        if (etFullName.text.toString().trim().length < 15) {
             etFullName.error = getString(R.string.min)
             return false
         }
 
-        if (etFullName.text.toString().length > 100) {
+        if (etFullName.text.toString().trim().length > 100) {
             etFullName.error = getString(R.string.max)
             return false
         }
-        if (etBankName.text.toString().isEmpty()) {
+        if (etBankName.text.toString().trim().isEmpty()) {
             etBankName.error = getString(R.string.bank_name_not_empty)
             return false
         }
 
 
 
-        if (etIBAN.text.toString().length < 15) {
+        if (etIBAN.text.toString().trim().length < 15) {
             etIBAN.error = getString(R.string.min)
             return false
         }
 
-        if (etIBAN.text.toString().length > 30) {
+        if (etIBAN.text.toString().trim().length > 30) {
             etIBAN.error = getString(R.string.max_30)
             return false
         }
 
-        if (etAccountNumber.text.toString().length < 15) {
-            etAccountNumber.error = getString(R.string.min)
+        if (etAccountNumber.text.toString().trim().length < 8) {
+            etAccountNumber.error = getString(R.string.min_8)
             return false
         }
 
-        if (etAccountNumber.text.toString().length > 60) {
+        if (etAccountNumber.text.toString().trim().length > 60) {
             etAccountNumber.error = getString(R.string.max_60)
             return false
         }

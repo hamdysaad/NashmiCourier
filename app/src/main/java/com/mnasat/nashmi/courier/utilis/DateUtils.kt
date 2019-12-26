@@ -108,3 +108,7 @@ fun Date.getStringTimeStampWithDate(): String {
 fun String.toLocalTime(): String {
     return this.getDateWithServerTimeStamp()!!.getStringTimeStampWithDate()
 }
+
+fun String.toTimer(): String {
+    return "00:$this"
+}

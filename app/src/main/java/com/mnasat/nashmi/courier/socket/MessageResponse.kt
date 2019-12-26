@@ -38,6 +38,14 @@ class MessageResponse() : Serializable {
     @Expose
     var location: Location? = Location()
 
+    @SerializedName("voiceNoteUrl")
+    @Expose
+    var voiceNoteUrl: String? = null
+
+    @SerializedName("messageDate")
+    @Expose
+    var messageDate: String = ""
+
     inner class Location() {
         @SerializedName("latitude")
         @Expose
@@ -53,6 +61,7 @@ class MessageResponse() : Serializable {
         const val TEXT = 1
         const val IMAGE = 2
         const val LOCATION = 3
+        const val VOICE = 4
 
     }
 }

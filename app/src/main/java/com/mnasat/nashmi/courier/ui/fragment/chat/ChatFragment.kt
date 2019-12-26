@@ -1,27 +1,36 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.os.Bundle
+import android.os.CountDownTimer
+import android.util.Base64
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
+import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
@@ -39,15 +48,22 @@ import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.order_details.OrderDetailsDialog
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
+import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.VoiceRecorderDelegate
+//import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.fileConverter
+import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
+import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_chat.iv_search_driver_loading
+import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
+import rx.android.schedulers.AndroidSchedulers
 import java.io.File
 import java.net.ConnectException
 import java.net.UnknownHostException
+import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 import kotlin.collections.ArrayList
@@ -60,6 +76,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     }
 
     interface OnChatFragmentInteract {
+        fun onChatFragmentInteract()
         fun onChatFragmentInteract(type: Int)
         fun onChatFragmentInteract(type: Int, imgPath: String)
         fun onChatFragmentInteract(orderNumber: String,orderId: String,orderType:Int)
@@ -69,11 +86,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         when (type) {
             SELECT_IMAGE -> {
-                if (NetworkingUtils.isNetworkConnected)
-                    openPickupImageDialog(this, activity!!)
-                else
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-
+               selectImage()
             }
             ISSUING_INVOICE -> {
                 when {
@@ -89,19 +102,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 }
             }
             SHARE_LOCATION -> {
-                val locationUtils = LocationUtils()
-                locationUtils.getCurrentLatLng(activity!!)
-                locationUtils.currentLatLng.observe(this, androidx.lifecycle.Observer {
-                    val messageRequest = MessageRequest()
-                    if (user?.order != null)
-                        messageRequest.orderId = user!!.order.id
-                    else
-                        messageRequest.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                    messageRequest.type = MessageResponse.LOCATION
-                    messageRequest.location!!.latitude = it!!.latitude
-                    messageRequest.location!!.longitude = it.longitude
-                    model.sendMessage(messageRequest)
-                })
+
+                shareLocation()
+
             }
             CANCEL_ORDER -> {
                 if (NetworkingUtils.isNetworkConnected) {
@@ -146,6 +149,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     }
 
 
+
+
     private var mAdapter: RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
     private lateinit var model: ChatViewModel
@@ -164,6 +169,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     var orderType = NORMAL_ORDER
     var orderId = ""
     var orderNumber = ""
+    private var cTimer: CountDownTimer? = null
+    private var voiceDuration: Int = 0
+    var x1Coordinate: Float = 0.0f
+    var x2Coordinate: Float = 0.0f
+    var y1Coordinate: Float = 0.0f
+    var y2Coordinate: Float = 0.0f
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -171,6 +182,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         Nammu.init(activity)
         askForWriteToExternalStoragePermission(activity!!)
 
+        mListener?.onChatFragmentInteract()
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
@@ -189,6 +201,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         recyclerChat.adapter = mAdapter
         recyclerChat.layoutManager = LinearLayoutManager(activity, RecyclerView.VERTICAL, false)
 
+        initVoiceFooter()
+        RecordHelper.init(activity!!)
 
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             if (NetworkingUtils.isNetworkConnected) {
@@ -199,13 +213,91 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
 
+        RxTextView.textChanges(et_write_message_chat_screen!!).debounce(0, TimeUnit.SECONDS)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe {
+                    try {
+                        if (et_write_message_chat_screen.text.toString().trim().isEmpty()) {
+                            btn_send_message.visibility = View.GONE
+                            cl_chat_buttons_footer.visibility = View.VISIBLE
+                        } else {
+                            btn_send_message.visibility = View.VISIBLE
+                            cl_chat_buttons_footer.visibility = View.GONE
+                        }
+
+                    } catch (e: java.lang.Exception) {
+                    }
+                }
+
+
+
+        ib_voice_chat.setOnTouchListener { v, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    x1Coordinate = event.x
+                    y1Coordinate = event.y
+
+                    include_order_chat_voice_record.visibility = View.VISIBLE
+                    normal_footer_chat_screen.visibility = View.GONE
+                    RecordHelper.startRecording()
+                    cTimer!!.start()
+                }
+
+                MotionEvent.ACTION_UP -> {
+                    x2Coordinate = event.x
+                    y2Coordinate = event.y
+
+                    //detect swipe
+                    if (isSwipingLeftOrRight(x1Coordinate,x2Coordinate,y1Coordinate,y2Coordinate)){
+                        normal_footer_chat_screen.visibility = View.VISIBLE
+                        include_order_chat_voice_record.visibility = View.GONE
+                        return@setOnTouchListener false
+                    }
+
+                    include_order_chat_voice_record.visibility = View.GONE
+                    normal_footer_chat_screen.visibility = View.VISIBLE
+                    cTimer!!.cancel()
+                    RecordHelper.stopRecording()
+
+                    if (voiceDuration < 2) {
+                        doToast(context!!, getString(R.string.hold_to_record))
+                        voiceDuration = 0
+                        return@setOnTouchListener false
+                    }
+
+                    voiceDuration = 0
+                    //send voice
+                    val request = MessageRequest()
+                    request.orderId = orderId
+                    request.type = MessageResponse.VOICE
+                    /*fileConverter(activity!!, object : VoiceRecorderDelegate {
+                        override fun onFileConverted(convertedFile: File) {
+                            val bytes = convertedFile.readBytes()
+                            request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
+                            model.sendMessage(request)
+                        }
+                    })*/
+
+                      val bytes = File(RecordHelper.fileName).readBytes()
+                      request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
+                      model.sendMessage(request)
+
+                }
+            }
+            return@setOnTouchListener false
+        }
+
+
         msgHandler = MessageHandler(mAdapter as MessageAdapter, recyclerChat)
         btn_call_driver_chat_screen.setOnClickListener(this)
         btnChatActions.setOnClickListener(this)
         btn_send_message.setOnClickListener(this)
         iv_bill_headr_chat.setOnClickListener(this)
         btnLocation.setOnClickListener(this)
+        ib_image_chat_horizontal.setOnClickListener(this)
+        ib_location_chat_horizontal.setOnClickListener(this)
     }
+
 
     private fun setUserData() {
         if (userData != null) {
@@ -389,9 +481,38 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
+            ib_location_chat_horizontal ->{
+                shareLocation()
+            }
+
+            ib_image_chat_horizontal ->{
+                selectImage()
+            }
         }
     }
 
+    private fun shareLocation() {
+        val locationUtils = LocationUtils()
+        locationUtils.getCurrentLatLng(activity!!)
+        locationUtils.currentLatLng.observe(this, androidx.lifecycle.Observer {
+            val messageRequest = MessageRequest()
+            if (user?.order != null)
+                messageRequest.orderId = user!!.order.id
+            else
+                messageRequest.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+            messageRequest.type = MessageResponse.LOCATION
+            messageRequest.location!!.latitude = it!!.latitude
+            messageRequest.location!!.longitude = it.longitude
+            model.sendMessage(messageRequest)
+        })
+    }
+
+    private fun selectImage() {
+        if (NetworkingUtils.isNetworkConnected)
+            openPickupImageDialog(this, activity!!)
+        else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+    }
 
     override fun onAttach(activity: Context) {
         super.onAttach(activity)
@@ -405,6 +526,13 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        RecordHelper.permissionToRecordAccepted = if (requestCode == RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION) {
+            grantResults[0] == PackageManager.PERMISSION_GRANTED
+        } else {
+            false
+        }
+       // if (!RecordHelper.permissionToRecordAccepted) activity!!.finish()
     }
 
 
@@ -414,35 +542,36 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         }
         super.onActivityResult(requestCode, resultCode, intent)
 
-        if (requestCode == RC_OPEN_GALLERY) {
+        when (requestCode) {
+            RC_OPEN_GALLERY -> {
 
-            val mimeType = getMimeType(activity!!.baseContext, intent)
-            if (mimeType!!.contains("image")) {
+                val mimeType = getMimeType(activity!!.baseContext, intent)
+                if (mimeType!!.contains("image")) {
 
-                var bitmap: Bitmap? = null
-                bitmap = getImageFromGallery(this.activity!!, intent)
-                if (bitmap == null) {
-                    Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
-                    return
-                }
+                    var bitmap: Bitmap? = null
+                    bitmap = getImageFromGallery(this.activity!!, intent)
+                    if (bitmap == null) {
+                        Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
+                        return
+                    }
 
-                if (NetworkingUtils.isNetworkConnected) {
-                    val req = MessageRequest()
-                    if (user?.order != null)
-                        req.orderId = user!!.order.id
-                    else
-                        req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                    req.imageBase64 = encodeBitmapToBase64(bitmap)!!
-                    req.type = MessageResponse.IMAGE
-                    model.sendMessage(req)
+                    if (NetworkingUtils.isNetworkConnected) {
+                        val req = MessageRequest()
+                        if (user?.order != null)
+                            req.orderId = user!!.order.id
+                        else
+                            req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                        req.imageBase64 = encodeBitmapToBase64(bitmap)!!
+                        req.type = MessageResponse.IMAGE
+                        model.sendMessage(req)
+                    } else {
+                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    }
                 } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, "Invalid format", Toast.LENGTH_SHORT).show()
                 }
-            } else {
-                Toast.makeText(activity, "Invalid format", Toast.LENGTH_SHORT).show()
             }
-        } else {
-            EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
+            else -> EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
                     e!!.printStackTrace()
                 }
@@ -493,6 +622,26 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         }
     }
+
+    private fun initVoiceFooter() {
+
+
+        cTimer = object : CountDownTimer(60000, 1000) {
+
+            @SuppressLint("SetTextI18n")
+            override fun onTick(millisUntilFinished: Long) {
+                voiceDuration = (60 - (millisUntilFinished / 1000)).toInt()
+                tvTimer_voice_chat.text = voiceDuration.toString().toTimer()
+                YoYo.with(Techniques.Pulse).duration(1000).playOn(tvTimer_voice_chat)
+
+            }
+
+            override fun onFinish() {
+            }
+
+        }
+    }
+
 
 
     fun reListenOnReceiveMessage() {

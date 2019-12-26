@@ -33,6 +33,9 @@ class LoginResponse() {
         @SerializedName("isSuspended")
         var isSuspended: Boolean = false
 
+        @SerializedName("hasPassword")
+        var hasPassword: Boolean = false
+
     }
 
 

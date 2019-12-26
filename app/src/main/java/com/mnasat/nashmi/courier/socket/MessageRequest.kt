@@ -26,6 +26,10 @@ class MessageRequest() : Serializable {
     @Expose
     var isDriver: Boolean = true
 
+    @SerializedName("voiceNoteBase64")
+    @Expose
+    var voiceNoteBase64: String = ""
+
     @SerializedName("imageBase64")
     @Expose
     var imageBase64: String = ""

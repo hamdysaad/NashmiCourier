@@ -197,12 +197,12 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
                     if (userAccessToken.isNotEmpty()) {
 
-                        if (FastSave.getInstance().getString(IS_MOBILE_VERIFIED, "") != "true") {
+                        /*if (FastSave.getInstance().getString(IS_MOBILE_VERIFIED, "") != "true") {
                             Handler().postDelayed({
                                 startActivity(Intent(this@SplashActivity, VerificationActivity::class.java))
                                 finish()
                             }, 3000)
-                        } else {
+                        } else {*/
 //                            isCompleted = FastSave.getInstance().getBoolean(IS_PROFILE_COMPLETED, false)
 
                             when {
@@ -221,7 +221,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                                     finish()
                                 }, 3000)
                             }
-                        }
+//                        }
                     } else {
                         Handler().postDelayed({
                             restartApp(application)

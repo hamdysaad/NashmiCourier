@@ -12,8 +12,6 @@ import retrofit2.Response
 
 
 class SupportChatSessionsRepo {
-    private var repository: SupportChatSessionsRepo? = null
-
 
     var _chatSessionsListLiveData: MutableLiveData<ChatSessionsResponse> = MutableLiveData()
     var chatSessionsLiveData: LiveData<ChatSessionsResponse> = _chatSessionsListLiveData

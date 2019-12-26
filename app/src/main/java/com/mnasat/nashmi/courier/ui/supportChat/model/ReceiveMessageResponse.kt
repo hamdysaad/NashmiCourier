@@ -15,4 +15,6 @@ class ReceiveMessageResponse {
     var receiverType: Int = 0
     var senderId: String = ""
     var senderType: Int = 0
+    var voiceNoteUrl: String = ""
+
 }

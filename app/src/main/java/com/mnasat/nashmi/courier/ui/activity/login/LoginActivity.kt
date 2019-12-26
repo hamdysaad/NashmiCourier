@@ -20,8 +20,11 @@ import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
@@ -54,7 +57,7 @@ class LoginActivity : BaseActivity() {
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var driverTerms: String? = null
     private var driverPrivacy: String? = null
-
+    private lateinit var authViewModel: AuthViewModel
 
     @SuppressLint("LogNotTimber")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,6 +66,10 @@ class LoginActivity : BaseActivity() {
         remoteConfig = initFireBaseRemoteConfig()
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
         //init ViewModel
+
+        authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
+
+
         btn_langauge.setOnClickListener {
             changeLanguage()
         }
@@ -74,6 +81,60 @@ class LoginActivity : BaseActivity() {
             isFCMTokenSent = it
         })
 
+
+        btnNext.setOnClickListener {
+            //check InternetConnection
+            if (!isInternetConnected(this)) {
+                showErrorToast(this, getString(R.string.no_internet_connection))
+            } else {
+                btnNext.isEnabled = false
+                if (etPhoneNumber.text.toString().length in 9..11) {
+                    dialog?.show()
+                    countryCode = tvCountryCode.selectedCountryCode.toString()
+                    phoneNumber = etPhoneNumber.text.toString()
+//                    registerIntercomUser(phoneNumber!!)
+                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, tvCountryCode.selectedCountryCode.toString())
+                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, etPhoneNumber.text.toString())
+
+                    when {
+                        etPhoneNumber.text.toString().length > 10 && etPhoneNumber.text.toString().startsWith("0") -> {
+                            phoneNumber = etPhoneNumber.text.toString().substring(1)
+                        }
+                    }
+
+                    // Hereeeeeeeeeeeeeeee
+//                    login()
+                    checkPhoneNumberWithPassword()
+                    observeCheckPhoneNumberLivedata()
+
+                    /* //send verification code
+                     loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)*/
+
+                } else {
+                    Toast.makeText(this@LoginActivity, getString(R.string.incorrect_phone_number), Toast.LENGTH_SHORT).show()
+                    btnNext.isEnabled = true
+                }
+            }
+
+        }
+
+        parseRemoteConfigStaticUrls()
+        //set policy and terms text
+        customTextView(tv_terms_policy, this, remoteConfig, driverTerms!!, driverPrivacy!!)
+    }
+
+
+    private fun checkPhoneNumberWithPassword() {
+        CheckPhoneNumberWithPasswordModel().apply {
+            phoneNumber = "+" + countryCode + "" + this@LoginActivity.phoneNumber
+            userType = USER_TYPE
+            authViewModel.checkPhoneNumberWithPassword(this)
+            authViewModel.prepareFCMToken()
+        }
+
+    }
+
+    private fun observeLoginResponse(){
         model!!.observableLoginResponse.observe(this, Observer {
             user.token = it!!.response.access_token
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
@@ -124,40 +185,33 @@ class LoginActivity : BaseActivity() {
             }
         })
 
-        btnNext.setOnClickListener {
-            //check InternetConnection
-            if (!isInternetConnected(this)) {
-                showErrorToast(this, getString(R.string.no_internet_connection))
-            } else {
-                btnNext.isEnabled = false
-                if (etPhoneNumber.text.toString().length in 9..11) {
-                    dialog?.show()
-                    countryCode = tvCountryCode.selectedCountryCode.toString()
-                    phoneNumber = etPhoneNumber.text.toString()
-//                    registerIntercomUser(phoneNumber!!)
-                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, tvCountryCode.selectedCountryCode.toString())
-                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, etPhoneNumber.text.toString())
+    }
 
-                    when {
-                        etPhoneNumber.text.toString().length > 10 && etPhoneNumber.text.toString().startsWith("0") -> {
-                            phoneNumber = etPhoneNumber.text.toString().substring(1)
-                        }
-                    }
+    private fun observeCheckPhoneNumberLivedata() {
+        btnNext.isEnabled = true
+        authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
 
-                    //send verification code
-                    loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
-
-                } else {
-                    Toast.makeText(this@LoginActivity, getString(R.string.incorrect_phone_number), Toast.LENGTH_SHORT).show()
-                    btnNext.isEnabled = true
-                }
+            dialog?.dismiss()
+            if (!it.response!!.exists!!) {
+                observeLoginResponse()
+                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+                return@Observer
             }
 
-        }
+            if (!it.response!!.hasPassword!!) {
+                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+                return@Observer
+            }
 
-        parseRemoteConfigStaticUrls()
-        //set policy and terms text
-        customTextView(tv_terms_policy, this, remoteConfig, driverTerms!!, driverPrivacy!!)
+            if (it.response!!.hasPassword!!) {
+                startActivity(Intent(this@LoginActivity, SetPasswordActivity::class.java)
+                        .putExtra(COUNTRY_CODE, "+" + tvCountryCode.selectedCountryCode.toString())
+                        .putExtra(PHONE_NUMBER, etPhoneNumber.text.toString())
+                )
+
+            }
+        })
     }
 
     private fun changeLanguage() {
@@ -206,11 +260,7 @@ class LoginActivity : BaseActivity() {
                         }
 
                         login()
-                        /* btnNext.isEnabled = true
-                         // Sign in failed, display a message and update the UI
-                         Log.w("Unable to login", "signInWithCredential:failure", task.exception)
- //                        Toast.makeText(this@LoginActivity, getString(R.string.unable_to_login), Toast.LENGTH_LONG).show()
-                         Toast.makeText(this@LoginActivity, task.exception?.message.toString(), Toast.LENGTH_LONG).show()*/
+
                     }
                 }
     }
@@ -230,6 +280,7 @@ class LoginActivity : BaseActivity() {
 
                 if (!this@LoginActivity.isFinishing && dialog != null)
                     dialog?.dismiss()
+
                 Log.d("Sh", "onVerificationCompleted:" + credential)
                 user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                 when {

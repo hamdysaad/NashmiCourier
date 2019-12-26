@@ -109,7 +109,7 @@
         android:layout_height="0dp"
         android:layout_marginBottom="8dp"
         android:scrollbarStyle="outsideOverlay"
-        app:layout_constraintBottom_toTopOf="@+id/et_write_message_support_chat_screen"
+        app:layout_constraintBottom_toTopOf="@+id/cl_footer_chat_support"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
@@ -117,137 +117,175 @@
 
     </androidx.recyclerview.widget.RecyclerView>
 
-
-    <ImageButton
-        android:id="@+id/btnChatActions"
-        android:layout_width="45dp"
-        android:layout_height="45dp"
-        android:layout_alignBottom="@+id/et_write_message_support_chat_screen"
-        android:layout_alignParentStart="true"
-        android:layout_toStartOf="@+id/et_write_message_support_chat_screen"
-        android:background="@color/transparent"
-        android:contentDescription="@null"
-        android:src="@drawable/icon_awesome_plus"
-        app:layout_constraintBottom_toBottomOf="@+id/cl_bottom_actions_chat_support"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <EditText
-        android:id="@+id/et_write_message_support_chat_screen"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_marginStart="5dp"
-        android:layout_toStartOf="@id/cl_bottom_actions_chat_support"
-        android:background="@drawable/send_message_background"
-        android:drawablePadding="20dp"
-        android:hint="@string/write_message"
-        android:importantForAutofill="no"
-        android:inputType="textMultiLine"
-        android:padding="8dp"
-        android:paddingLeft="7dp"
-        android:paddingRight="7dp"
-        android:textColorHint="#aeafaf"
-        android:textSize="15sp"
-        app:layout_constraintBottom_toBottomOf="@id/cl_bottom_actions_chat_support"
-        app:layout_constraintEnd_toStartOf="@+id/cl_bottom_actions_chat_support"
-        app:layout_constraintStart_toEndOf="@+id/btnChatActions" />
-
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_bottom_actions_chat_support"
-        android:layout_width="wrap_content"
+        android:id="@+id/cl_footer_chat_support"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent">
 
-        <ImageButton
-            android:id="@+id/btn_send_message"
-            android:layout_width="wrap_content"
+        <!--normal footer-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_normal_footer_chat_support"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/transparent"
-            android:contentDescription="@null"
-            android:elevation="1dp"
-            android:enabled="true"
-            android:padding="5dp"
-            android:src="@drawable/icon_ionic_md_send"
-            android:text="@string/send"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="13sp"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+
+            <ImageButton
+                android:id="@+id/btnChatActions"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_alignBottom="@+id/et_write_message_support_chat_screen"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@+id/et_write_message_support_chat_screen"
+                android:background="@color/transparent"
+                android:contentDescription="@null"
+                android:src="@drawable/icon_awesome_plus"
+                app:layout_constraintBottom_toBottomOf="@+id/cl_bottom_actions_chat_support"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/et_write_message_support_chat_screen"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_marginStart="5dp"
+                android:layout_toStartOf="@id/cl_bottom_actions_chat_support"
+                android:background="@drawable/send_message_background"
+                android:drawablePadding="20dp"
+                android:hint="@string/write_message"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine"
+                android:padding="8dp"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:textColorHint="#aeafaf"
+                android:textSize="15sp"
+                app:layout_constraintBottom_toBottomOf="@id/cl_bottom_actions_chat_support"
+                app:layout_constraintEnd_toStartOf="@+id/cl_bottom_actions_chat_support"
+                app:layout_constraintStart_toEndOf="@+id/btnChatActions" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_bottom_actions_chat_support"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <ImageButton
+                    android:id="@+id/btn_send_message"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:contentDescription="@null"
+                    android:elevation="1dp"
+                    android:enabled="true"
+                    android:padding="5dp"
+                    android:src="@drawable/icon_ionic_md_send"
+                    android:text="@string/send"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="13sp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <!--horizontal-->
+                <LinearLayout
+                    android:id="@+id/linear_horizontal_chat_actions_support"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <ImageButton
+                        android:id="@+id/ib_image_support_chat_horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@color/transparent"
+                        android:contentDescription="@null"
+                        android:padding="5dp"
+                        android:src="@drawable/ic_gallery_support_chat_action" />
+
+                    <ImageButton
+                        android:id="@+id/ib_location_support_chat_horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@color/transparent"
+                        android:contentDescription="@null"
+                        android:padding="5dp"
+                        android:src="@drawable/ic_location_support_chat" />
+
+                    <ImageButton
+                        android:id="@+id/ib_voice_support_chat_horizontal"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@color/transparent"
+                        android:contentDescription="@null"
+                        android:padding="5dp"
+                        android:src="@drawable/ic_mic_voice" />
+                </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!--vertical-->
+            <LinearLayout
+                android:id="@+id/linear_vertical_chat_actions_support"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:animateLayoutChanges="true"
+                android:background="@drawable/grey_rounded_bg"
+                android:orientation="vertical"
+                android:padding="5dp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toTopOf="@id/btnChatActions"
+                app:layout_constraintStart_toStartOf="@id/btnChatActions">
+
+
+                <ImageButton
+                    android:id="@+id/ib_location_support_chat_vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:contentDescription="@null"
+                    android:padding="5dp"
+                    android:src="@drawable/ic_location_support_chat" />
+
+                <ImageButton
+                    android:id="@+id/ib_image_support_chat_vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:contentDescription="@null"
+                    android:padding="5dp"
+                    android:src="@drawable/ic_gallery_support_chat_action" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/view_mask_chat_support"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@color/chat_session_mask_color"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/et_write_message_support_chat_screen"
+                app:layout_constraintTop_toTopOf="@id/et_write_message_support_chat_screen" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!--voice footer-->
+        <include
+            android:id="@+id/include__chat_voice_record"
+            layout="@layout/layout_chat_voice_record"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!--horizontal-->
-        <LinearLayout
-            android:id="@+id/linear_horizontal_chat_actions_support"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:visibility="visible"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <ImageButton
-                android:id="@+id/ib_image_support_chat_horizontal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@color/transparent"
-                android:contentDescription="@null"
-                android:padding="5dp"
-                android:src="@drawable/ic_gallery_support_chat_action" />
-
-            <ImageButton
-                android:id="@+id/ib_location_support_chat_horizontal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@color/transparent"
-                android:contentDescription="@null"
-                android:padding="5dp"
-                android:src="@drawable/ic_location_support_chat" />
-        </LinearLayout>
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-    <!--vertical-->
-    <LinearLayout
-        android:id="@+id/linear_vertical_chat_actions_support"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:animateLayoutChanges="true"
-        android:background="@drawable/grey_rounded_bg"
-        android:orientation="vertical"
-        android:padding="5dp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@id/btnChatActions"
-        app:layout_constraintStart_toStartOf="@id/btnChatActions">
-
-
-        <ImageButton
-            android:id="@+id/ib_location_support_chat_vertical"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@color/transparent"
-            android:contentDescription="@null"
-            android:padding="5dp"
-            android:src="@drawable/ic_location_support_chat" />
-
-        <ImageButton
-            android:id="@+id/ib_image_support_chat_vertical"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@color/transparent"
-            android:contentDescription="@null"
-            android:padding="5dp"
-            android:src="@drawable/ic_gallery_support_chat_action" />
-    </LinearLayout>
-
-    <View
-        android:id="@+id/view_mask_chat_support"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@color/chat_session_mask_color"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/et_write_message_support_chat_screen"
-        app:layout_constraintTop_toTopOf="@id/et_write_message_support_chat_screen" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

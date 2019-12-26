@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.personalprofile
 
 
 import android.app.Activity
+import android.content.Context
 import androidx.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.graphics.Bitmap
@@ -27,11 +28,19 @@ import androidx.core.view.GravityCompat
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
+import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
+import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_complete_profile.*
@@ -41,25 +50,43 @@ import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
 import pl.tajchert.nammu.Nammu
 
 
-class PersonalProfileFragment : androidx.fragment.app.Fragment() {
+class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
+    override fun onClick(v: View?) {
+        when(v){
+            phoneNumberContainer ->{
+               startActivity(Intent(activity!!,ChangePhoneNumberActivity::class.java))
+            }
+
+            passwordContainer ->{
+                dialog.showDialog(activity!!, object :  ChangePasswordCustomDialog.ChangePasswordListener {
+                    override fun onChangePasswordDialogListener(changePasswordModel: ChangeUserPasswordModel) {
+                        authViewModel.changePassword(changePasswordModel)
+                    }
+
+                })
+            }
+        }
+    }
 
 
-    private var profilePicture: Bitmap? = null
     var user: User = User()
     lateinit var rootView: View
-
+    val dialog = ChangePasswordCustomDialog()
     //observables
     var editedName: String = ""
     var editedEmail: String = ""
     private var editedGender: String = ""
+    private var mListener: OnPersonalProfileInteractionListener? = null
+    private lateinit var authViewModel: AuthViewModel
+
 
     private var bitmap: Bitmap? = null
     var base64Image: String = ""
-    var base64ImageId: String = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_personal_profile, container, false)
+        authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
         askForWriteToExternalStoragePermission(activity!!)
 
@@ -70,7 +97,6 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
         editedName = PrefsUtils.getUserInfo(activity!!).name
         editedEmail = PrefsUtils.getUserInfo(activity!!).email
         editedGender = PrefsUtils.getUserInfo(activity!!).gender
-
 
         //load info from local
         user = PrefsUtils.getUserInfo(activity!!)
@@ -141,9 +167,40 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
             }
         }
 
+
+
         return rootView
     }
 
+
+    private fun observeChangePasswordLiveData(){
+        authViewModel.changePasswordLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
+
+            dialog.dismissDialog()
+
+            checkDriverState(it)
+            //show password changed dialog
+        })
+    }
+
+    private fun observeErrorMessage(){
+        authViewModel.errorMessageLiveData.observe(this, Observer {
+            if (it == null) return@Observer
+            Toast.makeText(activity,it,Toast.LENGTH_SHORT).show()
+        })
+    }
+
+    private fun checkDriverState(it: ChangePasswordResponse){
+
+        val userAccessToken = it.response!!.accessToken
+        val refreshToken = it.response!!.refreshToken
+
+        AuthCustomDialog().showDialog(activity!!,CHANGE_PASSWORD)
+
+        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
+        FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -153,6 +210,14 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.pickupLocationFragment)
         })
+
+        etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER,"")
+
+        phoneNumberContainer.setOnClickListener(this)
+        passwordContainer.setOnClickListener(this)
+
+        observeChangePasswordLiveData()
+        observeErrorMessage()
     }
 
 
@@ -311,4 +376,21 @@ class PersonalProfileFragment : androidx.fragment.app.Fragment() {
         return (user.name == editedName && user.email == editedEmail && user.gender == editedGender)
     }
 
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is OnPersonalProfileInteractionListener) {
+            mListener = context
+        } else {
+            throw RuntimeException(context.toString() + " must implement OnFragmentInteractionListener")
+        }
+    }
+
+    override fun onDetach() {
+        super.onDetach()
+        mListener = null
+    }
+    interface OnPersonalProfileInteractionListener {
+        fun onPersonalProfileFragmentInteraction()
+    }
 }

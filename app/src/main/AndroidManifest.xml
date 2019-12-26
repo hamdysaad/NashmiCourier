@@ -16,7 +16,8 @@
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="TASKS"/>
+    <uses-permission android:name="TASKS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
 
     <application
@@ -29,28 +30,31 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
-
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-
+        <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
+        <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
+        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/ic_launcher" />
-        <!-- Set color used with incoming notification messages. This is used when no color is set for the incoming
-             notification message. See README(https://goo.gl/6BKBk7) for more. -->
+        <!--
+ Set color used with incoming notification messages. This is used when no color is set for the incoming
+             notification message. See README(https://goo.gl/6BKBk7) for more.
+        -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
-        <activity android:name=".ui.activity.bank.CreateBankAccount"></activity>
+        <activity android:name=".ui.activity.bank.CreateBankAccount" />
         <activity
             android:name=".ui.activity.photoviewer.PhotoViewActivity"
-            android:screenOrientation="portrait"></activity>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity"
-            android:screenOrientation="portrait"></activity>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".ui.activity.order_details.OrderDetailsActivity"
             android:screenOrientation="portrait" />
@@ -92,8 +96,13 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".utilis.WebViewActivity"
+            android:exported="false"
             android:label="WebView"
-            android:screenOrientation="portrait">
+            >
+            <meta-data
+                android:name="android.webkit.WebView.EnableSafeBrowsing"
+                android:value="true" />
+
             <intent-filter>
                 <action android:name="android.intent.action.webviewactivity" />
 
@@ -108,7 +117,6 @@
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustNothing" />
         <activity android:name=".ui.activity.enablelocation.EnableLocationActivity" />
-
         <activity android:name=".ui.activity.nointernetconnection.NoInternetConnection" />
 
         <meta-data
@@ -116,7 +124,6 @@
             android:value="@string/google_maps_key" />
 
         <activity android:name=".ui.activity.base.BaseActivity" />
-
         <activity android:name=".ui.activity.verification.VerificationActivity" />
 
         <meta-data
@@ -126,9 +133,6 @@
         <service
             android:name=".service.SocketService"
             android:enabled="true" />
-
-
-
         <service
             android:name=".fcm.MyFirebaseMessagingService"
             android:stopWithTask="false">
@@ -136,11 +140,11 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-
         <service
             android:name=".ui.supportChat.socket.SupportChatSocketService"
             android:enabled="true" />
-        <!--<provider
+        <!--
+<provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="@string/freshchat_file_provider_authority"
             android:exported="false"
@@ -150,8 +154,8 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/freshchat_file_provider_paths"
                 tools:replace="android:resource" />
-        </provider>-->
-
+        </provider>
+        -->
         <activity
             android:name=".ui.activity.PendingActivity"
             android:screenOrientation="portrait" />
@@ -159,8 +163,7 @@
         <activity
             android:name=".ui.activity.mapbox.MapBoxActivity"
             android:screenOrientation="portrait" />
-        <activity android:name=".ui.activity.mapbox.MapBoxNavigationActivity" />
-        <activity android:name=".ui.activity.mapbox.EmbeddedNavigationActivity" />
+
         <activity android:name=".ui.activity.mapbox.MapBoxActivityTest" />
         <activity
             android:name=".ui.activity.tutorial.TutorialActivity"

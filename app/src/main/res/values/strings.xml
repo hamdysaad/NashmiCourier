@@ -290,6 +290,7 @@
     <string name="account_no">Account No.</string>
     <string name="iban">IBAN</string>
     <string name="min">Minimum characters must be 15</string>
+    <string name="min_8">Minimum characters must be 8</string>
     <string name="bank_name_not_empty">Please select bank name</string>
     <string name="max">Maximum characters are 100</string>
     <string name="max_30">Maximum characters are 30</string>
@@ -333,6 +334,40 @@
     <string name="max_full_name_letters">Maximum 50 letters</string>
     <string name="if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers_if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers">If you do not receive an activation message, disable the message blocking feature by sending the following numbers</string>
     <string name="etisalat_send_3322_to_900_mobily_send_continuation_to_604445">Etisalat send 3322 to 900 Mobily send continuation to 604445</string>
+    <string name="change_password">Change password</string>
+    <string name="enter_the_password_for_your_account">Enter the password for your account</string>
+    <string name="enter_your_current_password">Enter your current password</string>
+    <string name="enter_your_new_password">Enter your new password</string>
+    <string name="confirm_new_password">Confirm new password</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
+    <string name="password_changed_successfully">Password changed successfully</string>
+    <string name="enter_the_password">Enter the password</string>
+    <string name="enter_your_account_password">Enter the password for your account</string>
+    <string name="user_id">User number</string>
+    <string name="password">Password</string>
+    <string name="forget_password">Forget password?</string>
+    <string name="create_your_password">Create your password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="create_password_username_validation">Username shouldn\'t be empty</string>
+    <string name="create_password_password_validation">Password shouldn\'t be empty</string>
+    <string name="create_password_confirm_password_validation">Confirm password shouldn\'t be empty</string>
+    <string name="minimum_length_should_be_6">Minimum length should be 6</string>
+    <string name="confirm_password_incorrect">Confirm password is incorrect</string>
+    <string name="change_the_account_number">Change the account number</string>
+    <string name="enter_an_available_number_to_change_the_account_number">Enter an available number to change the account number</string>
+    <string name="the_current_user_number">The current user number</string>
+    <string name="enter_the_new_number">Enter the new number</string>
+    <string name="gender">Gender</string>
+    <string name="the_number_is_registered_with_another_account">The number is registered with another account</string>
+    <string name="phone_numbers_shouldnt_be_the_same">Current and new phone numbers shouldn\'t be the same</string>
+    <string name="video_tutorial">Video tutorial</string>
+    <string name="sign_in_sucess">Sign-in successful</string>
+    <string name="phone_number_changed_successfully">Account number changed successfully</string>
+    <string name="cant_change_phone_number">The number cannot be changed</string>
+    <string name="account_successfully_created">Account successfully created</string>
+    <string name="swipe_to_cancel">Swipe to cancel</string>
+    <string name="hold_to_record">Hold to record</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
