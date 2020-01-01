@@ -72,40 +72,40 @@
                                 android:paddingStart="@dimen/_15sdp"
                                 android:text="@string/order_price"
                                 android:textColor="@color/black"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="17sp"
                                 android:textStyle="bold"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/fees_currency"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/black"
-                                android:textDirection="anyRtl"
                                 android:textSize="@dimen/_10ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
                                 tools:text="@string/sar"
-
+                                app:layout_constraintRight_toLeftOf="@id/tv_order_price"
                                 />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/tv_order_price"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="55.0"
                                 android:textColor="@color/black"
-                                android:textDirection="anyRtl"
                                 android:textSize="@dimen/_16ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency"
-                                app:layout_constraintTop_toTopOf="parent" />
+                                app:layout_constraintTop_toTopOf="parent"
+
+                                />
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -126,21 +126,21 @@
                                 android:paddingStart="@dimen/_20sdp"
                                 android:text="@string/delivery_price"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="17sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/fees_currency4"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -149,13 +149,13 @@
 
                                 />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/tv_deliveryFees"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="100"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_16ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency4"
@@ -180,20 +180,20 @@
                                 android:paddingStart="@dimen/_20sdp"
                                 android:text="@string/order_on_way"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="17sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/fees_currency2"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -202,13 +202,13 @@
 
                                 />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/tv_extra_store_fees"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="100"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_16ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency2"
@@ -233,21 +233,21 @@
                                 android:paddingStart="@dimen/_20sdp"
                                 android:text="@string/tips_for_shgardi"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="17sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/fees_currency6"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -256,12 +256,12 @@
 
                                 />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/text_extra_fees"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_16ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency6"
@@ -284,21 +284,21 @@
                                 android:paddingStart="@dimen/_20sdp"
                                 android:text="@string/female_shgardi"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="17sp"
 
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/fees_currency5"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_20sdp"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -307,12 +307,12 @@
 
                                 />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/tv_female_extraFee"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_16ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency5"
@@ -342,21 +342,21 @@
                                 android:paddingBottom="@dimen/_5sdp"
                                 android:text="@string/sum"
                                 android:textColor="@color/black"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="17sp"
                                 android:textStyle="bold"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/fees_currency7"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/black"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -365,12 +365,12 @@
 
                                 />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/text_view_sub_total"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/black"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_16ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency7"
@@ -399,21 +399,21 @@
                                 android:paddingStart="@dimen/_20sdp"
                                 android:text="@string/promo_code_discount"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="17sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/fees_currency8"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -422,12 +422,12 @@
 
                                 />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/text_view_promo_code"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/dim_gray"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_16ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency8"
@@ -453,14 +453,14 @@
 
                             >
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:paddingStart="@dimen/_5sdp"
                                 android:paddingBottom="@dimen/_5sdp"
                                 android:text="@string/total_after_discount"
                                 android:textColor="@color/color_top_up"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="17sp"
                                 android:textStyle="bold"
                                 app:layout_constraintBottom_toBottomOf="parent"
@@ -475,7 +475,7 @@
                                 android:background="@drawable/orange_circle"
                                 android:paddingStart="@dimen/_10sdp"
                                 android:paddingBottom="@dimen/_5sdp"
-                                android:textDirection="anyRtl"
+                                
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
@@ -483,14 +483,14 @@
                                 />
 
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/fees_currency9"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/black"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -499,12 +499,12 @@
 
                                 />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/text_view_total_after_discount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/black"
-                                android:textDirection="anyRtl"
+                                
                                 android:textSize="@dimen/_16ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency9"
@@ -527,12 +527,12 @@
                                 android:layout_marginTop="@dimen/_11sdp"
                                 android:background="@drawable/orange_circle"
                                 android:paddingBottom="@dimen/_5sdp"
-                                android:textDirection="anyRtl"
+                                
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <TextView
                                 android:id="@+id/will_be_added_to_wallet"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
