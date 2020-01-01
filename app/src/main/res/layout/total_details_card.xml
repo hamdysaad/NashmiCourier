@@ -82,7 +82,7 @@
                             <TextView
                                 android:id="@+id/fees_currency"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_height="match_parent"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/black"
@@ -91,7 +91,7 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
                                 tools:text="@string/sar"
-                                app:layout_constraintRight_toLeftOf="@id/tv_order_price"
+
                                 />
 
                             <TextView
@@ -136,7 +136,7 @@
                             <TextView
                                 android:id="@+id/fees_currency4"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_height="match_parent"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/dim_gray"
@@ -352,11 +352,10 @@
                             <TextView
                                 android:id="@+id/fees_currency7"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_height="match_parent"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/black"
-                                
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"

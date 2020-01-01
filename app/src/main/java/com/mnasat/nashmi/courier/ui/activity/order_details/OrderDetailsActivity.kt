@@ -656,6 +656,10 @@ class OrderDetailsActivity :
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
         tv_order_price.text = number.toString()
 
+        if (number == -1.0){
+            tv_order_price.text = "0.00"
+        }
+
     }
 
     private fun showAddInvoice() {
