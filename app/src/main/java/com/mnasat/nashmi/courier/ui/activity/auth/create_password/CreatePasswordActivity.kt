@@ -29,6 +29,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_create_password.*
 import rx.android.schedulers.AndroidSchedulers
+import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
@@ -38,6 +39,7 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
     private lateinit var viewModel: AuthViewModel
     private lateinit var mainActivityViewModel: MainActivityViewModel
     private var phoneNumber: String? = ""
+    private var countryCode: String? = ""
     private var fromForgetPassword = ""
     private var fromMainActivity: String? = ""
     private var model: LoginViewModel? = null
@@ -55,11 +57,17 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
         val intent = intent
 
         phoneNumber = intent?.getStringExtra(USER_PHONE_NUMBER)
+
+        try {
+            countryCode = intent?.getStringExtra(USER_COUNTRY_CODE)
+        } catch (e: Exception) {
+        }
+
         fromMainActivity = intent?.getStringExtra(FROM_MAIN_ACTIVITY)
         if (intent?.getStringExtra(FORGET_PASSWORD) != null) {
             fromForgetPassword = intent.getStringExtra(FORGET_PASSWORD)
             User().apply {
-                phoneNumber = this@CreatePasswordActivity.phoneNumber!!
+                phoneNumber =  countryCode + this@CreatePasswordActivity.phoneNumber!!
                 model?.addUser(this)
             }
         }
@@ -182,10 +190,10 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
         })
     }
 
-    private fun observeErrorMessage(){
+    private fun observeErrorMessage() {
         viewModel.errorMessageLiveData.observe(this, Observer {
             if (it == null) return@Observer
-            Toast.makeText(this,it,Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
         })
     }
 

@@ -332,7 +332,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             CHANGE_PHONE_NUMBER -> changePhoneNumber()
                             DRIVER_FORGET_PASSWORD -> startActivity(Intent(this, CreatePasswordActivity::class.java)
                                     .putExtra(FORGET_PASSWORD, FORGET_PASSWORD)
-                                    .putExtra(USER_PHONE_NUMBER,phoneNumber))
+                                    .putExtra(USER_PHONE_NUMBER, phoneNumber)
+                                    .putExtra(USER_COUNTRY_CODE, countryCode))
                         }
                     } else {
 
@@ -406,7 +407,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         authViewModel.changePhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
-            AuthCustomDialog().showDialog(this,CHANGE_PHONE_NUMBER)
+            AuthCustomDialog().showDialog(this, CHANGE_PHONE_NUMBER)
             Handler().postDelayed({
                 finish()
             }, TWO_SECOND)
