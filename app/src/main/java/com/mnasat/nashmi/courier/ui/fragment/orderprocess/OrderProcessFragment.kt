@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -35,6 +36,8 @@ import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.model.*
+import com.google.maps.android.heatmaps.Gradient
+import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
@@ -277,6 +280,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         if (NetworkingUtils.isNetworkConnected) {
             model.listenReceiveMessage()
             model.listenOrderStatus()
+            model.listenOrdersHitMap()
             model.listenToOrderCanceled()
             model.listenCloseOrderBySystem()
             model.listenOrderReassignedBySupport()
@@ -296,6 +300,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         observeSocketOrderClosedBySystem()
         observeFCMOrderCancelledBySystem()
         observeSocketUpdateOrderStatus()
+        observeSocketUpdateOrdersHitMap()
 
 
         if (activity != null) {
@@ -321,6 +326,28 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         })
     }
 
+    private fun observeSocketUpdateOrdersHitMap() {
+        model.ordersHitMapResponse.observe(this, Observer {
+            val latLngs= arrayListOf<LatLng>()
+            latLngs.add(pickupItemLocation!!)
+            drawHeatMap(latLngs)
+        })
+    }
+
+    private fun drawHeatMap(latLngs: ArrayList<LatLng>) {
+        val redHeat: IntArray = intArrayOf(Color.rgb(255, 0, 0))
+        val startPoints: FloatArray = floatArrayOf(1f)
+        val gradientGreen = Gradient(redHeat, startPoints)
+
+
+        val mProvider = HeatmapTileProvider.Builder()
+                .data(latLngs)
+                .radius(50)
+                .gradient(gradientGreen)
+                .build()
+
+        map!!.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

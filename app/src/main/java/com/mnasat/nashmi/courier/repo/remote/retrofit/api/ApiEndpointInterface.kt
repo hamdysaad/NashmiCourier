@@ -250,4 +250,7 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.HAS_PASSWORD)
     fun checkHasPassword(): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
 
+    @GET(ApiUrls.ORDERS_HIT_MAP)
+    fun getOrdersHitMap(): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
+
 }

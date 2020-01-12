@@ -33,6 +33,7 @@ class OrderProcessViewModel : ViewModel() {
     var getOrderStatusResponse : GetOrderStatusResponse? = null
     var orderProcessRepo = OrderProcessRepo()
     val orderStatusResponse = MutableLiveData<JsonObject>()
+    val ordersHitMapResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedUpdatedResponse = MutableLiveData<JsonObject>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
@@ -64,6 +65,12 @@ class OrderProcessViewModel : ViewModel() {
         })
     }
 
+    fun listenOrdersHitMap() {
+        mSocketService?.subscribe(ORDERS_HIT_MAP, HubEventListener {
+            val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
+            ordersHitMapResponse.postValue(statusObject!!)
+        })
+    }
 
 
     fun listenReceiveMessage() {
@@ -185,4 +192,6 @@ class OrderProcessViewModel : ViewModel() {
         super.onCleared()
         myJob?.cancel()
     }
+
+
 }
