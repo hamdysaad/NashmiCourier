@@ -69,6 +69,7 @@ import javax.net.ssl.SSLHandshakeException
 import kotlin.collections.ArrayList
 
 const val NORMAL_ORDER = "1"
+
 class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener, MessageAdapter.ChatImageClickListener {
 
     override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
@@ -79,14 +80,14 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         fun onChatFragmentInteract()
         fun onChatFragmentInteract(type: Int)
         fun onChatFragmentInteract(type: Int, imgPath: String)
-        fun onChatFragmentInteract(orderNumber: String,orderId: String,orderType:Int)
+        fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int)
     }
 
     override fun onChatActionsInteraction(type: Int) {
 
         when (type) {
             SELECT_IMAGE -> {
-               selectImage()
+                selectImage()
             }
             ISSUING_INVOICE -> {
                 when {
@@ -109,7 +110,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             CANCEL_ORDER -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     val cancelOrderDialog = CancelOrderDialog()
-                    cancelOrderDialog.showDialog(activity!!,orderType.toInt(), object : CancelOrderDialog.CancelOrderListener {
+                    cancelOrderDialog.showDialog(activity!!, orderType.toInt(), object : CancelOrderDialog.CancelOrderListener {
                         override fun cancelOrder(reasonId: Int) {
                             val cancelOrder = CancelOrderModel()
                             cancelOrder.orderId = user?.order?.id
@@ -123,7 +124,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
             MAKE_COMPLAINT -> {
-                mListener?.onChatFragmentInteract(orderNumber,orderId,orderType.toInt())
+                mListener?.onChatFragmentInteract(orderNumber, orderId, orderType.toInt())
             }
             CURRENT_ORDER_DETAILS -> {
                 val orderDetailsDialog = OrderDetailsDialog()
@@ -147,8 +148,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             }
         }
     }
-
-
 
 
     private var mAdapter: RecyclerView.Adapter<*>? = null
@@ -232,6 +231,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
 
         ib_voice_chat.setOnTouchListener { v, event ->
+            if (!hasRecordPermission(activity!!)) {
+                requestRecordPermission(activity!!)
+                return@setOnTouchListener false
+            }
+
+
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     x1Coordinate = event.x
@@ -248,7 +253,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     y2Coordinate = event.y
 
                     //detect swipe
-                    if (isSwipingLeftOrRight(x1Coordinate,x2Coordinate,y1Coordinate,y2Coordinate)){
+                    if (isSwipingLeftOrRight(x1Coordinate, x2Coordinate, y1Coordinate, y2Coordinate)) {
                         normal_footer_chat_screen.visibility = View.VISIBLE
                         include_order_chat_voice_record.visibility = View.GONE
                         return@setOnTouchListener false
@@ -278,9 +283,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                         }
                     })*/
 
-                      val bytes = File(RecordHelper.fileName).readBytes()
-                      request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                      model.sendMessage(request)
+                    val bytes = File(RecordHelper.fileName).readBytes()
+                    request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
+                    model.sendMessage(request)
 
                 }
             }
@@ -302,7 +307,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private fun setUserData() {
         if (userData != null) {
             tvOwnerName.text = userData!!.fullName
-            tvRate.text = round( userData!!.rate.toFloat(),1).toString()
+            tvRate.text = round(userData!!.rate.toFloat(), 1).toString()
             if (userData!!.profilePictureUrl != null && userData!!.profilePictureUrl.isNotEmpty()) {
 
                 val options = RequestOptions()
@@ -332,13 +337,13 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             reListenOnReceiveMessage()
             try {
                 model.getChat()
-            }catch (e: SSLHandshakeException){
+            } catch (e: SSLHandshakeException) {
                 e.printStackTrace()
-            } catch(e : UnknownHostException){
+            } catch (e: UnknownHostException) {
                 e.printStackTrace()
-            } catch(e : SSLException){
+            } catch (e: SSLException) {
                 e.printStackTrace()
-            } catch(e : ConnectException){
+            } catch (e: ConnectException) {
                 e.printStackTrace()
             }
         } else {
@@ -378,7 +383,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     user?.stepNumber = it.response.order.orderStatus - 2
                     stepNumber = it.response.order.orderStatus - 2
 
-                    tv_order_id_header_chat.text =it.response.order.orderNumber
+                    tv_order_id_header_chat.text = it.response.order.orderNumber
 
                     orderId = it.response.order.id
                     orderNumber = it.response.order.orderNumber
@@ -481,11 +486,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
-            ib_location_chat_horizontal ->{
+            ib_location_chat_horizontal -> {
                 shareLocation()
             }
 
-            ib_image_chat_horizontal ->{
+            ib_image_chat_horizontal -> {
                 selectImage()
             }
         }
@@ -532,7 +537,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         } else {
             false
         }
-       // if (!RecordHelper.permissionToRecordAccepted) activity!!.finish()
+        // if (!RecordHelper.permissionToRecordAccepted) activity!!.finish()
     }
 
 
@@ -641,7 +646,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         }
     }
-
 
 
     fun reListenOnReceiveMessage() {

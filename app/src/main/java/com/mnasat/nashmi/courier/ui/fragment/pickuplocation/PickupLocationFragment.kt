@@ -889,16 +889,24 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     private fun observeOnOrderRemoved() {
         listQueueViewModel.listenToOrderRemovedFromQueue()
-        listQueueViewModel.itemRemovedLiveData.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
+        listQueueViewModel.itemRemovedLiveData.observe(viewLifecycleOwner, Observer { isRemoved ->
+            if (isRemoved == null) {
+                return@Observer
+            }
 
-            if (it) {
+            if (!isRemoved)
+                return@Observer
+
+            try {
                 if (response.order.id == FastSave.getInstance().getString(REMOVED_ORDER_ID_FROM_LIST_QUEUE, "")) {
                     Log.d(TAG, "Order removed")
                     dismissView()
                     FastSave.getInstance().deleteValue(REMOVED_ORDER_ID_FROM_LIST_QUEUE)
                 }
+
+            } catch (e: Exception) {
             }
+
         })
     }
 

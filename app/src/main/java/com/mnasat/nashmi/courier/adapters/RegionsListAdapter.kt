@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.utilis.region_custom_filter.RegionsCustomFilter
 import kotlinx.android.synthetic.main.regions_list_item.view.*
+import java.lang.Exception
 import java.util.ArrayList
 
 
@@ -20,7 +21,7 @@ import java.util.ArrayList
 class RegionsListAdapter(
         var regionList: List<RegionResponse>,
         var type: Int, var myListener: RegionItemListener?
-) : androidx.recyclerview.widget.RecyclerView.Adapter<RegionsListAdapter.ViewHolder>() , Filterable {
+) : androidx.recyclerview.widget.RecyclerView.Adapter<RegionsListAdapter.ViewHolder>(), Filterable {
 
     var filterList: List<RegionResponse> = ArrayList()
     var filter: RegionsCustomFilter? = null
@@ -52,8 +53,8 @@ class RegionsListAdapter(
     }
 
     interface RegionItemListener {
-        fun onRegionItemClick(position: Int, regionObject: RegionResponse,type : Int)
-        fun onCitiesItemClick(position: Int, regionObject: RegionResponse,type : Int)
+        fun onRegionItemClick(position: Int, regionObject: RegionResponse, type: Int)
+        fun onCitiesItemClick(position: Int, regionObject: RegionResponse, type: Int)
     }
 
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView), View.OnClickListener {
@@ -65,12 +66,16 @@ class RegionsListAdapter(
         val regionName: TextView = itemView.regionName
 
         override fun onClick(v: View) {
-            if (myListener != null) {
-                if (type == 1)
-                    myListener!!.onRegionItemClick(adapterPosition, regionList[adapterPosition],type)
-                else //adapterPosition will be city position in list
-                    myListener!!.onCitiesItemClick(adapterPosition, regionList[adapterPosition],type)
+            try {
+                if (myListener != null) {
+                    if (type == 1)
+                        myListener!!.onRegionItemClick(adapterPosition, regionList[adapterPosition], type)
+                    else //adapterPosition will be city position in list
+                        myListener!!.onCitiesItemClick(adapterPosition, regionList[adapterPosition], type)
+                }
+            } catch (e: Exception) {
             }
+
         }
     }
 

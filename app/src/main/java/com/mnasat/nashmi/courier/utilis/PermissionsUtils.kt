@@ -65,3 +65,18 @@ fun checkLocationPermissions(activity: Activity) {
         )
     }
 }
+fun hasRecordPermission(activity: Activity): Boolean {
+    return (ContextCompat.checkSelfPermission(
+            activity,
+            Manifest.permission.RECORD_AUDIO)
+            == PackageManager.PERMISSION_GRANTED)
+}
+
+fun requestRecordPermission(activity: Activity) {
+    ActivityCompat.requestPermissions(
+            activity,
+            arrayOf(Manifest.permission.RECORD_AUDIO),
+            123
+    )
+}
+

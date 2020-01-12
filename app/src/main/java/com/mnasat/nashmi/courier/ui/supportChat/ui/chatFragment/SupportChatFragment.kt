@@ -170,6 +170,12 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
         ib_voice_support_chat_horizontal.setOnTouchListener { v, event ->
 
+            if (!hasRecordPermission(activity!!)) {
+                requestRecordPermission(activity!!)
+                return@setOnTouchListener false
+            }
+
+
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     x1Coordinate = event.x

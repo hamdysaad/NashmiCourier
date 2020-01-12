@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import pl.droidsonroids.gif.GifDrawable
 import pl.droidsonroids.gif.GifImageView
 import rx.android.schedulers.AndroidSchedulers
+import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 /**
@@ -55,7 +56,7 @@ class AuthCustomDialog {
 
         Handler().postDelayed({
             dismissDialog()
-        },TWO_SECOND)
+        }, TWO_SECOND)
 
         dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
@@ -63,7 +64,10 @@ class AuthCustomDialog {
     }
 
     private fun dismissDialog() {
-        dialog?.dismiss()
+        try {
+            dialog?.dismiss()
+        } catch (e: Exception) {
+        }
     }
 
 
@@ -85,7 +89,7 @@ class AuthCustomDialog {
             CANT_CHANGE_PHONE_NUMBER -> {
                 tvPhoneIsRegistered?.visibility = View.VISIBLE
                 tvText?.text = context?.getString(R.string.cant_change_phone_number)
-                tvText?.setTextColor(ContextCompat.getColor(context!!,R.color.flames))
+                tvText?.setTextColor(ContextCompat.getColor(context!!, R.color.flames))
                 ivGif?.setImageResource(R.drawable.not_changed_phone_number_gif)
                 ivChecked?.setImageResource(R.drawable.ic_error_red)
             }
