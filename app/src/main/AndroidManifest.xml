@@ -160,11 +160,7 @@
             android:name=".ui.activity.PendingActivity"
             android:screenOrientation="portrait" />
         <activity android:name=".ui.activity.Test" />
-        <activity
-            android:name=".ui.activity.mapbox.MapBoxActivity"
-            android:screenOrientation="portrait" />
 
-        <activity android:name=".ui.activity.mapbox.MapBoxActivityTest" />
         <activity
             android:name=".ui.activity.tutorial.TutorialActivity"
             android:screenOrientation="portrait"

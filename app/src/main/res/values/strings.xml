@@ -368,6 +368,7 @@
     <string name="account_successfully_created">Account successfully created</string>
     <string name="swipe_to_cancel">Swipe to cancel</string>
     <string name="hold_to_record">Hold to record</string>
+    <string name="kilometers">km</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

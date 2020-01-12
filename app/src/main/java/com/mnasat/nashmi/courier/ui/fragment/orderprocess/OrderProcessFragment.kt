@@ -52,7 +52,6 @@ import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.mapbox.MapBoxActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
@@ -376,7 +375,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         ib_chat_driver_order_process.setOnClickListener(this)
         cancelOrderContainer.setOnClickListener(this)
         tvGoogleMap.setOnClickListener(this)
-        tvMapbox.setOnClickListener(this)
         btnChangeStatus.setOnClickListener(this)
         btn_detect_location.setOnClickListener(this)
         tvLocationName.setOnClickListener(this)
@@ -510,31 +508,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 }
             }
 
-            tvMapbox -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    when {
-                        step < 2 ->
-
-                            if (response.order != null && currentLatLng != null)
-                                startActivity(Intent(activity, MapBoxActivity::class.java)
-                                        .putExtra(CURRENT_LAT, currentLatLng!!.latitude)
-                                        .putExtra(CURRENT_LNG, currentLatLng!!.longitude)
-                                        .putExtra(PICKUP_LAT, response.order.pickupLocation.latitude)
-                                        .putExtra(PICKUP_LNG, response.order.pickupLocation.longitude)
-                                )
-                        else ->
-                            if (response.order != null && currentLatLng != null)
-                                startActivity(Intent(activity, MapBoxActivity::class.java)
-                                        .putExtra(PICKUP_LAT, currentLatLng!!.latitude)
-                                        .putExtra(PICKUP_LNG, currentLatLng!!.longitude)
-                                        .putExtra(DROPOFF_LAT, response.order.dropOffLocation.latitude)
-                                        .putExtra(DROPOFF_LNG, response.order.dropOffLocation.longitude)
-                                )
-                    }
-                } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
-            }
 
 
             btn_detect_location -> {
