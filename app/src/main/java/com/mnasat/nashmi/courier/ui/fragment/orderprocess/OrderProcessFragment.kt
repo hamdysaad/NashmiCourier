@@ -492,16 +492,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                             if (response.order != null)
                                 loadNavigationView("" + oldLocationLat,
                                         "" + oldLocationLong,
-                                        "" + response?.order.pickupLocation.latitude,
-                                        "" + response?.order.pickupLocation.longitude
+                                        "" + response.order.pickupLocation.latitude,
+                                        "" + response.order.pickupLocation.longitude
                                         , activity!!)
                         }
                         else -> {
                             if (response.order != null)
-                                loadNavigationView("" + response?.order.pickupLocation.latitude,
-                                        "" + response?.order.pickupLocation.longitude,
-                                        "" + response?.order.dropOffLocation.latitude,
-                                        "" + response?.order.dropOffLocation.longitude
+                                loadNavigationView("" + response.order.pickupLocation.latitude,
+                                        "" + response.order.pickupLocation.longitude,
+                                        "" + response.order.dropOffLocation.latitude,
+                                        "" + response.order.dropOffLocation.longitude
                                         , activity!!)
                         }
                     }
@@ -519,16 +519,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                 startActivity(Intent(activity, MapBoxActivity::class.java)
                                         .putExtra(CURRENT_LAT, currentLatLng!!.latitude)
                                         .putExtra(CURRENT_LNG, currentLatLng!!.longitude)
-                                        .putExtra(PICKUP_LAT, response?.order.pickupLocation.latitude)
-                                        .putExtra(PICKUP_LNG, response?.order.pickupLocation.longitude)
+                                        .putExtra(PICKUP_LAT, response.order.pickupLocation.latitude)
+                                        .putExtra(PICKUP_LNG, response.order.pickupLocation.longitude)
                                 )
                         else ->
                             if (response.order != null && currentLatLng != null)
                                 startActivity(Intent(activity, MapBoxActivity::class.java)
                                         .putExtra(PICKUP_LAT, currentLatLng!!.latitude)
                                         .putExtra(PICKUP_LNG, currentLatLng!!.longitude)
-                                        .putExtra(DROPOFF_LAT, response?.order.dropOffLocation.latitude)
-                                        .putExtra(DROPOFF_LNG, response?.order.dropOffLocation.longitude)
+                                        .putExtra(DROPOFF_LAT, response.order.dropOffLocation.latitude)
+                                        .putExtra(DROPOFF_LNG, response.order.dropOffLocation.longitude)
                                 )
                     }
                 } else {
@@ -1070,7 +1070,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         try {
             mListener = activity as OnOrderProcessFragmentInteract?
         } catch (e: ClassCastException) {
-            throw ClassCastException(activity!!.toString() + " must implement OnOrderProcessFragmentInteract")
+            throw ClassCastException(activity.toString() + " must implement OnOrderProcessFragmentInteract")
         }
     }
 
