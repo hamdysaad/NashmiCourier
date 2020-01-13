@@ -47,7 +47,6 @@ import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
-import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -65,6 +64,7 @@ import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.coroutines.*
 import java.lang.NullPointerException
 import kotlin.coroutines.CoroutineContext
+import kotlin.math.log
 
 const val ORDER_PRICE = "-1.0"
 const val DELIVERY_FEE = "0.0"
@@ -299,7 +299,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         observeSocketOrderClosedBySystem()
         observeFCMOrderCancelledBySystem()
         observeSocketUpdateOrderStatus()
-        observeSocketUpdateOrdersHitMap()
 
 
         if (activity != null) {
@@ -325,28 +324,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         })
     }
 
-    private fun observeSocketUpdateOrdersHitMap() {
-        model.ordersHitMapResponse.observe(this, Observer {
-            val latLngs= arrayListOf<LatLng>()
-            latLngs.add(pickupItemLocation!!)
-            drawHeatMap(latLngs)
-        })
-    }
-
-    private fun drawHeatMap(latLngs: ArrayList<LatLng>) {
-        val redHeat: IntArray = intArrayOf(Color.rgb(255, 0, 0))
-        val startPoints: FloatArray = floatArrayOf(1f)
-        val gradientGreen = Gradient(redHeat, startPoints)
 
 
-        val mProvider = HeatmapTileProvider.Builder()
-                .data(latLngs)
-                .radius(50)
-                .gradient(gradientGreen)
-                .build()
 
-        map!!.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -354,7 +334,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             Log.d(TAG, "Back is pressed")
         })
-
 
         FastSave.getInstance().saveObject(CLIENT_DATA, response)
         if (orderType != SPECIAL_ORDER)
@@ -507,7 +486,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
-
 
 
             btn_detect_location -> {

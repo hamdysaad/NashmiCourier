@@ -1,9 +1,11 @@
 package com.mnasat.nashmi.courier.utilis
 
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
+import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONObject
@@ -279,7 +281,7 @@ object Parser {
         messageResponse.orderId = jsonObject.get("orderId").asString
         messageResponse.connectionId = jsonObject.get("connectionId").asString
         messageResponse.type = jsonObject.get("type").asInt
-        messageResponse.messageDate= jsonObject.get("messageDate").asString
+        messageResponse.messageDate = jsonObject.get("messageDate").asString
 
         when (messageResponse.type) {
             MessageResponse.TEXT -> {
@@ -301,6 +303,16 @@ object Parser {
 
 
         return messageResponse
+    }
+
+    fun getListOfOrdersHitMap(response: OrdersHitMapResponse): ArrayList<LatLng> {
+        val ordersPoints = arrayListOf<LatLng>()
+        response.response.forEach {
+            val point = LatLng(it.latitude, it.longitude)
+            ordersPoints.add(point)
+        }
+
+        return ordersPoints
     }
 
     fun getOrderStatusFromJson(jsonObject: JsonObject): Int {

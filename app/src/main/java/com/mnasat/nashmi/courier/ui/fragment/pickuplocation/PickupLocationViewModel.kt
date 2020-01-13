@@ -6,7 +6,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import android.util.Log
+import androidx.lifecycle.viewModelScope
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.direction.Direction
@@ -20,6 +22,7 @@ import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import retrofit2.Call
 import retrofit2.Callback
@@ -43,6 +46,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     val isOrderAssigned = MutableLiveData<Boolean>()
     val socketErrorType = MutableLiveData<Int>()
     val polygonsResponse = MutableLiveData<PolygonsResponse>()
+    val ordersHitMapAPIResponse = MutableLiveData<ArrayList<LatLng>>()
     val errorMesage = MutableLiveData<String>()
 
 
@@ -52,8 +56,8 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
                 Log.d(TAG, "response.body() is DriverStatusResponse ")
                 driverStatusResponse = response.body() as DriverStatusResponse
                 driverStatusResponseLiveData.postValue(driverStatusResponse)
-                if (driverStatusResponse.response !=null)
-                isOnline.postValue(driverStatusResponse.response.isOnline)
+                if (driverStatusResponse.response != null)
+                    isOnline.postValue(driverStatusResponse.response.isOnline)
             }
 
             override fun onFailure(response: Response<*>) {
@@ -71,7 +75,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     val driverMessage = MutableLiveData<String>()
 
     fun changeDriverStatus(driverStatusModel: ChangeDriverStatusModel) {
-        pickupLocationRepo.changeDriverStatus(driverStatusModel, 1,object :ResponseListener{
+        pickupLocationRepo.changeDriverStatus(driverStatusModel, 1, object : ResponseListener {
 
             override fun onSuccess(response: Response<*>) {
                 driverStatusResponse = response.body() as DriverStatusResponse
@@ -120,7 +124,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
     }
 
-     fun subscribeSocketError() {
+    fun subscribeSocketError() {
         val eventListener = HubEventListener {
             val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
             val errorType = infoObject!!.get("errorType").asInt
@@ -146,7 +150,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
         mSocketService?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
             val statusObject = it!!.arguments[0].asJsonObject
             isOrderAssigned.postValue(true)
-            Log.d(TAG,it.toString())
+            Log.d(TAG, it.toString())
         })
     }
 
@@ -173,8 +177,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     }
 
 
-
-    suspend fun getAllPolygonsGeometry(): MutableLiveData<PolygonsResponse>{
+    suspend fun getAllPolygonsGeometry(): MutableLiveData<PolygonsResponse> {
         try {
             withTimeout(TIMEOUT) {
                 val response = ApiManager().networkInterface.getPloygonsGeometry().await()
@@ -185,22 +188,37 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
                     errorMesage.postValue(response.message())
                 }
             }
-        }catch (e: RuntimeException){
+        } catch (e: RuntimeException) {
             e.printStackTrace()
-        }catch (e: Throwable){
+        } catch (e: Throwable) {
             e.printStackTrace()
-        } catch (e: SSLHandshakeException){
+        } catch (e: SSLHandshakeException) {
             e.printStackTrace()
-        } catch(e : UnknownHostException){
+        } catch (e: UnknownHostException) {
             e.printStackTrace()
-        } catch(e : SSLException){
+        } catch (e: SSLException) {
             e.printStackTrace()
-        } catch(e : ConnectException){
+        } catch (e: ConnectException) {
             e.printStackTrace()
         }
 
         return polygonsResponse
 
+    }
+
+    fun getOrdersHitMap() {
+        viewModelScope.launch {
+            val response = pickupLocationRepo.getOrdersHitMap()
+            if (response.isSuccessful) {
+                val ordersPoints = Parser.getListOfOrdersHitMap(response.body()!!)
+
+                if (ordersPoints.isEmpty())
+                    return@launch
+
+                ordersHitMapAPIResponse.postValue(ordersPoints)
+            }
+
+        }
     }
 
 

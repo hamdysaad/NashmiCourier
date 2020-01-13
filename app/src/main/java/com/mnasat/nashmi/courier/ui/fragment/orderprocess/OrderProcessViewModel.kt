@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import android.util.Log
+import androidx.lifecycle.viewModelScope
+import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
@@ -15,6 +17,7 @@ import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusMode
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
+import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
@@ -30,7 +33,7 @@ class OrderProcessViewModel : ViewModel() {
 
     var isOrderCanceled = MutableLiveData<Boolean>()
     var MLDOrderStatusResponse = MutableLiveData<GetOrderStatusResponse>()
-    var getOrderStatusResponse : GetOrderStatusResponse? = null
+    var getOrderStatusResponse: GetOrderStatusResponse? = null
     var orderProcessRepo = OrderProcessRepo()
     val orderStatusResponse = MutableLiveData<JsonObject>()
     val ordersHitMapResponse = MutableLiveData<JsonObject>()
@@ -54,8 +57,8 @@ class OrderProcessViewModel : ViewModel() {
     var counter = 1
 
     fun sendMessage(event: String, updateOrderStatusModel: UpdateOrderStatusModel) {
-            mSocketService?.sendMessage(event, updateOrderStatusModel)
-            Log.d("OrderProcessViewModel", "" + event)
+        mSocketService?.sendMessage(event, updateOrderStatusModel)
+        Log.d("OrderProcessViewModel", "" + event)
     }
 
     fun listenOrderStatus() {
@@ -93,17 +96,17 @@ class OrderProcessViewModel : ViewModel() {
         })
     }
 
-    fun getOrderStatus(){
+    fun getOrderStatus() {
         getOrderStatusResponse = orderProcessRepo.getOrderStatus()
-        if (getOrderStatusResponse !=null){
+        if (getOrderStatusResponse != null) {
             MLDOrderStatusResponse.postValue(getOrderStatusResponse)
         }
     }
 
 
-     fun listenCloseOrderBySystem() {
+    fun listenCloseOrderBySystem() {
         mSocketService?.subscribe(CLOSE_ORDER_BY_SYSTEM, HubEventListener {
-            Log.d(TAG,"Socket Order closed by system")
+            Log.d(TAG, "Socket Order closed by system")
             closeOrderBySystemResponse.postValue(true)
         })
     }
@@ -111,21 +114,19 @@ class OrderProcessViewModel : ViewModel() {
 
     fun listenOrderReassignedBySupport() {
         mSocketService?.subscribe(ORDER_REASSIGNED_BY_SUPPORT, HubEventListener {
-            Log.d(TAG,"Order closed by support")
+            Log.d(TAG, "Order closed by support")
             closeOrderBySystemResponse.postValue(true)
         })
     }
 
 
-    fun updateDriverLocation(event: String,driverLocation: SendDriverLocationModel){
+    fun updateDriverLocation(event: String, driverLocation: SendDriverLocationModel) {
         mSocketService?.sendMessage(event, driverLocation)
     }
 
-    fun issueInvoicePrice(price : String){
+    fun issueInvoicePrice(price: String) {
         issueInvoicePriceLiveData.postValue(price)
     }
-
-
 
 
     fun listenToOrderCanceled() {
@@ -153,13 +154,13 @@ class OrderProcessViewModel : ViewModel() {
                 }
 
                 override fun onFailure(response: Response<*>) {
-                    if (response.body() !=null){
+                    if (response.body() != null) {
                         rateUserResponse = response.body() as RateUserResponse
                         observerRateResponse.postValue(rateUserResponse)
 
-                    }else{
+                    } else {
                         rateStatusCode.postValue(response.code())
-                        if (response.code() != 401){
+                        if (response.code() != 401) {
                             observerRateResponse.postValue(rateUserResponse)
                         }
                     }
@@ -172,6 +173,8 @@ class OrderProcessViewModel : ViewModel() {
             })
         }
     }
+
+
 
 
     fun subscribeSocketError() {

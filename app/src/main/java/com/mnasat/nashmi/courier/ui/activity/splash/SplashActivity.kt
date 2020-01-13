@@ -50,7 +50,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
     private var mainIntent: Intent? = null
-    private var SPLASH_DISPLAY_LENGTH = 2500
+    private var SPLASH_DISPLAY_LENGTH = 1500
     //    private var mTask: ForceUpdateAsync? = null
     private lateinit var currentVersion: String
     private lateinit var viewModel: SplashActivityViewModel
@@ -63,7 +63,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Fabric.with(this, Crashlytics())
+        //Fabric.with(this, Crashlytics())
         enableFullScreen(this)
         setContentView(R.layout.activity_splash)
 

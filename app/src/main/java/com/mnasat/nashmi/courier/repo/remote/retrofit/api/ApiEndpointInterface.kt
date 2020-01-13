@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
@@ -92,8 +93,8 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.ORDER_STATUS)
     fun getOrderStatus(): Observable<Response<GetOrderStatusResponse>>
 
-   /* @GET(ApiUrls.DRIVER_STATE)
-    fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>*/
+    /* @GET(ApiUrls.DRIVER_STATE)
+     fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>*/
 
     @POST(ApiUrls.LOGOUT)
     fun logout(): Single<Response<Void>>
@@ -126,7 +127,7 @@ interface ApiEndpointInterface {
     fun getOrdersId(): Deferred<Response<GetOrdersIdResponse>>
 
     @GET(ApiUrls.MY_ORDERS)
-    fun getMyOrders(@Query("PageIndex") pageIndex: Int,@Query("PageSize") pageSize: Int): Deferred<Response<MyOrdersResponse>>
+    fun getMyOrders(@Query("PageIndex") pageIndex: Int, @Query("PageSize") pageSize: Int): Deferred<Response<MyOrdersResponse>>
 
 
     @GET(ApiUrls.PROFILE)
@@ -147,7 +148,7 @@ interface ApiEndpointInterface {
     fun getOrdersPerYear(@Query("date") currentYear: String): Deferred<Response<OrdersPerYearResponse>>
 
     @GET(ApiUrls.ORDERS_PER_WEEK)
-    fun getOrdersPerWeek(@Query("datefrom") dateFrom: String,@Query("dateto") dateTo: String): Deferred<Response<OrdersPerYearResponse>>
+    fun getOrdersPerWeek(@Query("datefrom") dateFrom: String, @Query("dateto") dateTo: String): Deferred<Response<OrdersPerYearResponse>>
 
     @GET(ApiUrls.ORDERS_PER_DAY)
     fun getOrdersPerDay(@Query("CreatedDate") createdAt: String): Deferred<Response<OrdersPerDayResponse>>
@@ -190,8 +191,8 @@ interface ApiEndpointInterface {
     fun createBankAccount(@Body request: BankAccountModel): Observable<Response<CreateBankAccountResponse>>
 
     @GET(ApiUrls.GET_BANK_ACCOUNT)
-    fun getBankAccount( @Query("PageIndex") PageIndex: Int = 1,
-                        @Query("PageSize") PageSize: Int = 10): Observable<Response<GetBankAccountsResponse>>
+    fun getBankAccount(@Query("PageIndex") PageIndex: Int = 1,
+                       @Query("PageSize") PageSize: Int = 10): Observable<Response<GetBankAccountsResponse>>
 
 
     @PUT(ApiUrls.UPDATE_PERSONAL_PROFILE)
@@ -206,7 +207,7 @@ interface ApiEndpointInterface {
 
 
     @GET(ApiUrls.GET_BANKS_LIST)
-    fun getBanksList( ): Observable<Response<BanksListResponse>>
+    fun getBanksList(): Observable<Response<BanksListResponse>>
 
 
     @GET(ApiUrls.GET_COMPLAIN_REASONS)
@@ -251,6 +252,6 @@ interface ApiEndpointInterface {
     fun checkHasPassword(): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
 
     @GET(ApiUrls.ORDERS_HIT_MAP)
-    fun getOrdersHitMap(): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
+    fun getOrdersHitMapAsync(): Deferred<Response<OrdersHitMapResponse>>
 
 }

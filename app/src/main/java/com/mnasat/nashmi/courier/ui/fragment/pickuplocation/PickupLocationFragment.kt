@@ -8,6 +8,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import android.content.*
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.location.Location
 import android.location.LocationManager
 import android.os.Bundle
@@ -41,6 +42,8 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.google.maps.GeoApiContext
+import com.google.maps.android.heatmaps.Gradient
+import com.google.maps.android.heatmaps.HeatmapTileProvider
 //import com.logicbeanzs.carrouteanimation.CarMoveAnim
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
@@ -223,6 +226,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     @SuppressLint("LogNotTimber")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
+
         if (isAdded) (activity as MainActivity).clearSelectedMenuItem()
 
 
@@ -239,6 +244,28 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         orderPanelContainer.setOnClickListener(this)
         /* ivHome.setOnClickListener(this)
          ivStore.setOnClickListener(this)*/
+
+
+        model.ordersHitMapAPIResponse.observe(this, Observer { ordersPoints ->
+            drawHeatMap(ordersPoints)
+        })
+
+    }
+
+
+    private fun drawHeatMap(latLngs: ArrayList<LatLng>) {
+        val redHeat: IntArray = intArrayOf(Color.rgb(255, 0, 0))
+        val startPoints: FloatArray = floatArrayOf(1f)
+        val gradientGreen = Gradient(redHeat, startPoints)
+
+
+        val mProvider = HeatmapTileProvider.Builder()
+                .data(latLngs)
+                .radius(50)
+                .gradient(gradientGreen)
+                .build()
+
+        map!!.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
 
     }
 
@@ -366,7 +393,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-        model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
         listQueueViewModel = ViewModelProviders.of(this).get(NearbyOrdersViewModel::class.java)
 
@@ -720,7 +746,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
     override fun onMapReady(googleMap: GoogleMap) {
-        map?.clear()
+        clearMapMarkers()
         map = googleMap
         map?.uiSettings?.isCompassEnabled = false
 
@@ -736,6 +762,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         map!!.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
 
         map!!.setOnInfoWindowClickListener(this)
+
+        model.getOrdersHitMap()
+
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
@@ -838,6 +867,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         acceptOrderModel.orderId = orderId
                         SocketService.instance?.sendMessage(DECLINE_ORDER, acceptOrderModel)
                         dismissView()
+                        model.getOrdersHitMap()
                     } else
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -911,7 +941,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     private fun resetMapData() {
-        map?.clear()
+        clearMapMarkers()
         clientData = null
         pickupItemLocation = null
         dropOffItemLocation = null
@@ -1161,7 +1191,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 orderReceivedCounter = 0
                 disableBackButton(rootView, false, activity!!)
                 observeOrderDetails.postValue(null)
-                map!!.clear()
+                clearMapMarkers()
                 detectLocation(true, true)
 
             } catch (e: NullPointerException) {
@@ -1253,7 +1283,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
                 // Got last known location. In some rare situations this can be null.
                 if (location != null) {
-                    map?.clear()
+                    clearMapMarkers()
                     lastLocation = location
                     lastLocationLiveData.postValue(location)
                     currentLatLng = LatLng(location.latitude, location.longitude)
@@ -1288,6 +1318,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 }
             }
         }
+    }
+
+    private fun clearMapMarkers() {
+        if (mapMarker != null) mapMarker!!.remove()
+        if (currentLocationMarker != null) currentLocationMarker!!.remove()
+        if (pickupLocationMarker != null) pickupLocationMarker!!.remove()
+        if (dropOffLocationMarker != null) dropOffLocationMarker!!.remove()
     }
 
     @SuppressLint("LogNotTimber")

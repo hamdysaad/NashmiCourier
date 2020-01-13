@@ -10,12 +10,14 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.coroutines.Deferred
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -165,6 +167,9 @@ class PickupLocationRepo {
         return polyline
     }
 
+    suspend fun getOrdersHitMap(): Response<OrdersHitMapResponse> {
+        return ApiManager().networkInterface.getOrdersHitMapAsync().await()
+    }
 
     fun clearDisposables() {
         disposables.dispose()
