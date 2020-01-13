@@ -308,7 +308,7 @@ class LoginActivity : BaseActivity() {
             }
 
             override fun onCodeSent(
-                    verificationId: String?,
+                    verificationId: String,
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
                 if (verificationId != null)

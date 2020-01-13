@@ -35,7 +35,7 @@ class OrderDetailsAdapter(var items : ArrayList<Item>, var mContext: Context, in
         holder.tvQuantity.text = items[position].quantity.toString()
         holder.tvDetails.text = items[position].name
         if (items[position].imageUrl != null && items[position].imageUrl.isNotEmpty()){
-            Picasso.with(mContext).load(orderItemsImageBaseUrl+ items[position].imageUrl).into(holder.ivOrderImage)
+            Picasso.get().load(orderItemsImageBaseUrl+ items[position].imageUrl).into(holder.ivOrderImage)
         }
         holder.itemView.setOnClickListener {
             mListener.onOrderDetailsItemClick(position)

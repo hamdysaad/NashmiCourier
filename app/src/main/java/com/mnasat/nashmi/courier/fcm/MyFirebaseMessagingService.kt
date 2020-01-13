@@ -42,13 +42,13 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
 
-    override fun onNewToken(s: String?) {
+    override fun onNewToken(s: String) {
         super.onNewToken(s)
         Log.e("NEW_TOKEN", s)
     }
 
 
-    override fun onMessageReceived(remoteMessage: RemoteMessage?) {
+    override fun onMessageReceived(remoteMessage: RemoteMessage) {
 
         /*  //intercom notification
           if (intercomPushClient.isIntercomPush(remoteMessage!!.data)) {

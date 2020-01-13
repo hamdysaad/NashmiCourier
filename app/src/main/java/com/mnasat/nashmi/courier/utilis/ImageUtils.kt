@@ -44,7 +44,7 @@ fun setImage(imgPath: String, imageView: ImageView, context: Context) {
         return
     }
 
-    Picasso.with(context).load(imgFile).into(imageView)
+    Picasso.get().load(imgFile).into(imageView)
 
 }
 

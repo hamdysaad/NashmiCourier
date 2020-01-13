@@ -276,7 +276,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
             val imgURL = chatImageURL + imgPath as String
 
             Picasso
-                    .with(context)
+                    .get()
                     .load(imgURL)
                     .resize(100, 100)
                     .onlyScaleDown()
@@ -291,7 +291,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
                     }
                     val getRotatedImage = rotatedImage.await()
                     withContext(Dispatchers.Main) {
-                        Picasso.with(context).load(getImageUri(context, getRotatedImage))
+                        Picasso.get().load(getImageUri(context, getRotatedImage))
                                 .resize(100, 100).onlyScaleDown().into(mImageView!!)
                     }
                 }

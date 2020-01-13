@@ -1012,7 +1012,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         val clientProfilePic = response?.user?.profilePictureUrl
         if (clientProfilePic != null && clientProfilePic.isNotEmpty()) {
             Picasso
-                    .with(activity)
+                    .get()
                     .load(imageBaseUrl + clientProfilePic)
                     .resize(100, 100)
                     .centerCrop()

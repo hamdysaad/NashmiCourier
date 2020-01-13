@@ -254,7 +254,7 @@ class OrderDetailsActivity : BaseActivity(),
                 }
 
                 if (user!!.user.profilePictureUrl != null && user!!.user.profilePictureUrl.isNotEmpty()){
-                    Picasso.with(this).load(imageBaseUrl + user!!.user.profilePictureUrl).into(ivUserPhoto)
+                    Picasso.get().load(imageBaseUrl + user!!.user.profilePictureUrl).into(ivUserPhoto)
                 }
             }
             tvPickUp.text = user!!.order.pickupGeoLocation

@@ -309,7 +309,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
             override fun onCodeSent(
 
-                    verificationId: String?,
+                    verificationId: String,
                     token: PhoneAuthProvider.ForceResendingToken
             ) {
                 btnVerify.isEnabled = true
