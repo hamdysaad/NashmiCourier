@@ -92,15 +92,15 @@ class LoginActivity : BaseActivity() {
                     dialog?.show()
                     countryCode = tvCountryCode.selectedCountryCode.toString()
                     phoneNumber = etPhoneNumber.text.toString()
-//                    registerIntercomUser(phoneNumber!!)
-                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, tvCountryCode.selectedCountryCode.toString())
-                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, etPhoneNumber.text.toString())
 
-                    when {
-                        etPhoneNumber.text.toString().length > 10 && etPhoneNumber.text.toString().startsWith("0") -> {
-                            phoneNumber = etPhoneNumber.text.toString().substring(1)
-                        }
-                    }
+                    if (phoneNumber!!.first() == '0')
+                        phoneNumber = phoneNumber!!.substring(1)
+
+
+//                    registerIntercomUser(phoneNumber!!)
+                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, "+" + tvCountryCode.selectedCountryCode.toString())
+                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
+
 
                     // Hereeeeeeeeeeeeeeee
 //                    login()
@@ -134,7 +134,7 @@ class LoginActivity : BaseActivity() {
 
     }
 
-    private fun observeLoginResponse(){
+    private fun observeLoginResponse() {
         model!!.observableLoginResponse.observe(this, Observer {
             user.token = it!!.response.access_token
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)

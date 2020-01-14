@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.auth.create_password
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -45,6 +46,7 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
     private var model: LoginViewModel? = null
 
 
+    @SuppressLint("SetTextI18n")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_password)
@@ -54,26 +56,20 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
 
 
-        val intent = intent
-
-        phoneNumber = intent?.getStringExtra(USER_PHONE_NUMBER)
-
-        try {
-            countryCode = intent?.getStringExtra(USER_COUNTRY_CODE)
-        } catch (e: Exception) {
-        }
+        countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE, countryCode)
+        phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER, phoneNumber)
 
         fromMainActivity = intent?.getStringExtra(FROM_MAIN_ACTIVITY)
         if (intent?.getStringExtra(FORGET_PASSWORD) != null) {
             fromForgetPassword = intent.getStringExtra(FORGET_PASSWORD)
             User().apply {
-                phoneNumber =  countryCode + this@CreatePasswordActivity.phoneNumber!!
+                phoneNumber = countryCode + this@CreatePasswordActivity.phoneNumber!!
                 model?.addUser(this)
             }
         }
 
 
-        etUserNumber.setText(phoneNumber)
+        etUserNumber.setText(countryCode + phoneNumber)
 
         checkTextValidity(etPassword, etConfirmPassword, etUserNumber)
         checkTextValidity(etConfirmPassword, etPassword, etUserNumber)
@@ -95,7 +91,7 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
                     } else {
                         SetUserPasswordModel().apply {
                             password = etPassword.text.toString().trim()
-//                            fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
+                            fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                             viewModel.setUserPassword(this)
                         }
                     }

@@ -29,6 +29,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_set_password.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
+import kotlinx.android.synthetic.main.sign_in_layout.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 
@@ -47,11 +48,10 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
 
         viewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
-        val intent = intent
-        countryCode = intent.getStringExtra(COUNTRY_CODE)
-        phoneNumber = intent.getStringExtra(PHONE_NUMBER)
+        countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE, countryCode)
+        phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER, phoneNumber)
 
-        etUserNumber.text = /*countryCode+*/phoneNumber
+        etUserNumber.text = countryCode + phoneNumber
 
         observeLoginWithPasswordResponse()
         observeErrorMessage()
@@ -79,6 +79,13 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
                 }
     }
 
+    override fun onBackPressed() {
+        super.onBackPressed()
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
+    }
 
     private fun setIcVisibilityIcon() {
         if (isClicked) {
