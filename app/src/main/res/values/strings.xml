@@ -369,6 +369,7 @@
     <string name="swipe_to_cancel">Swipe to cancel</string>
     <string name="hold_to_record">Hold to record</string>
     <string name="kilometers">km</string>
+    <string name="incorrect_password">incorrect password</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

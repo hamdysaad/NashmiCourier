@@ -12,6 +12,8 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
@@ -26,6 +28,7 @@ import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_set_password.*
+import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 
@@ -61,7 +64,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 
-    private fun checkTextValidity(editTextChanges: EditText){
+    private fun checkTextValidity(editTextChanges: EditText) {
         RxTextView.textChanges(editTextChanges).debounce(0, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe {
@@ -77,7 +80,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 
-    private fun setIcVisibilityIcon(){
+    private fun setIcVisibilityIcon() {
         if (isClicked) {
             isClicked = false
             ivPasswordVisibility?.setImageResource(R.drawable.ic_password_invisible)
@@ -90,47 +93,48 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
-    private fun observeErrorMessage(){
+    private fun observeErrorMessage() {
         viewModel.errorMessageLiveData.observe(this, Observer {
-            if (it == null) return@Observer
-            Toast.makeText(this,it, Toast.LENGTH_SHORT).show()
+            YoYo.with(Techniques.Shake).duration(1000).playOn(constraintLayout5)
+            Toast.makeText(this, getString(R.string.incorrect_password), Toast.LENGTH_SHORT).show()
         })
     }
 
     override fun onClick(v: View?) {
-        when(v){
-            tvForgetPassword ->{
+        when (v) {
+            tvForgetPassword -> {
                 startActivity(Intent(this, VerificationActivity::class.java)
-                        .putExtra(FORGET_PASSWORD,FORGET_PASSWORD)
+                        .putExtra(FORGET_PASSWORD, FORGET_PASSWORD)
                         .putExtra(COUNTRY_CODE, countryCode)
                         .putExtra(PHONE_NUMBER, phoneNumber))
             }
-            btnConfirm ->{
+            btnConfirm -> {
                 if (checkValidation()) {
                     LoginWithPasswordModel().apply {
                         phoneNumber = when {
                             /*etUserNumber.text.toString()*/this@SetPasswordActivity.phoneNumber.trim().length > 9 && /*etUserNumber.text.toString()*/this@SetPasswordActivity.phoneNumber.trim().startsWith("0") ->
-                                 countryCode + "" + etUserNumber.text.toString().trim().substring(1)
+                                countryCode + "" + etUserNumber.text.toString().trim().substring(1)
 
                             else -> countryCode + "" + /*etUserNumber.text.toString()*/this@SetPasswordActivity.phoneNumber.trim()
                         }
                         password = etPassword.text.toString().trim()
-                        fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
+                        fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                         viewModel.loginWithPassword(this)
 
                     }
                 }
             }
 
-            ivPasswordVisibility ->{
+            ivPasswordVisibility -> {
                 setIcVisibilityIcon()
             }
         }
     }
 
-    private fun observeLoginWithPasswordResponse(){
+    private fun observeLoginWithPasswordResponse() {
         viewModel.loginWithPasswordResponseLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
+            
 
             val isActivated = it.response!!.isActivated
             val isSuspended = it.response!!.isSuspended
@@ -141,7 +145,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
             FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
 
             if (userAccessToken!!.isNotEmpty()) {
-                AuthCustomDialog().showDialog(this,LOG_IN)
+                AuthCustomDialog().showDialog(this, LOG_IN)
 
                 Handler().postDelayed({
                     when {
