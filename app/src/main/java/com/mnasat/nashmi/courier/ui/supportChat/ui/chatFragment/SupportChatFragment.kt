@@ -191,7 +191,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                     y2Coordinate = event.y
 
                     //detect swipe
-                    if (isSwipingLeftOrRight(x1Coordinate,x2Coordinate,y1Coordinate,y2Coordinate)){
+                    if (isSwipingLeftOrRight(x1Coordinate, x2Coordinate, y1Coordinate, y2Coordinate)) {
                         cl_normal_footer_chat_support.visibility = View.VISIBLE
                         include__chat_voice_record.visibility = View.GONE
                         return@setOnTouchListener false
@@ -214,17 +214,17 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                     val request = SendMessageRequest()
                     request.chatSessionId = sessionInfo.id
                     request.type = MessageResponse.VOICE
-                  /*  fileConverter(activity!!, object : VoiceRecorderDelegate {
-                        override fun onFileConverted(convertedFile: File) {
-                            val bytes = convertedFile.readBytes()
-                            request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                            socketViewModel.sendMessage(request)
-                            Log.d(TAG, "voice is sent " + request.voiceNoteBase64)
-                        }
-                    })*/
-                     val bytes = File(fileName).readBytes()
-                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                     socketViewModel.sendMessage(request)
+                    /*  fileConverter(activity!!, object : VoiceRecorderDelegate {
+                          override fun onFileConverted(convertedFile: File) {
+                              val bytes = convertedFile.readBytes()
+                              request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
+                              socketViewModel.sendMessage(request)
+                              Log.d(TAG, "voice is sent " + request.voiceNoteBase64)
+                          }
+                      })*/
+                    val bytes = File(fileName).readBytes()
+                    request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
+                    socketViewModel.sendMessage(request)
 
                 }
             }
@@ -352,9 +352,13 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
             @SuppressLint("SetTextI18n")
             override fun onTick(millisUntilFinished: Long) {
-                voiceDuration = (60 - (millisUntilFinished / 1000)).toInt()
-                tvTimer_voice_chat.text = voiceDuration.toString().toTimer()
-                YoYo.with(Techniques.Pulse).duration(1000).playOn(tvTimer_voice_chat)
+                try {
+                    voiceDuration = (60 - (millisUntilFinished / 1000)).toInt()
+                    tvTimer_voice_chat.text = voiceDuration.toString().toTimer()
+                    YoYo.with(Techniques.Pulse).duration(1000).playOn(tvTimer_voice_chat)
+                } catch (e: Exception) {
+                }
+
 
             }
 
@@ -378,13 +382,12 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 request.location!!.latitude = lastLat
                 request.location!!.longitude = lastLng
                 socketViewModel.sendMessage(request)
-            }catch (e: NumberFormatException){
+            } catch (e: NumberFormatException) {
 
             }
 
         }
     }
-
 
 
     private fun listenReceiveMessage() {
@@ -435,7 +438,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                     closeSession()
                 }
             })
-        }catch (e: KotlinNullPointerException){
+        } catch (e: KotlinNullPointerException) {
 
         }
 

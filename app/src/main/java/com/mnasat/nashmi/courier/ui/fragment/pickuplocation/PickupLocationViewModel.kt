@@ -67,7 +67,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
             override fun onFailure() {
             }
 
-        })
+        })s
     }
 
 

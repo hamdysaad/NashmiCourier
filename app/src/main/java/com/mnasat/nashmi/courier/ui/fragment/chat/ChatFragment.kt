@@ -635,9 +635,13 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
             @SuppressLint("SetTextI18n")
             override fun onTick(millisUntilFinished: Long) {
-                voiceDuration = (60 - (millisUntilFinished / 1000)).toInt()
-                tvTimer_voice_chat.text = voiceDuration.toString().toTimer()
-                YoYo.with(Techniques.Pulse).duration(1000).playOn(tvTimer_voice_chat)
+                try {
+                    voiceDuration = (60 - (millisUntilFinished / 1000)).toInt()
+                    tvTimer_voice_chat.text = voiceDuration.toString().toTimer()
+                    YoYo.with(Techniques.Pulse).duration(1000).playOn(tvTimer_voice_chat)
+                } catch (e: java.lang.Exception) {
+                }
+
 
             }
 
