@@ -134,7 +134,7 @@ class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
     private fun observeLoginWithPasswordResponse() {
         viewModel.loginWithPasswordResponseLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
-            
+
 
             val isActivated = it.response!!.isActivated
             val isSuspended = it.response!!.isSuspended
