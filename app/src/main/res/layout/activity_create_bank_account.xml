@@ -20,7 +20,8 @@
             android:padding="10dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_small_back" />
+            app:srcCompat="@drawable/ic_small_back"
+            tools:ignore="ContentDescription" />
 
         <ImageView
             android:id="@+id/imageView20"
@@ -30,7 +31,8 @@
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"
             app:layout_constraintEnd_toStartOf="@+id/textView37"
             app:layout_constraintTop_toTopOf="@+id/ivBack"
-            app:srcCompat="@drawable/icon_payment_card" />
+            app:srcCompat="@drawable/icon_payment_card"
+            tools:ignore="ContentDescription" />
 
         <TextView
             android:id="@+id/textView37"
@@ -92,7 +94,8 @@
             android:textColorHint="@color/ashgrey"
             app:layout_constraintEnd_toEndOf="@+id/view8"
             app:layout_constraintStart_toStartOf="@+id/tvFullName"
-            app:layout_constraintTop_toBottomOf="@+id/tvFullName" />
+            app:layout_constraintTop_toBottomOf="@+id/tvFullName"
+            tools:ignore="Autofill" />
 
 
         <TextView
@@ -127,7 +130,8 @@
             android:textColorHint="@color/ashgrey"
             app:layout_constraintEnd_toEndOf="@+id/etFullName"
             app:layout_constraintStart_toStartOf="@+id/etFullName"
-            app:layout_constraintTop_toBottomOf="@+id/tvBankNameDummy" />
+            app:layout_constraintTop_toBottomOf="@+id/tvBankNameDummy"
+            tools:ignore="Autofill,TextFields" />
 
 
         <TextView
@@ -163,7 +167,8 @@
             android:textColorHint="@color/ashgrey"
             app:layout_constraintEnd_toEndOf="@+id/etFullName"
             app:layout_constraintStart_toStartOf="@+id/etFullName"
-            app:layout_constraintTop_toBottomOf="@+id/tvAccountNo" />
+            app:layout_constraintTop_toBottomOf="@+id/tvAccountNo"
+            tools:ignore="Autofill,HardcodedText" />
 
 
         <TextView
@@ -199,7 +204,8 @@
             android:textColorHint="@color/ashgrey"
             app:layout_constraintEnd_toEndOf="@+id/etFullName"
             app:layout_constraintStart_toStartOf="@+id/etFullName"
-            app:layout_constraintTop_toBottomOf="@+id/tvIBAN" />
+            app:layout_constraintTop_toBottomOf="@+id/tvIBAN"
+            tools:ignore="Autofill,HardcodedText" />
 
         <Button
             android:id="@+id/btnSave"
