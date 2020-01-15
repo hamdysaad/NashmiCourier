@@ -27,9 +27,6 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
-import com.facebook.network.connectionclass.ConnectionClassManager
-import com.facebook.network.connectionclass.ConnectionQuality
-import com.facebook.network.connectionclass.DeviceBandwidthSampler
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
@@ -129,25 +126,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    private inner class ConnectionChangedListener : ConnectionClassManager.ConnectionClassStateChangeListener {
-
-        override fun onBandwidthStateChange(bandwidthState: ConnectionQuality) {
-            mConnectionClass = bandwidthState
-
-            when (mConnectionClass) {
-                ConnectionQuality.POOR -> {
-                    /* runOnUiThread {
-                         startActivity(Intent(this@MainActivity, NoInternetConnection::class.java))
-                     }*/
-
-                }
-                ConnectionQuality.MODERATE -> TODO()
-                ConnectionQuality.GOOD -> TODO()
-                ConnectionQuality.EXCELLENT -> TODO()
-                ConnectionQuality.UNKNOWN -> TODO()
-            }
-        }
-    }
 
 
 
@@ -447,10 +425,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var sharedViewModel: SharedViewModel
-    private var mConnectionClass = ConnectionQuality.UNKNOWN
-    private var mConnectionClassManager: ConnectionClassManager? = null
-    private var mDeviceBandwidthSampler: DeviceBandwidthSampler? = null
-    private var connectionChangedListener: ConnectionChangedListener? = null
     private lateinit var authViewModel: AuthViewModel
 
 
@@ -462,8 +436,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
-
-        initFacebookConnectivityStrength()
 
         job = Job()
 
@@ -538,11 +510,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    private fun initFacebookConnectivityStrength() {
-        mConnectionClassManager = ConnectionClassManager.getInstance()
-        mDeviceBandwidthSampler = DeviceBandwidthSampler.getInstance()
-        connectionChangedListener = ConnectionChangedListener()
-    }
+
 
 
     fun setNotificationIcon(drawable: Int) {
@@ -571,7 +539,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onResume() {
         super.onResume()
         isAppInForeground = true
-        mConnectionClassManager?.register(connectionChangedListener)
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
@@ -730,7 +697,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             checkFloatingButtonOverlayPermission()
 
             rateDialog = null
-            mConnectionClassManager?.remove(connectionChangedListener)
             unregisterReceiver(mSocketOrderReceived)
             unregisterReceiver(mSocketLocationUpdated)
             unregisterReceiver(mFCMWalletUpdated)

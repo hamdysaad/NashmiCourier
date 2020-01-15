@@ -21,8 +21,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 22
         targetSdkVersion 28
-        versionCode 39
-        versionName "2.5"
+        versionCode 40
+        versionName "2.6"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -314,12 +314,7 @@ dependencies {
     //swipe to delete recyclerview
     implementation 'com.github.alex-townsend:SwipeOpenItemTouchHelper:1.4.0'
 
-
-    implementation 'com.facebook.network.connectionclass:connectionclass:1.0.1'
-
-
     implementation 'com.github.andremion:counterfab:1.0.1'
-
 
     //explode view to dust
     implementation 'tyrantgit:explosionfield:1.0.1'
