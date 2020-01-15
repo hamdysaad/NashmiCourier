@@ -78,12 +78,12 @@ class AuthCustomDialog {
             }
             LOG_IN -> {
                 tvText?.text = context?.getString(R.string.sign_in_sucess)
-                ivGif?.setImageResource(R.drawable.login_gif)
+                ivGif?.setImageResource(R.drawable.login_with_password_gif)
 
             }
             CHANGE_PHONE_NUMBER -> {
                 tvText?.text = context?.getString(R.string.phone_number_changed_successfully)
-                ivGif?.setImageResource(R.drawable.change_phone_number_gif)
+                ivGif?.setImageResource(R.drawable.change_phone_number_optimized)
 
             }
             CANT_CHANGE_PHONE_NUMBER -> {
@@ -94,7 +94,7 @@ class AuthCustomDialog {
                 ivChecked?.setImageResource(R.drawable.ic_error_red)
             }
             ACCOUNTED_CREATED -> {
-                ivGif?.setImageResource(R.drawable.create_password_gif)
+                ivGif?.setImageResource(R.drawable.create_password_gif_optimized)
                 tvText?.text = context?.getString(R.string.account_successfully_created)
             }
         }
