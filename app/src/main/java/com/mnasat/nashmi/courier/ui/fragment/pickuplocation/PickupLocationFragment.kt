@@ -265,7 +265,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 .gradient(gradientGreen)
                 .build()
 
-        map!!.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
+        try {
+            map!!.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
+        } catch (e: Exception) {
+        }
 
     }
 
