@@ -78,7 +78,7 @@ class SupportChatActivity : BaseActivity() {
             }
             LauncherType.NOTIFICATION -> {
                 val sessionInfo = Response()
-                sessionInfo.id = SupportChatPrefs.getSessionId()
+                sessionInfo.id = SupportChatPrefs.getSessionId()!!
 
                 val args = Bundle()
                 args.putSerializable(CHAT_SESSION_DATA, sessionInfo)

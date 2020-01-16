@@ -17,7 +17,7 @@ object NotificationPrefs {
     }
 
     fun getNotificationType(): String {
-        return sharedPreference.getString(notificationType, "")
+        return sharedPreference.getString(notificationType, "")!!
     }
 
     fun setNotificationType(type: String) {

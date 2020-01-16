@@ -19,7 +19,7 @@ object SupportChatPrefs {
         sharedPreference = context.getSharedPreferences(SHARED_PREF, Context.MODE_PRIVATE)
     }
 
-    fun getSessionId(): String {
+    fun getSessionId(): String? {
         return sharedPreference.getString(notificationSessionId, "")
     }
 
@@ -27,7 +27,7 @@ object SupportChatPrefs {
         return sharedPreference.getInt(floatingButtonCounter, 0)
     }
 
-    fun getOpenedSessionId(): String {
+    fun getOpenedSessionId(): String? {
         return sharedPreference.getString(openedSessionId, "")
     }
 

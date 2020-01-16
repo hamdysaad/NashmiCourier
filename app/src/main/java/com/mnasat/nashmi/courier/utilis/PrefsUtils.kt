@@ -15,13 +15,13 @@ class PrefsUtils {
             val sharedPreference: SharedPreferences = context.getSharedPreferences("USER_INFO", Context.MODE_PRIVATE)
 
 
-            user.token = sharedPreference.getString("UserToken", "")
-            user.name = sharedPreference.getString("UserName", "")
-            user.email = sharedPreference.getString("UserEmail", "")
-            user.gender = sharedPreference.getString("UserGender", "")
-            user.imgLocalPath = sharedPreference.getString("UserImgLocalPath", "")
-            user.profilePictureUrl = sharedPreference.getString("UserProfilePictureUrl", "")
-            user.profilePicturePath = sharedPreference.getString("UserprofilePicturePath", "")
+            user.token = sharedPreference.getString("UserToken", "")!!
+            user.name = sharedPreference.getString("UserName", "")!!
+            user.email = sharedPreference.getString("UserEmail", "")!!
+            user.gender = sharedPreference.getString("UserGender", "")!!
+            user.imgLocalPath = sharedPreference.getString("UserImgLocalPath", "")!!
+            user.profilePictureUrl = sharedPreference.getString("UserProfilePictureUrl", "")!!
+            user.profilePicturePath = sharedPreference.getString("UserprofilePicturePath", "")!!
 
             return user
         }
@@ -63,7 +63,7 @@ class PrefsUtils {
         fun getFCMToken(context:Context):String
         {
             val sharedPreference: SharedPreferences = context.getSharedPreferences("FCM", Context.MODE_PRIVATE)
-            return sharedPreference.getString("FCMToken", "")
+            return sharedPreference.getString("FCMToken", "")!!
 
         }
     }

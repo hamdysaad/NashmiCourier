@@ -157,10 +157,10 @@ fun getRealPathFromURI(context: Context, uri: Uri): String {
         val cursor = context.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
                 column, sel, arrayOf(id), null)
 
-        val columnIndex = cursor.getColumnIndex(column[0])
+        val columnIndex = cursor?.getColumnIndex(column[0])
 
-        if (cursor.moveToFirst()) {
-            filePath = cursor.getString(columnIndex)
+        if (cursor!!.moveToFirst()) {
+            filePath = cursor!!.getString(columnIndex!!)
         }
         cursor.close()
    /* } catch (e: IllegalArgumentException) {
@@ -176,7 +176,7 @@ fun getRealPathFromURI(context: Context, uri: Uri): String {
     var result: String = ""
     val cursor = context.contentResolver.query(contentURI, null, null, null, null)
     if (cursor == null) { // Source is Dropbox or other similar local file path
-        result = contentURI.path
+        result = contentURI.path!!
     } else {
         cursor!!.moveToFirst()
         val idx = cursor!!.getColumnIndex(MediaStore.Images.ImageColumns.DATA)

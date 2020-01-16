@@ -23,7 +23,7 @@ fun saveTokenInsharedPreference(token: String, context: Context) {
 
 }
 
-fun getTokenFromsharedPreference(context: Context): String {
+fun getTokenFromsharedPreference(context: Context): String? {
     val sharedPreference: SharedPreferences = context.getSharedPreferences("USER_TOKEN", Context.MODE_PRIVATE)
     return sharedPreference.getString("token", "")
 }

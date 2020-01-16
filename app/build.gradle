@@ -2,10 +2,6 @@ buildscript {
     repositories {
         maven { url 'https://maven.fabric.io/public' }
     }
-
-    dependencies {
-        classpath 'io.fabric.tools:gradle:1.+'
-    }
 }
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
@@ -16,11 +12,11 @@ apply plugin: 'kotlin-kapt'
 
 
 android {
-    compileSdkVersion 28
+    compileSdkVersion 29
     defaultConfig {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 22
-        targetSdkVersion 28
+        targetSdkVersion 29
         versionCode 40
         versionName "2.6"
         multiDexEnabled true
@@ -30,24 +26,11 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             debuggable false
         }
-        /* demo {
-            debuggable true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            *//*applicationIdSuffix ".demo"
-            versionNameSuffix "-demo"*//*
-            buildConfigField "String", "GOOGLE_API_KEY", '"AIzaSyBBXhv2CqTY1MvC8go-ct_Jkd9stF86WHU"'
-        }
-        stage {
-            debuggable true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            *//* applicationIdSuffix ".stage"
-            versionNameSuffix "-stage"*//*
-            buildConfigField "String", "GOOGLE_API_KEY", '"AIzaSyBBXhv2CqTY1MvC8go-ct_Jkd9stF86WHU"'
-        }*/
     }
 
     dexOptions
@@ -58,86 +41,18 @@ android {
     lintOptions {
         abortOnError false
     }
-   /* aaptOptions {
-        ignoreAssetsPattern "!*ffprobe"
-    }
-*/
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-
-}
-
-
-/*
-//task switchToRelease() << {
-task switchToRelease() {
-    doLast {
-        copy {
-            description = 'Switches to RELEASE google-services.json'
-            from '../google-services-release.json'
-            into '.'
-            rename { String fileName ->
-                fileName.replace("google-services-release.json", "google-services.json")
-            }
-        }
+    aaptOptions {
+        cruncherEnabled = false
     }
+
+
 }
-*/
-
-
-//task switchToDemo() << {
-/*
-task switchToDemo() {
-    doLast {
-        copy {
-            description = 'Switches to DEBUG google-services.json'
-            from '../google-services-demo.json'
-            into '.'
-            rename { String fileName ->
-                fileName.replace("google-services-demo.json", "google-services.json")
-            }
-        }
-    }
-}
-*/
-
-/*
-//task switchToStage() << {
-task switchToStage() {
-    doLast {
-        copy {
-            description = 'Switches to STAGE google-services.json'
-            from '../google-services-stage.json'
-            into '.'
-            rename { String fileName ->
-                fileName.replace("google-services-stage.json", "google-services.json")
-            }
-        }
-    }
-}
-*/
-
-/*afterEvaluate {
-    processDebugGoogleServices.dependsOn switchToDemo
-    processReleaseGoogleServices.dependsOn switchToRelease
-   *//* processStageGoogleServices.dependsOn switchToStaging
-    processDemoGoogleServices.dependsOn switchToDemo*//*
-}*/
-/*
-tasks.whenTaskAdded { task ->
-    if (task.name == 'processDebugGoogleServices') {
-        task.dependsOn 'switchToDemo'
-    } else if (task.name == 'processReleaseGoogleServices') {
-        task.dependsOn 'switchToRelease'
-    }*//*else if(task.name == 'processStageGoogleServices'){
-        task.dependsOn 'switchToStage'
-    }else if(task.name == 'processDemoGoogleServices'){
-        task.dependsOn 'switchToDemo'
-    }*//*
-}*/
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
