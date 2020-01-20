@@ -33,8 +33,10 @@ import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
+import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
@@ -68,6 +70,7 @@ import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
+import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
@@ -469,6 +472,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         checkNotification()
         registerBroadcastReceiver()
         observeSupportNotifications()
+        addSideMenuListeners()
 
 
         orderProcessViewModel.rateStatusCode.observe(this, Observer {
@@ -486,6 +490,27 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+    }
+
+    private fun addSideMenuListeners() {
+        cl_change_language_menu_header.setOnClickListener {
+            changeAppLang(this)
+
+            if (!isInternetConnected(this)) {
+                restartApp(this)
+                return@setOnClickListener
+            }
+
+            val model = SettingViewModel()
+            model.changeServerLanguage(LanguageRequest(getAppLanguage()))
+            model.changeLanguageStatus.observe(this, androidx.lifecycle.Observer {
+                if (it == "Success") {
+                    FCMManager.subscribeMainTopic()
+                    restartApp(this)
+                }
+            })
+
+        }
     }
 
 
