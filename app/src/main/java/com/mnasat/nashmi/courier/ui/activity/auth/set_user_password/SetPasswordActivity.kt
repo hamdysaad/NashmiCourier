@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextIsEmpty
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextLength
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
@@ -33,7 +34,7 @@ import kotlinx.android.synthetic.main.sign_in_layout.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 
-class SetPasswordActivity : AppCompatActivity(), View.OnClickListener {
+class SetPasswordActivity : BaseActivity(), View.OnClickListener {
 
 
     private var isClicked = false

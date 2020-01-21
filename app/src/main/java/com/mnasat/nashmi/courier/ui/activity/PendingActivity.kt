@@ -10,6 +10,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -24,7 +25,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import io.intercom.android.sdk.UserAttributes*/
 import kotlinx.android.synthetic.main.activity_pending.*
 
-class PendingActivity : AppCompatActivity(), View.OnClickListener {
+class PendingActivity : BaseActivity(), View.OnClickListener {
 
     var isSuspended: String = ""
     private lateinit var model: SettingViewModel

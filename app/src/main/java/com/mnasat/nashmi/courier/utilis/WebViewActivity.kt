@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.webview_policy.*
 import android.view.MenuItem
 import android.view.View
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import kotlinx.android.synthetic.main.custom_toolbar.*
 
 /**
@@ -18,7 +19,7 @@ import kotlinx.android.synthetic.main.custom_toolbar.*
  *        String TiTle
  */
 
-class WebViewActivity : AppCompatActivity(),View.OnClickListener {
+class WebViewActivity : BaseActivity(),View.OnClickListener {
     override fun onClick(v: View?) {
         when(v?.id){
             R.id.ib_menu_main_fragment -> finish()

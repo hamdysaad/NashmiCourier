@@ -6,11 +6,12 @@ import android.os.Bundle
 import androidx.core.app.ActivityCompat
 import android.view.View
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.startSettingsInstalledAppDetails
 import kotlinx.android.synthetic.main.activity_location_permission.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 
-class LocationPermissionActivity : AppCompatActivity(), View.OnClickListener {
+class LocationPermissionActivity : BaseActivity(), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

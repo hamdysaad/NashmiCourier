@@ -16,12 +16,13 @@ import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputPhoneLength
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkIsTheSamePhoneNumber
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkTextValidity
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.activity_change_phone_number.*
 
-class ChangePhoneNumberActivity : AppCompatActivity(), View.OnClickListener {
+class ChangePhoneNumberActivity : BaseActivity(), View.OnClickListener {
 
     private var currentCountryCode = ""
     private var newCountryCode = ""

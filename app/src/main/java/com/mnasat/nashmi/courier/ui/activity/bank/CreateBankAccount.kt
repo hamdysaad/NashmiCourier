@@ -16,12 +16,13 @@ import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import android.content.Intent
 import android.text.InputType
 import com.mnasat.nashmi.courier.model.banks_list.Response
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.dialogs.BanksListDialog
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.CREATE_BANK_ACCOUNT_REQUEST_CODE
 import dmax.dialog.SpotsDialog
 
 
-class CreateBankAccount : AppCompatActivity(), View.OnClickListener, BanksListDialog.OnBanksListInteractListener {
+class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.OnBanksListInteractListener {
 
     override fun onBankListInteraction(bankName: String, bankId: String) {
         etBankName.setText(bankName)

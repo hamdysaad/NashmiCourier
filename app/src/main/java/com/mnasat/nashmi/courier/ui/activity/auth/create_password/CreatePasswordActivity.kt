@@ -13,6 +13,8 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
@@ -21,6 +23,7 @@ import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordMod
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -29,11 +32,17 @@ import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_create_password.*
+import kotlinx.android.synthetic.main.activity_create_password.btnConfirm
+import kotlinx.android.synthetic.main.activity_create_password.constraintLayout5
+import kotlinx.android.synthetic.main.activity_create_password.etPassword
+import kotlinx.android.synthetic.main.activity_create_password.etUserNumber
+import kotlinx.android.synthetic.main.activity_create_password.ivPasswordVisibility
+import kotlinx.android.synthetic.main.activity_set_password.*
 import rx.android.schedulers.AndroidSchedulers
 import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
-class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
+class CreatePasswordActivity : BaseActivity(), View.OnClickListener {
 
     private val TAG = CreatePasswordActivity::class.java.simpleName
     private var isClicked = false
@@ -147,6 +156,16 @@ class CreatePasswordActivity : AppCompatActivity(), View.OnClickListener {
     private fun checkValidation(): Boolean {
         val password = etPassword.text.toString().trim()
         val confirmPassword = etConfirmPassword.text.toString().trim()
+
+        if (password.isEmpty()) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(constraintLayout5)
+            return false
+        }
+
+        if (confirmPassword.isEmpty()) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(constraintLayout6)
+            return false
+        }
 
         when {
             !checkInputTextIsEmpty(password) -> {
