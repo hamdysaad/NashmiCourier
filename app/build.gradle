@@ -232,7 +232,7 @@ dependencies {
     implementation 'com.xwray:groupie:2.1.0'
     implementation 'com.xwray:groupie-kotlin-android-extensions:2.1.0'
 
-   /* //audio recorder
+    /* //audio recorder
     implementation 'com.github.adrielcafe:AndroidAudioConverter:0.0.8'*/
 
     //circular floating button

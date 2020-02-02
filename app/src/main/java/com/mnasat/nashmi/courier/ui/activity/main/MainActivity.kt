@@ -56,6 +56,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.is
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
+import com.mnasat.nashmi.courier.ui.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
@@ -101,8 +102,9 @@ const val MENU_MY_WALLET = 5
 const val MENU_BANK_ACCOUNT = 6
 const val MENU_LIVE_SUPPORT = 7
 const val MENU_CALL_US = 8
-const val MENU_SETTINGS = 9
-const val MENU_VIDEO_TUTORIAL = 10
+const val COMPENSATION = 9
+const val MENU_SETTINGS = 10
+const val MENU_VIDEO_TUTORIAL = 11
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 
 
@@ -129,16 +131,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-
-
-
-
     private var walletValue: Double = 0.0
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
-
-
-
 
 
     override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
@@ -253,7 +248,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             try {
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
                 mainActivityViewModel.mLDDriverStateResponse.postValue(null)
-            }catch (e: NullPointerException){
+            } catch (e: NullPointerException) {
 
             }
 
@@ -261,11 +256,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-
     override fun onOrderPanelInterAction() {
         Navigation
                 .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.nearbyOrdersFragment,null, navOptions)
+                .navigate(R.id.nearbyOrdersFragment, null, navOptions)
 
     }
 
@@ -273,10 +267,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onNearbyOrdersFragmentInteraction(listQueueOrderDetails: Response) {
         val args = Bundle()
         args.putBoolean(ORDER_FROM_LIST_QUEUE, true)
-        args.putSerializable(LIST_QUEUE_ORDER_DETAILS,listQueueOrderDetails)
+        args.putSerializable(LIST_QUEUE_ORDER_DETAILS, listQueueOrderDetails)
         Navigation
                 .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.pickupLocationFragment,args, navOptions)
+                .navigate(R.id.pickupLocationFragment, args, navOptions)
     }
 
     override fun onNotificationsFragmentInteraction(type: Int) {
@@ -284,7 +278,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             BACK -> popUpFragment()
         }
     }
-
 
 
     override fun onOrderAccepted(orderDetails: Response) {
@@ -534,8 +527,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             startSupportChat(this, LauncherType.NOTIFICATION)
         }
     }
-
-
 
 
     fun setNotificationIcon(drawable: Int) {
@@ -827,6 +818,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
+        menuList.add(MenuModel(getString(R.string.request_compensation), R.drawable.ic_compensation_menu, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
         menuList.add(MenuModel(getString(R.string.video_tutorial), R.drawable.ic_video, ""))
 
@@ -862,7 +854,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
-            ORDERS_PANEL ->{
+            ORDERS_PANEL -> {
                 setFragmentDestination(R.id.nearbyOrdersFragment, null)
             }
             PERSONAL_PROFILE -> {
@@ -908,6 +900,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
+            COMPENSATION -> {
+                startActivity(Intent(this, CompensationActivity::class.java))
+
+            }
             MENU_CALL_US -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     makeCall(this, callUs!!)
@@ -924,7 +920,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
 
-            MENU_VIDEO_TUTORIAL ->{
+            MENU_VIDEO_TUTORIAL -> {
                 when {
                     NetworkingUtils.isNetworkConnected -> openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
                     else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
@@ -1005,15 +1001,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (it?.response == null) return@Observer
 
             if (!it.response!!.hasPassword!!) {
-                startActivity(Intent(this,CreatePasswordActivity::class.java)
-                        .putExtra(FROM_MAIN_ACTIVITY,FROM_MAIN_ACTIVITY)
-                        .putExtra(USER_PHONE_NUMBER,phoneNumber))
+                startActivity(Intent(this, CreatePasswordActivity::class.java)
+                        .putExtra(FROM_MAIN_ACTIVITY, FROM_MAIN_ACTIVITY)
+                        .putExtra(USER_PHONE_NUMBER, phoneNumber))
                 return@Observer
             }
 
         })
     }
-
 
 
 /*
@@ -1072,7 +1067,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             } else {
                 isUpdateLocationOn = false
             }
-        }catch (e: Exception){
+        } catch (e: Exception) {
             e.printStackTrace()
         }
 

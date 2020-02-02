@@ -370,6 +370,7 @@
     <string name="hold_to_record">Hold to record</string>
     <string name="kilometers">km</string>
     <string name="incorrect_password">incorrect password</string>
+    <string name="request_compensation">Request Compensation</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

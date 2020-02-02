@@ -19,7 +19,6 @@
     <uses-permission android:name="TASKS" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
-
     <application
         android:name=".ui.activity.base.NashmiApplication"
         android:allowBackup="false"
@@ -33,6 +32,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
+        <activity android:name=".ui.compensation.CompensationActivity"></activity>
         <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
         <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
         <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
@@ -97,8 +97,7 @@
         <activity
             android:name=".utilis.WebViewActivity"
             android:exported="false"
-            android:label="WebView"
-            >
+            android:label="WebView">
             <meta-data
                 android:name="android.webkit.WebView.EnableSafeBrowsing"
                 android:value="true" />
@@ -160,7 +159,6 @@
             android:name=".ui.activity.PendingActivity"
             android:screenOrientation="portrait" />
         <activity android:name=".ui.activity.Test" />
-
         <activity
             android:name=".ui.activity.tutorial.TutorialActivity"
             android:screenOrientation="portrait"
