@@ -17,7 +17,22 @@
         layout="@layout/layout_no_compensation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/include_header_compensation_list" />
+
+    <com.mlsdev.animatedrv.AnimatedRecyclerView
+        android:id="@+id/rvCompensationList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:visibility="visible"
+        app:animationDuration="600"
+        app:layoutAnimation="@anim/layout_animation_from_bottom"
+        app:layoutManagerOrientation="vertical"
+        app:layoutManagerReverse="false"
+        app:layoutManagerType="linear"
+        app:layout_constraintTop_toBottomOf="@id/include_header_compensation_list"
+        tools:listitem="@layout/item_compensation_request" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

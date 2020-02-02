@@ -374,6 +374,9 @@
     <string name="compensation">Compensation</string>
     <string name="add_request">Add Request</string>
     <string name="no_compensation_requests">No compensation requests</string>
+    <string name="accepted">Accepted</string>
+    <string name="pending">Pending</string>
+    <string name="rejected">Rejected</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
