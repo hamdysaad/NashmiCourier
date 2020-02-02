@@ -2,10 +2,8 @@ package com.mnasat.nashmi.courier.ui.dialogs.cancel_order
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
-import com.mnasat.nashmi.courier.model.my_orders.MyOrdersResponse
-import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersRepo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

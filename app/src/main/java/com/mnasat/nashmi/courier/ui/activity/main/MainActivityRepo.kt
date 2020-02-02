@@ -1,17 +1,9 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
-import androidx.lifecycle.MutableLiveData
-import com.mnasat.nashmi.courier.ResponseListener
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.utilis.TIMEOUT
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.observers.DisposableSingleObserver
-import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
-import retrofit2.Response
 import java.lang.RuntimeException
 import java.net.ConnectException
 import java.net.UnknownHostException

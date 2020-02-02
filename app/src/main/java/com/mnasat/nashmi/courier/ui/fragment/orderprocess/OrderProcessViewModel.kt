@@ -4,10 +4,8 @@ import android.annotation.SuppressLint
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import android.util.Log
-import androidx.lifecycle.viewModelScope
-import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
@@ -17,7 +15,6 @@ import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusMode
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
-import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener

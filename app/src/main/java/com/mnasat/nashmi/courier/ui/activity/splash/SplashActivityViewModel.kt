@@ -1,12 +1,9 @@
 package com.mnasat.nashmi.courier.ui.activity.splash
 
 import androidx.lifecycle.ViewModel
-import okhttp3.ResponseBody
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.ResponseListener
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
@@ -15,7 +12,6 @@ import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionReque
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import kotlinx.coroutines.withTimeout
 import retrofit2.Response
-import java.lang.RuntimeException
 
 
 class SplashActivityViewModel : ViewModel(), ResponseListener {

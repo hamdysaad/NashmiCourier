@@ -4,7 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
@@ -32,7 +32,7 @@ class CompleteProfileViewModel : ViewModel() {
     }
 
     fun getRegions(): MutableLiveData<List<RegionResponse>> {
-        repository!!.getRegions(object :ResponseListener{
+        repository!!.getRegions(object : ResponseListener {
             override fun onFailure() {
 
             }

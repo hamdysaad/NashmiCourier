@@ -3,10 +3,8 @@ package com.mnasat.nashmi.courier.ui.activity.main
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.ResponseListener
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel

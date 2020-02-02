@@ -9,7 +9,6 @@ import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -36,8 +35,6 @@ import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.model.*
-import com.google.maps.android.heatmaps.Gradient
-import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
@@ -48,7 +45,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
-import com.mnasat.nashmi.courier.ui.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
@@ -64,7 +61,6 @@ import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.coroutines.*
 import java.lang.NullPointerException
 import kotlin.coroutines.CoroutineContext
-import kotlin.math.log
 
 const val ORDER_PRICE = "-1.0"
 const val DELIVERY_FEE = "0.0"

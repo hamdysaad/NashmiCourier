@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.direction.Step
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
@@ -17,7 +17,6 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import io.reactivex.disposables.CompositeDisposable
-import kotlinx.coroutines.Deferred
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response

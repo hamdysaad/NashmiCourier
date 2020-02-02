@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.balance
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
 import kotlinx.coroutines.CoroutineScope

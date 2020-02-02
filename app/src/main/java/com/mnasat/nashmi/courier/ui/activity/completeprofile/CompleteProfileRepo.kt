@@ -1,9 +1,8 @@
 package com.mnasat.nashmi.courier.ui.activity.completeprofile
 
 import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.utilis.IS_TOKEN_REFRESHED
 import io.reactivex.Observer

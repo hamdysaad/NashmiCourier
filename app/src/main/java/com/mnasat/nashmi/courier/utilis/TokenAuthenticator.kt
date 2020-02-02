@@ -1,16 +1,11 @@
 package com.mnasat.nashmi.courier.utilis
 
-import android.os.ConditionVariable
-import android.os.SystemClock
 import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.ResponseListener
 import java.io.IOException
 import okhttp3.Authenticator
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.Route
-import java.net.HttpURLConnection
-import java.util.concurrent.atomic.AtomicBoolean
 
 class TokenAuthenticator : Authenticator {
 

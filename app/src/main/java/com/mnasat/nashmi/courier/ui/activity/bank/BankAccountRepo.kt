@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.ui.activity.bank
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
@@ -11,8 +11,6 @@ import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBank
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
 import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
-import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.utilis.IS_TOKEN_REFRESHED
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers

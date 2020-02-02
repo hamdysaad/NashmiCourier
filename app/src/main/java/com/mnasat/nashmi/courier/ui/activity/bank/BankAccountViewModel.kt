@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.ui.activity.bank
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
@@ -26,7 +26,7 @@ class BankAccountViewModel : ViewModel() {
     }
 
     fun createBankAccount(request: BankAccountModel): MutableLiveData<com.mnasat.nashmi.courier.model.bank_account.create_bank_account.Response> {
-        repository!!.createBankAccount(request,object :ResponseListener{
+        repository!!.createBankAccount(request,object : ResponseListener {
             override fun onFailure() {
 
             }
@@ -59,7 +59,7 @@ class BankAccountViewModel : ViewModel() {
     }
 
     fun getBankAccounts(): MutableLiveData<GetBankAccountsResponse> {
-        repository!!.getBankAccounts(object :ResponseListener{
+        repository!!.getBankAccounts(object : ResponseListener {
             override fun onFailure() {
 
             }

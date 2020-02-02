@@ -26,7 +26,7 @@ import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import androidx.lifecycle.Observer
 import com.esafirm.imagepicker.features.ImagePicker
 import com.esafirm.imagepicker.features.ReturnMode
-import com.mnasat.nashmi.courier.ui.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import pl.tajchert.nammu.Nammu
 

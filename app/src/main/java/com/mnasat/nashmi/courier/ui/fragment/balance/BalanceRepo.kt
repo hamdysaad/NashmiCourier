@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.balance
 
-import com.mnasat.nashmi.courier.ResponseListener
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import kotlinx.coroutines.TimeoutCancellationException

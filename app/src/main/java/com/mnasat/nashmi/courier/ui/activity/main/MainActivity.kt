@@ -29,7 +29,6 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
-import com.mnasat.nashmi.courier.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.fcm.FCMManager
@@ -44,7 +43,6 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
-import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
@@ -1196,4 +1194,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 }
 
 
+interface ResponseListener {
+     fun onSuccess(response: retrofit2.Response<*>)
+     fun onFailure(response: retrofit2.Response<*>)
+     fun onFailure()
+}
 
+interface MainActivityListener {
+    fun onMainActivityInteract(orderDetails : String)
+}
