@@ -20,7 +20,6 @@ import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.Toast
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
@@ -47,7 +46,6 @@ import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
@@ -56,7 +54,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.is
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
-import com.mnasat.nashmi.courier.ui.compensation.CompensationActivity
+import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment

@@ -4,6 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.compensation.CompensationActivity">
+    tools:context=".ui.compensation.activity.CompensationActivity">
+
+    <fragment
+        android:id="@+id/fragment_compensation_graph"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/compensation_graph" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

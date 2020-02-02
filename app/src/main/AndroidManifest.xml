@@ -32,7 +32,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity android:name=".ui.compensation.CompensationActivity"></activity>
+        <activity android:name=".ui.compensation.activity.CompensationActivity"></activity>
         <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
         <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
         <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
