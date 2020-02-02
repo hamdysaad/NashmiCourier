@@ -7,17 +7,28 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
+import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import kotlinx.android.synthetic.main.layout_header_compensation.*
 
-/**
- * A simple [Fragment] subclass.
- */
-class CompensationListFragment : Fragment() {
+
+class CompensationListFragment : BaseFragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_compensation_list, container, false)
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        ivNewCompensation.setOnClickListener {
+            (activity as CompensationActivity).navController!!.navigate(R.id.addCompensationFragment)
+        }
+
+        ivBackCompensation.setOnClickListener {
+            activity!!.finish()
+        }
+    }
 
 }

@@ -371,6 +371,7 @@
     <string name="kilometers">km</string>
     <string name="incorrect_password">incorrect password</string>
     <string name="request_compensation">Request Compensation</string>
+    <string name="compensation">Compensation</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

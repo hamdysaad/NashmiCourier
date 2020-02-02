@@ -382,6 +382,7 @@
     <string name="kilometers">كم</string>
     <string name="incorrect_password">كلمة المرور غير صحيحة</string>
     <string name="request_compensation">طلب تعويض</string>
+    <string name="compensation">التعويضات</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
