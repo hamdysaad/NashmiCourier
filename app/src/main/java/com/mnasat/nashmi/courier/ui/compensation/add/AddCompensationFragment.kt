@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import kotlinx.android.synthetic.main.layout_header_compensation.*
+import java.util.*
 
 
 class AddCompensationFragment : BaseFragment() {
@@ -23,9 +24,15 @@ class AddCompensationFragment : BaseFragment() {
 
         ivNewCompensation.visibility = View.GONE
 
+        if (Locale.getDefault().language == "ar")
+            ivBackCompensation.rotationY = 180f
+
         ivBackCompensation.setOnClickListener {
             activity!!.onBackPressed()
         }
+
+
+
     }
 
 

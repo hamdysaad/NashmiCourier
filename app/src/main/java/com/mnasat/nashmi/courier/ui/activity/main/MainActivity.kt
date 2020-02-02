@@ -897,6 +897,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             }
             COMPENSATION -> {
+                if (!NetworkingUtils.isNetworkConnected){
+                    return
+                }
+
                 startActivity(Intent(this, CompensationActivity::class.java))
 
             }

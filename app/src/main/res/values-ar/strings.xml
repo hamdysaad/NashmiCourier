@@ -383,6 +383,8 @@
     <string name="incorrect_password">كلمة المرور غير صحيحة</string>
     <string name="request_compensation">طلب تعويض</string>
     <string name="compensation">التعويضات</string>
+    <string name="add_request">اضافة طلب</string>
+    <string name="no_compensation_requests">لا يوجد اى طلبات تعويض</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
