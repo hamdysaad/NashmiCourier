@@ -1,12 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
     tools:context=".ui.compensation.add.AddCompensationFragment">
 
     <include
         android:id="@+id/include_header_compensation_add"
         layout="@layout/layout_header_compensation" />
 
-</FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:background="@drawable/curved_yellow_bg"
+        android:elevation="3dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="1.5dp"
+        android:weightSum="3">
+
+        <TextView
+            android:id="@+id/tvCompensationTabOther"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:padding="5dp"
+            android:background="@drawable/curved_white_bg_left"
+            android:gravity="center"
+            android:text="@string/other"
+            android:textColor="@color/dimgray" />
+
+        <TextView
+            android:id="@+id/tvCompensationTabDeliveryFee"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="1.5dp"
+            android:layout_weight="1"
+            android:padding="5dp"
+            android:background="@color/white"
+            android:gravity="center"
+            android:text="@string/with_delivery_fee"
+            android:textColor="@color/dimgray" />
+
+        <TextView
+            android:id="@+id/tvCompensationTabOrderAmount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="1.5dp"
+            android:layout_weight="1"
+            android:padding="5dp"
+            android:background="@drawable/curved_white_bg_right"
+            android:gravity="center"
+            android:text="@string/with_order_amount"
+            android:textColor="@color/dimgray" />
+
+
+    </LinearLayout>
+
+</LinearLayout>
