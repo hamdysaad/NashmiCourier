@@ -8,6 +8,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
+import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
@@ -63,6 +65,15 @@ class AddCompensationFragment : BaseFragment() {
             }
         }
 
+
+        LinearSelectCompensationOrderNumber.setOnClickListener {
+            SelectOrderDialog().showDialog(activity!!, object : SelectOrderDialog.SelectOrderNumberListener{
+                override fun onSelectOrderNumber() {
+
+                }
+
+            })
+        }
 
     }
 
