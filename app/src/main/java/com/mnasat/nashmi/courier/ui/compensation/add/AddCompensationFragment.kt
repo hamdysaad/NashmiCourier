@@ -19,6 +19,7 @@ import com.mnasat.nashmi.courier.ui.compensation.list.CompensationListAdapter
 import com.mnasat.nashmi.courier.ui.compensation.model.*
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.CompensationOrdersAdapter
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
+import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicyDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
@@ -51,8 +52,9 @@ class AddCompensationFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
 
 
-        initTabs()
+        initHeader()
 
+        initTabs()
 
         initQuestionsAdapter()
 
@@ -67,6 +69,14 @@ class AddCompensationFragment : BaseFragment() {
             })
         }
 
+
+    }
+
+    private fun initHeader() {
+        ivNewCompensation.setImageResource(R.drawable.icon_feather_info)
+        ivNewCompensation.setOnClickListener {
+            CompensationPolicyDialog().showDialog(activity!!)
+        }
 
     }
 
@@ -157,8 +167,9 @@ class AddCompensationFragment : BaseFragment() {
     }
 
     private fun initTabs() {
-        ivNewCompensation.visibility = View.GONE
 
+        tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
+        tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
 
         if (Locale.getDefault().language == "ar") {
             ivBackCompensation.rotationY = 180f

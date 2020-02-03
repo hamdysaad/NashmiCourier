@@ -398,6 +398,7 @@
     <string name="the_amount_of_request_compensation">طلب تعويض بقيمة الطلب</string>
     <string name="request_of_compensation_no">طلب تعويض رقم</string>
     <string name="attached_images">الصور المرفقة</string>
+    <string name="compensation_policies">سياسات االتعويض</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
