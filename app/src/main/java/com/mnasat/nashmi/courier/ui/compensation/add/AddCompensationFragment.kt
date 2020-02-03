@@ -7,16 +7,29 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.compensation.list.CompensationListAdapter
+import com.mnasat.nashmi.courier.ui.compensation.model.CompensationItem
+import com.mnasat.nashmi.courier.ui.compensation.model.CompensationStatus
+import com.mnasat.nashmi.courier.ui.compensation.model.OrderItem
+import com.mnasat.nashmi.courier.ui.compensation.model.Question
+import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.CompensationOrdersAdapter
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
+import kotlinx.android.synthetic.main.fragment_compensation_list.*
+import kotlinx.android.synthetic.main.layout_compensation_questions.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
 import java.util.*
 
 
 class AddCompensationFragment : BaseFragment() {
+
+    private var layoutManager: LinearLayoutManager? = null
+    private var questionsAdapter: CompensationQuestionAdapter? = null
+    private var questions = ArrayList<Question>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -75,6 +88,21 @@ class AddCompensationFragment : BaseFragment() {
             })
         }
 
+        initQuestionsAdapter()
+
+    }
+
+    private fun initQuestionsAdapter() {
+        questions.clear()
+        questions.add(Question())
+        questions.add(Question())
+        questions.add(Question())
+
+        layoutManager = LinearLayoutManager(activity)
+        questionsAdapter = CompensationQuestionAdapter(questions,context!!)
+        rvCompensationQuestionsList.layoutManager = layoutManager
+        rvCompensationQuestionsList.setHasFixedSize(true)
+        rvCompensationQuestionsList.adapter = questionsAdapter
     }
 
     private fun invalidateTabs() {
