@@ -381,6 +381,9 @@
     <string name="with_delivery_fee">Delivery fee</string>
     <string name="with_order_amount">Order amount</string>
     <string name="choose_the_order_number">Choose the order number</string>
+    <string name="invoice_image">Invoice image</string>
+    <string name="store_image">Store image</string>
+    <string name="order_image">Order image</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
