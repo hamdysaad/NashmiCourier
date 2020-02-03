@@ -384,6 +384,9 @@
     <string name="invoice_image">Invoice image</string>
     <string name="store_image">Store image</string>
     <string name="order_image">Order image</string>
+    <string name="the_amount_of_request_compensation">The amount of the request compensation</string>
+    <string name="request_of_compensation_no">Request for Compensation No. 22222</string>
+    <string name="attached_images">Attached images</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
