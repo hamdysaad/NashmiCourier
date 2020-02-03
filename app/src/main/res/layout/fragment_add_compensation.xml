@@ -6,11 +6,13 @@
     android:orientation="vertical"
     tools:context=".ui.compensation.add.AddCompensationFragment">
 
+
+    <!--header-->
     <include
         android:id="@+id/include_header_compensation_add"
         layout="@layout/layout_header_compensation" />
 
-
+    <!-- tabs-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -27,9 +29,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:padding="5dp"
             android:background="@drawable/curved_white_bg_left"
             android:gravity="center"
+            android:padding="5dp"
             android:text="@string/other"
             android:textColor="@color/dimgray" />
 
@@ -39,9 +41,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="1.5dp"
             android:layout_weight="1"
-            android:padding="5dp"
             android:background="@color/white"
             android:gravity="center"
+            android:padding="5dp"
             android:text="@string/with_delivery_fee"
             android:textColor="@color/dimgray" />
 
@@ -51,13 +53,113 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="1.5dp"
             android:layout_weight="1"
-            android:padding="5dp"
             android:background="@drawable/curved_white_bg_right"
             android:gravity="center"
+            android:padding="5dp"
             android:text="@string/with_order_amount"
             android:textColor="@color/dimgray" />
 
 
     </LinearLayout>
 
+    <!-- choose order number-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="20dp"
+            android:background="@color/platinum" />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:text="@string/choose_the_order_number" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:elevation="5dp"
+            android:background="@drawable/curved_yellow_bg"
+            android:gravity="center"
+            android:padding="1.5dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/curved_white_bg"
+                android:paddingStart="30dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="30dp"
+                android:paddingBottom="5dp"
+                android:text="2001z0001kjhg"
+                tools:ignore="HardcodedText" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:padding="5dp"
+                android:src="@drawable/icon_awesome_list_ul"
+                tools:ignore="ContentDescription" />
+
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+    <!-- add notes-->
+    <EditText
+        android:id="@+id/etFullName"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_margin="25dp"
+        android:background="@drawable/gray_border_cornered_bg"
+        android:elevation="2dp"
+        android:ems="10"
+        android:gravity="start"
+        android:hint="@string/notes"
+        android:inputType="text"
+        android:padding="12dp"
+        android:textColor="@color/outer_space"
+        android:textColorHint="@color/ashgrey"
+        android:textSize="14sp"
+        tools:ignore="Autofill" />
+
+    <!--questions-->
+    <include
+        android:id="@+id/include_questions_compensation_add"
+        layout="@layout/layout_compensation_questions" />
+
+
+    <!--select image-->
+    <include
+        android:id="@+id/include_select_image_compensation_add"
+        layout="@layout/layout_compensation_select_image" />
+
+    <!--confirm-->
+    <Button
+        android:id="@+id/btnSubmitCompensation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="50dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/accept_button_bg"
+        android:elevation="5dp"
+        android:text="@string/submit"
+        android:textAllCaps="false"
+        android:textColor="@color/white" />
 </LinearLayout>

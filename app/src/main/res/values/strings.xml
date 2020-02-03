@@ -380,6 +380,7 @@
     <string name="other">Other</string>
     <string name="with_delivery_fee">Delivery fee</string>
     <string name="with_order_amount">Order amount</string>
+    <string name="choose_the_order_number">Choose the order number</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
