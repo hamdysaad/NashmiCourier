@@ -13,6 +13,8 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
@@ -20,6 +22,7 @@ import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicy
 import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.activity_create_password.*
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
 import kotlinx.android.synthetic.main.layout_compensation_select_image.*
@@ -35,7 +38,8 @@ class AddCompensationFragment : BaseFragment() {
     private var layoutManager: LinearLayoutManager? = null
     private var questionsAdapter: CompensationQuestionAdapter? = null
     private var questions = ArrayList<Question>()
-    private var imageType = ImageType.NONE
+    private var imageType = ImageType.OTHER
+    private var compensation = CompensationItem()
     val model by viewModels<AddCompensationViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -61,10 +65,24 @@ class AddCompensationFragment : BaseFragment() {
             SelectOrderDialog().showDialog(this, activity!!, object : SelectOrderDialog.SelectOrderNumberListener {
                 override fun onSelectOrderNumber(orderItem: OrderItem) {
                     tvSelectedOrderNumber.text = orderItem.orderNumber
+                    compensation.orderNumber = orderItem.orderNumber
+                    compensation.orderId = orderItem.id
                 }
 
             })
         }
+    }
+
+    private fun submitCompensation() {
+
+        if (compensation.orderId.isEmpty()) {
+            doToast(context!!, getString(R.string.please_select_order_id))
+            return
+        }
+
+        compensation.notes = etCompensationNote.text.toString().trim()
+        compensation.questions = questions
+        //CompensationSentDialog().showDialog(activity!!)
     }
 
     private fun getQuestions() {
@@ -82,7 +100,7 @@ class AddCompensationFragment : BaseFragment() {
         }
 
         btnSubmitCompensation.setOnClickListener {
-            CompensationSentDialog().showDialog(activity!!)
+            submitCompensation()
         }
 
     }
@@ -126,19 +144,31 @@ class AddCompensationFragment : BaseFragment() {
             ImageType.INVOICE -> {
                 uploadCompensationInvoiceImage.setImageBitmap(bitmap)
                 removeCompensationInvoiceImage.visibility = View.VISIBLE
+                saveImage(bitmap, ImageType.INVOICE)
             }
+
             ImageType.STORE -> {
                 uploadCompensationStoreImage.setImageBitmap(bitmap)
                 removeCompensationStoreImage.visibility = View.VISIBLE
+                saveImage(bitmap, ImageType.STORE)
             }
+
             ImageType.ORDER -> {
                 uploadCompensationOrderImage.setImageBitmap(bitmap)
                 removeCompensationOrderImage.visibility = View.VISIBLE
+                saveImage(bitmap, ImageType.ORDER)
             }
             else -> return
         }
 
 
+    }
+
+    private fun saveImage(bitmap: Bitmap, ImageType: Int) {
+        val compensationImage = CompensationImage()
+        compensationImage.id = ImageType
+        compensationImage.base64 = encodeBitmapToBase64(bitmap)!!
+        compensation.images.add(compensationImage)
     }
 
     private fun initImageSelection() {
@@ -160,16 +190,28 @@ class AddCompensationFragment : BaseFragment() {
         removeCompensationInvoiceImage.setOnClickListener {
             removeCompensationInvoiceImage.visibility = View.GONE
             uploadCompensationInvoiceImage.setImageResource(R.drawable.ic_select_image)
+            removeImage(ImageType.INVOICE)
         }
 
         removeCompensationStoreImage.setOnClickListener {
             removeCompensationStoreImage.visibility = View.GONE
             uploadCompensationStoreImage.setImageResource(R.drawable.ic_select_image)
+            removeImage(ImageType.STORE)
+
         }
 
         removeCompensationOrderImage.setOnClickListener {
             removeCompensationOrderImage.visibility = View.GONE
             uploadCompensationOrderImage.setImageResource(R.drawable.ic_select_image)
+            removeImage(ImageType.ORDER)
+        }
+    }
+
+    private fun removeImage(imageType: Int) {
+        compensation.images.forEach {
+            if (it.id == imageType) {
+                compensation.images.remove(it)
+            }
         }
     }
 
@@ -177,6 +219,7 @@ class AddCompensationFragment : BaseFragment() {
 
         tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
         tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
+        compensation.type = CompensationType.DELIVERY_FEE
 
         if (Locale.getDefault().language == "ar") {
             ivBackCompensation.rotationY = 180f
@@ -190,6 +233,7 @@ class AddCompensationFragment : BaseFragment() {
 
         tvCompensationTabOther.setOnClickListener {
             invalidateTabs()
+            compensation.type = CompensationType.OTHER
             tvCompensationTabOther.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             if (Locale.getDefault().language == "ar") {
                 tvCompensationTabOther.setBackgroundResource(R.drawable.curved_yellow_bg_right)
@@ -200,6 +244,7 @@ class AddCompensationFragment : BaseFragment() {
 
         tvCompensationTabDeliveryFee.setOnClickListener {
             invalidateTabs()
+            compensation.type = CompensationType.DELIVERY_FEE
             tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
 
@@ -207,6 +252,7 @@ class AddCompensationFragment : BaseFragment() {
 
         tvCompensationTabOrderAmount.setOnClickListener {
             invalidateTabs()
+            compensation.type = CompensationType.ORDER_AMOUNT
             tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             if (Locale.getDefault().language == "ar") {
                 tvCompensationTabOrderAmount.setBackgroundResource(R.drawable.curved_yellow_bg_left)
@@ -229,6 +275,7 @@ class AddCompensationFragment : BaseFragment() {
         tvCompensationTabOther.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
         tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
         tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
+
 
         tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.white))
 
