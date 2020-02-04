@@ -4,10 +4,12 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
+import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
+import com.mnasat.nashmi.courier.ui.compensation.bean.Policy
 import com.mnasat.nashmi.courier.ui.compensation.bean.Question
 import com.mnasat.nashmi.courier.ui.compensation.repo.CompensationRepo
 import com.mnasat.nashmi.courier.utilis.Parser
@@ -22,6 +24,7 @@ class AddCompensationViewModel : ViewModel() {
 
     internal val questionsLiveData = MutableLiveData<ArrayList<Question>>()
     internal val ordersLiveData = MutableLiveData<ArrayList<OrderItem>>()
+    internal val policiesLiveData = MutableLiveData<ArrayList<Policy>>()
     internal val errorSingleLiveEvent = MutableLiveData<Int>()
 
 
@@ -48,6 +51,22 @@ class AddCompensationViewModel : ViewModel() {
                 is APICallResult.Success<*> -> {
                     val orders = Parser.getMyOrdersToday(response.data as MyOrdersTodayResponse?)
                     ordersLiveData.postValue(orders)
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorSingleLiveEvent.postValue(response.toErrorMessage())
+                }
+            }
+        }
+    }
+
+    fun getCompensationPolicies() {
+        viewModelScope.launch {
+
+            when (val response = repo.getCompensationPolicies()) {
+                is APICallResult.Success<*> -> {
+                    val policies = Parser.getCompensationsPolicies(response.data as CompensationPoliciesResponse?)
+                    policiesLiveData.postValue(policies)
                 }
 
                 is APICallResult.Error<*> -> {

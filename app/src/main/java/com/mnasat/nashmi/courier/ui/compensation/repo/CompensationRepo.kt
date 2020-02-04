@@ -22,4 +22,12 @@ class CompensationRepo: BaseRepository() {
             ApiManager().networkInterface.getCompensationsListAsync(pageIndex,pageSize).await()
         })
     }
+
+    suspend fun getCompensationPolicies(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getCompensationsPoliciesAsync().await()
+        })
+    }
+
+
 }

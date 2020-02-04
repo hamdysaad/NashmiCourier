@@ -6,12 +6,14 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.model.compensation.list.CompensationListResponse
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
+import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
 import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
+import com.mnasat.nashmi.courier.ui.compensation.bean.Policy
 import com.mnasat.nashmi.courier.ui.compensation.bean.Question
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONObject
@@ -357,6 +359,17 @@ object Parser {
             compensations.add(item)
         }
         return compensations
+    }
+
+    fun getCompensationsPolicies(response: CompensationPoliciesResponse?): ArrayList<Policy>? {
+        val policies = arrayListOf<Policy>()
+        response!!.response.forEach {
+            val policy = Policy()
+            policy.id = it.id
+            policy.policy = it.policy
+            policies.add(policy)
+        }
+        return policies
     }
 
 

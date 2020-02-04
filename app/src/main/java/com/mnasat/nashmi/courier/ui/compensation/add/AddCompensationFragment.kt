@@ -78,7 +78,7 @@ class AddCompensationFragment : BaseFragment() {
     private fun initHeader() {
         ivNewCompensation.setImageResource(R.drawable.icon_feather_info)
         ivNewCompensation.setOnClickListener {
-            CompensationPolicyDialog().showDialog(activity!!)
+            CompensationPolicyDialog().showDialog(this, activity!!)
         }
 
         btnSubmitCompensation.setOnClickListener {

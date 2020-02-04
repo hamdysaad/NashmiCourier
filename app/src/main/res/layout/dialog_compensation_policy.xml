@@ -18,6 +18,19 @@
         android:textColor="@color/yellow_orange"
         android:textSize="25sp" />
 
+    <com.mlsdev.animatedrv.AnimatedRecyclerView
+        android:id="@+id/rvCompensationPolicies"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:visibility="visible"
+        app:animationDuration="0"
+        app:layoutManagerOrientation="vertical"
+        app:layoutManagerReverse="false"
+        app:layoutManagerType="linear"
+        tools:itemCount="5"
+        tools:listitem="@layout/item_compensation_policy" />
+
     <Button
         android:id="@+id/btnOkCompensationPolicy"
         android:layout_width="match_parent"
