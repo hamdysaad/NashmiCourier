@@ -16,4 +16,10 @@ class CompensationRepo: BaseRepository() {
             ApiManager().networkInterface.getMyOrdersTodayAsync().await()
         })
     }
+
+    suspend fun getCompensationList(pageIndex: Int, pageSize: Int): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getCompensationsListAsync(pageIndex,pageSize).await()
+        })
+    }
 }

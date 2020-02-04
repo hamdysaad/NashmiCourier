@@ -5,9 +5,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
+import com.mnasat.nashmi.courier.ui.compensation.add.AddCompensationViewModel
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationStatus
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
@@ -22,6 +24,7 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
     private var layoutManager: LinearLayoutManager? = null
     private var compensationAdapter: CompensationListAdapter? = null
     private var compensationList = ArrayList<CompensationItem>()
+    val model by viewModels<CompensationListViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -49,19 +52,29 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
 
         initCompensationList()
 
+        getCompensationList()
 
+
+    }
+
+    private fun getCompensationList() {
+        model.getCompensationList()
+        model.listLiveData.observe(this, androidx.lifecycle.Observer {
+            compensationList.addAll(it)
+            compensationAdapter!!.notifyDataSetChanged()
+        })
     }
 
     private fun initCompensationList() {
         compensationList.clear()
         compensationList.add(CompensationItem(
-                orderNumber="Compensation No. 27823773278", date="21/1/2020 ,12;30", status=CompensationStatus.ACCEPTED
+                orderNumber = "Compensation No. 27823773278", date = "21/1/2020 ,12;30", status = CompensationStatus.ACCEPTED
         ))
         compensationList.add(CompensationItem(
-                orderNumber="Compensation No. 27823773278", date="21/1/2020 ,12;30", status=CompensationStatus.REJECTED
+                orderNumber = "Compensation No. 27823773278", date = "21/1/2020 ,12;30", status = CompensationStatus.REJECTED
         ))
         compensationList.add(CompensationItem(
-                orderNumber="Compensation No. 27823773278", date="21/1/2020 ,12;30", status=CompensationStatus.PENDING
+                orderNumber = "Compensation No. 27823773278", date = "21/1/2020 ,12;30", status = CompensationStatus.PENDING
         ))
         layoutManager = LinearLayoutManager(activity)
         compensationAdapter = CompensationListAdapter(compensationList, activity!!, this)

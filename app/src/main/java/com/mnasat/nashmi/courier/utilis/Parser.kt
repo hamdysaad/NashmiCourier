@@ -4,11 +4,13 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.model.compensation.list.CompensationListResponse
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
 import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
 import com.mnasat.nashmi.courier.ui.compensation.bean.Question
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
@@ -344,6 +346,17 @@ object Parser {
             orders.add(orderItem)
         }
         return orders
+    }
+
+    fun getCompensationsList(response: CompensationListResponse?): java.util.ArrayList<CompensationItem> {
+        val compensations = arrayListOf<CompensationItem>()
+        response!!.response.items.forEach {
+            val item = CompensationItem()
+            item.id = it.id
+            item.orderNumber = it.orderNumber
+            compensations.add(item)
+        }
+        return compensations
     }
 
 
