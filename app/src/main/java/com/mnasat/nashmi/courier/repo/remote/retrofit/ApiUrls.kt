@@ -59,6 +59,7 @@ object ApiUrls {
     const val GET_MY_ORDERS_TODAY = "commonquery/Api/1/CommonQuery/Driver/myOrderToday"
     const val GET_COMPENSATION_LIST = "complaint/api/1/Compensation/GetPage"
     const val GET_COMPENSATION_POLICIES = "complaint/api/1/CompensationPolicy/GetAll"
+    const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"
 
 
 }

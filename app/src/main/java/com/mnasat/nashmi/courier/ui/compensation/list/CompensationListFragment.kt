@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.ui.compensation.add.AddCompensationViewModel
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationStatus
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_compensation_list.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
@@ -100,7 +101,10 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
     }
 
     override fun onItemClick(pos: Int) {
-        (activity as CompensationActivity).navController!!.navigate(R.id.compensationDetailsFragment)
+        val bundle = Bundle()
+        //bundle.putString(ARG_COMPENSATION_ID, compensationList[pos].id)
+        bundle.putString(ARG_COMPENSATION_ID, "614d26e7-96d4-4600-8acb-2ee08d1f285c")
+        (activity as CompensationActivity).navController!!.navigate(R.id.compensationDetailsFragment, bundle)
 
     }
 

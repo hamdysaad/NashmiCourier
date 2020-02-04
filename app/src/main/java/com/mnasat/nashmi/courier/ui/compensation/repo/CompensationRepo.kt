@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.ui.compensation.repo
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 
-class CompensationRepo: BaseRepository() {
+class CompensationRepo : BaseRepository() {
 
     suspend fun getQuestions(): Any {
         return callApi(call = {
@@ -19,13 +19,19 @@ class CompensationRepo: BaseRepository() {
 
     suspend fun getCompensationList(pageIndex: Int, pageSize: Int): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getCompensationsListAsync(pageIndex,pageSize).await()
+            ApiManager().networkInterface.getCompensationsListAsync(pageIndex, pageSize).await()
         })
     }
 
     suspend fun getCompensationPolicies(): Any {
         return callApi(call = {
             ApiManager().networkInterface.getCompensationsPoliciesAsync().await()
+        })
+    }
+
+    suspend fun getCompensationDetails(id: String): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getCompensationDetailsAsync(id).await()
         })
     }
 

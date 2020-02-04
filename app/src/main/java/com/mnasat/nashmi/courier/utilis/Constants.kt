@@ -130,6 +130,7 @@ var ARG_WALLET_VALUE: String = "arg_wallet_value"
 var ARG_LAUNCH_SUPPORT: String = "SupportLauncherType"
 const val ARG_SET_PICKUP: String = "arg_set_pickup"
 const val ARG_SET_DROPOFF: String = "arg_set_dropoff"
+const val ARG_COMPENSATION_ID: String = "arg_compensation_id"
 const val CHAT_SESSION_DATA: String = "chat_session_data"
 
 @kotlin.jvm.JvmField

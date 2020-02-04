@@ -4,6 +4,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.model.compensation.details.CompensationDetailsResponse
 import com.mnasat.nashmi.courier.model.compensation.list.CompensationListResponse
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
@@ -19,6 +20,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONObject
 import org.json.JSONArray
 import org.json.JSONException
+import java.lang.Exception
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
@@ -370,6 +372,22 @@ object Parser {
             policies.add(policy)
         }
         return policies
+    }
+
+    fun getCompensationDetails(response: CompensationDetailsResponse?): CompensationItem? {
+
+        val item = CompensationItem()
+        try {
+            item.id = response!!.response.id
+            item.orderNumber = response.response.orderNumber
+            item.status = response.response.compensationStatus
+            item.type = response.response.compensationType
+            item.orderNumber = response.response.orderNumber
+            item.notes = response.response.compensationNotes
+        } catch (e: Exception) {
+        }
+
+        return item
     }
 
 

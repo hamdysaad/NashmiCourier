@@ -46,6 +46,7 @@ import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordMod
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
+import com.mnasat.nashmi.courier.model.compensation.details.CompensationDetailsResponse
 import com.mnasat.nashmi.courier.model.compensation.list.CompensationListResponse
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
@@ -272,6 +273,10 @@ interface ApiEndpointInterface {
             @Query("PageIndex") PageIndex: Int = 1,
             @Query("PageSize") PageSize: Int = 10
     ): Deferred<Response<CompensationListResponse>>
+
+    @GET(ApiUrls.GET_COMPENSATION_DETAILS)
+    fun getCompensationDetailsAsync(@Path("id") id: String)
+            : Deferred<Response<CompensationDetailsResponse>>
 
 
 }
