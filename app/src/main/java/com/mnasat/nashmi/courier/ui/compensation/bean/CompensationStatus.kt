@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.compensation.model
+package com.mnasat.nashmi.courier.ui.compensation.bean
 
 import android.content.Context
 import com.mnasat.nashmi.courier.R

@@ -7,8 +7,9 @@ import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayR
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
-import com.mnasat.nashmi.courier.ui.compensation.model.OrderItem
-import com.mnasat.nashmi.courier.ui.compensation.model.Question
+import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
+import com.mnasat.nashmi.courier.ui.compensation.bean.Question
+import com.mnasat.nashmi.courier.ui.compensation.repo.CompensationRepo
 import com.mnasat.nashmi.courier.utilis.Parser
 
 import kotlinx.coroutines.launch
@@ -17,7 +18,7 @@ import java.util.ArrayList
 class AddCompensationViewModel : ViewModel() {
 
 
-    private var repo = AddCompensationRepo()
+    private var repo = CompensationRepo()
 
     internal val questionsLiveData = MutableLiveData<ArrayList<Question>>()
     internal val ordersLiveData = MutableLiveData<ArrayList<OrderItem>>()

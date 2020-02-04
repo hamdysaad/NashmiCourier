@@ -2,21 +2,13 @@ package com.mnasat.nashmi.courier.ui.compensation.policyDialog
 
 import android.app.Activity
 import android.app.Dialog
-import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.compensation.list.CompensationListAdapter
-import com.mnasat.nashmi.courier.ui.compensation.model.CompensationItem
-import com.mnasat.nashmi.courier.ui.compensation.model.CompensationStatus
-import com.mnasat.nashmi.courier.ui.compensation.model.OrderItem
-import kotlinx.android.synthetic.main.dialog_compensation_order_number.*
 import kotlinx.android.synthetic.main.dialog_compensation_policy.*
-import java.util.ArrayList
 
 class CompensationPolicyDialog {
 

@@ -14,7 +14,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.compensation.model.*
+import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
 import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicyDialog
 import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog

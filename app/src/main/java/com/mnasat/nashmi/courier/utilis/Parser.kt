@@ -9,8 +9,8 @@ import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQue
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.ui.compensation.model.OrderItem
-import com.mnasat.nashmi.courier.ui.compensation.model.Question
+import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
+import com.mnasat.nashmi.courier.ui.compensation.bean.Question
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONObject
 import org.json.JSONArray

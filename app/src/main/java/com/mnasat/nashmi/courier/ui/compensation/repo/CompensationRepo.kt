@@ -1,9 +1,9 @@
-package com.mnasat.nashmi.courier.ui.compensation.add
+package com.mnasat.nashmi.courier.ui.compensation.repo
 
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 
-class AddCompensationRepo: BaseRepository() {
+class CompensationRepo: BaseRepository() {
 
     suspend fun getQuestions(): Any {
         return callApi(call = {

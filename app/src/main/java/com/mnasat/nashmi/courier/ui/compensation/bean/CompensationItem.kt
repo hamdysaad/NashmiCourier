@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.compensation.model
+package com.mnasat.nashmi.courier.ui.compensation.bean
 
 class CompensationItem(
         var id: String = "",

@@ -6,10 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.compensation.model.CompensationStatus
-import com.mnasat.nashmi.courier.ui.compensation.model.OrderItem
+import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
 import kotlinx.android.synthetic.main.item_compensation_order_number.view.*
-import kotlinx.android.synthetic.main.item_compensation_request.view.*
 import java.util.ArrayList
 
 class CompensationOrdersAdapter(private var orders: ArrayList<OrderItem>,
