@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.ui.compensation.add.AddCompensationViewModel
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationStatus
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_compensation_list.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
 import kotlinx.android.synthetic.main.layout_no_compensation.*
@@ -39,11 +40,11 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
             ivBackCompensation.rotationY = 180f
 
         ivNewCompensation.setOnClickListener {
-            (activity as CompensationActivity).navController!!.navigate(R.id.addCompensationFragment)
+            navigateToAddCompensation()
         }
 
         btnAddCompensation.setOnClickListener {
-            (activity as CompensationActivity).navController!!.navigate(R.id.addCompensationFragment)
+            navigateToAddCompensation()
         }
 
         ivBackCompensation.setOnClickListener {
@@ -53,6 +54,21 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
         initCompensationList()
 
         getCompensationList()
+
+
+    }
+
+    private fun navigateToAddCompensation() {
+        val model = AddCompensationViewModel()
+        model.getMyOrdersToday()
+        model.ordersLiveData.observe(this, androidx.lifecycle.Observer {
+            if (it.isEmpty()) {
+                doToast(context!!, getString(R.string.no_orders_to_request_compensations))
+                return@Observer
+            }
+
+            (activity as CompensationActivity).navController!!.navigate(R.id.addCompensationFragment)
+        })
 
 
     }

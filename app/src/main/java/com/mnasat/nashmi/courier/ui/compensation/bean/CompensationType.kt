@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.ui.compensation.bean
 
-enum class CompensationType {
-    ORDER_AMOUNT,DELIVERY_FEE,OTHER
+object CompensationType {
+    const val ORDER_AMOUNT = 1
+    const val DELIVERY_FEE = 2
+    const val OTHER = 3
 }

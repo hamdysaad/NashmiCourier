@@ -4,6 +4,6 @@ class CompensationItem(
         var id: String = "",
         var orderNumber: String = "",
         var date: String = "",
-        var status: CompensationStatus = CompensationStatus.PENDING,
-        var type: CompensationType = CompensationType.ORDER_AMOUNT
+        var status: Int = CompensationStatus.PENDING,
+        var type: Int = CompensationType.ORDER_AMOUNT
 )

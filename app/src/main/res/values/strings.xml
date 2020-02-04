@@ -400,6 +400,7 @@
     <string name="unknown_host_exception_and_socket_timeout_exception_message">Please, check your internet connection and try again later</string>
     <string name="ssl_handshake_exception_message">The network you\'re connected to is unsafe. Please, change it and try again later</string>
     <string name="generic_exception_and_generic_error_message">An error occurred. Please, try again later</string>
+    <string name="no_orders_to_request_compensations">No orders to request compensations</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

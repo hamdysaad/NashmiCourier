@@ -3,14 +3,17 @@ package com.mnasat.nashmi.courier.ui.compensation.bean
 import android.content.Context
 import com.mnasat.nashmi.courier.R
 
-enum class CompensationStatus {
-    ACCEPTED, REJECTED, PENDING
+object CompensationStatus {
+    const val ACCEPTED=1
+    const val REJECTED=2
+    const val PENDING=3
 }
 
-fun CompensationStatus.toText(context: Context): String {
+fun Int.toText(context: Context): String {
     return when (this) {
         CompensationStatus.ACCEPTED -> context.getString(R.string.accepted)
         CompensationStatus.REJECTED -> context.getString(R.string.rejected)
         CompensationStatus.PENDING -> context.getString(R.string.pending)
+        else -> context.getString(R.string.pending)
     }
 }
