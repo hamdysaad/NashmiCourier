@@ -399,6 +399,7 @@
     <string name="request_of_compensation_no">طلب تعويض رقم</string>
     <string name="attached_images">الصور المرفقة</string>
     <string name="compensation_policies">سياسات االتعويض</string>
+    <string name="dear_shgardi_your_request_for_compensation_has_been_submitted_in_application_no">عزيزى المندوب تم رفع طلبكم للتعويض فى طلب رقم 523511 رقم طلبك التعويضى هو 1234</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

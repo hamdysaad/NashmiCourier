@@ -388,6 +388,7 @@
     <string name="request_of_compensation_no">Request for Compensation No. 22222</string>
     <string name="attached_images">Attached images</string>
     <string name="compensation_policies">Compensation Policies</string>
+    <string name="dear_shgardi_your_request_for_compensation_has_been_submitted_in_application_no">Dear Shgardi, Your request for compensation has been submitted in application No. 523511</string>
 
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">

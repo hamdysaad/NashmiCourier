@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.ui.compensation.model.*
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.CompensationOrdersAdapter
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
 import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicyDialog
+import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
@@ -76,6 +77,10 @@ class AddCompensationFragment : BaseFragment() {
         ivNewCompensation.setImageResource(R.drawable.icon_feather_info)
         ivNewCompensation.setOnClickListener {
             CompensationPolicyDialog().showDialog(activity!!)
+        }
+
+        btnSubmitCompensation.setOnClickListener {
+            CompensationSentDialog().showDialog(activity!!)
         }
 
     }
