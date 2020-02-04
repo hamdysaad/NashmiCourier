@@ -4,10 +4,12 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.ui.compensation.model.OrderItem
 import com.mnasat.nashmi.courier.ui.compensation.model.Question
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONObject
@@ -331,6 +333,17 @@ object Parser {
             questions.add(question)
         }
         return questions
+    }
+
+    fun getMyOrdersToday(response: MyOrdersTodayResponse?): ArrayList<OrderItem>? {
+        val orders = arrayListOf<OrderItem>()
+        response!!.response.forEach {
+            val orderItem = OrderItem()
+            orderItem.id = it.id
+            orderItem.orderNumber = it.orderNumber
+            orders.add(orderItem)
+        }
+        return orders
     }
 
 

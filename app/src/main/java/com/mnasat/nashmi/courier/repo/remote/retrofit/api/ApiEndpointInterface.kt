@@ -46,6 +46,7 @@ import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordMod
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
+import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
@@ -257,6 +258,9 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.GET_COMPENSATION_QUESTIONS)
     fun getCompensationQuestionsAsync(): Deferred<Response<GetCompensationQuestionsResponse>>
+
+    @GET(ApiUrls.GET_MY_ORDERS_TODAY)
+    fun getMyOrdersTodayAsync(): Deferred<Response<MyOrdersTodayResponse>>
 
 
 }

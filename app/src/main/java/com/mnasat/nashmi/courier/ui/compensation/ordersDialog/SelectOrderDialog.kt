@@ -2,25 +2,25 @@ package com.mnasat.nashmi.courier.ui.compensation.ordersDialog
 
 import android.app.Activity
 import android.app.Dialog
-import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.compensation.list.CompensationListAdapter
-import com.mnasat.nashmi.courier.ui.compensation.model.CompensationItem
-import com.mnasat.nashmi.courier.ui.compensation.model.CompensationStatus
+import com.mnasat.nashmi.courier.ui.compensation.add.AddCompensationViewModel
 import com.mnasat.nashmi.courier.ui.compensation.model.OrderItem
 import kotlinx.android.synthetic.main.dialog_compensation_order_number.*
 import java.util.ArrayList
 
-class SelectOrderDialog:CompensationOrdersAdapter.OnItemClickListener {
+class SelectOrderDialog : CompensationOrdersAdapter.OnItemClickListener {
 
     interface SelectOrderNumberListener {
-        fun onSelectOrderNumber()
+        fun onSelectOrderNumber(orderItem: OrderItem)
     }
 
     var mListener: SelectOrderNumberListener? = null
@@ -28,18 +28,18 @@ class SelectOrderDialog:CompensationOrdersAdapter.OnItemClickListener {
     private var ordersNumberAdapter: CompensationOrdersAdapter? = null
     private var orders = ArrayList<OrderItem>()
     var mContext: Activity? = null
+    var ownerFragment: Fragment? = null
     var dialog: Dialog? = null
 
 
-    fun showDialog(activity: Activity, listener: SelectOrderNumberListener) {
+    fun showDialog(fragment: Fragment, activity: Activity, listener: SelectOrderNumberListener) {
         dialog = Dialog(activity)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(true)
         dialog?.setContentView(R.layout.dialog_compensation_order_number)
         mListener = listener
-        mContext=activity
-
-
+        mContext = activity
+        ownerFragment = fragment
 
         val window = dialog?.window
         window?.setLayout(
@@ -50,17 +50,23 @@ class SelectOrderDialog:CompensationOrdersAdapter.OnItemClickListener {
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimation)
         dialog?.show()
+
         initAdapter()
+
+        getOrders()
+    }
+
+    private fun getOrders() {
+        val model = AddCompensationViewModel()
+        model.getMyOrdersToday()
+        model.ordersLiveData.observe(ownerFragment!!.viewLifecycleOwner, Observer {
+            orders.addAll(it)
+            ordersNumberAdapter!!.notifyDataSetChanged()
+        })
     }
 
     private fun initAdapter() {
         orders.clear()
-        orders.add(OrderItem(orderNumber = "200107DGJKC"))
-        orders.add(OrderItem(orderNumber = "200107DGJKC"))
-        orders.add(OrderItem(orderNumber = "200107DGJKC"))
-        orders.add(OrderItem(orderNumber = "200107DGJKC"))
-        orders.add(OrderItem(orderNumber = "200107DGJKC"))
-
         layoutManager = LinearLayoutManager(mContext!!)
         ordersNumberAdapter = CompensationOrdersAdapter(orders, mContext!!, this)
         dialog!!.rvCompensationOrderNumbers.layoutManager = layoutManager
@@ -69,7 +75,9 @@ class SelectOrderDialog:CompensationOrdersAdapter.OnItemClickListener {
     }
 
     override fun onItemClick(pos: Int) {
-        mListener!!.onSelectOrderNumber()
+        val orderItem = orders[pos]
+        mListener!!.onSelectOrderNumber(orderItem)
+        dialog!!.dismiss()
     }
 
 

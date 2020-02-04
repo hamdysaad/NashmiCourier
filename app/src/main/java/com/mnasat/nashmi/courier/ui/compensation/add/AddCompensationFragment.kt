@@ -6,7 +6,6 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,20 +14,13 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.ui.compensation.list.CompensationListAdapter
 import com.mnasat.nashmi.courier.ui.compensation.model.*
-import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.CompensationOrdersAdapter
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
 import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicyDialog
 import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog
-import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
-import kotlinx.android.synthetic.main.fragment_compensation_list.*
-import kotlinx.android.synthetic.main.fragment_personal_profile.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
 import kotlinx.android.synthetic.main.layout_compensation_select_image.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
@@ -66,15 +58,13 @@ class AddCompensationFragment : BaseFragment() {
         getQuestions()
 
         LinearSelectCompensationOrderNumber.setOnClickListener {
-            SelectOrderDialog().showDialog(activity!!, object : SelectOrderDialog.SelectOrderNumberListener {
-                override fun onSelectOrderNumber() {
-
+            SelectOrderDialog().showDialog(this, activity!!, object : SelectOrderDialog.SelectOrderNumberListener {
+                override fun onSelectOrderNumber(orderItem: OrderItem) {
+                    tvSelectedOrderNumber.text = orderItem.orderNumber
                 }
 
             })
         }
-
-
     }
 
     private fun getQuestions() {

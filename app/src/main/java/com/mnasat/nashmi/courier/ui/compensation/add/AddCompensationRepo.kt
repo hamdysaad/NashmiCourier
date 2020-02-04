@@ -10,4 +10,10 @@ class AddCompensationRepo: BaseRepository() {
             ApiManager().networkInterface.getCompensationQuestionsAsync().await()
         })
     }
+
+    suspend fun getMyOrdersToday(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getMyOrdersTodayAsync().await()
+        })
+    }
 }

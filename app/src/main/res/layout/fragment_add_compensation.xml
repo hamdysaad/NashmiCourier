@@ -109,6 +109,7 @@
                     android:padding="1.5dp">
 
                     <TextView
+                        android:id="@+id/tvSelectedOrderNumber"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/curved_white_bg"

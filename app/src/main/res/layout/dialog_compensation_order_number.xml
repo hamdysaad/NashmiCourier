@@ -21,7 +21,7 @@
     <com.mlsdev.animatedrv.AnimatedRecyclerView
         android:id="@+id/rvCompensationOrderNumbers"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="300dp"
         android:layout_margin="20dp"
         android:visibility="visible"
         app:animationDuration="600"
