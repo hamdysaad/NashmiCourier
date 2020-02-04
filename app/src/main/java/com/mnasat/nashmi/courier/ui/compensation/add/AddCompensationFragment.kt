@@ -12,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.socket.MessageResponse
@@ -43,6 +44,7 @@ class AddCompensationFragment : BaseFragment() {
     private var questionsAdapter: CompensationQuestionAdapter? = null
     private var questions = ArrayList<Question>()
     private var imageType = ImageType.NONE
+    val model by viewModels<AddCompensationViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -61,6 +63,8 @@ class AddCompensationFragment : BaseFragment() {
 
         initImageSelection()
 
+        getQuestions()
+
         LinearSelectCompensationOrderNumber.setOnClickListener {
             SelectOrderDialog().showDialog(activity!!, object : SelectOrderDialog.SelectOrderNumberListener {
                 override fun onSelectOrderNumber() {
@@ -71,6 +75,14 @@ class AddCompensationFragment : BaseFragment() {
         }
 
 
+    }
+
+    private fun getQuestions() {
+        model.getQuestions()
+        model.questionsLiveData.observe(this, androidx.lifecycle.Observer {
+            questions.addAll(it)
+            questionsAdapter!!.notifyDataSetChanged()
+        })
     }
 
     private fun initHeader() {
@@ -216,10 +228,6 @@ class AddCompensationFragment : BaseFragment() {
 
     private fun initQuestionsAdapter() {
         questions.clear()
-        questions.add(Question())
-        questions.add(Question())
-        questions.add(Question())
-
         layoutManager = LinearLayoutManager(activity)
         questionsAdapter = CompensationQuestionAdapter(questions, context!!)
         rvCompensationQuestionsList.layoutManager = layoutManager

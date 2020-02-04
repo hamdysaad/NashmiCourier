@@ -4,9 +4,11 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.ui.compensation.model.Question
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONObject
 import org.json.JSONArray
@@ -318,6 +320,17 @@ object Parser {
     fun getOrderStatusFromJson(jsonObject: JsonObject): Int {
         return jsonObject.get("status").asInt
 
+    }
+
+    fun getCompensationQuestions(response: GetCompensationQuestionsResponse?): ArrayList<Question>? {
+        val questions = arrayListOf<Question>()
+        response!!.response.forEach {
+            val question = Question()
+            question.text = it.qTitle
+            question.id = it.id
+            questions.add(question)
+        }
+        return questions
     }
 
 
