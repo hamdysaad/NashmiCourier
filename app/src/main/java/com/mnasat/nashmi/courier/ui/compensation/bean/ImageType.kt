@@ -7,3 +7,10 @@ object ImageType {
     const val ORDER = 3
     const val OTHER = 4
 }
+
+object OtherImageType {
+
+    const val ONE = 1
+    const val TWO = 2
+    const val THREE = 3
+}

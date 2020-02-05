@@ -96,7 +96,7 @@
                     android:paddingStart="50dp"
                     android:paddingEnd="50dp"
                     android:paddingBottom="5dp"
-                    android:text="Accepted"
+                    android:text="@string/pending"
                     android:textColor="@color/white"
                     android:textSize="18sp"
                     tools:ignore="HardcodedText" />

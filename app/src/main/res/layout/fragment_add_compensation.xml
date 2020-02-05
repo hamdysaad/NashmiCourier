@@ -144,7 +144,16 @@
             <!--select image-->
             <include
                 android:id="@+id/include_select_image_compensation_add"
+                android:visibility="gone"
                 layout="@layout/layout_compensation_select_image" />
+
+            <!--other images-->
+            <include
+                android:id="@+id/includeUploadOtherImage"
+                layout="@layout/layout_compensation_attached_images"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
 
             <!-- add notes-->
             <EditText

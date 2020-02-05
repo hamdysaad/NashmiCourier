@@ -414,6 +414,7 @@
     <string name="compensation_no">طلب تعويض رقم</string>
     <string name="unselected">غير محدد</string>
     <string name="the_compensation_amount_is">قيمة التعويض</string>
+    <string name="upload_images">قم برفع الصور</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

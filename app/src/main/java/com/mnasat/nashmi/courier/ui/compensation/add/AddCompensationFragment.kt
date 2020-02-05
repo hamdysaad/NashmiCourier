@@ -26,6 +26,7 @@ import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_create_password.*
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
+import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
 import kotlinx.android.synthetic.main.layout_compensation_select_image.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
@@ -41,6 +42,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
     private var questionsAdapter: CompensationQuestionAdapter? = null
     private var questions = ArrayList<Question>()
     private var imageType = ImageType.OTHER
+    private var otherImageType = OtherImageType.ONE
     private var compensation = CompensationItem()
     val model by viewModels<AddCompensationViewModel>()
 
@@ -61,6 +63,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
         initImageSelection()
 
+        initOtherImageSelection()
+
         getQuestions()
 
         LinearSelectCompensationOrderNumber.setOnClickListener {
@@ -72,6 +76,44 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
                 }
 
             })
+        }
+    }
+
+    private fun initOtherImageSelection() {
+        uploadOtherImage1.setOnClickListener {
+            imageType = ImageType.OTHER
+            otherImageType = OtherImageType.ONE
+            openPickupImageDialog(this, activity!!)
+        }
+
+        uploadOtherImage2.setOnClickListener {
+            imageType = ImageType.OTHER
+            otherImageType = OtherImageType.TWO
+            openPickupImageDialog(this, activity!!)
+        }
+
+        uploadOtherImage3.setOnClickListener {
+            imageType = ImageType.OTHER
+            otherImageType = OtherImageType.THREE
+            openPickupImageDialog(this, activity!!)
+        }
+
+        removeOtherImage1.setOnClickListener {
+            removeOtherImage1.visibility = View.GONE
+            uploadOtherImage1.setImageResource(R.drawable.ic_insert_image)
+            removeImage(ImageType.OTHER)
+        }
+
+        removeOtherImage2.setOnClickListener {
+            removeOtherImage2.visibility = View.GONE
+            uploadOtherImage2.setImageResource(R.drawable.ic_insert_image)
+            removeImage(ImageType.OTHER)
+        }
+
+        removeOtherImage3.setOnClickListener {
+            removeOtherImage3.visibility = View.GONE
+            uploadOtherImage3.setImageResource(R.drawable.ic_insert_image)
+            removeImage(ImageType.OTHER)
         }
     }
 
@@ -170,6 +212,29 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
                 removeCompensationOrderImage.visibility = View.VISIBLE
                 saveImage(bitmap, ImageType.ORDER)
             }
+
+            ImageType.OTHER -> {
+                when (otherImageType) {
+                    OtherImageType.ONE -> {
+                        uploadOtherImage1.setImageBitmap(bitmap)
+                        removeOtherImage1.visibility = View.VISIBLE
+                        saveImage(bitmap, ImageType.OTHER)
+                    }
+
+                    OtherImageType.TWO -> {
+                        uploadOtherImage2.setImageBitmap(bitmap)
+                        removeOtherImage2.visibility = View.VISIBLE
+                        saveImage(bitmap, ImageType.OTHER)
+                    }
+
+                    OtherImageType.THREE -> {
+                        uploadOtherImage3.setImageBitmap(bitmap)
+                        removeOtherImage3.visibility = View.VISIBLE
+                        saveImage(bitmap, ImageType.OTHER)
+                    }
+                }
+
+            }
             else -> return
         }
 
@@ -201,20 +266,20 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
         removeCompensationInvoiceImage.setOnClickListener {
             removeCompensationInvoiceImage.visibility = View.GONE
-            uploadCompensationInvoiceImage.setImageResource(R.drawable.ic_select_image)
+            uploadCompensationInvoiceImage.setImageResource(R.drawable.ic_insert_image)
             removeImage(ImageType.INVOICE)
         }
 
         removeCompensationStoreImage.setOnClickListener {
             removeCompensationStoreImage.visibility = View.GONE
-            uploadCompensationStoreImage.setImageResource(R.drawable.ic_select_image)
+            uploadCompensationStoreImage.setImageResource(R.drawable.ic_insert_image)
             removeImage(ImageType.STORE)
 
         }
 
         removeCompensationOrderImage.setOnClickListener {
             removeCompensationOrderImage.visibility = View.GONE
-            uploadCompensationOrderImage.setImageResource(R.drawable.ic_select_image)
+            uploadCompensationOrderImage.setImageResource(R.drawable.ic_insert_image)
             removeImage(ImageType.ORDER)
         }
     }
@@ -222,7 +287,10 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
     private fun removeImage(imageType: Int) {
         compensation.images.forEach {
             if (it.id == imageType) {
-                compensation.images.remove(it)
+                try {
+                    compensation.images.remove(it)
+                } catch (e: java.lang.Exception) {
+                }
             }
         }
     }
@@ -232,6 +300,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
         tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
         compensation.type = CompensationType.DELIVERY_FEE
+        include_select_image_compensation_add.visibility = View.VISIBLE
+        tvOtherImageTitle.text = getString(R.string.upload_images)
 
         if (Locale.getDefault().language == "ar") {
             ivBackCompensation.rotationY = 180f
@@ -253,6 +323,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             invalidateTabs()
             compensation.type = CompensationType.OTHER
             include_questions_compensation_add.visibility = View.GONE
+            includeUploadOtherImage.visibility = View.VISIBLE
+            include_select_image_compensation_add.visibility = View.GONE
             tvCompensationTabOther.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             if (Locale.getDefault().language == "ar") {
                 tvCompensationTabOther.setBackgroundResource(R.drawable.curved_yellow_bg_right)
@@ -265,6 +337,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             invalidateTabs()
             compensation.type = CompensationType.DELIVERY_FEE
             include_questions_compensation_add.visibility = View.VISIBLE
+            includeUploadOtherImage.visibility = View.GONE
+            include_select_image_compensation_add.visibility = View.VISIBLE
             tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
 
@@ -274,6 +348,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             invalidateTabs()
             compensation.type = CompensationType.ORDER_AMOUNT
             include_questions_compensation_add.visibility = View.VISIBLE
+            includeUploadOtherImage.visibility = View.GONE
+            include_select_image_compensation_add.visibility = View.VISIBLE
 
             tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             if (Locale.getDefault().language == "ar") {

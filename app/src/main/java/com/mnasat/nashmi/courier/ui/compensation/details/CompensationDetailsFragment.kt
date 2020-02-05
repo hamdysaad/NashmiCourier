@@ -128,7 +128,6 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
             }
 
             CompensationType.OTHER -> {
-                includeQuestionsDetails.visibility = View.GONE
                 include_compensation_attached_image.visibility = View.VISIBLE
             }
 
