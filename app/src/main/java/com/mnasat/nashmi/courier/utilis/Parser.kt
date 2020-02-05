@@ -4,6 +4,8 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.model.compensation.create.request.CompensationAttachment
+import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.model.compensation.details.CompensationDetailsResponse
 import com.mnasat.nashmi.courier.model.compensation.list.CompensationListResponse
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
@@ -388,6 +390,29 @@ object Parser {
         }
 
         return item
+    }
+
+    fun createCompensationRequest(compensation: CompensationItem): CreateCompensationRequest {
+
+        val request = CreateCompensationRequest()
+        request.compensationNotes = compensation.notes
+        request.orderId = compensation.orderId
+        request.orderNumber = compensation.orderNumber
+        request.compensationType = compensation.type
+
+        compensation.images.forEach { image ->
+            val attachment = CompensationAttachment(image.id, image.base64)
+            request.compensationAttachment.add(attachment)
+        }
+
+        compensation.questions.forEach { question ->
+            val questionItem = com.mnasat.nashmi.courier.model.compensation.create.request.CompensationItem(
+                    question.isYes, question.id)
+            request.compensationItems.add(questionItem)
+        }
+
+        return request
+
     }
 
 

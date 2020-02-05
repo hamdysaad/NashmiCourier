@@ -82,7 +82,11 @@ class AddCompensationFragment : BaseFragment() {
 
         compensation.notes = etCompensationNote.text.toString().trim()
         compensation.questions = questions
-        //CompensationSentDialog().showDialog(activity!!)
+
+        model.createCompensation(compensation)
+        model.createLiveData.observe(this, androidx.lifecycle.Observer {
+            CompensationSentDialog().showDialog(activity!!)
+        })
     }
 
     private fun getQuestions() {

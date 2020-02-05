@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.compensation.repo
 
+import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 
@@ -32,6 +33,12 @@ class CompensationRepo : BaseRepository() {
     suspend fun getCompensationDetails(id: String): Any {
         return callApi(call = {
             ApiManager().networkInterface.getCompensationDetailsAsync(id).await()
+        })
+    }
+
+    suspend fun createCompensation(request: CreateCompensationRequest): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.createCompensationAsync(request).await()
         })
     }
 

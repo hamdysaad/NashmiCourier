@@ -60,6 +60,7 @@ object ApiUrls {
     const val GET_COMPENSATION_LIST = "complaint/api/1/Compensation/GetPage"
     const val GET_COMPENSATION_POLICIES = "complaint/api/1/CompensationPolicy/GetAll"
     const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"
+    const val CREATE_COMPENSATION = "/complaint/api/1/Compensation/Create"
 
 
 }
