@@ -26,13 +26,16 @@ class CompensationListAdapter(private var list: ArrayList<CompensationItem>,
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         val compensationItem = list[position]
-        holder.tvOrderNumber.text = compensationItem.orderNumber
+        holder.tvOrderNumber.text = mContext.getString(R.string.compensation_no)
+                .plus(" ")
+                .plus(compensationItem.compensationNumber)
+
         holder.tvDate.text = compensationItem.date
         holder.tvStatus.text = compensationItem.status.toText(mContext)
 
-        when ( compensationItem.status) {
+        when (compensationItem.status) {
             CompensationStatus.ACCEPTED -> holder.tvStatus.setBackgroundResource(R.drawable.curved_green_bg)
-            CompensationStatus.REJECTED ->holder.tvStatus.setBackgroundResource(R.drawable.curved_gray_bg)
+            CompensationStatus.REJECTED -> holder.tvStatus.setBackgroundResource(R.drawable.curved_gray_bg)
             CompensationStatus.PENDING -> holder.tvStatus.setBackgroundResource(R.drawable.curved_yellow_bg)
         }
 

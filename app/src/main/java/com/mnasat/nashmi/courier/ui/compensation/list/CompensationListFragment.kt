@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
@@ -43,6 +44,10 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
         ivNewCompensation.setOnClickListener {
             navigateToAddCompensation()
         }
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            activity!!.finish()
+        })
 
         btnAddCompensation.setOnClickListener {
             navigateToAddCompensation()
@@ -87,12 +92,6 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
         compensationList.add(CompensationItem(
                 orderNumber = "Compensation No. 27823773278", date = "21/1/2020 ,12;30", status = CompensationStatus.ACCEPTED
         ))
-        compensationList.add(CompensationItem(
-                orderNumber = "Compensation No. 27823773278", date = "21/1/2020 ,12;30", status = CompensationStatus.REJECTED
-        ))
-        compensationList.add(CompensationItem(
-                orderNumber = "Compensation No. 27823773278", date = "21/1/2020 ,12;30", status = CompensationStatus.PENDING
-        ))
         layoutManager = LinearLayoutManager(activity)
         compensationAdapter = CompensationListAdapter(compensationList, activity!!, this)
         rvCompensationList.layoutManager = layoutManager
@@ -102,8 +101,7 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
 
     override fun onItemClick(pos: Int) {
         val bundle = Bundle()
-        //bundle.putString(ARG_COMPENSATION_ID, compensationList[pos].id)
-        bundle.putString(ARG_COMPENSATION_ID, "614d26e7-96d4-4600-8acb-2ee08d1f285c")
+        bundle.putString(ARG_COMPENSATION_ID, compensationList[pos].id)
         (activity as CompensationActivity).navController!!.navigate(R.id.compensationDetailsFragment, bundle)
 
     }

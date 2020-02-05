@@ -30,7 +30,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.5"
-            android:checked="true"
+            android:checked="false"
             android:text="@string/yes"
             android:textColor="@color/battleship_grey" />
 

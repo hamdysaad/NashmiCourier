@@ -10,19 +10,18 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.daimajia.androidanimations.library.Techniques
-import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
 import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicyDialog
 import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.activity_create_password.*
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
 import kotlinx.android.synthetic.main.layout_compensation_select_image.*
@@ -33,7 +32,7 @@ import java.io.File
 import java.util.*
 
 
-class AddCompensationFragment : BaseFragment() {
+class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAnswerChangedListener {
 
     private var layoutManager: LinearLayoutManager? = null
     private var questionsAdapter: CompensationQuestionAdapter? = null
@@ -85,7 +84,8 @@ class AddCompensationFragment : BaseFragment() {
 
         model.createCompensation(compensation)
         model.createLiveData.observe(this, androidx.lifecycle.Observer {
-            CompensationSentDialog().showDialog(activity!!)
+            activity!!.onBackPressed()
+            CompensationSentDialog().showDialog(activity!!, it.response.compensationNumber)
         })
     }
 
@@ -231,6 +231,12 @@ class AddCompensationFragment : BaseFragment() {
             tvCompensationTabOther.setBackgroundResource(R.drawable.curved_white_bg_right)
         }
 
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            (activity as CompensationActivity).navController!!.popBackStack()
+            (activity as CompensationActivity).navController!!.navigate(R.id.compensationListFragment)
+
+        })
+
         ivBackCompensation.setOnClickListener {
             activity!!.onBackPressed()
         }
@@ -238,6 +244,7 @@ class AddCompensationFragment : BaseFragment() {
         tvCompensationTabOther.setOnClickListener {
             invalidateTabs()
             compensation.type = CompensationType.OTHER
+            include_questions_compensation_add.visibility=View.GONE
             tvCompensationTabOther.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             if (Locale.getDefault().language == "ar") {
                 tvCompensationTabOther.setBackgroundResource(R.drawable.curved_yellow_bg_right)
@@ -249,6 +256,7 @@ class AddCompensationFragment : BaseFragment() {
         tvCompensationTabDeliveryFee.setOnClickListener {
             invalidateTabs()
             compensation.type = CompensationType.DELIVERY_FEE
+            include_questions_compensation_add.visibility=View.VISIBLE
             tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
 
@@ -257,6 +265,8 @@ class AddCompensationFragment : BaseFragment() {
         tvCompensationTabOrderAmount.setOnClickListener {
             invalidateTabs()
             compensation.type = CompensationType.ORDER_AMOUNT
+            include_questions_compensation_add.visibility=View.VISIBLE
+
             tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             if (Locale.getDefault().language == "ar") {
                 tvCompensationTabOrderAmount.setBackgroundResource(R.drawable.curved_yellow_bg_left)
@@ -269,7 +279,7 @@ class AddCompensationFragment : BaseFragment() {
     private fun initQuestionsAdapter() {
         questions.clear()
         layoutManager = LinearLayoutManager(activity)
-        questionsAdapter = CompensationQuestionAdapter(questions, context!!)
+        questionsAdapter = CompensationQuestionAdapter(questions, context!!, this)
         rvCompensationQuestionsList.layoutManager = layoutManager
         rvCompensationQuestionsList.setHasFixedSize(true)
         rvCompensationQuestionsList.adapter = questionsAdapter
@@ -289,6 +299,13 @@ class AddCompensationFragment : BaseFragment() {
         } else {
             tvCompensationTabOrderAmount.setBackgroundResource(R.drawable.curved_white_bg_right)
             tvCompensationTabOther.setBackgroundResource(R.drawable.curved_white_bg_left)
+        }
+    }
+
+    override fun onAnswerChange(pos: Int, questionId: Int, answer: Boolean) {
+        compensation.questions.forEachIndexed { index, question ->
+            if (questionId == question.id)
+                compensation.questions[index].answer = answer
         }
     }
 

@@ -12,7 +12,8 @@ import kotlinx.android.synthetic.main.item_compensation_question.view.*
 import java.util.ArrayList
 
 class CompensationQuestionAdapter(private var questions: ArrayList<Question>,
-                                  private var mContext: Context)
+                                  private var mContext: Context,
+                                  private var mListener: OnAnswerChangedListener)
     : androidx.recyclerview.widget.RecyclerView.Adapter<CompensationQuestionAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -25,14 +26,21 @@ class CompensationQuestionAdapter(private var questions: ArrayList<Question>,
 
         val question = questions[position]
         holder.tvQuestion.text = question.text
-        holder.rbYes.isChecked = question.isYes
-        holder.rbNo.isChecked = question.isYes
+        holder.rbYes.isChecked = question.answer
+        holder.rbNo.isChecked = question.answer
 
 
         if (position == questions.size - 1) {
             holder.view.visibility = View.GONE
         }
 
+        holder.rbYes.setOnClickListener {
+            mListener.onAnswerChange(position, question.id, true)
+        }
+
+        holder.rbNo.setOnClickListener {
+            mListener.onAnswerChange(position, question.id, false)
+        }
     }
 
 
@@ -49,5 +57,8 @@ class CompensationQuestionAdapter(private var questions: ArrayList<Question>,
 
     }
 
+    interface OnAnswerChangedListener {
+        fun onAnswerChange(pos: Int, questionId: Int, answer: Boolean)
+    }
 
 }

@@ -49,7 +49,7 @@
                     android:gravity="center"
                     android:textColor="@color/dimgray"
                     android:textSize="14sp"
-                    android:text="Compensation No. 27823773278"
+                    android:text="@string/compensation_no"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="HardcodedText" />

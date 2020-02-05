@@ -118,7 +118,7 @@
                         android:gravity="center"
                         android:paddingEnd="20dp"
                         android:paddingBottom="5dp"
-                        android:text="2001z0001kjhg"
+                        android:text="@string/unselected"
                         tools:ignore="HardcodedText" />
 
                     <ImageView

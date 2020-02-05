@@ -6,13 +6,17 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
 import com.mnasat.nashmi.courier.ui.compensation.list.CompensationListViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
+import kotlinx.android.synthetic.main.fragment_compensation_details.*
+import kotlinx.android.synthetic.main.layout_compensation_attached_notes.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
 import java.util.*
 
@@ -34,6 +38,12 @@ class CompensationDetailsFragment : BaseFragment() {
         if (Locale.getDefault().language == "ar") {
             ivBackCompensation.rotationY = 180f
         }
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            (activity as CompensationActivity).navController!!.popBackStack()
+            (activity as CompensationActivity).navController!!.navigate(R.id.compensationListFragment)
+
+        })
 
         ivBackCompensation.setOnClickListener {
             activity!!.onBackPressed()
@@ -59,7 +69,16 @@ class CompensationDetailsFragment : BaseFragment() {
         }
     }
 
-    private fun updateUI(compensationItem: CompensationItem) {
+    private fun updateUI(compensation: CompensationItem) {
+
+        tvNumberCompensationDetails.text = getString(R.string.compensation_no)
+                .plus(" ").plus(compensation.compensationNumber)
+
+        tvOrderNumberCompensationDetails.text = getString(R.string.order_number)
+                .plus(" ").plus(compensation.orderNumber)
+
+        etNoteCompensationDetails.text = compensation.notes
+
 
     }
 

@@ -359,6 +359,7 @@ object Parser {
         response!!.response.items.forEach {
             val item = CompensationItem()
             item.id = it.id
+            item.compensationNumber = it.compensationNumber
             item.orderNumber = it.orderNumber
             compensations.add(item)
         }
@@ -385,6 +386,7 @@ object Parser {
             item.status = response.response.compensationStatus
             item.type = response.response.compensationType
             item.orderNumber = response.response.orderNumber
+            item.compensationNumber = response.response.compensationNumber
             item.notes = response.response.compensationNotes
         } catch (e: Exception) {
         }
@@ -407,7 +409,7 @@ object Parser {
 
         compensation.questions.forEach { question ->
             val questionItem = com.mnasat.nashmi.courier.model.compensation.create.request.CompensationItem(
-                    question.isYes, question.id)
+                    question.answer, question.id)
             request.compensationItems.add(questionItem)
         }
 

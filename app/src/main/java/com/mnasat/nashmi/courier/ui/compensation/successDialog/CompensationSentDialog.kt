@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.dialog_compensation_policy.*
+import kotlinx.android.synthetic.main.dialog_compensation_success.*
 
 class CompensationSentDialog {
 
@@ -17,7 +18,7 @@ class CompensationSentDialog {
     var dialog: Dialog? = null
 
 
-    fun showDialog(activity: Activity) {
+    fun showDialog(activity: Activity, compensationNumber: String) {
         dialog = Dialog(activity)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(true)
@@ -35,7 +36,10 @@ class CompensationSentDialog {
         window?.setWindowAnimations(R.style.DialogAnimationPopUp)
         dialog?.show()
 
-        dialog!!.btnOkCompensationPolicy.setOnClickListener {
+        dialog!!.tvCompensationSuccessDialog.text = dialog!!.tvCompensationSuccessDialog.text.toString()
+                .plus(" ").plus(compensationNumber)
+
+        dialog!!.btnOkCompensationSuccess.setOnClickListener {
             dialog!!.dismiss()
         }
     }

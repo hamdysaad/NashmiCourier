@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.compensation.bean
 
 class CompensationItem(
         var id: String = "",
+        var compensationNumber: String = "",
         var orderNumber: String = "",
         var orderId: String = "",
         var date: String = "",

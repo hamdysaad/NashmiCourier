@@ -388,7 +388,7 @@
     <string name="request_of_compensation_no">Request for Compensation No. 22222</string>
     <string name="attached_images">Attached images</string>
     <string name="compensation_policies">Compensation Policies</string>
-    <string name="dear_shgardi_your_request_for_compensation_has_been_submitted_in_application_no">Dear Shgardi, Your request for compensation has been submitted in application No. 523511</string>
+    <string name="dear_shgardi_your_request_for_compensation_has_been_submitted_in_application_no">Dear Shgardi, Your request for compensation has been submitted in application No.</string>
 
 
     <!-- Error messages -->
@@ -401,6 +401,8 @@
     <string name="ssl_handshake_exception_message">The network you\'re connected to is unsafe. Please, change it and try again later</string>
     <string name="generic_exception_and_generic_error_message">An error occurred. Please, try again later</string>
     <string name="no_orders_to_request_compensations">No orders to request compensations</string>
+    <string name="compensation_no">Compensation No.</string>
+    <string name="unselected">UnSelected</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

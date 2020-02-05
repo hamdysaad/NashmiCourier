@@ -399,7 +399,7 @@
     <string name="request_of_compensation_no">طلب تعويض رقم</string>
     <string name="attached_images">الصور المرفقة</string>
     <string name="compensation_policies">سياسات االتعويض</string>
-    <string name="dear_shgardi_your_request_for_compensation_has_been_submitted_in_application_no">عزيزى المندوب تم رفع طلبكم للتعويض فى طلب رقم 523511 رقم طلبك التعويضى هو 1234</string>
+    <string name="dear_shgardi_your_request_for_compensation_has_been_submitted_in_application_no">عزيزى المندوب تم رفع طلبكم للتعويض فى طلب رقم 523511 رقم طلبك التعويضى هو</string>
 
     <!-- Error messages -->
     <string name="offline_error_message">You are offline</string>
@@ -411,6 +411,8 @@
     <string name="ssl_handshake_exception_message">The network you\'re connected to is unsafe. Please, change it and try again later</string>
     <string name="generic_exception_and_generic_error_message">An error occurred. Please, try again later</string>
     <string name="no_orders_to_request_compensations">لا توجد طلبات يمكنك طلب التعويض لها</string>
+    <string name="compensation_no">طلب تعويض رقم</string>
+    <string name="unselected">لم يتم الاختيار</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

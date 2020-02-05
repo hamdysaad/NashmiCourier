@@ -26,11 +26,6 @@ class CompensationOrdersAdapter(private var orders: ArrayList<OrderItem>,
         val order = orders[position]
         holder.tvOrderNumber.text = order.orderNumber
 
-
-        if (position == orders.size - 1) {
-            holder.view.visibility = View.GONE
-        }
-
         holder.itemView.setOnClickListener {
             mListener.onItemClick(position)
         }

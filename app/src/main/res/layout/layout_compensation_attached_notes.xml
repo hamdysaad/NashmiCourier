@@ -22,7 +22,7 @@
 
     <!-- add notes-->
     <TextView
-        android:id="@+id/etFullName"
+        android:id="@+id/etNoteCompensationDetails"
         android:layout_width="match_parent"
         android:layout_height="100dp"
         android:layout_margin="10dp"
@@ -34,6 +34,6 @@
         android:text="ذهبت للعميل ولم يرد علي الجوال ومع الطلب بعد ما اشتريتة"
         android:textColor="@color/battleship_grey"
         android:textSize="12sp"
-        tools:ignore="Autofill" />
+        tools:ignore="Autofill,HardcodedText" />
 
 </LinearLayout>
