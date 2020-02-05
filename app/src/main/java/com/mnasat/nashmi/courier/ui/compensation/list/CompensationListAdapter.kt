@@ -4,13 +4,15 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationStatus
 import com.mnasat.nashmi.courier.ui.compensation.bean.toText
 import kotlinx.android.synthetic.main.item_compensation_request.view.*
-import java.util.ArrayList
+import kotlinx.android.synthetic.main.layout_header_compensation.*
+import java.util.*
 
 class CompensationListAdapter(private var list: ArrayList<CompensationItem>,
                               private var mContext: Context,
@@ -33,6 +35,9 @@ class CompensationListAdapter(private var list: ArrayList<CompensationItem>,
         holder.tvDate.text = compensationItem.date
         holder.tvStatus.text = compensationItem.status.toText(mContext)
 
+        if (Locale.getDefault().language == "ar")
+            holder.ivArrow.rotationY = 180f
+
         when (compensationItem.status) {
             CompensationStatus.ACCEPTED -> holder.tvStatus.setBackgroundResource(R.drawable.curved_green_bg)
             CompensationStatus.REJECTED -> holder.tvStatus.setBackgroundResource(R.drawable.curved_gray_bg)
@@ -54,6 +59,7 @@ class CompensationListAdapter(private var list: ArrayList<CompensationItem>,
         var tvStatus: TextView = itemView.tvCompensationItemStatus
         var tvOrderNumber: TextView = itemView.tvCompensationItemNumber
         var tvDate: TextView = itemView.tvCompensationItemDate
+        var ivArrow: ImageView = itemView.ivArrowCompensationItem
 
 
     }

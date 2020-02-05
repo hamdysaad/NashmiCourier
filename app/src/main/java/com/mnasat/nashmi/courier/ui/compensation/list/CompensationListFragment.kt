@@ -89,9 +89,6 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
 
     private fun initCompensationList() {
         compensationList.clear()
-        compensationList.add(CompensationItem(
-                orderNumber = "Compensation No. 27823773278", date = "21/1/2020 ,12;30", status = CompensationStatus.ACCEPTED
-        ))
         layoutManager = LinearLayoutManager(activity)
         compensationAdapter = CompensationListAdapter(compensationList, activity!!, this)
         rvCompensationList.layoutManager = layoutManager

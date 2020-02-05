@@ -2,27 +2,33 @@ package com.mnasat.nashmi.courier.ui.compensation.details
 
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
-import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
-import com.mnasat.nashmi.courier.ui.compensation.list.CompensationListViewModel
+import com.mnasat.nashmi.courier.ui.compensation.add.CompensationQuestionAdapter
+import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
-import kotlinx.android.synthetic.main.fragment_add_compensation.*
+import com.mnasat.nashmi.courier.utilis.complaintURL
 import kotlinx.android.synthetic.main.fragment_compensation_details.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_notes.*
+import kotlinx.android.synthetic.main.layout_compensation_questions.*
+import kotlinx.android.synthetic.main.layout_compensation_select_image.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
 import java.util.*
 
 
-class CompensationDetailsFragment : BaseFragment() {
+class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.OnAnswerChangedListener {
     val model by viewModels<CompensationDetailsViewModel>()
+
+    private var compensation = CompensationItem()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -57,7 +63,8 @@ class CompensationDetailsFragment : BaseFragment() {
         val id = getPassedCompensationID()
         model.getCompensationDetails(id)
         model.compensationLiveData.observe(this, androidx.lifecycle.Observer { compensationItem ->
-            updateUI(compensationItem)
+            compensation = compensationItem
+            updateUI(compensation)
         })
     }
 
@@ -77,9 +84,83 @@ class CompensationDetailsFragment : BaseFragment() {
         tvOrderNumberCompensationDetails.text = getString(R.string.order_number)
                 .plus(" ").plus(compensation.orderNumber)
 
-        etNoteCompensationDetails.text = compensation.notes
+        if (compensation.notes.isNotEmpty()) {
+            include_compensation_attached_notes.visibility = View.VISIBLE
+            etNoteCompensationDetails.text = compensation.notes
+        }
 
 
+        when (compensation.status) {
+            CompensationStatus.ACCEPTED -> {
+                tvStatusCompensationDetails.text = getString(R.string.accepted)
+                tvStatusCompensationDetails.setBackgroundResource(R.drawable.curved_green_bg)
+                tvCompensationStatusNoteDetails.visibility = View.VISIBLE
+                tvCompensationStatusNoteDetails.text = getString(R.string.the_compensation_amount_is)
+                        .plus(" ").plus(compensation.amount).plus(getString(R.string.sar))
+            }
+
+            CompensationStatus.REJECTED -> {
+                tvStatusCompensationDetails.text = getString(R.string.rejected)
+                tvStatusCompensationDetails.setBackgroundResource(R.drawable.curved_gray_bg)
+                tvCompensationStatusNoteDetails.visibility = View.VISIBLE
+                tvCompensationStatusNoteDetails.text = compensation.rejectedNotes
+            }
+
+            CompensationStatus.PENDING, 0 -> {
+                tvStatusCompensationDetails.text = getString(R.string.pending)
+                tvStatusCompensationDetails.setBackgroundResource(R.drawable.curved_yellow_bg)
+                tvCompensationStatusNoteDetails.visibility = View.GONE
+            }
+        }
+
+        when (compensation.type) {
+            CompensationType.ORDER_AMOUNT -> {
+                includeQuestionsDetails.visibility = View.VISIBLE
+                setDefinedImage()
+                initQuestionsAdapter()
+            }
+
+            CompensationType.DELIVERY_FEE -> {
+                includeQuestionsDetails.visibility = View.VISIBLE
+                setDefinedImage()
+                initQuestionsAdapter()
+
+            }
+
+            CompensationType.OTHER -> {
+                includeQuestionsDetails.visibility = View.GONE
+                include_compensation_attached_image.visibility = View.VISIBLE
+            }
+
+        }
     }
 
+    private fun setDefinedImage() {
+        includeSelectedImagesDetails.visibility = View.VISIBLE
+        compensation.images.forEach { image ->
+            Glide.with(this).load(complaintURL + image.imageUrl)
+                    .into(getImageViewFromImageType(image.id))
+        }
+    }
+
+    private fun getImageViewFromImageType(type: Int): ImageView {
+        return when (type) {
+            ImageType.ORDER -> uploadCompensationOrderImage
+            ImageType.STORE -> uploadCompensationStoreImage
+            ImageType.INVOICE -> uploadCompensationInvoiceImage
+            else -> uploadCompensationInvoiceImage
+        }
+    }
+
+
+    private fun initQuestionsAdapter() {
+        val layoutManager = LinearLayoutManager(activity)
+        val questionsAdapter = CompensationQuestionAdapter(compensation.questions, context!!, this, false)
+        rvCompensationQuestionsList.layoutManager = layoutManager
+        rvCompensationQuestionsList.setHasFixedSize(true)
+        rvCompensationQuestionsList.adapter = questionsAdapter
+    }
+
+    override fun onAnswerChange(pos: Int, questionId: Int, answer: Boolean) {
+    }
 }

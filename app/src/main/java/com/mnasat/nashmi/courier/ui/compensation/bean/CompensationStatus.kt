@@ -4,9 +4,9 @@ import android.content.Context
 import com.mnasat.nashmi.courier.R
 
 object CompensationStatus {
-    const val ACCEPTED=1
-    const val REJECTED=2
-    const val PENDING=3
+    const val PENDING = 1
+    const val ACCEPTED = 2
+    const val REJECTED = 3
 }
 
 fun Int.toText(context: Context): String {

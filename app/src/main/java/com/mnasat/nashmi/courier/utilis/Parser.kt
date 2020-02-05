@@ -14,10 +14,7 @@ import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQue
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
-import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
-import com.mnasat.nashmi.courier.ui.compensation.bean.Policy
-import com.mnasat.nashmi.courier.ui.compensation.bean.Question
+import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONObject
 import org.json.JSONArray
@@ -360,6 +357,7 @@ object Parser {
             val item = CompensationItem()
             item.id = it.id
             item.compensationNumber = it.compensationNumber
+            item.date = it.createdAt.toTimeDate()
             item.orderNumber = it.orderNumber
             compensations.add(item)
         }
@@ -388,6 +386,25 @@ object Parser {
             item.orderNumber = response.response.orderNumber
             item.compensationNumber = response.response.compensationNumber
             item.notes = response.response.compensationNotes
+            item.date = response.response.createdAt
+            item.amount = response.response.amount
+
+            response.response.compensationItems.forEach {
+                val question = Question()
+                question.id = it.compensationQuestion.id
+                question.answer = it.answer
+                question.text = it.compensationQuestion.qTitle
+                item.questions.add(question)
+            }
+
+            response.response.compensationAttachment.forEach {
+                val image = CompensationImage()
+                image.id = it.compensationAttachmentType
+                image.imageUrl = it.imageUrl
+                item.images.add(image)
+            }
+
+
         } catch (e: Exception) {
         }
 

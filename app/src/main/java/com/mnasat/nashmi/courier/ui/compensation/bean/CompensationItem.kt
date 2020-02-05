@@ -7,6 +7,8 @@ class CompensationItem(
         var orderId: String = "",
         var date: String = "",
         var notes: String = "",
+        var amount: Double = 0.0,
+        var rejectedNotes: String = "",
         var status: Int = CompensationStatus.PENDING,
         var type: Int = CompensationType.ORDER_AMOUNT,
         var images: ArrayList<CompensationImage> = arrayListOf(),

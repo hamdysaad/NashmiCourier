@@ -14,6 +14,8 @@ import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
@@ -22,6 +24,7 @@ import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicy
 import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.activity_create_password.*
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
 import kotlinx.android.synthetic.main.layout_compensation_select_image.*
@@ -76,6 +79,11 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
         if (compensation.orderId.isEmpty()) {
             doToast(context!!, getString(R.string.please_select_order_id))
+            return
+        }
+
+        if (etCompensationNote.text.toString().trim().length < 2) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(etCompensationNote)
             return
         }
 
@@ -244,7 +252,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         tvCompensationTabOther.setOnClickListener {
             invalidateTabs()
             compensation.type = CompensationType.OTHER
-            include_questions_compensation_add.visibility=View.GONE
+            include_questions_compensation_add.visibility = View.GONE
             tvCompensationTabOther.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             if (Locale.getDefault().language == "ar") {
                 tvCompensationTabOther.setBackgroundResource(R.drawable.curved_yellow_bg_right)
@@ -256,7 +264,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         tvCompensationTabDeliveryFee.setOnClickListener {
             invalidateTabs()
             compensation.type = CompensationType.DELIVERY_FEE
-            include_questions_compensation_add.visibility=View.VISIBLE
+            include_questions_compensation_add.visibility = View.VISIBLE
             tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
 
@@ -265,7 +273,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         tvCompensationTabOrderAmount.setOnClickListener {
             invalidateTabs()
             compensation.type = CompensationType.ORDER_AMOUNT
-            include_questions_compensation_add.visibility=View.VISIBLE
+            include_questions_compensation_add.visibility = View.VISIBLE
 
             tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             if (Locale.getDefault().language == "ar") {

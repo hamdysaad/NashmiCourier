@@ -403,6 +403,7 @@
     <string name="no_orders_to_request_compensations">No orders to request compensations</string>
     <string name="compensation_no">Compensation No.</string>
     <string name="unselected">UnSelected</string>
+    <string name="the_compensation_amount_is">The compensation amount is</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

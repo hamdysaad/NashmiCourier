@@ -412,7 +412,8 @@
     <string name="generic_exception_and_generic_error_message">An error occurred. Please, try again later</string>
     <string name="no_orders_to_request_compensations">لا توجد طلبات يمكنك طلب التعويض لها</string>
     <string name="compensation_no">طلب تعويض رقم</string>
-    <string name="unselected">لم يتم الاختيار</string>
+    <string name="unselected">غير محدد</string>
+    <string name="the_compensation_amount_is">قيمة التعويض</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

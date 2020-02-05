@@ -23,6 +23,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:animateLayoutChanges="true"
             android:orientation="vertical">
 
             <!--info-->
@@ -90,7 +91,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="15dp"
-                    android:background="@drawable/curved_green_bg"
+                    android:background="@drawable/curved_yellow_bg"
                     android:gravity="center"
                     android:paddingStart="50dp"
                     android:paddingEnd="50dp"
@@ -100,43 +101,50 @@
                     android:textSize="18sp"
                     tools:ignore="HardcodedText" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:gravity="center"
-                    android:text="Compensation application No. 33333 was accepted"
-                    android:textColor="@color/battleship_grey"
-                    android:textSize="14sp"
-                    tools:ignore="HardcodedText" />
 
                 <TextView
+                    android:id="@+id/tvCompensationStatusNoteDetails"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:gravity="center"
-                    android:text="The compensation amount is 55 SAR"
+                    android:text="@string/the_compensation_amount_is"
                     android:textColor="@color/kelly_green"
                     android:textSize="14sp"
                     android:textStyle="bold"
+                    android:visibility="gone"
                     tools:ignore="HardcodedText" />
 
 
             </LinearLayout>
+
+            <!--questions-->
+            <include
+                android:id="@+id/includeQuestionsDetails"
+                layout="@layout/layout_compensation_questions"
+                android:visibility="gone" />
+
+            <!--select image-->
+            <include
+                android:id="@+id/includeSelectedImagesDetails"
+                layout="@layout/layout_compensation_select_image"
+                android:visibility="gone" />
+
+            <!--other images-->
+            <include
+                android:id="@+id/include_compensation_attached_image"
+                layout="@layout/layout_compensation_attached_images"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
 
             <!--attached notes-->
             <include
                 android:id="@+id/include_compensation_attached_notes"
                 layout="@layout/layout_compensation_attached_notes"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <!--attached images-->
-            <include
-                android:id="@+id/include_compensation_attached_image"
-                layout="@layout/layout_compensation_attached_images"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
 
         </LinearLayout>
 

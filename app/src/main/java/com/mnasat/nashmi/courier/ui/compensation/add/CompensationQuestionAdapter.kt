@@ -13,7 +13,8 @@ import java.util.ArrayList
 
 class CompensationQuestionAdapter(private var questions: ArrayList<Question>,
                                   private var mContext: Context,
-                                  private var mListener: OnAnswerChangedListener)
+                                  private var mListener: OnAnswerChangedListener,
+                                  private var canEdit: Boolean = true)
     : androidx.recyclerview.widget.RecyclerView.Adapter<CompensationQuestionAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -32,6 +33,11 @@ class CompensationQuestionAdapter(private var questions: ArrayList<Question>,
 
         if (position == questions.size - 1) {
             holder.view.visibility = View.GONE
+        }
+
+        if (!canEdit) {
+            holder.rbNo.isEnabled = false
+            holder.rbYes.isEnabled = false
         }
 
         holder.rbYes.setOnClickListener {
