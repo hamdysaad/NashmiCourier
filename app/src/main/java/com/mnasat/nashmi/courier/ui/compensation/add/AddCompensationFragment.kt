@@ -110,19 +110,19 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         removeOtherImage1.setOnClickListener {
             removeOtherImage1.visibility = View.GONE
             uploadOtherImage1.setImageResource(R.drawable.ic_insert_image)
-            removeImage(ImageType.OTHER)
+            compensation.images.removeAt(compensation.images.size - 1)
         }
 
         removeOtherImage2.setOnClickListener {
             removeOtherImage2.visibility = View.GONE
             uploadOtherImage2.setImageResource(R.drawable.ic_insert_image)
-            removeImage(ImageType.OTHER)
+            compensation.images.removeAt(compensation.images.size - 1)
         }
 
         removeOtherImage3.setOnClickListener {
             removeOtherImage3.visibility = View.GONE
             uploadOtherImage3.setImageResource(R.drawable.ic_insert_image)
-            removeImage(ImageType.OTHER)
+            compensation.images.removeAt(compensation.images.size - 1)
         }
     }
 
@@ -130,6 +130,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
         if (!checkGeneralValidation())
             return
+
+
 
         if (compensation.type == CompensationType.ORDER_AMOUNT && !checkAmountValidation()) {
             return
@@ -144,8 +146,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         }
 
 
+
         compensation.notes = etCompensationNote.text.toString().trim()
-        compensation.questions = questions
 
         model.createCompensation(compensation)
         model.createLiveData.observe(this, androidx.lifecycle.Observer {
@@ -213,6 +215,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         model.questionsLiveData.observe(this, androidx.lifecycle.Observer {
             questions.addAll(it)
             questionsAdapter!!.notifyDataSetChanged()
+            compensation.questions = questions
         })
     }
 
@@ -445,6 +448,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         tvCompensationTabOther.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
         tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
         tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
+
 
 
         tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.white))

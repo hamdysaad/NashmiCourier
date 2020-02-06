@@ -30,13 +30,13 @@
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardUploadOtherImage1"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
             android:layout_margin="20dp"
             android:layout_marginBottom="2dp"
             android:background="@color/transparent"
             android:visibility="visible"
-            app:cardCornerRadius="12dp">
+            app:cardCornerRadius="15dp">
 
             <ImageView
                 android:id="@+id/uploadOtherImage1"
@@ -50,20 +50,20 @@
                 android:id="@+id/removeOtherImage1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_remove_image"
                 android:visibility="gone"
+                android:src="@drawable/ic_remove_image"
                 tools:ignore="ContentDescription" />
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardUploadOtherImage2"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
             android:layout_margin="20dp"
             android:layout_marginBottom="2dp"
-            android:background="@color/transparent"
             android:visibility="visible"
-            app:cardCornerRadius="12dp">
+            android:background="@color/transparent"
+            app:cardCornerRadius="15dp">
 
             <ImageView
                 android:id="@+id/uploadOtherImage2"
@@ -77,20 +77,20 @@
                 android:id="@+id/removeOtherImage2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_remove_image"
                 android:visibility="gone"
+                android:src="@drawable/ic_remove_image"
                 tools:ignore="ContentDescription" />
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardUploadOtherImage3"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
             android:layout_margin="20dp"
             android:layout_marginBottom="2dp"
-            android:background="@color/transparent"
             android:visibility="visible"
-            app:cardCornerRadius="12dp">
+            android:background="@color/transparent"
+            app:cardCornerRadius="15dp">
 
             <ImageView
                 android:id="@+id/uploadOtherImage3"
@@ -104,8 +104,8 @@
                 android:id="@+id/removeOtherImage3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_remove_image"
                 android:visibility="gone"
+                android:src="@drawable/ic_remove_image"
                 tools:ignore="ContentDescription" />
         </androidx.cardview.widget.CardView>
 

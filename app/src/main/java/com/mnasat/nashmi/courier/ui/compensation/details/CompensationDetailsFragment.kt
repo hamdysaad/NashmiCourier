@@ -122,13 +122,11 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
 
         when (compensation.type) {
             CompensationType.ORDER_AMOUNT -> {
-                includeQuestionsDetails.visibility = View.VISIBLE
                 setDefinedImage()
                 initQuestionsAdapter()
             }
 
             CompensationType.DELIVERY_FEE -> {
-                includeQuestionsDetails.visibility = View.VISIBLE
                 setDefinedImage()
                 initQuestionsAdapter()
 
@@ -161,6 +159,10 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
     }
 
     private fun setDefinedImage() {
+        tvCompensationInvoiceImage.text = getString(R.string.invoice_image)
+        tvCompensationStoreImage.text = getString(R.string.store_image)
+        tvCompensationOrderImage.text = getString(R.string.order_image)
+
         includeSelectedImagesDetails.visibility = View.VISIBLE
         compensation.images.forEach { image ->
             Glide.with(this).load(complaintURL + image.imageUrl)
@@ -179,6 +181,7 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
 
 
     private fun initQuestionsAdapter() {
+        includeQuestionsDetails.visibility = View.VISIBLE
         val layoutManager = LinearLayoutManager(activity)
         val questionsAdapter = CompensationQuestionAdapter(compensation.questions, context!!, this, false)
         rvCompensationQuestionsList.layoutManager = layoutManager

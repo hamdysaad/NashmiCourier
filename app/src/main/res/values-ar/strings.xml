@@ -392,9 +392,12 @@
     <string name="with_delivery_fee">بقيمة التوصيل</string>
     <string name="with_order_amount">بقيمة الطلب</string>
     <string name="choose_the_order_number">أختر رقم الطلب الذى ترغب فى التعويض عنه</string>
-    <string name="invoice_image">قم برفع صورة الفاتورة</string>
-    <string name="store_image">قم برفع صورة المتجر</string>
-    <string name="order_image">قم برفع صورة الطلب</string>
+    <string name="upload_invoice_image">قم برفع صورة الفاتورة</string>
+    <string name="upload_store_image">قم برفع صورة المتجر</string>
+    <string name="upload_order_image">قم برفع صورة الطلب</string>
+    <string name="invoice_image">صورة الفاتورة</string>
+    <string name="store_image">صورة المتجر</string>
+    <string name="order_image">صورة الطلب</string>
     <string name="the_amount_of_request_compensation">طلب تعويض بقيمة الطلب</string>
     <string name="request_of_compensation_no">طلب تعويض رقم</string>
     <string name="attached_images">الصور المرفقة</string>

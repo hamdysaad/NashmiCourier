@@ -21,10 +21,11 @@
         android:weightSum="10">
 
         <TextView
+            android:id="@+id/tvCompensationInvoiceImage"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="8"
-            android:text="@string/invoice_image"
+            android:text="@string/upload_invoice_image"
             android:textSize="15sp" />
 
         <androidx.cardview.widget.CardView
@@ -79,10 +80,11 @@
         android:weightSum="10">
 
         <TextView
+            android:id="@+id/tvCompensationStoreImage"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="8"
-            android:text="@string/store_image"
+            android:text="@string/upload_store_image"
             android:textSize="15sp" />
 
         <androidx.cardview.widget.CardView
@@ -135,10 +137,11 @@
         android:weightSum="10">
 
         <TextView
+            android:id="@+id/tvCompensationOrderImage"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="8"
-            android:text="@string/order_image"
+            android:text="@string/upload_order_image"
             android:textSize="15sp" />
 
         <androidx.cardview.widget.CardView

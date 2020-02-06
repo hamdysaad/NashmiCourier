@@ -30,7 +30,6 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.5"
-            android:checked="true"
             android:text="@string/yes"
             android:textColor="@color/battleship_grey" />
 
@@ -40,6 +39,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="0.5"
             android:text="@string/no"
+            android:checked="true"
             android:textColor="@color/battleship_grey" />
 
     </RadioGroup>

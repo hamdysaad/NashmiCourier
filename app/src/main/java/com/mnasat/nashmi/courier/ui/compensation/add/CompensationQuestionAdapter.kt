@@ -27,8 +27,9 @@ class CompensationQuestionAdapter(private var questions: ArrayList<Question>,
 
         val question = questions[position]
         holder.tvQuestion.text = question.text
+
         holder.rbYes.isChecked = question.answer
-        holder.rbNo.isChecked = question.answer
+        holder.rbNo.isChecked = !question.answer
 
 
         if (position == questions.size - 1) {
