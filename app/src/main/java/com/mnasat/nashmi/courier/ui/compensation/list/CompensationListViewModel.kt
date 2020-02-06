@@ -34,6 +34,7 @@ class CompensationListViewModel : ViewModel() {
                 is APICallResult.Success<*> -> {
                     val res = response.data as CompensationListResponse?
                     val compensations = Parser.getCompensationsList(res)
+                    compensations.reverse()
                     listLiveData.postValue(compensations)
                     hasNextPageLiveData.postValue(res!!.response.hasNextPage)
                 }

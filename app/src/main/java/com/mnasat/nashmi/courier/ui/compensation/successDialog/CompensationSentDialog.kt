@@ -8,6 +8,8 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
+import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
 import kotlinx.android.synthetic.main.dialog_compensation_policy.*
 import kotlinx.android.synthetic.main.dialog_compensation_success.*
 
@@ -16,14 +18,20 @@ class CompensationSentDialog {
 
     var mContext: Activity? = null
     var dialog: Dialog? = null
+    var mListener: ClickOkListener? = null
 
 
-    fun showDialog(activity: Activity, compensationNumber: String) {
+    interface ClickOkListener {
+        fun onClickOkNumber()
+    }
+
+    fun showDialog(activity: Activity, compensationNumber: String, listener:ClickOkListener) {
         dialog = Dialog(activity)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(true)
         dialog?.setContentView(R.layout.dialog_compensation_success)
         mContext = activity
+        mListener = listener
 
 
         val window = dialog?.window
@@ -41,6 +49,7 @@ class CompensationSentDialog {
 
         dialog!!.btnOkCompensationSuccess.setOnClickListener {
             dialog!!.dismiss()
+            listener.onClickOkNumber()
         }
     }
 

@@ -415,6 +415,8 @@
     <string name="unselected">غير محدد</string>
     <string name="the_compensation_amount_is">قيمة التعويض</string>
     <string name="upload_images">قم برفع الصور</string>
+    <string name="upload_at_least_one_image">قم برفع صور واحدة علي الاقل</string>
+    <string name="invoice_image_and_store_image_is_mandatory">يجب رفع صورة الفاتورة وصورة الطلب</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>

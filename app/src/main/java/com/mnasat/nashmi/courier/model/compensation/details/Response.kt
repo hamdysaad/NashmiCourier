@@ -13,5 +13,5 @@ data class Response(
     val id: String,
     val orderId: String,
     val orderNumber: String,
-    val rejectedNotes: Any
+    val rejectedNotes: String
 )

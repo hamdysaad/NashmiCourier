@@ -388,6 +388,7 @@ object Parser {
             item.notes = response.response.compensationNotes
             item.date = response.response.createdAt
             item.amount = response.response.amount
+            item.rejectedNotes = response.response.rejectedNotes
 
             response.response.compensationItems.forEach {
                 val question = Question()

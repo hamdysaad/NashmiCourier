@@ -10,6 +10,7 @@
 
     <!-- Invoice image-->
     <LinearLayout
+        android:id="@+id/linearCompensationInvoiceImage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
@@ -67,6 +68,7 @@
 
     <!-- Store image-->
     <LinearLayout
+        android:id="@+id/linearCompensationStoreImage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
@@ -122,6 +124,7 @@
 
     <!-- order image-->
     <LinearLayout
+        android:id="@+id/linearCompensationOrderImage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"

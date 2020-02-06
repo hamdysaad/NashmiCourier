@@ -37,7 +37,7 @@ import java.io.File
 import java.util.*
 
 
-class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAnswerChangedListener {
+class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAnswerChangedListener, CompensationSentDialog.ClickOkListener {
 
     private var layoutManager: LinearLayoutManager? = null
     private var questionsAdapter: CompensationQuestionAdapter? = null
@@ -68,6 +68,11 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
         getQuestions()
 
+        initOrderNumberDialog()
+
+    }
+
+    private fun initOrderNumberDialog() {
         LinearSelectCompensationOrderNumber.setOnClickListener {
             if (!checkInternet(context!!))
                 return@setOnClickListener
@@ -123,27 +128,84 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
     private fun submitCompensation() {
 
-        if (!checkInternet(context!!))
+        if (!checkGeneralValidation())
             return
 
-        if (compensation.orderId.isEmpty()) {
-            doToast(context!!, getString(R.string.please_select_order_id))
+        if (compensation.type == CompensationType.ORDER_AMOUNT && !checkAmountValidation()) {
             return
         }
 
-        if (etCompensationNote.text.toString().trim().length < 2) {
-            YoYo.with(Techniques.Shake).duration(500).playOn(etCompensationNote)
+        if (compensation.type == CompensationType.DELIVERY_FEE && !checkDeliveryFeeValidation()) {
             return
         }
+
+        if (compensation.type == CompensationType.OTHER && !checkOtherValidation()) {
+            return
+        }
+
 
         compensation.notes = etCompensationNote.text.toString().trim()
         compensation.questions = questions
 
         model.createCompensation(compensation)
         model.createLiveData.observe(this, androidx.lifecycle.Observer {
-            activity!!.onBackPressed()
-            CompensationSentDialog().showDialog(activity!!, it.response.compensationNumber)
+
+            CompensationSentDialog().showDialog(activity!!, it.response.compensationNumber, this)
         })
+    }
+
+    private fun checkOtherValidation(): Boolean {
+        if (compensation.images.isEmpty()) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(cardUploadOtherImage1)
+            doToast(context!!, getString(R.string.upload_at_least_one_image))
+            return false
+        }
+        return true
+    }
+
+    private fun checkDeliveryFeeValidation(): Boolean {
+        return true
+    }
+
+    private fun checkAmountValidation(): Boolean {
+        if (compensation.images.isEmpty()) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(linearCompensationInvoiceImage)
+            YoYo.with(Techniques.Shake).duration(500).playOn(linearCompensationOrderImage)
+            doToast(context!!, getString(R.string.invoice_image_and_store_image_is_mandatory))
+            return false
+        }
+
+
+        if (removeCompensationInvoiceImage.visibility == View.GONE) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(linearCompensationInvoiceImage)
+            return false
+        }
+
+        if (removeCompensationOrderImage.visibility == View.GONE) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(linearCompensationOrderImage)
+            return false
+        }
+
+        return true
+    }
+
+    private fun checkGeneralValidation(): Boolean {
+        if (!checkInternet(context!!))
+            return false
+
+        if (compensation.orderId.isEmpty()) {
+            scrollViewAddCompensation.scrollTo(0, tvSelectCompensationOrderNumber.top)
+            YoYo.with(Techniques.Shake).duration(500).playOn(LinearSelectCompensationOrderNumber)
+            doToast(context!!, getString(R.string.please_select_order_id))
+            return false
+        }
+
+        if (etCompensationNote.text.toString().trim().length < 2) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(etCompensationNote)
+            return false
+        }
+
+        return true
     }
 
     private fun getQuestions() {
@@ -401,6 +463,11 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             if (questionId == question.id)
                 compensation.questions[index].answer = answer
         }
+    }
+
+    override fun onClickOkNumber() {
+        (activity as CompensationActivity).navController!!.popBackStack()
+        (activity as CompensationActivity).navController!!.navigate(R.id.compensationListFragment)
     }
 
 

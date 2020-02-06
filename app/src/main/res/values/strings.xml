@@ -373,7 +373,7 @@
     <string name="request_compensation">Request Compensation</string>
     <string name="compensation">Compensation</string>
     <string name="add_request">Add Request</string>
-    <string name="no_compensation_requests">No compensation requests</string>
+    <string name="no_compensation_requests">your orders numbers does not match with application policy</string>
     <string name="accepted">Accepted</string>
     <string name="pending">Pending</string>
     <string name="rejected">Rejected</string>
@@ -405,6 +405,8 @@
     <string name="unselected">UnSelected</string>
     <string name="the_compensation_amount_is">The compensation amount is</string>
     <string name="upload_images">Upload Images</string>
+    <string name="upload_at_least_one_image">Upload at least one image</string>
+    <string name="invoice_image_and_store_image_is_mandatory">Invoice Image and Order Image is Mandatory</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

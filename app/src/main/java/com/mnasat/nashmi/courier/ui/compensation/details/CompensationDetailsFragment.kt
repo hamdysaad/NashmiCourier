@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.activity.addCallback
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -17,11 +18,14 @@ import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.utilis.complaintURL
+import com.mnasat.nashmi.courier.utilis.toTimeDate
 import kotlinx.android.synthetic.main.fragment_compensation_details.*
+import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_notes.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
 import kotlinx.android.synthetic.main.layout_compensation_select_image.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
+import kotlinx.android.synthetic.main.push_notification_custom_view.*
 import java.util.*
 
 
@@ -89,20 +93,23 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
             etNoteCompensationDetails.text = compensation.notes
         }
 
+        tvDateCompensationDetails.text = compensation.date.toTimeDate()
 
         when (compensation.status) {
             CompensationStatus.ACCEPTED -> {
                 tvStatusCompensationDetails.text = getString(R.string.accepted)
                 tvStatusCompensationDetails.setBackgroundResource(R.drawable.curved_green_bg)
                 tvCompensationStatusNoteDetails.visibility = View.VISIBLE
-                tvCompensationStatusNoteDetails.text = getString(R.string.the_compensation_amount_is)
-                        .plus(" ").plus(compensation.amount).plus(getString(R.string.sar))
+                tvCompensationStatusNoteDetails.setTextColor(ContextCompat.getColor(activity!!, R.color.kelly_green))
+                tvCompensationStatusNoteDetails.text = getString(R.string.the_compensation_amount_is).plus(" ")
+                        .plus(compensation.amount).plus(" ").plus(getString(R.string.sar))
             }
 
             CompensationStatus.REJECTED -> {
                 tvStatusCompensationDetails.text = getString(R.string.rejected)
                 tvStatusCompensationDetails.setBackgroundResource(R.drawable.curved_gray_bg)
                 tvCompensationStatusNoteDetails.visibility = View.VISIBLE
+                tvCompensationStatusNoteDetails.setTextColor(ContextCompat.getColor(activity!!, R.color.battleship_grey))
                 tvCompensationStatusNoteDetails.text = compensation.rejectedNotes
             }
 
@@ -128,9 +135,28 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
             }
 
             CompensationType.OTHER -> {
-                include_compensation_attached_image.visibility = View.VISIBLE
+                setOtherImages()
             }
 
+        }
+    }
+
+    private fun setOtherImages() {
+        include_compensation_attached_image.visibility = View.VISIBLE
+
+        if (compensation.images.isEmpty())
+            return
+
+        compensation.images.forEachIndexed { index, compensationImage ->
+            if (index == 0) {
+                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage1)
+            }
+            if (index == 1) {
+                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage2)
+            }
+            if (index == 2) {
+                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage3)
+            }
         }
     }
 
