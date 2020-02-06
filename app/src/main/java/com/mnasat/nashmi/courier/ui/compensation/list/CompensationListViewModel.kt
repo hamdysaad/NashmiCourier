@@ -23,6 +23,7 @@ class CompensationListViewModel : ViewModel() {
     private var repo = CompensationRepo()
 
     internal val listLiveData = MutableLiveData<ArrayList<CompensationItem>>()
+    internal val hasNextPageLiveData = MutableLiveData<Boolean>()
     internal val errorSingleLiveEvent = MutableLiveData<Int>()
 
 
@@ -31,8 +32,10 @@ class CompensationListViewModel : ViewModel() {
 
             when (val response = repo.getCompensationList(PageIndex, PageSize)) {
                 is APICallResult.Success<*> -> {
-                    val compensations = Parser.getCompensationsList(response.data as CompensationListResponse?)
+                    val res = response.data as CompensationListResponse?
+                    val compensations = Parser.getCompensationsList(res)
                     listLiveData.postValue(compensations)
+                    hasNextPageLiveData.postValue(res!!.response.hasNextPage)
                 }
 
                 is APICallResult.Error<*> -> {
@@ -41,7 +44,6 @@ class CompensationListViewModel : ViewModel() {
             }
         }
     }
-
 
 
 }

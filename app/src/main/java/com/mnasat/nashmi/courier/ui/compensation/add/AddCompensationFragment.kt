@@ -14,6 +14,7 @@ import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
@@ -68,6 +69,9 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         getQuestions()
 
         LinearSelectCompensationOrderNumber.setOnClickListener {
+            if (!checkInternet(context!!))
+                return@setOnClickListener
+
             SelectOrderDialog().showDialog(this, activity!!, object : SelectOrderDialog.SelectOrderNumberListener {
                 override fun onSelectOrderNumber(orderItem: OrderItem) {
                     tvSelectedOrderNumber.text = orderItem.orderNumber
@@ -119,6 +123,9 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
     private fun submitCompensation() {
 
+        if (!checkInternet(context!!))
+            return
+
         if (compensation.orderId.isEmpty()) {
             doToast(context!!, getString(R.string.please_select_order_id))
             return
@@ -150,6 +157,9 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
     private fun initHeader() {
         ivNewCompensation.setImageResource(R.drawable.icon_feather_info)
         ivNewCompensation.setOnClickListener {
+            if (!checkInternet(context!!))
+                return@setOnClickListener
+
             CompensationPolicyDialog().showDialog(this, activity!!)
         }
 
