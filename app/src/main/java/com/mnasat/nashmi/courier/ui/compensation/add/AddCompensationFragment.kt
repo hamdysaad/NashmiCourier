@@ -162,6 +162,12 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             doToast(context!!, getString(R.string.upload_at_least_one_image))
             return false
         }
+
+        if (etCompensationNote.text.toString().trim().length < 2) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(etCompensationNote)
+            return false
+        }
+
         return true
     }
 
@@ -199,11 +205,6 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             scrollViewAddCompensation.scrollTo(0, tvSelectCompensationOrderNumber.top)
             YoYo.with(Techniques.Shake).duration(500).playOn(LinearSelectCompensationOrderNumber)
             doToast(context!!, getString(R.string.please_select_order_id))
-            return false
-        }
-
-        if (etCompensationNote.text.toString().trim().length < 2) {
-            YoYo.with(Techniques.Shake).duration(500).playOn(etCompensationNote)
             return false
         }
 
@@ -406,6 +407,13 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             } else {
                 tvCompensationTabOther.setBackgroundResource(R.drawable.curved_yellow_bg_left)
             }
+
+            removeOtherImage1.visibility = View.GONE
+            uploadOtherImage1.setImageResource(R.drawable.ic_insert_image)
+            removeOtherImage2.visibility = View.GONE
+            uploadOtherImage2.setImageResource(R.drawable.ic_insert_image)
+            removeOtherImage3.visibility = View.GONE
+            uploadOtherImage3.setImageResource(R.drawable.ic_insert_image)
         }
 
         tvCompensationTabDeliveryFee.setOnClickListener {
@@ -416,6 +424,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             include_select_image_compensation_add.visibility = View.VISIBLE
             tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
             tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
+            resetAttachedImage()
+            resetQuestions()
 
         }
 
@@ -432,7 +442,27 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             } else {
                 tvCompensationTabOrderAmount.setBackgroundResource(R.drawable.curved_yellow_bg_right)
             }
+            resetAttachedImage()
+            resetQuestions()
         }
+    }
+
+    private fun resetQuestions() {
+        questions.forEach {
+            it.answer = false
+        }
+
+        questionsAdapter!!.notifyDataSetChanged()
+        compensation.questions = questions
+    }
+
+    private fun resetAttachedImage() {
+        removeCompensationOrderImage.visibility = View.GONE
+        uploadCompensationOrderImage.setImageResource(R.drawable.ic_insert_image)
+        removeCompensationInvoiceImage.visibility = View.GONE
+        uploadCompensationInvoiceImage.setImageResource(R.drawable.ic_insert_image)
+        removeCompensationStoreImage.visibility = View.GONE
+        uploadCompensationStoreImage.setImageResource(R.drawable.ic_insert_image)
     }
 
     private fun initQuestionsAdapter() {
@@ -449,6 +479,10 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
         tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
 
+
+        compensation.images.clear()
+        compensation.notes = ""
+        etCompensationNote.text.clear()
 
 
         tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.white))

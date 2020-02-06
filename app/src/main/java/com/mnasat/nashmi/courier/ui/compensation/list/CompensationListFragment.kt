@@ -111,7 +111,7 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
         model.getMyOrdersToday()
         model.ordersLiveData.observe(this, androidx.lifecycle.Observer {
             if (it.isEmpty()) {
-                doToast(context!!, getString(R.string.no_orders_to_request_compensations))
+                Toast.makeText(context, getString(R.string.no_orders_to_request_compensations), Toast.LENGTH_LONG).show()
                 return@Observer
             }
 
@@ -126,6 +126,12 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
         model.getCompensationList(PageIndex = pageIndex)
         isLoading = true
         model.listLiveData.observe(this, androidx.lifecycle.Observer {
+            if (it.isEmpty()) {
+                rvCompensationList.visibility = View.GONE
+                include_no_compensation.visibility = View.VISIBLE
+                return@Observer
+            }
+
             isLoading = false
             compensationList.addAll(it)
             compensationAdapter!!.notifyDataSetChanged()
