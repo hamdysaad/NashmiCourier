@@ -100,7 +100,7 @@ const val MENU_BANK_ACCOUNT = 6
 const val MENU_LIVE_SUPPORT = 7
 const val MENU_CALL_US = 8
 const val COMPENSATION = 9
-const val TUTORIALS = 10
+const val SHGRADI_SERVICE = 10
 const val MENU_SETTINGS = 11
 const val MENU_VIDEO_TUTORIAL = 22
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
@@ -817,7 +817,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.request_compensation), R.drawable.ic_compensation_menu, ""))
-        menuList.add(MenuModel(getString(R.string.tutorial), R.drawable.ic_tutotail_vector, ""))
+        menuList.add(MenuModel(getString(R.string.shgardi_service), R.drawable.ic_shgardi_service_vector, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
         menuList.add(MenuModel(getString(R.string.video_tutorial), R.drawable.ic_video, ""))
 
@@ -909,9 +909,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             }
 
-            TUTORIALS -> {
-                startActivity(Intent(this, TutorialActivity::class.java)
-                        .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL))
+            SHGRADI_SERVICE -> {
+                askForSystemOverlayPermission(this)
             }
 
             MENU_CALL_US -> {
@@ -1107,6 +1106,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
+            restartApplication(this)
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {

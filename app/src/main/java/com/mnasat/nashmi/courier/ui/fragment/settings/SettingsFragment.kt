@@ -33,7 +33,6 @@ import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersArrow
 import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersContainer
 import org.json.JSONObject
 
-private val DRAW_OVER_OTHER_APP_PERMISSION = 123
 
 class SettingsFragment : androidx.fragment.app.Fragment() {
 
@@ -132,7 +131,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
         }
 
         RxView.clicks(shqardyServiceContainer).subscribe {
-            askForSystemOverlayPermission()
+            askForSystemOverlayPermission(activity!!)
         }
 
         RxView.clicks(logoutContainer).subscribe {
@@ -234,36 +233,20 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
     }
 
 
-     private fun askForSystemOverlayPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M /*&& !Settings.canDrawOverlays(activity!!.applicationContext)*/) {
-            //If the draw over permission is not available to open the settings screen
-            //to grant the permission.
-            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.parse("package:"+activity!!.packageName))
-            startActivityForResult(intent, DRAW_OVER_OTHER_APP_PERMISSION)
-        }
-    }
+
 
 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
         super.onActivityResult(requestCode, resultCode, intent)
         if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
-            restartApplication()
+            restartApplication(activity!!)
         }
         if (resultCode == Activity.RESULT_OK) {
 
         }
     }
 
-    private fun restartApplication(){
-        val restartApp = Intent(activity, MainActivity::class.java)
-        restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-        restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-        activity?.finish()
-        activity?.startActivity(restartApp)
-    }
 
 
 }
