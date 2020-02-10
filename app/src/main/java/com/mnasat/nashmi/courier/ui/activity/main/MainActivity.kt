@@ -52,6 +52,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.is
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
+import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
@@ -99,8 +100,9 @@ const val MENU_BANK_ACCOUNT = 6
 const val MENU_LIVE_SUPPORT = 7
 const val MENU_CALL_US = 8
 const val COMPENSATION = 9
-const val MENU_SETTINGS = 10
-const val MENU_VIDEO_TUTORIAL = 11
+const val TUTORIALS = 10
+const val MENU_SETTINGS = 11
+const val MENU_VIDEO_TUTORIAL = 22
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 
 
@@ -815,6 +817,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.request_compensation), R.drawable.ic_compensation_menu, ""))
+        menuList.add(MenuModel(getString(R.string.tutorial), R.drawable.ic_tutotail_vector, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
         menuList.add(MenuModel(getString(R.string.video_tutorial), R.drawable.ic_video, ""))
 
@@ -896,14 +899,21 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
+
             COMPENSATION -> {
-                if (!NetworkingUtils.isNetworkConnected){
+                if (!NetworkingUtils.isNetworkConnected) {
                     return
                 }
 
                 startActivity(Intent(this, CompensationActivity::class.java))
 
             }
+
+            TUTORIALS -> {
+                startActivity(Intent(this, TutorialActivity::class.java)
+                        .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL))
+            }
+
             MENU_CALL_US -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     makeCall(this, callUs!!)
@@ -1199,11 +1209,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
 interface ResponseListener {
-     fun onSuccess(response: retrofit2.Response<*>)
-     fun onFailure(response: retrofit2.Response<*>)
-     fun onFailure()
+    fun onSuccess(response: retrofit2.Response<*>)
+    fun onFailure(response: retrofit2.Response<*>)
+    fun onFailure()
 }
 
 interface MainActivityListener {
-    fun onMainActivityInteract(orderDetails : String)
+    fun onMainActivityInteract(orderDetails: String)
 }
