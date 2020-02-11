@@ -157,6 +157,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             return
         }
 
+        if (NotificationPrefs.getNotificationType() == NotificationType.COMPENSATION_REQUEST) {
+            startActivity(Intent(this, CompensationActivity::class.java))
+            NotificationPrefs.clear()
+            return
+        }
+
         try {
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 

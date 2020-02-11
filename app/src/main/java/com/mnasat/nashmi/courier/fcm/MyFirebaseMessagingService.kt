@@ -23,6 +23,7 @@ import android.os.Looper
 import android.view.View
 import android.view.WindowManager
 import androidx.navigation.NavDeepLinkBuilder
+import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
@@ -55,6 +56,12 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
               showIntercomNotification(remoteMessage)
               return
           }*/
+
+
+        if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
+            sendNotification(remoteMessage)
+            return
+        }
 
 
         if (remoteMessage!!.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
