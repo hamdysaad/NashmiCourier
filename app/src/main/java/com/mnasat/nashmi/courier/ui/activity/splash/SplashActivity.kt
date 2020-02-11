@@ -9,23 +9,19 @@ import android.os.Handler
 import android.view.View
 import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
-import com.crashlytics.android.Crashlytics
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
-import io.fabric.sdk.android.Fabric
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.utilis.IS_MOBILE_VERIFIED
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.logEvent
 import com.mnasat.nashmi.courier.utilis.logView
@@ -96,9 +92,6 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
 
-
-
-
     private suspend fun isSessionValidate(): Boolean {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
             return true
@@ -117,13 +110,13 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             }
         } catch (e: Exception) {
             checkValidation()
-        } catch (e: SSLHandshakeException){
+        } catch (e: SSLHandshakeException) {
             e.printStackTrace()
-        } catch(e : UnknownHostException){
+        } catch (e: UnknownHostException) {
             e.printStackTrace()
-        } catch(e : SSLException){
+        } catch (e: SSLException) {
             e.printStackTrace()
-        } catch(e : ConnectException){
+        } catch (e: ConnectException) {
             e.printStackTrace()
         }
 
@@ -166,17 +159,22 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             FastSave.getInstance().saveString(NOTIFICATION_TYPE, notificationType)
             NotificationPrefs.setNotificationType(notificationType!!)
 
+
             when (notificationType) {
                 NotificationType.CHAT_SUPPORT_MESSAGE -> {
                     SupportChatPrefs.setSessionId(bundle.getString("chatSessionId")!!)
                     SupportChatPrefs.setLaunchFromNotification(true)
+                }
+
+                NotificationType.COMPENSATION_REQUEST -> {
+                    val compensationId = bundle.getString(NOTIFICATION_COMPENSATION_ID_KEY)
+                    NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, compensationId)
                 }
             }
         } catch (e: Exception) {
         }
 
     }
-
 
 
     override fun onDestroy() {
@@ -205,22 +203,22 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                         } else {*/
 //                            isCompleted = FastSave.getInstance().getBoolean(IS_PROFILE_COMPLETED, false)
 
-                            when {
-                                !isCompleted -> Handler().postDelayed({
-                                    startActivity(Intent(this@SplashActivity, CompleteProfileActivity::class.java))
-                                    finish()
-                                }, 3000)
-                                isActivated && !isSuspended -> launchActivity()
-                                !isActivated -> {
-                                    startActivity(Intent(this@SplashActivity, PendingActivity::class.java))
-                                    finish()
-                                }
-                                isSuspended -> Handler().postDelayed({
-                                    startActivity(Intent(this@SplashActivity, PendingActivity::class.java)
-                                            .putExtra(IS_SUSPENDED, "1"))
-                                    finish()
-                                }, 3000)
+                        when {
+                            !isCompleted -> Handler().postDelayed({
+                                startActivity(Intent(this@SplashActivity, CompleteProfileActivity::class.java))
+                                finish()
+                            }, 3000)
+                            isActivated && !isSuspended -> launchActivity()
+                            !isActivated -> {
+                                startActivity(Intent(this@SplashActivity, PendingActivity::class.java))
+                                finish()
                             }
+                            isSuspended -> Handler().postDelayed({
+                                startActivity(Intent(this@SplashActivity, PendingActivity::class.java)
+                                        .putExtra(IS_SUSPENDED, "1"))
+                                finish()
+                            }, 3000)
+                        }
 //                        }
                     } else {
                         Handler().postDelayed({
@@ -285,13 +283,13 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             lastAppVersionLiveData.postValue(true)
         } catch (e: KotlinNullPointerException) {
             e.printStackTrace()
-        } catch (e: SSLHandshakeException){
+        } catch (e: SSLHandshakeException) {
             e.printStackTrace()
-        } catch(e : UnknownHostException){
+        } catch (e: UnknownHostException) {
             e.printStackTrace()
-        } catch(e : SSLException){
+        } catch (e: SSLException) {
             e.printStackTrace()
-        } catch(e : ConnectException){
+        } catch (e: ConnectException) {
             e.printStackTrace()
         }
 

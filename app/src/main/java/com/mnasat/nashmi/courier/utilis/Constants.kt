@@ -125,6 +125,8 @@ const val TRUE: Int = 10289
 const val FALSE: String = "false"
 var ARG_TRANASCTION_DETAILS: String = "arg_tranasction_details"
 var ARG_WALLET_VALUE: String = "arg_wallet_value"
+var NOTIFICATION_COMPENSATION_ID: String = "NotificationCompensationId"
+var NOTIFICATION_COMPENSATION_ID_KEY: String = "compensationId"
 
 
 var ARG_LAUNCH_SUPPORT: String = "SupportLauncherType"

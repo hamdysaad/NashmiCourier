@@ -31,4 +31,13 @@ object NotificationPrefs {
     fun clear() {
         sharedPreference.edit().clear().apply()
     }
+
+    fun setParameter(parameter: String, compensationId: String?) {
+        sharedPreference.edit { putString(parameter, compensationId) }
+    }
+
+    fun getParameter(notificationCompensationId: String): String {
+        return sharedPreference.getString(notificationCompensationId, "")!!
+
+    }
 }

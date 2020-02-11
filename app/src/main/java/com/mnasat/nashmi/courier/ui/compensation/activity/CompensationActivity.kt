@@ -1,11 +1,13 @@
 package com.mnasat.nashmi.courier.ui.compensation.activity
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
+import com.mnasat.nashmi.courier.utilis.NOTIFICATION_COMPENSATION_ID
 
 class CompensationActivity : BaseActivity() {
 
@@ -18,6 +20,18 @@ class CompensationActivity : BaseActivity() {
 
         setupNavigation()
 
+        checkNotification()
+    }
+
+    private fun checkNotification() {
+        val compensationId = NotificationPrefs.getParameter(NOTIFICATION_COMPENSATION_ID)
+        if (compensationId.isNotEmpty()) {
+            val bundle = Bundle()
+            bundle.putString(ARG_COMPENSATION_ID, compensationId)
+            navController!!.navigate(R.id.compensationDetailsFragment, bundle)
+            NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, "")
+            return
+        }
     }
 
     private fun setupNavigation() {

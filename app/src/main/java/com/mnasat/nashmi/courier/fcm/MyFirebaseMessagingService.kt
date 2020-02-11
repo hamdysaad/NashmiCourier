@@ -19,9 +19,6 @@ import com.google.firebase.messaging.RemoteMessage
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import android.net.Uri
-import android.os.Looper
-import android.view.View
-import android.view.WindowManager
 import androidx.navigation.NavDeepLinkBuilder
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
@@ -59,6 +56,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
+            val compensationId=remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
+            NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
+            NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID,compensationId)
             sendNotification(remoteMessage)
             return
         }

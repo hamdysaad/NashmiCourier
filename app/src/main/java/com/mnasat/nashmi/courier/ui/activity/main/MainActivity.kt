@@ -159,7 +159,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         if (NotificationPrefs.getNotificationType() == NotificationType.COMPENSATION_REQUEST) {
             startActivity(Intent(this, CompensationActivity::class.java))
-            NotificationPrefs.clear()
+            NotificationPrefs.setNotificationType("")
             return
         }
 
