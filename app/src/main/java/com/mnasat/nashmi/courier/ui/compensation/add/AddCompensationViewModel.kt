@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.ui.compensation.add
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.model.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
@@ -32,10 +31,10 @@ class AddCompensationViewModel : ViewModel() {
     internal val errorSingleLiveEvent = MutableLiveData<Int>()
 
 
-    fun getQuestions() {
+    fun getQuestions(type: Int) {
         viewModelScope.launch {
 
-            when (val response = repo.getQuestions()) {
+            when (val response = repo.getQuestions(type)) {
                 is APICallResult.Success<*> -> {
                     val questions = Parser.getCompensationQuestions(response.data as GetCompensationQuestionsResponse?)
                     questionsLiveData.postValue(questions)

@@ -6,9 +6,9 @@ import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 
 class CompensationRepo : BaseRepository() {
 
-    suspend fun getQuestions(): Any {
+    suspend fun getQuestions(type: Int): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getCompensationQuestionsAsync().await()
+            ApiManager().networkInterface.getCompensationQuestionsAsync(type).await()
         })
     }
 

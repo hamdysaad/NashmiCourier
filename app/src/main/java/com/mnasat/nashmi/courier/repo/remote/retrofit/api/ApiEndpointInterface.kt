@@ -262,7 +262,7 @@ interface ApiEndpointInterface {
     fun getOrdersHitMapAsync(): Deferred<Response<OrdersHitMapResponse>>
 
     @GET(ApiUrls.GET_COMPENSATION_QUESTIONS)
-    fun getCompensationQuestionsAsync(): Deferred<Response<GetCompensationQuestionsResponse>>
+    fun getCompensationQuestionsAsync( @Query("compensationType") type: Int = 1): Deferred<Response<GetCompensationQuestionsResponse>>
 
     @GET(ApiUrls.GET_MY_ORDERS_TODAY)
     fun getMyOrdersTodayAsync(): Deferred<Response<MyOrdersTodayResponse>>

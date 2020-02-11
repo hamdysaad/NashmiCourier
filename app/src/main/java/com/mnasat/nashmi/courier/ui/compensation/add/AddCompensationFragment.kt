@@ -14,7 +14,6 @@ import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
@@ -25,7 +24,6 @@ import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicy
 import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.activity_create_password.*
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
@@ -212,8 +210,9 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
     }
 
     private fun getQuestions() {
-        model.getQuestions()
+        model.getQuestions(compensation.type)
         model.questionsLiveData.observe(this, androidx.lifecycle.Observer {
+            questions.clear()
             questions.addAll(it)
             questionsAdapter!!.notifyDataSetChanged()
             compensation.questions = questions
@@ -419,6 +418,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         tvCompensationTabDeliveryFee.setOnClickListener {
             invalidateTabs()
             compensation.type = CompensationType.DELIVERY_FEE
+            model.getQuestions(compensation.type)
             include_questions_compensation_add.visibility = View.VISIBLE
             includeUploadOtherImage.visibility = View.GONE
             include_select_image_compensation_add.visibility = View.VISIBLE
@@ -432,6 +432,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         tvCompensationTabOrderAmount.setOnClickListener {
             invalidateTabs()
             compensation.type = CompensationType.ORDER_AMOUNT
+            model.getQuestions(compensation.type)
             include_questions_compensation_add.visibility = View.VISIBLE
             includeUploadOtherImage.visibility = View.GONE
             include_select_image_compensation_add.visibility = View.VISIBLE
@@ -483,7 +484,6 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         compensation.images.clear()
         compensation.notes = ""
         etCompensationNote.text.clear()
-
 
         tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.white))
 
