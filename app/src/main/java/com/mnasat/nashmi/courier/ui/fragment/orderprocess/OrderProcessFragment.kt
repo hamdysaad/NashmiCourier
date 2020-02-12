@@ -321,9 +321,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
-
-
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -355,6 +352,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         tvLocationName.setOnClickListener(this)
         ivFloatingButton.setOnClickListener(this)
         btn_cancel_order_order_process.setOnClickListener(this)
+        linearStoreGoogleMap.setOnClickListener(this)
+        linearClientGoogleMap.setOnClickListener(this)
         tvCancelOrder.setOnClickListener(this)
         ivIssueInvoice.setOnClickListener(this)
         tvComplain.setOnClickListener(this)
@@ -456,6 +455,35 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     cancelOrder()
                 }
             }
+
+            linearClientGoogleMap -> {
+                if (!NetworkingUtils.isNetworkConnected) {
+                    Toast.makeText(activity, activity!!.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    return
+                }
+
+                loadNavigationView("" + response.order.pickupLocation.latitude,
+                        "" + response.order.pickupLocation.longitude,
+                        "" + response.order.dropOffLocation.latitude,
+                        "" + response.order.dropOffLocation.longitude
+                        , activity!!)
+
+            }
+
+            linearStoreGoogleMap -> {
+                if (!NetworkingUtils.isNetworkConnected) {
+                    Toast.makeText(activity, activity!!.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    return
+                }
+
+                loadNavigationView("" + oldLocationLat,
+                        "" + oldLocationLong,
+                        "" + response.order.pickupLocation.latitude,
+                        "" + response.order.pickupLocation.longitude
+                        , activity!!)
+
+            }
+
 
             tvGoogleMap -> {
                 if (NetworkingUtils.isNetworkConnected) {

@@ -423,6 +423,8 @@
     <string name="you_can_t_make_any_compensation_requests_now_because_your_orders_number_does_not_match_with_application_policy">لا يمكنك تقديم أي طلبات تعويض الآن لأن رقم طلباتك لا يتطابق مع سياسة التطبيق</string>
     <string name="this_order_has_compensation_already">هذا الطلب له تعويض من قبل</string>
     <string name="cant_upload_this_image">لا يمكن رفع هذه الصورة</string>
+    <string name="client">العميل</string>
+    <string name="store">المتجر</string>
 
     <string-array name="arr_order_steps">
         <item>تم قبول الطلب</item>
