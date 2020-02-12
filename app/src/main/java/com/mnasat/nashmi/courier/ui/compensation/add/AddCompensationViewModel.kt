@@ -29,6 +29,7 @@ class AddCompensationViewModel : ViewModel() {
     internal val ordersLiveData = MutableLiveData<ArrayList<OrderItem>>()
     internal val policiesLiveData = MutableLiveData<ArrayList<Policy>>()
     internal val errorSingleLiveEvent = MutableLiveData<Int>()
+    internal val createCompensationError = MutableLiveData<Int>()
 
 
     fun getQuestions(type: Int) {
@@ -90,7 +91,7 @@ class AddCompensationViewModel : ViewModel() {
                 }
 
                 is APICallResult.Error<*> -> {
-                    errorSingleLiveEvent.postValue(response.toErrorMessage())
+                    createCompensationError.postValue(response.toErrorMessage())
                 }
             }
         }

@@ -149,8 +149,11 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
         model.createCompensation(compensation)
         model.createLiveData.observe(this, androidx.lifecycle.Observer {
-
             CompensationSentDialog().showDialog(activity!!, it.response.compensationNumber, this)
+        })
+
+        model.createCompensationError.observe(this, androidx.lifecycle.Observer {
+            doToast(context!!, getString(R.string.this_order_has_compensation_already))
         })
     }
 

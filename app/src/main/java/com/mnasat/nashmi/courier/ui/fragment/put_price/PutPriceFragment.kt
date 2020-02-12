@@ -140,8 +140,8 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             uploadPhoto -> {
                 try {
                     initImageChooser()
-                }catch (e: SecurityException){
-                    Toast.makeText(activity,"Permission denied",Toast.LENGTH_SHORT).show()
+                } catch (e: SecurityException) {
+                    Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
                 }
 
             }
@@ -200,13 +200,17 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             if (images != null && !images.isEmpty()) {
                 if (images[0].path != null) {
                     ivImage.setImageBitmap(BitmapFactory.decodeFile(images[0].path))
-                    base64Image = encodeToBase64(BitmapFactory.decodeFile(images[0].path), Bitmap.CompressFormat.JPEG, 10)
+                    try {
+                        base64Image = encodeToBase64(BitmapFactory.decodeFile(images[0].path), Bitmap.CompressFormat.JPEG, 10)
+                    } catch (e: Exception) {
+                        doToast(context!!,getString(R.string.cant_upload_this_image))
+                    }
                 }
-            }else{
-                Toast.makeText(activity,"Error loading image",Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(activity, "Error loading image", Toast.LENGTH_SHORT).show()
             }
-        }catch (e :OutOfMemoryError){
-            Toast.makeText(activity,"Out of memory",Toast.LENGTH_SHORT).show()
+        } catch (e: OutOfMemoryError) {
+            Toast.makeText(activity, "Out of memory", Toast.LENGTH_SHORT).show()
         }
 
         super.onActivityResult(requestCode, resultCode, data)
