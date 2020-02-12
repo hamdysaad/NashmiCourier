@@ -22,7 +22,7 @@ class CompensationActivity : BaseActivity() {
 
         checkNotification()
 
-        
+
     }
 
     private fun checkNotification() {

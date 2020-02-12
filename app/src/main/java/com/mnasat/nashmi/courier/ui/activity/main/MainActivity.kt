@@ -41,7 +41,10 @@ import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.service.ProcessMainClass
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.service.restarter.JobService
+import com.mnasat.nashmi.courier.service.restarter.RestartServiceBroadcastReceiver
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
@@ -166,7 +169,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
-            launchService()
+//            launchService()
+            launchServiceThroughBroadcast()
+
             Handler().postDelayed({
                 when (notificationType) {
                     NotificationType.CHAT_MESSAGE -> {
@@ -227,10 +232,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (lastLocation != null)
             this.lastLocation = lastLocation
         if (isOnline) {
-            Handler().postDelayed({ launchService() }, 2000)
+            Handler().postDelayed({
+//                launchService()
+                launchServiceThroughBroadcast()
+
+
+            }, 2000)
         } else {
             isOrderFinished = true
-            stopService()
+//            stopService()
+            stopWithoutKillingService()
         }
     }
 
@@ -238,7 +249,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         try {
             if (SocketService.instance == null) {
-                launchService()
+//                launchService()
+                launchServiceThroughBroadcast()
+
             }
         } catch (e: RuntimeException) {
             e.printStackTrace()
@@ -332,7 +345,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     override fun onChatFragmentInteract() {
-        launchService()
+//        launchService()
+        launchServiceThroughBroadcast()
+
     }
 
     override fun onChatFragmentInteract(type: Int) {
@@ -1088,8 +1103,49 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
+    fun launchServiceThroughBroadcast() {
 
-    private fun stopService() {
+        socketServiceIntent = Intent(this, SocketService::class.java)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            RestartServiceBroadcastReceiver.scheduleJob(this)
+            Log.d(TAG, "schedule job")
+
+        } else {
+            val bck = ProcessMainClass()
+            bck.launchService(this)
+            Log.d(TAG, "launch from main")
+
+        }
+        bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
+    }
+
+    private fun stopWithoutKillingService() {
+        Log.d("TestingServiceUtils - main - onDestroy", "calling stop without killing")
+
+//        isUpdateLocationOn = false
+//        if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
+//            SocketService.instance?.connection?.disconnect()
+//            SocketService.instance?.disConnectSocket()
+//        }
+
+        try {
+//            val intent = Intent(this, SocketService::class.java)
+//            stopService(intent)
+            if(SocketService.mConnection != null)
+                unbindService(SocketService.mConnection)
+        } catch (e: RuntimeException) {
+            e.printStackTrace()
+        } catch (e: IllegalArgumentException) {
+            e.printStackTrace()
+        } catch (e: NullPointerException) {
+            e.printStackTrace()
+        }
+
+    }
+
+
+     fun stopService() {
         isUpdateLocationOn = false
         if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
             SocketService.instance?.connection?.disconnect()
@@ -1097,6 +1153,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
 
         try {
+            JobService.stopJob(this)
             val intent = Intent(this, SocketService::class.java)
             stopService(intent)
             unbindService(SocketService.mConnection)
@@ -1203,7 +1260,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onDestroy() {
         super.onDestroy()
-        stopService()
+//        stopService()
+        if (ServiceUtils.getStopService(applicationContext)) {
+            stopService()
+        }else{
+            stopWithoutKillingService()
+
+        }
+
         try {
             unregisterReceiver(connectivityReceiver)
             unregisterReceiver(mFCMOrderCancelledBySystem)
