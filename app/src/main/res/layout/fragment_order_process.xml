@@ -444,7 +444,7 @@
         android:src="@drawable/ic_map_box"
         android:textColor="@color/yellow_orange"
         android:textSize="20sp"
-        android:visibility="visible"
+        android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/btn_detect_location"
         app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
         app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
