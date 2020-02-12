@@ -21,6 +21,8 @@ class CompensationActivity : BaseActivity() {
         setupNavigation()
 
         checkNotification()
+
+        
     }
 
     private fun checkNotification() {
