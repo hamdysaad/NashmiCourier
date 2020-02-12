@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.service
 
+import android.annotation.SuppressLint
 import android.app.*
 import android.content.*
 import android.graphics.BitmapFactory
@@ -38,6 +39,7 @@ import android.widget.RelativeLayout
 import androidx.lifecycle.*
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService.Companion.NOTIFICATION_CHANNEL_ID
+import com.mnasat.nashmi.courier.service.utilites.Globals
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
@@ -49,6 +51,7 @@ import tyrantgit.explosionfield.ExplosionField
 
 
 const val SERVICE_NOTIFICATION_ID = "8953"
+val NOTIFICATION_ID = 1337
 
 class SocketService : LifecycleService(), HubConnectionListener, LocationListener, LifecycleObserver {
 
@@ -79,6 +82,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onProviderDisabled(provider: String?) {
 
     }
+    var mCurrentService: SocketService? = null
 
     var notificationSound: Uri? = null
     private var isServiceFinished: Boolean = false
@@ -115,7 +119,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     var fbCount = 0
     var isOrderRecievedLiveData = MutableLiveData<Boolean>()
     private var mExplosionField: ExplosionField? = null
-
+    var counter = 0
+    //    val cm = Camera.open()
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
@@ -240,6 +245,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         }
     }
 
+    @SuppressLint("MissingSuperCall")
     override fun onBind(intent: Intent): IBinder {
         return myBinder
     }
@@ -249,8 +255,14 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     override fun onCreate() {
         super.onCreate()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-            startForegroundNotification()
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+//            startForegroundNotification()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            restartForeground()
+        }
+        mCurrentService = this
+
 
         if (MainActivity.instance != null)
             mExplosionField = ExplosionField.attach2Window(MainActivity.instance)
@@ -303,6 +315,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
+    @SuppressLint("RestrictedApi")
     @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
     fun onAppBackgrounded() {
         //App in background
@@ -321,6 +334,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         fbCount++
     }
 
+    @SuppressLint("RestrictedApi")
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun onAppForegrounded() {
         // App in foreground
@@ -333,8 +347,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-            startForegroundNotification()
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+//            startForegroundNotification()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            restartForeground()
+        }
+        mCurrentService = this
         return START_NOT_STICKY
     }
 
@@ -415,6 +434,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         }
     }
 
+    @SuppressLint("InvalidWakeLockTag")
     private fun subscribeToReceivedOrder() {
         val receiveMessageListner = HubEventListener {
             val jsonData = it!!.arguments[0]
@@ -423,6 +443,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             onOrderReceived(jsonObject.toString())
 
             playNewOrderSound()
+            playVibration()
+//            playLight()
+//            stopLight()
+
+
             val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
             if (!isAppInForeground) {
                 Log.d(TAG, "Order received in background")
@@ -440,10 +465,37 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         subscribe(RECEIVED_ORDER, receiveMessageListner)
     }
 
+
+    //    private fun playLight() {
+//
+//        if( applicationContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)){
+//            val p = cm.parameters
+//            p.flashMode = Camera.Parameters.FLASH_MODE_TORCH
+//            cm.parameters = p
+//            cm.startPreview()
+//        }
+//
+//    }
+//
+//    private fun stopLight(){
+//        cm.stopPreview()
+//        cm.release()
+//    }
+
+    private fun playVibration() {
+        val v: Vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            v.vibrate(VibrationEffect.createOneShot(2000, VibrationEffect.DEFAULT_AMPLITUDE));
+        } else {
+            //deprecated in API 26
+            v.vibrate(2000);
+        }
+    }
+
     private fun playNewOrderSound() {
         notificationSound = Uri.parse("android.resource://" +
                 applicationContext.packageName +
-                "/" + R.raw.neworder)
+                "/" + R.raw.newest_order_sound)
 
         val ringTone = RingtoneManager.getRingtone(this, notificationSound)
         ringTone.play()
@@ -484,33 +536,78 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     override fun onDestroy() {
         super.onDestroy()
-        isServiceFinished = true
-        isFirstLaunch = RESET_COUNTER
-        try {
-            connection!!.disconnect()
-            connection!!.removeListener(this)
-            isSocketConnected = false
-            Log.d(TAG, "OnDestroy : Connection is closed")
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Log.e(TAG, "connection is null")
-        }
-        cancelTimer()
-        locationManager?.removeUpdates(this)
-        unregisterReceiver(connectivityReceiver)
 
-        //to make sure that stopSelf and StopForeground gets called after notification is shown
-        stopForeground(true)
+
+        if (ServiceUtils.getStopService(applicationContext)) {
+
+            stoptimertask()
+
+
+            isServiceFinished = true
+            isFirstLaunch = RESET_COUNTER
+            try {
+                connection!!.disconnect()
+                connection!!.removeListener(this)
+                isSocketConnected = false
+                Log.d(TAG, "OnDestroy : Connection is closed")
+            } catch (e: Exception) {
+                e.printStackTrace()
+                Log.e(TAG, "connection is null")
+            }
+            cancelTimer()
+            locationManager?.removeUpdates(this)
+            unregisterReceiver(connectivityReceiver)
+
+            //to make sure that stopSelf and StopForeground gets called after notification is shown
+            stopForeground(true)
 //        stopSelf()
-        Log.d(TAG, "OnDestroy : Service is destroyed")
+            Log.d(TAG, "OnDestroy : Service is destroyed")
 
 
-        if (mOverlayView != null)
-            mWindowManager?.removeView(mOverlayView)
+            if (mOverlayView != null)
+                mWindowManager?.removeView(mOverlayView)
 
-        if (mDeleteOverlayView != null) {
-            mDeleteWindowManager?.removeView(mDeleteOverlayView)
+            if (mDeleteOverlayView != null) {
+                mDeleteWindowManager?.removeView(mDeleteOverlayView)
+            }
+            ServiceUtils.setStopService(false, applicationContext)
+        } else {
+            Log.i(TAG, "onDestroy called")
+            // restart the never ending service
+            val broadcastIntent = Intent(Globals.RESTART_INTENT)
+            sendBroadcast(broadcastIntent)
+            stoptimertask()
         }
+
+
+
+//        isServiceFinished = true
+//        isFirstLaunch = RESET_COUNTER
+//        try {
+//            connection!!.disconnect()
+//            connection!!.removeListener(this)
+//            isSocketConnected = false
+//            Log.d(TAG, "OnDestroy : Connection is closed")
+//        } catch (e: Exception) {
+//            e.printStackTrace()
+//            Log.e(TAG, "connection is null")
+//        }
+//        cancelTimer()
+//        locationManager?.removeUpdates(this)
+//        unregisterReceiver(connectivityReceiver)
+//
+//        //to make sure that stopSelf and StopForeground gets called after notification is shown
+//        stopForeground(true)
+////        stopSelf()
+//        Log.d(TAG, "OnDestroy : Service is destroyed")
+//
+//
+//        if (mOverlayView != null)
+//            mWindowManager?.removeView(mOverlayView)
+//
+//        if (mDeleteOverlayView != null) {
+//            mDeleteWindowManager?.removeView(mDeleteOverlayView)
+//        }
 
     }
 
@@ -539,6 +636,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
+    @SuppressLint("MissingPermission")
     private fun fn_getlocation() {
         locationManager = applicationContext.getSystemService(LOCATION_SERVICE) as LocationManager
         isGPSEnable = locationManager!!.isProviderEnabled(LocationManager.GPS_PROVIDER)
@@ -563,6 +661,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 
     private inner class TimerTaskToGetLocation : TimerTask() {
+        @SuppressLint("MissingPermission")
         override fun run() {
             if (location != null)
                 try {
@@ -678,6 +777,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             private var initialTouchX: Float = 0.toFloat()
             private var initialTouchY: Float = 0.toFloat()
 
+            @SuppressLint("RestrictedApi")
             override fun onTouch(v: View, event: MotionEvent): Boolean {
                 when (event.action) {
                     MotionEvent.ACTION_DOWN -> {
@@ -788,6 +888,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
+    @SuppressLint("ResourceAsColor")
     private fun setHeadUpNotification() {
         val intent = Intent(this, MainActivity::class.java)
         val pendingIntent: PendingIntent
@@ -844,6 +945,90 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+
+    fun restartForeground() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            Log.i(TAG, "restarting foreground")
+            try {
+                val notification = com.mnasat.nashmi.courier.service.utilites.Notification()
+                startForeground(NOTIFICATION_ID, notification.setNotification(this, "Shagardia", "Listening to orders...", R.drawable.ic_notification))
+                Log.i(TAG, "restarting foreground successful")
+                startTimer()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error in notification " + e.message)
+            }
+        }
+    }
+
+
+    /**
+     * this is called when the process is killed by Android
+     *
+     * @param rootIntent
+     */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        Log.i(TAG, "onTaskRemoved called")
+        // restart the never ending service
+        val broadcastIntent = Intent(Globals.RESTART_INTENT)
+        sendBroadcast(broadcastIntent)
+        // do not call stoptimertask because on some phones it is called asynchronously
+// after you swipe out the app and therefore sometimes
+// it will stop the timer after it was restarted
+// stoptimertask();
+    }
+
+
+    /**
+     * static to avoid multiple timers to be created when the service is called several times
+     */
+    var timer: Timer? = null
+    var timerTask: TimerTask? = null
+    val oldTime: Long = 0
+
+
+    /**
+     * it sets the timer to print the counter every x seconds
+     */
+    fun initializeTimerTask() {
+        Log.i(TAG, "initialising TimerTask")
+        timerTask = object : TimerTask() {
+            override fun run() {
+//                Log.i("in timer", "in timer ++++  " + counter++)
+            }
+        }
+    }
+
+    /**
+     * not needed
+     */
+    fun stoptimertask() { //stop the timer, if it's not already null
+        if (timer != null) {
+            timer!!.cancel()
+            timer = null
+        }
+    }
+
+    fun getmCurrentService(): SocketService? {
+        return mCurrentService
+    }
+
+    fun setmCurrentService(mCurrentService: SocketService?) {
+        this.mCurrentService = mCurrentService
+    }
+
+    fun startTimer() {
+        Log.i(TAG, "Starting timer")
+        //set a new Timer - if one is already running, cancel it to avoid two running at the same time
+        stoptimertask()
+        timer = Timer()
+        //initialize the TimerTask's job
+        initializeTimerTask()
+        Log.i(TAG, "Scheduling...")
+        //schedule the timer, to wake up every 1 second
+        timer!!.schedule(timerTask, 1000, 1000) //
     }
 
 

@@ -776,10 +776,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
 
-        if (isOn)
+        if (isOn){
             enableToggleSwitch()
-        else {
+            ServiceUtils.setStopService(false, context!!)
+
+        }else {
             disableToggleSwitch()
+            ServiceUtils.setStopService(true, context!!)
+            MainActivity.instance?.stopService()
             //for opening sservice
             if (lastLocation != null)
                 mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
