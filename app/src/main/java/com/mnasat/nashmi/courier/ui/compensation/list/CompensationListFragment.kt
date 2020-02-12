@@ -15,6 +15,8 @@ import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.compensation.add.AddCompensationViewModel
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationStatus
+import com.mnasat.nashmi.courier.ui.compensation.successDialog.CantCompensateDialog
+import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.utilis.checkInternet
@@ -111,7 +113,7 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
         model.getMyOrdersToday()
         model.ordersLiveData.observe(this, androidx.lifecycle.Observer {
             if (it.isEmpty()) {
-                Toast.makeText(context, getString(R.string.no_orders_to_request_compensations), Toast.LENGTH_LONG).show()
+                CantCompensateDialog().showDialog(activity!!)
                 return@Observer
             }
 

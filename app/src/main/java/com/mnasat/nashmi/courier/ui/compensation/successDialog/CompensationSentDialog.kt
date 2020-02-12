@@ -10,8 +10,10 @@ import android.view.Window
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
+import kotlinx.android.synthetic.main.dialog_cant_compensate.*
 import kotlinx.android.synthetic.main.dialog_compensation_policy.*
 import kotlinx.android.synthetic.main.dialog_compensation_success.*
+import kotlinx.android.synthetic.main.dialog_compensation_success.tvCompensationSuccessDialog
 
 class CompensationSentDialog {
 
