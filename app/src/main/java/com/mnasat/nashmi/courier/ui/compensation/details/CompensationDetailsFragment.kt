@@ -107,7 +107,7 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
 
             CompensationStatus.REJECTED -> {
                 tvStatusCompensationDetails.text = getString(R.string.rejected)
-                tvStatusCompensationDetails.setBackgroundResource(R.drawable.curved_gray_bg)
+                tvStatusCompensationDetails.setBackgroundResource(R.drawable.curved_red_bg)
                 tvCompensationStatusNoteDetails.visibility = View.VISIBLE
                 tvCompensationStatusNoteDetails.setTextColor(ContextCompat.getColor(activity!!, R.color.battleship_grey))
                 tvCompensationStatusNoteDetails.text = compensation.rejectedNotes

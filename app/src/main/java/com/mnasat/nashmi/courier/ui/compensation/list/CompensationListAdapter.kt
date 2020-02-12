@@ -40,7 +40,7 @@ class CompensationListAdapter(private var list: ArrayList<CompensationItem>,
 
         when (compensationItem.status) {
             CompensationStatus.ACCEPTED -> holder.tvStatus.setBackgroundResource(R.drawable.curved_green_bg)
-            CompensationStatus.REJECTED -> holder.tvStatus.setBackgroundResource(R.drawable.curved_gray_bg)
+            CompensationStatus.REJECTED -> holder.tvStatus.setBackgroundResource(R.drawable.curved_red_bg)
             CompensationStatus.PENDING -> holder.tvStatus.setBackgroundResource(R.drawable.curved_yellow_bg)
         }
 
