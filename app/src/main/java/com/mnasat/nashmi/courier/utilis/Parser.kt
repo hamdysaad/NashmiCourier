@@ -357,6 +357,7 @@ object Parser {
             val item = CompensationItem()
             item.id = it.id
             item.compensationNumber = it.compensationNumber
+            item.status = it.compensationStatus
             item.date = it.createdAt.toTimeDate()
             item.orderNumber = it.orderNumber
             compensations.add(item)
