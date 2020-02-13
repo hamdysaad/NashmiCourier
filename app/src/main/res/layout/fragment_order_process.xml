@@ -144,8 +144,8 @@
             android:layout_width="wrap_content"
             android:layout_height="0dp"
             android:layout_marginEnd="8dp"
-            android:padding="10dp"
             android:background="@drawable/cornered_yellow"
+            android:padding="10dp"
             android:src="@drawable/details"
             app:layout_constraintBottom_toBottomOf="@+id/btnChangeStatus"
             app:layout_constraintEnd_toEndOf="parent"
@@ -174,8 +174,8 @@
             android:id="@+id/constraintLayout10"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:background="@drawable/order_process_header_bg"
             android:animateLayoutChanges="true"
+            android:background="@drawable/order_process_header_bg"
             android:elevation="5dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -197,17 +197,17 @@
                 <View
                     android:layout_width="50dp"
                     android:layout_height="4dp"
-                    android:background="@drawable/gray_cornered_bg"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="5dp"/>
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/gray_cornered_bg" />
 
                 <TextView
                     android:id="@+id/tvLocationName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="5dp"
                     android:gravity="center"
                     android:padding="5dp"
-                    android:layout_marginBottom="5dp"
                     android:textColor="@color/white"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -224,18 +224,17 @@
                     android:visibility="gone" />
 
 
-
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvDetails"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
-                    android:paddingBottom="25dp"
-                    android:visibility="gone"
-                    android:paddingTop="5dp"
-                    android:paddingEnd="5dp"
-                    android:paddingStart="5dp"
                     android:layout_marginBottom="-25dp"
                     android:background="@drawable/details_list_top_cornered_white"
+                    android:paddingStart="5dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="5dp"
+                    android:paddingBottom="25dp"
+                    android:visibility="gone"
                     tools:listitem="@layout/order_list_item">
 
                 </androidx.recyclerview.widget.RecyclerView>
@@ -286,11 +285,11 @@
                     android:id="@+id/rvExtraStoreItems"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingTop="5dp"
-                    android:paddingBottom="-25dp"
-                    android:padding="15dp"
                     android:layout_marginBottom="-25dp"
                     android:background="@color/white"
+                    android:padding="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="-25dp"
                     android:visibility="gone">
 
                 </androidx.recyclerview.widget.RecyclerView>
@@ -452,6 +451,72 @@
         tools:text="@string/mapbox_" />
 
 
+    <LinearLayout
+        android:id="@+id/linearStoreGoogleMap"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintBottom_toTopOf="@+id/tvGoogleMap"
+        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
+        app:layout_constraintStart_toStartOf="@+id/btn_detect_location">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/map_box_store"
+            android:textColor="@color/yellow_orange"
+            tools:text="@string/google_map"
+            tools:textSize="20sp"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/curved_white_bg"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/store" />
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/linearClientGoogleMap"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintBottom_toTopOf="@+id/linearStoreGoogleMap"
+        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
+        app:layout_constraintStart_toStartOf="@+id/btn_detect_location">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/map_box_client"
+            android:textColor="@color/yellow_orange"
+            tools:text="@string/google_map"
+            tools:textSize="20sp"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/curved_white_bg"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/client" />
+
+    </LinearLayout>
+
+
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/tvGoogleMap"
         android:layout_width="60dp"
@@ -459,6 +524,7 @@
         android:layout_marginBottom="5dp"
         android:background="@android:color/transparent"
         android:scaleType="centerCrop"
+        android:visibility="gone"
         android:src="@drawable/ic_google"
         android:textColor="@color/yellow_orange"
         app:layout_constraintBottom_toTopOf="@+id/tvMapbox"

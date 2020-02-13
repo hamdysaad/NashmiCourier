@@ -413,6 +413,8 @@
     <string name="you_can_t_make_any_compensation_requests_now_because_your_orders_number_does_not_match_with_application_policy">You can’t make any compensation requests now because your orders number does not match with application policy</string>
     <string name="this_order_has_compensation_already">This order has compensation already</string>
     <string name="cant_upload_this_image">cant upload this image</string>
+    <string name="client">Client</string>
+    <string name="store">Store</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
