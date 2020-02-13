@@ -777,10 +777,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
 
         if (isOn){
+            VibrationUtils.playVibrationTick(context!!, 75)
             enableToggleSwitch()
             ServiceUtils.setStopService(false, context!!)
 
         }else {
+            VibrationUtils.playVibrationTick(context!!, 75)
             disableToggleSwitch()
             ServiceUtils.setStopService(true, context!!)
             MainActivity.instance?.stopService()

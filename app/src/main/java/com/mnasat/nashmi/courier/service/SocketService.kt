@@ -443,7 +443,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             onOrderReceived(jsonObject.toString())
 
             playNewOrderSound()
-            playVibration()
+            VibrationUtils.playVibration(baseContext, 2000)
 //            playLight()
 //            stopLight()
 
@@ -482,15 +482,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 //        cm.release()
 //    }
 
-    private fun playVibration() {
-        val v: Vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            v.vibrate(VibrationEffect.createOneShot(2000, VibrationEffect.DEFAULT_AMPLITUDE));
-        } else {
-            //deprecated in API 26
-            v.vibrate(2000);
-        }
-    }
+
 
     private fun playNewOrderSound() {
         notificationSound = Uri.parse("android.resource://" +
@@ -888,7 +880,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
 
-    @SuppressLint("ResourceAsColor")
+    @SuppressLint("ResourceAsColor", "WrongConstant")
     private fun setHeadUpNotification() {
         val intent = Intent(this, MainActivity::class.java)
         val pendingIntent: PendingIntent
