@@ -74,6 +74,11 @@ class NotificationsAdapter(
                     itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.white_oval)
                 }
 
+                NotificationType.COMPENSATION_REQUEST -> {
+                    itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_compensation_menu)
+                    itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.white_oval)
+                }
+
                 NotificationType.ORDER_ARRIVED_TO_DROP -> {
                     itemView.iv_notification_item_icon.setImageResource(R.drawable.ic_action_driver)
                     itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.yello_orange_oval)
