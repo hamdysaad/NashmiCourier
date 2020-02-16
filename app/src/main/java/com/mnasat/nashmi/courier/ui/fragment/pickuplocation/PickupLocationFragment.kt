@@ -764,6 +764,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
+        progress_bar_pickup_location.visibility = View.VISIBLE
+        MainActivity.instance?.window?.setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+        doToast(context!!, "Please wait...")
         val driverStatusModel = ChangeDriverStatusModel()
         driverStatusModel.let {
             it.isOnline = isOn
@@ -777,11 +781,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
 
         if (isOn){
+
             VibrationUtils.playVibrationTick(context!!, 75)
             enableToggleSwitch()
             ServiceUtils.setStopService(false, context!!)
 
         }else {
+
+
             VibrationUtils.playVibrationTick(context!!, 75)
             disableToggleSwitch()
             ServiceUtils.setStopService(true, context!!)
@@ -798,9 +805,19 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             toggleBtnStatus = false
         }
         Handler().postDelayed({
+            progress_bar_pickup_location.visibility = View.GONE
+            MainActivity.instance?.window?.clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+
             if (toggleSwitch != null) {
                 toggleSwitch.isEnabled = true
                 toggleSwitch.isOn = toggleBtnStatus
+                if(toggleBtnStatus){
+                    doToast(context!!, "Connected Successfully")
+
+                }else{
+                    doToast(context!!, "Disconnected Successfully")
+
+                }
             }
         }, 5000)
     }
