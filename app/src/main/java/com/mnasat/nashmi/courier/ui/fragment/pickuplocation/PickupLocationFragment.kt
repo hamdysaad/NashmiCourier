@@ -802,7 +802,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 toggleSwitch.isEnabled = true
                 toggleSwitch.isOn = toggleBtnStatus
             }
-        }, 2000)
+        }, 5000)
     }
 
 
