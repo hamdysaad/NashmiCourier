@@ -1,23 +1,26 @@
 package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 
+//import com.logicbeanzs.carrouteanimation.CarMoveAnim
 import android.annotation.SuppressLint
 import android.app.Activity
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
-import android.content.*
+import android.content.Context
+import android.content.Intent
+import android.content.IntentSender
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.location.Location
 import android.os.Bundle
 import android.os.Handler
-import androidx.core.app.ActivityCompat
 import android.util.Log
 import android.view.*
 import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
@@ -34,37 +37,38 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.*
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.PolylineOptions
+import com.google.android.gms.maps.model.TileOverlayOptions
 import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
-//import com.logicbeanzs.carrouteanimation.CarMoveAnim
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
-import com.mnasat.nashmi.courier.service.*
+import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.LocationPermissionActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityListener
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PolygonUtils.areas
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
-import kotlinx.coroutines.*
-import java.lang.ClassCastException
-import java.lang.Exception
-import java.lang.IllegalArgumentException
-import java.util.ArrayList
-import kotlin.NullPointerException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import java.util.*
 import kotlin.coroutines.CoroutineContext
 
 
@@ -186,6 +190,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
 
+    @SuppressLint("LongLogTag")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity!!)
@@ -199,6 +204,15 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         activity?.runOnUiThread {
             createLocationRequest()
         }
+
+
+        Log.d("TestingMain onCreate isSocketConnected", SocketService.isSocketConnected.toString())
+        Log.d("TestingMain onCreate isOnline", isOnline.toString())
+
+        if(toggleSwitch!= null)
+        toggleSwitch.isOn = SwitchUtils.isSwitchConnected(context!!)
+        doToast(context!!, "Switch is "+SwitchUtils.isSwitchConnected(context!!).toString())
+
     }
 
 
@@ -216,7 +230,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         return rootView
     }
 
-    @SuppressLint("LogNotTimber")
+    @SuppressLint("LogNotTimber", "LongLogTag")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         model = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
@@ -242,6 +256,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         model.ordersHitMapAPIResponse.observe(this, Observer { ordersPoints ->
             drawHeatMap(ordersPoints)
         })
+
+
+        Log.d("TestingMain onViewCreated isSocketConnected", SocketService.isSocketConnected.toString())
+        Log.d("TestingMain onViewCreated isOnline", isOnline.toString())
+
+        if(toggleSwitch!= null)
+            toggleSwitch.isOn = SwitchUtils.isSwitchConnected(context!!)
+        doToast(context!!, "Switch is "+SwitchUtils.isSwitchConnected(context!!).toString())
 
     }
 
@@ -416,7 +438,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         model.isOnline.observe(viewLifecycleOwner, Observer {
             if (it != null && it == true) {
-                toggleSwitch.isOn = true
+//                toggleSwitch.isOn = true
                 isOnline = true
                 if (NetworkingUtils.isNetworkConnected) {
                     mainActivityViewModel.mLDDriverStateResponse.postValue(null)
@@ -615,49 +637,61 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     override fun onResume() {
         super.onResume()
 
-        if (NetworkingUtils.isNetworkConnected) {
-            mainActivityViewModel.mLDDriverStateResponse.postValue(null)
-            mainActivityViewModel.getDriverStates()
-        } else {
-            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-        }
+        if(SocketService.isSocketConnected){
 
-        Handler().postDelayed({
-            detectLocation(false, true)
-//            activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
-        }, 100)
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-        (activity as MainActivity).setFloatingButtonVisibility(false)
-        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
-
-        try {
-            (activity as MainActivity).passOrderDetails(this)
-        } catch (e: IllegalArgumentException) {
-
-        }
-
-
-
-        Handler().postDelayed({
-            try {
-                if (!locationUpdateState) {
-                    startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
-                }
-            } catch (e: KotlinNullPointerException) {
-                e.printStackTrace()
+            if (NetworkingUtils.isNetworkConnected) {
+                mainActivityViewModel.mLDDriverStateResponse.postValue(null)
+                mainActivityViewModel.getDriverStates()
+            } else {
+                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
-        }, 500)
+
+            Handler().postDelayed({
+                detectLocation(false, true)
+//            activity!!.registerReceiver(gpsReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
+            }, 100)
+            (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+            (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
+            (activity as MainActivity).setFloatingButtonVisibility(false)
+            (activity as MainActivity).showOrHideToolbarButtonsButton(true)
+
+            try {
+                (activity as MainActivity).passOrderDetails(this)
+            } catch (e: IllegalArgumentException) {
+
+            }
 
 
 
-        if (MainActivity.isUpdateLocationOn) {
-            toggleSwitch.isOn = true
+            Handler().postDelayed({
+                try {
+                    if (!locationUpdateState) {
+                        startLocationUpdates(activity!!, locationCallback, locationRequest, fusedLocationClient)
+                    }
+                } catch (e: KotlinNullPointerException) {
+                    e.printStackTrace()
+                }
+            }, 500)
+
+
+
+            if (MainActivity.isUpdateLocationOn) {
+//                toggleSwitch.isOn = true
+            }
+
+            if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
+                setUpMap(false)
+            }
+
+
+
         }
 
-        if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
-            setUpMap(false)
-        }
+        Log.d("TestingMain onResume isSocketConnected", SocketService.isSocketConnected.toString())
+        Log.d("TestingMain onResume isOnline", isOnline.toString())
+        doToast(context!!, "Switch is "+SwitchUtils.isSwitchConnected(context!!).toString())
+
+        toggleSwitch.isOn = SwitchUtils.isSwitchConnected(context!!)
 
 
     }
@@ -770,7 +804,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         doToast(context!!, "Please wait...")
         val driverStatusModel = ChangeDriverStatusModel()
         driverStatusModel.let {
-            it.isOnline = isOn
+            it.isOnline = SocketService.isSocketConnected
             it.latitude = lastLocation?.latitude
             it.longitude = lastLocation?.longitude
         }.apply {
@@ -781,12 +815,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }
 
         if (isOn){
+//            SwitchUtils.setSwitchConnected(context!!,true)
 
             VibrationUtils.playVibrationTick(context!!, 75)
             enableToggleSwitch()
             ServiceUtils.setStopService(false, context!!)
 
         }else {
+//            SwitchUtils.setSwitchConnected(context!!,false)
 
 
             VibrationUtils.playVibrationTick(context!!, 75)
@@ -810,16 +846,21 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
             if (toggleSwitch != null) {
                 toggleSwitch.isEnabled = true
-                toggleSwitch.isOn = toggleBtnStatus
-                if(toggleBtnStatus){
+//                toggleSwitch.isOn = toggleBtnStatus
+                if(SocketService.isSocketConnected){
                     doToast(context!!, "Connected Successfully")
 
                 }else{
-                    doToast(context!!, "Disconnected Successfully")
+                    doToast(context!!, "Disconnected")
 
                 }
             }
         }, 5000)
+
+//        if(toggleSwitch!= null)
+//        toggleSwitch.isOn = SocketService.isSocketConnected
+
+        SwitchUtils.setSwitchConnected(context!!,SocketService.isSocketConnected)
     }
 
 
@@ -1189,6 +1230,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             e.printStackTrace()
         }
 
+        SwitchUtils.setSwitchConnected(context!!, SocketService.isSocketConnected)
+        doToast(context!!, "Switch is "+SwitchUtils.isSwitchConnected(context!!).toString())
+
     }
 
     override fun onStop() {
@@ -1196,11 +1240,20 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (isOrderAccepted)
             dismissView()
         fusedLocationClient.removeLocationUpdates(locationCallback)
+
+        SwitchUtils.setSwitchConnected(context!!, SocketService.isSocketConnected)
+        doToast(context!!, "Switch is "+SwitchUtils.isSwitchConnected(context!!).toString())
+
+
     }
 
     override fun onDestroy() {
         super.onDestroy()
         job?.cancel()
+
+        SwitchUtils.setSwitchConnected(context!!, SocketService.isSocketConnected)
+        doToast(context!!, "Switch is "+SwitchUtils.isSwitchConnected(context!!).toString())
+
     }
 
 
