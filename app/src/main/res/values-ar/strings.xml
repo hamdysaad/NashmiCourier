@@ -427,10 +427,10 @@
     <string name="store">المتجر</string>
 
     <string-array name="arr_order_steps">
-        <item>تم قبول الطلب</item>
-        <item>التقاط الطلب</item>
-        <item>فى الطريق</item>
-        <item>اكتمل التسليم</item>
+        <item>في الطريق الى المتجر</item>
+        <item>بانتظار استلام الطلب</item>
+        <item>في الطريق الى العميل</item>
+        <item>تم التوصيل</item>
     </string-array>
 
     <string-array name="btn_arr_order_steps">
