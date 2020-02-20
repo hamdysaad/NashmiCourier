@@ -455,9 +455,9 @@
         android:id="@+id/linearStoreGoogleMap"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
         android:gravity="center"
         android:orientation="vertical"
-        android:layout_marginBottom="10dp"
         app:layout_constraintBottom_toTopOf="@+id/tvGoogleMap"
         app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
         app:layout_constraintStart_toStartOf="@+id/btn_detect_location">
@@ -469,9 +469,9 @@
             android:scaleType="centerCrop"
             android:src="@drawable/map_box_store"
             android:textColor="@color/yellow_orange"
+            tools:ignore="ContentDescription"
             tools:text="@string/google_map"
-            tools:textSize="20sp"
-            tools:ignore="ContentDescription" />
+            tools:textSize="20sp" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -488,9 +488,9 @@
         android:id="@+id/linearClientGoogleMap"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
         android:gravity="center"
         android:orientation="vertical"
-        android:layout_marginBottom="10dp"
         app:layout_constraintBottom_toTopOf="@+id/linearStoreGoogleMap"
         app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
         app:layout_constraintStart_toStartOf="@+id/btn_detect_location">
@@ -502,9 +502,9 @@
             android:scaleType="centerCrop"
             android:src="@drawable/map_box_client"
             android:textColor="@color/yellow_orange"
+            tools:ignore="ContentDescription"
             tools:text="@string/google_map"
-            tools:textSize="20sp"
-            tools:ignore="ContentDescription" />
+            tools:textSize="20sp" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -524,9 +524,9 @@
         android:layout_marginBottom="5dp"
         android:background="@android:color/transparent"
         android:scaleType="centerCrop"
-        android:visibility="gone"
         android:src="@drawable/ic_google"
         android:textColor="@color/yellow_orange"
+        android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/tvMapbox"
         app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
         app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
@@ -542,15 +542,15 @@
         android:src="@drawable/detect_location"
         android:visibility="visible"
         app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
-        app:layout_constraintStart_toStartOf="@+id/constraintLayout9" />
+        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
+        tools:ignore="ContentDescription" />
 
     <ImageView
         android:id="@+id/ivFloatingButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="66dp"
-        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
-        app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/ic_cancel_complain" />
 </androidx.constraintlayout.widget.ConstraintLayout>
