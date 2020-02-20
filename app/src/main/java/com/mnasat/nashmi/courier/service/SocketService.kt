@@ -1,44 +1,40 @@
 package com.mnasat.nashmi.courier.service
 
 import android.annotation.SuppressLint
-import android.app.*
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.*
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Point
-import android.util.Log
-import android.os.*
-import androidx.core.app.NotificationManagerCompat
-import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
-import com.mnasat.nashmi.courier.utilis.*
 import android.location.Location
-import com.appizona.yehiahd.fastsave.FastSave
-import com.google.gson.JsonObject
-import com.smartarmenia.dotnetcoresignalrclientjava.*
-import java.lang.Exception
-import android.location.LocationListener;
+import android.location.LocationListener
 import android.location.LocationManager
 import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.ConnectivityManager
 import android.net.Uri
+import android.os.*
 import android.provider.Settings
-import android.transition.TransitionManager
 import android.util.AndroidRuntimeException
+import android.util.Log
 import android.view.*
-import androidx.core.app.NotificationCompat
-import com.andremion.counterfab.CounterFab
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
-import java.util.*
-import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.RelativeLayout
+import androidx.core.app.NotificationCompat
 import androidx.lifecycle.*
 import androidx.lifecycle.Observer
+import com.andremion.counterfab.CounterFab
+import com.appizona.yehiahd.fastsave.FastSave
+import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService.Companion.NOTIFICATION_CHANNEL_ID
+import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
+import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.utilites.Globals
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
@@ -46,26 +42,52 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.*
+import com.smartarmenia.dotnetcoresignalrclientjava.*
 import org.java_websocket.exceptions.WebsocketNotConnectedException
 import tyrantgit.explosionfield.ExplosionField
+import java.util.*
 
 
 const val SERVICE_NOTIFICATION_ID = "8953"
 val NOTIFICATION_ID = 1337
 
+
 class SocketService : LifecycleService(), HubConnectionListener, LocationListener, LifecycleObserver {
 
+    @SuppressLint("MissingPermission", "LongLogTag")
     override fun onLocationChanged(location: Location?) {
         this.location = location
-        if (isSocketConnected)
+
+
+        // get last known location -> if location - lastknownlocation = 200 Meters -> call socket and update
+//        if (locationManager != null )
+//            lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+
+        if (locationManager != null && lastKnownLocation == null)
+            lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+
+        val distance = location?.distanceTo(lastKnownLocation)
+        Log.d("TestingLocation - onLocationChanged - distance", distance.toString())
+        Log.d("TestingLocation - onLocationChanged - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
+
+        doToast(NashmiApplication.instance!!.baseContext, "onLocationChanged - distance" + distance.toString())
+
+        if (isSocketConnected && distance!! >= 200f) {
             Handler(LOOPER).postDelayed({
-                Log.d(TAG, "Update driver location from location changed")
+                Log.d("TestingLocation", "Update driver location from location changed")
                 try {
                     fn_update(location!!)
-                }catch (e: WebsocketNotConnectedException){
+                    lastKnownLocation = location
+                    Log.d("TestingLocation - onLocationChanged - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
+                } catch (e: WebsocketNotConnectedException) {
                     e.printStackTrace()
                 }
             }, LOCATION_CHANGE_DELAY)
+
+
+        }
+
 
         if (location != null)
             onLocationUpdated(location)
@@ -82,6 +104,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onProviderDisabled(provider: String?) {
 
     }
+
     var mCurrentService: SocketService? = null
 
     var notificationSound: Uri? = null
@@ -94,6 +117,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     var isFirstLaunch: Int = 0
     var locationManager: LocationManager? = null
     var location: Location? = null
+    var lastKnownLocation: Location? = null
     private val mHandler = Handler()
     private var mTimer: Timer? = null
     var notify_interval: Long = 60000
@@ -120,6 +144,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     var isOrderRecievedLiveData = MutableLiveData<Boolean>()
     private var mExplosionField: ExplosionField? = null
     var counter = 0
+
     //    val cm = Camera.open()
     companion object {
         var connectionId: String = ""
@@ -157,13 +182,18 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 doConnectSocket()
         } catch (e: OutOfMemoryError) {
             e.printStackTrace()
-        } catch (e: WebsocketNotConnectedException){
+        } catch (e: WebsocketNotConnectedException) {
 
         }
     }
 
+    @SuppressLint("MissingPermission")
     override fun onConnected() {
-        Log.d("Socket Service", "connected")
+        Log.d("TestingLocation", "connected")
+        // get last known location -> if location - lastknownlocation = 200 Meters -> call socket and update
+        if (locationManager != null && lastKnownLocation == null)
+            lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+
 
         isSocketConnected = true
         isFirstLaunch++
@@ -177,7 +207,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                     sendMessage(event, parameters)
             }, SEND_MESSAGE_DELAY)
 
-        }catch (e: WebsocketNotConnectedException){
+        } catch (e: WebsocketNotConnectedException) {
 
         }
 
@@ -413,7 +443,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                             }
                         }, SEND_MESSAGE_DELAY)
 
-                    }catch (e: WebsocketNotConnectedException){
+                    } catch (e: WebsocketNotConnectedException) {
 
                     }
                 } catch (e: InterruptedException) {
@@ -481,7 +511,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 //        cm.stopPreview()
 //        cm.release()
 //    }
-
 
 
     private fun playNewOrderSound() {
@@ -572,7 +601,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         }
 
 
-
 //        isServiceFinished = true
 //        isFirstLaunch = RESET_COUNTER
 //        try {
@@ -622,7 +650,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         try {
             sendMessage(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
 
-        }catch (e: WebsocketNotConnectedException){
+        } catch (e: WebsocketNotConnectedException) {
 
         }
     }
@@ -653,28 +681,72 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 
     private inner class TimerTaskToGetLocation : TimerTask() {
-        @SuppressLint("MissingPermission")
+        @SuppressLint("MissingPermission", "LongLogTag")
         override fun run() {
-            if (location != null)
-                try {
-                    if (locationManager != null)
-                        location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
-                    if (isSocketConnected)
-                        mHandler.post {
-                            Log.d(TAG, "Update driver location from timer")
-                            if (location != null) {
-                                try {
-                                    fn_update(location!!)
-                                }catch (e :WebsocketNotConnectedException){
-                                    e.printStackTrace()
-                                }
-                                onLocationUpdated(location!!)
-                            }
 
+
+//            this.location = location
+//
+//
+//            // get last known location -> if location - lastknownlocation = 200 Meters -> call socket and update
+
+//
+//            if (locationManager != null && lastKnownLocation == null )
+//                lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+//
+//            val distance = location?.distanceTo(lastKnownLocation)
+//            Log.d("TestingLocation - onLocationChanged - distance", distance.toString())
+//            Log.d("TestingLocation - onLocationChanged - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long "+lastKnownLocation?.longitude.toString())
+//
+//            doToast(NashmiApplication.instance!!.baseContext, "onLocationChanged - distance" + distance.toString())
+//
+//            if (isSocketConnected && distance!! >= 200f){
+//                Handler(LOOPER).postDelayed({
+//                    Log.d("TestingLocation", "Update driver location from location changed")
+//                    try {
+//                        fn_update(location!!)
+//                        lastKnownLocation = location
+//                        Log.d("TestingLocation - onLocationChanged - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long "+lastKnownLocation?.longitude.toString())
+//                    } catch (e: WebsocketNotConnectedException) {
+//                        e.printStackTrace()
+//                    }
+//                }, LOCATION_CHANGE_DELAY)
+
+
+//                if (location == null)
+            try {
+                if (locationManager != null && location == null)
+                    location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+                Log.d("TestingLocation - TimerTask - location lat ", location?.latitude.toString()+" long "+location?.longitude.toString())
+
+
+                if (locationManager != null && lastKnownLocation == null)
+                    lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+
+                val distance = location?.distanceTo(lastKnownLocation)
+                Log.d("TestingLocation - TimerTask - distance", distance.toString())
+                Log.d("TestingLocation - TimerTask - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long "+lastKnownLocation?.longitude.toString())
+
+
+                if (isSocketConnected && distance!! >= 200f)
+                    mHandler.post {
+                        Log.d("TestingLocation - TimerTask ", "Update driver location from timer")
+                        if (location != null) {
+                            try {
+                                fn_update(location!!)
+                                lastKnownLocation = location
+                                Log.d("TestingLocation - TimerTask - lastKnownLocation after lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
+
+                            } catch (e: WebsocketNotConnectedException) {
+                                e.printStackTrace()
+                            }
+                            onLocationUpdated(location!!)
                         }
-                } catch (e: NullPointerException) {
-                    e.printStackTrace()
-                }
+
+                    }
+            } catch (e: NullPointerException) {
+                e.printStackTrace()
+            }
         }
     }
 
