@@ -37,6 +37,7 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.utilites.Globals
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.socket.SocketTypes
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
@@ -112,6 +113,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
     var connection: HubConnection? = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
+    var trackingConnection: HubConnection? = WebSocketHubConnectionP2(TRACKING_URL, TOKEN)
     private var event: String? = null
     private var parameters: Any? = null
     var isFirstLaunch: Int = 0
@@ -151,6 +153,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         var isSocketConnected = false
         //        val SERVER_URL = "https://api.nashmi.co/socket"
         val SERVER_URL = ApiUrls.BASE_URL + "socket"
+        val TRACKING_URL = ApiUrls.BASE_URL + "trackcourier"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 
@@ -170,11 +173,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         connection?.subscribeToEvent(event, eventListener)
     }
 
-    fun sendMessage(event: String?, parameters: Any?) {
+    fun sendMessage(event: String?, parameters: Any?, socketType: Int = SocketTypes.NORMAL) {
         this.event = event
         this.parameters = parameters
         try {
-            connection?.invoke(this.event, this.parameters)
+            when (socketType) {
+                SocketTypes.NORMAL -> connection?.invoke(this.event, this.parameters)
+                SocketTypes.TRACKING -> trackingConnection?.invoke(this.event, this.parameters)
+            }
+
             Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
@@ -302,6 +309,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         connectivityReceiver = ConnectivityReceiver()
         fn_getlocation()
         connection!!.connect()
+        trackingConnection!!.connect()
         connection?.addListener(this)
 
         //for first connection
@@ -459,7 +467,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         if (!isSocketConnected) {
             TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
+            trackingConnection = WebSocketHubConnectionP2(TRACKING_URL, TOKEN)
             connection!!.connect()
+            trackingConnection!!.connect()
             connection?.addListener(this)
         }
     }
@@ -568,6 +578,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             isFirstLaunch = RESET_COUNTER
             try {
                 connection!!.disconnect()
+                trackingConnection!!.disconnect()
                 connection!!.removeListener(this)
                 isSocketConnected = false
                 Log.d(TAG, "OnDestroy : Connection is closed")
@@ -644,11 +655,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         location.longitude = longitude
         sendDriverLocationModel.location = location
         sendDriverLocationModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-        Log.v("Send lat", location.latitude.toString())
-        Log.v("Send long", location.longitude.toString())
-        Log.v("Send order Id", sendDriverLocationModel.orderId.toString())
+
         try {
-            sendMessage(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
+            if (sendDriverLocationModel.orderId.isEmpty()) {
+                sendMessage(UPDATE_DRIVER_LOCATION, sendDriverLocationModel.location, SocketTypes.TRACKING)
+            } else {
+                sendMessage(UPDATE_DRIVER_LOCATION, sendDriverLocationModel, SocketTypes.NORMAL)
+            }
 
         } catch (e: WebsocketNotConnectedException) {
 
@@ -717,7 +730,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             try {
                 if (locationManager != null && location == null)
                     location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
-                Log.d("TestingLocation - TimerTask - location lat ", location?.latitude.toString()+" long "+location?.longitude.toString())
+                Log.d("TestingLocation - TimerTask - location lat ", location?.latitude.toString() + " long " + location?.longitude.toString())
 
 
                 if (locationManager != null && lastKnownLocation == null)
@@ -725,7 +738,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
                 val distance = location?.distanceTo(lastKnownLocation)
                 Log.d("TestingLocation - TimerTask - distance", distance.toString())
-                Log.d("TestingLocation - TimerTask - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long "+lastKnownLocation?.longitude.toString())
+                Log.d("TestingLocation - TimerTask - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
 
 
                 if (isSocketConnected && distance!! >= 200f)
@@ -750,7 +763,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         }
     }
 
-    private fun fn_update(location: Location) {
+    fun fn_update(location: Location = this.location!!) {
         if (isSocketConnected)
             updateDriverLocation(location.latitude, location.longitude)
     }

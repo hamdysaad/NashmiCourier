@@ -233,7 +233,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             this.lastLocation = lastLocation
         if (isOnline) {
             Handler().postDelayed({
-//                launchService()
+                //                launchService()
                 launchServiceThroughBroadcast()
 
 
@@ -783,6 +783,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
 
             override fun onDrawerOpened(drawerView: View) {
+                SocketService.instance!!.fn_update()
             }
 
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
@@ -1132,7 +1133,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
 //            val intent = Intent(this, SocketService::class.java)
 //            stopService(intent)
-            if(SocketService.mConnection != null)
+            if (SocketService.mConnection != null)
                 unbindService(SocketService.mConnection)
         } catch (e: RuntimeException) {
             e.printStackTrace()
@@ -1145,7 +1146,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-     fun stopService() {
+    fun stopService() {
         isUpdateLocationOn = false
         if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
             SocketService.instance?.connection?.disconnect()
@@ -1263,7 +1264,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
             stopService()
-        }else{
+        } else {
             stopWithoutKillingService()
 
         }
