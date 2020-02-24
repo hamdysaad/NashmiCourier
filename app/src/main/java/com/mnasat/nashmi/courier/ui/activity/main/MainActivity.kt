@@ -486,6 +486,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         observeSupportNotifications()
         addSideMenuListeners()
 
+        //TODO()register broadcast here
+//        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+
+
 
         orderProcessViewModel.rateStatusCode.observe(this, Observer {
             if (it == null)
