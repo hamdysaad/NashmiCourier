@@ -58,8 +58,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     @SuppressLint("MissingPermission", "LongLogTag")
     override fun onLocationChanged(location: Location?) {
-        this.location = location
 
+
+        this.location = location
+//        if(locationManager != null)
+//        detectAndRemoveMock(NashmiApplication.instance!!.baseContext, locationManager!!)
 
         // get last known location -> if location - lastknownlocation = 200 Meters -> call socket and update
 //        if (locationManager != null )
@@ -76,7 +79,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
         if (isSocketConnected && distance!! >= 200f) {
             Handler(LOOPER).postDelayed({
-                Log.d("TestingLocation", "Update driver location from location changed")
+                Log.d("TestingLocation", "Trying to Update driver location from location changed")
                 try {
                     fn_update(location!!)
                     lastKnownLocation = location
@@ -200,6 +203,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     override fun onConnected() {
         Log.d("TestingLocation", "connected")
         // get last known location -> if location - lastknownlocation = 200 Meters -> call socket and update
+//        if(locationManager != null)
+//            detectAndRemoveMock(NashmiApplication.instance!!.baseContext, locationManager!!)
+
         if (locationManager != null && lastKnownLocation == null)
             lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
 
@@ -307,7 +313,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             mExplosionField = ExplosionField.attach2Window(MainActivity.instance)
 
 
-
+//        if (locationManager != null)
+//            detectAndRemoveMock(NashmiApplication.instance!!.baseContext, locationManager!!)
         connectivityReceiver = ConnectivityReceiver()
         fn_getlocation()
         connection!!.connect()
@@ -653,6 +660,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 
     fun updateDriverLocation(latitude: Double, longitude: Double) {
+        Log.d("TestingLocation ", "Finally updating location")
+
         val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         location.latitude = latitude
         location.longitude = longitude
@@ -674,7 +683,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     @SuppressLint("MissingPermission")
     private fun fn_getlocation() {
+        Log.d("TestingLocation", "gettingLocationForFirstTime")
         locationManager = applicationContext.getSystemService(LOCATION_SERVICE) as LocationManager
+        Log.d("TestingLocation", "gettingLocationForFirstTime " + locationManager.toString())
+
+//        if (locationManager != null)
+//            detectAndRemoveMock(NashmiApplication.instance!!.baseContext, locationManager!!)
+
         isGPSEnable = locationManager!!.isProviderEnabled(LocationManager.GPS_PROVIDER)
 
         try {
@@ -683,6 +698,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
                 locationManager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 50f, this)
                 if (locationManager != null) {
                     location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+
                     if (location != null) {
                         Log.e("latitude", location!!.getLatitude().toString() + "")
                         Log.e("longitude", location!!.getLongitude().toString() + "")
@@ -733,25 +749,26 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             try {
                 if (locationManager != null && location == null)
                     location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
-                Log.d("TestingLocation - TimerTask - location lat ", location?.latitude.toString() + " long " + location?.longitude.toString())
+
+//                Log.d("TestingLocation - TimerTask - location lat ", location?.latitude.toString() + " long " + location?.longitude.toString())
 
 
                 if (locationManager != null && lastKnownLocation == null)
                     lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
 
                 val distance = location?.distanceTo(lastKnownLocation)
-                Log.d("TestingLocation - TimerTask - distance", distance.toString())
-                Log.d("TestingLocation - TimerTask - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
+//                Log.d("TestingLocation - TimerTask - distance", distance.toString())
+//                Log.d("TestingLocation - TimerTask - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
 
 
                 if (isSocketConnected && distance!! >= 200f)
                     mHandler.post {
-                        Log.d("TestingLocation - TimerTask ", "Update driver location from timer")
+//                        Log.d("TestingLocation - TimerTask ", "Update driver location from timer")
                         if (location != null) {
                             try {
                                 fn_update(location!!)
                                 lastKnownLocation = location
-                                Log.d("TestingLocation - TimerTask - lastKnownLocation after lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
+//                                Log.d("TestingLocation - TimerTask - lastKnownLocation after lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
 
                             } catch (e: WebsocketNotConnectedException) {
                                 e.printStackTrace()
@@ -767,8 +784,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     }
 
     fun fn_update(location: Location = this.location!!) {
-        if (isSocketConnected)
+        if (isSocketConnected && !isMockLocation(location)) {
+            Log.d("TestingLocation", "isFromMock "+ isMockLocation(location).toString())
             updateDriverLocation(location.latitude, location.longitude)
+
+        } else {
+            Log.d("TestingLocation", "isFromMock "+ isMockLocation(location).toString())
+
+            doToast(NashmiApplication.instance!!.applicationContext, "Location is Mocked " + isMockLocation(location).toString())
+        }
     }
 
 
@@ -1110,6 +1134,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         //schedule the timer, to wake up every 1 second
         timer!!.schedule(timerTask, 1000, 1000) //
     }
+
+//    fun detectAndRemoveMock(context: Context, lm: LocationManager) {
+//        Log.d("TestingLocation", "Detecting Mock Location " + isMockSettingsON(context).toString() + " " + areThereMockPermissionApps(context).toString())
+//        if (isMockSettingsON(context) || areThereMockPermissionApps(context))
+//            removeTestProvider(lm)
+//    }
 
 
 }
