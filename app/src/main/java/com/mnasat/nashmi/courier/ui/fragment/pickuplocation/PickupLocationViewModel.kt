@@ -7,6 +7,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import android.util.Log
 import androidx.lifecycle.viewModelScope
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
@@ -167,6 +168,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
     fun listenToOrderDismiss() {
         SocketService.instance?.subscribe(ORDERED_DISMISSED, HubEventListener {
+            FastSave.getInstance().deleteValue(ORDER_ID)
             Log.d("PickupLocationViewModel", "" + it.arguments[0])
             if (it!!.arguments[0] != null) {
                 isOrderDismissedValue = true

@@ -114,6 +114,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private val myBinder = LocalBinder()
     var connection: HubConnection? = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
     var trackingConnection: HubConnection? = WebSocketHubConnectionP2(TRACKING_URL, TOKEN)
+    //   var trackingConnection: HubConnection? = WebSocketHubConnectionP2("http://10.1.10.110/trackcourier", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIrMjAxMjkwMDAwOTk5LTUiLCJqdGkiOiI3NTVkOTYzNy02MzJhLTRjYTQtYmQ5Mi03OGJlYmQ1ODAyMjMiLCJVc2VyTmFtZSI6IisyMDEyOTAwMDA5OTktNSIsIlVzZXJJZCI6IjNiZDhhNzg1LWI4MTItNDg5Zi1iMTZmLTE2N2RjNzk2NWUyYSIsIlVzZXJUeXBlIjoiNSIsIlVzZXJMYW5ndWFnZSI6ImFyLVNBIiwiUGhvbmVOdW1iZXIiOiIrMjAxMjkwMDAwOTk5IiwiQ29tcGxldGVkUHJvZmlsZSI6IkZhbHNlIiwiRmNtVG9rZW4iOiIiLCJIYXNQYXNzd29yZCI6IkZhbHNlIiwibmJmIjoxNTgyNTM5MjE3LCJleHAiOjE1ODI1NDI4MTcsImlzcyI6Imh0dHA6Ly9zdGFnZS5uYXNobWkuY28vIiwiYXVkIjoiaHR0cDovL3N0YWdlLm5hc2htaS5jby8ifQ.O84afk7dYy3jsoK9ZJRqVJUamHl5GcibCR-l-uzNmyg")
+
     private var event: String? = null
     private var parameters: Any? = null
     var isFirstLaunch: Int = 0
@@ -468,6 +470,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             trackingConnection = WebSocketHubConnectionP2(TRACKING_URL, TOKEN)
+            //          trackingConnection = WebSocketHubConnectionP2("http://10.1.10.110/trackcourier", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIrMjAxMjkwMDAwOTk5LTUiLCJqdGkiOiI3NTVkOTYzNy02MzJhLTRjYTQtYmQ5Mi03OGJlYmQ1ODAyMjMiLCJVc2VyTmFtZSI6IisyMDEyOTAwMDA5OTktNSIsIlVzZXJJZCI6IjNiZDhhNzg1LWI4MTItNDg5Zi1iMTZmLTE2N2RjNzk2NWUyYSIsIlVzZXJUeXBlIjoiNSIsIlVzZXJMYW5ndWFnZSI6ImFyLVNBIiwiUGhvbmVOdW1iZXIiOiIrMjAxMjkwMDAwOTk5IiwiQ29tcGxldGVkUHJvZmlsZSI6IkZhbHNlIiwiRmNtVG9rZW4iOiIiLCJIYXNQYXNzd29yZCI6IkZhbHNlIiwibmJmIjoxNTgyNTM5MjE3LCJleHAiOjE1ODI1NDI4MTcsImlzcyI6Imh0dHA6Ly9zdGFnZS5uYXNobWkuY28vIiwiYXVkIjoiaHR0cDovL3N0YWdlLm5hc2htaS5jby8ifQ.O84afk7dYy3jsoK9ZJRqVJUamHl5GcibCR-l-uzNmyg")
             connection!!.connect()
             trackingConnection!!.connect()
             connection?.addListener(this)

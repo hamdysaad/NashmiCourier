@@ -34,6 +34,7 @@ import java.util.*
 import java.util.concurrent.TimeUnit
 import android.util.Base64
 import android.util.LayoutDirection
+import android.util.Log
 import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
@@ -124,6 +125,7 @@ fun loginWithFirebaseUI(fragmentActivity: androidx.fragment.app.FragmentActivity
 
 fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, phoneNumber: String, callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks) {
 
+    Log.v("loginWithFirebase", "verifyPhoneNumber $phoneNumber")
     if (phoneNumber.isNotEmpty()) {
         PhoneAuthProvider.getInstance().verifyPhoneNumber(
                 phoneNumber,      // Phone number to verify
@@ -302,7 +304,7 @@ fun makeCall(activity: Activity, phoneNumber: String) {
         intent.data = Uri.parse("tel:$phoneNumber")
         activity.startActivity(intent)
     } else {
-       return
+        return
     }
 }
 
