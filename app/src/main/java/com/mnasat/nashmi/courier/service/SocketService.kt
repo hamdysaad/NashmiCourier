@@ -6,6 +6,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.*
+import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.PixelFormat
@@ -24,15 +25,19 @@ import android.util.Log
 import android.view.*
 import android.widget.ImageView
 import android.widget.RelativeLayout
+import android.widget.Toast
+import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.*
 import androidx.lifecycle.Observer
 import com.andremion.counterfab.CounterFab
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.gms.location.*
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService.Companion.NOTIFICATION_CHANNEL_ID
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
+import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.utilites.Globals
@@ -68,8 +73,17 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 //        if (locationManager != null )
 //            lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
 
-        if (locationManager != null && lastKnownLocation == null)
-            lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+//        if (locationManager != null && lastKnownLocation == null)
+//            lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+        if(locationRequest == null)
+            createLocationRequest()
+        if (locationRequest != null && lastKnownLocation == null){
+            fusedLocationClient.lastLocation.addOnSuccessListener {
+                if (it == null) return@addOnSuccessListener
+                lastKnownLocation = it
+            }
+        }
+
 
         val distance = location?.distanceTo(lastKnownLocation)
         Log.d("TestingLocation - onLocationChanged - distance", distance.toString())
@@ -109,7 +123,25 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     }
 
+
+     var  locationRequest = LocationRequest()
+
+
+
+
+     var fusedLocationClient = LocationServices.getFusedLocationProviderClient(NashmiApplication.instance!!.applicationContext)
+     var locationCallback  = object : LocationCallback() {
+        override fun onLocationResult(p0: LocationResult) {
+            super.onLocationResult(p0)
+
+//                lastKnownLocation = p0.lastLocation
+
+        }
+    }
+
+
     var mCurrentService: SocketService? = null
+
 
     var notificationSound: Uri? = null
     private var isServiceFinished: Boolean = false
@@ -128,7 +160,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     private val mHandler = Handler()
     private var mTimer: Timer? = null
     var notify_interval: Long = 60000
-    var isGPSEnable = false
+//    var isGPSEnable = false
     private lateinit var connectivityReceiver: ConnectivityReceiver
     val LOOPER = Looper.getMainLooper()
     val TIMER_DELAY = 60000L
@@ -206,8 +238,20 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 //        if(locationManager != null)
 //            detectAndRemoveMock(NashmiApplication.instance!!.baseContext, locationManager!!)
 
-        if (locationManager != null && lastKnownLocation == null)
-            lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+//        if (locationManager != null && lastKnownLocation == null)
+//            lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+
+        if(locationRequest == null){
+            createLocationRequest()
+        }
+
+        if (locationRequest != null && lastKnownLocation == null){
+            fusedLocationClient.lastLocation.addOnSuccessListener {
+                if (it == null) return@addOnSuccessListener
+                lastKnownLocation = it
+            }
+        }
+
 
 
         isSocketConnected = true
@@ -242,6 +286,48 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
         }, SEND_MESSAGE_DELAY)
 
         subscribeSocketError()
+    }
+
+    private fun createLocationRequest() {
+        if (!isLocationServiceEnabled(NashmiApplication.instance!!.applicationContext)) {
+            Toast.makeText(NashmiApplication.instance!!.applicationContext, "please open GPS", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+
+
+        val batteryLevel = BatteryReceiver.percentage.value
+
+        when (batteryLevel) {
+            in 90..100 -> {
+                locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+            }
+            in 70..89 -> {
+                locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
+            }
+            else -> {
+                locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
+            }
+        }
+
+        locationRequest.interval = 10000
+        locationRequest.fastestInterval = 5000
+
+        val builder = LocationSettingsRequest.Builder()
+                .addLocationRequest(locationRequest)
+
+        val client = LocationServices.getSettingsClient(NashmiApplication.instance!!.baseContext)
+        val task = client.checkLocationSettings(builder.build())
+
+        task.addOnSuccessListener {
+//            if (ActivityCompat.checkSelfPermission(NashmiApplication.instance!!.baseContext,
+//                            android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+//                ActivityCompat.requestPermissions(activity,
+//                        arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
+//                        1)
+//            }
+            fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null)
+        }
     }
 
     override fun onMessage(message: HubMessage?) {
@@ -690,21 +776,34 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 //        if (locationManager != null)
 //            detectAndRemoveMock(NashmiApplication.instance!!.baseContext, locationManager!!)
 
-        isGPSEnable = locationManager!!.isProviderEnabled(LocationManager.GPS_PROVIDER)
+//        isGPSEnable = locationManager!!.isProviderEnabled(LocationManager.GPS_PROVIDER)
 
         try {
-            if (isGPSEnable) {
-                location = null
-                locationManager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 50f, this)
-                if (locationManager != null) {
-                    location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+//            if (isGPSEnable) {
+//                location = null
+//                locationManager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 50f, this)
+//
+//                if(locationRequest == null)
+//                    createLocationRequest()
 
-                    if (location != null) {
-                        Log.e("latitude", location!!.getLatitude().toString() + "")
-                        Log.e("longitude", location!!.getLongitude().toString() + "")
+//                if (locationManager != null) {
+//                    location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+//
+//                    if (location != null) {
+//                        Log.e("latitude", location!!.getLatitude().toString() + "")
+//                        Log.e("longitude", location!!.getLongitude().toString() + "")
+//                    }
+//                }
+
+                if(locationRequest == null)
+                    createLocationRequest()
+                if (locationRequest != null && lastKnownLocation == null){
+                    fusedLocationClient.lastLocation.addOnSuccessListener {
+                        if (it == null) return@addOnSuccessListener
+                        lastKnownLocation = it
                     }
                 }
-            }
+//            }
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
@@ -747,14 +846,36 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
 //                if (location == null)
             try {
-                if (locationManager != null && location == null)
-                    location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+
+                if(locationRequest == null)
+                    createLocationRequest()
+                if (locationRequest != null && lastKnownLocation == null){
+                    fusedLocationClient.lastLocation.addOnSuccessListener {
+                        if (it == null) return@addOnSuccessListener
+                        lastKnownLocation = it
+                    }
+                }
+
+                if (locationRequest != null && location == null){
+                    fusedLocationClient.lastLocation.addOnSuccessListener {
+                        if (it == null) return@addOnSuccessListener
+                        location = it
+                    }
+                }
+
+
+
+
+//                if (locationManager != null && location == null)
+//                    location = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+
+
 
 //                Log.d("TestingLocation - TimerTask - location lat ", location?.latitude.toString() + " long " + location?.longitude.toString())
 
 
-                if (locationManager != null && lastKnownLocation == null)
-                    lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+//                if (locationManager != null && lastKnownLocation == null)
+//                    lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
 
                 val distance = location?.distanceTo(lastKnownLocation)
 //                Log.d("TestingLocation - TimerTask - distance", distance.toString())
@@ -763,7 +884,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
                 if (isSocketConnected && distance!! >= 200f)
                     mHandler.post {
-//                        Log.d("TestingLocation - TimerTask ", "Update driver location from timer")
+                        //                        Log.d("TestingLocation - TimerTask ", "Update driver location from timer")
                         if (location != null) {
                             try {
                                 fn_update(location!!)
@@ -785,11 +906,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
 
     fun fn_update(location: Location = this.location!!) {
         if (isSocketConnected && !isMockLocation(location)) {
-            Log.d("TestingLocation", "isFromMock "+ isMockLocation(location).toString())
+            Log.d("TestingLocation", "isFromMock " + isMockLocation(location).toString())
             updateDriverLocation(location.latitude, location.longitude)
 
         } else {
-            Log.d("TestingLocation", "isFromMock "+ isMockLocation(location).toString())
+            Log.d("TestingLocation", "isFromMock " + isMockLocation(location).toString())
 
             doToast(NashmiApplication.instance!!.applicationContext, "Location is Mocked " + isMockLocation(location).toString())
         }

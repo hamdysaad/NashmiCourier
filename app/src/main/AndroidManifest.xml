@@ -196,6 +196,12 @@
             </intent-filter>
         </receiver>
 
+        <receiver android:name=".recievers.BatteryReceiver" >
+        <intent-filter>
+            <action android:name="android.intent.action.BATTERY_LOW" >
+            </action>
+        </intent-filter>
+        </receiver>
 
     </application>
 

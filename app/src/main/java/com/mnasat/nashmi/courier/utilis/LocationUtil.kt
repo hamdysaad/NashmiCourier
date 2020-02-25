@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
+import android.content.pm.PackageManager.NameNotFoundException
 import android.location.Location
 import android.location.LocationManager
 import android.os.Build
@@ -61,7 +62,7 @@ fun areThereMockPermissionApps(context: Context): Boolean {
                     }
                 }
             }
-        } catch (e: PackageManager.NameNotFoundException) {
+        } catch (e: NameNotFoundException) {
             Log.e("Got exception ", e.message.toString())
         }
 

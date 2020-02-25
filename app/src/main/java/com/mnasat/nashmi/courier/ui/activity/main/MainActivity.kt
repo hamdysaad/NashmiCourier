@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
+import android.annotation.SuppressLint
 import androidx.lifecycle.Observer
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -586,7 +587,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mFCMWalletUpdated, IntentFilter(PAYMENT))
-
+//        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
+//                BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
 
 
 
@@ -739,6 +741,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             unregisterReceiver(mSocketOrderReceived)
             unregisterReceiver(mSocketLocationUpdated)
             unregisterReceiver(mFCMWalletUpdated)
+            unregisterReceiver(BatteryUtils.mBatInfoReceiver)
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
@@ -865,6 +868,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 startActivity(Intent(this, NoInternetConnection::class.java))
             }
         })
+
+        this.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+
+
+
     }
 
 
@@ -1125,6 +1133,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
     }
 
+    @SuppressLint("LongLogTag")
     private fun stopWithoutKillingService() {
         Log.d("TestingServiceUtils - main - onDestroy", "calling stop without killing")
 

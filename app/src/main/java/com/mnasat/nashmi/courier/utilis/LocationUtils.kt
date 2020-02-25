@@ -2,21 +2,21 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import androidx.lifecycle.MutableLiveData
-import android.content.IntentSender
 import android.content.pm.PackageManager
 import android.location.Location
-import androidx.core.app.ActivityCompat
+import android.util.Log
 import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import androidx.lifecycle.MutableLiveData
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
-import kotlin.coroutines.resume
-import kotlin.coroutines.suspendCoroutine
+import com.mnasat.nashmi.courier.recievers.BatteryReceiver
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 
 class LocationUtils {
     val currentLatLng = MutableLiveData<LatLng>()
 
-    @SuppressLint("MissingPermission")
+    @SuppressLint("MissingPermission", "LongLogTag")
     fun getCurrentLatLng(activity: Activity) {
         val LOCATION_PERMISSION_REQUEST_CODE = 1
         if (!isLocationServiceEnabled(activity.applicationContext)) {
@@ -41,9 +41,23 @@ class LocationUtils {
             }
         }
 
+        val batteryLevel = BatteryReceiver.percentage.value
+
+        when (batteryLevel) {
+            in 90..100 -> {
+                locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+            }
+            in 70..89 -> {
+                locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
+            }
+            else -> {
+                locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
+            }
+        }
+
         locationRequest.interval = 10000
         locationRequest.fastestInterval = 5000
-        locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+
 
         val builder = LocationSettingsRequest.Builder()
                 .addLocationRequest(locationRequest)
@@ -58,7 +72,7 @@ class LocationUtils {
                         arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
                         LOCATION_PERMISSION_REQUEST_CODE)
             }
-            fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null )
+            fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null)
         }
 
 
@@ -68,18 +82,11 @@ class LocationUtils {
             currentLatLng.value = LatLng(it.latitude, it.longitude)
         }
 
+
     }
 
 
 
-
-
-
-
-
-
-
-
-
-
 }
+
+

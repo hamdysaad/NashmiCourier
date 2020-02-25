@@ -9,11 +9,12 @@ import android.os.BatteryManager
 import android.os.Build
 import android.util.Log
 import android.widget.TextView
+import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 
 
 class BatteryUtils {
-    companion object{
+    companion object {
 
         fun getBatteryPercentage(context: Context): Int {
             return if (Build.VERSION.SDK_INT >= 21) {
@@ -29,15 +30,15 @@ class BatteryUtils {
             }
         }
 
+//        val mBatInfoReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+//            override fun onReceive(ctxt: Context, intent: Intent) {
+//                val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, 0)
+//                Log.d("TestingBattery", "battery "+level.toString())
+//
+//            }
+//        }
 
 
-
-         val mBatInfoReceiver: BroadcastReceiver = object : BroadcastReceiver() {
-            override fun onReceive(ctxt: Context, intent: Intent) {
-                val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, 0)
-                Log.d("TestingBattery", "battery "+level.toString())
-
-            }
-        }
+        val mBatInfoReceiver: BroadcastReceiver = BatteryReceiver()
     }
 }

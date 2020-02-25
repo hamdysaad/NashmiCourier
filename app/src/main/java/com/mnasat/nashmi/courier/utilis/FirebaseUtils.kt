@@ -36,6 +36,11 @@ fun logEvent(fireBaseAnalytics: FirebaseAnalytics,context: Context, eventName: S
     fireBaseAnalytics.logEvent(eventName, bundle)
 }
 
+fun logEvent(context: Context, eventName: String, bundle: Bundle) {
+    val firebaseAnalytics = FirebaseAnalytics.getInstance(context)
+    firebaseAnalytics.logEvent(eventName, bundle)
+}
+
 fun logView(fireBaseAnalytics: FirebaseAnalytics ,activity: Activity) {
     fireBaseAnalytics.setCurrentScreen(activity, activity.javaClass.simpleName, null /* class override */)
 }

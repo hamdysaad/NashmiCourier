@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -39,6 +40,7 @@ import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
@@ -124,6 +126,14 @@ fun loginWithFirebaseUI(fragmentActivity: androidx.fragment.app.FragmentActivity
 
 
 fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, phoneNumber: String, callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks) {
+
+
+    val bundle = Bundle()
+    bundle.putString(FirebaseAnalytics.Param.METHOD, fragmentActivity.javaClass.name)
+    bundle.putString(FirebaseAnalytics.Param.CONTENT_TYPE, phoneNumber)
+    bundle.putString(FirebaseAnalytics.Param.ORIGIN, fragmentActivity.packageName)
+    bundle.putString(FirebaseAnalytics.Param.START_DATE, System.currentTimeMillis().toString())
+    logEvent(fragmentActivity, "FireBaseVerify", bundle)
 
     Log.v("loginWithFirebase", "verifyPhoneNumber $phoneNumber")
     if (phoneNumber.isNotEmpty()) {
