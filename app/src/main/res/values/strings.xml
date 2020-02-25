@@ -415,6 +415,7 @@
     <string name="cant_upload_this_image">cant upload this image</string>
     <string name="client">Client</string>
     <string name="store">Store</string>
+    <string name="notification_sound">Notification sound</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

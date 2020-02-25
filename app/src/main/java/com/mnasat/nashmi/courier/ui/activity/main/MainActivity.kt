@@ -491,7 +491,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 //        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
 
 
-
         orderProcessViewModel.rateStatusCode.observe(this, Observer {
             if (it == null)
                 return@Observer
@@ -790,7 +789,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
 
             override fun onDrawerOpened(drawerView: View) {
-                SocketService.instance!!.fn_update()
+                try {
+                    SocketService.instance!!.fn_update()
+                } catch (e: Exception) {
+                }
+
+
             }
 
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
