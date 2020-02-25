@@ -425,6 +425,7 @@
     <string name="cant_upload_this_image">لا يمكن رفع هذه الصورة</string>
     <string name="client">العميل</string>
     <string name="store">المتجر</string>
+    <string name="notification_sound">صوت الإشعار</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

@@ -65,6 +65,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
             if (Locale.getDefault().language == "en") {
                 tvAppLangText.text = getString(R.string.english)
                 aboutAppArrow.rotationY = 180f
+                notificationSoundAppArrow.rotationY = 180f
                 appLangArrow.rotationY = 180f
                 questionsAndAnswersArrow.rotationY = 180f
                 shqardyArrow.rotationY = 180f
@@ -117,6 +118,10 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
             openWebViewActivity(driverAbout!!, activity!!.getString(R.string.about_us), activity!!)
             remoteConfig.fetch(cacheExpiration!!)
             remoteConfig.activateFetched()
+        }
+
+        RxView.clicks(notificationSoundContainer).subscribe {
+            NotificationUtils.openSetting(activity!!)
         }
 
         RxView.clicks(appLangContainer).subscribe {
@@ -233,10 +238,6 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
     }
 
 
-
-
-
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
         super.onActivityResult(requestCode, resultCode, intent)
         if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
@@ -246,7 +247,6 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
 
         }
     }
-
 
 
 }
