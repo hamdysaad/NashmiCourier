@@ -67,19 +67,14 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
 
         val distance = location?.distanceTo(lastKnownLocation)
-        Log.d("TestingLocation - onLocationChanged - distance", distance.toString())
-        Log.d("TestingLocation - onLocationChanged - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
 
-        doToast(NashmiApplication.instance!!.baseContext, "onLocationChanged - distance" + distance.toString())
 
 
         var maxDistance = if(FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 200f else 50f
 
         if (isSocketConnected && distance!! >= maxDistance) {
             Handler(LOOPER).postDelayed({
-                Log.d("TestingLocation", "Trying to Update driver location from location changed")
-                Log.d("TestingLocation - onLocationChanged - lastKnownLocation after lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString()+ " distance "+distance.toString())
-                Log.d("TestingLocation - onLocationChanged - maxDistance ","maxDistance "+maxDistance.toString())
+
                 try {
                     fn_update(location!!)
                     lastKnownLocation = location
@@ -202,9 +197,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
     @SuppressLint("MissingPermission")
     override fun onConnected() {
         Log.d("TestingLocation", "connected")
-        // get last known location -> if location - lastknownlocation = 200 Meters -> call socket and update
-//        if(locationManager != null)
-//            detectAndRemoveMock(NashmiApplication.instance!!.baseContext, locationManager!!)
+
 
         if (locationManager != null && lastKnownLocation == null)
             lastKnownLocation = locationManager!!.getLastKnownLocation(LocationManager.GPS_PROVIDER)
@@ -313,8 +306,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LocationListene
             mExplosionField = ExplosionField.attach2Window(MainActivity.instance)
 
 
-//        if (locationManager != null)
-//            detectAndRemoveMock(NashmiApplication.instance!!.baseContext, locationManager!!)
+
         connectivityReceiver = ConnectivityReceiver()
         fn_getlocation()
         connection!!.connect()
