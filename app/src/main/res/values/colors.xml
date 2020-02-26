@@ -23,6 +23,7 @@
   <color name="gainsboro_1">#dcdcdc</color>
   <color name="platinum_1">#e6e6e6</color>
   <color name="silver">#b9b9b9</color>
+  <color name="oxford_blue">#142c48</color>
   <color name="silver_1">#FFBFBFBF</color>
   <color name="unitednationsblue">#5282f0</color>
   <color name="quantum_vanillaredA700">#d50000</color>
@@ -57,6 +58,7 @@
   <color name="darkjunglegreen">#191919</color>
   <color name="transparent">#00000000</color>
   <color name="colorCardView">#f7f7f7</color>
+  <color name="colorCardView_50">#95F7F7F7</color>
   <color name="grey_200">#EEEEEE</color>
   <color name="grey_500">#a4a4a4</color>
   <color name="grey_100">#F5F5F5</color>
