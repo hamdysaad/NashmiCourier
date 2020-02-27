@@ -44,6 +44,7 @@ object MapUtils {
 
 
 }
+
 fun openGoogleMap(context: Context, latitude: Double, longitude: Double) {
     val uri = String.format(Locale.ENGLISH, "geo:%f,%f", latitude, longitude)
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
@@ -82,7 +83,7 @@ fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng, activity: Act
                         val directionPositionList: java.util.ArrayList<LatLng> = leg.directionPoint
                         val polylineOptions: PolylineOptions = DirectionConverter.createPolyline(activity, directionPositionList, 5, activity!!.resources.getColor(R.color.yellow_orange))
                         map.addPolyline(polylineOptions)
-                       // isDirectionDrawn = true
+                        // isDirectionDrawn = true
 
                     } else {
                         // Do something
@@ -96,9 +97,6 @@ fun getDirections(pickupLocation: LatLng, dropOffLocation: LatLng, activity: Act
                 }
             })
 }
-
-
-
 
 
 @SuppressLint("LogNotTimber")
@@ -241,14 +239,19 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
 
 
 fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String, activity: Activity) {
-   val uri = """http://maps.google.com/maps?saddr=$sourceLat,$sourceLng&daddr=$destinationLat,$destinationLng"""
-  //  val uri = """http://maps.google.com/maps?daddr=$destinationLat,$destinationLng"""
-    val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-    mapIntent.setPackage("com.google.android.apps.maps")
-    if (mapIntent.resolveActivity(activity!!.packageManager) != null) {
-        mapIntent.setClassName("com.google.android.apps.maps", "com.google.android.maps.MapsActivity")
-        activity.startActivity(mapIntent)
+    try {
+
+        val uri = """http://maps.google.com/maps?saddr=$sourceLat,$sourceLng&daddr=$destinationLat,$destinationLng"""
+        //  val uri = """http://maps.google.com/maps?daddr=$destinationLat,$destinationLng"""
+        val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
+        mapIntent.setPackage("com.google.android.apps.maps")
+        if (mapIntent.resolveActivity(activity!!.packageManager) != null) {
+            mapIntent.setClassName("com.google.android.apps.maps", "com.google.android.maps.MapsActivity")
+            activity.startActivity(mapIntent)
+        }
+    } catch (e: Exception) {
     }
+
 }
 
 /* @SuppressLint("LogNotTimber")

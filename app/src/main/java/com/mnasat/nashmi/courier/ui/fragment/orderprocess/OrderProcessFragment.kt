@@ -59,6 +59,7 @@ import com.oguzdev.circularfloatingactionmenu.library.FloatingActionMenu
 import com.oguzdev.circularfloatingactionmenu.library.SubActionButton*/
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.coroutines.*
+import java.lang.Exception
 import java.lang.NullPointerException
 import kotlin.coroutines.CoroutineContext
 
@@ -462,11 +463,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     return
                 }
 
-                loadNavigationView("" + response.order.pickupLocation.latitude,
-                        "" + response.order.pickupLocation.longitude,
-                        "" + response.order.dropOffLocation.latitude,
-                        "" + response.order.dropOffLocation.longitude
-                        , activity!!)
+
+                try {
+                    loadNavigationView("" + response.order.pickupLocation.latitude,
+                            "" + response.order.pickupLocation.longitude,
+                            "" + response.order.dropOffLocation.latitude,
+                            "" + response.order.dropOffLocation.longitude
+                            , activity!!)
+                } catch (e: Exception) {
+                }
+
 
             }
 
@@ -476,11 +482,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     return
                 }
 
-                loadNavigationView("" + oldLocationLat,
-                        "" + oldLocationLong,
-                        "" + response.order.pickupLocation.latitude,
-                        "" + response.order.pickupLocation.longitude
-                        , activity!!)
+                try {
+                    loadNavigationView("" + oldLocationLat,
+                            "" + oldLocationLong,
+                            "" + response.order.pickupLocation.latitude,
+                            "" + response.order.pickupLocation.longitude
+                            , activity!!)
+                } catch (e: Exception) {
+                }
+
 
             }
 
@@ -702,7 +712,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (it.response.order.deliveryFeeAfterDiscount != it.response.order.deliveryFee) {
                     isThereDiscount = true
                     deliveryFeeAfterDiscount = it.response.order.deliveryFeeAfterDiscount
-                    tv_order_cost_driver_process.text = ( it.response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                    tv_order_cost_driver_process.text = (it.response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
                 } else {
                     tv_order_cost_driver_process.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                     isThereDiscount = false

@@ -98,9 +98,9 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
     private fun observeDeleteBankAccount() {
         model.message.observe(viewLifecycleOwner, Observer {
-            if (it == STATUS_Failure){
+            if (it == STATUS_Failure) {
                 dialog?.dismiss()
-                Toast.makeText(activity,it,Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, it, Toast.LENGTH_SHORT).show()
             }
 
         })
@@ -108,14 +108,18 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
             if (it == null) return@Observer
             dialog?.dismiss()
             if (it.status == STATUS_SUCCESS) {
-                bankAccountsList.removeAt(deletedBankItemPosition)
-                bankAccountsAdapter!!.notifyItemRemoved(deletedBankItemPosition)
+                try {
+                    bankAccountsList.removeAt(deletedBankItemPosition)
+                    bankAccountsAdapter!!.notifyItemRemoved(deletedBankItemPosition)
+                } catch (e: java.lang.Exception) {
+                }
+
             }
         })
     }
 
 
-    private fun observeSetPrimaryBankAccount(){
+    private fun observeSetPrimaryBankAccount() {
         model.primaryLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
 
@@ -132,7 +136,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = BankAccountsAdapter(bankAccountsList, activity!!,this)
+        bankAccountsAdapter = BankAccountsAdapter(bankAccountsList, activity!!, this)
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
@@ -162,7 +166,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
             try {
-                Log.d(TAG,"OnActivityResult")
+                Log.d(TAG, "OnActivityResult")
                 if (NetworkingUtils.isNetworkConnected) {
                     model.getBankAccounts()
                 }

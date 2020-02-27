@@ -14,14 +14,15 @@ import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import kotlinx.android.synthetic.main.item_bank_accounts.view.*
+import java.lang.Exception
 import java.util.ArrayList
 
-class BankAccountsAdapter (var bankAccountsList: ArrayList<Item>,var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>(){
+class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
 
 
     interface OnBankAccountAdapterListener {
-        fun onItemRemoved(position: Int,bankId: String)
-        fun onSetPrimary(position: Int,oldPosition: Int,accountId: String)
+        fun onItemRemoved(position: Int, bankId: String)
+        fun onSetPrimary(position: Int, oldPosition: Int, accountId: String)
     }
 
     var primaryAccountPosition = -1
@@ -37,24 +38,27 @@ class BankAccountsAdapter (var bankAccountsList: ArrayList<Item>,var mContext: C
         holder.tvBankName.text = bankAccountsList[position].bankName
         holder.tvAccountNumber.text = bankAccountsList[position].number
 
-        if (bankAccountsList[position].isPrimary){
+        if (bankAccountsList[position].isPrimary) {
             primaryAccountPosition = position
             holder.ivPrimary.setImageResource(R.drawable.ic_primary_active)
-        }else{
+        } else {
             holder.ivPrimary.setImageResource(R.drawable.ic_primary_dimmed)
         }
 
         holder.deleteButton.setOnClickListener {
             try {
-                mListener.onItemRemoved(position,bankAccountsList[position].id)
+                mListener.onItemRemoved(position, bankAccountsList[position].id)
 
-            }catch (e: IndexOutOfBoundsException){
+            } catch (e: IndexOutOfBoundsException) {
                 e.printStackTrace()
             }
         }
 
         holder.setPrimaryBtn.setOnClickListener {
-            mListener.onSetPrimary(position,primaryAccountPosition,bankAccountsList[position].id)
+            try {
+                mListener.onSetPrimary(position, primaryAccountPosition, bankAccountsList[position].id)
+            } catch (e: Exception) {
+            }
         }
 
 

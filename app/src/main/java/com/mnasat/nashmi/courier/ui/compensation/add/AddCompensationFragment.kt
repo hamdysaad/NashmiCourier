@@ -507,8 +507,11 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
     }
 
     override fun onClickOkNumber() {
-        (activity as CompensationActivity).navController!!.popBackStack()
-        (activity as CompensationActivity).navController!!.navigate(R.id.compensationListFragment)
+        try {
+            (activity as CompensationActivity).navController!!.popBackStack()
+            (activity as CompensationActivity).navController!!.navigate(R.id.compensationListFragment)
+        } catch (e: java.lang.Exception) {
+        }
     }
 
 
