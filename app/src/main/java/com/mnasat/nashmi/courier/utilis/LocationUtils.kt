@@ -14,6 +14,8 @@ import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 
 class LocationUtils {
+
+    private lateinit var batteryReceiver: BatteryReceiver
     val currentLatLng = MutableLiveData<LatLng>()
 
     @SuppressLint("MissingPermission", "LongLogTag")
@@ -41,7 +43,9 @@ class LocationUtils {
             }
         }
 
-        val batteryLevel = BatteryReceiver.percentage.value
+        batteryReceiver = BatteryReceiver()
+
+        val batteryLevel = batteryReceiver.percentage.value
 
         when (batteryLevel) {
             in 90..100 -> {
