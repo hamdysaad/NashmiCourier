@@ -39,6 +39,7 @@ import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.side_menu.MenuModel
+import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
@@ -443,6 +444,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var authViewModel: AuthViewModel
 
+    private lateinit var batteryReceiver: BatteryReceiver
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -864,6 +866,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun registerBroadcastReceiver() {
         connectivityReceiver = ConnectivityReceiver()
+        batteryReceiver = BatteryReceiver()
+
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
@@ -873,7 +877,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
         })
 
-        this.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+
 
 
 
@@ -1289,6 +1293,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
             unregisterReceiver(connectivityReceiver)
             unregisterReceiver(mFCMOrderCancelledBySystem)
+            unregisterReceiver(batteryReceiver)
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }

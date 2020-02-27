@@ -128,6 +128,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     }
 
+    private lateinit var batteryReceiver: BatteryReceiver
     private var isFromListQueue = false
     private var orderReceivedCounter: Int = 0
     private var isInBolygon: Boolean? = null
@@ -192,6 +193,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        batteryReceiver = BatteryReceiver()
+
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity!!)
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(p0: LocationResult) {
@@ -1310,7 +1314,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     @SuppressLint("LongLogTag")
     fun observeLocationRequestPriority(){
-        BatteryReceiver.percentage.observe(this, Observer {
+        batteryReceiver.percentage.observe(this, Observer {
             when (it) {
                 in 90..100 -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
