@@ -1045,7 +1045,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         try {
             when {
                 isOrderFromSocket -> {
-                    tvTotalCost.text = "" + (response?.price + response.order.extraStoreFee)
+                    tvTotalCost.text = "" + (response?.order.deliveryFeeAfterDiscount + response.order.extraStoreFee)
                     if (response?.distance != null) {
                         val calculatedPlaceDistance = round(response?.distance.toFloat(), 1)
                         tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
@@ -1054,7 +1054,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
                 }
                 else -> {
-                    tvTotalCost.text = "" + (response?.order.deliveryFee + response.order.extraStoreFee)
+                    tvTotalCost.text = "" + (response?.order.deliveryFeeAfterDiscount + response.order.extraStoreFee)
                     if (response?.order?.distance != null) {
                         val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
                         tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
