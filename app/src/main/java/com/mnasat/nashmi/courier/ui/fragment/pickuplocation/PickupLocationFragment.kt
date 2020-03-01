@@ -1314,7 +1314,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     @SuppressLint("LongLogTag")
     fun observeLocationRequestPriority(){
-        batteryReceiver.percentage.observe(this, Observer {
+        BatteryReceiver.percentage.observe(this, Observer {
             when (it) {
                 in 90..100 -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)

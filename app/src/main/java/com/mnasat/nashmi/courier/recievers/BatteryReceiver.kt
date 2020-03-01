@@ -9,12 +9,18 @@ import androidx.lifecycle.MutableLiveData
 
 class BatteryReceiver : BroadcastReceiver(){
 
+    companion object{
         val percentage: MutableLiveData<Int> = MutableLiveData()
+
+
+    }
 
 
     override fun onReceive(context: Context?, intent: Intent?) {
         val level = intent!!.getIntExtra(BatteryManager.EXTRA_LEVEL, 0)
         percentage.value = level
+        Log.d("TestingBattery", level.toString())
+        Log.d("TestingBattery", percentage.value.toString())
     }
 
 }

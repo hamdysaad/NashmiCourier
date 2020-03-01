@@ -12,12 +12,14 @@ import androidx.lifecycle.MutableLiveData
 class LocationUpdatesBroadcastReceiver : BroadcastReceiver(){
     private val TAG = "LUBroadcastReceiver"
 
-    val locationLiveData = MutableLiveData<Location>()
+    companion object{
+        val locationLiveData = MutableLiveData<Location>()
+    }
 
     val ACTION_PROCESS_UPDATES = "com.mnasat.nashmi.courier.service.locationUpdates.locationupdatespendingintent.action" + ".PROCESS_UPDATES"
 
     override fun onReceive(context: Context, intent: Intent?) {
-        Log.d("TestingLocation", "locationBroadcast onRecieve")
+//        Log.d("TestingLocation", "locationBroadcast onRecieve")
         if (intent != null) {
             val action = intent.action
             if (ACTION_PROCESS_UPDATES == action) {
@@ -25,7 +27,8 @@ class LocationUpdatesBroadcastReceiver : BroadcastReceiver(){
                 if (result != null) {
                    val location = result.lastLocation
                     locationLiveData.value = location
-                    Log.d("TestingLocation", "locationBroadcast onRecieve success "+location.toString())
+//                    Log.d("TestingLocation", "locationBroadcast onRecieve success "+location.toString())
+//                    Log.d("TestingLocation", "locationBroadcast onRecieve liveData "+locationLiveData.value.toString())
 
                 }
             }

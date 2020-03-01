@@ -45,7 +45,7 @@ class LocationUtils {
 
         batteryReceiver = BatteryReceiver()
 
-        val batteryLevel = batteryReceiver.percentage.value
+        val batteryLevel = BatteryReceiver.percentage.value
 
         when (batteryLevel) {
             in 90..100 -> {

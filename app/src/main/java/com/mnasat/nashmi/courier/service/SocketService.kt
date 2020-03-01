@@ -230,56 +230,75 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
         fusedLocationClient.requestLocationUpdates(locationRequest, getPendingIntent())
 
-
-
-        locationUpdatesBroadcastReceiver.locationLiveData.observe(this,  androidx.lifecycle.Observer  {
-            location = it
-            Log.d("TestingLocation", "Finishing Location " + location)
-        })
-
         if (lastKnownLocation == null) {
             Log.d("TestingLocation", "LastKnwonLocation is null")
 
             getLastLocation()
         }
+        Log.d("TestingLocation", "location = " + location.toString())
+
+//        Handler(LOOPER).post {
+//            BatteryReceiver.percentage.observe(this, Observer {
+//                Log.d("TestingLocation", "Calling check battery " + it.toString())
+//                when (it) {
+//                    in 90..100 -> {
+//                        locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+//                        Log.d("TestingLocation", "changing priority to High " + locationRequest.priority.toString())
+//                    }
+//                    in 70..89 -> {
+//                        locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
+//                        Log.d("TestingLocation", "changing priority to balanced " + locationRequest.priority.toString())
+//
+//                    }
+//                    in 69 downTo 0 -> {
+//                        locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
+//                        Log.d("TestingLocation", "changing priority to low " + locationRequest.priority.toString())
+//
+//                    }
+//                }
+//            })
+//        }
 
 
+        Handler(LOOPER).post {
+            LocationUpdatesBroadcastReceiver.locationLiveData.observe(this, androidx.lifecycle.Observer {
+                location = it
+                Log.d("TestingLocation", "Finishing Location " + location)
 
-        if (location != null && lastKnownLocation != null) {
-            val distance = location?.distanceTo(lastKnownLocation)
-            Log.d("TestingLocation - onLocationResult - distance", distance.toString())
-            Log.d("TestingLocation - onLocationResult - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
+
+                var maxDistance = if (FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 200f else 50f
+
+                if (location != null && lastKnownLocation != null) {
+                    val distance = location?.distanceTo(lastKnownLocation)
+                    Log.d("TestingLocation - onLocationResult - distance", distance.toString())
+                    Log.d("TestingLocation - onLocationResult - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
 
 
-            if (isSocketConnected && distance!! >= 200f) {
-                Handler(LOOPER).postDelayed({
-                    Log.d("TestingLocation", "Trying to Update driver location from location changed")
-                    try {
-                        if (fn_update(location!!)) {
-                            lastKnownLocation = location
-                            Log.d("TestingLocation - onLocationChanged - lastKnownLocation after lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
-                        }
+                    if (isSocketConnected && distance!! >= maxDistance) {
+                        Handler(LOOPER).postDelayed({
+                            Log.d("TestingLocation", "Trying to Update driver location from location changed")
+                            try {
+                                if (fn_update(location!!)) {
+                                    lastKnownLocation = location
+                                    Log.d("TestingLocation - onLocationChanged - lastKnownLocation after lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
+                                }
 
-                    } catch (e: WebsocketNotConnectedException) {
-                        e.printStackTrace()
+                            } catch (e: WebsocketNotConnectedException) {
+                                e.printStackTrace()
+                            }
+                        }, LOCATION_CHANGE_DELAY)
+
+
                     }
-                }, LOCATION_CHANGE_DELAY)
 
 
-            }
+                }
 
 
+                if (location != null)
+                    onLocationUpdated(location!!)
+            })
         }
-
-        if (location != null)
-            onLocationUpdated(location!!)
-
-
-
-
-
-
-
 
 
 //        fn_getlocation()
@@ -323,7 +342,35 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
         locationRequest.interval = 10000
         locationRequest.fastestInterval = 5000
-        locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+        locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
+
+        val batteryLevel = BatteryReceiver.percentage.value
+        when (batteryLevel) {
+            in 90..100 -> {
+                locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+                Log.d("TestingLocation", "changing priority to High " + locationRequest.priority.toString())
+
+            }
+            in 70..89 -> {
+                locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
+                Log.d("TestingLocation", "changing priority to balanced " + locationRequest.priority.toString())
+
+            }
+            else-> {
+                locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
+                Log.d("TestingLocation", "changing priority to low " + locationRequest.priority.toString())
+
+            }
+        }
+
+
+
+//        BatteryReceiver.percentage.observe(this, Observer {
+//
+//        })
+
+
+
 
         val builder = LocationSettingsRequest.Builder()
                 .addLocationRequest(locationRequest)
@@ -348,15 +395,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
     fun getLastLocation() {
 //        lastKnownLocation = fusedLocationClient.lastLocation.result
-        Log.d("TestingLocation", "gettingLastKnownLocation ")
+//        Log.d("TestingLocation", "gettingLastKnownLocation ")
 
         fusedLocationClient.lastLocation.addOnSuccessListener {
-            if (it == null){
-                Log.d("TestingLocation", "lastknownlocation it = null")
+            if (it == null) {
+//                Log.d("TestingLocation", "lastknownlocation it = null")
                 return@addOnSuccessListener
             }
             lastKnownLocation = it
-            Log.d("TestingLocation", "gettingLastKnownLocation - Success ")
+//            Log.d("TestingLocation", "gettingLastKnownLocation - Success ")
 
 
         }
@@ -418,11 +465,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     var sendDriverLocationModel = SendDriverLocationModel()
 
 
+    @SuppressLint("LongLogTag")
     override fun onCreate() {
         super.onCreate()
 
 
-        init()
 
 
 
@@ -438,6 +485,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
         connectivityReceiver = ConnectivityReceiver()
         batteryReceiver = BatteryReceiver()
+        observeLocationRequestPriority()
         connection!!.connect()
         trackingConnection!!.connect()
         connection?.addListener(this)
@@ -463,34 +511,36 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             }
         })
 
+        val level = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+        registerReceiver(batteryReceiver, level)
+
+        BatteryReceiver.percentage.observe(this, Observer {
+            when (it) {
+                in 90..100 -> {
+                    locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+                    Log.d("TestingLocation", "changing priority to High "+locationRequest.priority.toString())
+                }
+                in 70..89 -> {
+                    locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
+                    Log.d("TestingLocation", "changing priority to balanced "+locationRequest.priority.toString())
+
+                }
+                in 69 downTo 0 -> {
+                    locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
+                    Log.d("TestingLocation", "changing priority to low "+locationRequest.priority.toString())
+
+                }
+            }
+        })
+
+
 //        val level = IntentFilter(BatteryManager.EXTRA_LEVEL)
-//        registerReceiver(batteryReceiver, level)
-//        batteryReceiver.percentage.observe(this, Observer {
-//            when (it) {
-//                in 90..100 -> {
-//                    locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-//                    Log.d("TestingLocation", "changing priority to High " + locationRequest.priority.toString())
-//                }
-//                in 70..89 -> {
-//                    locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
-//                    Log.d("TestingLocation", "changing priority to balanced " + locationRequest.priority.toString())
-//
-//                }
-//                in 69 downTo 0 -> {
-//                    locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
-//                    Log.d("TestingLocation", "changing priority to low " + locationRequest.priority.toString())
-//
-//                }
-//            }
-//        })
+
 
 //        Handler(LOOPER).post{
 
 
 //        }
-
-
-
 
 
         setTheme(R.style.AppTheme)
@@ -509,6 +559,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
         onAppForegrounded()
         onAppBackgrounded()
+
+        init()
+
 
 //        fn_getlocation()
     }
@@ -1127,5 +1180,28 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         timer!!.schedule(timerTask, 1000, 1000) //
     }
 
+
+    @SuppressLint("LongLogTag")
+    fun observeLocationRequestPriority(){
+        BatteryReceiver.percentage.observe(this, Observer {
+            when (it) {
+                in 90..100 -> {
+                    locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
+                    Log.d("TestingLocation", "changing priority to High " + locationRequest.priority.toString())
+
+                }
+                in 70..89-> {
+                    locationRequest.setPriority( LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
+                    Log.d("TestingLocation", "changing priority to balanced " + locationRequest.priority.toString())
+
+                }
+                else -> {
+                    locationRequest.setPriority(LocationRequest.PRIORITY_LOW_POWER)
+                    Log.d("TestingLocation", "changing priority to low " + locationRequest.priority.toString())
+
+                }
+            }
+        })
+    }
 
 }
