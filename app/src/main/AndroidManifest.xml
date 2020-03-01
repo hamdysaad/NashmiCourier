@@ -203,6 +203,13 @@
         </intent-filter>
         </receiver>
 
+        <receiver android:name=".service.locationUpdates.LocationUpdatesBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.mnasat.nashmi.courier.service.locationUpdates.locationupdatespendingintent.ACTION_PROCESS_UPDATES" />
+            </intent-filter>
+        </receiver>
+
     </application>
 
 
