@@ -10,6 +10,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -141,7 +142,11 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 */
 
     private fun doLogout(isLoggedOut: Boolean) {
+        if(SocketService.isSocketConnected){
+            MainActivity.instance?.stopService()
+        }
         if (isLoggedOut) {
+
             FCMManager.deleteFCMToken()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()

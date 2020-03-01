@@ -6,7 +6,9 @@ import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -124,6 +126,9 @@ fun refreshToken(responseListener: ResponseListener) {
 
 @Synchronized
 fun logOut() {
+    if(SocketService.isSocketConnected){
+        MainActivity.instance?.stopService()
+    }
     FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "false")
     FastSave.getInstance().clearSession()
     FirebaseAuth.getInstance().signOut()

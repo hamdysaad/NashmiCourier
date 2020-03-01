@@ -792,7 +792,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             override fun onDrawerOpened(drawerView: View) {
                 try {
-                    SocketService.instance!!.fn_update()
+//                    SocketService.instance!!.fn_update()
                 } catch (e: Exception) {
                 }
 

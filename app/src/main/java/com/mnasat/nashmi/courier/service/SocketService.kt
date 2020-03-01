@@ -147,6 +147,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     private var event: String? = null
     private var parameters: Any? = null
     var isFirstLaunch: Int = 0
+    var firstLocationUpdate = false
     var location: Location? = null
     var lastKnownLocation: Location? = null
     private val mHandler = Handler()
@@ -165,8 +166,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     var ivDelete: ImageView? = null
     private var mWindowManager: WindowManager? = null
     private var mDeleteWindowManager: WindowManager? = null
-
-
+    var firstUpdate = false
     private var mOverlayView: View? = null
     private var mDeleteOverlayView: View? = null
     internal var counterFab: CounterFab? = null
@@ -225,6 +225,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     override fun onConnected() {
         Log.d("TestingLocation", "onConnected")
 
+
         isSocketConnected = true
         isFirstLaunch++
 
@@ -265,11 +266,30 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 location = it
                 Log.d("TestingLocation", "Finishing Location " + location)
 
+                if(!firstUpdate && location != null){
+                    var updated = fn_update()
+                    if(updated){
+                        firstUpdate = true
+                    }
+                }
+
+
+//                if (isFirstLaunch == 1 && location != null && firstLocationUpdate == false) {
+//                    Log.d("TestingLocation", "updating for firstTime counter" + isFirstLaunch.toString() + " update is " + fn_update().toString())
+//                    doToast(baseContext, "Updating location for first time")
+//                    if(fn_update()){
+//                        firstLocationUpdate = true
+//                    }
+//                    if (location != null)
+//                        onLocationUpdated(location!!)
+//
+//                }
 
                 var maxDistance = if (FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 200f else 50f
 
                 if (location != null && lastKnownLocation != null) {
                     val distance = location?.distanceTo(lastKnownLocation)
+                    doToast(baseContext, "distance = "+distance.toString())
                     Log.d("TestingLocation - onLocationResult - distance", distance.toString())
                     Log.d("TestingLocation - onLocationResult - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
 
@@ -300,14 +320,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             })
         }
 
+//        Log.d("FinalTest", "location = "+location.toString()+" isFirstLaunch = "+isFirstLaunch.toString())
 
 //        fn_getlocation()
-        if (isFirstLaunch == 1 && location != null) {
-            Log.d("TestingLocation", "updating for firstTime counter" + isFirstLaunch.toString() + " update is " + fn_update().toString())
-            fn_update()
-            if (location != null)
-                onLocationUpdated(location!!)
-        }
+
 
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
@@ -790,6 +806,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     fun updateDriverLocation(latitude: Double, longitude: Double) {
         Log.d("TestingLocation ", "Finally updating location")
 
+        doToast(baseContext, "Location is Updated")
         val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         location.latitude = latitude
         location.longitude = longitude
@@ -836,7 +853,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
         Log.d("TestingLocation", "isFromMock " + isMockLocation(location).toString())
 
-        doToast(NashmiApplication.instance!!.applicationContext, "Location is Mocked " + isMockLocation(location).toString())
+//        doToast(NashmiApplication.instance!!.applicationContext, "Location is Mocked " + isMockLocation(location).toString())
         return false
     }
 
