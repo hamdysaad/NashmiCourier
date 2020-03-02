@@ -62,88 +62,14 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
 
     lateinit var locationRequest: LocationRequest
-
     lateinit var fusedLocationClient: FusedLocationProviderClient
-//    var fusedLocationClient = LocationServices.getFusedLocationProviderClient(NashmiApplication.instance!!.applicationContext)
-//    var locationCallback = object : LocationCallback() {
-//        @SuppressLint("LongLogTag")
-//        override fun onLocationResult(p0: LocationResult) {
-//            super.onLocationResult(p0)
-//            Log.d("TestingLocation", "onLocationResult = " + p0.lastLocation)
-//            Log.d("TestingLocation", "FINAL LOOCATION RESULT "+p0.toString())
-//            Log.d("TestingLocation", "FINAL LOOCATION IN CHANGED "+p0.lastLocation)
-//            location = p0.lastLocation
-//
-//
-//            if(locationRequest != null){
-//                Log.d("TestingLocation", "getting prio form onLocationResult "+locationRequest.priority.toString())
-//
-//            }else {
-//                Log.d("TestingLocation", "cant get prio cos request is null")
-//            }
-//
-//
-//            if (lastKnownLocation == null) {
-//                Log.d("TestingLocation", "LastKnwonLocation is null")
-//
-//                lastKnownLocation = p0.lastLocation
-//            }
-//
-//            if (location != null && lastKnownLocation != null) {
-//                val distance = location?.distanceTo(lastKnownLocation)
-//                Log.d("TestingLocation - onLocationResult - distance", distance.toString())
-//                Log.d("TestingLocation - onLocationResult - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
-//
-//
-//                if (isSocketConnected && distance!! >= 200f) {
-//                    Handler(LOOPER).postDelayed({
-//                        Log.d("TestingLocation", "Trying to Update driver location from location changed")
-//                        try {
-//                            if (fn_update(location!!)) {
-//                                lastKnownLocation = location
-//                                Log.d("TestingLocation - onLocationChanged - lastKnownLocation after lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
-//                            }
-//
-//                        } catch (e: WebsocketNotConnectedException) {
-//                            e.printStackTrace()
-//                        }
-//                    }, LOCATION_CHANGE_DELAY)
-//
-//
-//                }
-//
-//
-//            }
-//
-//            if (location != null)
-//                onLocationUpdated(location!!)
-//        }
-//
-//
-//        override fun onLocationAvailability(p0: LocationAvailability?) {
-//            super.onLocationAvailability(p0)
-//            if(!p0?.isLocationAvailable!!){
-//                Log.d("TestingLocation", "onLocationAvailability = " + p0.toString())
-////                fn_getlocation()
-//            }
-//            else
-//                Log.d("TestingLocation", "onLocationAvailability = " + p0.toString())
-//
-//
-//        }
-//    }
-
-
     var mCurrentService: SocketService? = null
-
-
     var notificationSound: Uri? = null
     private var isServiceFinished: Boolean = false
     private val TAG = SocketService::class.java.simpleName
     private val myBinder = LocalBinder()
     var connection: HubConnection? = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
     var trackingConnection: HubConnection? = WebSocketHubConnectionP2(TRACKING_URL, TOKEN)
-
     private var event: String? = null
     private var parameters: Any? = null
     var isFirstLaunch: Int = 0
@@ -209,7 +135,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 SocketTypes.TRACKING -> trackingConnection?.invoke(this.event, this.parameters)
             }
 
-            Log.d(TAG, "" + event)
         } catch (e: RuntimeException) {
             e.printStackTrace()
             if (NetworkingUtils.isNetworkConnected && e.message!!.trim() == "Notconnected")
@@ -223,48 +148,17 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
     @SuppressLint("MissingPermission", "LongLogTag")
     override fun onConnected() {
-        Log.d("TestingLocation", "onConnected")
-
-
         isSocketConnected = true
         isFirstLaunch++
-
         fusedLocationClient.requestLocationUpdates(locationRequest, getPendingIntent())
 
         if (lastKnownLocation == null) {
-            Log.d("TestingLocation", "LastKnwonLocation is null")
-
             getLastLocation()
         }
-        Log.d("TestingLocation", "location = " + location.toString())
-
-//        Handler(LOOPER).post {
-//            BatteryReceiver.percentage.observe(this, Observer {
-//                Log.d("TestingLocation", "Calling check battery " + it.toString())
-//                when (it) {
-//                    in 90..100 -> {
-//                        locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-//                        Log.d("TestingLocation", "changing priority to High " + locationRequest.priority.toString())
-//                    }
-//                    in 70..89 -> {
-//                        locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
-//                        Log.d("TestingLocation", "changing priority to balanced " + locationRequest.priority.toString())
-//
-//                    }
-//                    in 69 downTo 0 -> {
-//                        locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
-//                        Log.d("TestingLocation", "changing priority to low " + locationRequest.priority.toString())
-//
-//                    }
-//                }
-//            })
-//        }
-
 
         Handler(LOOPER).post {
             LocationUpdatesBroadcastReceiver.locationLiveData.observe(this, androidx.lifecycle.Observer {
                 location = it
-                Log.d("TestingLocation", "Finishing Location " + location)
 
                 if(!firstUpdate && location != null){
                     var updated = fn_update()
@@ -274,33 +168,17 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 }
 
 
-//                if (isFirstLaunch == 1 && location != null && firstLocationUpdate == false) {
-//                    Log.d("TestingLocation", "updating for firstTime counter" + isFirstLaunch.toString() + " update is " + fn_update().toString())
-//                    doToast(baseContext, "Updating location for first time")
-//                    if(fn_update()){
-//                        firstLocationUpdate = true
-//                    }
-//                    if (location != null)
-//                        onLocationUpdated(location!!)
-//
-//                }
-
                 var maxDistance = if (FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 200f else 50f
 
                 if (location != null && lastKnownLocation != null) {
                     val distance = location?.distanceTo(lastKnownLocation)
-                    doToast(baseContext, "distance = "+distance.toString())
-                    Log.d("TestingLocation - onLocationResult - distance", distance.toString())
-                    Log.d("TestingLocation - onLocationResult - lastKnownLocation before lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
 
 
                     if (isSocketConnected && distance!! >= maxDistance) {
                         Handler(LOOPER).postDelayed({
-                            Log.d("TestingLocation", "Trying to Update driver location from location changed")
                             try {
                                 if (fn_update(location!!)) {
                                     lastKnownLocation = location
-                                    Log.d("TestingLocation - onLocationChanged - lastKnownLocation after lat ", lastKnownLocation?.latitude.toString() + " long " + lastKnownLocation?.longitude.toString())
                                 }
 
                             } catch (e: WebsocketNotConnectedException) {
@@ -319,11 +197,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                     onLocationUpdated(location!!)
             })
         }
-
-//        Log.d("FinalTest", "location = "+location.toString()+" isFirstLaunch = "+isFirstLaunch.toString())
-
-//        fn_getlocation()
-
 
         subscribeToReceivedOrder()
         subscribeToConnectionInfo()
@@ -348,11 +221,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     private fun init() {
-        Log.d("TestingLocation", "calling create location request")
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(NashmiApplication.instance!!.applicationContext)
         locationRequest = LocationRequest()
         if (!isLocationServiceEnabled(NashmiApplication.instance!!.applicationContext)) {
-            Toast.makeText(NashmiApplication.instance!!.applicationContext, "please open GPS", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -364,18 +235,14 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         when (batteryLevel) {
             in 90..100 -> {
                 locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-                Log.d("TestingLocation", "changing priority to High " + locationRequest.priority.toString())
 
             }
             in 70..89 -> {
                 locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
-                Log.d("TestingLocation", "changing priority to balanced " + locationRequest.priority.toString())
 
             }
             else-> {
                 locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
-                Log.d("TestingLocation", "changing priority to low " + locationRequest.priority.toString())
-
             }
         }
 
@@ -401,27 +268,17 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                         arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
                         1)
             }
-            Log.d("TestingLocation", "MOST IMPORTANT REQUESTING LOCATION UPDATES")
-
-//            fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null)
-
-
         }
     }
 
     fun getLastLocation() {
-//        lastKnownLocation = fusedLocationClient.lastLocation.result
-//        Log.d("TestingLocation", "gettingLastKnownLocation ")
+
 
         fusedLocationClient.lastLocation.addOnSuccessListener {
             if (it == null) {
-//                Log.d("TestingLocation", "lastknownlocation it = null")
                 return@addOnSuccessListener
             }
             lastKnownLocation = it
-//            Log.d("TestingLocation", "gettingLastKnownLocation - Success ")
-
-
         }
     }
 
@@ -434,7 +291,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         fusedLocationClient.removeLocationUpdates(getPendingIntent())
         isSocketConnected = false
         isFirstLaunch = RESET_COUNTER
-        Log.d("Socket Service", "disconnected")
 
         if (!isServiceFinished && !isSocketConnected) {
             try {
@@ -450,7 +306,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     override fun onError(exception: Exception?) {
-        Log.e(TAG, "onError :Socket Exception Error")
         exception!!.printStackTrace()
         isSocketConnected = false
 
@@ -484,10 +339,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     @SuppressLint("LongLogTag")
     override fun onCreate() {
         super.onCreate()
-
-
-
-
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             restartForeground()
@@ -534,30 +385,17 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             when (it) {
                 in 90..100 -> {
                     locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-                    Log.d("TestingLocation", "changing priority to High "+locationRequest.priority.toString())
                 }
                 in 70..89 -> {
                     locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
-                    Log.d("TestingLocation", "changing priority to balanced "+locationRequest.priority.toString())
 
                 }
                 in 69 downTo 0 -> {
                     locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
-                    Log.d("TestingLocation", "changing priority to low "+locationRequest.priority.toString())
 
                 }
             }
         })
-
-
-//        val level = IntentFilter(BatteryManager.EXTRA_LEVEL)
-
-
-//        Handler(LOOPER).post{
-
-
-//        }
-
 
         setTheme(R.style.AppTheme)
 
@@ -577,9 +415,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         onAppBackgrounded()
 
         init()
-
-
-//        fn_getlocation()
     }
 
     private fun getPendingIntent(): PendingIntent? {
@@ -598,7 +433,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
             isOrderRecievedLiveData.observe(this, Observer {
                 if (it && !isAppInForeground) {
-                    Log.d(TAG, "App in background")
                     startMainActivity(false)
                 }
                 isOrderRecievedLiveData.postValue(false)
@@ -635,8 +469,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
             val errorType = infoObject!!.get("errorType").asInt
             val message = infoObject.get("message").asString
-            Log.e(TAG, "errorType=$errorType")
-            Log.e(TAG, "message=$message")
             if (errorType == UNAUTHORIZED /*|| errorType == DISALLOWED_OPERATION*/) {
                 try {
                     syncRefreshToken()
@@ -677,7 +509,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         val receiveMessageListner = HubEventListener {
             val jsonData = it!!.arguments[0]
             val jsonObject: JsonObject? = jsonData.asJsonObject
-            Log.d(TAG, "Order received")
             onOrderReceived(jsonObject.toString())
 
             playNewOrderSound()
@@ -688,7 +519,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
             val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
             if (!isAppInForeground) {
-                Log.d(TAG, "Order received in background")
                 isOrderRecievedLiveData.postValue(true)
 
                 if (!pm.isScreenOn) {
@@ -733,7 +563,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         val connectionListner = HubEventListener {
             val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
             connectionId = infoObject!!.get("connectionId").asString
-            Log.e(TAG, "connectionId=$connectionId")
         }
         subscribe(CONNECTION_INFO, connectionListner)
     }
@@ -742,7 +571,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     fun disConnectSocket() {
         if (connection != null) {
             connection!!.disconnect()
-            Log.d("TestingLocation", "disconnect Socket")
         }
     }
 
@@ -761,10 +589,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 trackingConnection!!.disconnect()
                 connection!!.removeListener(this)
                 isSocketConnected = false
-                Log.d("TestingLocation", "Connection is closed")
             } catch (e: Exception) {
                 e.printStackTrace()
-                Log.e("TestingLocation", "connection is null")
             }
             cancelTimer()
 //            locationManager?.removeUpdates(this)
@@ -775,8 +601,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             //to make sure that stopSelf and StopForeground gets called after notification is shown
             stopForeground(true)
 //        stopSelf()
-            Log.d("TestingLocation", "OnDestroy : Service is destroyed")
-
 
             if (mOverlayView != null)
                 mWindowManager?.removeView(mOverlayView)
@@ -786,7 +610,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             }
             ServiceUtils.setStopService(false, applicationContext)
         } else {
-            Log.i("TestingLocation", "onDestroy called")
             // restart the never ending service
             val broadcastIntent = Intent(Globals.RESTART_INTENT)
             sendBroadcast(broadcastIntent)
@@ -804,9 +627,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
 
     fun updateDriverLocation(latitude: Double, longitude: Double) {
-        Log.d("TestingLocation ", "Finally updating location")
 
-        doToast(baseContext, "Location is Updated")
         val location: com.mnasat.nashmi.courier.model.send_driver_location.Location = com.mnasat.nashmi.courier.model.send_driver_location.Location()
         location.latitude = latitude
         location.longitude = longitude
@@ -828,8 +649,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
     @SuppressLint("MissingPermission")
     private fun fn_getlocation() {
-        Log.d("TestingLocation", "gettingLocationForFirstTime")
-
         try {
 
 //            createLocationRequest()
@@ -845,15 +664,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
 
         if (isSocketConnected && !isMockLocation(location)) {
-            Log.d("TestingLocation", "isFromMock " + isMockLocation(location).toString())
             updateDriverLocation(location.latitude, location.longitude)
 
             return true
         }
 
-        Log.d("TestingLocation", "isFromMock " + isMockLocation(location).toString())
-
-//        doToast(NashmiApplication.instance!!.applicationContext, "Location is Mocked " + isMockLocation(location).toString())
         return false
     }
 
@@ -1116,14 +931,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
     fun restartForeground() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            Log.i(TAG, "restarting foreground")
             try {
                 val notification = com.mnasat.nashmi.courier.service.utilites.Notification()
                 startForeground(NOTIFICATION_ID, notification.setNotification(this, "Shagardia", "Listening to orders...", R.drawable.ic_notification))
-                Log.i(TAG, "restarting foreground successful")
                 startTimer()
             } catch (e: Exception) {
-                Log.e(TAG, "Error in notification " + e.message)
             }
         }
     }
@@ -1136,7 +948,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
      */
     override fun onTaskRemoved(rootIntent: Intent?) {
         super.onTaskRemoved(rootIntent)
-        Log.i(TAG, "onTaskRemoved called")
         // restart the never ending service
         val broadcastIntent = Intent(Globals.RESTART_INTENT)
         sendBroadcast(broadcastIntent)
@@ -1159,7 +970,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
      * it sets the timer to print the counter every x seconds
      */
     fun initializeTimerTask() {
-        Log.i(TAG, "initialising TimerTask")
         timerTask = object : TimerTask() {
             override fun run() {
 //                Log.i("in timer", "in timer ++++  " + counter++)
@@ -1186,13 +996,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     fun startTimer() {
-        Log.i(TAG, "Starting timer")
         //set a new Timer - if one is already running, cancel it to avoid two running at the same time
         stoptimertask()
         timer = Timer()
         //initialize the TimerTask's job
         initializeTimerTask()
-        Log.i(TAG, "Scheduling...")
         //schedule the timer, to wake up every 1 second
         timer!!.schedule(timerTask, 1000, 1000) //
     }
@@ -1204,17 +1012,14 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             when (it) {
                 in 90..100 -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
-                    Log.d("TestingLocation", "changing priority to High " + locationRequest.priority.toString())
 
                 }
                 in 70..89-> {
                     locationRequest.setPriority( LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
-                    Log.d("TestingLocation", "changing priority to balanced " + locationRequest.priority.toString())
 
                 }
                 else -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_LOW_POWER)
-                    Log.d("TestingLocation", "changing priority to low " + locationRequest.priority.toString())
 
                 }
             }

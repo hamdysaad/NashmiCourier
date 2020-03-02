@@ -24,7 +24,7 @@ public class Item implements Serializable
     private String name;
     @SerializedName("finalTotal")
     @Expose
-    private Integer finalTotal;
+    private Double finalTotal;
     @SerializedName("orderType")
     @Expose
     private Integer orderType;
@@ -79,11 +79,11 @@ public class Item implements Serializable
         this.name = name;
     }
 
-    public Integer getFinalTotal() {
+    public Double getFinalTotal() {
         return finalTotal;
     }
 
-    public void setFinalTotal(Integer finalTotal) {
+    public void setFinalTotal(Double finalTotal) {
         this.finalTotal = finalTotal;
     }
 
