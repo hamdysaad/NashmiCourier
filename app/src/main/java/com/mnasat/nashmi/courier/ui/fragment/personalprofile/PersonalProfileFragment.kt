@@ -48,6 +48,7 @@ import kotlinx.android.synthetic.main.activity_complete_profile.*
 import kotlinx.android.synthetic.main.activity_complete_profile.view.*
 import kotlinx.android.synthetic.main.fragment_personal_profile.*
 import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
+import kotlinx.android.synthetic.main.fragment_settings.*
 import pl.tajchert.nammu.Nammu
 
 
@@ -205,6 +206,7 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        rootView.layoutDirection = setAppViewDirection()
 
         actions()
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {

@@ -48,7 +48,7 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
 
 
         if (Locale.getDefault().language == "ar")
-            ivBackCompensation.rotationY = 180f
+            ivBackCompensation.rotationY = -180f
 
         ivNewCompensation.setOnClickListener {
             navigateToAddCompensation()
