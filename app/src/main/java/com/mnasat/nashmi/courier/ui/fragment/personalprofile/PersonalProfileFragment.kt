@@ -42,6 +42,7 @@ import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
+import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_complete_profile.*
 import kotlinx.android.synthetic.main.activity_complete_profile.view.*
@@ -50,7 +51,7 @@ import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
 import pl.tajchert.nammu.Nammu
 
 
-class PersonalProfileFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
+class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
     override fun onClick(v: View?) {
         when(v){
             phoneNumberContainer ->{

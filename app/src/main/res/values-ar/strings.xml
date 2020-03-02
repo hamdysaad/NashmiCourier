@@ -427,6 +427,7 @@
     <string name="store">المتجر</string>
     <string name="notification_sound">صوت الإشعار</string>
     <string name="you">انت</string>
+    <string name="new_password_not_matching">New password not matching</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

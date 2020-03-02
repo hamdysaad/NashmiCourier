@@ -14,12 +14,16 @@ import android.view.Window
 import android.widget.*
 import androidx.constraintlayout.widget.Group
 import com.appizona.yehiahd.fastsave.FastSave
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
 import com.jakewharton.rxbinding.widget.RxTextView
 
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.doToast
+import kotlinx.android.synthetic.main.activity_create_password.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 
@@ -135,6 +139,14 @@ class ChangePasswordCustomDialog : View.OnClickListener {
             }
 
             btnConfirm ->{
+                if(etNewPassword?.text.toString().trim()!=etConfirmPassword?.text.toString().trim())
+                {
+                    YoYo.with(Techniques.Shake).duration(500).playOn(etNewPassword)
+                    YoYo.with(Techniques.Shake).duration(500).playOn(etConfirmPassword)
+                    doToast(context!!, context!!.getString(R.string.new_password_not_matching))
+                    return
+                }
+
                 if (NetworkingUtils.isNetworkConnected) {
                     ChangeUserPasswordModel().apply {
                         currentPassword = etCurrentPassword?.text.toString().trim()

@@ -107,7 +107,7 @@ const val MENU_CALL_US = 8
 const val COMPENSATION = 9
 const val SHGRADI_SERVICE = 10
 const val MENU_SETTINGS = 11
-const val MENU_VIDEO_TUTORIAL = 22
+const val MENU_VIDEO_TUTORIAL = 12
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 
 
