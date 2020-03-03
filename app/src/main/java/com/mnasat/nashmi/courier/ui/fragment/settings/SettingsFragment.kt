@@ -27,6 +27,7 @@ import java.util.*
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
@@ -205,10 +206,12 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
     }
 
     private fun doLogout(isLoggedOut: Boolean) {
+        if(SocketService.isSocketConnected){
+            ServiceUtils.setStopService(true, NashmiApplication.instance!!.baseContext)
+            MainActivity.instance?.stopService()
+        }
         if (isLoggedOut) {
-            if(SocketService.isSocketConnected){
-                MainActivity.instance?.stopService()
-            }
+
             val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
             FCMManager.deleteFCMToken()
 //            logoutFromIntercom()

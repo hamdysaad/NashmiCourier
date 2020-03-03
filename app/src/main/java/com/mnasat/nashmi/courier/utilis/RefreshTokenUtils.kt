@@ -127,6 +127,7 @@ fun refreshToken(responseListener: ResponseListener) {
 @Synchronized
 fun logOut() {
     if(SocketService.isSocketConnected){
+        ServiceUtils.setStopService(true, NashmiApplication.instance!!.baseContext)
         MainActivity.instance?.stopService()
     }
     FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "false")
