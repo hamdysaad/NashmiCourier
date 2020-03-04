@@ -20,7 +20,10 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.RegionsListAdapter
 import com.mnasat.nashmi.courier.model.regions.City
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import rx.android.schedulers.AndroidSchedulers
+import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 /**
@@ -32,9 +35,11 @@ class ComplainCustomDialog : View.OnClickListener {
     var dialog: Dialog? = null
     private var tvComplainNumber: TextView? = null
     private var btnSubmit: Button? = null
+    private var activity: Activity? = null
 
-    fun showComplainDialog(orderNumber: String ,activity: Activity) {
-        dialog = Dialog(activity)
+    fun showComplainDialog(orderNumber: String, mActivity: Activity) {
+        dialog = Dialog(mActivity)
+        activity = mActivity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.layout_complain_dialog)
         dialog?.setCancelable(true)
@@ -51,9 +56,15 @@ class ComplainCustomDialog : View.OnClickListener {
     }
 
     override fun onClick(v: View?) {
-        when(v){
-            btnSubmit ->{
-                dialog?.dismiss()
+        when (v) {
+            btnSubmit -> {
+                try {
+                    dialog?.dismiss()
+                    (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+                } catch (e: Exception) {
+                }
+
+
             }
         }
     }
