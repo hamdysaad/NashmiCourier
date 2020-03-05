@@ -208,7 +208,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             createLocationRequest()
         }
 
-        if(locationRequest != null){
+        if (locationRequest != null) {
             observeLocationRequestPriority()
         }
 
@@ -819,8 +819,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             toggleBtnStatus = false
         }
         Handler().postDelayed({
-            progress_bar_pickup_location.visibility = View.GONE
-            MainActivity.instance?.window?.clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+            try {
+                progress_bar_pickup_location.visibility = View.GONE
+                MainActivity.instance?.window?.clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
+            } catch (e: Exception) {
+            }
 
             if (toggleSwitch != null) {
                 toggleSwitch.isEnabled = true
@@ -1054,13 +1057,19 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
                 }
                 else -> {
-                    tvTotalCost.text = "" + (response?.order.deliveryFeeAfterDiscount + response.order.extraStoreFee)
-                    if (response?.order?.distance != null) {
-                        val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
-                        tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
-                        tvAddressDistance?.text = "" + calculatedPlaceDistance + "Km"
+                    try {
+                        tvTotalCost.text = "" + (response?.order.deliveryFeeAfterDiscount + response.order.extraStoreFee)
+                        if (response?.order?.distance != null) {
+                            val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
+                            tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                            tvAddressDistance?.text = "" + calculatedPlaceDistance + "Km"
+
+                        }
+                    }catch (e:Exception)
+                    {
 
                     }
+
 
                 }
             }
@@ -1315,14 +1324,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     @SuppressLint("LongLogTag")
-    fun observeLocationRequestPriority(){
+    fun observeLocationRequestPriority() {
         BatteryReceiver.percentage.observe(this, Observer {
             when (it) {
                 in 90..100 -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
                 }
-                in 70..89-> {
-                    locationRequest.setPriority( LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
+                in 70..89 -> {
+                    locationRequest.setPriority(LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
                 }
                 else -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_LOW_POWER)

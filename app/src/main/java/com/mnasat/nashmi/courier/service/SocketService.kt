@@ -160,9 +160,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             LocationUpdatesBroadcastReceiver.locationLiveData.observe(this, androidx.lifecycle.Observer {
                 location = it
 
-                if(!firstUpdate && location != null){
+                if (!firstUpdate && location != null) {
                     var updated = fn_update()
-                    if(updated){
+                    if (updated) {
                         firstUpdate = true
                     }
                 }
@@ -241,18 +241,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
 
             }
-            else-> {
+            else -> {
                 locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
             }
         }
 
 
-
 //        BatteryReceiver.percentage.observe(this, Observer {
 //
 //        })
-
-
 
 
         val builder = LocationSettingsRequest.Builder()
@@ -262,12 +259,16 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         val task = client.checkLocationSettings(builder.build())
 
         task.addOnSuccessListener {
-            if (ActivityCompat.checkSelfPermission(NashmiApplication.instance!!.baseContext,
-                            android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(NashmiApplication.instance!!.baseContext as Activity,
-                        arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
-                        1)
+            try {
+                if (ActivityCompat.checkSelfPermission(NashmiApplication.instance!!.baseContext,
+                                android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                    ActivityCompat.requestPermissions(NashmiApplication.instance!!.baseContext as Activity,
+                            arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
+                            1)
+                }
+            } catch (e: Exception) {
             }
+
         }
     }
 
@@ -1007,15 +1008,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
 
     @SuppressLint("LongLogTag")
-    fun observeLocationRequestPriority(){
+    fun observeLocationRequestPriority() {
         BatteryReceiver.percentage.observe(this, Observer {
             when (it) {
                 in 90..100 -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
 
                 }
-                in 70..89-> {
-                    locationRequest.setPriority( LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
+                in 70..89 -> {
+                    locationRequest.setPriority(LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
 
                 }
                 else -> {
