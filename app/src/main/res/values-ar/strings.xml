@@ -428,6 +428,7 @@
     <string name="notification_sound">صوت الإشعار</string>
     <string name="you">انت</string>
     <string name="new_password_not_matching">New password not matching</string>
+    <string name="wait_your_sms_code_in_its_way">انتظر ثواني كود التفعيل في الطريق اليك من خلال رسالة نصية</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

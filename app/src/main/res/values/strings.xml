@@ -418,6 +418,7 @@
     <string name="notification_sound">Notification sound</string>
     <string name="you">You</string>
     <string name="new_password_not_matching">New password not matching</string>
+    <string name="wait_your_sms_code_in_its_way">Wait your activation code in its way in sms messages</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

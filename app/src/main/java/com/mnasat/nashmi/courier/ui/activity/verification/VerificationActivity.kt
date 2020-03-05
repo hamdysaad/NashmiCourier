@@ -264,6 +264,10 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
+    override fun onBackPressed() {
+        doToast(this, getString(R.string.wait_your_sms_code_in_its_way))
+        return
+    }
 
     private fun initLoginCallBacks() {
         callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {

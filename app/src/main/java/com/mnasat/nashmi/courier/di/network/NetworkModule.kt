@@ -110,6 +110,8 @@ class NetworkModule {
                 .connectTimeout(100, TimeUnit.SECONDS)
                 .writeTimeout(100, TimeUnit.SECONDS)
                 .readTimeout(100, TimeUnit.SECONDS)
+                .cache(null)
+                .retryOnConnectionFailure(true)
                 .addInterceptor { chain ->
                     val request = chain.request() //original request
                     val newRequest = request.newBuilder() //modified request
