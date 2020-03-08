@@ -226,6 +226,7 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
+        etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER,"")
         (activity as MainActivity).setToolbarTitle(getString(R.string.personal_profile))
     }
 

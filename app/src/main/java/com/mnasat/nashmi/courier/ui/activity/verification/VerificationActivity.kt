@@ -92,7 +92,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         if (intent.getStringExtra(FROM_CHANGE_PHONE_NUMBER) != null) {
             fromChangePhoneNumber = intent.getStringExtra(FROM_CHANGE_PHONE_NUMBER)
-            loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+            loginWithFirebase(this, "+$countryCode$phoneNumber", callbacks!!)
         }
 
         if (intent?.getStringExtra(FORGET_PASSWORD) != null) {
@@ -130,7 +130,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         model = ViewModelProviders.of(this).get(LoginViewModel::class.java)
 
-        if (intent.getStringExtra(FROM_CHANGE_PHONE_NUMBER) == null || intent.getStringExtra(FORGET_PASSWORD) == null) {
+        if (intent.getStringExtra(FROM_CHANGE_PHONE_NUMBER) == null && intent.getStringExtra(FORGET_PASSWORD) == null) {
             Log.d(TAG, "Call login ")
             model!!.addUser(user)
         }
@@ -258,7 +258,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
                 countDownTimer()
                 dialog?.show()
-                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+                loginWithFirebase(this, "+$countryCode$phoneNumber", callbacks!!)
 
             }
         }
@@ -274,22 +274,19 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
                 btnVerify.isEnabled = true
                 dialog?.dismiss()
-                Log.d("Sh", "onVerificationCompleted:" + credential)
 
                 when {
                     fromChangePhoneNumber.isNotEmpty() -> {
-                        signInWithPhoneAuthCredential(credential,
-                                this@VerificationActivity, auth,
-                                CHANGE_PHONE_NUMBER)
+                        signInWithPhoneAuthCredential(credential, this@VerificationActivity, auth, CHANGE_PHONE_NUMBER)
                     }
 
                     fromForgetPassword.isNotEmpty() -> {
-                        signInWithPhoneAuthCredential(credential,
-                                this@VerificationActivity,
-                                auth,
-                                DRIVER_FORGET_PASSWORD)
+                        signInWithPhoneAuthCredential(credential, this@VerificationActivity, auth, DRIVER_FORGET_PASSWORD)
                     }
-                    else -> signInWithPhoneAuthCredential(credential, this@VerificationActivity, auth, OTHER)
+
+                    else -> {
+                        signInWithPhoneAuthCredential(credential, this@VerificationActivity, auth, OTHER)
+                    }
                 }
 
             }
@@ -311,11 +308,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 }
             }
 
-            override fun onCodeSent(
-
-                    verificationId: String,
-                    token: PhoneAuthProvider.ForceResendingToken
-            ) {
+            override fun onCodeSent(verificationId: String, token: PhoneAuthProvider.ForceResendingToken) {
                 btnVerify.isEnabled = true
                 dialog?.dismiss()
                 // Save verification ID and resending token so we can use them later
@@ -390,26 +383,18 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
     private fun changePhoneNumber() {
         CheckPhoneNumberWithPasswordModel().apply {
-
-            when {
-                this@VerificationActivity.phoneNumber!!.length > 9 && this@VerificationActivity.phoneNumber!!.startsWith("0") -> {
-                    newPhoneNumber = "+" + this@VerificationActivity.countryCode + "" + this@VerificationActivity.phoneNumber!!.substring(1)
-                }
-
-                else -> {
-                    newPhoneNumber = "+" + this@VerificationActivity.countryCode + "" + this@VerificationActivity.phoneNumber!!
-                }
-            }
+            this.newPhoneNumber = "+" + this@VerificationActivity.countryCode + "" + this@VerificationActivity.phoneNumber!!
             userType = USER_TYPE
             fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
             authViewModel.changePhoneNumber(this)
         }
-        observeChangePhoneNumberLiveData()
-    }
 
-    private fun observeChangePhoneNumberLiveData() {
         authViewModel.changePhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
+
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response!!.accessToken)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.refreshToken)
+            FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, "+$countryCode$phoneNumber")
 
             AuthCustomDialog().showDialog(this, CHANGE_PHONE_NUMBER)
             Handler().postDelayed({

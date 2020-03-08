@@ -19,6 +19,10 @@ const val ENGLISH_US = "en-US"
 var orderingURL = BASE_URL.plus("ordering/")
 var identityURL = BASE_URL.plus("identity/")
 
+//country codes
+const val COUNTRY_CODE_EGYPT =  "+20"
+const val COUNTRY_CODE_SAUDI = "+966"
+
 //map pickup location
 const val TAG_FETCHED_LAT: String = "lat"
 const val TAG_FETCHED_LNG: String = "lng"
