@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.fcm
 
 
+import android.annotation.SuppressLint
 import android.app.*
 import android.app.Notification.DEFAULT_SOUND
 import android.app.Notification.DEFAULT_VIBRATE
@@ -56,15 +57,15 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
-            val compensationId=remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
+            val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
             NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
-            NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID,compensationId)
+            NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, compensationId)
             sendNotification(remoteMessage)
             return
         }
 
 
-        if (remoteMessage!!.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
+        if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             try {
                 SoundUtils.playReceiveChatMessageSound()
             } catch (e: Exception) {
@@ -84,19 +85,12 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
-        if (remoteMessage!!.data.isNotEmpty()) {
-            Log.d(TAG, "Message data : " + remoteMessage.data)
-            sendNotification(remoteMessage)
-        }
-
-
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
             doHandlerToast(this, this.getString(R.string.signed_in_from_another_device))
             logOut()
             return
         }
-
 
         //order canceled by system
         if (remoteMessage.data["notificationType"] == ORDER_CANCELED_BY_SYSTEM) {
@@ -135,10 +129,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
-
-
-
-
         if (remoteMessage.data["notificationType"] == PAYMENT) {
             try {
                 onWalletUpdated()
@@ -146,9 +136,14 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             } catch (e: Exception) {
                 e.printStackTrace()
             }
-
             return
         }
+
+        if (remoteMessage!!.data.isNotEmpty()) {
+            Log.d(TAG, "Message data : " + remoteMessage.data)
+            sendNotification(remoteMessage)
+        }
+
 
         if (remoteMessage.notification != null) {
             Log.d(TAG, "Message body : " + remoteMessage.notification!!.body)
@@ -169,6 +164,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
+    @SuppressLint("WrongConstant")
     private fun sendNotification(remoteMessage: RemoteMessage) {
         val intent = Intent(this, MainActivity::class.java)
 
