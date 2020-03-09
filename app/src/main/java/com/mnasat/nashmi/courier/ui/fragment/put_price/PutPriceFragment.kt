@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.put_price
 
+import android.app.Activity
 import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
@@ -28,7 +29,10 @@ import com.esafirm.imagepicker.features.ImagePicker
 import com.esafirm.imagepicker.features.ReturnMode
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import pl.aprilapps.easyphotopicker.DefaultCallback
+import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
+import java.io.File
 
 
 private const val ARG_PARAM1 = "param1"
@@ -139,7 +143,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
             }
             uploadPhoto -> {
                 try {
-                    initImageChooser()
+                    openPickupImageDialog(this, activity!!)
                 } catch (e: SecurityException) {
                     Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
                 }
@@ -192,30 +196,43 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
 
-        try {
-            val images = ImagePicker.getImages(data)
-            if (images != null && !images.isEmpty()) {
-                if (images[0].path != null) {
-                    ivImage.setImageBitmap(BitmapFactory.decodeFile(images[0].path))
-                    try {
-                        base64Image = encodeToBase64(BitmapFactory.decodeFile(images[0].path), Bitmap.CompressFormat.JPEG, 10)
-                    } catch (e: Exception) {
-                        doToast(context!!,getString(R.string.cant_upload_this_image))
-                    }
-                }
-            } else {
-                Toast.makeText(activity, "Error loading image", Toast.LENGTH_SHORT).show()
-            }
-        } catch (e: OutOfMemoryError) {
-            Toast.makeText(activity, "Out of memory", Toast.LENGTH_SHORT).show()
+        if (resultCode != Activity.RESULT_OK) {
+            return
         }
 
-        super.onActivityResult(requestCode, resultCode, data)
-    }
+        super.onActivityResult(requestCode, resultCode, intent)
 
+
+        when (requestCode) {
+            RC_OPEN_GALLERY -> {
+                val bitmap: Bitmap? = getImageFromGallery(this.activity!!, intent)
+                if (bitmap == null) {
+                    Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
+                    return
+                }
+                ivImage.setImageBitmap(bitmap)
+                base64Image= encodeBitmapToBase64(bitmap)!!
+            }
+
+            else -> EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
+                override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
+                    e!!.printStackTrace()
+                }
+
+                override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
+                    val imagePath = imageFiles[0].absoluteFile.toString()
+                    var bitmap = BitmapFactory.decodeFile(imagePath)
+                    bitmap = BitmapUtils.rotateBitmap(imagePath, bitmap)
+                    ivImage.setImageBitmap(bitmap)
+                    base64Image= encodeBitmapToBase64(bitmap)!!
+                }
+            })
+        }
+
+    }
 
     override fun onResume() {
         super.onResume()
