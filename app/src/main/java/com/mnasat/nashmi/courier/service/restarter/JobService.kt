@@ -58,7 +58,13 @@ class JobService : android.app.job.JobService() {
         val broadcastIntent = Intent(Globals.RESTART_INTENT)
         sendBroadcast(broadcastIntent)
         // give the time to run
-        Handler().postDelayed({ unregisterReceiver(restartSensorServiceReceiver) }, 1000)
+        Handler().postDelayed({
+            try {
+                unregisterReceiver(restartSensorServiceReceiver)
+            }catch (e:Exception)
+            {
+            }
+        }, 1000)
         return false
     }
 
