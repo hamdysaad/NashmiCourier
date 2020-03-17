@@ -712,7 +712,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (it.response.order.deliveryFeeAfterDiscount != it.response.order.deliveryFee) {
                     isThereDiscount = true
                     deliveryFeeAfterDiscount = it.response.order.deliveryFeeAfterDiscount
-                    tv_order_cost_driver_process.text = (it.response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                    tv_order_cost_driver_process.text = (it.response.order.deliveryFee).toString().plus(" ").plus(getString(R.string.sar))
                 } else {
                     tv_order_cost_driver_process.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                     isThereDiscount = false
