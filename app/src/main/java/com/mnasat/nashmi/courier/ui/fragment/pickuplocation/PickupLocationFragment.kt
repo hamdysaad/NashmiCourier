@@ -208,7 +208,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             createLocationRequest()
         }
 
-        if (locationRequest != null) {
+        if(locationRequest != null){
             observeLocationRequestPriority()
         }
 
@@ -256,6 +256,18 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         model.ordersHitMapAPIResponse.observe(this, Observer { ordersPoints ->
             drawHeatMap(ordersPoints)
         })
+
+
+        if(SocketService.isSocketConnected){
+//            ServiceUtils.setStopService(true, context!!)
+//            MainActivity.instance?.stopService()
+            toggleSwitch.isOn = true
+
+        }else{
+//            MainActivity.instance?.launchServiceThroughBroadcast()
+            toggleSwitch.isOn = false
+
+        }
 
     }
 
@@ -430,7 +442,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         model.isOnline.observe(viewLifecycleOwner, Observer {
             if (it != null && it == true) {
-                toggleSwitch.isOn = true
+//                toggleSwitch.isOn = true
                 isOnline = true
                 if (NetworkingUtils.isNetworkConnected) {
                     mainActivityViewModel.mLDDriverStateResponse.postValue(null)
@@ -665,12 +677,23 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
 
-        if (MainActivity.isUpdateLocationOn) {
-            toggleSwitch.isOn = true
-        }
+//        if (MainActivity.isUpdateLocationOn) {
+//            toggleSwitch.isOn = true
+//        }
 
         if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
             setUpMap(false)
+        }
+
+        if(SocketService.isSocketConnected){
+//            ServiceUtils.setStopService(true, context!!)
+//            MainActivity.instance?.stopService()
+            toggleSwitch.isOn = true
+
+        }else{
+//            MainActivity.instance?.launchServiceThroughBroadcast()
+            toggleSwitch.isOn = false
+
         }
 
 
@@ -779,8 +802,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
         progress_bar_pickup_location.visibility = View.VISIBLE
-        MainActivity.instance?.window?.setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
-                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+//        MainActivity.instance?.window?.setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+//                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
         doToast(context!!, "Please wait...")
         val driverStatusModel = ChangeDriverStatusModel()
         driverStatusModel.let {
@@ -794,11 +817,25 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
 
-        if (isOn) {
 
+
+//        if(SocketService.isSocketConnected){
+////            ServiceUtils.setStopService(true, context!!)
+////            MainActivity.instance?.stopService()
+//            toggleSwitch.isOn = false
+//
+//        }else{
+////            MainActivity.instance?.launchServiceThroughBroadcast()
+//            toggleSwitch.isOn = true
+//
+//        }
+
+
+        if (isOn) {
             VibrationUtils.playVibrationTick(context!!, 75)
             enableToggleSwitch()
             ServiceUtils.setStopService(false, context!!)
+            MainActivity.instance?.launchServiceThroughBroadcast()
 
         } else {
 
@@ -824,15 +861,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 MainActivity.instance?.window?.clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
             } catch (e: Exception) {
             }
-
             if (toggleSwitch != null) {
                 toggleSwitch.isEnabled = true
-                toggleSwitch.isOn = toggleBtnStatus
-                if (toggleBtnStatus) {
+//                toggleSwitch.isOn = toggleBtnStatus
+                if (isOn) {
                     doToast(context!!, "Connected Successfully")
 
                 } else {
-                    doToast(context!!, "Disconnected Successfully")
+                    doToast(context!!, "Disconnected")
 
                 }
             }
@@ -1057,19 +1093,13 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
                 }
                 else -> {
-                    try {
-                        tvTotalCost.text = "" + (response?.order.deliveryFeeAfterDiscount + response.order.extraStoreFee)
-                        if (response?.order?.distance != null) {
-                            val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
-                            tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
-                            tvAddressDistance?.text = "" + calculatedPlaceDistance + "Km"
-
-                        }
-                    }catch (e:Exception)
-                    {
+                    tvTotalCost.text = "" + (response?.price + response.order.extraStoreFee)
+                    if (response?.order?.distance != null) {
+                        val calculatedPlaceDistance = round(response?.order.distance.toFloat(), 1)
+                        tvTotalDistance.text = "" + calculatedPlaceDistance + getString(R.string.km)
+                        tvAddressDistance?.text = "" + calculatedPlaceDistance + "Km"
 
                     }
-
 
                 }
             }
@@ -1324,14 +1354,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     @SuppressLint("LongLogTag")
-    fun observeLocationRequestPriority() {
+    fun observeLocationRequestPriority(){
         BatteryReceiver.percentage.observe(this, Observer {
             when (it) {
                 in 90..100 -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
                 }
-                in 70..89 -> {
-                    locationRequest.setPriority(LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
+                in 70..89-> {
+                    locationRequest.setPriority( LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
                 }
                 else -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_LOW_POWER)

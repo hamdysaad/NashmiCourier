@@ -127,6 +127,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     fun sendMessage(event: String?, parameters: Any?, socketType: Int = SocketTypes.NORMAL) {
+        Log.d("TestingSocket", "sendMessage")
+
         this.event = event
         this.parameters = parameters
         try {
@@ -138,7 +140,9 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         } catch (e: RuntimeException) {
             e.printStackTrace()
             if (NetworkingUtils.isNetworkConnected && e.message!!.trim() == "Notconnected")
-                doConnectSocket()
+                Log.d("TestingSocket", "sendMessage networkConnected + exception message = notconnected "+e.message.toString())
+
+//            doConnectSocket()
         } catch (e: OutOfMemoryError) {
             e.printStackTrace()
         } catch (e: WebsocketNotConnectedException) {
@@ -288,16 +292,20 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     override fun onDisconnected() {
+        Log.d("TestingSocket", "onDisconnected")
+
         cancelTimer()
         fusedLocationClient.removeLocationUpdates(getPendingIntent())
         isSocketConnected = false
         isFirstLaunch = RESET_COUNTER
 
         if (!isServiceFinished && !isSocketConnected) {
+            Log.d("TestingSocket", "onDisconnected !serviceFinished + !isSocketConnected ")
+
             try {
                 Handler(LOOPER).postDelayed({
                     if (NetworkingUtils.isNetworkConnected) {
-                        doConnectSocket()
+//                        doConnectSocket()
                     }
 
                 }, RECONNECT_DELAY)
@@ -307,14 +315,17 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     override fun onError(exception: Exception?) {
+        Log.d("TestingSocket", "onError "+exception!!.message.toString())
         exception!!.printStackTrace()
         isSocketConnected = false
 
         if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {
+            Log.d("TestingSocket", "onError !serviceFinished + !isSocketConnected "+exception!!.message.toString())
+
             try {
                 Handler(LOOPER).postDelayed({
                     if (NetworkingUtils.isNetworkConnected) {
-                        doConnectSocket()
+//                        doConnectSocket()
                     }
                 }, RECONNECT_DELAY)
             } catch (e: InterruptedException) {
@@ -366,10 +377,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, androidx.lifecycle.Observer {
+            Log.d("TestingSocket", "connectivity receiver "+it.toString())
+
             if (!it!!) {
                 Handler(LOOPER).postDelayed({
                     if (!isSocketConnected && isFirstLaunch == RESET_COUNTER && socketConnectionCounter == RESET_COUNTER) {
-                        doConnectSocket()
+                        Log.d("TestingSocket", "Connectivity receiver !isSocketConnected")
+              //          doConnectSocket()
                         socketConnectionCounter++
                     }
                 }, SEND_MESSAGE_DELAY)
@@ -494,6 +508,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
 
     private fun doConnectSocket() {
+        Log.d("TestingSocket", "Calling doConnect")
+
         if (!isSocketConnected) {
             TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)

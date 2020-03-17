@@ -243,7 +243,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        (activity as MainActivity).launchServiceThroughBroadcast()
+      //  (activity as MainActivity).launchServiceThroughBroadcast()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
