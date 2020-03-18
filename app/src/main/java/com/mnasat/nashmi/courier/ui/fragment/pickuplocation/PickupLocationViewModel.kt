@@ -41,7 +41,6 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     var pickupLocationRepo: PickupLocationRepo = PickupLocationRepo()
     var driverStatusResponse = DriverStatusResponse()
     @SuppressLint("StaticFieldLeak")
-    val mSocketService = SocketService.instance
     val declineOrderResponse = MutableLiveData<JsonObject>()
     val isOrderAssigned = MutableLiveData<Boolean>()
     val socketErrorType = MutableLiveData<Int>()
@@ -139,11 +138,11 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
                 socketErrorType.postValue(errorType)
             }
         }
-        mSocketService?.subscribe(SOCKET_ERROR, eventListener)
+        SocketService.instance?.subscribe(SOCKET_ERROR, eventListener)
     }
 
     fun listenToDeclineOrder() {
-        mSocketService?.subscribe(ORDER_DECLINED, HubEventListener {
+        SocketService.instance?.subscribe(ORDER_DECLINED, HubEventListener {
             val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
             declineOrderResponse.postValue(statusObject!!)
         })
@@ -151,15 +150,15 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
 
     fun listenToOrderAssigned() {
-        mSocketService?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
+        SocketService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
             val statusObject = it!!.arguments[0].asJsonObject
             isOrderAssigned.postValue(true)
             Log.d(TAG, it.toString())
         })
     }
 
-    fun observeQueue() {
-        mSocketService?.subscribe(RECEIVE_LIST_QUEUE, HubEventListener {
+    fun listenOnQueue() {
+        SocketService.instance?.subscribe(ITEM_ADDED_TO_LIST_QUEUE, HubEventListener {
             val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
             val orderId = jsonObject!!.get("orderId").asString
             val latitude = jsonObject.get("latitude").asDouble
@@ -167,14 +166,14 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
             addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
         })
 
-        mSocketService?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
+        SocketService.instance?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
             val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
             val orderId = jsonObject!!.get("orderId").asString
             removedFromQueueLiveData.postValue(orderId)
 
         })
 
-        mSocketService?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
+        SocketService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
             manualAssignLiveData.postValue(true)
 
         })

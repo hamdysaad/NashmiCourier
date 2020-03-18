@@ -113,6 +113,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                     clientData = orderDetails
                     acceptOrRejectUi()
                     model.listenToDeclineOrder()
+                    model.listenOnQueue()
                     model.listenToOrderDismiss()
                 } else
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
@@ -251,7 +252,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         /* ivHome.setOnClickListener(this)
          ivStore.setOnClickListener(this)*/
 
-        listenToQueue()
+        observeQueue()
         listenToManualAssign()
 
 
@@ -283,8 +284,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         })
     }
 
-    private fun listenToQueue() {
-        model.observeQueue()
+    private fun observeQueue() {
         model.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
             ordersPoints.putAll(newHeatPoint)
             updateHeatMap()
@@ -297,15 +297,19 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     private fun updateHeatMap() {
-        if (ordersPoints.isEmpty())
+        if (!::mProvider.isInitialized)
             return
 
-        mProvider.setData(ordersPoints.values)
-        mOverlay.clearTileCache()
+        map!!.clear()
+
+        drawHeatMap()
     }
 
 
     private fun drawHeatMap() {
+        if (ordersPoints.isEmpty())
+            return
+
         val redHeat: IntArray = intArrayOf(Color.rgb(255, 0, 0))
         val startPoints: FloatArray = floatArrayOf(1f)
         val gradientGreen = Gradient(redHeat, startPoints)
@@ -459,7 +463,11 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         if (NetworkingUtils.isNetworkConnected) {
             model.listenToDeclineOrder()
-            Handler().postDelayed({ model.listenToOrderDismiss() }, 3000)
+
+            Handler().postDelayed({
+                model.listenToOrderDismiss()
+                model.listenOnQueue()
+            }, 3000)
             model.listenToOrderAssigned()
             model.subscribeSocketError()
         } else
