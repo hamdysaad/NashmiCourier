@@ -252,6 +252,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
          ivStore.setOnClickListener(this)*/
 
         listenToQueue()
+        listenToManualAssign()
 
 
 
@@ -269,11 +270,17 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             toggleSwitch.isOn = true
 
         } else {
-//            MainActivity.instance?.launchServiceThroughBroadcast()
+            MainActivity.instance?.launchServiceThroughBroadcast()
             toggleSwitch.isOn = false
 
         }
 
+    }
+
+    private fun listenToManualAssign() {
+        model.manualAssignLiveData.observe(this, Observer { it ->
+            acceptOrder()
+        })
     }
 
     private fun listenToQueue() {
@@ -716,7 +723,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             toggleSwitch.isOn = true
 
         } else {
-//            MainActivity.instance?.launchServiceThroughBroadcast()
+            MainActivity.instance?.launchServiceThroughBroadcast()
             toggleSwitch.isOn = false
 
         }

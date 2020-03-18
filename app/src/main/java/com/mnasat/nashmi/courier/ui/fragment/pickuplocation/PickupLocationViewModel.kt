@@ -51,6 +51,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
     val addedToQueueLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val removedFromQueueLiveData = MutableLiveData<String>()
+    val manualAssignLiveData = MutableLiveData<Boolean>()
 
 
     init {
@@ -170,6 +171,11 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
             val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
             val orderId = jsonObject!!.get("orderId").asString
             removedFromQueueLiveData.postValue(orderId)
+
+        })
+
+        mSocketService?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
+            manualAssignLiveData.postValue(true)
 
         })
     }

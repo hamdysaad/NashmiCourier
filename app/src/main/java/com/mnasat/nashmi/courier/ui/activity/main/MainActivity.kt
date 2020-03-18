@@ -172,7 +172,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
 //            launchService()
-            //   launchServiceThroughBroadcast()
+            launchServiceThroughBroadcast()
 
             Handler().postDelayed({
                 when (notificationType) {
@@ -236,7 +236,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (isOnline) {
             Handler().postDelayed({
                 //                launchService()
-                //launchServiceThroughBroadcast()
+                launchServiceThroughBroadcast()
 
 
             }, 2000)
@@ -252,7 +252,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
             if (SocketService.instance == null) {
 //                launchService()
-                //launchServiceThroughBroadcast()
+                launchServiceThroughBroadcast()
 
             }
         } catch (e: RuntimeException) {
@@ -348,7 +348,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onChatFragmentInteract() {
 //        launchService()
-        //launchServiceThroughBroadcast()
+        launchServiceThroughBroadcast()
 
     }
 
@@ -1122,7 +1122,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     fun launchServiceThroughBroadcast() {
 
-        socketServiceIntent = Intent(this, SocketService::class.java)
+            socketServiceIntent = Intent(this, SocketService::class.java)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             RestartServiceBroadcastReceiver.scheduleJob(this)
