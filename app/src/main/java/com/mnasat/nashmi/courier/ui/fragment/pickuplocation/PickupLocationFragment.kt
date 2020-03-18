@@ -36,10 +36,7 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.Marker
-import com.google.android.gms.maps.model.PolylineOptions
-import com.google.android.gms.maps.model.TileOverlayOptions
+import com.google.android.gms.maps.model.*
 import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
@@ -182,6 +179,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     private var dropOffLocationMarker: Marker? = null
     private var isAccpetOrder = false
     private lateinit var listQueueViewModel: NearbyOrdersViewModel
+    private lateinit var mProvider: HeatmapTileProvider
+    private lateinit var mOverlay: TileOverlay
+    private var ordersPoints = mutableMapOf<String, LatLng>()
 
 
     companion object {
@@ -208,7 +208,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             createLocationRequest()
         }
 
-        if(locationRequest != null){
+        if (locationRequest != null) {
             observeLocationRequestPriority()
         }
 
@@ -251,18 +251,24 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         /* ivHome.setOnClickListener(this)
          ivStore.setOnClickListener(this)*/
 
+        listenToQueue()
 
-        model.ordersHitMapAPIResponse.observe(this, Observer { ordersPoints ->
-            drawHeatMap(ordersPoints)
+
+
+        model.ordersHitMapAPIResponse.observe(this, Observer { nearstHeatPoints ->
+            ordersPoints = nearstHeatPoints
+            drawHeatMap()
         })
 
 
-        if(SocketService.isSocketConnected){
+
+
+        if (SocketService.isSocketConnected) {
 //            ServiceUtils.setStopService(true, context!!)
 //            MainActivity.instance?.stopService()
             toggleSwitch.isOn = true
 
-        }else{
+        } else {
 //            MainActivity.instance?.launchServiceThroughBroadcast()
             toggleSwitch.isOn = false
 
@@ -270,21 +276,42 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
     }
 
+    private fun listenToQueue() {
+        model.observeQueue()
+        model.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
+            ordersPoints.putAll(newHeatPoint)
+            updateHeatMap()
+        })
 
-    private fun drawHeatMap(latLngs: ArrayList<LatLng>) {
+        model.removedFromQueueLiveData.observe(this, Observer { removedOrderId ->
+            ordersPoints.remove(removedOrderId)
+            updateHeatMap()
+        })
+    }
+
+    private fun updateHeatMap() {
+        if (ordersPoints.isEmpty())
+            return
+
+        mProvider.setData(ordersPoints.values)
+        mOverlay.clearTileCache()
+    }
+
+
+    private fun drawHeatMap() {
         val redHeat: IntArray = intArrayOf(Color.rgb(255, 0, 0))
         val startPoints: FloatArray = floatArrayOf(1f)
         val gradientGreen = Gradient(redHeat, startPoints)
 
 
-        val mProvider = HeatmapTileProvider.Builder()
-                .data(latLngs)
+        mProvider = HeatmapTileProvider.Builder()
+                .data(ordersPoints.values)
                 .radius(50)
                 .gradient(gradientGreen)
                 .build()
 
         try {
-            map!!.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
+            mOverlay = map!!.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
         } catch (e: Exception) {
         }
 
@@ -675,7 +702,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }, 500)
 
 
-
 //        if (MainActivity.isUpdateLocationOn) {
 //            toggleSwitch.isOn = true
 //        }
@@ -684,12 +710,12 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             setUpMap(false)
         }
 
-        if(SocketService.isSocketConnected){
+        if (SocketService.isSocketConnected) {
 //            ServiceUtils.setStopService(true, context!!)
 //            MainActivity.instance?.stopService()
             toggleSwitch.isOn = true
 
-        }else{
+        } else {
 //            MainActivity.instance?.launchServiceThroughBroadcast()
             toggleSwitch.isOn = false
 
@@ -795,8 +821,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         map!!.setOnInfoWindowClickListener(this)
 
-        model.getOrdersHitMap()
-
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
@@ -815,7 +839,6 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             else
                 Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
-
 
 
 //        if(SocketService.isSocketConnected){
@@ -938,7 +961,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         acceptOrderModel.orderId = orderId
                         SocketService.instance?.sendMessage(DECLINE_ORDER, acceptOrderModel)
                         dismissView()
-                        model.getOrdersHitMap()
+                        model.getOrdersHitMap(lastLocation!!.latitude, lastLocation!!.longitude)
                     } else
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -1353,14 +1376,14 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     @SuppressLint("LongLogTag")
-    fun observeLocationRequestPriority(){
+    fun observeLocationRequestPriority() {
         BatteryReceiver.percentage.observe(this, Observer {
             when (it) {
                 in 90..100 -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
                 }
-                in 70..89-> {
-                    locationRequest.setPriority( LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
+                in 70..89 -> {
+                    locationRequest.setPriority(LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY)
                 }
                 else -> {
                     locationRequest.setPriority(LocationRequest.PRIORITY_LOW_POWER)
@@ -1378,6 +1401,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                 if (location != null) {
                     clearMapMarkers()
                     lastLocation = location
+                    model.getOrdersHitMap(lastLocation!!.latitude, lastLocation!!.longitude)
+
                     lastLocationLiveData.postValue(location)
                     currentLatLng = LatLng(location.latitude, location.longitude)
                     if (animateCamera)

@@ -46,8 +46,11 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     val isOrderAssigned = MutableLiveData<Boolean>()
     val socketErrorType = MutableLiveData<Int>()
     val polygonsResponse = MutableLiveData<PolygonsResponse>()
-    val ordersHitMapAPIResponse = MutableLiveData<ArrayList<LatLng>>()
+    val ordersHitMapAPIResponse = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMesage = MutableLiveData<String>()
+
+    val addedToQueueLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+    val removedFromQueueLiveData = MutableLiveData<String>()
 
 
     init {
@@ -154,6 +157,23 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
         })
     }
 
+    fun observeQueue() {
+        mSocketService?.subscribe(RECEIVE_LIST_QUEUE, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val orderId = jsonObject!!.get("orderId").asString
+            val latitude = jsonObject.get("latitude").asDouble
+            val longitude = jsonObject.get("longitude").asDouble
+            addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+        })
+
+        mSocketService?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val orderId = jsonObject!!.get("orderId").asString
+            removedFromQueueLiveData.postValue(orderId)
+
+        })
+    }
+
     fun getDirectionLiveData(origin: String, destination: String, key: String): LiveData<Direction> {
         return pickupLocationRepo.getDirectionsTo(origin, destination, key)
     }
@@ -207,9 +227,9 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
     }
 
-    fun getOrdersHitMap() {
+    fun getOrdersHitMap(latitude: Double, longitude: Double) {
         viewModelScope.launch {
-            val response = pickupLocationRepo.getOrdersHitMap()
+            val response = pickupLocationRepo.getOrdersHitMap(latitude, longitude)
             if (response.isSuccessful) {
                 val ordersPoints = Parser.getListOfOrdersHitMap(response.body()!!)
 

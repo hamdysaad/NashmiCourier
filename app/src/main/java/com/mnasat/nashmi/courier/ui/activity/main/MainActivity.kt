@@ -172,7 +172,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
 //            launchService()
-         //   launchServiceThroughBroadcast()
+            //   launchServiceThroughBroadcast()
 
             Handler().postDelayed({
                 when (notificationType) {
@@ -592,7 +592,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 //                BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
 
 
-
         if (isOrderFinished) {
             setFloatingButtonVisibility(false)
         }
@@ -876,9 +875,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 startActivity(Intent(this, NoInternetConnection::class.java))
             }
         })
-
-
-
 
 
     }

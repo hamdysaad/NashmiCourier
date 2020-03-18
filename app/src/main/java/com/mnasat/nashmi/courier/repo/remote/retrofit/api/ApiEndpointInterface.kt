@@ -259,10 +259,12 @@ interface ApiEndpointInterface {
     fun checkHasPassword(): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
 
     @GET(ApiUrls.ORDERS_HIT_MAP)
-    fun getOrdersHitMapAsync(): Deferred<Response<OrdersHitMapResponse>>
+    fun getOrdersHitMapAsync(
+            @Query("latitude") latitude: Double,
+            @Query("longitude") longitude: Double): Deferred<Response<OrdersHitMapResponse>>
 
     @GET(ApiUrls.GET_COMPENSATION_QUESTIONS)
-    fun getCompensationQuestionsAsync( @Query("compensationType") type: Int = 1): Deferred<Response<GetCompensationQuestionsResponse>>
+    fun getCompensationQuestionsAsync(@Query("compensationType") type: Int = 1): Deferred<Response<GetCompensationQuestionsResponse>>
 
     @GET(ApiUrls.GET_MY_ORDERS_TODAY)
     fun getMyOrdersTodayAsync(): Deferred<Response<MyOrdersTodayResponse>>

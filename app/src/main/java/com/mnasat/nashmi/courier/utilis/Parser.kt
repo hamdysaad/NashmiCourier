@@ -314,11 +314,10 @@ object Parser {
         return messageResponse
     }
 
-    fun getListOfOrdersHitMap(response: OrdersHitMapResponse): ArrayList<LatLng> {
-        val ordersPoints = arrayListOf<LatLng>()
+    fun getListOfOrdersHitMap(response: OrdersHitMapResponse): MutableMap<String, LatLng> {
+        val ordersPoints = mutableMapOf<String, LatLng>()
         response.response.forEach {
-            val point = LatLng(it.latitude, it.longitude)
-            ordersPoints.add(point)
+            ordersPoints[it.orderId] = LatLng(it.latitude, it.longitude)
         }
 
         return ordersPoints

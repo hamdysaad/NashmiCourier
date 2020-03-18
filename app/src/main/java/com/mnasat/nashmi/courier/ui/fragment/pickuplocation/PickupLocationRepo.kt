@@ -166,8 +166,8 @@ class PickupLocationRepo {
         return polyline
     }
 
-    suspend fun getOrdersHitMap(): Response<OrdersHitMapResponse> {
-        return ApiManager().networkInterface.getOrdersHitMapAsync().await()
+    suspend fun getOrdersHitMap(latitude:Double,longitude:Double): Response<OrdersHitMapResponse> {
+        return ApiManager().networkInterface.getOrdersHitMapAsync(latitude,longitude).await()
     }
 
     fun clearDisposables() {
