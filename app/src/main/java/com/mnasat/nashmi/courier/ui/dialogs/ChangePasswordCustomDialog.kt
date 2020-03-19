@@ -13,6 +13,7 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.*
 import androidx.constraintlayout.widget.Group
+import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
@@ -20,6 +21,7 @@ import com.jakewharton.rxbinding.widget.RxTextView
 
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
@@ -70,9 +72,9 @@ class ChangePasswordCustomDialog : View.OnClickListener {
         group = dialog?.findViewById(R.id.group)
 
 
-        checkTextValidity(etCurrentPassword!!,etNewPassword!!,etConfirmPassword!!)
-        checkTextValidity(etNewPassword!!,etCurrentPassword!!,etConfirmPassword!!)
-        checkTextValidity(etConfirmPassword!!,etNewPassword!!,etCurrentPassword!!)
+        checkTextValidity(etCurrentPassword!!, etNewPassword!!, etConfirmPassword!!)
+        checkTextValidity(etNewPassword!!, etCurrentPassword!!, etConfirmPassword!!)
+        checkTextValidity(etConfirmPassword!!, etNewPassword!!, etCurrentPassword!!)
 
 
         ivNewPasswordVisibility?.setOnClickListener(this)
@@ -85,18 +87,18 @@ class ChangePasswordCustomDialog : View.OnClickListener {
         dialog?.show()
     }
 
-    fun dismissDialog(){
+    fun dismissDialog() {
         dialog?.dismiss()
     }
-    private fun checkTextValidity(editTextChanges: EditText,editText1: EditText,editText2: EditText){
+
+    private fun checkTextValidity(editTextChanges: EditText, editText1: EditText, editText2: EditText) {
         RxTextView.textChanges(editTextChanges).debounce(0, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe {
                     when {
                         editTextChanges.text.toString().isNotEmpty()
                                 && editText1.text.toString().isNotEmpty()
-                                &&editText2.text.toString().isNotEmpty() ->
-                        {
+                                && editText2.text.toString().isNotEmpty() -> {
                             btnConfirm?.setBackgroundResource(R.drawable.active_btn_rounded_bg)
 
                         }
@@ -108,7 +110,7 @@ class ChangePasswordCustomDialog : View.OnClickListener {
                 }
     }
 
-    private fun setIcVisibilityIcon(){
+    private fun setIcVisibilityIcon() {
         when {
             isClicked -> {
                 isClicked = false
@@ -130,37 +132,41 @@ class ChangePasswordCustomDialog : View.OnClickListener {
     }
 
     override fun onClick(v: View?) {
-        when(v){
-            ivCurrentPasswordVisibility ->{
+        when (v) {
+            ivCurrentPasswordVisibility -> {
                 setIcVisibilityIcon()
             }
-            ivNewPasswordVisibility ->{
+            ivNewPasswordVisibility -> {
                 setIcVisibilityIcon()
             }
 
-            btnConfirm ->{
-                if(etNewPassword?.text.toString().trim()!=etConfirmPassword?.text.toString().trim())
-                {
+            btnConfirm -> {
+                if (etNewPassword?.text.toString().trim() != etConfirmPassword?.text.toString().trim()) {
                     YoYo.with(Techniques.Shake).duration(500).playOn(etNewPassword)
                     YoYo.with(Techniques.Shake).duration(500).playOn(etConfirmPassword)
                     doToast(context!!, context!!.getString(R.string.new_password_not_matching))
                     return
                 }
 
-                if (NetworkingUtils.isNetworkConnected) {
-                    ChangeUserPasswordModel().apply {
-                        currentPassword = etCurrentPassword?.text.toString().trim()
-                        newPassword = etNewPassword?.text.toString().trim()
-                        confirmPassword = etConfirmPassword?.text.toString().trim()
-                        fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
-                        mListener?.onChangePasswordDialogListener(this)
-                    }
 
-                }else{
-                    Toast.makeText(context,context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
+                if (!NetworkingUtils.isNetworkConnected) {
+                    Toast.makeText(context, context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    return
                 }
+
+                ChangeUserPasswordModel().apply {
+                    currentPassword = etCurrentPassword?.text.toString().trim()
+                    newPassword = etNewPassword?.text.toString().trim()
+                    confirmPassword = etConfirmPassword?.text.toString().trim()
+                    fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
+                    mListener?.onChangePasswordDialogListener(this)
+
+                }
+
+
             }
-            tvCancel ->{
+            tvCancel -> {
                 dismissDialog()
             }
         }

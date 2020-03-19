@@ -184,12 +184,13 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
             checkDriverState(it)
             //show password changed dialog
         })
+
     }
 
     private fun observeErrorMessage(){
         authViewModel.errorMessageLiveData.observe(this, Observer {
-            if (it == null) return@Observer
-            Toast.makeText(activity,it,Toast.LENGTH_SHORT).show()
+            //if (it == null) return@Observer
+            Toast.makeText(activity,getString(R.string.old_password_is_long),Toast.LENGTH_SHORT).show()
         })
     }
 

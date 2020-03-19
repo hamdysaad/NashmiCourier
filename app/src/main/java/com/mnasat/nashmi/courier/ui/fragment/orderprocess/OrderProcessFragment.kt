@@ -942,7 +942,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         model.closeOrderBySystemResponse.observe(this, Observer {
             if (it) {
                 sharedViewModel.orderCancelledBySystemLiveData.value = false
-                doToast(context!!, "order canceled by system")
+                doToast(context!!, getString(R.string.order_canceled_by_support))
                 finishOrder()
                 mListener?.onOrderProcessFragmentInteract()
             }
@@ -1007,7 +1007,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         sharedViewModel.orderCancelledBySystemLiveData.observe(activity!!, Observer {
             if (isAdded && !isRemoving && it != null && it) {
                 Log.d(TAG, "FCM order cancelled by system")
-                doToast(context!!, "order canceled by system")
+                doToast(context!!, getString(R.string.order_canceled_by_support))
                 sharedViewModel.orderCancelledBySystemLiveData.removeObservers(activity!!)
                 finishOrder()
                 mListener?.onOrderProcessFragmentInteract()

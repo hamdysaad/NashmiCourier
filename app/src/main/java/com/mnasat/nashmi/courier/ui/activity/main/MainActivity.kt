@@ -752,7 +752,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (Build.VERSION.SDK_INT == Build.VERSION_CODES.M) {
             if (!Settings.canDrawOverlays(this)) {
                 //Permission is not available. Display error text.
-                Toast.makeText(this, "Permission is not granted", Toast.LENGTH_SHORT).show()
+            //    Toast.makeText(this, "Permission is not granted", Toast.LENGTH_SHORT).show()
             }
         } /*else {
             super.onActivityResult(requestCode, resultCode, data)

@@ -419,6 +419,8 @@
     <string name="you">You</string>
     <string name="new_password_not_matching">New password not matching</string>
     <string name="wait_your_sms_code_in_its_way">Wait your activation code in its way in sms messages</string>
+    <string name="old_password_is_long">Current password is wrong</string>
+    <string name="order_canceled_by_support">order canceled by system</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

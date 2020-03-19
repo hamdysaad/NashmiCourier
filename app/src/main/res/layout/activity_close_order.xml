@@ -770,8 +770,8 @@
                                 android:layout_marginStart="10dp"
                                 android:text="@string/cash_requirements"
                                 android:textColor="@color/white"
-                                android:textSize="12sp"
-                                android:visibility="gone"
+                                android:textSize="18sp"
+                                android:textStyle="bold"                                android:visibility="gone"
                                 app:layout_constraintBottom_toBottomOf="@+id/tvSum"
                                 app:layout_constraintStart_toEndOf="@+id/tvSum"
                                 app:layout_constraintTop_toTopOf="@+id/tvSum" />

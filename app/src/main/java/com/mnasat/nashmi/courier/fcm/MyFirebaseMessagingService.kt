@@ -95,7 +95,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         //order canceled by system
         if (remoteMessage.data["notificationType"] == ORDER_CANCELED_BY_SYSTEM) {
             try {
-                doHandlerToast(this, "order canceled by system")
+                doHandlerToast(this,this.getString(R.string.order_canceled_by_support) )
                 orderCancelledBySystem()
             } catch (e: Exception) {
                 e.printStackTrace()
