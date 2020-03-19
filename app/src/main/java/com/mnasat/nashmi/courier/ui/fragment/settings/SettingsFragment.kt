@@ -142,22 +142,28 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
         }
 
         RxView.clicks(logoutContainer).subscribe {
-            if (NetworkingUtils.isNetworkConnected) {
-                if (MainActivity.isOrderFinished) {
-                    val logoutDialog = LogoutDialog()
-                    logoutDialog.showDialog(activity!!, object : LogoutDialog.LogoutDialogListener {
-                        override fun onLogout() {
-                            model.logout()
-                        }
-                    })
-                } else
-                    Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
-            } else
+            if (!NetworkingUtils.isNetworkConnected) {
                 Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                return@subscribe
+            }
+
+            if (!MainActivity.isOrderFinished) {
+                Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
+                return@subscribe
+            }
+
+            val logoutDialog = LogoutDialog()
+            logoutDialog.showDialog(activity!!, object : LogoutDialog.LogoutDialogListener {
+                override fun onLogout() {
+                    model.logout()
+                }
+            })
+
         }
 
 
-        model.isLoggedOut.observe(this, androidx.lifecycle.Observer { isLoggedOut ->
+        model.isLoggedOut.observe(this, androidx.lifecycle.Observer
+        { isLoggedOut ->
             doLogout(isLoggedOut!!)
         })
 
@@ -206,9 +212,9 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
     }
 
     private fun doLogout(isLoggedOut: Boolean) {
-        if(SocketService.isSocketConnected){
+        if (SocketService.isSocketConnected) {
             ServiceUtils.setStopService(true, NashmiApplication.instance!!.baseContext)
-            MainActivity.instance?.stopService()
+        //    MainActivity.instance?.stopService()
         }
         if (isLoggedOut) {
 

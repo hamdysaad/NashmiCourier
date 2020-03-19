@@ -483,7 +483,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         model.isOnline.observe(viewLifecycleOwner, Observer {
             if (it != null && it == true) {
-//                toggleSwitch.isOn = true
+               toggleSwitch.isOn = true
                 isOnline = true
                 if (NetworkingUtils.isNetworkConnected) {
                     mainActivityViewModel.mLDDriverStateResponse.postValue(null)
@@ -1003,6 +1003,8 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     private fun acceptOrder() {
+        MainActivity.isOrderFinished = false
+
         if (NetworkingUtils.isNetworkConnected) {
             acceptOrderModel.orderId = orderId
             if (isFromListQueue) {

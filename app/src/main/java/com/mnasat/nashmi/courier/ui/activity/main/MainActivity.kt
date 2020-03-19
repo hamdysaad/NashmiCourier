@@ -638,7 +638,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
             Log.d(TAG, "Received Order")
 
-            isOrderFinished = false
             rateDialog?.dismissRateDialog()
             checkFloatingButtonVisibility(orderDetails)
         }
@@ -1280,7 +1279,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         super.onDestroy()
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
-            stopService()
+            //stopService()
         } else {
             stopWithoutKillingService()
 
