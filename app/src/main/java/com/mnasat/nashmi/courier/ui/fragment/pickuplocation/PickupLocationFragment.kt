@@ -483,7 +483,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
         model.isOnline.observe(viewLifecycleOwner, Observer {
             if (it != null && it == true) {
-               toggleSwitch.isOn = true
+                toggleSwitch.isOn = true
                 isOnline = true
                 if (NetworkingUtils.isNetworkConnected) {
                     mainActivityViewModel.mLDDriverStateResponse.postValue(null)
@@ -839,7 +839,10 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
     }
 
     override fun onSwitched(toggleableView: ToggleableView?, isOn: Boolean) {
-        progress_bar_pickup_location.visibility = View.VISIBLE
+        try {
+            progress_bar_pickup_location.visibility = View.VISIBLE
+        } catch (e: java.lang.Exception) {
+        }
 //        MainActivity.instance?.window?.setFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
 //                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
         doToast(context!!, "Please wait...")
