@@ -52,7 +52,7 @@ fun openGoogleMap(context: Context, latitude: Double, longitude: Double) {
 }
 
 
-fun setMapStyle(googleMap: GoogleMap, activity: Activity, TAG: String) {
+fun setMapStyle(googleMap: GoogleMap, activity: Activity, TAG: String = "") {
     try {
         // Customise the styling of the base map using a JSON object defined
         // in a raw resource file.

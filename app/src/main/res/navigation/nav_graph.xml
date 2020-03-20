@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/pickupLocationFragment">
+    app:startDestination="@id/homeFragment">
 
 
 
@@ -132,5 +132,10 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment"
         android:label="fragment_nearby_orders"
         tools:layout="@layout/fragment_nearby_orders" />
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" />
 
 </navigation>

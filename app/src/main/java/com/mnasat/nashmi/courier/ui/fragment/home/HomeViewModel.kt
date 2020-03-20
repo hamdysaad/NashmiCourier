@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -28,6 +29,7 @@ class HomeViewModel : ViewModel() {
     //api observers
     val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
+    val getPolygonsLiveData = MutableLiveData<PolygonsResponse>()
     val getDirectionLiveData = MutableLiveData<Direction>()
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMessage = MutableLiveData<String>()
@@ -120,6 +122,21 @@ class HomeViewModel : ViewModel() {
         }
     }
 
+    fun getPolygonsGeometry() {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getPolygonsGeometryAsync()) {
+                is APICallResult.Success<*> -> {
+                    getPolygonsLiveData.postValue((response.data as PolygonsResponse))
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
 
     fun getDirectionsTo(origin: String, destination: String, key: String) {
         viewModelScope.launch(Dispatchers.Main) {

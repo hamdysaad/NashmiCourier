@@ -190,6 +190,8 @@ interface ApiEndpointInterface {
     @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
     fun getPloygonsGeometry(): Deferred<Response<PolygonsResponse>>
 
+    @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
+    fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
 
     @GET(ApiUrls.BALANCE)
     fun getBalance(): Deferred<Response<BalanceResponse>>

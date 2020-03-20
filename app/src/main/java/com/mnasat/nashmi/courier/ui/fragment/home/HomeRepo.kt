@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.home
 
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
@@ -29,6 +28,12 @@ class HomeRepo : BaseRepository() {
     suspend fun getHeatPoint(latitude:Double,longitude:Double): Any {
         return callApi(call = {
             ApiManager().networkInterface.getOrdersHitMapAsync(latitude,longitude).await()
+        })
+    }
+
+    suspend fun getPolygonsGeometryAsync(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getPolygonsGeometryAsync().await()
         })
     }
 
