@@ -80,8 +80,14 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.DRIVER_STATUS)
     fun getDriverStatus(): Observable<Response<DriverStatusResponse>>
 
+    @GET(ApiUrls.DRIVER_STATUS)
+    fun getDriverStatusAsync(): Deferred<Response<DriverStatusResponse>>
+
     @POST(ApiUrls.DRIVER_STATUS)
     fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Observable<Response<DriverStatusResponse>>
+
+    @POST(ApiUrls.DRIVER_STATUS)
+    fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<DriverStatusResponse>>
 
     @POST(ApiUrls.UPDATE_FCM_TOKEN)
     fun updateFcmToken(@Body fcmModel: FcmModel): Call<FcmResponse>
@@ -122,6 +128,14 @@ interface ApiEndpointInterface {
             , @Query("destination") destination: String
             , @Query("key") key: String)
             : Call<Direction>
+
+    @GET("directions/json")
+    fun getDirectionToAsync(
+            @Url url: String
+            , @Query("origin") origin: String
+            , @Query("destination") destination: String
+            , @Query("key") key: String)
+            : Deferred<Response<Direction>>
 
 
     @POST(ApiUrls.COMPLAINS)
