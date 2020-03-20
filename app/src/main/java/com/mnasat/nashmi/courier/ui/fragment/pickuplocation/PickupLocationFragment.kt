@@ -655,7 +655,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                                 mapMarker?.remove()
 //                                CarMoveAnim.startcarAnimation(mapMarker,map, currentLatLng,LatLng(29.966684, 31.271079),3000,null)
                                 currentLatLng = LatLng(it.latitude, it.longitude)
-                                mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                                mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_shgardi_current_location, CURRENT_LOCATION_MARKER)
                                 currentLocationMarker = mapMarker
                             }
                         } catch (e: KotlinNullPointerException) {
@@ -717,9 +717,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         }, 500)
 
 
-//        if (MainActivity.isUpdateLocationOn) {
-//            toggleSwitch.isOn = true
-//        }
+        if (MainActivity.isUpdateLocationOn) {
+            toggleSwitch.isOn = true
+        }
 
         if ((lastLocation != null && (lastLocation!!.latitude == 0.0 || lastLocation!!.longitude == 0.0)) || lastLocation == null) {
             setUpMap(false)
@@ -903,7 +903,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             }
             if (toggleSwitch != null) {
                 toggleSwitch.isEnabled = true
-//                toggleSwitch.isOn = toggleBtnStatus
+               toggleSwitch.isOn = toggleBtnStatus
                 if (isOn) {
                     doToast(context!!, "Connected Successfully")
 
@@ -1347,7 +1347,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             if (resultCode == Activity.RESULT_OK) {
                 val place = PlacePicker.getPlace(data, activity)
 //                activeMarkerId = placeMarkerVectorOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location, ACTIVE_MARKER_ID).tag as Int
-                mapMarker = placeCustomMarkerOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+                mapMarker = placeCustomMarkerOnMap(place.latLng, 0, map!!, activity!!, R.drawable.ic_shgardi_current_location, CURRENT_LOCATION_MARKER)
                 currentLocationMarker = mapMarker
                 map?.animateCamera(CameraUpdateFactory.newLatLngZoom(place.latLng, 15f))
             }
