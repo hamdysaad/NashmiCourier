@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:elevation="5dp"
     android:background="@drawable/driver_new_order_bg"
-    >
-
+    android:elevation="5dp">
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -170,7 +167,8 @@
                 app:layout_constraintBottom_toTopOf="@+id/tvDistanceDummy"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvTotalDistance"
-                app:srcCompat="@drawable/ic_action_share_locationn" />
+                app:srcCompat="@drawable/ic_action_share_locationn"
+                tools:ignore="ContentDescription" />
 
             <ImageView
                 android:id="@+id/imageView8"
@@ -181,7 +179,8 @@
                 app:layout_constraintBottom_toTopOf="@+id/textView13"
                 app:layout_constraintEnd_toStartOf="@+id/guideline"
                 app:layout_constraintTop_toBottomOf="@+id/tvTotalCost"
-                app:srcCompat="@drawable/ic_action_pay" />
+                app:srcCompat="@drawable/ic_action_pay"
+                tools:ignore="ContentDescription" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -224,7 +223,8 @@
                 app:layout_constraintBottom_toTopOf="@+id/tvExtraFeesDummy"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvExtraFees"
-                app:srcCompat="@drawable/ic_extra_fees" />
+                app:srcCompat="@drawable/ic_extra_fees"
+                tools:ignore="ContentDescription" />
 
             <TextView
                 android:id="@+id/tvExtraFees"
@@ -235,10 +235,6 @@
                 app:layout_constraintEnd_toEndOf="@+id/tvExtraFeesDummy"
                 tools:text="35 ريال" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-
-
 
 
         <LinearLayout
@@ -263,7 +259,8 @@
                 android:background="@drawable/reject_button_bg"
                 android:text="@string/reject"
                 android:textAllCaps="false"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                tools:ignore="ButtonStyle" />
 
 
             <Button
@@ -275,7 +272,8 @@
                 android:background="@drawable/accept_button_bg"
                 android:text="@string/accept"
                 android:textAllCaps="false"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                tools:ignore="ButtonStyle" />
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

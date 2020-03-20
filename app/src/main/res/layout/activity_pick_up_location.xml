@@ -39,7 +39,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_order_panel" />
+            app:srcCompat="@drawable/ic_order_panel"
+            tools:ignore="ContentDescription" />
 
         <TextView
             android:id="@+id/textView23"
@@ -245,7 +246,8 @@
         android:src="@drawable/detect_location"
         android:visibility="visible"
         app:layout_constraintBottom_toTopOf="@+id/driverOnOrOffContainer"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="ContentDescription" />
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -402,7 +404,8 @@
                     android:src="@drawable/ic_extra_store"
                     app:layout_constraintBottom_toBottomOf="@+id/textView12"
                     app:layout_constraintEnd_toStartOf="@+id/textView12"
-                    app:layout_constraintTop_toTopOf="@+id/textView12" />
+                    app:layout_constraintTop_toTopOf="@+id/textView12"
+                    tools:ignore="ContentDescription" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -448,6 +451,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="SmallSp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
