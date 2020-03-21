@@ -33,6 +33,8 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.*
@@ -140,7 +142,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         //user info
         FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
 
-        val clientProfilePic =identityURL+ orderState.user?.profilePictureUrl
+        val clientProfilePic = identityURL + orderState.user?.profilePictureUrl
         Glide.with(this).load(clientProfilePic).into(civClientImage)
         val pickupGeoLocation = orderState.order?.pickupLocationDetails
         tvLocationName.text = pickupGeoLocation
@@ -267,6 +269,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }
 
         btnReject.setOnClickListener {
+            rejectOrder()
         }
 
         toggleSwitch.setOnToggledListener { _, isOn ->
@@ -287,14 +290,32 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }
     }
 
+    private fun rejectOrder() {
+        if (!checkInternet(context!!)) {
+            return
+        }
+
+        SocketService.instance?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
+            orderId = orderState.order.id
+        })
+
+        driverOnOrOffContainer.visibility = View.VISIBLE
+        btn_detect_location.visibility = View.VISIBLE
+        header.slideUp()
+        hideViewWithSlideDown(driver_new_order_footer)
+        hideViewWithSlideDown(orderItemsContainer)
+        orderPanelContainer?.visibility = View.VISIBLE
+    }
+
     private fun acceptOrder() {
         if (!checkInternet(context!!))
             return
 
         SocketService.instance?.sendMessage(ACCEPT_ORDER, AcceptOrderModel().apply {
-            orderId = orderId
+            orderId = orderState.order.id
         })
 
+        (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
 
     }
 
@@ -336,7 +357,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         })
 
         model.manualAssignLiveData.observe(this, Observer {
-
+            acceptOrder()
         })
 
         model.orderDeclinedLiveData.observe(this, Observer {
