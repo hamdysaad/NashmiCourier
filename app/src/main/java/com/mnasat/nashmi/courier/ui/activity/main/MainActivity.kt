@@ -66,6 +66,7 @@ import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
+import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
@@ -289,7 +290,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         args.putSerializable(LIST_QUEUE_ORDER_DETAILS, listQueueOrderDetails)
         Navigation
                 .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.pickupLocationFragment, args, navOptions)
+                .navigate(R.id.homeFragment, args, navOptions)
     }
 
     override fun onNotificationsFragmentInteraction(type: Int) {
@@ -375,7 +376,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.pickupLocationFragment)
+                        .navigate(R.id.homeFragment)
             }
         }
     }
@@ -648,7 +649,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun checkFloatingButtonVisibility(orderDetails: String?) {
         val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
         navHost?.let { navFragment ->
-            if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
+            if (navFragment.childFragmentManager.primaryNavigationFragment is HomeFragment) {
                 navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
                     if (!isOrderFinished)
                         setFloatingButtonVisibility(false)
@@ -684,7 +685,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         when (v) {
             fbOrderReceived -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment, null, navOptions)
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.homeFragment, null, navOptions)
                 } else {
                     Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -823,8 +824,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun navigateToHome() {
-        navController?.popBackStack(R.id.pickupLocationFragment, true)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.pickupLocationFragment)
+        navController?.popBackStack(R.id.homeFragment, true)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.homeFragment)
     }
 
     private fun popUpFragment() {
@@ -886,7 +887,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             MENU_HOME -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     if (navController!!.graph.startDestination != navController!!.currentDestination?.id) {
-                        setFragmentDestination(R.id.pickupLocationFragment, null)
+                        setFragmentDestination(R.id.homeFragment, null)
                         setFloatingButtonVisibility(false)
                     }
                 } else
@@ -1088,7 +1089,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             //if back pressed from home fragment then finish
             val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
             navHost?.let { navFragment ->
-                if (navFragment.childFragmentManager.primaryNavigationFragment is PickupLocationFragment) {
+                if (navFragment.childFragmentManager.primaryNavigationFragment is HomeFragment) {
                     navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
                         try {
                             this.finishAffinity()

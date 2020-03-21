@@ -212,7 +212,7 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
         actions()
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.pickupLocationFragment)
+            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
         })
 
         etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER,"")
