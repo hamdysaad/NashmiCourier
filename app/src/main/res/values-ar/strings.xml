@@ -431,6 +431,7 @@
     <string name="wait_your_sms_code_in_its_way">انتظر ثواني كود التفعيل في الطريق اليك من خلال رسالة نصية</string>
     <string name="old_password_is_long">كلمة المرور الحالية غير صحيحة</string>
     <string name="order_canceled_by_support">تم اغلاق الطلب من خلال الدعم</string>
+    <string name="open_gps">قم بفتح تحديد الموقع</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

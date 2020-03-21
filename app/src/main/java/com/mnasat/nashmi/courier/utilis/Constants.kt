@@ -54,6 +54,7 @@ const val ORDER_PER_WEEK_DATE_TO: String = "order_per_week_date_to"
 const val ORDER_DATE: String = "order_date"
 const val CAMERA_PERMISSION: Int = 555
 const val REQUEST = 112
+const val REQUEST_PERMISSION_CODE = 0
 const val USER_ACCESS_TOKEN = "user_access_token"
 const val IS_TOKEN_REFRESHED = "is_token_refreshed"
 const val IS_SYNC_TOKEN_REFRESHED = "is_sync_token_refreshed"

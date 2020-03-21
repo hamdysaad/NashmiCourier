@@ -20,9 +20,7 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.TileOverlay
-import com.google.android.gms.maps.model.TileOverlayOptions
+import com.google.android.gms.maps.model.*
 import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
@@ -32,14 +30,28 @@ import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.recievers.GpsLocationReceiver
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
+import kotlinx.android.synthetic.main.fragment_home.*
+import kotlinx.android.synthetic.main.fragment_home.btn_detect_location
+import kotlinx.android.synthetic.main.fragment_home.driverOnOrOffContainer
+import kotlinx.android.synthetic.main.fragment_home.driver_new_order_footer
+import kotlinx.android.synthetic.main.fragment_home.header
+import kotlinx.android.synthetic.main.fragment_home.orderItemsContainer
+import kotlinx.android.synthetic.main.fragment_home.orderPanelContainer
+import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
+import kotlinx.android.synthetic.main.fragment_home.rvOrderItems
+import kotlinx.android.synthetic.main.fragment_home.toggleSwitch
+import kotlinx.android.synthetic.main.fragment_home.tvAddressDistance
+import kotlinx.android.synthetic.main.fragment_home.tvLocationName
+import kotlinx.android.synthetic.main.fragment_home.tvPlaceDistance
+import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
 import java.util.ArrayList
 
 
@@ -51,6 +63,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     private lateinit var mProvider: HeatmapTileProvider
     private lateinit var mOverlay: TileOverlay
     private lateinit var fusedLocationClient: FusedLocationProviderClient
+    private lateinit var currentLocationMarker: Marker
     private lateinit var map: GoogleMap
     private lateinit var currentLatLng: LatLng
     private lateinit var orderState: Response
@@ -101,9 +114,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         disableBackButton(rootView, true, activity!!)
         header?.slideDown()
         showViewWithSlideUp(driver_new_order_footer)
+        orderItemsContainer.visibility = View.VISIBLE
         showViewWithSlideUp(orderItemsContainer)
-        if (orderItemsContainer != null)
-            showViewWithSlideUp(orderItemsContainer)
         driverOnOrOffContainer?.visibility = View.GONE
         btn_detect_location?.visibility = View.GONE
 
@@ -248,7 +260,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             return
 
         map.clear()
-
+        addMarkers()
         drawHeatMap()
     }
 
@@ -261,6 +273,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     private fun addListeners() {
 
         btn_detect_location.setOnClickListener {
+            if (!::currentLatLng.isInitialized) {
+                detectCurrentLocation()
+                return@setOnClickListener
+            }
+
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
         }
 
@@ -272,8 +289,18 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             rejectOrder()
         }
 
+        orderItemsContainer.setOnTouchListener { v, event ->
+            toggleItemsSlider()
+            return@setOnTouchListener false
+        }
+
         toggleSwitch.setOnToggledListener { _, isOn ->
             if (!checkInternet(context!!)) {
+                return@setOnToggledListener
+            }
+
+            if (!::currentLatLng.isInitialized) {
+                doToast(context!!, getString(R.string.open_gps))
                 return@setOnToggledListener
             }
 
@@ -286,9 +313,29 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }
 
         orderPanelContainer.setOnClickListener {
+            (activity as MainActivity).navController!!.navigate(R.id.nearbyOrdersFragment)
 
         }
     }
+
+
+    private fun toggleItemsSlider() {
+        if (tvProductsDummy.visibility == View.VISIBLE) {
+            moveViewDownVertically(orderItemsContainer)
+            tvProductsDummy.visibility = View.GONE
+            extraStoreContainerHome.visibility = View.GONE
+            rvExtraStoreItems.visibility = View.GONE
+        } else {
+            moveViewUpVertically(orderItemsContainer)
+            tvProductsDummy?.visibility = View.VISIBLE
+        }
+
+        if (orderState.order.extraStoreFee.toString() != "0.0") {
+            extraStoreContainerHome.visibility = View.VISIBLE
+            rvExtraStoreItems.visibility = View.VISIBLE
+        }
+    }
+
 
     private fun rejectOrder() {
         if (!checkInternet(context!!)) {
@@ -299,6 +346,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             orderId = orderState.order.id
         })
 
+        dismissOrderView()
+
+
+    }
+
+    private fun dismissOrderView() {
         driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
         header.slideUp()
@@ -361,15 +414,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         })
 
         model.orderDeclinedLiveData.observe(this, Observer {
-
         })
 
         model.orderDismissLiveData.observe(this, Observer {
-
+            dismissOrderView()
         })
 
         model.errorMessage.observe(this, Observer {
-
+            doToast(context!!, it)
         })
     }
 
@@ -377,18 +429,34 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
         setMapStyle(map, activity!!)
-        detectLocation()
         model.getPolygonsGeometry()
-
+        detectCurrentLocation()
     }
 
-    private fun detectLocation() {
+    private fun addMarkers() {
+        val markerOptions = MarkerOptions().position(currentLatLng)
+        markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+        currentLocationMarker = map.addMarker(markerOptions)
+    }
+
+    private fun detectCurrentLocation() {
+        checkLocationPermissions(activity = activity!!)
         fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
+            if (location == null) {
+                doToast(context!!, getString(R.string.open_gps))
+                return@addOnSuccessListener
+            }
+
             currentLatLng = LatLng(location.latitude, location.longitude)
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-            model.getHeatPoint(location!!.latitude, location.longitude)
-
+            model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
+            addMarkers()
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        activity!!.unregisterReceiver(GpsLocationReceiver)
     }
 
 

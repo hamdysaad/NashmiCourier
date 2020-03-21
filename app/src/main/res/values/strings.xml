@@ -421,6 +421,7 @@
     <string name="wait_your_sms_code_in_its_way">Wait your activation code in its way in sms messages</string>
     <string name="old_password_is_long">Current password is wrong</string>
     <string name="order_canceled_by_support">order canceled by system</string>
+    <string name="open_gps">open gps please</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

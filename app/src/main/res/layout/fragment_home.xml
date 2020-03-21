@@ -21,10 +21,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
-        android:layout_marginTop="70dp"
+        android:layout_marginTop="60dp"
         android:background="@drawable/order_panel_cornered_bg"
         android:elevation="1dp"
-        android:visibility="gone"
+        android:visibility="visible"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -62,7 +62,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
-        android:layout_marginTop="70dp"
+        android:layout_marginTop="60dp"
         android:layout_marginEnd="15dp"
         android:layout_marginBottom="16dp"
         android:background="@drawable/cornered_transparent_gray_bg"
@@ -375,7 +375,7 @@
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/extraStoreContainer"
+                android:id="@+id/extraStoreContainerHome"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginStart="10dp"

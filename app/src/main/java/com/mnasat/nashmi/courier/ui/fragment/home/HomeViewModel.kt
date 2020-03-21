@@ -55,7 +55,6 @@ class HomeViewModel : ViewModel() {
 
     private fun listenOrderReceived() {
         SocketService.instance?.subscribe(RECEIVED_ORDER, HubEventListener {
-            Log.v("testSocket","RECEIVED_ORDER")
             val jsonData = it!!.arguments[0].asJsonObject
             viewModelScope.launch(Dispatchers.Main) {
                 val orderState = Parser.getClientDataFromJson(jsonData.toString())
