@@ -152,6 +152,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
     @SuppressLint("MissingPermission", "LongLogTag")
     override fun onConnected() {
+        Log.v("testSocket","onConnected")
+
         isSocketConnected = true
         isFirstLaunch++
         fusedLocationClient.requestLocationUpdates(locationRequest, getPendingIntent())

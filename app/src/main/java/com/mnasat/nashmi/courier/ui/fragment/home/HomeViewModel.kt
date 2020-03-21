@@ -8,6 +8,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.direction.Direction
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
@@ -40,6 +41,7 @@ class HomeViewModel : ViewModel() {
     val manualAssignLiveData = MutableLiveData<Boolean>()
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
     val orderDismissLiveData = MutableLiveData<Boolean>()
+    val orderReceivedLiveData = MutableLiveData<Response>()
 
     fun listenSocketMethods() {
         listenAddToQueue()
@@ -48,6 +50,19 @@ class HomeViewModel : ViewModel() {
         listenOrderManualAssigned()
         listenDismissOrder()
         listenOrderManualAssigned()
+        listenOrderReceived()
+    }
+
+    private fun listenOrderReceived() {
+        SocketService.instance?.subscribe(RECEIVED_ORDER, HubEventListener {
+            Log.v("testSocket","RECEIVED_ORDER")
+            val jsonData = it!!.arguments[0].asJsonObject
+            viewModelScope.launch(Dispatchers.Main) {
+                val orderState = Parser.getClientDataFromJson(jsonData.toString())
+                orderReceivedLiveData.postValue(orderState)
+            }
+
+        })
     }
 
     private fun listenDismissOrder() {

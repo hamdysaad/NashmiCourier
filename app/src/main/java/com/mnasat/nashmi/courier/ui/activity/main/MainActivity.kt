@@ -508,6 +508,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+        launchServiceThroughBroadcast()
+
     }
 
     private fun addSideMenuListeners() {

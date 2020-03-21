@@ -2,9 +2,14 @@ package com.mnasat.nashmi.courier.ui.fragment.home
 
 import android.graphics.Color
 import android.os.Bundle
+import android.os.Handler
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
+import android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.google.android.gms.location.FusedLocationProviderClient
@@ -19,9 +24,16 @@ import com.google.android.gms.maps.model.TileOverlayOptions
 import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.courier.utilis.PolygonUtils
-import com.mnasat.nashmi.courier.utilis.setMapStyle
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 
@@ -36,6 +48,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var map: GoogleMap
     private lateinit var currentLatLng: LatLng
+    private lateinit var orderState: Response
     private val model by viewModels<HomeViewModel>()
 
 
@@ -56,7 +69,39 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
         addObservers()
 
+        getDriverState()
 
+        listenSocketMethods()
+
+    }
+
+    private fun listenSocketMethods() {
+        Handler().postDelayed({
+            model.listenSocketMethods()
+            Log.v("testSocket","listenSocketMethods")
+        }, 1000)
+    }
+
+    private fun getDriverState() {
+        val model = MainActivityViewModel()
+        model.getDriverStates()
+        model.mLDDriverStateResponse.observe(this, Observer {
+            if (it.response == null) return@Observer
+            orderState = it.response
+            displayReceivedOrder()
+        })
+    }
+
+    private fun displayReceivedOrder() {
+        orderPanelContainer?.visibility = View.GONE
+        disableBackButton(rootView, true, activity!!)
+        header?.slideDown()
+        showViewWithSlideUp(driver_new_order_footer)
+        showViewWithSlideUp(orderItemsContainer)
+        if (orderItemsContainer != null)
+            showViewWithSlideUp(orderItemsContainer)
+        driverOnOrOffContainer?.visibility = View.GONE
+        btn_detect_location?.visibility = View.GONE
     }
 
     private fun initMap() {
@@ -100,41 +145,68 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
     private fun initUI() {
 
+        model.getDriverStatus()
 
     }
 
     private fun addListeners() {
+
         btn_detect_location.setOnClickListener {
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
         }
 
         btnAccept.setOnClickListener {
-
+            acceptOrder()
         }
 
         btnReject.setOnClickListener {
-
         }
 
         toggleSwitch.setOnToggledListener { _, isOn ->
+            if (!checkInternet(context!!)) {
+                return@setOnToggledListener
+            }
+
+            model.changeDriverStatus(ChangeDriverStatusModel().apply {
+                isOnline = isOn
+                latitude = currentLatLng.latitude
+                longitude = currentLatLng.longitude
+            })
 
         }
+
         orderPanelContainer.setOnClickListener {
 
         }
     }
 
+    private fun acceptOrder() {
+        if (!checkInternet(context!!))
+            return
+
+        SocketService.instance?.sendMessage(ACCEPT_ORDER, AcceptOrderModel().apply {
+            orderId = orderId
+        })
+
+
+    }
+
     private fun addObservers() {
         model.getDriverStatusLiveData.observe(this, Observer {
-
+            toggleSwitch.isOn = it.response.isOnline
         })
 
         model.changeDriverStatusLiveData.observe(this, Observer {
-
+            VibrationUtils.playVibrationTick(context!!, 75)
         })
 
         model.getDirectionLiveData.observe(this, Observer {
 
+        })
+
+        model.orderReceivedLiveData.observe(this, Observer {
+            orderState = it
+            displayReceivedOrder()
         })
 
         model.getHeatMapLiveData.observe(this, Observer { nearstHeatPoints ->

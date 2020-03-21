@@ -6,6 +6,7 @@ const val SOCKET_URL = "http://api.nashmi.co/socket"
 //socket methods
 const val REQUEST_ORDER = "RequestOrder"
 const val SEND_MESSAGE = "SendMessage"
+const val RECEIVED_ORDER = "RecievedOrder"
 const val RECEIVE_MESSAGE = "ReceiveMessage"
 const val ORDER_ACCEPTED = "OrderAccepted"
 const val DRIVER_ACCEPTED_ORDER = "DriverAcceptedOrder"
