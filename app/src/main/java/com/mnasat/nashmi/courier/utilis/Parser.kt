@@ -73,6 +73,7 @@ object Parser {
                 }
                 response.items = items
                 order.extraStoreItems = extraStoreitems
+                order.items = items
 
                 var pickupLocation: JSONObject? = null
                 if (jsonObject?.get("pickupLocation") != null)
@@ -113,10 +114,12 @@ object Parser {
                 if (!jsonObject.getDouble("deliveryFee").isNaN()) {
                     val price = jsonObject.getDouble("deliveryFee")
                     response.price = price
+                    response.order.deliveryFee=price
                 }
                 if (!jsonObject.getDouble("distance").isNaN()) {
                     val distance = jsonObject.getDouble("distance")
                     response.distance = distance
+                    response.order.distance=distance
                 }
                 val orderNumber = jsonObject?.get("orderNumber").toString()
                 response.orderNumber = orderNumber

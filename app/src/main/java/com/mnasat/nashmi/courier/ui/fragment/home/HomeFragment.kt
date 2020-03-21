@@ -1,17 +1,19 @@
 package com.mnasat.nashmi.courier.ui.fragment.home
 
+import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
-import android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
-import android.widget.Toast
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.appizona.yehiahd.fastsave.FastSave
+import com.bumptech.glide.Glide
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -24,18 +26,19 @@ import com.google.android.gms.maps.model.TileOverlayOptions
 import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_pick_up_location.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
+import java.util.ArrayList
 
 
 class HomeFragment : BaseFragment(), OnMapReadyCallback {
@@ -78,7 +81,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     private fun listenSocketMethods() {
         Handler().postDelayed({
             model.listenSocketMethods()
-            Log.v("testSocket","listenSocketMethods")
         }, 1000)
     }
 
@@ -102,6 +104,111 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             showViewWithSlideUp(orderItemsContainer)
         driverOnOrOffContainer?.visibility = View.GONE
         btn_detect_location?.visibility = View.GONE
+
+        setUIData()
+    }
+
+    private fun setUIData() {
+        customizeColors()
+
+        setOrderItemsAdapters()
+
+        setOrderInfo()
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun setOrderInfo() {
+        if (orderState.order.extraFee != "0.0") {
+            extraFeesContainer.visibility = View.VISIBLE
+            tvExtraFees.text = orderState.order.extraFee
+        }
+
+        val params = guideline.layoutParams as ConstraintLayout.LayoutParams
+        params.guidePercent = 0.5f
+        guideline.layoutParams = params
+
+        tvClientName.text = orderState.user?.fullName
+        tvRating.text = orderState.user?.rate?.toString()
+        tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee).toString()
+
+        if (orderState.order?.distance != null) {
+            val calculatedPlaceDistance = round(orderState.order.distance.toFloat(), 1)
+            tvTotalDistance.text = calculatedPlaceDistance.toString() + getString(R.string.km)
+            tvAddressDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
+        }
+
+        //user info
+        FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
+
+        val clientProfilePic =identityURL+ orderState.user?.profilePictureUrl
+        Glide.with(this).load(clientProfilePic).into(civClientImage)
+        val pickupGeoLocation = orderState.order?.pickupLocationDetails
+        tvLocationName.text = pickupGeoLocation
+
+        if (!::currentLatLng.isInitialized)
+            return
+
+        val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
+                currentLatLng.latitude,
+                currentLatLng.longitude,
+                orderState.order?.pickupLocation?.latitude,
+                orderState.order?.pickupLocation?.longitude
+        ), 1)
+
+
+        tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
+
+    }
+
+    private fun setOrderItemsAdapters() {
+        val orderItems = orderState.order.items as? ArrayList
+        val extraOrderItems = orderState.order.extraStoreItems as? ArrayList
+
+        if (!orderItems.isNullOrEmpty()) {
+            rvOrderItems?.layoutManager = LinearLayoutManager(context)
+            val orderDetailsAdapter = OrderDetailsAdapter(orderItems, context!!)
+            rvOrderItems?.adapter = orderDetailsAdapter
+        }
+
+        if (!extraOrderItems.isNullOrEmpty()) {
+            rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
+            val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, context!!)
+            rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+        }
+
+    }
+
+    private fun customizeColors() {
+        when (orderState.order.orderType.toInt()) {
+            OrderType.NORMAL -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_orange_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_yellow_view)
+            }
+
+            OrderType.PACKAGE -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_orange_view)
+            }
+
+            OrderType.SERVE -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_dark_pink_view)
+            }
+
+            OrderType.SEARCH -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_orange_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_yellow_view)
+                ivLocation.visibility = View.GONE
+                tvTotalDistance.visibility = View.GONE
+                tvDistanceDummy.visibility = View.GONE
+                extraFeesContainer.visibility = View.GONE
+
+                val params = guideline.layoutParams as ConstraintLayout.LayoutParams
+                params.guidePercent = 1.0f // 100% // range: 0 <-> 1
+                guideline.layoutParams = params
+            }
+        }
+
     }
 
     private fun initMap() {
