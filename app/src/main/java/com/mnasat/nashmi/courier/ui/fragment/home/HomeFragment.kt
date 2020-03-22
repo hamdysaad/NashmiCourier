@@ -188,8 +188,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     }
 
     private fun setOrderItemsAdapters() {
-        val orderItems = orderState.order.items as? ArrayList
-        val extraOrderItems = orderState.order.extraStoreItems as? ArrayList
+        val orderItems = orderState.order.items.filterNot { it.extra } as? ArrayList
+        val extraOrderItems = orderState.order.items.filter { it.extra } as? ArrayList
 
         if (!orderItems.isNullOrEmpty()) {
             rvOrderItems?.layoutManager = LinearLayoutManager(context)
@@ -341,12 +341,16 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         } else {
             moveViewUpVertically(orderItemsContainer)
             tvProductsDummy?.visibility = View.VISIBLE
+
+            if (orderState.order.extraStoreFee.toString() != "0.0") {
+                extraStoreContainerHome.visibility = View.VISIBLE
+                rvExtraStoreItems.visibility = View.VISIBLE
+            }
         }
 
-        if (orderState.order.extraStoreFee.toString() != "0.0") {
-            extraStoreContainerHome.visibility = View.VISIBLE
-            rvExtraStoreItems.visibility = View.VISIBLE
-        }
+
+
+
     }
 
 

@@ -65,14 +65,9 @@ object Parser {
                     userItem.quantity = quantity.toInt()
                     userItem.imageUrl = imageUrl
                     userItem.note = note
-
-                    when {
-                        !isExtra -> items.add(userItem)
-                        else -> extraStoreitems.add(userItem)
-                    }
+                    userItem.extra = isExtra
+                    items.add(userItem)
                 }
-                response.items = items
-                order.extraStoreItems = extraStoreitems
                 order.items = items
 
                 var pickupLocation: JSONObject? = null
