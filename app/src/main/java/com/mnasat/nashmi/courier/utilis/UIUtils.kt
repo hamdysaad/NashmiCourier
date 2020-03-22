@@ -2,7 +2,9 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlarmManager
 import android.app.Application
+import android.app.PendingIntent
 import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
@@ -46,9 +48,11 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import java.io.ByteArrayOutputStream
+import kotlin.system.exitProcess
 
 
 fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
@@ -59,6 +63,15 @@ fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
     activity.window!!.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
 
 
+}
+
+fun restartToActivity(context: Context) {
+    val mStartActivity = Intent(context, LoginActivity::class.java)
+    val mPendingIntentId = 123456
+    val mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId, mStartActivity, PendingIntent.FLAG_CANCEL_CURRENT)
+    val mgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+    mgr[AlarmManager.RTC, System.currentTimeMillis() + 100] = mPendingIntent
+    exitProcess(0)
 }
 
 fun disableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {

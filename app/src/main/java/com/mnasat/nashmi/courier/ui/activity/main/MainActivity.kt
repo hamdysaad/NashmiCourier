@@ -816,10 +816,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun initNavOptions() {
         navOptions = NavOptions.Builder()
-                .setEnterAnim(R.anim.anim_slide_in_from_right)
-                .setExitAnim(R.anim.anim_slide_out_from_right)
-                .setPopEnterAnim(R.anim.anim_slide_in_from_left)
-                .setPopExitAnim(R.anim.anim_slide_out_from_left)
+                .setEnterAnim(R.anim.nothing)
+                .setExitAnim(R.anim.nothing)
+                .setPopEnterAnim(R.anim.nothing)
+                .setPopExitAnim(R.anim.nothing)
                 .build()
     }
 
@@ -1168,7 +1168,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun stopService() {
         isUpdateLocationOn = false
         if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
-            SocketService.instance?.connection?.disconnect()
             SocketService.instance?.disConnectSocket()
         }
 

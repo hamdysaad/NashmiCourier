@@ -25,12 +25,16 @@ import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.data.OrderStatus
+import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
+import com.mnasat.nashmi.courier.data.OrderStatus.DELIVERED
+import com.mnasat.nashmi.courier.data.OrderStatus.DRIVER_ASSIGNED
+import com.mnasat.nashmi.courier.data.OrderStatus.SUBMITTED
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.recievers.GpsLocationReceiver
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -81,13 +85,13 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
         initUI()
 
+        getDriverState()
+
         initMap()
 
         addListeners()
 
         addObservers()
-
-        getDriverState()
 
         listenSocketMethods()
 
@@ -105,7 +109,16 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         model.mLDDriverStateResponse.observe(this, Observer {
             if (it.response == null) return@Observer
             orderState = it.response
-            displayReceivedOrder()
+
+            if (orderState.order.orderStatus == ASSIGNING_DRIVER) {
+                displayReceivedOrder()
+                return@Observer
+            }
+
+            if (orderState.order.orderStatus in DRIVER_ASSIGNED..DELIVERED) {
+                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+                return@Observer
+            }
         })
     }
 
@@ -170,7 +183,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         ), 1)
 
 
-        tvPlaceDistance?.text = "" + calculatedPlaceDistance + "Km"
+        tvPlaceDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
 
     }
 
@@ -368,6 +381,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             orderId = orderState.order.id
         })
 
+        FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
+
         (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
 
     }
@@ -452,11 +467,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
             addMarkers()
         }
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        activity!!.unregisterReceiver(GpsLocationReceiver)
     }
 
 

@@ -590,6 +590,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     fun disConnectSocket() {
         if (connection != null) {
             connection!!.disconnect()
+            trackingConnection!!.disconnect()
         }
     }
 

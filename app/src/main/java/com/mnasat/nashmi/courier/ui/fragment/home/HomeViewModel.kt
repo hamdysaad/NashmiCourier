@@ -66,7 +66,6 @@ class HomeViewModel : ViewModel() {
 
     private fun listenDismissOrder() {
         SocketService.instance?.subscribe(ORDERED_DISMISSED, HubEventListener {
-            FastSave.getInstance().deleteValue(ORDER_ID)
             if (it!!.arguments[0] != null) {
                 orderDismissLiveData.postValue(true)
             }

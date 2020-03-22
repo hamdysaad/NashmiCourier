@@ -6,10 +6,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,22 +15,18 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.fragment_settings.*
-import java.util.*
-import com.mnasat.nashmi.courier.BuildConfig
-import com.mnasat.nashmi.courier.fcm.FCMManager
-import com.mnasat.nashmi.courier.service.SocketService
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
-import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersArrow
-import kotlinx.android.synthetic.main.fragment_settings.questionsAndAnswersContainer
+import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
+import java.util.*
 
 
 class SettingsFragment : androidx.fragment.app.Fragment() {
@@ -147,7 +140,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
                 return@subscribe
             }
 
-            if (!MainActivity.isOrderFinished) {
+            if (FastSave.getInstance().getString(ORDER_ID,"").isNotEmpty()) {
                 Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
                 return@subscribe
             }
@@ -212,24 +205,25 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
     }
 
     private fun doLogout(isLoggedOut: Boolean) {
-        if (SocketService.isSocketConnected) {
-            ServiceUtils.setStopService(true, NashmiApplication.instance!!.baseContext)
-        //    MainActivity.instance?.stopService()
-        }
         if (isLoggedOut) {
 
+
+            MainActivity.instance?.stopService()
             val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
             FCMManager.deleteFCMToken()
-//            logoutFromIntercom()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-            val restartApp = Intent(activity, LoginActivity::class.java)
-            restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-            activity?.finish()
-            activity?.startActivity(restartApp)
+
+            restartToActivity(context!!)
+
+//            val restartApp = Intent(activity, LoginActivity::class.java)
+//            restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+//            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+//            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+//            activity?.finish()
+//            activity?.startActivity(restartApp)
+
 
         } else {
             doToast(context!!, getString(R.string.failed_to_logout))
