@@ -140,7 +140,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         } catch (e: RuntimeException) {
             e.printStackTrace()
             if (NetworkingUtils.isNetworkConnected && e.message!!.trim() == "Notconnected")
-                Log.d("TestingSocket", "sendMessage networkConnected + exception message = notconnected "+e.message.toString())
+                Log.d("TestingSocket", "sendMessage networkConnected + exception message = notconnected " + e.message.toString())
 
 //            doConnectSocket()
         } catch (e: OutOfMemoryError) {
@@ -152,7 +152,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
     @SuppressLint("MissingPermission", "LongLogTag")
     override fun onConnected() {
-        Log.v("testSocket","onConnected")
+        Log.v("testSocket", "onConnected")
 
         isSocketConnected = true
         isFirstLaunch++
@@ -317,12 +317,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     override fun onError(exception: Exception?) {
-        Log.d("TestingSocket", "onError "+exception!!.message.toString())
+        Log.d("TestingSocket", "onError " + exception!!.message.toString())
         exception!!.printStackTrace()
         isSocketConnected = false
 
         if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {
-            Log.d("TestingSocket", "onError !serviceFinished + !isSocketConnected "+exception!!.message.toString())
+            Log.d("TestingSocket", "onError !serviceFinished + !isSocketConnected " + exception!!.message.toString())
 
             try {
                 Handler(LOOPER).postDelayed({
@@ -379,13 +379,13 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, androidx.lifecycle.Observer {
-            Log.d("TestingSocket", "connectivity receiver "+it.toString())
+            Log.d("TestingSocket", "connectivity receiver " + it.toString())
 
             if (!it!!) {
                 Handler(LOOPER).postDelayed({
                     if (!isSocketConnected && isFirstLaunch == RESET_COUNTER && socketConnectionCounter == RESET_COUNTER) {
                         Log.d("TestingSocket", "Connectivity receiver !isSocketConnected")
-              //          doConnectSocket()
+                        //          doConnectSocket()
                         socketConnectionCounter++
                     }
                 }, SEND_MESSAGE_DELAY)
@@ -957,6 +957,15 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 startTimer()
             } catch (e: Exception) {
             }
+        }
+    }
+
+    fun updateForegroundService(isOnline: Boolean) {
+
+        if (isOnline) {
+            restartForeground()
+        } else {
+            this.stopForeground(true)
         }
     }
 

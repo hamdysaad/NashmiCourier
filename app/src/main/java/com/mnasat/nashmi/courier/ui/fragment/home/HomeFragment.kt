@@ -349,8 +349,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }
 
 
-
-
     }
 
 
@@ -394,9 +392,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     private fun addObservers() {
         model.getDriverStatusLiveData.observe(this, Observer {
             toggleSwitch.isOn = it.response.isOnline
+            SocketService.instance!!.updateForegroundService(it.response.isOnline)
         })
 
         model.changeDriverStatusLiveData.observe(this, Observer {
+            SocketService.instance!!.updateForegroundService(it.response.isOnline)
             VibrationUtils.playVibrationTick(context!!, 75)
         })
 

@@ -126,14 +126,13 @@ fun refreshToken(responseListener: ResponseListener) {
 
 @Synchronized
 fun logOut() {
-    if(SocketService.isSocketConnected){
-        ServiceUtils.setStopService(true, NashmiApplication.instance!!.baseContext)
-       // MainActivity.instance?.stopService()
-    }
+    MainActivity.instance?.stopService()
+
     FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "false")
     FastSave.getInstance().clearSession()
     FirebaseAuth.getInstance().signOut()
-    restartApp(NashmiApplication.instance!!)
+ //   restartApp(NashmiApplication.instance!!)
+    restartToActivity(NashmiApplication.instance!!.baseContext)
 }
 
 @Synchronized
