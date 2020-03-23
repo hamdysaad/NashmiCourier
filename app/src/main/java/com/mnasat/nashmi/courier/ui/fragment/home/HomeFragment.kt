@@ -34,6 +34,7 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -103,6 +104,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }
 
         orderState = arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) as Response
+        orderState.order.isFromQueue = true
         displayReceivedOrder()
 
     }
@@ -401,9 +403,15 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         if (!checkInternet(context!!))
             return
 
-        SocketService.instance?.sendMessage(ACCEPT_ORDER, AcceptOrderModel().apply {
+        val acceptModel = AcceptOrderModel().apply {
             orderId = orderState.order.id
-        })
+        }
+
+
+        if (orderState.order.isFromQueue)
+            SocketService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
+        else
+            SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
 
         FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
 

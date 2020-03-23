@@ -82,6 +82,10 @@ public class Order implements Serializable {
     @Expose
     private String orderType;
 
+    @SerializedName("isFromQueue")
+    @Expose
+    public Boolean isFromQueue = false;
+
     @SerializedName("extraFee")
     @Expose
     private String extraFee;
