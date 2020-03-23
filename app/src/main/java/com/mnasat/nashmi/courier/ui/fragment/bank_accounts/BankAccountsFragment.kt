@@ -68,8 +68,11 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(activity).build()
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            listener?.onBankAccountsFragmentInteraction()
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
         })
+
+
         initBankAccountList()
         btnAddAccount.setOnClickListener(this)
     }

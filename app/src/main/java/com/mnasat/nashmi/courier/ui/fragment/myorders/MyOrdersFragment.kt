@@ -14,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.addCallback
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyOrdersRecyclerAdapter
@@ -67,6 +68,11 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
+        })
 
         tvCurrentOrder.setOnClickListener(this)
         tvPrevOrders.setOnClickListener(this)

@@ -434,6 +434,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var socketServiceIntent: Intent? = null
     private var lastLocation: Location? = null
     private var callUs: String? = null
+    var isConnected: Boolean = false
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
@@ -755,7 +756,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (Build.VERSION.SDK_INT == Build.VERSION_CODES.M) {
             if (!Settings.canDrawOverlays(this)) {
                 //Permission is not available. Display error text.
-            //    Toast.makeText(this, "Permission is not granted", Toast.LENGTH_SHORT).show()
+                //    Toast.makeText(this, "Permission is not granted", Toast.LENGTH_SHORT).show()
             }
         } /*else {
             super.onActivityResult(requestCode, resultCode, data)
@@ -1124,7 +1125,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     fun launchServiceThroughBroadcast() {
 
-            socketServiceIntent = Intent(this, SocketService::class.java)
+        socketServiceIntent = Intent(this, SocketService::class.java)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             RestartServiceBroadcastReceiver.scheduleJob(this)

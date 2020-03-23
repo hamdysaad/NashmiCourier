@@ -142,7 +142,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             if (NetworkingUtils.isNetworkConnected && e.message!!.trim() == "Notconnected")
                 Log.d("TestingSocket", "sendMessage networkConnected + exception message = notconnected " + e.message.toString())
 
-//            doConnectSocket()
+            doConnectSocket()
         } catch (e: OutOfMemoryError) {
             e.printStackTrace()
         } catch (e: WebsocketNotConnectedException) {
@@ -307,7 +307,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             try {
                 Handler(LOOPER).postDelayed({
                     if (NetworkingUtils.isNetworkConnected) {
-//                        doConnectSocket()
+                        doConnectSocket()
                     }
 
                 }, RECONNECT_DELAY)
@@ -327,7 +327,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             try {
                 Handler(LOOPER).postDelayed({
                     if (NetworkingUtils.isNetworkConnected) {
-//                        doConnectSocket()
+                        doConnectSocket()
                     }
                 }, RECONNECT_DELAY)
             } catch (e: InterruptedException) {
@@ -385,7 +385,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 Handler(LOOPER).postDelayed({
                     if (!isSocketConnected && isFirstLaunch == RESET_COUNTER && socketConnectionCounter == RESET_COUNTER) {
                         Log.d("TestingSocket", "Connectivity receiver !isSocketConnected")
-                        //          doConnectSocket()
+                                  doConnectSocket()
                         socketConnectionCounter++
                     }
                 }, SEND_MESSAGE_DELAY)

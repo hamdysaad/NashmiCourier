@@ -12,6 +12,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.addCallback
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.BalanceAdapter
 import com.mnasat.nashmi.courier.model.orders_per_year.Response
@@ -51,6 +52,12 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
+        })
+
         initMyBalanceList()
     }
 

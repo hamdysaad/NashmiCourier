@@ -8,11 +8,14 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.addCallback
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
@@ -43,13 +46,27 @@ class NearbyOrdersFragment : Fragment()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        addlisteners()
         initListQueue()
         tvNearby.setOnClickListener(this)
         tvHighestPrice.setOnClickListener(this)
     }
 
+    private fun addlisteners() {
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
+        })
+    }
+
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
+
+        if (!MainActivity.instance!!.isConnected) {
+            rvListQueue.visibility = View.GONE
+            emptyViewContainer.visibility = View.VISIBLE
+            return
+        }
 
         viewModel.getListQueue()
         Handler().postDelayed({

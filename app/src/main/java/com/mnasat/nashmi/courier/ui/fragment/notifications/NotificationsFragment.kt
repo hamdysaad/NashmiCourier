@@ -45,8 +45,10 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
         setNoNotificationView()
 
         initNotificationList()
+
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            mListener?.onNotificationsFragmentInteraction(BACK)
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
         })
 
 
