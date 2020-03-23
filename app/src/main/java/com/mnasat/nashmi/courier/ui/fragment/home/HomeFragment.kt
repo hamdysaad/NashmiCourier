@@ -25,11 +25,9 @@ import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
 import com.mnasat.nashmi.courier.data.OrderStatus.DELIVERED
 import com.mnasat.nashmi.courier.data.OrderStatus.DRIVER_ASSIGNED
-import com.mnasat.nashmi.courier.data.OrderStatus.SUBMITTED
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -87,6 +85,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
         getDriverState()
 
+        checkOrderFromQueue()
+
         initMap()
 
         addListeners()
@@ -94,6 +94,16 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         addObservers()
 
         listenSocketMethods()
+
+    }
+
+    private fun checkOrderFromQueue() {
+        if (arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) == null) {
+            return
+        }
+
+        orderState = arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) as Response
+        displayReceivedOrder()
 
     }
 
@@ -141,6 +151,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         setOrderItemsAdapters()
 
         setOrderInfo()
+
+        updateDistances()
+
     }
 
     @SuppressLint("SetTextI18n")
@@ -172,7 +185,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         val pickupGeoLocation = orderState.order?.pickupLocationDetails
         tvLocationName.text = pickupGeoLocation
 
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun updateDistances() {
         if (!::currentLatLng.isInitialized)
+            return
+
+        if (!::orderState.isInitialized)
             return
 
         val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
@@ -184,10 +204,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
 
         tvPlaceDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
-
     }
 
     private fun setOrderItemsAdapters() {
+        if (orderState.order.items == null)
+            return
+
         val orderItems = orderState.order.items.filterNot { it.extra } as? ArrayList
         val extraOrderItems = orderState.order.items.filter { it.extra } as? ArrayList
 
@@ -470,6 +492,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
             model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
             addMarkers()
+            updateDistances()
         }
     }
 
