@@ -144,8 +144,10 @@ class NearbyOrdersFragment : Fragment()
         listQueueData.clear()
         listQueueAdapter.clear()
         listQueueData.addAll(listQueueOrders)
-        listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, this))
-        listQueueAdapter.notifyDataSetChanged()
+        listQueueData.map {
+            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, this))
+        }
+        //   listQueueAdapter.notifyDataSetChanged()
 //        viewModel.nearbyOrdersLiveData.removeObservers(viewLifecycleOwner)
     }
 
