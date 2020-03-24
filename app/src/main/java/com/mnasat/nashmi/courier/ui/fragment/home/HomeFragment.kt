@@ -524,6 +524,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
             addMarkers()
             updateDistances()
+            updateDriverLocation()
+        }
+    }
+
+    private fun updateDriverLocation() {
+        try {
+            SocketService.instance?.updateDriverLocation(currentLatLng.latitude, currentLatLng.longitude)
+        } catch (e: Exception) {
         }
     }
 
