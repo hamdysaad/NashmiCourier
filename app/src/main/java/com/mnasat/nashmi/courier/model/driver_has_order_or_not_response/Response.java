@@ -13,9 +13,15 @@ public class Response implements Serializable
     @SerializedName("order")
     @Expose
     private Order order;
+
     @SerializedName("user")
     @Expose
     private User user;
+
+    @SerializedName("store")
+    @Expose
+    private Store store;
+
     @SerializedName("items")
     @Expose
     private List<Item> items = null;
@@ -68,6 +74,14 @@ public class Response implements Serializable
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public Store getStore() {
+        return store;
+    }
+
+    public void setStore(Store store) {
+        this.store = store;
     }
 
     public boolean isDisableCancelOrder() {

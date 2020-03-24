@@ -25,6 +25,7 @@ import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.data.OrderState
 import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
 import com.mnasat.nashmi.courier.data.OrderStatus.DELIVERED
 import com.mnasat.nashmi.courier.data.OrderStatus.DRIVER_ASSIGNED
@@ -148,13 +149,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     }
 
     private fun setUIData() {
-        customizeColors()
 
         setOrderItemsAdapters()
 
         setOrderInfo()
 
         updateDistances()
+
+        customizeColors()
 
     }
 
@@ -170,7 +172,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         guideline.layoutParams = params
 
         tvClientName.text = orderState.user?.fullName
-        tvRating.text = orderState.user?.rate?.toString()
         tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee).toString()
 
         if (orderState.order?.distance != null) {
@@ -217,13 +218,15 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
         if (!orderItems.isNullOrEmpty()) {
             rvOrderItems?.layoutManager = LinearLayoutManager(context)
-            val orderDetailsAdapter = OrderDetailsAdapter(orderItems, context!!)
+            val orderDetailsAdapter = OrderDetailsAdapter(orderItems, context!!,
+                    orderType = orderState.order.orderType.toInt())
             rvOrderItems?.adapter = orderDetailsAdapter
         }
 
         if (!extraOrderItems.isNullOrEmpty()) {
             rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
-            val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, context!!)
+            val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, context!!,
+                    orderType = orderState.order.orderType.toInt())
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
         }
 
@@ -257,6 +260,20 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
                 val params = guideline.layoutParams as ConstraintLayout.LayoutParams
                 params.guidePercent = 1.0f // 100% // range: 0 <-> 1
                 guideline.layoutParams = params
+            }
+
+            OrderType.MERCHANT -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_merchant_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_merchant_view)
+                btnAccept.background = ContextCompat.getDrawable(activity!!, R.drawable.accept_button_merchangt_bg)
+                StoreInfo.visibility = View.VISIBLE
+
+                val storeProfilePic = identityURL + orderState.store?.profilePictureUrl
+                Glide.with(this).load(storeProfilePic).into(civStoreImage)
+                tvStoreName.text = orderState.store?.fullName
+                storeRatingBar.rating = orderState.store?.rate?.toFloat()?:0f
+                tvLocationName.text = orderState.store?.fullName
+
             }
         }
 

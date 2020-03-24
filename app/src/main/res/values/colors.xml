@@ -64,6 +64,8 @@
   <color name="grey_100">#F5F5F5</color>
   <color name="grey_800">#212121</color>
   <color name="yellow_orange">#FFFAAF3B</color>
+  <color name="merchantColor">#c62550</color>
+  <color name="brightMaroon">#c62550</color>
   <color name="colorIndivateTab">#FFFFFF</color>
   <color name="new_order_stroke_color">#E5E5E5</color>
   <color name="slate_gray">#777c8e</color>

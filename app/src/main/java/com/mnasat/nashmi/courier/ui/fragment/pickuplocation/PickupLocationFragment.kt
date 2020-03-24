@@ -1119,7 +1119,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         extraStoreOrderDetailsAdapter!!.notifyDataSetChanged()
 
         tvClientName.text = response?.user?.fullName
-        tvRating.text = response?.user?.rate?.toString()
+      //  tvRating.text = response?.user?.rate?.toString()
 
 
 

@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
-import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,10 +9,10 @@ import android.widget.TextView
 
 
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.squareup.picasso.Picasso
-import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.order_details_item.view.*
 
 import java.util.ArrayList
@@ -23,7 +22,10 @@ import java.util.ArrayList
  */
 const val orderItemsImageBaseUrl = ApiUrls.BASE_URL + "ordering/"
 
-class OrderDetailsAdapter(var items: ArrayList<Item>, var mContext: Context, internal var mListener: OnItemClickListener? = null) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
+class OrderDetailsAdapter(var items: ArrayList<Item>,
+                          var mContext: Context,
+                          internal var mListener: OnItemClickListener? = null,
+                          val orderType: Int = OrderType.NORMAL) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -38,6 +40,11 @@ class OrderDetailsAdapter(var items: ArrayList<Item>, var mContext: Context, int
         if (items[position].imageUrl != null && items[position].imageUrl.isNotEmpty()) {
             Picasso.get().load(orderItemsImageBaseUrl + items[position].imageUrl).into(holder.ivOrderImage)
         }
+
+        if (orderType == OrderType.MERCHANT) {
+            holder.tvQuantity.visibility = View.GONE
+        }
+
         holder.itemView.setOnClickListener {
             if (mListener == null)
                 return@setOnClickListener

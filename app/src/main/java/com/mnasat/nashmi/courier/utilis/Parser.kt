@@ -34,10 +34,21 @@ object Parser {
         val user = User()
         val order = Order()
         val items = ArrayList<Item>()
-        val extraStoreitems = ArrayList<Item>()
-
         val pickupLocationObj = PickupLocation()
         val dropOffLocationObj = DropOffLocation()
+
+        //parse store Info
+        if (jsonObject != null && !jsonObject.isNull("storeInfo")) {
+            val store = Store()
+            val storeInfo = jsonObject.get("storeInfo") as JSONObject
+            store.fullName = storeInfo.getString("fullName")
+            store.phoneNumber = storeInfo.getString("phoneNumber").toString()
+            store.profilePictureUrl = storeInfo.getString("profilePictureUrl")
+            store.rate = storeInfo.getDouble("rate")
+            response.store = store
+        }
+
+        //parse user info
         var buyerInfo: JSONObject? = null
         if (jsonObject != null && !jsonObject.isNull("buyerInfo"))
             buyerInfo = jsonObject.get("buyerInfo") as JSONObject
@@ -48,6 +59,7 @@ object Parser {
         response.user = user
 
 
+        //parse Items
         val userItems = jsonObject?.getJSONArray("items") as JSONArray
         for (i in 0 until userItems!!.length()) {
 
