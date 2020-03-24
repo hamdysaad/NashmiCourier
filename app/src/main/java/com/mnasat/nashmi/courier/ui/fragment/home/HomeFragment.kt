@@ -271,7 +271,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
                 val storeProfilePic = identityURL + orderState.store?.profilePictureUrl
                 Glide.with(this).load(storeProfilePic).into(civStoreImage)
                 tvStoreName.text = orderState.store?.fullName
-                storeRatingBar.rating = orderState.store?.rate?.toFloat()?:0f
+                storeRatingBar.rating = orderState.store?.rate?.toFloat() ?: 0f
                 tvLocationName.text = orderState.store?.fullName
 
             }
@@ -319,6 +319,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     }
 
     private fun initUI() {
+        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
+        (activity as MainActivity).setFloatingButtonVisibility(false)
+        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
 
         model.getDriverStatus()
 
