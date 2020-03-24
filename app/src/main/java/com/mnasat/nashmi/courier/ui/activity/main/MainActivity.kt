@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
+import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -57,7 +58,6 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.is
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
-import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
@@ -130,8 +130,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener {
 
-    override fun onPersonalProfileFragmentInteraction() {
-
+    override fun onPersonalProfileFragmentInteraction(user: User) {
+        setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
+        tvName.text = user.name
     }
 
 
@@ -895,9 +896,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
             ORDERS_PANEL -> {
+                if (!checkInternet(this))
+                    return
+
                 setFragmentDestination(R.id.nearbyOrdersFragment, null)
             }
             PERSONAL_PROFILE -> {
+                if (!checkInternet(this))
+                    return
+
                 setFragmentDestination(R.id.personalProfileFragment, null)
             }
             MENU_MY_ORDERS -> {

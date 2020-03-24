@@ -181,8 +181,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }
 
         //user info
-        FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
-
         val clientProfilePic = identityURL + orderState.user?.profilePictureUrl
         Glide.with(this).load(clientProfilePic).into(civClientImage)
         val pickupGeoLocation = orderState.order?.pickupLocationDetails

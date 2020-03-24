@@ -14,7 +14,6 @@ class PersonalProfileViewModel : ViewModel() {
     val completeProfileResponse: MutableLiveData<CompleteProfileResponse> = MutableLiveData()
     private var profileInfo: ProfileResponse.ProfileInfo? = null
     val failureMessage = MutableLiveData<String>()
-    val status = MutableLiveData<String>()
 
 
     fun updateUser(profileInfo: ProfileResponse.ProfileInfo) {
@@ -26,13 +25,10 @@ class PersonalProfileViewModel : ViewModel() {
             }
 
             override fun onResponse(call: Call<CompleteProfileResponse>, response: Response<CompleteProfileResponse>) {
-
-
-                val updateStatusResponse = response.body()
-                status.value = updateStatusResponse?.status
-
                 if (response.raw().code() == 200) {
                     completeProfileResponse.value = response.body()
+                } else {
+                    failureMessage.postValue(response.raw().code().toString())
                 }
             }
 

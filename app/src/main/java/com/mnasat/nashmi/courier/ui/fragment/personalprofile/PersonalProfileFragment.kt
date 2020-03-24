@@ -8,7 +8,6 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Patterns
@@ -24,43 +23,34 @@ import java.io.File
 import androidx.lifecycle.Observer
 import android.graphics.BitmapFactory
 import androidx.activity.addCallback
-import androidx.core.view.GravityCompat
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
-import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
-import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_complete_profile.*
-import kotlinx.android.synthetic.main.activity_complete_profile.view.*
 import kotlinx.android.synthetic.main.fragment_personal_profile.*
 import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
-import kotlinx.android.synthetic.main.fragment_settings.*
 import pl.tajchert.nammu.Nammu
 
 
-class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
+class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(v: View?) {
-        when(v){
-            phoneNumberContainer ->{
-               startActivity(Intent(activity!!,ChangePhoneNumberActivity::class.java))
+        when (v) {
+            phoneNumberContainer -> {
+                startActivity(Intent(activity!!, ChangePhoneNumberActivity::class.java))
             }
 
-            passwordContainer ->{
-                dialog.showDialog(activity!!, object :  ChangePasswordCustomDialog.ChangePasswordListener {
+            passwordContainer -> {
+                dialog.showDialog(activity!!, object : ChangePasswordCustomDialog.ChangePasswordListener {
                     override fun onChangePasswordDialogListener(changePasswordModel: ChangeUserPasswordModel) {
                         authViewModel.changePassword(changePasswordModel)
                     }
@@ -80,6 +70,7 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
     private var editedGender: String = ""
     private var mListener: OnPersonalProfileInteractionListener? = null
     private lateinit var authViewModel: AuthViewModel
+    private val profileInfo: ProfileResponse.ProfileInfo = ProfileResponse().ProfileInfo()
 
 
     private var bitmap: Bitmap? = null
@@ -91,26 +82,9 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
         askForWriteToExternalStoragePermission(activity!!)
-
-        //init
         val model: PersonalProfileViewModel = ViewModelProviders.of(this).get(PersonalProfileViewModel::class.java)
 
-        //observables
-        editedName = PrefsUtils.getUserInfo(activity!!).name
-        editedEmail = PrefsUtils.getUserInfo(activity!!).email
-        editedGender = PrefsUtils.getUserInfo(activity!!).gender
 
-        //load info from local
-        user = PrefsUtils.getUserInfo(activity!!)
-        rootView.et_full_name_personal_profile.setText(FastSave.getInstance().getString(USER_NAME,""))
-        rootView.et_email_personal_profile.setText(FastSave.getInstance().getString(USER_EMAIL,""))
-        if (user.gender == GENDER_MALE)
-            rootView.radioMale_personal_profile.isChecked = true
-        else
-            rootView.radioFemale_personal_profile.isChecked = true
-        setImage(FastSave.getInstance().getString(USER_IMAGE,""), rootView.iv_profile_picture_personal_profile, context = this.context!!)
-
-        //update profile
         rootView.btn_save_profile_edits.setOnClickListener {
             if (!NetworkingUtils.isNetworkConnected)
                 return@setOnClickListener
@@ -121,7 +95,7 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
             }
 
             if (validate(rootView)) {
-                val profileInfo: ProfileResponse.ProfileInfo = ProfileResponse().ProfileInfo()
+
                 profileInfo.fullName = rootView.et_full_name_personal_profile.text.toString().trim()
                 profileInfo.email = rootView.et_email_personal_profile.text.toString()
                 profileInfo.gender = if (rootView.radioMale_personal_profile.isChecked) GENDER_MALE else GENDER_FEMALE
@@ -130,52 +104,52 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
                     profileInfo.profilePicture = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 50, "")!!
                 }
 
-                profileInfo.nationalIdPicture = FastSave.getInstance().getString(USER_IMAGE,"")
+                profileInfo.nationalIdPicture = FastSave.getInstance().getString(USER_IMAGE, "")
                 //save in backend
                 model.updateUser(profileInfo)
 
+                doToast(this.context!!, getString(R.string.updating_your_info))
 
 
-                model.completeProfileResponse.observe(this, Observer {
-                    if (it == null || it.response == null) return@Observer
-                    user.accessToken = it.response.accessToken
-                    user.refreshToken = it.response.refreshToken
-                    user.name = profileInfo.fullName
-                    user.email = profileInfo.email
-                    user.gender = profileInfo.gender
-                    user.profilePicturePath = profileInfo.profilePicture
+                disableConfirmButton()
 
-                    FastSave.getInstance().saveString(USER_ACCESS_TOKEN,it.response.accessToken)
-                    FastSave.getInstance().saveString(REFRESH_TOKEN,it.response.refreshToken)
 
-                    PrefsUtils.setUserInfo(user, activity!!)
-
-                    val message = it.message
-                    doToast(this.context!!, message)
-                })
-
-                model.failureMessage.observe(this, Observer {
-                    Toast.makeText(context, getString(R.string.server_failure_message).plus(R.string.new_line).plus(it), Toast.LENGTH_LONG).show()
-                })
-
-                model.status.observe(this, Observer {
-                    if (it == STATUS_SUCCESS){
-                        Toast.makeText(activity,getString(R.string.profile_updated),Toast.LENGTH_SHORT).show()
-                    }
-                })
-
-                rootView.btn_save_profile_edits.isEnabled = false
                 hideKeyboardFromFragment(context!!, rootView)
             }
         }
 
+        model.completeProfileResponse.observe(this, Observer {
 
+            doToast(this.context!!, getString(R.string.save_user_info_successfully))
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.personalProfileFragment)
+
+
+            if (it == null || it.response == null) return@Observer
+            user.accessToken = it.response.accessToken
+            user.refreshToken = it.response.refreshToken
+
+
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.accessToken)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+
+
+        })
+
+        model.failureMessage.observe(this, Observer {
+            Toast.makeText(context, getString(R.string.server_failure_message).plus(R.string.new_line).plus(it), Toast.LENGTH_LONG).show()
+        })
 
         return rootView
     }
 
+    private fun disableConfirmButton() {
+        rootView.btn_save_profile_edits.isEnabled = false
+        rootView.btn_save_profile_edits.setBackgroundResource(R.drawable.btn_confirm_inactive_bg)
+    }
 
-    private fun observeChangePasswordLiveData(){
+
+    private fun observeChangePasswordLiveData() {
         authViewModel.changePasswordLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
@@ -187,19 +161,19 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
 
     }
 
-    private fun observeErrorMessage(){
+    private fun observeErrorMessage() {
         authViewModel.errorMessageLiveData.observe(this, Observer {
             //if (it == null) return@Observer
-            Toast.makeText(activity,getString(R.string.old_password_is_long),Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, getString(R.string.old_password_is_long), Toast.LENGTH_SHORT).show()
         })
     }
 
-    private fun checkDriverState(it: ChangePasswordResponse){
+    private fun checkDriverState(it: ChangePasswordResponse) {
 
         val userAccessToken = it.response!!.accessToken
         val refreshToken = it.response!!.refreshToken
 
-        AuthCustomDialog().showDialog(activity!!,CHANGE_PASSWORD)
+        AuthCustomDialog().showDialog(activity!!, CHANGE_PASSWORD)
 
         FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
         FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
@@ -210,12 +184,15 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
         rootView.layoutDirection = setAppViewDirection()
 
         actions()
+
+        getProfile()
+
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
         })
 
-        etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER,"")
+        etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER, "")
 
         phoneNumberContainer.setOnClickListener(this)
         passwordContainer.setOnClickListener(this)
@@ -224,10 +201,40 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
         observeErrorMessage()
     }
 
+    private fun getProfile() {
+        val model = MainActivityViewModel()
+        model.getUser()
+        model.profileInfo.observe(this, Observer {
+            saveLocal(it)
+            updateUI(it)
+        })
+    }
+
+    private fun saveLocal(it: ProfileResponse.ProfileInfo?) {
+        user = PrefsUtils.getUserInfo(context!!)
+        user.name = it!!.fullName
+        user.email = it.email
+        user.gender = it.gender
+        user.profilePictureUrl = it.profilePictureUrl
+        mListener?.onPersonalProfileFragmentInteraction(user)
+        PrefsUtils.setUserInfo(user, context!!)
+    }
+
+    private fun updateUI(it: ProfileResponse.ProfileInfo) {
+        rootView.et_full_name_personal_profile.setText(it.fullName)
+        rootView.et_email_personal_profile.setText(it.email)
+        if (it.gender == GENDER_MALE)
+            rootView.radioMale_personal_profile.isChecked = true
+        else
+            rootView.radioFemale_personal_profile.isChecked = true
+        setImage(it.profilePictureUrl, rootView.iv_profile_picture_personal_profile, context = this.context!!)
+
+    }
+
 
     override fun onResume() {
         super.onResume()
-        etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER,"")
+        etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER, "")
         (activity as MainActivity).setToolbarTitle(getString(R.string.personal_profile))
     }
 
@@ -241,6 +248,9 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
         super.onActivityResult(requestCode, resultCode, intent)
         if (resultCode == Activity.RESULT_OK) {
 
+
+            enableConfirmButton()
+
             if (requestCode == RC_OPEN_GALLERY) {
 
                 val mimeType = getMimeType(activity!!.baseContext, intent)
@@ -252,11 +262,11 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
                         }
                         iv_profile_picture_personal_profile.setImageBitmap(bitmap)
                         user.profilePicture = base64Image
-                    }catch (e: RuntimeException){
-                        Toast.makeText(activity,"Can't load image",Toast.LENGTH_SHORT).show()
+                    } catch (e: RuntimeException) {
+                        Toast.makeText(activity, "Can't load image", Toast.LENGTH_SHORT).show()
                     }
 
-                }else {
+                } else {
                     Toast.makeText(activity!!, "Invalid format", Toast.LENGTH_SHORT).show()
                 }
             } else {
@@ -289,6 +299,11 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
                 })
             }
         }
+    }
+
+    private fun enableConfirmButton() {
+        rootView.btn_save_profile_edits.isEnabled = true
+        rootView.btn_save_profile_edits.setBackgroundResource(R.drawable.btn_confirm_active_bg)
     }
 
 
@@ -326,7 +341,7 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
 
 
         //check if accessToken not found
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN,"") == "") {
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") {
             Toast.makeText(context, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()
             return false
         }
@@ -348,8 +363,11 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
             }
 
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
-                editedName = s.toString()
-                rootView.btn_save_profile_edits.isEnabled = !isSameData()
+                if (user.name == s.toString()) {
+                    disableConfirmButton()
+                } else {
+                    enableConfirmButton()
+                }
 
             }
         })
@@ -362,16 +380,21 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
             }
 
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
-                editedEmail = s.toString()
-                rootView.btn_save_profile_edits.isEnabled = !isSameData()
+                if (user.email == s.toString()) {
+                    disableConfirmButton()
+                } else {
+                    enableConfirmButton()
+                }
 
             }
         })
 
         rootView.radiogroup_gender_personal_profile.setOnCheckedChangeListener { group, checkedId ->
 
-            editedGender = if (rootView.radioMale_personal_profile.isChecked) GENDER_MALE else GENDER_FEMALE
-            rootView.btn_save_profile_edits.isEnabled = !isSameData()
+            if (user.gender == if (rootView.radioMale_personal_profile.isChecked) GENDER_MALE else GENDER_FEMALE)
+                disableConfirmButton()
+            else
+                enableConfirmButton()
 
         }
 
@@ -395,7 +418,8 @@ class PersonalProfileFragment :BaseFragment(), View.OnClickListener {
         super.onDetach()
         mListener = null
     }
+
     interface OnPersonalProfileInteractionListener {
-        fun onPersonalProfileFragmentInteraction()
+        fun onPersonalProfileFragmentInteraction(user: User)
     }
 }
