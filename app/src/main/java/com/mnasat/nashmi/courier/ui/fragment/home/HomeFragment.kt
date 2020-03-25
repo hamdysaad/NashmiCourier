@@ -440,6 +440,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
     private fun addObservers() {
         model.getDriverStatusLiveData.observe(this, Observer {
+            if (it.response == null)
+                return@Observer
+
             toggleSwitch.isOn = it.response.isOnline
             MainActivity.instance!!.isConnected = it.response.isOnline
             SocketService.instance!!.updateForegroundService(it.response.isOnline)
