@@ -2,34 +2,66 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.IntentSender
 import android.content.pm.PackageManager
 import android.location.Location
-import android.support.v4.app.ActivityCompat
-import com.google.android.gms.common.api.ResolvableApiException
+import android.util.Log
+import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import androidx.lifecycle.MutableLiveData
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
-import com.mnasat.nashmi.courier.ui.activity.pickuplocation.PickUpLocationActivity
+import com.mnasat.nashmi.courier.recievers.BatteryReceiver
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 
 class LocationUtils {
-    var currentLatLng: LatLng = LatLng(0.0, 0.0)
-    lateinit var locationRequest: LocationRequest
-    lateinit var fusedLocationClient: FusedLocationProviderClient
-    private lateinit var locationCallback: LocationCallback
-    private lateinit var lastLocation: Location
+
+    private lateinit var batteryReceiver: BatteryReceiver
+    val currentLatLng = MutableLiveData<LatLng>()
+
+    @SuppressLint("MissingPermission", "LongLogTag")
+    fun getCurrentLatLng(activity: Activity) {
+        val LOCATION_PERMISSION_REQUEST_CODE = 1
+        if (!isLocationServiceEnabled(activity.applicationContext)) {
+            Toast.makeText(activity, "please open GPS", Toast.LENGTH_SHORT).show()
+            return
+        }
 
 
-    var locationUpdateState = false
+        var locationRequest: LocationRequest = LocationRequest()
+        var fusedLocationClient: FusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(activity)
+        var locationCallback: LocationCallback
+        var lastLocation: Location
 
 
-    @SuppressLint("MissingPermission")
-    fun getCurrentLatLng(activity: Activity): LatLng {
+        locationCallback = object : LocationCallback() {
+            override fun onLocationResult(p0: LocationResult) {
+                super.onLocationResult(p0)
 
+                lastLocation = p0.lastLocation
+                val lat = lastLocation.latitude
+                val lng = lastLocation.longitude
+            }
+        }
 
-        locationRequest = LocationRequest()
+        batteryReceiver = BatteryReceiver()
+
+        val batteryLevel = BatteryReceiver.percentage.value
+
+        when (batteryLevel) {
+            in 90..100 -> {
+                locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+            }
+            in 70..89 -> {
+                locationRequest.priority = LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY
+            }
+            else -> {
+                locationRequest.priority = LocationRequest.PRIORITY_LOW_POWER
+            }
+        }
+
         locationRequest.interval = 10000
         locationRequest.fastestInterval = 5000
-        locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+
 
         val builder = LocationSettingsRequest.Builder()
                 .addLocationRequest(locationRequest)
@@ -38,44 +70,27 @@ class LocationUtils {
         val task = client.checkLocationSettings(builder.build())
 
         task.addOnSuccessListener {
-            locationUpdateState = true
-            startLocationUpdates(activity)
-        }
-        task.addOnFailureListener { e ->
-            // 6
-            if (e is ResolvableApiException) {
-                // Location settings are not satisfied, but this can be fixed
-                // by showing the user a dialog.
-                try {
-                    // Show the dialog by calling startResolutionForResult(),
-                    // and check the result in onActivityResult().
-                    e.startResolutionForResult(activity,
-                            PickUpLocationActivity.REQUEST_CHECK_SETTINGS)
-                } catch (sendEx: IntentSender.SendIntentException) {
-                    // Ignore the error.
-                }
+            if (ActivityCompat.checkSelfPermission(activity,
+                            android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(activity,
+                        arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
+                        LOCATION_PERMISSION_REQUEST_CODE)
             }
+            fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null)
         }
+
+
 
         fusedLocationClient.lastLocation.addOnSuccessListener {
-            currentLatLng = LatLng(it.latitude, it.longitude)
-
+            if (it == null) return@addOnSuccessListener
+            currentLatLng.value = LatLng(it.latitude, it.longitude)
         }
 
-        return currentLatLng
+
     }
 
-    private fun startLocationUpdates(activity: Activity) {
-
-        if (ActivityCompat.checkSelfPermission(activity,
-                        android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(activity,
-                    arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
-                    PickUpLocationActivity.LOCATION_PERMISSION_REQUEST_CODE)
-            return
-        }
-        fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null /* Looper */)
-    }
 
 
 }
+
+

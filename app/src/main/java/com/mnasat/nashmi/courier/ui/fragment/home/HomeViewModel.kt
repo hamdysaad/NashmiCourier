@@ -1,54 +1,188 @@
 package com.mnasat.nashmi.courier.ui.fragment.home
 
-import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.data.Store
-import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.StoreAPI
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.HomeResponse
-import com.mnasat.nashmi.courier.utilis.getAppLanguage
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
+import android.util.Log
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.gms.maps.model.LatLng
+import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.model.direction.Direction
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
+import com.mnasat.nashmi.courier.repo.repo.APICallResult
+import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.*
+import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
+import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class HomeViewModel : ViewModel() {
-    val message = MutableLiveData<String>()
-    var stores = MutableLiveData<List<Store>>()
 
+    private var repo = HomeRepo()
 
-    fun loadNearestStores() {
+    //api observers
+    val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
+    val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
+    val getPolygonsLiveData = MutableLiveData<PolygonsResponse>()
+    val getDirectionLiveData = MutableLiveData<Direction>()
+    val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+    val errorMessage = MutableLiveData<String>()
 
-        //prepare passed data
-        val pageIndex: Int = 1
-        val pageSize: Int = 10
-        val latitude: Double = 31.0
-        val longitude: Double = 32.0
-        val langHeader: String = getAppLanguage()
+    //socket observers
+    val addedToQueueLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+    val removedFromQueueLiveData = MutableLiveData<String>()
+    val manualAssignLiveData = MutableLiveData<Boolean>()
+    val orderDeclinedLiveData = MutableLiveData<JsonObject>()
+    val orderDismissLiveData = MutableLiveData<Boolean>()
+    val orderReceivedLiveData = MutableLiveData<Response>()
 
-        //call API
-        val service: StoreAPI = RetrofitClient.instance!!.create(StoreAPI::class.java)
-        val call: Call<HomeResponse> = service.loadStores(pageIndex, pageSize, latitude, longitude, langHeader)
-        call.enqueue(object : Callback<HomeResponse> {
-            override fun onFailure(call: Call<HomeResponse>, t: Throwable) {
-                message.value = t.toString()
+    fun listenSocketMethods() {
+        listenAddToQueue()
+        listenRemoveFromQueue()
+        listenOrderDeclined()
+        listenOrderManualAssigned()
+        listenDismissOrder()
+        listenOrderManualAssigned()
+        listenOrderReceived()
+    }
+
+    private fun listenOrderReceived() {
+        SocketService.instance?.subscribe(RECEIVED_ORDER, HubEventListener {
+            val jsonData = it!!.arguments[0].asJsonObject
+            val orderState = Parser.getClientDataFromJson(jsonData.toString())
+            orderReceivedLiveData.postValue(orderState)
+        })
+    }
+
+    private fun listenDismissOrder() {
+        SocketService.instance?.subscribe(ORDERED_DISMISSED, HubEventListener {
+            if (it!!.arguments[0] != null) {
+                orderDismissLiveData.postValue(true)
             }
+        })
+    }
 
-            override fun onResponse(call: Call<HomeResponse>, response: Response<HomeResponse>) {
+    private fun listenOrderDeclined() {
+        SocketService.instance?.subscribe(ORDER_DECLINED, HubEventListener {
+            val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
+            orderDeclinedLiveData.postValue(statusObject!!)
+        })
+    }
 
-                //https status error
-                if (!response.isSuccessful) {
-                    message.value = response.code().toString() + " " + response.message()
-                    return
+    private fun listenOrderManualAssigned() {
+        SocketService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
+            manualAssignLiveData.postValue(true)
+        })
+    }
+
+    private fun listenAddToQueue() {
+        SocketService.instance?.subscribe(ITEM_ADDED_TO_LIST_QUEUE, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val orderId = jsonObject!!.get("orderId").asString
+            val latitude = jsonObject.get("latitude").asDouble
+            val longitude = jsonObject.get("longitude").asDouble
+            addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+        })
+    }
+
+    private fun listenRemoveFromQueue() {
+        SocketService.instance?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val orderId = jsonObject!!.get("orderId").asString
+            removedFromQueueLiveData.postValue(orderId)
+        })
+    }
+
+    fun getDriverStatus() {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getDriverStatus()) {
+                is APICallResult.Success<*> -> {
+                    getDriverStatusLiveData.postValue((response.data as DriverStatusResponse))
                 }
 
-                //parse response
-                val homeResponse: HomeResponse = response.body()!!
-                stores.value = homeResponse.response
-
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
             }
 
-        })
+        }
+    }
 
+    fun changeDriverStatus(request: ChangeDriverStatusModel) {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.changeDriverStatus(request)) {
+                is APICallResult.Success<*> -> {
+                    changeDriverStatusLiveData.postValue((response.data as DriverStatusResponse))
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
+    fun getPolygonsGeometry() {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getPolygonsGeometryAsync()) {
+                is APICallResult.Success<*> -> {
+                    getPolygonsLiveData.postValue((response.data as PolygonsResponse))
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
+    fun getDirectionsTo(origin: String, destination: String, key: String) {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getDirectionsTo(origin, destination, key)) {
+                is APICallResult.Success<*> -> {
+                    getDirectionLiveData.postValue((response.data as Direction))
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
+
+    fun getHeatPoint(latitude: Double, longitude: Double) {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getHeatPoint(latitude, longitude)) {
+                is APICallResult.Success<*> -> {
+                    val ordersPoints = Parser.getListOfOrdersHitMap(response.data as OrdersHitMapResponse)
+                    if (ordersPoints.isEmpty())
+                        return@launch
+
+                    getHeatMapLiveData.postValue(ordersPoints)
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
     }
 
 }

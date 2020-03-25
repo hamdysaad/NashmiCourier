@@ -6,33 +6,108 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="TASKS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FLASHLIGHT"/>
+
+    <uses-permission android:name="android.permission.RECEIVE_LAUNCH_BROADCASTS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<!--    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION"/>-->
+
 
     <application
         android:name=".ui.activity.base.NashmiApplication"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="@string/app_name2"
+        android:largeHeap="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
-        tools:ignore="GoogleAppIndexingWarning">
+        tools:ignore="GoogleAppIndexingWarning"
+        tools:replace="android:allowBackup,android:label"
+        tools:targetApi="n">
+        <activity android:name=".ui.compensation.activity.CompensationActivity"></activity>
+        <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
+        <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
+        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@mipmap/ic_launcher" />
+        <!--
+ Set color used with incoming notification messages. This is used when no color is set for the incoming
+             notification message. See README(https://goo.gl/6BKBk7) for more.
+        -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/colorAccent" />
+
+        <activity android:name=".ui.activity.bank.CreateBankAccount" />
+        <activity
+            android:name=".ui.activity.photoviewer.PhotoViewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activity.order_details.OrderDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activity.LocationPermissionActivity"
+            android:screenOrientation="portrait" />
+
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
         <service android:name=".service.FetchAddressIntentService" />
 
-        <activity android:name=".ui.activity.splash.SplashActivity">
+        <activity
+            android:name=".ui.activity.splash.SplashActivity"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="nashmi.page.link"
+                    android:scheme="https" />
+                <data
+                    android:host="nashmi.page.link"
+                    android:scheme="http" />
+            </intent-filter>
         </activity>
         <activity
             android:name=".ui.activity.login.LoginActivity"
-            android:label="Login" />
+            android:label="Login"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".utilis.WebViewActivity"
+            android:exported="false"
             android:label="WebView">
+            <meta-data
+                android:name="android.webkit.WebView.EnableSafeBrowsing"
+                android:value="true" />
+
             <intent-filter>
                 <action android:name="android.intent.action.webviewactivity" />
 
@@ -42,13 +117,11 @@
         <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" />
         <activity
             android:name=".ui.activity.main.MainActivity"
+            android:hardwareAccelerated="true"
             android:label=""
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustNothing" />
         <activity android:name=".ui.activity.enablelocation.EnableLocationActivity" />
-        <activity
-            android:name=".ui.activity.pickuplocation.PickUpLocationActivity"
-            android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.activity.nointernetconnection.NoInternetConnection" />
 
         <meta-data
@@ -56,8 +129,90 @@
             android:value="@string/google_maps_key" />
 
         <activity android:name=".ui.activity.base.BaseActivity" />
-        <activity android:name=".ui.activity.chat.ChatActivity" />
-        <activity android:name=".ui.activity.login.VerificationActivity"></activity>
+        <activity android:name=".ui.activity.verification.VerificationActivity" />
+
+        <meta-data
+            android:name="io.fabric.ApiKey"
+            android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
+
+        <service
+            android:name=".service.SocketService"
+            android:enabled="true" />
+        <service
+            android:name=".fcm.MyFirebaseMessagingService"
+            android:stopWithTask="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".ui.supportChat.socket.SupportChatSocketService"
+            android:enabled="true" />
+        <!--
+<provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="@string/freshchat_file_provider_authority"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            tools:replace="android:authorities">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/freshchat_file_provider_paths"
+                tools:replace="android:resource" />
+        </provider>
+        -->
+        <activity
+            android:name=".ui.activity.PendingActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".ui.activity.Test" />
+        <activity
+            android:name=".ui.activity.tutorial.TutorialActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityTheme" />
+        <activity
+            android:name=".ui.activity.forceUpdate.ForceUpdateActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".ui.supportChat.ui.activity.SupportChatActivity" />
+
+
+        <service android:name=".service.restarter.JobService"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+
+        <receiver
+            android:name=".service.restarter.RestartServiceBroadcastReceiver"
+            android:enabled="true"
+            android:exported="true"
+            android:label="StartMyServiceAtBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="uk.ac.shef.oak.activity_recognition.sensor_service.RestartSensor"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".recievers.BatteryReceiver" >
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_LOW" >
+                </action>
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".service.locationUpdates.LocationUpdatesBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.mnasat.nashmi.courier.service.locationUpdates.locationupdatespendingintent.ACTION_PROCESS_UPDATES" />
+            </intent-filter>
+        </receiver>
+
     </application>
+
+
+
 
 </manifest>

@@ -6,7 +6,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 
 object RetrofitClient {
-    private const val BASE_URL = "http://stage.nashmi.courier.co/"
+
+    private const val BASE_URL = ApiUrls.BASE_URL
     private var retrofit: Retrofit? = null
 
     // use singleton design pattern to create single instance of RetrofitClient for the app
@@ -19,6 +20,7 @@ object RetrofitClient {
             }
             return retrofit
         }
+
 
 
 }

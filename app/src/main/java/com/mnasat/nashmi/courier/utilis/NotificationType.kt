@@ -1,0 +1,20 @@
+package com.mnasat.nashmi.courier.utilis
+
+object NotificationType {
+
+    const val CHAT_MESSAGE = "0"
+    const val ORDER_ACCEPTED = "1"
+    const val INVOICE_ISSUED = "2"
+    const val NEW_ORDER = "3"
+    const val ORDER_CANCELED = "4"
+    const val ORDER_ARRIVED_TO_DROP = "5"
+    const val order_status_updated = "6"
+    const val USER_SUSPENDED = "8"
+    const val USER_ACTIVATED = "9"
+    const val ORDER_CANCELED_BY_SYSTEM = "11"
+    const val PAYMENT = "10"
+    const val CHAT_SUPPORT_MESSAGE = "13"
+    const val COMPENSATION_REQUEST = "14"
+    const val INTERCOM_NOTIFICATION = "intercomNotification"
+
+}

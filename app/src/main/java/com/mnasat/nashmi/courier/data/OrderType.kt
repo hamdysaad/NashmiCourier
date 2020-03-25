@@ -1,0 +1,9 @@
+package com.mnasat.nashmi.courier.data
+
+object OrderType {
+    const val NORMAL = 1
+    const val PACKAGE = 2
+    const val SERVE = 3
+    const val SEARCH = 4
+    const val MERCHANT = 5
+}

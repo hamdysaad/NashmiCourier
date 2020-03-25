@@ -1,52 +1,97 @@
 package com.mnasat.nashmi.courier.ui.activity.completeprofile
 
-import android.arch.lifecycle.MutableLiveData
-import android.arch.lifecycle.ViewModel
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import android.util.Log
+import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.data.User
-import com.mnasat.nashmi.courier.repo.remote.retrofit.RetrofitClient
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.UserAPI
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.BaseResponse
+import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
-import com.mnasat.nashmi.courier.utilis.OBSERVALABL_INITIAL_VALUE
-import com.mnasat.nashmi.courier.utilis.default
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
+import com.mnasat.nashmi.courier.utilis.*
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import java.net.SocketTimeoutException
 
 class CompleteProfileViewModel : ViewModel() {
+
+
+    var repository :CompleteProfileRepo? =null
+
+    var counter = 0
     val state = MutableLiveData<String>().default(OBSERVALABL_INITIAL_VALUE)
-    val message = MutableLiveData<String>().default(OBSERVALABL_INITIAL_VALUE)
+    val message = MutableLiveData<String>()
+    var regionListResponse = MutableLiveData<List<RegionResponse>>()
 
+    init {
+        repository = CompleteProfileRepo().instance
+    }
 
-    fun saveUserInfo(user: User) {
+    fun getRegions(): MutableLiveData<List<RegionResponse>> {
+        repository!!.getRegions(object : ResponseListener {
+            override fun onFailure() {
 
-        //prepare date will pass to backend
+            }
+
+            override fun onSuccess(response: Response<*>) {
+                var regionsBaseResponse = response.body() as RegionsBaseResponse
+                regionListResponse.postValue( regionsBaseResponse.response)
+            }
+
+            override fun onFailure(response: Response<*>) {
+
+            }
+        })
+        return regionListResponse
+    }
+
+    fun callUserCompleteProfile(user: User) {
         val req = CompleteProfileRequest()
         req.fullName = user.name
         req.email = user.email
         req.gender = user.gender
-        req.profilePicture = ""
-
-
-        //call Retrofit
-        val service = RetrofitClient.instance!!.create(UserAPI::class.java)
-        val call: Call<BaseResponse> = service.completeProfile(req, "Bearer " + user.token)
-        call.enqueue(object : Callback<BaseResponse> {
-            override fun onFailure(call: Call<BaseResponse>, t: Throwable) {
-                message.value=t.toString()
+        req.profilePicture = user.profilePicture
+        req.nationalIdPicture = user.nationalIdPicture
+        req.nationalId = user.nationalId
+        req.areaId = user.areaId.toString()
+        req.cityId = user.cityId.toString()
+        val call: Call<CompleteProfileResponse> = ApiManager().networkInterface.completeProfile(req/*,"Bearer "+ FastSave.getInstance().getString(USER_ACCESS_TOKEN,"")*/)
+        call.enqueue(object : Callback<CompleteProfileResponse> {
+            override fun onFailure(call: Call<CompleteProfileResponse>, t: Throwable) {
+                t.printStackTrace()
+                if (t is SocketTimeoutException){
+                    message.value = "Slow internet connection"
+                }else {
+                    message.value = t.toString()
+                }
 
             }
 
-            override fun onResponse(call: Call<BaseResponse>, response: Response<BaseResponse>) {
+            override fun onResponse(call: Call<CompleteProfileResponse>, response: Response<CompleteProfileResponse>) {
 
                 //https status error
-                if (!response.isSuccessful) {
+                if (!response.isSuccessful && (response.code() == 401 ||  response.code() == 400) && counter < 2) {
+                    counter++
+
+                    callUserCompleteProfile(user)
+                    return
+                }else if (!response.isSuccessful ){
                     message.value = response.code().toString() + " " + response.message()
+                    Log.v("Error code 400",response.errorBody()!!.string())
                     return
                 }
 
                 //parse response
-                val baseResponse: BaseResponse = response.body()!!
+                val baseResponse: CompleteProfileResponse = response.body()!!
+                if (baseResponse.status == "Success") {
+                    FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.accessToken)
+                    FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)
+                }
                 state.value = baseResponse.status
                 message.value = baseResponse.message
 
@@ -55,5 +100,9 @@ class CompleteProfileViewModel : ViewModel() {
         })
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        repository?.clearDisposables()
+    }
 
 }

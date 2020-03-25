@@ -1,0 +1,23 @@
+<com.sothree.slidinguppanel.SlidingUpPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:sothree="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sliding_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="bottom"
+
+    android:background="@color/transparent"
+    sothree:umanoPanelHeight="@dimen/wallet_transcation_history_panel_height"
+    sothree:umanoShadowHeight="0dp">
+
+
+    <include
+        layout="@layout/layout_wallet_main_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+
+    <include
+        layout="@layout/layout_wallet_transaction_history"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</com.sothree.slidinguppanel.SlidingUpPanelLayout>

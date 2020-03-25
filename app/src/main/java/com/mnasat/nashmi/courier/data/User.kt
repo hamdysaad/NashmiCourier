@@ -4,20 +4,46 @@ import android.graphics.Bitmap
 
 class User {
     //collect data
-    var name: String = "Mohamed Taha"
+    var name: String = ""
     var email: String
     var gender: String
-    var profilePicture: Bitmap
+    var profilePicture: String
     var token: String
     var deviceId: String
     var phoneNumber: String
+    var nationalIdPicture: String
+    var nationalId: String
+    var profilePictureImg: Bitmap
+    var imgLocalPath: String
+    var profilePictureUrl: String
+    var profilePicturePath: String
+    var areaId: Int
+    var cityId: Int
+
+    var accessToken: String
+    var refreshToken: String
 
     init {
-        email = "m.ahmed.taha251@gmail.com"
+        email = ""
         gender = "Male"
-        profilePicture = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)
-        token = "9841df5674e33d4106048010a79c87dccf8a020ad4243dc002b864909fa91174"
+        accessToken = ""
+        refreshToken = ""
+        profilePicture = ""
+        token = ""
         deviceId = ""
-        phoneNumber = "01117178454"
+        phoneNumber = ""
+        nationalIdPicture = ""
+        nationalId = ""
+
+        profilePictureImg = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)
+        token = ""
+        deviceId = ""
+        profilePictureUrl=""
+        profilePicturePath=""
+        imgLocalPath = ""
+
+        areaId = 0
+        cityId = 0
+
     }
 }

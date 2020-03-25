@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.ui.activity.completeprofile
 
 import android.app.Activity
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
@@ -11,88 +11,304 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivity
-import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_complete_profile.*
+import android.graphics.BitmapFactory
+import pl.tajchert.nammu.Nammu
+import android.graphics.Bitmap
+import android.util.Log
+import android.view.View
+import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.model.regions.City
+import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
+import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
+import com.squareup.picasso.Picasso
+import pl.aprilapps.easyphotopicker.EasyImage
+import pl.aprilapps.easyphotopicker.DefaultCallback
+import java.io.File
+import java.io.FileNotFoundException
 
+class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListener {
 
-class CompleteProfileActivity : BaseActivity() {
+    override fun regionCities(regionObject: RegionResponse, position: Int, type: Int) {
+        if (type == 1) {
+            tvRegion.text = regionObject.name
+            regionId = regionObject.id
+            citiesList = regionObject.cities
+            user.areaId = regionId
+            tvCity.text = ""
+            user.cityId = 0
+
+        } else {
+            tvCity.text = regionObject.name
+            cityId = regionObject.id
+            user.cityId = cityId
+        }
+    }
+
+    val TAG = CompleteProfileActivity::class.java.simpleName
     var user: User = User()
+    var type: Int = 0
+
+    var isPhotoIdSelected = false
+    var isProfilePhotoSelected = false
+
+    private var bitmap: Bitmap? = null
+    var base64Image: String = ""
+    var base64ImageId: String = ""
+    var isSuccess = false
+    var regionList: List<RegionResponse>? = null
+    var cityId = 0
+    var regionId = 0
+    var citiesList: List<RegionResponse>? = null
+    lateinit var mainActivityViewModel: MainActivityViewModel
+    private lateinit var viewModel: SplashActivityViewModel
+    private lateinit var authViewModel: AuthViewModel
+    private var phoneNumber = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        hideActionBar(supportActionBar = supportActionBar)
         setContentView(R.layout.activity_complete_profile)
-
+        Nammu.init(this)
         val model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+        viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
+        authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
 
+        val intent = intent
+        if (intent.getStringExtra(USER_PHONE_NUMBER) != null)
+            phoneNumber = intent.getStringExtra(USER_PHONE_NUMBER)
+
+        askForWriteToExternalStoragePermission(this)
+
+        EasyImage.configuration(this)
+                .setImagesFolderName("Nashmi images")
+                .setCopyTakenPhotosToPublicGalleryAppFolder(true)
+                .setCopyPickedImagesToPublicGalleryAppFolder(true)
+                .setAllowMultiplePickInGallery(true)
 
 
+        if (NetworkingUtils.isNetworkConnected)
+            model.getRegions()
+        model.regionListResponse.observe(this, Observer {
+            if (it != null)
+                regionList = it
+        })
 
-        btn_finish_profile.setOnClickListener { it ->
 
+        emptyView.visibility = View.GONE
+        model.state.observe(this, Observer<String> {
+            if (it == STATUS_SUCCESS) {
+                if (NetworkingUtils.isNetworkConnected) {
+//                    mainActivityViewModel.getUser()
+                    authViewModel.checkHasPassword()
+                }
+                isSuccess = true
+                Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
+
+
+                //Hereeeeeeeeeee
+                observeDriverHasPassword()
+//                observeDriverActivationStatus()
+            }
+        })
+
+        model.message.observe(this, Observer<String> {
+            if (!isSuccess)
+                Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
+        })
+
+
+        btn_finish_profile.setOnClickListener {
             //check Validation
             if (!validate()) {
                 return@setOnClickListener
             }
-
-            // saving is success
-            model.saveUserInfo(user = user)
-
-
-            //observe status
-            model.state.observe(this, Observer<String> {
-                if (it == STATUS_SUCCESS) {
-                    Toast.makeText(this, getString(R.string.save_user_info_successfully), Toast.LENGTH_SHORT).show()
-                    this.finish()
-                    startActivity(Intent(this, EnableLocationActivity::class.java))
-                }
-
-            })
-
-            model.message.observe(this, Observer<String> {
-                Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
-            })
-
-
+            model.callUserCompleteProfile(user = user)
+            Log.d(TAG, user.nationalId)
         }
 
-        btn_skip_finish_profile.setOnClickListener {
-            startActivity(Intent(this, EnableLocationActivity::class.java))
-        }
 
         iv_profile_picture.setOnClickListener {
+            type = 1
+            openPickupImageDialog(this)
+        }
+
+        idPhotoContainer.setOnClickListener {
+            type = 2
             openPickupImageDialog(this)
         }
 
 
-    }
+        regionContainer.setOnClickListener {
+            val dialog = RegionsCustomDialog()
+            if (regionList != null)
+                dialog.showRegionDialog(regionList!!, this@CompleteProfileActivity, 1, this@CompleteProfileActivity)
+        }
 
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int,
-                                  data: Intent?) {
-        if (resultCode == Activity.RESULT_OK) {
-
-            if (requestCode == RC_OPEN_CAMERA) {
-                user.profilePicture = getCapturedImageFromCamera(this)
-                iv_profile_picture.setImageBitmap(user.profilePicture)
-            }
-
-            if (requestCode == RC_OPEN_GALLERY) {
-                user.profilePicture = getSelectedImageFromGallery(this, data)
-                iv_profile_picture.setImageBitmap(user.profilePicture)
-
-            }
+        cityContainer.setOnClickListener {
+            val dialog = RegionsCustomDialog()
+            if (citiesList != null)
+                dialog.showRegionDialog(citiesList!!, this@CompleteProfileActivity, 2, this@CompleteProfileActivity)
+            else
+                showErrorToast(this@CompleteProfileActivity, getString(R.string.please_select_region))
         }
     }
 
+
+    private fun observeDriverHasPassword() {
+        authViewModel.checkHasPasswordLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
+
+            if (it.response!!.hasPassword!!) {
+                mainActivityViewModel.getUser()
+                observeDriverActivationStatus()
+            } else {
+                startActivity(Intent(this, CreatePasswordActivity::class.java)
+                        .putExtra(USER_PHONE_NUMBER, phoneNumber))
+            }
+
+        })
+    }
+
+    private fun observeDriverActivationStatus() {
+        viewModel.getDriverActivationState().observe(this, Observer { driverStatusResponse ->
+            if (driverStatusResponse != null) {
+
+                val isActivated = driverStatusResponse.response.isActivated
+                val isSuspended = driverStatusResponse.response.isSuspended
+                val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+
+                if (userAccessToken.isNotEmpty()) {
+                    if (isActivated && !isSuspended) {
+                        val intent = Intent(this, MainActivity::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                    } else if (isSuspended || !isActivated) {
+                        startActivity(Intent(this, PendingActivity::class.java))
+                        this.finish()
+                    }
+                } else {
+                    startActivity(Intent(this, SplashActivity::class.java))
+                    finish()
+                }
+            }
+        })
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int,
+                                  data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode == Activity.RESULT_OK) {
+            if (requestCode == RC_OPEN_GALLERY) {
+                try {
+                    val mimeType = getMimeType(baseContext, data)
+                    if (mimeType != null) {
+                        if (mimeType.contains("image")) {
+                            try {
+
+                                bitmap = getImageFromGallery(this, data)
+                                if (bitmap != null) {
+                                    base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
+                                }
+
+                                when (type) {
+                                    1 -> {
+                                        isProfilePhotoSelected = true
+                                        userImageContainer.setBackgroundResource(android.R.color.transparent)
+                                        iv_profile_picture.setImageBitmap(bitmap)
+                                        user.profilePicture = base64Image
+
+                                    }
+                                    2 -> {
+                                        isPhotoIdSelected = true
+                                        ivIdPhoto.setImageBitmap(bitmap)
+                                        user.nationalIdPicture = base64Image
+                                    }
+                                }
+                            } catch (e: ArrayIndexOutOfBoundsException) {
+                                e.printStackTrace()
+                            } catch (e: RuntimeException) {
+                                e.printStackTrace()
+                            } catch (e: FileNotFoundException) {
+                                e.printStackTrace()
+                            }
+
+                        } else {
+                            Toast.makeText(this@CompleteProfileActivity, "Invalid format", Toast.LENGTH_SHORT).show()
+                        }
+                    } else {
+                        Toast.makeText(this@CompleteProfileActivity, "Invalid format", Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: IllegalStateException) {
+                    e.printStackTrace()
+                }
+
+            } else {
+                EasyImage.handleActivityResult(requestCode, resultCode, data, this, object : DefaultCallback() {
+                    override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
+                        //Some error handling
+                        e!!.printStackTrace()
+                    }
+
+                    override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
+
+                        val bitmap = BitmapFactory.decodeFile(imageFiles[0].absolutePath)
+                        if (bitmap != null) {
+                            base64ImageId = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 10)
+                        }
+                        when (type) {
+
+                            1 -> {
+                                if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                                    isProfilePhotoSelected = true
+                                    user.profilePicture = base64ImageId
+                                    userImageContainer.setBackgroundResource(android.R.color.transparent)
+                                    iv_profile_picture.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
+                                }
+                            }
+                            2 -> {
+
+                                if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                                    isPhotoIdSelected = true
+                                    user.nationalIdPicture = base64ImageId
+                                    ivIdPhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
+                                }
+                            }
+                        }
+                    }
+
+                    override fun onCanceled(source: EasyImage.ImageSource?, type: Int) {
+                        //Cancel handling, you might wanna remove taken photo if it was canceled
+                        if (source == EasyImage.ImageSource.CAMERA_IMAGE) {
+                            val photoFile = EasyImage.lastlyTakenButCanceledPhoto(this@CompleteProfileActivity)
+                            photoFile?.delete()
+                        }
+                    }
+                })
+            }
+        }
+    }
 
     private fun validate(): Boolean {
 
         //check InternetConnection
         if (!isInternetConnected(this)) {
-            startActivity(Intent(this, NoInternetConnection::class.java))
+            showErrorToast(this, getString(R.string.no_internet_connection))
             return false
         }
 
@@ -103,34 +319,74 @@ class CompleteProfileActivity : BaseActivity() {
         }
 
         //check is fullname is less than minimum
-        if (et_full_name.text!!.length < 3) {
+        if (et_full_name.text!!.trim().length < 3) {
             et_full_name.error = getString(R.string.enter_minimum_3_letters)
             return false
         }
 
-        // check email is entered but not valid
-        if (!Patterns.EMAIL_ADDRESS.matcher(et_email.text.toString()).matches() && et_email.text.toString() != "") {
-            et_email.error = getString(R.string.enter_valid_mail)
+        if (et_full_name.text!!.trim().length > 50) {
+            et_full_name.error = getString(R.string.maximum_50_letter)
             return false
         }
 
+        // check email is entered but not valid
+        if (!Patterns.EMAIL_ADDRESS.matcher(et_email.text.toString()).matches()) {
+            et_email.error = getString(R.string.enter_valid_mail)
+            return false
+        }
+        if (et_email.text.toString().trim().isEmpty()) {
+            et_email.error = getString(R.string.mail_address_required)
+        }
 
+        if (et_idNumber.text.toString().trim() == "") {
+            et_idNumber.error = getString(R.string.id_number_is_required)
+            return false
+        }
+
+        if (et_idNumber.text.toString().trim().length < 5) {
+            et_idNumber.error = getString(R.string.enter_minimum_5_letters)
+            return false
+        }
+
+        if (et_idNumber.text.toString().trim().length > 40) {
+            et_idNumber.error = getString(R.string.maximum_40_letter)
+            return false
+        }
+
+        iv_profile_picture.isDrawingCacheEnabled = true
+        ivIdPhoto.isDrawingCacheEnabled = true
+
+
+
+        if (!isProfilePhotoSelected || !this.isPhotoIdSelected) {
+            Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
+            return false
+        }
         //check if token not found
-        if (getTokenFromsharedPreference(context = baseContext) == "") {
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") {
             Toast.makeText(this, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()
             return false
         }
 
+        if (regionId == 0) {
+            Toast.makeText(this, getString(R.string.select_region), Toast.LENGTH_SHORT).show()
+            return false
+        }
 
+        if (cityId == 0) {
+            Toast.makeText(this, getString(R.string.select_city), Toast.LENGTH_SHORT).show()
+            return false
+        }
         //collect data and save it in user object
-        user.name = et_full_name.text.toString()
-        user.email = et_email.text.toString()
-        user.token = getTokenFromsharedPreference(context = baseContext)
+        user.name = et_full_name.text.toString().trim()
+        user.email = et_email.text.toString().trim()
+//        user.token = getTokenFromsharedPreference(context = baseContext)
+        user.token = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         user.gender = if (radioMale.isChecked) GENDER_MALE else GENDER_FEMALE
+        user.nationalId = et_idNumber.text.toString().trim()
 
         return true
     }
-
 
 }
 

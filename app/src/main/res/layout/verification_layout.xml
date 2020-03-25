@@ -1,199 +1,270 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
-<android.support.constraint.ConstraintLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:paddingBottom="20dp">
-
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="69dp"
-        android:layout_marginEnd="40dp"
-        android:text="تأكيد الكود"
-        android:textColor="@color/paynegrey"
-        android:textSize="23sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical">
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_sms"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="60dp"/>
 
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="13dp"
-        android:text="أدخل رمز التحقق للرسالة التي ستتلقاها علي هاتفك"
-        android:textColor="@color/darkgray"
-        app:layout_constraintEnd_toEndOf="@+id/textView2"
-        app:layout_constraintTop_toBottomOf="@+id/textView2" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="20dp">
 
-    <TextView
-        android:id="@+id/tvPhoneNumber"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="2dp"
-        tools:text="+22544651513"
-        android:textColor="@color/slategray"
-        android:textSize="22sp"
-        app:layout_constraintBottom_toBottomOf="@+id/btnEdit"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.15"
-        app:layout_constraintStart_toEndOf="@+id/btnEdit"
-        app:layout_constraintTop_toTopOf="@+id/btnEdit"
-        app:layout_constraintVertical_bias="0.49" />
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/verififcation_code"
+                android:textColor="@color/paynegrey"
+                android:textSize="23sp"
+                app:layout_constraintStart_toStartOf="@+id/btnVerify"
+                app:layout_constraintTop_toTopOf="parent" />
 
-    <Button
-        android:id="@+id/btnEdit"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="27dp"
-        android:background="@drawable/verification_edit_button_bg"
-        android:text="@string/edit"
-        android:textAllCaps="false"
-        android:textColor="@color/paynegrey"
-        android:textSize="14sp"
-        app:layout_constraintStart_toStartOf="@+id/btnVerify"
-        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+            <TextView
+                android:id="@+id/textView3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="start|center"
+                android:text="@string/enter_verification_code"
+                android:textColor="@color/darkgray"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/btnEdit"
+                app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
-    <Button
-        android:id="@+id/btnVerify"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="38dp"
-        android:layout_marginEnd="30dp"
-        android:background="@color/selectiveyellow"
-        android:text="@string/verify"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/etFirstNumberFromLeft" />
+            <TextView
+                android:id="@+id/tvPhoneNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginRight="10dp"
+                android:paddingBottom="9dp"
+                android:textColor="@color/slategray"
+                android:textSize="22sp"
+                app:layout_constraintBottom_toBottomOf="@+id/btnEdit"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toEndOf="@+id/btnEdit"
+                app:layout_constraintTop_toTopOf="@+id/btnEdit"
+                tools:text="+22544651513" />
 
-    <EditText
-        android:id="@+id/etFirstNumberFromLeft"
-        android:layout_width="44.75dp"
-        android:layout_height="41.5dp"
-        android:layout_marginTop="26dp"
-        android:background="@drawable/sign_in_texts_bg"
-        android:ems="10"
-        android:gravity="center"
-        android:inputType="text"
-        tools:text="1"
-        app:layout_constraintEnd_toStartOf="@+id/etSecondNumberFromLeft"
-        app:layout_constraintStart_toStartOf="@+id/btnVerify"
-        app:layout_constraintTop_toBottomOf="@+id/btnEdit" />
+            <Button
+                android:id="@+id/btnEdit"
+                android:layout_width="31.0dp"
+                android:layout_height="31.0dp"
+                android:layout_marginTop="27dp"
+                android:background="@drawable/ic_edit"
+                android:textAllCaps="false"
+                android:textColor="@color/paynegrey"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="@+id/textView2"
+                app:layout_constraintTop_toBottomOf="@+id/textView3" />
 
-    <EditText
-        android:id="@+id/etSecondNumberFromLeft"
-        android:layout_width="44.75dp"
-        android:layout_height="41.5dp"
-        android:background="@drawable/sign_in_texts_bg"
-        android:ems="10"
-        android:gravity="center"
-        android:inputType="text"
-        tools:text="2"
-        app:layout_constraintBottom_toBottomOf="@+id/etFirstNumberFromLeft"
-        app:layout_constraintEnd_toStartOf="@+id/etThirdNumberFromLeft"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/etFirstNumberFromLeft"
-        app:layout_constraintTop_toTopOf="@+id/etFirstNumberFromLeft" />
+            <Button
+                android:id="@+id/btnVerify"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:background="@drawable/unactive_btn_rounded_bg"
+                android:enabled="false"
+                android:text="@string/verify"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                app:layout_constraintEnd_toEndOf="@+id/container"
+                app:layout_constraintStart_toStartOf="@+id/container"
+                app:layout_constraintTop_toBottomOf="@+id/container" />
 
 
-    <EditText
-        android:id="@+id/etThirdNumberFromLeft"
-        android:layout_width="44.75dp"
-        android:layout_height="41.5dp"
-        android:background="@drawable/sign_in_texts_bg"
-        android:ems="10"
-        android:gravity="center"
-        android:inputType="text"
-        tools:text="3"
-        app:layout_constraintBottom_toBottomOf="@+id/etSecondNumberFromLeft"
-        app:layout_constraintEnd_toStartOf="@+id/etForthNumberFromLeft"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/etSecondNumberFromLeft"
-        app:layout_constraintTop_toTopOf="@+id/etSecondNumberFromLeft" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:layoutDirection="ltr"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/textView29">
 
 
-    <EditText
-        android:id="@+id/etForthNumberFromLeft"
-        android:layout_width="44.75dp"
-        android:layout_height="41.5dp"
-        android:background="@drawable/sign_in_texts_bg"
-        android:ems="10"
-        android:gravity="center"
-        android:inputType="text"
-        tools:text="4"
-        app:layout_constraintBottom_toBottomOf="@+id/etThirdNumberFromLeft"
-        app:layout_constraintEnd_toStartOf="@+id/etFifthNumberFromLeft"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/etThirdNumberFromLeft"
-        app:layout_constraintTop_toTopOf="@+id/etThirdNumberFromLeft" />
+                <EditText
+                    android:id="@+id/etFirstNumberFromLeft"
+                    android:layout_width="44.75dp"
+                    android:layout_height="41.5dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/edit_txt_rounded_bg"
+                    android:ems="10"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/etSecondNumberFromLeft"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="1" />
+
+                <EditText
+                    android:id="@+id/etSecondNumberFromLeft"
+                    android:layout_width="44.75dp"
+                    android:layout_height="41.5dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/edit_txt_rounded_bg"
+                    android:ems="10"
+                    android:gravity="center"
+
+                    android:inputType="number"
+                    android:maxLength="1"
+                    app:layout_constraintBottom_toBottomOf="@+id/etFirstNumberFromLeft"
+                    app:layout_constraintEnd_toStartOf="@+id/etThirdNumberFromLeft"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/etFirstNumberFromLeft"
+                    app:layout_constraintTop_toTopOf="@+id/etFirstNumberFromLeft"
+                    app:layout_constraintVertical_bias="0.0"
+                    tools:text="2" />
 
 
-    <EditText
-        android:id="@+id/etFifthNumberFromLeft"
-        android:layout_width="44.75dp"
-        android:layout_height="41.5dp"
-        android:background="@drawable/sign_in_texts_bg"
-        android:ems="10"
-        android:gravity="center"
-        android:inputType="text"
-        tools:text="5"
-        app:layout_constraintBottom_toBottomOf="@+id/etForthNumberFromLeft"
-        app:layout_constraintEnd_toStartOf="@+id/etSixthNumberFromLeft"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/etForthNumberFromLeft"
-        app:layout_constraintTop_toTopOf="@+id/etForthNumberFromLeft"
-        app:layout_constraintVertical_bias="0.0" />
+                <EditText
+                    android:id="@+id/etThirdNumberFromLeft"
+                    android:layout_width="44.75dp"
+                    android:layout_height="41.5dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/edit_txt_rounded_bg"
+                    android:ems="10"
+                    android:gravity="center"
+                    android:inputType="number"
+
+                    android:maxLength="1"
+                    app:layout_constraintBottom_toBottomOf="@+id/etSecondNumberFromLeft"
+                    app:layout_constraintEnd_toStartOf="@+id/etForthNumberFromLeft"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/etSecondNumberFromLeft"
+                    app:layout_constraintTop_toTopOf="@+id/etSecondNumberFromLeft"
+                    app:layout_constraintVertical_bias="0.0"
+                    tools:text="3" />
 
 
-    <EditText
-        android:id="@+id/etSixthNumberFromLeft"
-        android:layout_width="44.75dp"
-        android:layout_height="41.5dp"
-        android:background="@drawable/sign_in_texts_bg"
-        android:ems="10"
-        android:gravity="center"
-        android:inputType="text"
-        tools:text="6"
-        app:layout_constraintBottom_toBottomOf="@+id/etFifthNumberFromLeft"
-        app:layout_constraintEnd_toEndOf="@+id/btnVerify"
-        app:layout_constraintStart_toEndOf="@+id/etFifthNumberFromLeft"
-        app:layout_constraintTop_toTopOf="@+id/etFifthNumberFromLeft" />
+                <EditText
+                    android:id="@+id/etForthNumberFromLeft"
+                    android:layout_width="44.75dp"
+                    android:layout_height="41.5dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/edit_txt_rounded_bg"
+                    android:ems="10"
+                    android:gravity="center"
+                    android:inputType="number"
 
-    <TextView
-        android:id="@+id/tvTimer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
-        tools:text="05.00"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnVerify" />
+                    android:maxLength="1"
+                    app:layout_constraintBottom_toBottomOf="@+id/etThirdNumberFromLeft"
+                    app:layout_constraintEnd_toStartOf="@+id/etFifthNumberFromLeft"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/etThirdNumberFromLeft"
+                    app:layout_constraintTop_toTopOf="@+id/etThirdNumberFromLeft"
+                    app:layout_constraintVertical_bias="0.0"
+                    tools:text="4" />
 
-    <TextView
-        android:id="@+id/tvResendVeri"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="33dp"
-        android:text="@string/resend_verification"
-        android:textColor="@color/selectiveyellow"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.501"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTimer" />
-</android.support.constraint.ConstraintLayout>
+
+                <EditText
+                    android:id="@+id/etFifthNumberFromLeft"
+                    android:layout_width="44.75dp"
+                    android:layout_height="41.5dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/edit_txt_rounded_bg"
+                    android:ems="10"
+
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    app:layout_constraintBottom_toBottomOf="@+id/etForthNumberFromLeft"
+                    app:layout_constraintEnd_toStartOf="@+id/etSixthNumberFromLeft"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/etForthNumberFromLeft"
+                    app:layout_constraintTop_toTopOf="@+id/etForthNumberFromLeft"
+                    app:layout_constraintVertical_bias="0.0"
+                    tools:text="5" />
+
+
+                <EditText
+                    android:id="@+id/etSixthNumberFromLeft"
+                    android:layout_width="44.75dp"
+                    android:layout_height="41.5dp"
+                    android:background="@drawable/edit_txt_rounded_bg"
+                    android:ems="10"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    app:layout_constraintBottom_toBottomOf="@+id/etFifthNumberFromLeft"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/etFifthNumberFromLeft"
+                    app:layout_constraintTop_toTopOf="@+id/etFifthNumberFromLeft"
+                    app:layout_constraintVertical_bias="0.0"
+                    tools:text="6" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/tvTimer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnVerify"
+                tools:text="05.00" />
+
+            <TextView
+                android:id="@+id/tvResendVeri"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:text="@string/resend_verification"
+                android:textColor="@color/selectiveyellow"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.501"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvTimer" />
+
+            <TextView
+                android:id="@+id/textView28"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="8dp"
+                android:text="@string/if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers_if_you_do_not_receive_an_activation_message_disable_the_message_blocking_feature_by_sending_the_following_numbers"
+                app:layout_constraintEnd_toEndOf="@+id/textView3"
+                app:layout_constraintStart_toStartOf="@+id/btnEdit"
+                app:layout_constraintTop_toBottomOf="@+id/tvPhoneNumber" />
+
+            <TextView
+                android:id="@+id/textView29"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/etisalat_send_3322_to_900_mobily_send_continuation_to_604445"
+                app:layout_constraintEnd_toEndOf="@+id/textView28"
+                app:layout_constraintStart_toStartOf="@+id/textView28"
+                app:layout_constraintTop_toBottomOf="@+id/textView28" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 
 </ScrollView>

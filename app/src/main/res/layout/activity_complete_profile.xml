@@ -6,11 +6,35 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     tools:context=".ui.activity.completeprofile.CompleteProfileActivity">
-
-    <android.support.constraint.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:focusableInTouchMode="true">
+        android:orientation="vertical">
+
+        <View
+            android:id="@+id/emptyView"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusableInTouchMode="true"
+        android:paddingBottom="10dp">
+
+        <ImageView
+            android:id="@+id/imageView6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:elevation="5dp"
+            app:layout_constraintEnd_toStartOf="@+id/cardview_profile_picture"
+            app:layout_constraintHorizontal_bias="0.816"
+            app:layout_constraintStart_toEndOf="@+id/cardview_profile_picture"
+            app:layout_constraintTop_toTopOf="@+id/cardview_profile_picture"
+            app:srcCompat="@drawable/ic_edit" />
 
         <TextView
             android:id="@+id/tv_complete_personl_profile"
@@ -31,7 +55,7 @@
             android:id="@+id/tv_afar_one_step"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="10dp"
             android:text="@string/afar_one_step"
             android:textColor="@color/paynegrey"
             android:textSize="15sp"
@@ -39,7 +63,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_complete_personl_profile" />
 
-        <android.support.v7.widget.CardView
+        <androidx.cardview.widget.CardView
             android:id="@+id/cardview_profile_picture"
             android:layout_width="100dp"
             android:layout_height="100dp"
@@ -50,14 +74,22 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_afar_one_step">
 
-            <ImageView
-                android:id="@+id/iv_profile_picture"
+            <FrameLayout
+                android:id="@+id/userImageContainer"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="30.0dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_logo" />
-        </android.support.v7.widget.CardView>
+                android:layout_marginTop="0dp"
+                android:background="@drawable/profile_default_image">
+
+                <ImageView
+                    android:id="@+id/iv_profile_picture"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY" />
+            </FrameLayout>
+
+        </androidx.cardview.widget.CardView>
 
 
         <TextView
@@ -72,30 +104,31 @@
             app:layout_constraintStart_toStartOf="@id/cardview_profile_picture"
             app:layout_constraintTop_toBottomOf="@id/cardview_profile_picture" />
 
-        <android.support.design.widget.TextInputEditText
+        <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_full_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="70.0dp"
+            android:layout_marginTop="15dp"
             android:layout_marginEnd="16dp"
             android:background="@drawable/edit_text_rounded_corner"
             android:digits="غظضذخثتشرقصجفعسنملةىكيطئءؤحزوهدبا abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
             android:hint="@string/full_name"
+            android:imeOptions="actionNext"
+            android:inputType="textPersonName"
             android:maxLength="50"
             android:maxLines="1"
-            android:imeOptions="actionNext"
-            android:singleLine="true"
             android:padding="5dp"
+            android:singleLine="true"
             android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cardview_profile_picture">
+            app:layout_constraintTop_toBottomOf="@+id/tv_profile_picture">
 
 
-        </android.support.design.widget.TextInputEditText>
+        </com.google.android.material.textfield.TextInputEditText>
 
-        <android.support.design.widget.TextInputEditText
+        <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_email"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -105,9 +138,10 @@
             android:background="@drawable/edit_text_rounded_corner"
             android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@_.-"
             android:hint="@string/email"
+            android:imeOptions="actionNext"
+            android:inputType="textEmailAddress"
             android:maxLines="1"
             android:padding="5dp"
-            android:imeOptions="actionDone"
             android:singleLine="true"
             android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -115,19 +149,45 @@
             app:layout_constraintTop_toBottomOf="@id/et_full_name">
 
 
-        </android.support.design.widget.TextInputEditText>
+        </com.google.android.material.textfield.TextInputEditText>
+
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_idNumber"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="10.0dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/edit_text_rounded_corner"
+            android:digits="0123456789"
+            android:hint="@string/id_number"
+            android:imeOptions="actionDone"
+            android:inputType="number"
+            android:maxLines="1"
+            android:padding="5dp"
+            android:singleLine="true"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/et_email">
+
+
+        </com.google.android.material.textfield.TextInputEditText>
+
 
         <RadioGroup
             android:id="@+id/radiogroup_gender"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
+            android:layout_marginTop="10dp"
 
+            android:layout_marginEnd="20dp"
             android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="@id/et_full_name"
             app:layout_constraintStart_toStartOf="@id/et_full_name"
-            app:layout_constraintTop_toBottomOf="@id/et_email">
+            app:layout_constraintTop_toBottomOf="@id/idPhotoContainer">
 
             <RadioButton
                 android:id="@+id/radioMale"
@@ -151,17 +211,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="40.0dp"
+            android:layout_marginTop="20dp"
             android:layout_marginEnd="20dp"
-            android:background="@color/colorPrimary"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/active_btn_rounded_bg"
             android:text="@string/finish_profile"
+            android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@id/et_full_name"
+            app:layout_constraintHorizontal_bias="0.406"
             app:layout_constraintStart_toStartOf="@id/et_full_name"
-            app:layout_constraintTop_toBottomOf="@id/radiogroup_gender"
-
-            />
+            app:layout_constraintTop_toBottomOf="@+id/radiogroup_gender" />
 
         <Button
             android:id="@+id/btn_skip_finish_profile"
@@ -174,10 +236,145 @@
             android:text="@string/skip_now"
             android:textColor="@color/colorPrimary"
             android:textSize="20sp"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="@id/et_full_name"
             app:layout_constraintStart_toStartOf="@id/et_full_name"
             app:layout_constraintTop_toBottomOf="@id/btn_finish_profile"
 
             />
-    </android.support.constraint.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/identity_photo"
+            android:textColor="@color/darkgray"
+            app:layout_constraintStart_toStartOf="@+id/et_idNumber"
+            app:layout_constraintTop_toBottomOf="@+id/regionContainer" />
+
+
+        <FrameLayout
+            android:id="@+id/idPhotoContainer"
+            android:layout_width="100dp"
+            android:layout_height="70dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/id_photo_container_bg"
+            app:layout_constraintEnd_toEndOf="@+id/et_idNumber"
+            app:layout_constraintTop_toBottomOf="@+id/cityContainer">
+
+
+            <ImageView
+                android:id="@+id/ivIdPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_add" />
+
+        </FrameLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/regionContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/region_bg"
+            app:layout_constraintEnd_toStartOf="@+id/cityContainer"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toStartOf="@+id/et_idNumber"
+            app:layout_constraintTop_toBottomOf="@+id/et_idNumber">
+
+            <TextView
+                android:id="@+id/textView18"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:layout_marginTop="5dp"
+                android:text="@string/region"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvRegion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="7dp"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/textView18" />
+
+            <FrameLayout
+                android:layout_width="14dp"
+                android:layout_height="12dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/path"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </FrameLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cityContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/region_bg"
+            app:layout_constraintEnd_toEndOf="@+id/et_idNumber"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@+id/regionContainer"
+            app:layout_constraintTop_toBottomOf="@+id/et_idNumber">
+
+
+            <TextView
+                android:id="@+id/textView19"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:layout_marginTop="5dp"
+                android:text="@string/city"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvCity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="7dp"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/textView19" />
+
+            <FrameLayout
+                android:layout_width="14dp"
+                android:layout_height="12dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/path"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </FrameLayout>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 </ScrollView>

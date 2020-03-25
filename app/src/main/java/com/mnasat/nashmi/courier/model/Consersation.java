@@ -12,4 +12,6 @@ public class Consersation {
     public ArrayList<Message> getListMessageData() {
         return listMessageData;
     }
+
+
 }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/compensation_graph"
+    app:startDestination="@id/compensationListFragment">
+
+    <fragment
+        android:id="@+id/compensationListFragment"
+        android:name="com.mnasat.nashmi.courier.ui.compensation.list.CompensationListFragment"
+        android:label="fragment_compensation_list"
+        tools:layout="@layout/fragment_compensation_list">
+        <action
+            android:id="@+id/action_compensationListFragment_to_compensationDetailsFragment"
+            app:destination="@id/compensationDetailsFragment" />
+        <action
+            android:id="@+id/action_compensationListFragment_to_addCompensationFragment"
+            app:destination="@id/addCompensationFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/compensationDetailsFragment"
+        android:name="com.mnasat.nashmi.courier.ui.compensation.details.CompensationDetailsFragment"
+        android:label="fragment_compensation_details"
+        tools:layout="@layout/fragment_compensation_details" />
+    <fragment
+        android:id="@+id/addCompensationFragment"
+        android:name="com.mnasat.nashmi.courier.ui.compensation.add.AddCompensationFragment"
+        android:label="fragment_add_compensation"
+        tools:layout="@layout/fragment_add_compensation" />
+</navigation>

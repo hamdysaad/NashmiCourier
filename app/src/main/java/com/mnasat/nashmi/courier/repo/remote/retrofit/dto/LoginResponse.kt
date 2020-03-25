@@ -4,23 +4,37 @@ import com.google.gson.annotations.SerializedName
 
 class LoginResponse() {
     @SerializedName("status")
-    val status: String = ""
+    var status: String = ""
 
     @SerializedName("message")
-    val message: String = ""
+    var message: String = ""
+
 
     @SerializedName("response")
-    val response: Response = Response()
+    var response: Response = Response()
 
     inner class Response() {
         @SerializedName("access_token")
-        val access_token: String = ""
+        var access_token: String = ""
 
-        @SerializedName("expires_in")
-        val expires_in: String = ""
+        @SerializedName("refreshToken")
+        var refreshToken: String = ""
 
-        @SerializedName("token_type")
-        val token_type: String = ""
+        @SerializedName("isComplete")
+        var isComplete: Boolean = false
+
+        //for driver activation state only
+        @SerializedName("isCompleted")
+        var isCompleted: Boolean = false
+
+        @SerializedName("isActivated")
+        var isActivated: Boolean = false
+
+        @SerializedName("isSuspended")
+        var isSuspended: Boolean = false
+
+        @SerializedName("hasPassword")
+        var hasPassword: Boolean = false
 
     }
 
