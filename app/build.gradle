@@ -30,6 +30,12 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             debuggable false
+
+            applicationVariants.all { variant ->
+                variant.outputs.all { output ->
+                    outputFileName = "Shgardia_Courier_v${defaultConfig.versionName}.apk"
+                }
+            }
         }
     }
 
