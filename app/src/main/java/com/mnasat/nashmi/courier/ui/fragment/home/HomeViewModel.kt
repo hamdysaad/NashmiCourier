@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfigurationResponse
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
@@ -32,6 +33,7 @@ class HomeViewModel : ViewModel() {
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val getPolygonsLiveData = MutableLiveData<PolygonsResponse>()
     val getDirectionLiveData = MutableLiveData<Direction>()
+    val getGeneralConfigLiveData = MutableLiveData<GeneralConfigurationResponse>()
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMessage = MutableLiveData<String>()
 
@@ -165,6 +167,22 @@ class HomeViewModel : ViewModel() {
     }
 
 
+    fun getGeneralConfiguration() {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getGeneralConfiguration()) {
+                is APICallResult.Success<*> -> {
+                    getGeneralConfigLiveData.postValue((response.data as GeneralConfigurationResponse))
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
     fun getHeatPoint(latitude: Double, longitude: Double) {
         viewModelScope.launch(Dispatchers.Main) {
 
@@ -184,5 +202,6 @@ class HomeViewModel : ViewModel() {
 
         }
     }
+
 
 }

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,7 +26,7 @@ import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.data.OrderState
+import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
 import com.mnasat.nashmi.courier.data.OrderStatus.DELIVERED
 import com.mnasat.nashmi.courier.data.OrderStatus.DRIVER_ASSIGNED
@@ -87,6 +88,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
         getDriverState()
 
+        getGeneralConfig()
+
         checkOrderFromQueue()
 
         initMap()
@@ -97,6 +100,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
         listenSocketMethods()
 
+    }
+
+    private fun getGeneralConfig() {
+        model.getGeneralConfiguration()
+        model.getGeneralConfigLiveData.observe(this, Observer {
+            GeneralConfig.instance = it.response
+
+        })
     }
 
     private fun checkOrderFromQueue() {
@@ -146,6 +157,30 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         btn_detect_location?.visibility = View.GONE
 
         setUIData()
+    }
+
+    private fun inAcceptDistance(): Boolean {
+        if (!::currentLatLng.isInitialized)
+            return false
+
+        if (!::orderState.isInitialized)
+            return false
+
+        if (GeneralConfig.instance.maxAcceptDistance == 0)
+            return false
+
+
+        val distanceToPickup = calcDistanceBetweenTwoLocations(
+                currentLatLng.latitude,
+                currentLatLng.longitude,
+                orderState.order?.pickupLocation?.latitude,
+                orderState.order?.pickupLocation?.longitude
+        )
+
+        Log.v("acceptDistance", distanceToPickup.toString())
+
+        return distanceToPickup <= GeneralConfig.instance.maxAcceptDistance.toFloat()
+
     }
 
     private fun setUIData() {
@@ -424,6 +459,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
         if (!::orderState.isInitialized)
             return
+
+        if (!inAcceptDistance()) {
+            doToast(context!!, "this Order if farther than " +
+                    "${GeneralConfig.instance.maxAcceptDistance}")
+            return
+        }
 
         val acceptModel = AcceptOrderModel().apply {
             orderId = orderState.order.id
