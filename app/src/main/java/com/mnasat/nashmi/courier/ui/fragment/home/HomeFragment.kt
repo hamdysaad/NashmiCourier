@@ -422,6 +422,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         if (!checkInternet(context!!))
             return
 
+        if (!::orderState.isInitialized)
+            return
+
         val acceptModel = AcceptOrderModel().apply {
             orderId = orderState.order.id
         }
@@ -469,6 +472,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         })
 
         model.getPolygonsLiveData.observe(this, Observer { it ->
+            if (!::map.isInitialized)
+                return@Observer
+
             PolygonUtils.drawPolygonsGeometryMap(map, it.response.geometries)
         })
 
