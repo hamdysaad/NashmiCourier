@@ -29,6 +29,7 @@ class OrderProcessViewModel : ViewModel() {
     val TAG = OrderProcessViewModel::class.java.simpleName
 
     var isOrderCanceled = MutableLiveData<Boolean>()
+    var isStoreCanceled = MutableLiveData<Boolean>()
     var MLDOrderStatusResponse = MutableLiveData<GetOrderStatusResponse>()
     var getOrderStatusResponse: GetOrderStatusResponse? = null
     var orderProcessRepo = OrderProcessRepo()
@@ -131,6 +132,15 @@ class OrderProcessViewModel : ViewModel() {
             Log.d(TAG, "" + it.arguments[0])
             if (it!!.arguments[0] != null) {
                 isOrderCanceled.postValue(true)
+            }
+        })
+    }
+
+    fun listenToStoreCanceled() {
+        SocketService.instance?.subscribe(STORE_ORDER_CANCELED, HubEventListener {
+            Log.d(TAG, "" + it.arguments[0])
+            if (it!!.arguments[0] != null) {
+                isStoreCanceled.postValue(true)
             }
         })
     }

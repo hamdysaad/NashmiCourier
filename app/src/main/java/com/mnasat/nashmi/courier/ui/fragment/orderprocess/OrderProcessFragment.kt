@@ -279,6 +279,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             model.listenOrdersHitMap()
             model.listenToOrderCanceled()
             model.listenCloseOrderBySystem()
+            model.listenToStoreCanceled()
             model.listenOrderReassignedBySupport()
 
 
@@ -310,6 +311,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
                 finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
+            }
+        })
+
+        model.isStoreCanceled.observe(this, Observer {
+            if (it != null) {
+                finishOrder()
+                doToast(context!!,getString(R.string.order_canceled_from_store))
                 mListener?.onOrderProcessFragmentInteract()
             }
         })

@@ -434,6 +434,7 @@
     <string name="open_gps">قم بفتح تحديد الموقع</string>
     <string name="updating_your_info">جاري تحديث بياناتك</string>
     <string name="the_app_will_be_restart">سيتم اعادة تشغيل التطبيق</string>
+    <string name="order_canceled_from_store">قام المتجر بالغاء الطلب</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
