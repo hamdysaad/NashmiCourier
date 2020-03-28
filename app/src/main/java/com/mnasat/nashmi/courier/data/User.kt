@@ -1,12 +1,13 @@
 package com.mnasat.nashmi.courier.data
 
 import android.graphics.Bitmap
+import com.mnasat.nashmi.courier.utilis.GENDER_MALE
 
 class User {
     //collect data
     var name: String = ""
     var email: String
-    var gender: String
+    var gender: String= GENDER_MALE
     var profilePicture: String
     var token: String
     var deviceId: String

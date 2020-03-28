@@ -214,7 +214,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         user = PrefsUtils.getUserInfo(context!!)
         user.name = it!!.fullName
         user.email = it.email
-        user.gender = it.gender
+        if (it.gender != null)
+            user.gender = it.gender
         user.profilePictureUrl = it.profilePictureUrl
         mListener?.onPersonalProfileFragmentInteraction(user)
         PrefsUtils.setUserInfo(user, context!!)
