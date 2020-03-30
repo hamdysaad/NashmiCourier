@@ -19,6 +19,7 @@ import androidx.core.view.GravityCompat
 import androidx.appcompat.app.ActionBarDrawerToggle
 import android.util.Log
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProviders
@@ -59,6 +60,7 @@ import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConn
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
+import com.mnasat.nashmi.courier.ui.dialogs.identityDialog.IdentityDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
@@ -448,6 +450,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var authViewModel: AuthViewModel
 
     private lateinit var batteryReceiver: BatteryReceiver
+
+    var btnOpenIdentity: Button? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -1003,6 +1007,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun customizeSideMenu() {
         ivProfilePicture = findViewById(R.id.iv_profile_picture_menu)
+        btnOpenIdentity = findViewById(R.id.btnOpenIdentity)
+
+        btnOpenIdentity!!.setOnClickListener{
+            IdentityDialog().showDialog(this)
+
+        }
+
         val user = PrefsUtils.getUserInfo(context = baseContext)
         PrefsUtils.profilePicturePath.observe(this, Observer {
             setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)

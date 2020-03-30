@@ -425,6 +425,14 @@
     <string name="updating_your_info">Your data is being updated</string>
     <string name="the_app_will_be_restart">The app will be restarted </string>
     <string name="order_canceled_from_store">Order canceled from store</string>
+    <string name="digital_identity">Digital identity</string>
+    <string name="courier_name">Courier name</string>
+    <string name="ientity_number">Identity number</string>
+    <string name="status">Status</string>
+    <string name="shgardi">Shgardi</string>
+    <string name="this_app_is_authorized">Shgardi app is licensed by Saudi Communications Authority</string>
+    <string name="show_id">Show digital ID to the security at checkpoints</string>
+    <string name="active">Active</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

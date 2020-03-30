@@ -435,6 +435,14 @@
     <string name="updating_your_info">جاري تحديث بياناتك</string>
     <string name="the_app_will_be_restart">سيتم اعادة تشغيل التطبيق</string>
     <string name="order_canceled_from_store">قام المتجر بالغاء الطلب</string>
+    <string name="digital_identity">الهوية الرقمية</string>
+    <string name="courier_name">اسم المندوب</string>
+    <string name="ientity_number">رقم الهوية</string>
+    <string name="status">الحالة</string>
+    <string name="shgardi">شقردي</string>
+    <string name="this_app_is_authorized">تطبيق شقردي احد التطبيقات المرخصة من هيئة الاتصالات وتقنية المعلومات السعودية</string>
+    <string name="show_id">ابرز هويتك الرقمية لرجل الامن عند نقاط التفتيش</string>
+    <string name="active">نشط</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
