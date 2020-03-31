@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.util.Log
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
@@ -65,11 +66,6 @@ class IdentityDialog{
         }
 
        setImage(FastSave.getInstance().getString(USER_IMAGE, ""), ivProfileIdentity!!, activity)
-
-        ivProfileIdentity!!.setOnClickListener{
-            activity.startActivity(Intent(activity, PhotoViewActivity::class.java)
-                    .putExtra(PHOTO_URL, user.profilePicturePath))
-        }
 
 
 

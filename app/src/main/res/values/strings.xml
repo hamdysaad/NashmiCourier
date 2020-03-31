@@ -63,6 +63,8 @@
     <string name="name_is_required">Name is required</string>
     <string name="id_number_is_required">Id number is required</string>
     <string name="enter_minimum_3_letters">Minimum 3 letters</string>
+    <string name="enter_minimum_10_letters">Minimum 10 numbers</string>
+
     <string name="enter_minimum_5_letters" tools:ignore="ExtraTranslation">Minimum 5 letters</string>
     <string name="maximum_50_letter">Maximum 50 Letter</string>
     <string name="maximum_40_letter">Maximum 40 Letter</string>

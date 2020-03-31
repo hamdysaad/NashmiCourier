@@ -1327,7 +1327,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         user.profilePictureUrl = it.profilePictureUrl
         user.nationalId = it.nationalId
         PrefsUtils.setUserInfo(user, this!!)
-        Log.d("TestingProfile mainActivity", "name "+user.name + " gender "+user.gender+ " profilepic "+user.profilePictureUrl + " nationalId "+user.nationalId)
 
     }
 }

@@ -373,8 +373,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
 
         //check is national ID is less than minimum
-        if (rootView.etNationalId_personal_profile.text!!.trim().length < 5) {
-            rootView.etNationalId_personal_profile.error = getString(R.string.enter_minimum_3_letters)
+        if (rootView.etNationalId_personal_profile.text!!.trim().length < 10) {
+            rootView.etNationalId_personal_profile.error = getString(R.string.enter_minimum_10_letters)
             return false
         }
 
