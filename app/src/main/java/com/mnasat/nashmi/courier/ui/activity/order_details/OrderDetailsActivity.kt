@@ -224,36 +224,45 @@ class OrderDetailsActivity : BaseActivity(),
     private fun setUserData() {
         if (user != null) {
 
-            if (user!!.order != null && user!!.order.orderType != null){
+            if (user!!.order != null && user!!.order.orderType != null) {
                 when {
                     user!!.order.orderType == EXTRA_FEES -> {
-                        setServiceColor(R.color.dark_pink,R.drawable.close_order_pink_bg)
+                        setServiceColor(R.color.dark_pink, R.drawable.close_order_pink_bg)
                         hideViews()
                     }
-                    user!!.order.orderType == ORDER_PACKAGE ->{
-                        setServiceColor(R.color.international_orange,R.drawable.close_order_orange_bg)
+                    user!!.order.orderType == ORDER_PACKAGE -> {
+                        setServiceColor(R.color.international_orange, R.drawable.close_order_orange_bg)
                     }
 
                     user!!.order.orderType == SPECIAL_ORDER -> {
-                        setServiceColor(R.color.selective_yellow,R.drawable.close_order_selective_yellow_bg)
+                        setServiceColor(R.color.selective_yellow, R.drawable.close_order_selective_yellow_bg)
                         hideViews()
                     }
                 }
             }
 
-            if (user!!.order != null && user!!.order.extraFee != null){
+            if (user!!.order != null && user!!.order.extraFee != null && user!!.order.extraFee.toDouble() > 0.0) {
+                extraFeesContainer.visibility = View.VISIBLE
                 tvExtraFees.text = user!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
             }
 
+            if (user!!.order != null && user!!.order.storeDiscount != null ) {
+                tvStoreDiscountValue.text = user!!.order.storeDiscount.toString().plus(" ").plus(getString(R.string.sar))
+            }
 
-            if (user!!.user != null ) {
+            if (user!!.order != null && user!!.order.storeReceivables != null) {
+                tvStoreReceivablesValue.text = user!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar))
+            }
+
+
+            if (user!!.user != null) {
                 if (user!!.user.fullName != null) {
                     tvName.text = user!!.user.fullName
                     tvRating.text = round(user!!.user.rate.toFloat(), 1).toString()
 
                 }
 
-                if (user!!.user.profilePictureUrl != null && user!!.user.profilePictureUrl.isNotEmpty()){
+                if (user!!.user.profilePictureUrl != null && user!!.user.profilePictureUrl.isNotEmpty()) {
                     Picasso.get().load(imageBaseUrl + user!!.user.profilePictureUrl).into(ivUserPhoto)
                 }
             }
@@ -286,7 +295,7 @@ class OrderDetailsActivity : BaseActivity(),
                 storeLatLng = LatLng(user!!.order.pickupLocation!!.latitude, user!!.order.pickupLocation!!.longitude)
                 clientLatLng = LatLng(user!!.order.dropOffLocation!!.latitude, user!!.order.dropOffLocation!!.longitude)
 
-                if (user?.order?.extraStoreFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD){
+                if (user?.order?.extraStoreFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD) {
                     tvExtraStoresDummy.visibility = View.VISIBLE
                     rvExtraStoreItems.visibility = View.VISIBLE
                     extraStoresContainer.visibility = View.VISIBLE
@@ -298,25 +307,24 @@ class OrderDetailsActivity : BaseActivity(),
 
 
             if (user?.order!!.price.toDouble() != INVOICE_NOT_ISSUED.toDouble()) {
-                totalPrice = user?.order!!.deliveryFee + user?.order!!.price+ user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
+                totalPrice = user?.order!!.deliveryFee + user?.order!!.price + user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
             } else {
                 totalPrice = user?.order!!.deliveryFee + user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
             }
 
             //there is a discount
             if (user!!.order.deliveryFeeAfterDiscount != user!!.order.deliveryFee) {
-                promoCodeContainer.visibility = View.VISIBLE
                 tvCashRequirment.visibility = View.VISIBLE
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                 val discount = user?.order!!.deliveryFee - user!!.order.deliveryFeeAfterDiscount
                 tvPromoCost.text = (discount).toString().plus(" ").plus(getString(R.string.sar))
                 tvOrderSum.text = (totalPrice - discount).toString().plus(" ").plus(getString(R.string.sar))
-            }else{
+            } else {
                 tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
             }
 
-            if (user?.order?.notes != null && user!!.order?.notes!!.isNotEmpty() ) {
+            if (user?.order?.notes != null && user!!.order?.notes!!.isNotEmpty()) {
                 tvNotes.visibility = View.VISIBLE
                 tvNotesDummy.visibility = View.VISIBLE
                 tvNotes.text = user?.order?.notes
@@ -328,11 +336,11 @@ class OrderDetailsActivity : BaseActivity(),
             extraStoresItems.clear()
             orderItems.clear()
 
-            if (user!!.order.items != null){
-                for (i in 0 until user!!.order.items.size){
-                    if (user!!.order.items[i].extra){
+            if (user!!.order.items != null) {
+                for (i in 0 until user!!.order.items.size) {
+                    if (user!!.order.items[i].extra) {
                         extraStoresItems.add(user!!.order.items[i])
-                    }else{
+                    } else {
                         orderItems.add(user!!.order.items[i])
                     }
                 }
@@ -344,26 +352,26 @@ class OrderDetailsActivity : BaseActivity(),
     }
 
 
-    private fun hideViews(){
+    private fun hideViews() {
         tvFee.text = getString(R.string.service_fees)
         orderFeeContainer.visibility = View.GONE
         extraFeesContainer.visibility = View.GONE
     }
 
 
-    private fun setServiceColor(@ColorRes colorId: Int,@DrawableRes drawableId: Int){
-        setTextColor(colorId,tvNotesDummy)
-        setTextColor(colorId,tvBill)
-        setTextColor(colorId,tvProductsDummy)
-        setContainersBackground(subTotalContainer,drawableId)
-        setContainersBackground(totalContainer,drawableId)
+    private fun setServiceColor(@ColorRes colorId: Int, @DrawableRes drawableId: Int) {
+        setTextColor(colorId, tvNotesDummy)
+        setTextColor(colorId, tvBill)
+        setTextColor(colorId, tvProductsDummy)
+        setContainersBackground(subTotalContainer, drawableId)
+        setContainersBackground(totalContainer, drawableId)
     }
 
-    private fun setTextColor(@ColorRes colorId: Int,text: TextView){
+    private fun setTextColor(@ColorRes colorId: Int, text: TextView) {
         text.setTextColor(ContextCompat.getColor(this, colorId))
     }
 
-    private fun setContainersBackground(container: ConstraintLayout,@DrawableRes drawableId: Int){
+    private fun setContainersBackground(container: ConstraintLayout, @DrawableRes drawableId: Int) {
         container.background = ContextCompat.getDrawable(this, drawableId)
     }
 

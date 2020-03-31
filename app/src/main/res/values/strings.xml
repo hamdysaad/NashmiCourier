@@ -425,6 +425,8 @@
     <string name="updating_your_info">Your data is being updated</string>
     <string name="the_app_will_be_restart">The app will be restarted </string>
     <string name="order_canceled_from_store">Order canceled from store</string>
+    <string name="store_discount">Store discount</string>
+    <string name="store_receivables">Store Receivables</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
