@@ -37,6 +37,10 @@ class ProfileResponse() {
         @SerializedName("nationalIdPicture")
         var nationalIdPicture: String = ""
 
+        @SerializedName("nationalId")
+        var nationalId: String = ""
+
+
 
     }
 

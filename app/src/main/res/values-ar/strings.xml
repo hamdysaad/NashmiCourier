@@ -59,6 +59,7 @@
     <!-- completeProfile Screen-->
     <string name="name_is_required">الاسم مطلوب</string>
     <string name="enter_minimum_3_letters">ادخل علي الاقل 3 احرف</string>
+    <string name="enter_minimum_10_letters">ادخل علي الاقل 10 ارفام</string>
     <string name="enter_minimum_5_letters" tools:ignore="ExtraTranslation">ادخل علي الاقل 5 احرف</string>
     <string name="maximum_50_letter">الحد الاقصي 50 حرف</string>
     <string name="maximum_40_letter">الحد الاقصي 40 حرف</string>
@@ -437,6 +438,16 @@
     <string name="order_canceled_from_store">قام المتجر بالغاء الطلب</string>
     <string name="store_discount">خصم المتجر</string>
     <string name="store_receivables">المسلمة للمتجر</string>
+    <string name="digital_identity">الهوية الرقمية</string>
+    <string name="courier_name">اسم المندوب</string>
+    <string name="ientity_number">رقم الهوية</string>
+    <string name="status">الحالة</string>
+    <string name="shgardi">شقردي</string>
+    <string name="this_app_is_authorized">تطبيق شقردي احد التطبيقات المرخصة من هيئة الاتصالات وتقنية المعلومات السعودية</string>
+    <string name="show_id">ابرز هويتك الرقمية لرجل الامن عند نقاط التفتيش</string>
+    <string name="active">نشط</string>
+    <string name="nationalId">رقم الهوية</string>
+    <string name="update_national_id">برجاء تجديد رقم الهوية من الملف الشخصي</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

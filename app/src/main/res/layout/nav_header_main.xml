@@ -36,24 +36,42 @@
         android:id="@+id/tvName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="6dp"
         android:textColor="@color/dimgray"
         android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/cardview_profile_picture"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="@+id/cardview_profile_picture"
         app:layout_constraintStart_toStartOf="@+id/cardview_profile_picture"
-        tools:text="Shehab Elsarky"
-        android:textStyle="bold"/>
+        app:layout_constraintTop_toBottomOf="@id/cardview_profile_picture"
+        tools:text="Shehab Elsarky" />
+
+
+    <Button
+        android:id="@+id/btnOpenIdentity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/extra_rounded_yellow_orange"
+        android:drawableStart="@drawable/ic_badge"
+        android:drawablePadding="15dp"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:text="@string/digital_identity"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvName" />
 
     <View
+        android:id="@+id/view15"
         android:layout_width="0dp"
         android:layout_height="1dp"
-        android:layout_marginTop="5dp"
         android:layout_marginStart="30dp"
+        android:layout_marginTop="15dp"
         android:layout_marginEnd="30dp"
         android:background="@color/lightgray"
-        app:layout_constraintTop_toBottomOf="@+id/tvName"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnOpenIdentity" />
 </androidx.constraintlayout.widget.ConstraintLayout>

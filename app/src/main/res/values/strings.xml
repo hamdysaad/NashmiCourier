@@ -63,6 +63,8 @@
     <string name="name_is_required">Name is required</string>
     <string name="id_number_is_required">Id number is required</string>
     <string name="enter_minimum_3_letters">Minimum 3 letters</string>
+    <string name="enter_minimum_10_letters">Minimum 10 numbers</string>
+
     <string name="enter_minimum_5_letters" tools:ignore="ExtraTranslation">Minimum 5 letters</string>
     <string name="maximum_50_letter">Maximum 50 Letter</string>
     <string name="maximum_40_letter">Maximum 40 Letter</string>
@@ -427,6 +429,16 @@
     <string name="order_canceled_from_store">Order canceled from store</string>
     <string name="store_discount">Store discount</string>
     <string name="store_receivables">Store Receivables</string>
+    <string name="digital_identity">Digital identity</string>
+    <string name="courier_name">Courier name</string>
+    <string name="ientity_number">Identity number</string>
+    <string name="status">Status</string>
+    <string name="shgardi">Shgardi</string>
+    <string name="this_app_is_authorized">Shgardi app is licensed by Saudi Communications Authority</string>
+    <string name="show_id">Show digital ID to the security at checkpoints</string>
+    <string name="active">Active</string>
+    <string name="nationalId">National ID</string>
+    <string name="update_national_id">Please update your National ID from Profile</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
