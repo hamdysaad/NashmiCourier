@@ -56,9 +56,13 @@ class IdentityDialog{
         }
 
         tvCourierName!!.text = user.name
-        tvCourierId!!.text = user.nationalId
-        tvCourierId!!.text = user.nationalId
         tvDate!!.text = extractDateFinal()
+        if(user.nationalId.isEmpty()){
+          doToast(activity, activity.getString(R.string.update_national_id))
+        }else{
+            tvCourierId!!.text = user.nationalId
+
+        }
 
        setImage(FastSave.getInstance().getString(USER_IMAGE, ""), ivProfileIdentity!!, activity)
 

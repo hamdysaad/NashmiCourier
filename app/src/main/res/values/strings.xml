@@ -433,6 +433,8 @@
     <string name="this_app_is_authorized">Shgardi app is licensed by Saudi Communications Authority</string>
     <string name="show_id">Show digital ID to the security at checkpoints</string>
     <string name="active">Active</string>
+    <string name="nationalId">National ID</string>
+    <string name="update_national_id">Please update your National ID from Profile</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

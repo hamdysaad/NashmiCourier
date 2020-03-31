@@ -21,6 +21,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
@@ -158,7 +159,7 @@ class LoginActivity : BaseActivity() {
                         FastSave.getInstance().saveString(USER_EMAIL, it.email)
 
                         FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
-
+                        saveLocale(it)
                         Log.d("LoginActivity", "Start MainActivity")
                         startCertainActivity(MainActivity::class.java, "")
                     })
@@ -351,5 +352,14 @@ class LoginActivity : BaseActivity() {
         driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_EN).toString()
     }
 
-
+    private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
+        user = PrefsUtils.getUserInfo(this!!)
+        user.name = it!!.fullName
+        user.email = it.email
+        if (it.gender != null)
+            user.gender = it.gender
+        user.profilePictureUrl = it.profilePictureUrl
+        user.nationalId = it.nationalId
+        PrefsUtils.setUserInfo(user, this!!)
+    }
 }
