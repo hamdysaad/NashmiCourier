@@ -94,6 +94,10 @@ public class Order implements Serializable {
     @Expose
     public Double storeDiscount;
 
+    @SerializedName("finalTotal")
+    @Expose
+    public Double finalTotal;
+
     @SerializedName("storeReceivables")
     @Expose
     public Double storeReceivables;

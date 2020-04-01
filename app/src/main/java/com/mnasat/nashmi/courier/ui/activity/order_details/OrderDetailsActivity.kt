@@ -256,7 +256,9 @@ class OrderDetailsActivity : BaseActivity(),
                 tvStoreDiscountValue.text = user!!.order.storeDiscount.toString().plus(" ").plus(getString(R.string.sar))
             }
 
-            if (user!!.order != null && user!!.order.storeReceivables != null) {
+            if (user!!.order != null && user!!.order.storeReceivables != null
+                    && user!!.order.orderType == OrderType.MERCHANT.toString()) {
+                storeReceivablesContainer.visibility = View.VISIBLE
                 tvStoreReceivablesValue.text = user!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar))
             }
 
@@ -327,11 +329,12 @@ class OrderDetailsActivity : BaseActivity(),
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                 val discount = user?.order!!.deliveryFee - user!!.order.deliveryFeeAfterDiscount
                 tvPromoCost.text = (discount).toString().plus(" ").plus(getString(R.string.sar))
-                tvOrderSum.text = (totalPrice - discount).toString().plus(" ").plus(getString(R.string.sar))
-            } else {
-                tvOrderSum.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-                tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
             }
+
+            //sub total , final total
+            tvOrderSum.text = user!!.order.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
+            tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+
 
             if (user?.order?.notes != null && user!!.order?.notes!!.isNotEmpty()) {
                 tvNotes.visibility = View.VISIBLE
