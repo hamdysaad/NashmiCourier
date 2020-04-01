@@ -189,7 +189,7 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun observeCheckPhoneNumberLivedata() {
-        btnNext.isEnabled = true
+        btnNext.isEnabled = false
         authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
@@ -246,6 +246,7 @@ class LoginActivity : BaseActivity() {
         auth.signInWithCredential(credential)
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
+                        Log.d("TestingFirebase", "LoginActivity Task successful ")
                         // Sign in success, update UI with the signed-in user's information
                         login()
                     } else {
@@ -268,7 +269,7 @@ class LoginActivity : BaseActivity() {
 
     private fun login() {
         model!!.addUser(user)
-        btnNext.isEnabled = true
+        btnNext.isEnabled = false
         FastSave.getInstance().saveString(IS_MOBILE_VERIFIED, "true")
     }
 
@@ -314,7 +315,7 @@ class LoginActivity : BaseActivity() {
             ) {
                 if (verificationId != null)
                     FastSave.getInstance().saveString(USER_VERIFICATION_ID, verificationId)
-                btnNext.isEnabled = true
+                btnNext.isEnabled = false
                 try {
                     if (!this@LoginActivity.isFinishing && dialog != null && dialog!!.isShowing)
                         dialog?.dismiss()

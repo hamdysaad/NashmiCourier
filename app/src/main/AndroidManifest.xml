@@ -41,7 +41,7 @@
         <activity android:name=".ui.compensation.activity.CompensationActivity"></activity>
         <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
         <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
-        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
+        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity"/>
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
@@ -99,7 +99,9 @@
         <activity
             android:name=".ui.activity.login.LoginActivity"
             android:label="Login"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:launchMode="singleInstance"/>
+
         <activity
             android:name=".utilis.WebViewActivity"
             android:exported="false"
@@ -114,7 +116,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" />
+        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity"
+            android:launchMode="singleInstance"/>
         <activity
             android:name=".ui.activity.main.MainActivity"
             android:hardwareAccelerated="true"
@@ -129,7 +132,8 @@
             android:value="@string/google_maps_key" />
 
         <activity android:name=".ui.activity.base.BaseActivity" />
-        <activity android:name=".ui.activity.verification.VerificationActivity" />
+        <activity android:name=".ui.activity.verification.VerificationActivity"
+            android:launchMode="singleInstance"/>
 
         <meta-data
             android:name="io.fabric.ApiKey"

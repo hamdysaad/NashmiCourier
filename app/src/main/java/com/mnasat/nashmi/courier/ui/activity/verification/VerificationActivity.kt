@@ -325,6 +325,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 .addOnCompleteListener(fragmentActivity) { task ->
                     btnVerify.isEnabled = true
                     if (task.isSuccessful) {
+                        Log.d("TestingFirebase", "verfification Task successful ")
                         when (type) {
                             OTHER -> observeLoginResponse()
                             CHANGE_PHONE_NUMBER -> changePhoneNumber()
