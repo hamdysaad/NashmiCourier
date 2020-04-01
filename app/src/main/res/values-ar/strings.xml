@@ -279,7 +279,7 @@
     <string name="subtotal">المجموع</string>
     <string name="will_be_add_to_wallet">سيتم إضافتها إلى المحفظة</string>
     <string name="the_amount_will_be_added_to_the_wallet_after_delivery_complete">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
-    <string name="cash_requirements">النقدية المطلوبة</string>
+    <string name="cash_requirements">النقدية المطلوبة من العميل</string>
     <string name="the_customer_have_promo_code">العميل حصل علي خصم من رمز ترويجي</string>
     <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
 
@@ -437,7 +437,7 @@
     <string name="the_app_will_be_restart">سيتم اعادة تشغيل التطبيق</string>
     <string name="order_canceled_from_store">قام المتجر بالغاء الطلب</string>
     <string name="store_discount">خصم المتجر</string>
-    <string name="store_receivables">المسلمة للمتجر</string>
+    <string name="store_receivables">النقدية المسلمة للمتجر</string>
     <string name="digital_identity">الهوية الرقمية</string>
     <string name="courier_name">اسم المندوب</string>
     <string name="ientity_number">رقم الهوية</string>

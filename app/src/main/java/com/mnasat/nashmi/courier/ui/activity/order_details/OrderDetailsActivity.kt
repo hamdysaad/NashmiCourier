@@ -27,6 +27,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
@@ -238,6 +239,11 @@ class OrderDetailsActivity : BaseActivity(),
                         setServiceColor(R.color.selective_yellow, R.drawable.close_order_selective_yellow_bg)
                         hideViews()
                     }
+
+                    user!!.order.orderType == OrderType.MERCHANT.toString() -> {
+                        setServiceColor(R.color.brightMaroon, R.drawable.close_order_bright_marron_bg)
+                        setContainersBackground(subTotalContainer, R.drawable.sum_bg_blush)
+                    }
                 }
             }
 
@@ -246,7 +252,7 @@ class OrderDetailsActivity : BaseActivity(),
                 tvExtraFees.text = user!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
             }
 
-            if (user!!.order != null && user!!.order.storeDiscount != null ) {
+            if (user!!.order != null && user!!.order.storeDiscount != null) {
                 tvStoreDiscountValue.text = user!!.order.storeDiscount.toString().plus(" ").plus(getString(R.string.sar))
             }
 
@@ -313,8 +319,11 @@ class OrderDetailsActivity : BaseActivity(),
             }
 
             //there is a discount
-            if (user!!.order.deliveryFeeAfterDiscount != user!!.order.deliveryFee) {
+            if (user!!.order.deliveryFeeAfterDiscount != user!!.order.deliveryFee
+                    && user!!.order.orderType != OrderType.MERCHANT.toString()) {
                 tvCashRequirment.visibility = View.VISIBLE
+                dummyPromoCost.visibility = View.VISIBLE
+                textView9.visibility = View.VISIBLE
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                 val discount = user?.order!!.deliveryFee - user!!.order.deliveryFeeAfterDiscount
                 tvPromoCost.text = (discount).toString().plus(" ").plus(getString(R.string.sar))

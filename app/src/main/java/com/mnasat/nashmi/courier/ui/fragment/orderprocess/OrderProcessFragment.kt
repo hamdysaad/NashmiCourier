@@ -1151,7 +1151,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         //add marker
         currentLatLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
         mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-        map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+        map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
     }
 
     var sendDriverLocationModel = SendDriverLocationModel()
