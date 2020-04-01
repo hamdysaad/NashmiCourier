@@ -58,8 +58,10 @@ class IdentityDialog{
 
         tvCourierName!!.text = user.name
         tvDate!!.text = extractDateFinal()
-        if(user.nationalId.isEmpty()){
+        if(user.nationalId.isEmpty() || user.nationalId.length != 10){
           doToast(activity, activity.getString(R.string.update_national_id))
+            tvCourierId!!.text = ""
+
         }else{
             tvCourierId!!.text = user.nationalId
 

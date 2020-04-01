@@ -239,7 +239,13 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
             rootView.radioFemale_personal_profile.isChecked = true
         setImage(it.profilePictureUrl, rootView.iv_profile_picture_personal_profile, context = this.context!!)
 
-        rootView.etNationalId_personal_profile.setText(it.nationalId.toString())
+        if( it.nationalId.isEmpty() || it.nationalId.length > 10){
+            doToast(activity!!, activity!!.getString(R.string.update_national_id))
+            rootView.etNationalId_personal_profile.setText("")
+
+        }else{
+            rootView.etNationalId_personal_profile.setText(it.nationalId.toString())
+        }
 //        if(it.nationalId.isNotEmpty()){
 //            doToast(activity!!, it.nationalId.toString())
 //            rootView.etNationalId_personal_profile.visibility = View.GONE
@@ -375,11 +381,6 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         //check is national ID is less than minimum
         if (rootView.etNationalId_personal_profile.text!!.trim().length < 10) {
             rootView.etNationalId_personal_profile.error = getString(R.string.enter_minimum_10_letters)
-            return false
-        }
-
-        if (rootView.etNationalId_personal_profile.text!!.trim().length > 10) {
-            rootView.etNationalId_personal_profile.error = getString(R.string.maximum_50_letter)
             return false
         }
 

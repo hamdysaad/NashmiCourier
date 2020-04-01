@@ -439,6 +439,7 @@
     <string name="active">Active</string>
     <string name="nationalId">National ID</string>
     <string name="update_national_id">Please update your National ID from Profile</string>
+    <string name="invalid_national_id">InValid national ID, Please Change it</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

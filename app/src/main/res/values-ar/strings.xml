@@ -448,6 +448,7 @@
     <string name="active">نشط</string>
     <string name="nationalId">رقم الهوية</string>
     <string name="update_national_id">برجاء تجديد رقم الهوية من الملف الشخصي</string>
+    <string name="invalid_national_id">عفوا, رقم الهوية خطأ, برجاء تغييره!!</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

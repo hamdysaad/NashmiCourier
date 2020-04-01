@@ -30,6 +30,7 @@ import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
@@ -343,15 +344,11 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             return false
         }
 
-        if (et_idNumber.text.toString().trim().length < 5) {
-            et_idNumber.error = getString(R.string.enter_minimum_5_letters)
+        if (et_idNumber.text.toString().trim().length < 10) {
+            et_idNumber.error = getString(R.string.enter_minimum_10_letters)
             return false
         }
 
-        if (et_idNumber.text.toString().trim().length > 40) {
-            et_idNumber.error = getString(R.string.maximum_40_letter)
-            return false
-        }
 
         iv_profile_picture.isDrawingCacheEnabled = true
         ivIdPhoto.isDrawingCacheEnabled = true
