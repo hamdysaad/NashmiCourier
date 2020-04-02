@@ -4,11 +4,9 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.view.View
 import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.FirebaseException
@@ -22,16 +20,12 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
-import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import com.mnasat.nashmi.courier.utilis.*
@@ -246,7 +240,9 @@ class LoginActivity : BaseActivity() {
         auth.signInWithCredential(credential)
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
-                        Log.d("TestingFirebase", "LoginActivity Task successful ")
+                        Log.d("TestingFirebase", "LoginActivity Task successful")
+
+                        logEvent(this, "VerifySuccessFully", Bundle())
                         // Sign in success, update UI with the signed-in user's information
                         login()
                     } else {
