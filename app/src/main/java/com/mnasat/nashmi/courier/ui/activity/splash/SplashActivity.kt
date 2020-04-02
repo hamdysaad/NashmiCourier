@@ -61,7 +61,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        //Fabric.with(this, Crashlytics())
+        Fabric.with(this, Crashlytics())
         enableFullScreen(this)
         setContentView(R.layout.activity_splash)
 
