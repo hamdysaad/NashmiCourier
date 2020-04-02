@@ -449,6 +449,7 @@
     <string name="nationalId">رقم الهوية</string>
     <string name="update_national_id">برجاء تجديد رقم الهوية من الملف الشخصي</string>
     <string name="invalid_national_id">عفوا, رقم الهوية خطأ, برجاء تغييره!!</string>
+    <string name="order_in_rest_is_ready_receive_it">الطلب جاهز في المطعم خبرة عن اسمك واستلمة</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
