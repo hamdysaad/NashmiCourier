@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import java.lang.Exception
 
 fun hasLocationPermissions(context: Context): Boolean {
 
@@ -26,7 +27,7 @@ fun checkNetworkPermission(activity: Activity) {
 }
 
 
-fun hasCallPermission(activity: Activity) :Boolean  {
+fun hasCallPermission(activity: Activity): Boolean {
     if (ContextCompat.checkSelfPermission(activity,
                     Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
         ActivityCompat.requestPermissions(activity,
@@ -37,7 +38,7 @@ fun hasCallPermission(activity: Activity) :Boolean  {
     return true
 }
 
-fun checkCallPermission(activity: Activity){
+fun checkCallPermission(activity: Activity) {
     if (ContextCompat.checkSelfPermission(activity,
                     Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
         ActivityCompat.requestPermissions(activity,
@@ -47,24 +48,25 @@ fun checkCallPermission(activity: Activity){
 }
 
 
-
 fun checkLocationPermissions(activity: Activity) {
-    if (ContextCompat.checkSelfPermission(
+    if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION)
+            != PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(
                     activity,
-                    Manifest.permission.ACCESS_FINE_LOCATION
-            ) != PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(
-                    activity,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-            ) != PackageManager.PERMISSION_GRANTED
+                    Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED
     ) {
+        try {
 
-        ActivityCompat.requestPermissions(
-                activity,
-                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
-                123
-        )
+            ActivityCompat.requestPermissions(
+                    activity,
+                    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+                    123
+            )
+        } catch (e: Exception) {
+
+        }
     }
 }
+
 fun hasRecordPermission(activity: Activity): Boolean {
     return (ContextCompat.checkSelfPermission(
             activity,

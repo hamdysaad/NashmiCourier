@@ -346,6 +346,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         if (!::mProvider.isInitialized)
             return
 
+        if (!::map.isInitialized)
+            return
+
         map.clear()
         addMarkers()
         drawHeatMap()
