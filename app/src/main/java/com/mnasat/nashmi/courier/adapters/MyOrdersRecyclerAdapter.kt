@@ -12,6 +12,7 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.utilis.convertDateToDay
@@ -50,6 +51,7 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Item>, var mContext: Co
         when (myOrderList[position].orderType) {
             ORDER_PACKAGE -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_international_yellow_bg,R.drawable.date_rounded_orange_corners)
             EXTRA_FEES -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_darkpink_bg,R.drawable.date_rounded_darkpink_corners)
+            OrderType.MERCHANT -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_merchant_bg,R.drawable.date_rounded_merchant_corners)
             else -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_yellow_bg,R.drawable.date_rounded_corners)
         }
 
