@@ -359,12 +359,20 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
 
 
-        if (!isProfilePhotoSelected || !this.isPhotoIdSelected) {
+        if (!isProfilePhotoSelected) {
             YoYo.with(Techniques.Shake).duration(500).playOn(cardview_profile_picture)
             scrollViewCompleteProfile.scrollTo(0, cardview_profile_picture.top)
             Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
             return false
         }
+
+        if (!this.isPhotoIdSelected) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(ivIdPhoto)
+            Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
+            return false
+        }
+
+
         //check if token not found
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") {
             Toast.makeText(this, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()
