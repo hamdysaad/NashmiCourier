@@ -81,7 +81,10 @@ class RestartServiceBroadcastReceiver : BroadcastReceiver() {
 // https://stackoverflow.com/questions/51064731/firing-jobservice-without-constraints
                     .setOverrideDeadline(0)
                     .setPersisted(true).build()
-            jobScheduler!!.schedule(jobInfo)
+            try {
+                jobScheduler!!.schedule(jobInfo)
+            } catch (e: Exception) {
+            }
         }
 
         fun reStartTracker(context: Context) { // restart the never ending service

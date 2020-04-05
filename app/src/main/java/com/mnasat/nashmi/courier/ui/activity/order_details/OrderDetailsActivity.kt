@@ -38,6 +38,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
+import java.lang.Exception
 import java.math.BigDecimal
 
 const val USER_CURRENT_LOCATION_TYPE = 1
@@ -202,10 +203,14 @@ class OrderDetailsActivity : BaseActivity(),
         checkNetworkPermission(this)
         initMap()
 
-        locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
-        locationProvider = locationManager?.getBestProvider(Criteria(), false)
-        locationManager?.requestLocationUpdates(locationProvider, 1, 10f, this)
-        lastLocation = locationManager!!.getLastKnownLocation(locationProvider)
+        try {
+            locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            locationProvider = locationManager?.getBestProvider(Criteria(), false)
+            locationManager?.requestLocationUpdates(locationProvider, 1, 10f, this)
+            lastLocation = locationManager!!.getLastKnownLocation(locationProvider)
+        } catch (e: Exception) {
+        }
+
     }
 
 

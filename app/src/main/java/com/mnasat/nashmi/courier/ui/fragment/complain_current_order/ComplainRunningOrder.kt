@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import kotlinx.android.synthetic.main.layout_complain_order.*
 import rx.android.schedulers.AndroidSchedulers
+import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, View.OnClickListener {
@@ -33,8 +34,8 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
                 if (NetworkingUtils.isNetworkConnected) {
                     when {
                         isValidReason && isValidDescription -> complain()
-                        !isValidDescription -> Toast.makeText(activity!!,getString(R.string.minimum_destrcition),Toast.LENGTH_SHORT).show()
-                        !isValidReason -> Toast.makeText(activity!!,getString(R.string.select_complain_reason),Toast.LENGTH_SHORT).show()
+                        !isValidDescription -> Toast.makeText(activity!!, getString(R.string.minimum_destrcition), Toast.LENGTH_SHORT).show()
+                        !isValidReason -> Toast.makeText(activity!!, getString(R.string.select_complain_reason), Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -56,12 +57,16 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     }
 
     override fun onRadioButtonItemClick(position: Int) {
-        complainReasonId = reasonsList[position].id.toString()
-        complainTitle = reasonsList[position].name
-        isValidReason = true
-        if (isValidDescription){
-            btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
+        try {
+            complainReasonId = reasonsList[position].id.toString()
+            complainTitle = reasonsList[position].name
+            isValidReason = true
+            if (isValidDescription) {
+                btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
+            }
+        } catch (e: Exception) {
         }
+
     }
 
     private var mListener: OnComplainRunningOrderInteractionListener? = null
