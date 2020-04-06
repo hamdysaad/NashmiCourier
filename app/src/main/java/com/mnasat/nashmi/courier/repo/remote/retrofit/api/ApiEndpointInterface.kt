@@ -53,6 +53,7 @@ import com.mnasat.nashmi.courier.model.compensation.list.CompensationListRespons
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
+import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfigurationResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
@@ -302,5 +303,9 @@ interface ApiEndpointInterface {
     @POST(ApiUrls.CREATE_COMPENSATION)
     fun createCompensationAsync(@Body request: CreateCompensationRequest)
             : Deferred<Response<CreateCompensationResponse>>
+
+    @GET(ApiUrls.GENERAL_CONFIGURATION)
+    fun getGeneralConfigurationAsync()
+            : Deferred<Response<GeneralConfigurationResponse>>
 
 }

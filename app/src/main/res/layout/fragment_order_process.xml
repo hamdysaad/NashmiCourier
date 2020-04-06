@@ -208,9 +208,10 @@
                     android:layout_marginBottom="5dp"
                     android:gravity="center"
                     android:padding="5dp"
+                    android:maxLines="1"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:textStyle="normal"
                     tools:text="Mac" />
 
 
@@ -537,13 +538,26 @@
         android:id="@+id/btn_detect_location"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="15dp"
+        android:layout_marginBottom="25dp"
         android:background="@color/fui_transparent"
         android:src="@drawable/detect_location"
         android:visibility="visible"
         app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
         app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
         tools:ignore="ContentDescription" />
+
+    <include
+        android:id="@+id/includeOrderReady"
+        layout="@layout/layout_order_is_ready"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layout_marginEnd="25dp"
+        android:layout_marginBottom="10dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
+        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
+        app:layout_constraintStart_toStartOf="@id/constraintLayout9" />
 
     <ImageView
         android:id="@+id/ivFloatingButton"

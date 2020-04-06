@@ -105,6 +105,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                 }
 
                 profileInfo.nationalIdPicture = FastSave.getInstance().getString(USER_IMAGE, "")
+                if(rootView.etNationalId_personal_profile.text!!.isNotEmpty())
+                    profileInfo.nationalId = etNationalId_personal_profile.text.toString()
                 //save in backend
                 model.updateUser(profileInfo)
 
@@ -202,20 +204,28 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun getProfile() {
-        val model = MainActivityViewModel()
-        model.getUser()
-        model.profileInfo.observe(this, Observer {
-            saveLocal(it)
-            updateUI(it)
-        })
+        if(user.name.isEmpty() || user.email.isEmpty() || user.gender.isEmpty() || user.profilePictureUrl.isEmpty() || user.nationalId.isEmpty())
+        {
+            val model = MainActivityViewModel()
+            model.getUser()
+            model.profileInfo.observe(this, Observer {
+                saveLocal(it)
+                updateUI(it)
+            })
+        }else {
+            updateUIFromLocale()
+        }
+
     }
 
     private fun saveLocal(it: ProfileResponse.ProfileInfo?) {
         user = PrefsUtils.getUserInfo(context!!)
         user.name = it!!.fullName
         user.email = it.email
-        user.gender = it.gender
+        if (it.gender != null)
+            user.gender = it.gender
         user.profilePictureUrl = it.profilePictureUrl
+        user.nationalId = it.nationalId
         mListener?.onPersonalProfileFragmentInteraction(user)
         PrefsUtils.setUserInfo(user, context!!)
     }
@@ -228,6 +238,41 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         else
             rootView.radioFemale_personal_profile.isChecked = true
         setImage(it.profilePictureUrl, rootView.iv_profile_picture_personal_profile, context = this.context!!)
+
+        if( it.nationalId.isEmpty() || it.nationalId.length > 10){
+            doToast(activity!!, activity!!.getString(R.string.update_national_id))
+            rootView.etNationalId_personal_profile.setText("")
+
+        }else{
+            rootView.etNationalId_personal_profile.setText(it.nationalId.toString())
+        }
+//        if(it.nationalId.isNotEmpty()){
+//            doToast(activity!!, it.nationalId.toString())
+//            rootView.etNationalId_personal_profile.visibility = View.GONE
+//            rootView.textView512.visibility = View.GONE
+//        }else {
+//            rootView.etNationalId_personal_profile.visibility = View.VISIBLE
+//            rootView.textView512.visibility = View.VISIBLE
+//        }
+
+    }
+    private fun updateUIFromLocale() {
+        rootView.et_full_name_personal_profile.setText(user.name)
+        rootView.et_email_personal_profile.setText(user.email)
+        if (user.gender == GENDER_MALE)
+            rootView.radioMale_personal_profile.isChecked = true
+        else
+            rootView.radioFemale_personal_profile.isChecked = true
+        setImage(user.profilePictureUrl, rootView.iv_profile_picture_personal_profile, context = this.context!!)
+
+//        if(it.nationalId.isNotEmpty()){
+//            doToast(activity!!, it.nationalId.toString())
+//            rootView.etNationalId_personal_profile.visibility = View.GONE
+//            rootView.textView512.visibility = View.GONE
+//        }else {
+//            rootView.etNationalId_personal_profile.visibility = View.VISIBLE
+//            rootView.textView512.visibility = View.VISIBLE
+//        }
 
     }
 
@@ -332,6 +377,15 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
             return false
         }
 
+
+        //check is national ID is less than minimum
+        if (rootView.etNationalId_personal_profile.text!!.trim().length < 10) {
+            rootView.etNationalId_personal_profile.error = getString(R.string.enter_minimum_10_letters)
+            return false
+        }
+
+
+
         // check email is entered but not valid
         val emailStr: String = rootView.et_email_personal_profile.text.toString()
         if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches() && emailStr != "") {
@@ -397,6 +451,24 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                 enableConfirmButton()
 
         }
+
+        rootView.etNationalId_personal_profile.addTextChangedListener(object : TextWatcher {
+
+            override fun afterTextChanged(s: Editable) {}
+
+            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+                if (user.nationalId == s.toString()) {
+                    disableConfirmButton()
+                } else {
+                    enableConfirmButton()
+                }
+
+            }
+        })
+
 
     }
 

@@ -137,5 +137,10 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" />
+    <fragment
+        android:id="@+id/identityFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.identity.IdentityFragment"
+        android:label="fragment_identity"
+        tools:layout="@layout/fragment_identity" />
 
 </navigation>

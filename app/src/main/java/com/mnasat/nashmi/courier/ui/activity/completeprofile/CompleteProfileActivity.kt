@@ -19,6 +19,8 @@ import android.graphics.Bitmap
 import android.util.Log
 import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.model.regions.City
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
@@ -30,6 +32,9 @@ import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.activity_change_phone_number.*
+import kotlinx.android.synthetic.main.fragment_add_compensation.*
+import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
@@ -343,25 +348,31 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             return false
         }
 
-        if (et_idNumber.text.toString().trim().length < 5) {
-            et_idNumber.error = getString(R.string.enter_minimum_5_letters)
+        if (et_idNumber.text.toString().trim().length < 10) {
+            et_idNumber.error = getString(R.string.enter_minimum_10_letters)
             return false
         }
 
-        if (et_idNumber.text.toString().trim().length > 40) {
-            et_idNumber.error = getString(R.string.maximum_40_letter)
-            return false
-        }
 
         iv_profile_picture.isDrawingCacheEnabled = true
         ivIdPhoto.isDrawingCacheEnabled = true
 
 
 
-        if (!isProfilePhotoSelected || !this.isPhotoIdSelected) {
+        if (!isProfilePhotoSelected) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(cardview_profile_picture)
+            scrollViewCompleteProfile.scrollTo(0, cardview_profile_picture.top)
             Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
             return false
         }
+
+        if (!this.isPhotoIdSelected) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(ivIdPhoto)
+            Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
+            return false
+        }
+
+
         //check if token not found
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") {
             Toast.makeText(this, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()

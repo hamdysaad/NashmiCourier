@@ -182,8 +182,14 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                     y1Coordinate = event.y
                     include__chat_voice_record.visibility = View.VISIBLE
                     cl_normal_footer_chat_support.visibility = View.GONE
-                    RecordHelper.startRecording()
-                    cTimer!!.start()
+                    try {
+
+                        RecordHelper.startRecording()
+                        cTimer!!.start()
+
+                    } catch (e: Exception) {
+
+                    }
                 }
 
                 MotionEvent.ACTION_UP -> {

@@ -19,6 +19,7 @@ import androidx.core.view.GravityCompat
 import androidx.appcompat.app.ActionBarDrawerToggle
 import android.util.Log
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProviders
@@ -44,6 +45,7 @@ import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.ProcessMainClass
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.service.restarter.JobService
@@ -59,6 +61,7 @@ import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConn
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
+import com.mnasat.nashmi.courier.ui.dialogs.identityDialog.IdentityDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
@@ -417,6 +420,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isBankAccountFragment = false
         var instance: MainActivity? = null
     }
+    var user: User = User()
 
     private var counter = 0
     private var orderId = ""
@@ -448,6 +452,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var authViewModel: AuthViewModel
 
     private lateinit var batteryReceiver: BatteryReceiver
+
+    var btnOpenIdentity: Button? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -1003,6 +1009,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun customizeSideMenu() {
         ivProfilePicture = findViewById(R.id.iv_profile_picture_menu)
+        btnOpenIdentity = findViewById(R.id.btnOpenIdentity)
+
+        btnOpenIdentity!!.setOnClickListener{
+            IdentityDialog().showDialog(this)
+
+        }
+
         val user = PrefsUtils.getUserInfo(context = baseContext)
         PrefsUtils.profilePicturePath.observe(this, Observer {
             setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
@@ -1036,7 +1049,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 tvName.text = it.fullName
 //                initIntercomUserData()
-
+                saveLocale(it)
                 checkPhoneNumberWithPassword(it.phoneNumber)
                 observeCheckPhoneNumberLiveData(it.phoneNumber)
             }
@@ -1305,7 +1318,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         job?.cancel()
     }
 
+    private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
+        user = PrefsUtils.getUserInfo(this!!)
+        user.name = it!!.fullName
+        user.email = it.email
+        if (it.gender != null)
+            user.gender = it.gender
+        user.profilePictureUrl = it.profilePictureUrl
+        user.nationalId = it.nationalId
+        PrefsUtils.setUserInfo(user, this!!)
 
+    }
 }
 
 

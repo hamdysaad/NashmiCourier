@@ -36,6 +36,7 @@ import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -58,6 +59,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.oguzdev.circularfloatingactionmenu.library.FloatingActionMenu
 import com.oguzdev.circularfloatingactionmenu.library.SubActionButton*/
 import kotlinx.android.synthetic.main.fragment_order_process.*
+import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.coroutines.*
 import java.lang.Exception
 import java.lang.NullPointerException
@@ -279,6 +281,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             model.listenOrdersHitMap()
             model.listenToOrderCanceled()
             model.listenCloseOrderBySystem()
+            model.listenToStoreCanceled()
             model.listenOrderReassignedBySupport()
 
 
@@ -310,6 +313,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         model.isOrderCanceled.observe(this, Observer {
             if (it != null) {
                 finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
+            }
+        })
+
+        model.isStoreCanceled.observe(this, Observer {
+            if (it != null) {
+                finishOrder()
+                doToast(context!!, getString(R.string.order_canceled_from_store))
                 mListener?.onOrderProcessFragmentInteract()
             }
         })
@@ -672,6 +683,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_selective_yellow)
                                 setSpecialOrderStepsColors(R.color.selective_yellow)
                                 ibIssueInvoice.visibility = View.INVISIBLE
+                            }
+                            response.order.orderType == OrderType.MERCHANT.toString() -> {
+                                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_merchant_header)
+                                btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_merchant)
+                                setStepsColors(R.color.brightMaroon)
+                                includeOrderReady.visibility = View.VISIBLE
+                                tvStoreReceivableOrderReady.text = response.order.storeReceivables.toString()
                             }
                         }
                     }
@@ -1142,7 +1160,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         //add marker
         currentLatLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
         mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, activity!!, R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-        map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+        map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
     }
 
     var sendDriverLocationModel = SendDriverLocationModel()

@@ -150,6 +150,7 @@ fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, 
 
     Log.v("loginWithFirebase", "verifyPhoneNumber $phoneNumber")
     if (phoneNumber.isNotEmpty()) {
+        Log.d("TestingFirebase ", "LoginWithFirebase triggered")
         PhoneAuthProvider.getInstance().verifyPhoneNumber(
                 phoneNumber,      // Phone number to verify
                 60,               // Timeout duration

@@ -89,6 +89,19 @@ public class Order implements Serializable {
     @SerializedName("extraFee")
     @Expose
     private String extraFee;
+
+    @SerializedName("storeDiscount")
+    @Expose
+    public Double storeDiscount;
+
+    @SerializedName("finalTotal")
+    @Expose
+    public Double finalTotal;
+
+    @SerializedName("storeReceivables")
+    @Expose
+    public Double storeReceivables;
+
     @SerializedName("extraStoreFee")
     @Expose
     private double extraStoreFee;

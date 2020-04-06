@@ -17,8 +17,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 22
         targetSdkVersion 29
-        versionCode 46
-        versionName "3.02"
+        versionCode 50
+        versionName "3.06"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,6 +30,12 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             debuggable false
+
+            applicationVariants.all { variant ->
+                variant.outputs.all { output ->
+                    outputFileName = "Shgardia_Courier_v${defaultConfig.versionName}.apk"
+                }
+            }
         }
     }
 
@@ -163,7 +169,7 @@ dependencies {
     implementation 'com.facebook.shimmer:shimmer:0.1.0@aar'
 
     //horizontal steps view
-    implementation 'com.shuhart.stepview:stepview:1.4.0'
+    implementation 'com.shuhart.stepview:stepview:1.5.1'
 
     //Easyway location
     implementation 'com.github.prabhat1707:EasyWayLocation:1.0'

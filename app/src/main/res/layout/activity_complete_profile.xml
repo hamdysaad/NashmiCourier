@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:id="@+id/scrollViewCompleteProfile"
     tools:context=".ui.activity.completeprofile.CompleteProfileActivity">
     <LinearLayout
         android:layout_width="match_parent"
@@ -157,7 +158,8 @@
             android:layout_width="match_parent"
             android:layout_height="38dp"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="10.0dp"
+            android:maxLength="10"
+            android:layout_marginTop="8dp"
             android:layout_marginEnd="16dp"
             android:background="@drawable/edit_text_rounded_corner"
             android:digits="0123456789"
@@ -169,12 +171,12 @@
             android:singleLine="true"
             android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_email">
 
 
         </com.google.android.material.textfield.TextInputEditText>
-
 
         <RadioGroup
             android:id="@+id/radiogroup_gender"
@@ -269,14 +271,16 @@
                 android:id="@+id/ivIdPhoto"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scaleType="centerCrop" />
+                android:scaleType="centerCrop"
+                tools:ignore="ContentDescription" />
 
 
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:src="@drawable/ic_add" />
+                android:src="@drawable/ic_add"
+                tools:ignore="ContentDescription" />
 
         </FrameLayout>
 

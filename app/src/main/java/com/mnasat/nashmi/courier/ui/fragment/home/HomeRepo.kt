@@ -37,5 +37,11 @@ class HomeRepo : BaseRepository() {
         })
     }
 
+    suspend fun getGeneralConfiguration(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getGeneralConfigurationAsync().await()
+        })
+    }
+
 
 }

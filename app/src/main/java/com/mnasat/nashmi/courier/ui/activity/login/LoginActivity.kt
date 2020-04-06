@@ -4,11 +4,9 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.view.View
 import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.FirebaseException
@@ -21,16 +19,13 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
-import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import com.mnasat.nashmi.courier.utilis.*
@@ -158,7 +153,7 @@ class LoginActivity : BaseActivity() {
                         FastSave.getInstance().saveString(USER_EMAIL, it.email)
 
                         FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
-
+                        saveLocale(it)
                         Log.d("LoginActivity", "Start MainActivity")
                         startCertainActivity(MainActivity::class.java, "")
                     })
@@ -188,7 +183,7 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun observeCheckPhoneNumberLivedata() {
-        btnNext.isEnabled = true
+        btnNext.isEnabled = false
         authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
@@ -245,6 +240,9 @@ class LoginActivity : BaseActivity() {
         auth.signInWithCredential(credential)
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
+                        Log.d("TestingFirebase", "LoginActivity Task successful")
+
+                        logEvent(this, "VerifySuccessFully", Bundle())
                         // Sign in success, update UI with the signed-in user's information
                         login()
                     } else {
@@ -267,7 +265,7 @@ class LoginActivity : BaseActivity() {
 
     private fun login() {
         model!!.addUser(user)
-        btnNext.isEnabled = true
+        btnNext.isEnabled = false
         FastSave.getInstance().saveString(IS_MOBILE_VERIFIED, "true")
     }
 
@@ -313,7 +311,7 @@ class LoginActivity : BaseActivity() {
             ) {
                 if (verificationId != null)
                     FastSave.getInstance().saveString(USER_VERIFICATION_ID, verificationId)
-                btnNext.isEnabled = true
+                btnNext.isEnabled = false
                 try {
                     if (!this@LoginActivity.isFinishing && dialog != null && dialog!!.isShowing)
                         dialog?.dismiss()
@@ -351,5 +349,14 @@ class LoginActivity : BaseActivity() {
         driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_EN).toString()
     }
 
-
+    private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
+        user = PrefsUtils.getUserInfo(this!!)
+        user.name = it!!.fullName
+        user.email = it.email
+        if (it.gender != null)
+            user.gender = it.gender
+        user.profilePictureUrl = it.profilePictureUrl
+        user.nationalId = it.nationalId
+        PrefsUtils.setUserInfo(user, this!!)
+    }
 }

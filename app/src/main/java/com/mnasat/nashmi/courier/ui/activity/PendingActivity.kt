@@ -9,7 +9,9 @@ import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
@@ -32,6 +34,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     private lateinit var model: SettingViewModel
     lateinit var mainActivityViewModel: MainActivityViewModel
     private lateinit var viewModel: SplashActivityViewModel
+    var user: User = User()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -123,6 +126,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 FastSave.getInstance().saveString(USER_EMAIL, it.email)
                 FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
 //                initIntercomUserData()
+                saveLocale(it)
             }
         })
     }
@@ -160,5 +164,16 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         } else {
             doToast(this, getString(R.string.failed_to_logout))
         }
+    }
+
+    private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
+        user = PrefsUtils.getUserInfo(this!!)
+        user.name = it!!.fullName
+        user.email = it.email
+        if (it.gender != null)
+            user.gender = it.gender
+        user.profilePictureUrl = it.profilePictureUrl
+        user.nationalId = it.nationalId
+        PrefsUtils.setUserInfo(user, this!!)
     }
 }

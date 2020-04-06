@@ -24,6 +24,7 @@ import com.google.firebase.auth.PhoneAuthProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.DRIVER_FORGET_PASSWORD
@@ -324,6 +325,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 .addOnCompleteListener(fragmentActivity) { task ->
                     btnVerify.isEnabled = true
                     if (task.isSuccessful) {
+                        Log.d("TestingFirebase", "verfification Task successful ")
+                        logEvent(this, "VerifySuccessFully", Bundle())
                         when (type) {
                             OTHER -> observeLoginResponse()
                             CHANGE_PHONE_NUMBER -> changePhoneNumber()
@@ -467,6 +470,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             FastSave.getInstance().saveString(USER_COUNTRY_CODE, countryCode)
             FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
             FastSave.getInstance().saveString(NATIONAL_ID_IMAGE, it.nationalIdImageUrl)
+            saveLocale(it)
             startCertainActivity(MainActivity::class.java)
         })
     }
@@ -568,6 +572,15 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         super.onDestroy()
         cancelTimer()
     }
-
+    private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
+        user = PrefsUtils.getUserInfo(this!!)
+        user.name = it!!.fullName
+        user.email = it.email
+        if (it.gender != null)
+            user.gender = it.gender
+        user.profilePictureUrl = it.profilePictureUrl
+        user.nationalId = it.nationalId
+        PrefsUtils.setUserInfo(user, this!!)
+    }
 
 }

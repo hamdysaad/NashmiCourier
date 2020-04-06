@@ -9,7 +9,7 @@ object ApiUrls {
     //    const val BASE_URL = "http://192.168.43.96/"
     const val BASE_URL = "https://api.nashmi.co/"
     //    const val BASE_URL = "http://dev.nashmi.co/"
-     //     const val BASE_URL = "http://stage.nashmi.co/"
+    //        const val BASE_URL = "http://stage.nashmi.co/"
     const val SUPPORT_SOCKET_URL = BASE_URL + "chat"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val FAQ = "common/api/1.0/Faq/driver/faqs"
@@ -61,6 +61,7 @@ object ApiUrls {
     const val GET_COMPENSATION_POLICIES = "complaint/api/1/CompensationPolicy/GetAll"
     const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"
     const val CREATE_COMPENSATION = "/complaint/api/1/Compensation/Create"
+    const val GENERAL_CONFIGURATION = "/common/api/1/GeneralConfiguration/GeneralConfiguration"
 
 
 }

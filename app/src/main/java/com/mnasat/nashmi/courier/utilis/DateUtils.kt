@@ -1,10 +1,10 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
+import java.text.DateFormatSymbols
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
-import java.text.DateFormatSymbols
 
 
 @SuppressLint("SimpleDateFormat")
@@ -33,10 +33,17 @@ fun convertDateToHour(currentDate: String): String {
     spf.timeZone = TimeZone.getTimeZone("UTC")
     val newDate = spf.parse(date)
 
-    spf = SimpleDateFormat("hh:mm",Locale.getDefault())
+    spf = SimpleDateFormat("hh:mm", Locale.getDefault())
     spf.timeZone = TimeZone.getDefault()
     date = spf.format(newDate)
     return date
+}
+
+fun extractDateFinal(): String {
+    val todayDate = Calendar.getInstance().time
+    val formatter = SimpleDateFormat("dd/MM/yyyy")
+    val todayString = formatter.format(todayDate)
+    return todayString
 }
 
 @SuppressLint("SimpleDateFormat")
@@ -66,7 +73,7 @@ fun extractDate(date: String, char: String): String {
 
 @SuppressLint("SimpleDateFormat")
 fun convertDateToDayOfWeek(date: String): String {
-    val format1 = SimpleDateFormat("yyyy-MM-dd",Locale.getDefault())
+    val format1 = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
     val c = Calendar.getInstance()
     try {
 
@@ -75,12 +82,11 @@ fun convertDateToDayOfWeek(date: String): String {
         e.printStackTrace()
     }
 
-  //  c.add(Calendar.DATE, -1)
+    //  c.add(Calendar.DATE, -1)
     val format2 = SimpleDateFormat("EEEE")
     val day = format2.format(c.time)
     return day
 }
-
 
 
 /** Converting from String to Date **/
@@ -102,7 +108,6 @@ fun Date.getStringTimeStampWithDate(): String {
     dateFormat.timeZone = TimeZone.getDefault()
     return dateFormat.format(this)
 }
-
 
 
 fun String.toLocalTime(): String {

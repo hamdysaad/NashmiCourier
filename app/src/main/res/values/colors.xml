@@ -33,7 +33,7 @@
   <color name="dimgray">#666666</color>
   <color name="taupe">#333333</color>
   <color name="dimgray_1">#656565</color>
-  <color name="munsell">#ebedf3</color>
+  <color name="munsell">#f0f0f0</color>
   <color name="dimgray_2">#686868</color>
   <color name="whitesmoke_1">#f5f5f5</color>
   <color name="harvestgold">#d4a500</color>
@@ -57,6 +57,7 @@
   <color name="onyx">#001722</color>
   <color name="darkjunglegreen">#191919</color>
   <color name="transparent">#00000000</color>
+  <color name="davy_gray">#555555</color>
   <color name="colorCardView">#f7f7f7</color>
   <color name="colorCardView_50">#95F7F7F7</color>
   <color name="grey_200">#EEEEEE</color>
@@ -64,6 +65,7 @@
   <color name="grey_100">#F5F5F5</color>
   <color name="grey_800">#212121</color>
   <color name="yellow_orange">#FFFAAF3B</color>
+  <color name="Blush">#d56180</color>
   <color name="merchantColor">#c62550</color>
   <color name="brightMaroon">#c62550</color>
   <color name="colorIndivateTab">#FFFFFF</color>
@@ -96,6 +98,7 @@
   <color name="selective_yellow">#feb703</color>
   <color name="flames">#FFEA5822</color>
   <color name="taupe_grey_2">#939393</color>
+  <color name="medium_jungle_green">#2b2b2b</color>
 
 </resources>
 
