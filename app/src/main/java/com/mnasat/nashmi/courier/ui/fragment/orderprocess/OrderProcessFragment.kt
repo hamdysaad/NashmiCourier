@@ -690,6 +690,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                 setStepsColors(R.color.brightMaroon)
                                 includeOrderReady.visibility = View.VISIBLE
                                 tvStoreReceivableOrderReady.text = response.order.storeReceivables.toString()
+                                FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
+
                             }
                         }
                     }
