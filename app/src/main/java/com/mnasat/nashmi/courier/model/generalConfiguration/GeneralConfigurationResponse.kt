@@ -4,6 +4,6 @@ import com.mnasat.nashmi.courier.data.GeneralConfig
 
 data class GeneralConfigurationResponse(
         val message: String,
-        val response: GeneralConfig,
+        val response: GeneralConfig?,
         val status: String
 )

@@ -57,6 +57,9 @@ class HomeViewModel : ViewModel() {
 
     private fun listenOrderReceived() {
         SocketService.instance?.subscribe(RECEIVED_ORDER, HubEventListener {
+            if (it.arguments.isNullOrEmpty())
+                return@HubEventListener
+
             val jsonData = it!!.arguments[0].asJsonObject
             val orderState = Parser.getClientDataFromJson(jsonData.toString())
             orderReceivedLiveData.postValue(orderState)
@@ -107,7 +110,10 @@ class HomeViewModel : ViewModel() {
 
             when (val response = repo.getDriverStatus()) {
                 is APICallResult.Success<*> -> {
-                    getDriverStatusLiveData.postValue((response.data as DriverStatusResponse))
+                    val driverStatusResponse = response.data as DriverStatusResponse
+                    if (driverStatusResponse.response == null)
+                        return@launch
+                    getDriverStatusLiveData.postValue(driverStatusResponse)
                 }
 
                 is APICallResult.Error<*> -> {
@@ -123,7 +129,10 @@ class HomeViewModel : ViewModel() {
 
             when (val response = repo.changeDriverStatus(request)) {
                 is APICallResult.Success<*> -> {
-                    changeDriverStatusLiveData.postValue((response.data as DriverStatusResponse))
+                    val driverStatusResponse = response.data as DriverStatusResponse
+                    if (driverStatusResponse.response == null)
+                        return@launch
+                    changeDriverStatusLiveData.postValue(driverStatusResponse)
                 }
 
                 is APICallResult.Error<*> -> {
@@ -139,7 +148,10 @@ class HomeViewModel : ViewModel() {
 
             when (val response = repo.getPolygonsGeometryAsync()) {
                 is APICallResult.Success<*> -> {
-                    getPolygonsLiveData.postValue((response.data as PolygonsResponse))
+                    val polygonsResponse = response.data as PolygonsResponse
+                    if (polygonsResponse.response == null)
+                        return@launch
+                    getPolygonsLiveData.postValue(polygonsResponse)
                 }
 
                 is APICallResult.Error<*> -> {
@@ -149,30 +161,16 @@ class HomeViewModel : ViewModel() {
 
         }
     }
-
-    fun getDirectionsTo(origin: String, destination: String, key: String) {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            when (val response = repo.getDirectionsTo(origin, destination, key)) {
-                is APICallResult.Success<*> -> {
-                    getDirectionLiveData.postValue((response.data as Direction))
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
-                }
-            }
-
-        }
-    }
-
 
     fun getGeneralConfiguration() {
         viewModelScope.launch(Dispatchers.Main) {
 
             when (val response = repo.getGeneralConfiguration()) {
                 is APICallResult.Success<*> -> {
-                    getGeneralConfigLiveData.postValue((response.data as GeneralConfigurationResponse))
+                    val generalConfigurationResponse = response.data as GeneralConfigurationResponse
+                    if (generalConfigurationResponse.response == null)
+                        return@launch
+                    getGeneralConfigLiveData.postValue(generalConfigurationResponse)
                 }
 
                 is APICallResult.Error<*> -> {
@@ -188,7 +186,11 @@ class HomeViewModel : ViewModel() {
 
             when (val response = repo.getHeatPoint(latitude, longitude)) {
                 is APICallResult.Success<*> -> {
-                    val ordersPoints = Parser.getListOfOrdersHitMap(response.data as OrdersHitMapResponse)
+                    val ordersHitMapResponse = response.data as OrdersHitMapResponse
+                    if (ordersHitMapResponse.response == null)
+                        return@launch
+
+                    val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)
                     if (ordersPoints.isEmpty())
                         return@launch
 

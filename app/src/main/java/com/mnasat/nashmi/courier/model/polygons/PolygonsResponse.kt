@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 data class PolygonsResponse(
         @SerializedName("status") val status: String,
         @SerializedName("message") val message: String,
-        @SerializedName("response") val response: Response
+        @SerializedName("response") val response: Response?
 )
 
 data class Response(

@@ -223,7 +223,7 @@ object Parser {
 
     fun getListOfOrdersHitMap(response: OrdersHitMapResponse): MutableMap<String, LatLng> {
         val ordersPoints = mutableMapOf<String, LatLng>()
-        response.response.forEach {
+        response.response?.forEach {
             ordersPoints[it.orderId] = LatLng(it.latitude, it.longitude)
         }
 

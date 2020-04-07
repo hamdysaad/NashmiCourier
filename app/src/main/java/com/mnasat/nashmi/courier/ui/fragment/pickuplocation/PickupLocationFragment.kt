@@ -1442,7 +1442,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
 
 
                                 model.getAllPolygonsGeometry().observe(this@PickupLocationFragment, Observer {
-                                    areas = PolygonUtils.drawPolygonsGeometryMap(map!!, it.response.geometries)
+                                    areas = PolygonUtils.drawPolygonsGeometryMap(map!!, it.response?.geometries!!)
                                     isInBolygon = PolygonUtils.inPolygonAreas(lastLocation!!.latitude, lastLocation!!.longitude)
                                     isInBolygonLiveData.postValue(isInBolygon)
 

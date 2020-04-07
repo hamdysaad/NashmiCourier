@@ -105,7 +105,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     private fun getGeneralConfig() {
         model.getGeneralConfiguration()
         model.getGeneralConfigLiveData.observe(this, Observer {
-            GeneralConfig.instance = it.response
+            GeneralConfig.instance = it.response!!
 
         })
     }
@@ -522,7 +522,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             if (!::map.isInitialized)
                 return@Observer
 
-            PolygonUtils.drawPolygonsGeometryMap(map, it.response.geometries)
+            PolygonUtils.drawPolygonsGeometryMap(map, it.response?.geometries!!)
         })
 
         model.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
