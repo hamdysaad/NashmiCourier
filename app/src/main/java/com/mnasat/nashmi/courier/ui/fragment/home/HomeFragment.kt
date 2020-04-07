@@ -496,6 +496,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         })
 
         model.changeDriverStatusLiveData.observe(this, Observer {
+            if (it.response == null)
+                return@Observer
+
             SocketService.instance!!.updateForegroundService(it.response.isOnline)
             MainActivity.instance!!.isConnected = it.response.isOnline
             VibrationUtils.playVibrationTick(context!!, 75)
