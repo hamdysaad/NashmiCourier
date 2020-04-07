@@ -63,6 +63,7 @@ import rx.android.schedulers.AndroidSchedulers
 import java.io.File
 import java.net.ConnectException
 import java.net.UnknownHostException
+import java.util.*
 import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
@@ -202,6 +203,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         initVoiceFooter()
         RecordHelper.init(activity!!)
+
+        if (Locale.getDefault().language == "ar") {
+            gif_voice_note.rotationY = 180f
+            btn_send_message.rotationY = 180f
+            linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
+        }
 
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             if (NetworkingUtils.isNetworkConnected) {

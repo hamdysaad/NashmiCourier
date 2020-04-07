@@ -114,7 +114,11 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         if (Locale.getDefault().language == "ar") {
             iv_back_headr_support_chat.rotationY = 180f
             btn_send_message.rotationY = 180f
+            gif_voice_note.rotationY = 180f
+            linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
         }
+
+
         sessionInfo = getSessionInfo()
 
         model.getChat(sessionInfo)
