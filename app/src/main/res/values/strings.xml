@@ -441,6 +441,7 @@
     <string name="update_national_id">Please update your National ID from Profile</string>
     <string name="invalid_national_id">InValid national ID, Please Change it</string>
     <string name="order_in_rest_is_ready_receive_it">The order is ready in the store.Receipt it</string>
+    <string name="this_order_farther_than">you Can not accept order farther than </string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

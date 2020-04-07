@@ -464,8 +464,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             return
 
         if (!inAcceptDistance()) {
-            doToast(context!!, "this Order if farther than " +
-                    "${GeneralConfig.instance.maxAcceptDistance}")
+            doToast(context!!, getString(R.string.this_order_farther_than) +
+                    "${GeneralConfig.instance.maxAcceptDistance}".plus(" ").plus(getString(R.string.km)))
             return
         }
 
