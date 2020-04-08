@@ -99,8 +99,7 @@
         <activity
             android:name=".ui.activity.login.LoginActivity"
             android:label="Login"
-            android:screenOrientation="portrait"
-            android:launchMode="singleInstance"/>
+            android:screenOrientation="portrait"/>
 
         <activity
             android:name=".utilis.WebViewActivity"
