@@ -144,8 +144,13 @@
         tools:layout="@layout/fragment_identity" />
     <fragment
         android:id="@+id/mainFragment"
-        android:name="com.mnasat.nashmi.courier.ui.main.MainFragment"
+        android:name="com.mnasat.nashmi.courier.ui.multiple.main.MainFragment"
         android:label="fragment_main"
         tools:layout="@layout/fragment_main" />
+    <fragment
+        android:id="@+id/runningOrdersFragment"
+        android:name="com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment"
+        android:label="fragment_running_orders"
+        tools:layout="@layout/fragment_running_orders" />
 
 </navigation>

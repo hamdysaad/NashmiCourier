@@ -48,7 +48,7 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
             (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
 
         })

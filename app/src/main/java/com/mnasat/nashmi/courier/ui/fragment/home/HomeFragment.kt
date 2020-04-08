@@ -41,6 +41,7 @@ import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.multiple.main.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
@@ -60,7 +61,7 @@ import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
 import java.util.ArrayList
 
 
-class HomeFragment : BaseFragment(), OnMapReadyCallback {
+class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
 
 
     private lateinit var rootView: View
@@ -355,10 +356,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     }
 
     private fun initUI() {
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-        (activity as MainActivity).setFloatingButtonVisibility(false)
-        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
+//        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+//        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
+//        (activity as MainActivity).setFloatingButtonVisibility(false)
+//        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
 
         model.getDriverStatus()
 
@@ -590,4 +591,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     }
 
 
+    override fun onPauseFragment() {
+
+    }
+
+    override fun onResumeFragment() {
+    }
 }

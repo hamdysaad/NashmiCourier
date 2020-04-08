@@ -294,7 +294,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         args.putSerializable(LIST_QUEUE_ORDER_DETAILS, listQueueOrderDetails)
         Navigation
                 .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.homeFragment, args, navOptions)
+                .navigate(R.id.mainFragment, args, navOptions)
     }
 
     override fun onNotificationsFragmentInteraction(type: Int) {
@@ -380,7 +380,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.homeFragment)
+                        .navigate(R.id.mainFragment)
             }
         }
     }
@@ -693,7 +693,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         when (v) {
             fbOrderReceived -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.homeFragment, null, navOptions)
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.mainFragment, null, navOptions)
                 } else {
                     Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -833,7 +833,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun navigateToHome() {
         navController?.popBackStack(R.id.homeFragment, true)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.homeFragment)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.mainFragment)
     }
 
     private fun popUpFragment() {

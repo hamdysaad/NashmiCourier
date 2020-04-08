@@ -337,7 +337,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         super.onViewCreated(view, savedInstanceState)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            Log.d(TAG, "Back is pressed")
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
         })
 
         FastSave.getInstance().saveObject(CLIENT_DATA, response)

@@ -16,6 +16,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.multiple.main.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
@@ -26,7 +27,9 @@ const val HIGHEST_PRICE = 2
 
 class NearbyOrdersFragment : Fragment()
         , View.OnClickListener
-        , ListQueueAdapter.OnListQueueOrdersItemClickListener {
+        , ListQueueAdapter.OnListQueueOrdersItemClickListener
+        , FragmentLifecycle {
+
 
     private val TAG = NearbyOrdersFragment::class.java.simpleName
     private var listener: OnNearbyOrdersFragmentInteractionListener? = null
@@ -55,7 +58,7 @@ class NearbyOrdersFragment : Fragment()
     private fun addlisteners() {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
         })
     }
 
@@ -87,6 +90,7 @@ class NearbyOrdersFragment : Fragment()
             adapter = listQueueAdapter
         }
     }
+
 
     private fun requestListQueue(isHighestPrice: Boolean) {
         if (NetworkingUtils.isNetworkConnected)
@@ -194,6 +198,13 @@ class NearbyOrdersFragment : Fragment()
 
     interface OnNearbyOrdersFragmentInteractionListener {
         fun onNearbyOrdersFragmentInteraction(listQueueOrderDetails: Response)
+    }
+
+    override fun onPauseFragment() {
+
+    }
+
+    override fun onResumeFragment() {
     }
 
 }

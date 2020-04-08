@@ -451,6 +451,8 @@
     <string name="invalid_national_id">عفوا, رقم الهوية خطأ, برجاء تغييره!!</string>
     <string name="order_in_rest_is_ready_receive_it">الطلب جاهز في المتجر خبره عن اسمك واستلمه</string>
     <string name="this_order_farther_than">لا يمكنك قبول طلب ابعد منك بمسافة</string>
+    <string name="map">الخريطة</string>
+    <string name="running_order">الطلبات الجارية</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

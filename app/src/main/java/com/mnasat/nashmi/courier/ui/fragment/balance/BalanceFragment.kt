@@ -55,7 +55,7 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
         })
 
         initMyBalanceList()

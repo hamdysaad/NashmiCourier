@@ -71,7 +71,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
         })
 
         tvCurrentOrder.setOnClickListener(this)
