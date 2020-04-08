@@ -61,10 +61,10 @@ class ChangeLanguageDialog : View.OnClickListener {
 
         model?.changeLanguageStatus?.observe(fragment, androidx.lifecycle.Observer {
             if (it == "Success") {
+                dialog?.dismiss()
                 changeAppLang(activity)
                 FCMManager.subscribeMainTopic()
                 restartApp(activity)
-                dialog?.dismiss()
             }
         })
 

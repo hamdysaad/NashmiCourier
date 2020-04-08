@@ -69,7 +69,9 @@ class IdentityDialog{
 
        setImage(FastSave.getInstance().getString(USER_IMAGE, ""), ivProfileIdentity!!, activity)
 
-
+        Log.d("TestingImage", "dialog "+user.profilePicturePath)
+        Log.d("TestingImage", "dialog "+FastSave.getInstance().getString(USER_IMAGE, ""))
+//        setImage(user.profilePicturePath,  ivProfileIdentity!!, activity)
 
 
 

@@ -22,6 +22,7 @@ import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
 import androidx.lifecycle.Observer
 import android.graphics.BitmapFactory
+import android.util.Log
 import androidx.activity.addCallback
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
@@ -131,9 +132,13 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
             user.accessToken = it.response.accessToken
             user.refreshToken = it.response.refreshToken
 
+            Log.d("TestingImage", "fragment observeCompleteProfile before"+user.profilePicturePath)
 
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.accessToken)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+            getProfile()
+            Log.d("TestingImage", "fragment observeCompleteProfile after"+user.profilePicturePath)
+
 
 
         })
@@ -188,6 +193,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         actions()
 
         getProfile()
+        Log.d("TestingImage", "fragment onViewCreated"+user.profilePicturePath)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
@@ -228,6 +234,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         user.nationalId = it.nationalId
         mListener?.onPersonalProfileFragmentInteraction(user)
         PrefsUtils.setUserInfo(user, context!!)
+        FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
+
     }
 
     private fun updateUI(it: ProfileResponse.ProfileInfo) {
