@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/mainFragment">
 
 
 
@@ -142,5 +142,10 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.identity.IdentityFragment"
         android:label="fragment_identity"
         tools:layout="@layout/fragment_identity" />
+    <fragment
+        android:id="@+id/mainFragment"
+        android:name="com.mnasat.nashmi.courier.ui.main.MainFragment"
+        android:label="fragment_main"
+        tools:layout="@layout/fragment_main" />
 
 </navigation>
