@@ -57,9 +57,6 @@ class HomeViewModel : ViewModel() {
 
     private fun listenOrderReceived() {
         SocketService.instance?.subscribe(RECEIVED_ORDER, HubEventListener {
-            if (it.arguments.isNullOrEmpty())
-                return@HubEventListener
-
             val jsonData = it!!.arguments[0].asJsonObject
             val orderState = Parser.getClientDataFromJson(jsonData.toString())
             orderReceivedLiveData.postValue(orderState)
