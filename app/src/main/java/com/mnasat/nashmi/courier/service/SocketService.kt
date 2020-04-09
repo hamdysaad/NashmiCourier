@@ -175,7 +175,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 }
 
 
-                var maxDistance = if (FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 200f else 50f
+                var maxDistance = if (FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 1000f else 50f
 
                 if (location != null && lastKnownLocation != null) {
                     val distance = location?.distanceTo(lastKnownLocation)
