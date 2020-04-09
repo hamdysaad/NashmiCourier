@@ -172,6 +172,7 @@ const val SUPPORT_CLOSE_MESSAGE = "CloseMessage"
 const val FORGET_PASSWORD = "forget_password"
 const val FROM_CHANGE_PHONE_NUMBER = "from_change_phone_number"
 const val FROM_MAIN_ACTIVITY = "from_main_activity"
+const val ARG_SPECIFIC_MAIN_TAB = "argMainTabs"
 
 
 

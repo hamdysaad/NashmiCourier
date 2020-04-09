@@ -18,7 +18,7 @@
             android:orientation="vertical">
 
             <com.google.android.material.tabs.TabLayout
-                android:id="@+id/tab_layout_main"
+                android:id="@+id/tabMain"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/colorPrimary"
@@ -29,7 +29,7 @@
                 app:tabTextAppearance="@style/MyCustomTextAppearance" />
 
             <androidx.viewpager.widget.ViewPager
-                android:id="@+id/viewpager_main_container"
+                android:id="@+id/viewPagerMain"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />

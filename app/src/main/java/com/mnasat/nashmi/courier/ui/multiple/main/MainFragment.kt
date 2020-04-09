@@ -8,14 +8,20 @@ import androidx.viewpager.widget.ViewPager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.utilis.ARG_SPECIFIC_MAIN_TAB
 import kotlinx.android.synthetic.main.fragment_main.*
 
 
 class MainFragment : BaseFragment() {
 
+    companion object {
+        var instance: MainFragment? = null
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
 
+        instance = this
         return inflater.inflate(R.layout.fragment_main, container, false)
     }
 
@@ -24,6 +30,18 @@ class MainFragment : BaseFragment() {
 
 
         initViewPager()
+
+        setSpecificTab()
+    }
+
+    private fun setSpecificTab() {
+        if (arguments == null)
+            return
+
+        arguments.let {
+            val desiredTab = it?.getInt(ARG_SPECIFIC_MAIN_TAB)
+            viewPagerMain.currentItem = desiredTab!!
+        }
     }
 
     private fun initUI() {
@@ -39,16 +57,16 @@ class MainFragment : BaseFragment() {
     }
 
     private fun initViewPager() {
-        tab_layout_main.addTab(tab_layout_main.newTab().setText(R.string.orders_panel))
-        tab_layout_main.addTab(tab_layout_main.newTab().setText(R.string.running_order))
-        tab_layout_main.addTab(tab_layout_main.newTab().setText(R.string.map))
-        tab_layout_main.tabGravity = com.google.android.material.tabs.TabLayout.GRAVITY_FILL
+        tabMain.addTab(tabMain.newTab().setText(R.string.orders_panel))
+        tabMain.addTab(tabMain.newTab().setText(R.string.running_order))
+        tabMain.addTab(tabMain.newTab().setText(R.string.map))
+        tabMain.tabGravity = com.google.android.material.tabs.TabLayout.GRAVITY_FILL
         val viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.context!!)
-        viewpager_main_container!!.adapter = viewPagerAdapter
-        viewpager_main_container.addOnPageChangeListener(com.google.android.material.tabs.TabLayout.TabLayoutOnPageChangeListener(tab_layout_main))
-        tab_layout_main.setupWithViewPager(viewpager_main_container)
-        viewpager_main_container.offscreenPageLimit = 1
-        viewpager_main_container?.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
+        viewPagerMain!!.adapter = viewPagerAdapter
+        viewPagerMain.addOnPageChangeListener(com.google.android.material.tabs.TabLayout.TabLayoutOnPageChangeListener(tabMain))
+        tabMain.setupWithViewPager(viewPagerMain)
+        viewPagerMain.offscreenPageLimit = 1
+        viewPagerMain?.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             var currentPosition = 0
 
             override fun onPageScrollStateChanged(newPosition: Int) {

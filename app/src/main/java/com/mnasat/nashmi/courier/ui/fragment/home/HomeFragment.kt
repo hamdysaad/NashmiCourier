@@ -85,6 +85,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+        })
+
         initUI()
 
         getDriverState()
@@ -365,11 +370,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     }
 
     private fun addListeners() {
-
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
-        })
 
         btn_detect_location.setOnClickListener {
             if (!::currentLatLng.isInitialized) {
