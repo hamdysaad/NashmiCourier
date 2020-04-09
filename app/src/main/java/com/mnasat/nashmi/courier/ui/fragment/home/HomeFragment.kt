@@ -29,11 +29,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
-import com.mnasat.nashmi.courier.data.OrderStatus.DELIVERED
-import com.mnasat.nashmi.courier.data.OrderStatus.DRIVER_ASSIGNED
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
@@ -42,18 +39,16 @@ import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.courier.ui.multiple.main.FragmentLifecycle
+import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_home.btn_detect_location
-import kotlinx.android.synthetic.main.fragment_home.driverOnOrOffContainer
 import kotlinx.android.synthetic.main.fragment_home.driver_new_order_footer
 import kotlinx.android.synthetic.main.fragment_home.header
 import kotlinx.android.synthetic.main.fragment_home.orderItemsContainer
 import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
 import kotlinx.android.synthetic.main.fragment_home.rvOrderItems
-import kotlinx.android.synthetic.main.fragment_home.toggleSwitch
 import kotlinx.android.synthetic.main.fragment_home.tvAddressDistance
 import kotlinx.android.synthetic.main.fragment_home.tvLocationName
 import kotlinx.android.synthetic.main.fragment_home.tvPlaceDistance
@@ -84,11 +79,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
-        })
 
         initUI()
 
@@ -158,7 +148,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
         showViewWithSlideUp(driver_new_order_footer)
         orderItemsContainer.visibility = View.VISIBLE
         showViewWithSlideUp(orderItemsContainer)
-        driverOnOrOffContainer?.visibility = View.GONE
         btn_detect_location?.visibility = View.GONE
 
         setUIData()
@@ -360,16 +349,15 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     }
 
     private fun initUI() {
-//       (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-//        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-//        (activity as MainActivity).setFloatingButtonVisibility(false)
-//        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
-
-        model.getDriverStatus()
 
     }
 
     private fun addListeners() {
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+        })
 
         btn_detect_location.setOnClickListener {
             if (!::currentLatLng.isInitialized) {
@@ -393,23 +381,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
             return@setOnTouchListener false
         }
 
-        toggleSwitch.setOnToggledListener { _, isOn ->
-            if (!checkInternet(context!!)) {
-                return@setOnToggledListener
-            }
-
-            if (!::currentLatLng.isInitialized) {
-                doToast(context!!, getString(R.string.open_gps))
-                return@setOnToggledListener
-            }
-
-            model.changeDriverStatus(ChangeDriverStatusModel().apply {
-                isOnline = isOn
-                latitude = currentLatLng.latitude
-                longitude = currentLatLng.longitude
-            })
-
-        }
 
     }
 
@@ -449,7 +420,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     }
 
     private fun dismissOrderView() {
-        driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
         header.slideUp()
         hideViewWithSlideDown(driver_new_order_footer)
@@ -486,23 +456,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     }
 
     private fun addObservers() {
-        model.getDriverStatusLiveData.observe(this, Observer {
-            if (it.response == null)
-                return@Observer
 
-            toggleSwitch.isOn = it.response.isOnline
-            MainActivity.instance!!.isConnected = it.response.isOnline
-            SocketService.instance!!.updateForegroundService(it.response.isOnline)
-        })
 
-        model.changeDriverStatusLiveData.observe(this, Observer {
-            if (it.response == null)
-                return@Observer
 
-            SocketService.instance!!.updateForegroundService(it.response.isOnline)
-            MainActivity.instance!!.isConnected = it.response.isOnline
-            VibrationUtils.playVibrationTick(context!!, 75)
-        })
 
         model.getDirectionLiveData.observe(this, Observer {
 

@@ -4,15 +4,29 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.courier.utilis.ARG_SPECIFIC_MAIN_TAB
+import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
+import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_main.*
 
 
 class MainFragment : BaseFragment() {
+
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
+    private lateinit var currentLatLng: LatLng
+    private val model by viewModels<MainFragmentViewModel>()
 
     companion object {
         var instance: MainFragment? = null
@@ -32,6 +46,73 @@ class MainFragment : BaseFragment() {
         initViewPager()
 
         setSpecificTab()
+
+        addListeners()
+
+        addObservers()
+
+        getCurrentLocation()
+
+        getDriverStatus()
+    }
+
+    private fun addObservers() {
+        model.changeDriverStatusLiveData.observe(this, Observer {
+            if (it.response == null)
+                return@Observer
+
+            SocketService.instance!!.updateForegroundService(it.response.isOnline)
+            MainActivity.instance!!.isConnected = it.response.isOnline
+            VibrationUtils.playVibrationTick(context!!, 75)
+        })
+
+        model.getDriverStatusLiveData.observe(this, Observer {
+            if (it.response == null)
+                return@Observer
+
+            toggleSwitch.isOn = it.response.isOnline
+            MainActivity.instance!!.isConnected = it.response.isOnline
+            SocketService.instance!!.updateForegroundService(it.response.isOnline)
+        })
+    }
+
+    private fun getDriverStatus() {
+        model.getDriverStatus()
+    }
+
+    private fun getCurrentLocation() {
+        checkLocationPermissions(activity = activity!!)
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity!!)
+        fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
+            if (location == null) {
+                doToast(context!!, getString(R.string.open_gps))
+                return@addOnSuccessListener
+            }
+
+            currentLatLng = LatLng(location.latitude, location.longitude)
+        }
+    }
+
+    private fun addListeners() {
+        toggleSwitch.setOnToggledListener { _, isOn ->
+            if (!checkInternet(context!!)) {
+                return@setOnToggledListener
+            }
+
+            if (!::currentLatLng.isInitialized) {
+                doToast(context!!, getString(R.string.open_gps))
+                return@setOnToggledListener
+            }
+
+            model.changeDriverStatus(ChangeDriverStatusModel().apply {
+                isOnline = isOn
+                latitude = currentLatLng.latitude
+                longitude = currentLatLng.longitude
+            })
+
+
+        }
+
     }
 
     private fun setSpecificTab() {

@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.multiple.main
+package com.mnasat.nashmi.courier.ui.multiple.other
 
 import android.content.Context
 import androidx.fragment.app.Fragment
@@ -6,7 +6,6 @@ import androidx.fragment.app.FragmentStatePagerAdapter
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
 import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment
 
 

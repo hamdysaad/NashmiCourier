@@ -29,8 +29,7 @@ class HomeViewModel : ViewModel() {
     private var repo = HomeRepo()
 
     //api observers
-    val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
-    val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
+
     val getPolygonsLiveData = MutableLiveData<PolygonsResponse>()
     val getDirectionLiveData = MutableLiveData<Direction>()
     val getGeneralConfigLiveData = MutableLiveData<GeneralConfigurationResponse>()
@@ -102,43 +101,7 @@ class HomeViewModel : ViewModel() {
         })
     }
 
-    fun getDriverStatus() {
-        viewModelScope.launch(Dispatchers.Main) {
 
-            when (val response = repo.getDriverStatus()) {
-                is APICallResult.Success<*> -> {
-                    val driverStatusResponse = response.data as DriverStatusResponse
-                    if (driverStatusResponse.response == null)
-                        return@launch
-                    getDriverStatusLiveData.postValue(driverStatusResponse)
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
-                }
-            }
-
-        }
-    }
-
-    fun changeDriverStatus(request: ChangeDriverStatusModel) {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            when (val response = repo.changeDriverStatus(request)) {
-                is APICallResult.Success<*> -> {
-                    val driverStatusResponse = response.data as DriverStatusResponse
-                    if (driverStatusResponse.response == null)
-                        return@launch
-                    changeDriverStatusLiveData.postValue(driverStatusResponse)
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
-                }
-            }
-
-        }
-    }
 
     fun getPolygonsGeometry() {
         viewModelScope.launch(Dispatchers.Main) {

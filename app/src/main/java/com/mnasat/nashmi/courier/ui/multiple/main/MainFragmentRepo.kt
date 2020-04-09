@@ -1,0 +1,20 @@
+package com.mnasat.nashmi.courier.ui.multiple.main
+
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.repo.repo.BaseRepository
+
+class MainFragmentRepo: BaseRepository()  {
+
+    suspend fun getDriverStatus(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getDriverStatusAsync().await()
+        })
+    }
+
+    suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.postDriverStatusAsync(request).await()
+        })
+    }
+}
