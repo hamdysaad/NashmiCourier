@@ -15,6 +15,7 @@ import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
@@ -42,15 +43,22 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
     private var countryCode: String? = ""
     private var phoneNumber = ""
 
+    lateinit var user: User
+
     @SuppressLint("SetTextI18n")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_set_password)
 
-        countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE, countryCode)
-        phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER, phoneNumber)
 
-        etUserNumber.text = countryCode + phoneNumber
+        user = PrefsUtils.getUserInfo(this)
+        countryCode = user.countryCode.toString()
+        phoneNumber = user.numberWithoutCountryCode
+
+//        countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE, countryCode)
+//        phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER, phoneNumber)
+
+        etUserNumber.text = "+${user.phoneNumber}"
 
         observeLoginWithPasswordResponse()
 
@@ -104,6 +112,8 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             tvForgetPassword -> {
+                user.isForgetPassword = true
+                PrefsUtils.setUserInfo(user, this)
                 startActivity(Intent(this, VerificationActivity2::class.java)
                         .putExtra(FORGET_PASSWORD, FORGET_PASSWORD)
                         .putExtra(COUNTRY_CODE, countryCode)
@@ -112,12 +122,14 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
             btnConfirm -> {
                 if (checkValidation()) {
                     LoginWithPasswordModel().apply {
-                        phoneNumber = when {
-                            /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim().length > 9 && /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim().startsWith("0") ->
-                                countryCode + "" + etUserNumber.text.toString().trim().substring(1)
+//                        phoneNumber = when {
+//                            /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim().length > 9 && /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim().startsWith("0") ->
+//                                countryCode + "" + etUserNumber.text.toString().trim().substring(1)
+//
+//                            else -> countryCode + "" + /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim()
+//                        }
 
-                            else -> countryCode + "" + /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim()
-                        }
+                        phoneNumber = "+${user.phoneNumber}"
                         password = etPassword.text.toString().trim()
 
                         // todo remove fast save

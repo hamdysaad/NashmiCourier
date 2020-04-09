@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.ui.activity.newLogin.setUserPassword.SetPasswor
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
+import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity2
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import com.mnasat.nashmi.courier.utilis.*
@@ -80,7 +81,8 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
         dialog = SpotsDialog.Builder().setCancelable(false).setContext(this).build()
 
         initLoginCallBacks()
-        loginWithFirebase(this@VerificationActivity2, userDetails.phoneNumber, callbacks!!)
+        Log.d("TestingPhone ", userDetails.phoneNumber)
+        loginWithFirebase(this@VerificationActivity2, "+"+userDetails.phoneNumber, callbacks!!)
 
         rootView = findViewById(R.id.root)
         etFirstNumberFromLeft.requestFocus()
@@ -104,8 +106,8 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
             setUserPhoneNumber()
         } else {
 
-            countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE, "")
-            phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER, "")
+            countryCode = userDetails.countryCode.toString()
+            phoneNumber = userDetails.numberWithoutCountryCode.toString()
             storedVerificationId = FastSave.getInstance().getString(USER_VERIFICATION_ID, "")
 
             tvPhoneNumber.text = "+$countryCode$phoneNumber"
@@ -191,7 +193,7 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
 
                 countDownTimer()
                 dialog?.show()
-                loginWithFirebase(this, userDetails.phoneNumber, callbacks!!)
+                loginWithFirebase(this, "+"+userDetails.phoneNumber, callbacks!!)
 
             }
         }
@@ -267,10 +269,14 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
                     PrefsUtils.setUserInfo(userDetails, this)
 
                     login()
-
+                    if (userDetails.isForgetPassword) {
+                        startActivity(Intent(this, CreatePasswordActivity2::class.java))
+                        finish()
+                        return@addOnCompleteListener
+                    }
 
                     if (!userDetails.isComplete) {
-                        startActivity(Intent(this, CompleteProfileActivity::class.java))
+                        startActivity(Intent(this, CompleteProfileActivity2::class.java))
                         finish()
                         return@addOnCompleteListener
                     }

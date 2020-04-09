@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.Toast
@@ -61,9 +62,12 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
         countryCode = userDetails.countryCode
         numberWithoutCountryCode = userDetails.numberWithoutCountryCode
 
+//        Log.d("TestingPhone createpass ", userDetails.countryCode.toString())
+//        Log.d("TestingPhone createpass ", userDetails.numberWithoutCountryCode)
+//        Log.d("TestingPhone createpass ", userDetails.phoneNumber)
         phoneNumber = userDetails.phoneNumber
 
-        etUserNumber.setText(phoneNumber)
+        etUserNumber.setText("+$phoneNumber")
 
         checkTextValidity(etPassword, etConfirmPassword, etUserNumber)
         checkTextValidity(etConfirmPassword, etPassword, etUserNumber)
