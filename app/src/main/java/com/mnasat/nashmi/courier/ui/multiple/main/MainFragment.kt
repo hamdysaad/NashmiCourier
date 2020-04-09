@@ -46,7 +46,6 @@ class MainFragment : BaseFragment() {
 
     private fun initUI() {
         (activity as MainActivity).showOrHideToolbarButtonsButton(true)
-        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
 
     }
