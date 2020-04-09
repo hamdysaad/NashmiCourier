@@ -252,6 +252,7 @@
     <string name="order_cancelled_by_support">Cancelled By Support</string>
     <string name="notes">Notes</string>
     <string name="delivery_fee">Delivery fee</string>
+    <string name="delivery_value">Delivery value</string>
     <string name="cant_issue_invoice">Can\'t issue invoice before picking order up</string>
     <string name="order_price">Order price</string>
     <string name="bill">Invoice</string>
@@ -446,6 +447,7 @@
     <string name="running_order">Running Order</string>
     <string name="there_are_no_running_orders_now">There are no running orders now</string>
     <string name="go_to_order_panel">Go to the order panel, accept orders and start delivery</string>
+    <string name="all_delivery_values_is_yours">All delivery value is yours</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

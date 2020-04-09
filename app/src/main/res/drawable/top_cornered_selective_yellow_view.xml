@@ -2,8 +2,8 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
 
     <solid android:color="@color/selective_yellow"/>
-    <corners android:topRightRadius="29dp"
-        android:topLeftRadius="29dp"
+    <corners android:topRightRadius="20dp"
+        android:topLeftRadius="20dp"
         android:bottomRightRadius="0dp"
         android:bottomLeftRadius="0dp"/>
 

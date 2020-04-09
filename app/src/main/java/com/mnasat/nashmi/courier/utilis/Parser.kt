@@ -99,7 +99,8 @@ object Parser {
 
         val pickupLocationDetails = jsonObject?.get("pickupLocationDetails")
         val pickupGeoLocation = jsonObject?.get("pickupGeoLocation")
-        val dropOffGeoLocation = jsonObject?.get("dropOffLocationDetails")
+        val dropOffGeoLocation = jsonObject?.get("dropOffGeoLocation")
+        val dropOffLocationDetails = jsonObject?.get("dropOffLocationDetails")
         val orderType = jsonObject?.get("orderType").toString()
         val extraFee = jsonObject?.get("extraFee").toString()
         val extraStoreFee = jsonObject?.get("extraStoreFee").toString()
@@ -115,6 +116,7 @@ object Parser {
         order.pickupGeoLocation = pickupGeoLocation.toString()
         order.pickupLocationDetails = pickupLocationDetails.toString()
         order.dropOffGeoLocation = dropOffGeoLocation.toString()
+        order.dropOffLocationDetails = dropOffLocationDetails.toString()
         response.order = order
 
         if (!jsonObject.getDouble("deliveryFee").isNaN()) {

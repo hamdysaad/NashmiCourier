@@ -260,6 +260,7 @@
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
     <string name="notes">ملاحظات</string>
     <string name="delivery_fee">رسوم التوصيل</string>
+    <string name="delivery_value">قيمة التوصيل</string>
     <string name="cant_issue_invoice">لا يمكن إصدار الفاتورة قبل استلام الطلب</string>
     <string name="order_price">سعر الطلب</string>
     <string name="bill">فاتورة</string>
@@ -455,6 +456,7 @@
     <string name="running_order">الطلبات الجارية</string>
     <string name="there_are_no_running_orders_now">لا يوجد طلبات جارية الان</string>
     <string name="go_to_order_panel">اذهب الي قائمة الطلبات واقبل الطلبات وابداء في التوصيل</string>
+    <string name="all_delivery_values_is_yours">كل قيمة التوصيل لك</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

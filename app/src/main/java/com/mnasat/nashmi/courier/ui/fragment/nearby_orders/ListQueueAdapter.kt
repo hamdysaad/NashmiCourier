@@ -3,35 +3,66 @@ package com.mnasat.nashmi.courier.ui.fragment.nearby_orders
 import android.annotation.SuppressLint
 import android.content.Context
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.utilis.round
 import com.xwray.groupie.Item
 import com.xwray.groupie.ViewHolder
-import kotlinx.android.synthetic.main.item_nearby_orders.view.*
+import kotlinx.android.synthetic.main.item_queue_order.view.*
 
 
 class ListQueueAdapter(private val listQueueOrders: ArrayList<Response>, private val mContext: Context, var mListener: OnListQueueOrdersItemClickListener) : Item<ViewHolder>() {
 
     @SuppressLint("SetTextI18n")
     override fun bind(viewHolder: ViewHolder, position: Int) {
-        val listQueueOrderDetails = listQueueOrders[position].order
+        val item = listQueueOrders[position]
 
-        viewHolder.itemView.tvName.text = listQueueOrderDetails.pickupLocationDetails.toString()
-        viewHolder.itemView.tvServiceFees.text = listQueueOrderDetails.extraFee.toString()
-        viewHolder.itemView.tvDeliveryFees.text = listQueueOrderDetails.deliveryFee.toString()
-        viewHolder.itemView.tvTotalFees.text = (listQueueOrderDetails.deliveryFee + listQueueOrderDetails.extraFee.toDouble()).toString()
+        viewHolder.itemView.apply {
+            //update UI
 
-        viewHolder.itemView.tvHeaderTotalDistance.text =
-                round(listQueueOrderDetails.distance.toFloat(),1).toString().plus(mContext.getString(R.string.km))
+            tvNameQueueItem.text = item.order.dropOffLocationDetails
+            tvUserName.text = item.user.fullName
+            tvDeliveryFee.text = (item.order.deliveryFee + item.order.extraFee.toDouble()).toString()
+            tvDistanceFromStoreToClient.text = round(item.order.distance.toFloat(), 1).toString()
+
+            //distance from courier to store
+            val distanceToPickup = calcDistanceBetweenTwoLocations(
+                    SocketService.instance?.location?.latitude,
+                    SocketService.instance?.location?.longitude,
+                    item.order.pickupLocation.latitude,
+                    item.order.pickupLocation.longitude
+            )
+            tvDistanceFromCourierToStore.text = round(distanceToPickup, 1).toString()
 
 
+            //customize color
+            when (item.order.orderType.toInt()) {
+                OrderType.PACKAGE -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_orange)
+                }
+                OrderType.SERVE -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pink)
+                }
+                OrderType.SEARCH -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_selective_yellow_view)
+                }
+                OrderType.MERCHANT -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_merchant_view)
+                    //   storeName.text = item.store.fullName
+                }
+            }
+
+
+        }
 
         viewHolder.itemView.setOnClickListener {
             mListener.onListQueueOrdersItemClick(position)
         }
     }
 
-    override fun getLayout(): Int = R.layout.item_nearby_orders
+    override fun getLayout(): Int = R.layout.item_queue_order
 
 
     interface OnListQueueOrdersItemClickListener {
