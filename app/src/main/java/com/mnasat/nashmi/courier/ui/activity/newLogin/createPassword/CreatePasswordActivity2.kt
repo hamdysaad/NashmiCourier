@@ -1,18 +1,14 @@
-package com.mnasat.nashmi.courier.ui.activity.auth.create_password
+package com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.os.Handler
 import android.text.InputType
-import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
@@ -21,17 +17,14 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
-import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
-import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextIsEmpty
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextLength
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
-import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
-import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_create_password.*
 import kotlinx.android.synthetic.main.activity_create_password.btnConfirm
@@ -39,9 +32,7 @@ import kotlinx.android.synthetic.main.activity_create_password.constraintLayout5
 import kotlinx.android.synthetic.main.activity_create_password.etPassword
 import kotlinx.android.synthetic.main.activity_create_password.etUserNumber
 import kotlinx.android.synthetic.main.activity_create_password.ivPasswordVisibility
-import kotlinx.android.synthetic.main.activity_set_password.*
 import rx.android.schedulers.AndroidSchedulers
-import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
