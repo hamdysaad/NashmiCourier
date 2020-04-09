@@ -19,5 +19,6 @@ fun changeAppLang(context : Context){
         FastSave.getInstance().saveString(APP_LANGUAGE, getAppLanguage())
         LocaleUtils.setLocale(context, LocaleUtils.ENGLISH_LANG_CODE)
     }
+
 }
 

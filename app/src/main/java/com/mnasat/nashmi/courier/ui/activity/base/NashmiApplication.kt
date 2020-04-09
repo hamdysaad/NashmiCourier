@@ -64,6 +64,9 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
     companion object {
         var instance: NashmiApplication? = null
         var isAppInForeground = true
+
+        var accessToken: String = ""
+        var refreshToken: String = ""
     }
 
     override fun onCreate() {

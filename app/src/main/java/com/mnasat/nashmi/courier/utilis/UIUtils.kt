@@ -173,6 +173,16 @@ fun changeLanguage(context: Context, language: String) {
     context.resources.updateConfiguration(config, context.resources.displayMetrics)
 }
 
+
+fun hideKeyboard(activity: Activity) {
+    val inputManager = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+    if (activity.currentFocus != null) {
+        inputManager.hideSoftInputFromWindow(
+                activity.currentFocus!!.windowToken,
+                InputMethodManager.HIDE_NOT_ALWAYS
+        )
+    }
+}
 fun switchLanguage(activity: Activity?) {
     var langCode = ""
 
