@@ -1,8 +1,7 @@
-package com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number
+package com.mnasat.nashmi.courier.ui.activity.newLogin.changePhoneNumber
 
 import android.app.AlertDialog
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
 import android.view.View
@@ -14,11 +13,9 @@ import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputPhoneLength
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkIsTheSamePhoneNumber
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkTextValidity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity

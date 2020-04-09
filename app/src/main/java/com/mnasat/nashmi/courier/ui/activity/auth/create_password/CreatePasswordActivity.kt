@@ -72,7 +72,7 @@ class CreatePasswordActivity : BaseActivity(), View.OnClickListener {
         if (intent?.getStringExtra(FORGET_PASSWORD) != null) {
             fromForgetPassword = intent.getStringExtra(FORGET_PASSWORD)
             User().apply {
-//                phoneNumber = countryCode + phoneNumber!!
+                //                phoneNumber = countryCode + phoneNumber!!
                 phoneNumber = PrefsUtils.getUserInfo(this@CreatePasswordActivity).phoneNumber
                 model?.addUser(this)
             }

@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.activity.verification
+package com.mnasat.nashmi.courier.ui.activity.newLogin.verification
 
 /*import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.identity.Registration*/
@@ -7,7 +7,6 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.os.Handler
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -26,18 +25,16 @@ import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
-import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity2
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity2
+import com.mnasat.nashmi.courier.ui.activity.newLogin.setUserPassword.SetPasswordActivity2
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
+import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.verification_layout.*
@@ -280,7 +277,7 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
                     }
 
                     if (!PrefsUtils.getUserInfo(this).hasPassword || PrefsUtils.getUserInfo(this).isForgetPassword) {
-                        startActivity(Intent(this, CreatePasswordActivity::class.java))
+                        startActivity(Intent(this, CreatePasswordActivity2::class.java))
                         finish()
                         return@addOnCompleteListener
                     }
