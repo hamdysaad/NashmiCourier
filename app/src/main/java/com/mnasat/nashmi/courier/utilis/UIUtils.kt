@@ -48,6 +48,7 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
@@ -66,7 +67,7 @@ fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
 }
 
 fun restartToActivity(context: Context) {
-    val mStartActivity = Intent(context, LoginActivity::class.java)
+    val mStartActivity = Intent(context, LoginActivity2::class.java)
     val mPendingIntentId = 123456
     val mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId, mStartActivity, PendingIntent.FLAG_CANCEL_CURRENT)
     val mgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -319,7 +320,7 @@ fun restartApp(activity: Activity) {
 }
 
 fun restartApp(activity: Application) {
-    val restartApp = Intent(activity, LoginActivity::class.java)
+    val restartApp = Intent(activity, LoginActivity2::class.java)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)

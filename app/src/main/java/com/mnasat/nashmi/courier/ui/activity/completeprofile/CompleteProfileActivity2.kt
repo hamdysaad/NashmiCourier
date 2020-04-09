@@ -28,6 +28,7 @@ import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword.CreatePasswordActivity2
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
@@ -191,7 +192,7 @@ class CompleteProfileActivity2 : BaseActivity(), RegionsCustomDialog.RegionsList
                 mainActivityViewModel.getUser()
                 observeDriverActivationStatus()
             } else {
-                startActivity(Intent(this, CreatePasswordActivity::class.java)
+                startActivity(Intent(this, CreatePasswordActivity2::class.java)
                         .putExtra(USER_PHONE_NUMBER, phoneNumber))
             }
 

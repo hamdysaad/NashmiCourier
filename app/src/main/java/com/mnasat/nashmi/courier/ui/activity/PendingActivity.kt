@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
@@ -155,7 +156,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-            val restartApp = Intent(this, LoginActivity::class.java)
+            val restartApp = Intent(this, LoginActivity2::class.java)
             restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK

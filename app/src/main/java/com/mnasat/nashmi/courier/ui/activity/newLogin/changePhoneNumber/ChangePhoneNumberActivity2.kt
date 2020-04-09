@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputPhoneLength
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkTextValidity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.verification.VerificationActivity2
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
@@ -130,7 +131,7 @@ class ChangePhoneNumberActivity2 : BaseActivity(), View.OnClickListener {
             user.isChangingPhone = true
             PrefsUtils.setUserInfo(user, this)
 
-            startActivity(Intent(this, VerificationActivity::class.java)
+            startActivity(Intent(this, VerificationActivity2::class.java)
                     .putExtra(FROM_CHANGE_PHONE_NUMBER, FROM_CHANGE_PHONE_NUMBER)
                     .putExtra(COUNTRY_CODE, newCountryCode)
                     .putExtra(PHONE_NUMBER, newPhoneNumber))

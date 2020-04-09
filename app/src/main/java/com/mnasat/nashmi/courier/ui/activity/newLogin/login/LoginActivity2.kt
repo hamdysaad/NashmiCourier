@@ -17,6 +17,8 @@ import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordA
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
+import com.mnasat.nashmi.courier.ui.activity.newLogin.setUserPassword.SetPasswordActivity2
+import com.mnasat.nashmi.courier.ui.activity.newLogin.verification.VerificationActivity2
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
@@ -114,19 +116,19 @@ class LoginActivity2 : BaseActivity() {
 
             if (!it.response!!.exists!!) {
                 // todo navigate to verification activity and add observeLoginRespoonse in onCreate
-                val intent = Intent(this@LoginActivity2, VerificationActivity::class.java)
+                val intent = Intent(this@LoginActivity2, VerificationActivity2::class.java)
                 startActivity(intent)
                 return@Observer
             }
 
             if (!it.response!!.hasPassword!!) {
-                val intent = Intent(this@LoginActivity2, VerificationActivity::class.java)
+                val intent = Intent(this@LoginActivity2, VerificationActivity2::class.java)
                 startActivity(intent)
                 return@Observer
             }
 
             if (it.response!!.hasPassword!!) {
-                startActivity(Intent(this@LoginActivity2, SetPasswordActivity::class.java))
+                startActivity(Intent(this@LoginActivity2, SetPasswordActivity2::class.java))
 
 
             }
@@ -139,7 +141,7 @@ class LoginActivity2 : BaseActivity() {
         } else {
             LocaleUtils.setLocale(this@LoginActivity2, LocaleUtils.ENGLISH_LANG_CODE)
         }
-        val refresh = Intent(this@LoginActivity2, LoginActivity::class.java)
+        val refresh = Intent(this@LoginActivity2, LoginActivity2::class.java)
         refresh.putExtra(LANGUAGE_CHANGED, "true")
         startActivity(refresh)
         overridePendingTransition(0, 0)

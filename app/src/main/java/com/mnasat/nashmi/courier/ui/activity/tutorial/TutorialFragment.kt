@@ -16,6 +16,7 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.utilis.ARG_SETTING_TUTORIAL
 import com.mnasat.nashmi.courier.utilis.DISPLAYED
@@ -120,7 +121,7 @@ class TutorialFragment : BaseFragment() {
         if (tutorialType == ARG_SETTING_TUTORIAL) {
             activity!!.finish()
         } else {
-            startActivity(Intent(context!!, LoginActivity::class.java))
+            startActivity(Intent(context!!, LoginActivity2::class.java))
             activity!!.finish()
         }
 

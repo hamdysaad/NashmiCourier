@@ -23,6 +23,8 @@ import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputText
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
+import com.mnasat.nashmi.courier.ui.activity.newLogin.verification.VerificationActivity2
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
@@ -79,7 +81,7 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
         super.onBackPressed()
 
         //todo press back to return to loginActivity ??
-        val intent = Intent(this, LoginActivity::class.java)
+        val intent = Intent(this, LoginActivity2::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()
@@ -102,7 +104,7 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             tvForgetPassword -> {
-                startActivity(Intent(this, VerificationActivity::class.java)
+                startActivity(Intent(this, VerificationActivity2::class.java)
                         .putExtra(FORGET_PASSWORD, FORGET_PASSWORD)
                         .putExtra(COUNTRY_CODE, countryCode)
                         .putExtra(PHONE_NUMBER, phoneNumber))
