@@ -57,8 +57,7 @@ class NearbyOrdersFragment : Fragment()
 
     private fun addlisteners() {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+            activity!!.moveTaskToBack(true)
         })
     }
 
