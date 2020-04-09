@@ -51,7 +51,6 @@ import kotlinx.android.synthetic.main.fragment_home.driverOnOrOffContainer
 import kotlinx.android.synthetic.main.fragment_home.driver_new_order_footer
 import kotlinx.android.synthetic.main.fragment_home.header
 import kotlinx.android.synthetic.main.fragment_home.orderItemsContainer
-import kotlinx.android.synthetic.main.fragment_home.orderPanelContainer
 import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
 import kotlinx.android.synthetic.main.fragment_home.rvOrderItems
 import kotlinx.android.synthetic.main.fragment_home.toggleSwitch
@@ -149,7 +148,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     }
 
     private fun displayReceivedOrder() {
-        orderPanelContainer?.visibility = View.GONE
         disableBackButton(rootView, true, activity!!)
         header?.slideDown()
         showViewWithSlideUp(driver_new_order_footer)
@@ -413,10 +411,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
 
         }
 
-        orderPanelContainer.setOnClickListener {
-            (activity as MainActivity).navController!!.navigate(R.id.nearbyOrdersFragment)
-
-        }
     }
 
 
@@ -460,7 +454,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
         header.slideUp()
         hideViewWithSlideDown(driver_new_order_footer)
         hideViewWithSlideDown(orderItemsContainer)
-        orderPanelContainer?.visibility = View.VISIBLE
     }
 
     private fun acceptOrder() {
