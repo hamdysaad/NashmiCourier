@@ -182,6 +182,7 @@
         <activity android:name=".ui.activity.login.LoginActivity2" />
         <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity2" />
         <activity android:name=".ui.activity.verification.VerificationActivity2" />
+        <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity2" />
 
 
         <service android:name=".service.restarter.JobService"
