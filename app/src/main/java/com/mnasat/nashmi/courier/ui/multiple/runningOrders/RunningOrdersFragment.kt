@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import androidx.lifecycle.Observer
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -38,12 +39,26 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         val model = MainActivityViewModel()
         model.getDriverStates()
         model.mLDDriverStateResponse.observe(this, Observer {
-            if(it.response==null)
+            if (it.response == null) {
+                displayNoRunningOrders()
+                return@Observer
+            }
+
+            if (it.response.order.orderStatus == OrderStatus.ASSIGNING_DRIVER) {
+                displayNoRunningOrders()
+                return@Observer
+            }
 
 
+            layoutNoRunningOrders.visibility = View.GONE
             orders.add(it.response)
             initAdapter()
         })
+    }
+
+    private fun displayNoRunningOrders()
+    {
+        layoutNoRunningOrders.visibility = View.VISIBLE
     }
 
     private fun initAdapter() {

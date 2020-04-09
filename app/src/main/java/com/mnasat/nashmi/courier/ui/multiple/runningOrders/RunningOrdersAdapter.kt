@@ -4,12 +4,21 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.TextView
+import androidx.core.content.ContextCompat
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.compensation.bean.Question
+import com.mnasat.nashmi.courier.utilis.identityURL
+import com.shuhart.stepview.StepView
+import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.item_compensation_question.view.*
+import kotlinx.android.synthetic.main.item_running_oder.view.*
+import kotlinx.android.synthetic.main.push_notification_custom_view.view.*
 import java.util.ArrayList
 
 class RunningOrdersAdapter(private var orders: MutableList<Response>,
@@ -25,9 +34,39 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
+        //update data
+        holder.apply {
+            tvClientNAme.text = orders[position].user.fullName
+            tvDeliveryFee.text = orders[position].order.deliveryFee.toString()
+            val statusIndex = orders[position].order.orderStatus - 2
+            stepView.go(statusIndex, true)
+            tvOrderState.text = mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex].toString()
+            Glide.with(mContext).load(identityURL + orders[position].user.profilePictureUrl).into(tvClientImage)
+
+            //customize color
+            when (orders[position].order.orderType.toInt()) {
+                OrderType.PACKAGE -> {
+                    setCustomColor(R.color.international_orange, R.drawable.order_process_international_orange_header)
+                }
+                OrderType.SERVE -> {
+                    setCustomColor(R.color.dark_pink, R.drawable.order_process_dark_pink_header)
+                }
+                OrderType.SEARCH -> {
+                    setCustomColor(R.color.selective_yellow, R.drawable.order_process_selective_yellow_header)
+                }
+                OrderType.MERCHANT -> {
+                    setCustomColor(R.color.brightMaroon, R.drawable.order_process_merchant_header)
+                }
+            }
+
+        }
+
+
+
         holder.itemView.setOnClickListener {
             mListener.onClick(position)
         }
+
 
     }
 
@@ -38,8 +77,24 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
 
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
 
+        internal var tvOrderState: TextView = itemView.findViewById(R.id.tvOrderStateRunningOrder)
+        internal var tvClientNAme: TextView = itemView.findViewById(R.id.tvClientNameRunningOrder)
+        internal var tvClientImage: ImageView = itemView.findViewById(R.id.ivClientImageRunningOrder)
+        internal var tvDeliveryFee: TextView = itemView.findViewById(R.id.tvDeliveryFeeRunningItem)
+        internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
 
-
+        fun setCustomColor(colorId: Int, headerBg: Int) {
+            itemView.clFrameRunningOrder.background = ContextCompat.getDrawable(mContext, headerBg)
+            itemView.stepViewRunningOrder.state
+                    .selectedStepNumberColor(ContextCompat.getColor(mContext, R.color.white))
+                    .selectedCircleColor(ContextCompat.getColor(mContext, colorId))
+                    .selectedTextColor(ContextCompat.getColor(mContext, R.color.white))
+                    .nextStepLineColor(ContextCompat.getColor(mContext, colorId))
+                    .nextTextColor(ContextCompat.getColor(mContext, R.color.darkgray))
+                    .doneStepLineColor(ContextCompat.getColor(mContext, colorId))
+                    .doneCircleColor(ContextCompat.getColor(mContext, colorId))
+                    .commit()
+        }
     }
 
     interface OnOrderClickListener {

@@ -8,6 +8,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.addCallback
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
@@ -356,7 +357,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     }
 
     private fun initUI() {
-//        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+//       (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
 //        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
 //        (activity as MainActivity).setFloatingButtonVisibility(false)
 //        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
@@ -366,6 +367,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     }
 
     private fun addListeners() {
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+        })
 
         btn_detect_location.setOnClickListener {
             if (!::currentLatLng.isInitialized) {

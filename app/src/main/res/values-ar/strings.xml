@@ -453,6 +453,8 @@
     <string name="this_order_farther_than">لا يمكنك قبول طلب ابعد منك بمسافة</string>
     <string name="map">الخريطة</string>
     <string name="running_order">الطلبات الجارية</string>
+    <string name="there_are_no_running_orders_now">لا يوجد طلبات جارية الان</string>
+    <string name="go_to_order_panel">اذهب الي قائمة الطلبات واقبل الطلبات وابداء في التوصيل</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

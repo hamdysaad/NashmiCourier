@@ -18,10 +18,10 @@ class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private va
 
     override fun getItem(position: Int): Fragment {
         return when (position) {
-            0 -> orderPanel
+            0 -> map
             1 -> runningOrder
-            2 -> map
-            else -> orderPanel
+            2 -> orderPanel
+            else -> map
         }
     }
 
@@ -31,9 +31,9 @@ class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private va
 
     override fun getPageTitle(position: Int): CharSequence? {
         return when (position) {
-            0 -> context.getString(R.string.orders_panel)
+            0 -> context.getString(R.string.map)
             1 -> context.getString(R.string.running_order)
-            2 -> context.getString(R.string.map)
+            2 -> context.getString(R.string.orders_panel)
             else -> null
         }
     }

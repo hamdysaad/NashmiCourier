@@ -5,25 +5,14 @@
     android:layout_height="wrap_content"
     android:layout_marginStart="8dp"
     android:layout_marginEnd="8dp"
+    android:id="@+id/clFrameRunningOrder"
     android:layout_marginBottom="8dp"
     android:background="@drawable/order_process_orange_header"
     android:elevation="5dp">
-
-
-    <View
-        android:id="@+id/view_drag_items_order_process"
-        android:layout_width="50dp"
-        android:layout_height="4dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/gray_cornered_bg"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
+    
 
     <TextView
-        android:id="@+id/tv_store_name_slider_order_process"
+        android:id="@+id/tvStoreNameRunningOrder"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
@@ -36,7 +25,6 @@
         app:layout_constraintBottom_toTopOf="@id/cl_container_items_slider_order_process"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/view_drag_items_order_process"
         tools:ignore="HardcodedText" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -78,7 +66,7 @@
                     android:paddingBottom="5dp">
 
                     <TextView
-                        android:id="@+id/tv_order_current_state"
+                        android:id="@+id/tvOrderStateRunningOrder"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/on_way_to_client"
@@ -88,7 +76,7 @@
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <com.shuhart.stepview.StepView
-                        android:id="@+id/step_view_order_process"
+                        android:id="@+id/stepViewRunningOrder"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="20dp"
@@ -96,7 +84,7 @@
                         android:layoutDirection="locale"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/tv_order_current_state"
+                        app:layout_constraintTop_toBottomOf="@id/tvOrderStateRunningOrder"
                         app:sv_animationDuration="1000"
                         app:sv_animationType="All"
                         app:sv_doneCircleColor="@color/colorAccent"
@@ -133,7 +121,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/card_steps_order_process">
 
                 <androidx.cardview.widget.CardView
-                    android:id="@+id/cardview_driver_image_process_order"
+                    android:id="@+id/cardViewClientImageRunningOrder"
                     android:layout_width="50dp"
                     android:layout_height="50dp"
                     android:layout_centerHorizontal="true"
@@ -146,7 +134,7 @@
                     app:layout_constraintTop_toTopOf="parent">
 
                     <ImageView
-                        android:id="@+id/iv_search_driver_loading"
+                        android:id="@+id/ivClientImageRunningOrder"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:contentDescription="@null"
@@ -154,7 +142,7 @@
                 </androidx.cardview.widget.CardView>
 
                 <TextView
-                    android:id="@+id/tv_driver_name_process_order"
+                    android:id="@+id/tvClientNameRunningOrder"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
@@ -166,19 +154,19 @@
                     android:textSize="13sp"
                     app:layout_constraintEnd_toStartOf="@id/ib_bill_order_process"
                     app:layout_constraintHorizontal_bias="0.0"
-                    app:layout_constraintStart_toEndOf="@id/cardview_driver_image_process_order"
-                    app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order" />
+                    app:layout_constraintStart_toEndOf="@id/cardViewClientImageRunningOrder"
+                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
 
                 <TextView
-                    android:id="@+id/tv_order_cost_driver_process"
+                    android:id="@+id/tvDeliveryFeeRunningItem"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:text="@string/_23_sar"
                     android:textColor="@color/darkgray"
                     android:textSize="13sp"
-                    app:layout_constraintStart_toEndOf="@+id/cardview_driver_image_process_order"
-                    app:layout_constraintTop_toBottomOf="@+id/tv_driver_name_process_order" />
+                    app:layout_constraintStart_toEndOf="@+id/cardViewClientImageRunningOrder"
+                    app:layout_constraintTop_toBottomOf="@+id/tvClientNameRunningOrder" />
 
                 <ImageButton
                     android:id="@+id/ib_bill_order_process"
@@ -188,9 +176,9 @@
                     android:contentDescription="@null"
                     android:paddingBottom="5dp"
                     android:elevation="3dp"
-                    app:layout_constraintBottom_toBottomOf="@id/cardview_driver_image_process_order"
+                    app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
                     app:layout_constraintEnd_toStartOf="@id/ib_call_driver_order_process"
-                    app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order"
+                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
                     app:srcCompat="@drawable/ic_chat" />
 
                 <ImageButton
@@ -199,11 +187,11 @@
                     android:layout_height="45dp"
                     android:background="@drawable/phone_oval"
                     android:contentDescription="@null"
-                    android:paddingBottom="5dp"
+                    android:paddingBottom="7dp"
                     android:elevation="3dp"
-                    app:layout_constraintBottom_toBottomOf="@id/cardview_driver_image_process_order"
+                    app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
                     app:layout_constraintEnd_toStartOf="@id/ib_chat_driver_order_process"
-                    app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order"
+                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
                     app:srcCompat="@drawable/ic_phone" />
 
                 <ImageButton
@@ -214,9 +202,9 @@
                     android:contentDescription="@null"
                     android:paddingBottom="5dp"
                     android:elevation="3dp"
-                    app:layout_constraintBottom_toBottomOf="@id/cardview_driver_image_process_order"
+                    app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order"
+                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
                     app:srcCompat="@drawable/ic_bill_order_process" />
 
                 <TextView

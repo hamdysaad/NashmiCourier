@@ -22,5 +22,13 @@
         tools:itemCount="3"
         tools:listitem="@layout/item_running_oder" />
 
+    <include
+        android:id="@+id/layoutNoRunningOrders"
+        layout="@layout/layout_no_running_orders"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -444,6 +444,8 @@
     <string name="this_order_farther_than">you Can not accept order farther than </string>
     <string name="map">map</string>
     <string name="running_order">Running Order</string>
+    <string name="there_are_no_running_orders_now">There are no running orders now</string>
+    <string name="go_to_order_panel">Go to the order panel, accept orders and start delivery</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
