@@ -294,7 +294,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         args.putSerializable(LIST_QUEUE_ORDER_DETAILS, listQueueOrderDetails)
         Navigation
                 .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.mainFragment, args, navOptions)
+                .navigate(R.id.homeFragment, args, navOptions)
     }
 
     override fun onNotificationsFragmentInteraction(type: Int) {

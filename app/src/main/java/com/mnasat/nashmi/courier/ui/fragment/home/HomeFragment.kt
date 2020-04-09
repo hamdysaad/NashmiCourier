@@ -140,10 +140,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
                 return@Observer
             }
 
-            if (orderState.order.orderStatus in DRIVER_ASSIGNED..DELIVERED) {
-                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
-                return@Observer
-            }
+//            if (orderState.order.orderStatus in DRIVER_ASSIGNED..DELIVERED) {
+//                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+//                return@Observer
+//            }
         })
     }
 
