@@ -66,7 +66,8 @@
             android:visibility="gone"
             android:src="@drawable/ic_back"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ContentDescription" />
 
         <View
             android:id="@+id/view_chat_header_seperator"
@@ -100,19 +101,21 @@
             android:paddingBottom="7dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ContentDescription" />
 
         <ImageButton
             android:id="@+id/btnLocation"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:background="@drawable/phone_oval"
+            android:background="@drawable/black_oval"
             android:paddingBottom="7dp"
             android:src="@drawable/ic_location"
             app:layout_constraintBottom_toBottomOf="@+id/btn_call_driver_chat_screen"
             app:layout_constraintEnd_toStartOf="@+id/btn_call_driver_chat_screen"
             app:layout_constraintTop_toTopOf="@+id/btn_call_driver_chat_screen"
-            app:layout_constraintVertical_bias="0.0" />
+            app:layout_constraintVertical_bias="0.0"
+            tools:ignore="ContentDescription" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardview_driver_image_chat_screen"
@@ -164,7 +167,8 @@
             android:background="@drawable/ic_star"
             app:layout_constraintBottom_toBottomOf="@id/tvOwnerName"
             app:layout_constraintStart_toEndOf="@id/tvOwnerName"
-            app:layout_constraintTop_toTopOf="@id/tvOwnerName" />
+            app:layout_constraintTop_toTopOf="@id/tvOwnerName"
+            tools:ignore="ContentDescription" />
 
         <TextView
             android:id="@+id/tvRate"
@@ -176,7 +180,8 @@
             android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="@+id/tvOwnerName"
             app:layout_constraintStart_toEndOf="@+id/iv_star_icon"
-            app:layout_constraintTop_toTopOf="@+id/tvOwnerName" />
+            app:layout_constraintTop_toTopOf="@+id/tvOwnerName"
+            tools:ignore="HardcodedText" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 

@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.compensation.bean.Question
 import com.mnasat.nashmi.courier.utilis.identityURL
+import com.mnasat.nashmi.courier.utilis.makeCall
 import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.item_compensation_question.view.*
@@ -58,7 +59,22 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
                     setCustomColor(R.color.brightMaroon, R.drawable.order_process_merchant_header)
                 }
             }
+        }
 
+        //add listeners
+        holder.itemView.apply {
+            ibBillRunningOrder.setOnClickListener {
+                mListener.onClickBill(position)
+            }
+
+            ibCallRunningOrder.setOnClickListener {
+                mListener.onClickCall(position)
+
+            }
+            ibChatRunningOrder.setOnClickListener {
+                mListener.onClickChat(position)
+
+            }
         }
 
 
@@ -99,6 +115,9 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
 
     interface OnOrderClickListener {
         fun onClick(pos: Int)
+        fun onClickCall(pos: Int)
+        fun onClickBill(pos: Int)
+        fun onClickChat(pos: Int)
     }
 
 }
