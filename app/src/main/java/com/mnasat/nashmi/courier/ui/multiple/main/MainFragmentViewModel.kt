@@ -8,17 +8,19 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeRepo
+import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.Parser
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class MainFragmentViewModel: ViewModel() {
+class MainFragmentViewModel : ViewModel() {
 
     private var repo = MainFragmentRepo()
 
@@ -33,6 +35,7 @@ class MainFragmentViewModel: ViewModel() {
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
     val orderDismissLiveData = MutableLiveData<Boolean>()
     val orderReceivedLiveData = MutableLiveData<Response>()
+    val queueListLiveData = MutableLiveData<ArrayList<Response>>()
 
     fun listenSocketMethods() {
         listenAddToQueue()
@@ -42,8 +45,22 @@ class MainFragmentViewModel: ViewModel() {
         listenDismissOrder()
         listenOrderManualAssigned()
         listenOrderReceived()
+        listenQueueList()
     }
 
+    private fun listenQueueList() {
+        SocketService.instance?.subscribe(RECEIVE_LIST_QUEUE, HubEventListener {
+            val jsonArray = it!!.arguments[0].asJsonArray
+            val queueList = Parser.getOrdersListQueueFromJson(jsonArray.toString())
+            queueListLiveData.postValue(queueList)
+        })
+    }
+
+    fun requestQueueList(filterType: Int) {
+        val requestListQueueModel = RequestListQueueModel()
+        requestListQueueModel.setIsHighestPrice(filterType == OrdersFilter.HIGHEST_PRICE)
+        SocketService.instance?.sendMessage(ORDER_LIST_QUEUE, requestListQueueModel)
+    }
 
     private fun listenOrderReceived() {
         SocketService.instance?.subscribe(RECEIVED_ORDER, HubEventListener {

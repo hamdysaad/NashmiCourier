@@ -6,11 +6,12 @@ import androidx.fragment.app.FragmentStatePagerAdapter
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
 import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
+import com.mnasat.nashmi.courier.ui.multiple.orderPanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment
 
 
 class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private val context: Context) : FragmentStatePagerAdapter(fm) {
-    private var orderPanel = NearbyOrdersFragment()
+    private var orderPanel = OrderPanelFragment()
     private var runningOrder = RunningOrdersFragment()
     private var map = HomeFragment()
 

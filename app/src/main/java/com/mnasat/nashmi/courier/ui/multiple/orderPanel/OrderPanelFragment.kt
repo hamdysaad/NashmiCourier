@@ -4,16 +4,157 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.addCallback
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.HIGHEST_PRICE
+import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NEARBY
+import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
+import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
+import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
+import com.mnasat.nashmi.courier.utilis.LIST_QUEUE_ORDER_DETAILS
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.ORDER_FROM_LIST_QUEUE
+import com.xwray.groupie.GroupAdapter
+import com.xwray.groupie.ViewHolder
+import kotlinx.android.synthetic.main.fragment_nearby_orders.*
 
 
-class OrderPanelFragment : BaseFragment() {
-
+class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersItemClickListener, FragmentLifecycle {
+    private var listQueueAdapter = GroupAdapter<ViewHolder>()
+    private var listQueueData = ArrayList<Response>()
+    private var filterType = OrdersFilter.NEARBY
+    private val mainModel by viewModels<MainFragmentViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_order_panel, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        initUI()
+
+        listenSocketMethods()
+
+        addListeners()
+
+        addObservers()
+
+        initAdapter()
+
+        fetchListQueue()
+
+    }
+
+    private fun listenSocketMethods() {
+        mainModel.listenSocketMethods()
+    }
+
+    private fun initUI() {
+        if (!MainActivity.instance!!.isConnected) {
+            rvListQueue.visibility = View.GONE
+            emptyViewContainer.visibility = View.VISIBLE
+            return
+        }
+    }
+
+    private fun fetchListQueue() {
+        if (!NetworkingUtils.isNetworkConnected)
+            return
+
+        mainModel.requestQueueList(filterType)
+    }
+
+    private fun initAdapter() {
+        listQueueData.clear()
+        listQueueAdapter.clear()
+        rvListQueue.apply {
+            layoutManager = LinearLayoutManager(activity)
+            adapter = listQueueAdapter
+        }
+    }
+
+    private fun addObservers() {
+        mainModel.addedToQueueLiveData.observe(this, Observer {
+            fetchListQueue()
+        })
+
+        mainModel.removedFromQueueLiveData.observe(this, Observer {
+            fetchListQueue()
+        })
+
+        mainModel.queueListLiveData.observe(this, Observer { queueList ->
+            if (queueList == null)
+                return@Observer
+
+            if (queueList.isEmpty()) {
+                rvListQueue.visibility = View.GONE
+                emptyViewContainer.visibility = View.VISIBLE
+                return@Observer
+            }
+
+            rvListQueue.visibility = View.VISIBLE
+            emptyViewContainer.visibility = View.GONE
+            setListQueueData(queueList)
+
+        })
+
+    }
+
+    private fun setListQueueData(listQueueOrders: ArrayList<Response>) {
+        listQueueData.clear()
+        listQueueAdapter.clear()
+        listQueueData.addAll(listQueueOrders)
+        listQueueData.map {
+            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, this))
+        }
+    }
+
+    private fun addListeners() {
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            activity!!.moveTaskToBack(true)
+        })
+
+        tvNearby.setOnClickListener {
+            if (filterType != OrdersFilter.NEARBY) {
+                filterType = OrdersFilter.NEARBY
+                setTapsBackground(tvNearby, tvHighestPrice, NEARBY, activity!!)
+                fetchListQueue()
+            }
+        }
+
+        tvHighestPrice.setOnClickListener {
+            if (filterType != OrdersFilter.HIGHEST_PRICE) {
+                filterType = OrdersFilter.HIGHEST_PRICE
+                setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, activity!!)
+                fetchListQueue()
+            }
+        }
+    }
+
+    override fun onListQueueOrdersItemClick(position: Int) {
+        (activity as MainActivity).navController!!.popBackStack()
+        (activity as MainActivity).navController!!.navigate(R.id.homeFragment, Bundle().apply {
+            putBoolean(ORDER_FROM_LIST_QUEUE, true)
+            putSerializable(LIST_QUEUE_ORDER_DETAILS, listQueueData[position])
+        })
+    }
+
+    override fun onPauseFragment() {
+
+    }
+
+    override fun onResumeFragment() {
+        fetchListQueue()
     }
 
 }
