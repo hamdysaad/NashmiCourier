@@ -206,9 +206,9 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
 
 
                 NashmiApplication.accessToken = it.response!!.accessToken!!
-                NashmiApplication.refreshToken = it.response!!.accessToken!!
+                NashmiApplication.refreshToken = it.response!!.refreshToken!!
                 FastSave.getInstance().saveString(USER_ACCESS_TOKEN,  it.response!!.accessToken!!)
-                FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.accessToken!!)
+                FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.refreshToken!!)
 
                 if (!userDetails.isComplete) {
                     startActivity(Intent(this, CompleteProfileActivity::class.java))
@@ -293,7 +293,7 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
             NashmiApplication.accessToken = userDetails.accessToken
             NashmiApplication.refreshToken = userDetails.refreshToken
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN,  it.response!!.accessToken!!)
-            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.accessToken!!)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.refreshToken!!)
 
 
             if (!userDetails.isComplete) {
