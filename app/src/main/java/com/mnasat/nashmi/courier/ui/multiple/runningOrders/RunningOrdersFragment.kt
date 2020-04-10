@@ -66,6 +66,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
 
             layoutNoRunningOrders.visibility = View.GONE
+            rvRunningOrders.visibility = View.VISIBLE
             orders.add(it.response)
             initAdapter()
         })
@@ -81,6 +82,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     private fun displayNoRunningOrders() {
         layoutNoRunningOrders.visibility = View.VISIBLE
+        rvRunningOrders.visibility = View.GONE
     }
 
     private fun initAdapter() {
