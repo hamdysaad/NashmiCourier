@@ -39,6 +39,7 @@ import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
@@ -69,6 +70,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     private lateinit var currentLatLng: LatLng
     private lateinit var orderState: Response
     private val model by viewModels<HomeViewModel>()
+    private val mainModel by viewModels<MainFragmentViewModel>()
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -119,7 +121,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
 
     private fun listenSocketMethods() {
         Handler().postDelayed({
-            model.listenSocketMethods()
+            mainModel.listenSocketMethods()
         }, 1000)
     }
 
@@ -464,7 +466,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
 
         })
 
-        model.orderReceivedLiveData.observe(this, Observer {
+        mainModel.orderReceivedLiveData.observe(this, Observer {
             orderState = it
             displayReceivedOrder()
         })
@@ -481,24 +483,24 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
             PolygonUtils.drawPolygonsGeometryMap(map, it.response?.geometries!!)
         })
 
-        model.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
+        mainModel.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
             ordersPoints.putAll(newHeatPoint)
             updateHeatMap()
         })
 
-        model.removedFromQueueLiveData.observe(this, Observer { removedOrderId ->
+        mainModel.removedFromQueueLiveData.observe(this, Observer { removedOrderId ->
             ordersPoints.remove(removedOrderId)
             updateHeatMap()
         })
 
-        model.manualAssignLiveData.observe(this, Observer {
+        mainModel.manualAssignLiveData.observe(this, Observer {
             acceptOrder()
         })
 
-        model.orderDeclinedLiveData.observe(this, Observer {
+        mainModel.orderDeclinedLiveData.observe(this, Observer {
         })
 
-        model.orderDismissLiveData.observe(this, Observer {
+        mainModel.orderDismissLiveData.observe(this, Observer {
             dismissOrderView()
         })
 

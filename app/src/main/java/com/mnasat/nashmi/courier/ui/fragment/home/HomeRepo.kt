@@ -8,13 +8,6 @@ import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 class HomeRepo : BaseRepository() {
 
 
-
-    suspend fun getDirectionsTo(origin: String, destination: String, key: String): Any {
-        return callApi(call = {
-            ApiManager().networkInterface.getDirectionToAsync(ApiUrls.GOOGLE_MAPS_DIRECTIONS_API, origin, destination, key).await()
-        })
-    }
-
     suspend fun getHeatPoint(latitude:Double,longitude:Double): Any {
         return callApi(call = {
             ApiManager().networkInterface.getOrdersHitMapAsync(latitude,longitude).await()

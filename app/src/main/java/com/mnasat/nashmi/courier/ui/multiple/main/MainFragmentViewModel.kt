@@ -3,11 +3,18 @@ package com.mnasat.nashmi.courier.ui.multiple.main
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.android.gms.maps.model.LatLng
+import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeRepo
+import com.mnasat.nashmi.courier.utilis.Parser
+import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -18,6 +25,73 @@ class MainFragmentViewModel: ViewModel() {
     val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val errorMessage = MutableLiveData<String>()
+
+    //socket observers
+    val addedToQueueLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+    val removedFromQueueLiveData = MutableLiveData<String>()
+    val manualAssignLiveData = MutableLiveData<Boolean>()
+    val orderDeclinedLiveData = MutableLiveData<JsonObject>()
+    val orderDismissLiveData = MutableLiveData<Boolean>()
+    val orderReceivedLiveData = MutableLiveData<Response>()
+
+    fun listenSocketMethods() {
+        listenAddToQueue()
+        listenRemoveFromQueue()
+        listenOrderDeclined()
+        listenOrderManualAssigned()
+        listenDismissOrder()
+        listenOrderManualAssigned()
+        listenOrderReceived()
+    }
+
+
+    private fun listenOrderReceived() {
+        SocketService.instance?.subscribe(RECEIVED_ORDER, HubEventListener {
+            val jsonData = it!!.arguments[0].asJsonObject
+            val orderState = Parser.getClientDataFromJson(jsonData.toString())
+            orderReceivedLiveData.postValue(orderState)
+        })
+    }
+
+    private fun listenDismissOrder() {
+        SocketService.instance?.subscribe(ORDERED_DISMISSED, HubEventListener {
+            if (it!!.arguments[0] != null) {
+                orderDismissLiveData.postValue(true)
+            }
+        })
+    }
+
+    private fun listenOrderDeclined() {
+        SocketService.instance?.subscribe(ORDER_DECLINED, HubEventListener {
+            val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
+            orderDeclinedLiveData.postValue(statusObject!!)
+        })
+    }
+
+    private fun listenOrderManualAssigned() {
+        SocketService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
+            manualAssignLiveData.postValue(true)
+        })
+    }
+
+    private fun listenAddToQueue() {
+        SocketService.instance?.subscribe(ITEM_ADDED_TO_LIST_QUEUE, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val orderId = jsonObject!!.get("orderId").asString
+            val latitude = jsonObject.get("latitude").asDouble
+            val longitude = jsonObject.get("longitude").asDouble
+            addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+        })
+    }
+
+    private fun listenRemoveFromQueue() {
+        SocketService.instance?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val orderId = jsonObject!!.get("orderId").asString
+            removedFromQueueLiveData.postValue(orderId)
+        })
+    }
+
 
     fun getDriverStatus() {
         viewModelScope.launch(Dispatchers.Main) {
