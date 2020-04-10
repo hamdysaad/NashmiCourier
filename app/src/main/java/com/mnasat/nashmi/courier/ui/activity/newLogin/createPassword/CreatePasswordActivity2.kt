@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextIsEmpty
@@ -187,37 +188,57 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
 
     private fun observeSetUserPasswordResponse2() {
 
-        viewModel.changePasswordLiveData.observe(this, Observer {
-            if (it?.response == null) return@Observer
-            userDetails.numberWithoutCountryCode = numberWithoutCountryCode
-            userDetails.countryCode = countryCode!!
-            userDetails.verified = true
-            userDetails.accessToken = it.response!!.accessToken!!
-            userDetails.refreshToken = it.response!!.refreshToken!!
-            userDetails.isComplete = it.response!!.isComplete!!
-            userDetails.isActivated = it.response!!.isActivated!!
-            userDetails.isSuspended = it.response!!.isSuspended!!
-            userDetails.hasPassword = it.response!!.hasPassword!!
-            userDetails.enteredPassword = true
-            PrefsUtils.setUserInfo(userDetails, this)
+            viewModel.userPasswordLiveData.observe(this, Observer {
+                if (it?.response == null) return@Observer
+
+                userDetails.numberWithoutCountryCode = numberWithoutCountryCode
+                userDetails.countryCode = countryCode!!
+                userDetails.verified = true
+                userDetails.accessToken = it.response!!.accessToken!!
+                userDetails.refreshToken = it.response!!.refreshToken!!
+                userDetails.isComplete = it.response!!.isComplete!!
+                userDetails.isActivated = it.response!!.isActivated!!
+                userDetails.isSuspended = it.response!!.isSuspended!!
+                userDetails.hasPassword = it.response!!.hasPassword!!
+                userDetails.enteredPassword = true
+                PrefsUtils.setUserInfo(userDetails, this)
 
 
-            NashmiApplication.accessToken = userDetails.accessToken
-            NashmiApplication.refreshToken = userDetails.refreshToken
+                NashmiApplication.accessToken = it.response!!.accessToken!!
+                NashmiApplication.refreshToken = it.response!!.accessToken!!
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN,  it.response!!.accessToken!!)
+                FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.accessToken!!)
 
+                if (!userDetails.isComplete) {
+                    startActivity(Intent(this, CompleteProfileActivity::class.java))
+                    finish()
+                    return@Observer
+                }
 
-            if (!userDetails.isComplete) {
-                startActivity(Intent(this, CompleteProfileActivity::class.java))
-                finish()
+                if ( it.response!!.isSuspended!! || !it.response!!.isActivated!!) {
+                startActivity(Intent(this, PendingActivity::class.java))
+                this.finish()
                 return@Observer
             }
 
-            if (userDetails.isForgetPassword) {
-                val user = PrefsUtils.getUserInfo(this)
-                user.isForgetPassword = false
-                PrefsUtils.setUserInfo(user, this)
+                if (userDetails.isForgetPassword) {
+                    val user = PrefsUtils.getUserInfo(this)
+                    user.isForgetPassword = false
+                    PrefsUtils.setUserInfo(user, this)
 //                Handler().postDelayed({
 
+                    val intent = Intent(this, MainActivity::class.java)
+                    intent.flags =
+                            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(intent)
+                    hideKeyboard(this)
+                    finish()
+
+//                }, TWO_SECOND)
+
+                }
+
+//            navigate to MainActivity when something goes wrong to prevent getting stuck
                 val intent = Intent(this, MainActivity::class.java)
                 intent.flags =
                         Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -225,23 +246,11 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
                 hideKeyboard(this)
                 finish()
 
-//                }, TWO_SECOND)
-
-            }
-
-//            navigate to MainActivity when something goes wrong to prevent getting stuck
-            val intent = Intent(this, MainActivity::class.java)
-            intent.flags =
-                    Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
-            hideKeyboard(this)
-            finish()
 
 
 
+            })
 
-
-        })
 
 
     }
@@ -282,12 +291,19 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
 
             NashmiApplication.accessToken = userDetails.accessToken
             NashmiApplication.refreshToken = userDetails.refreshToken
-
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN,  it.response!!.accessToken!!)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.accessToken!!)
 
 
             if (!userDetails.isComplete) {
                 startActivity(Intent(this, CompleteProfileActivity::class.java))
                 finish()
+                return@Observer
+            }
+
+            if ( it.response!!.isSuspended!! || !it.response!!.isActivated!!) {
+                startActivity(Intent(this, PendingActivity::class.java))
+                this.finish()
                 return@Observer
             }
 

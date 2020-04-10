@@ -318,7 +318,7 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
 
     private fun login() {
         val user = User()
-        user.phoneNumber = "$countryCode$phoneNumber"
+        user.phoneNumber = "+$countryCode$phoneNumber"
         model!!.addUser(user)
         model!!.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
             user.accessToken = it!!.response.access_token
@@ -327,9 +327,12 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
             user.isActivated = it.response.isActivated
             user.isSuspended = it.response.isSuspended
 
+            PrefsUtils.setUserInfo(user, this)
+
             NashmiApplication.accessToken = user.accessToken
             NashmiApplication.refreshToken = user.refreshToken
-
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN,   it!!.response.access_token)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
         })
     }
 
