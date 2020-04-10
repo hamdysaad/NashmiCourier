@@ -122,10 +122,13 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private fun listenSocketMethods() {
         Handler().postDelayed({
             mainModel.listenSocketMethods()
-        }, 1000)
+        }, 500)
     }
 
     private fun getDriverState() {
+        if (!MainActivity.instance!!.isConnected)
+            return
+
         val model = MainActivityViewModel()
         model.getDriverStates()
         model.mLDDriverStateResponse.observe(this, Observer {
@@ -518,7 +521,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
 
         model.errorMessage.observe(this, Observer {
-            doToast(context!!, it)
+            // doToast(context!!, it)
         })
     }
 
