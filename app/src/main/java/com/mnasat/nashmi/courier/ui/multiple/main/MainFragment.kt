@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.multiple.main
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,6 +17,7 @@ import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
 import com.mnasat.nashmi.courier.utilis.*
@@ -47,6 +49,8 @@ class MainFragment : BaseFragment() {
 
         setSpecificTab()
 
+        listenSocketMethods()
+
         addListeners()
 
         addObservers()
@@ -54,6 +58,11 @@ class MainFragment : BaseFragment() {
         getCurrentLocation()
 
         getDriverStatus()
+
+    }
+
+    private fun listenSocketMethods() {
+        model.listenSocketMethods()
     }
 
     private fun addObservers() {
@@ -74,6 +83,8 @@ class MainFragment : BaseFragment() {
             MainActivity.instance!!.isConnected = it.response.isOnline
             SocketService.instance!!.updateForegroundService(it.response.isOnline)
         })
+
+
     }
 
     private fun getDriverStatus() {

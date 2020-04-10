@@ -46,14 +46,21 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     private fun addObservers() {
 
-        mainFragmentModel.receiveMessageResponse.observe(this, Observer {
+        mainFragmentModel.orderStatusResponse.observe(this, Observer {
+            getRunningOrders()
         })
 
         mainFragmentModel.isOrderCanceled.observe(this, Observer {
             getRunningOrders()
         })
 
+        mainFragmentModel.closeOrderBySystemResponse.observe(this, Observer {
+            getRunningOrders()
+        })
+
         mainActivityModel.mLDDriverStateResponse.observe(this, Observer {
+            orders.clear()
+
             if (it.response == null) {
                 displayNoRunningOrders()
                 return@Observer
@@ -100,6 +107,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClick(pos: Int) {
+        (activity as MainActivity).navController!!.popBackStack()
         (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
     }
 

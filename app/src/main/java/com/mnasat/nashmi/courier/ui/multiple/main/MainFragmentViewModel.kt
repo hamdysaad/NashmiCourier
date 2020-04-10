@@ -36,6 +36,7 @@ class MainFragmentViewModel : ViewModel() {
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
     val orderDismissLiveData = MutableLiveData<Boolean>()
     val orderReceivedLiveData = MutableLiveData<Response>()
+    val closeOrderBySystemResponse = MutableLiveData<Boolean>()
     val queueListLiveData = MutableLiveData<ArrayList<Response>>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
     val orderStatusResponse = MutableLiveData<JsonObject>()
@@ -56,11 +57,18 @@ class MainFragmentViewModel : ViewModel() {
         listenReceiveMessage()
         listenToOrderCanceled()
         listenOrderStatus()
+        listenCloseOrderBySystem()
     }
 
     private fun listenToOrderCanceled() {
         SocketService.instance?.subscribe(ORDERED_CANCELED, HubEventListener {
             isOrderCanceled.postValue(true)
+        })
+    }
+
+    private fun listenCloseOrderBySystem() {
+        SocketService.instance?.subscribe(CLOSE_ORDER_BY_SYSTEM, HubEventListener {
+            closeOrderBySystemResponse.postValue(true)
         })
     }
 
