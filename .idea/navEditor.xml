@@ -245,6 +245,18 @@
                       </LayoutPositions>
                     </value>
                   </entry>
+                  <entry key="orderPanelFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="-863" />
+                            <option name="y" value="344" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
                   <entry key="orderProcessFragment">
                     <value>
                       <LayoutPositions>

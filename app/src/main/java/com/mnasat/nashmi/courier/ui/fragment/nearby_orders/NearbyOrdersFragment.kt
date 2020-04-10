@@ -16,6 +16,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
+import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
+import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder

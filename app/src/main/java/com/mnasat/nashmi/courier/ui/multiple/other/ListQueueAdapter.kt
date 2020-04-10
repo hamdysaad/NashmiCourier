@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.fragment.nearby_orders
+package com.mnasat.nashmi.courier.ui.multiple.other
 
 import android.annotation.SuppressLint
 import android.content.Context
