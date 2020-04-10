@@ -442,6 +442,11 @@
     <string name="invalid_national_id">InValid national ID, Please Change it</string>
     <string name="order_in_rest_is_ready_receive_it">The order is ready in the store.Receipt it</string>
     <string name="this_order_farther_than">you Can not accept order farther than </string>
+    <string name="please_complete_your_profile">Please complete your profile</string>
+    <string name="please_create_a_password">Please create password</string>
+    <string name="you_can_retry_after">You can retry after</string>
+    <string name="seconds">Seconds</string>
+    <string name="you_can_retry_now">You can retry now</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

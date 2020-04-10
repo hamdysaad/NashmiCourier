@@ -27,13 +27,13 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword.CreatePasswordActivity2
-import com.mnasat.nashmi.courier.ui.activity.newLogin.setUserPassword.SetPasswordActivity2
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity2
 import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
+import com.mnasat.nashmi.courier.ui.activity.newLogin.completeProfile.CompleteProfileActivity2
+import com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword.CreatePasswordActivity2
+import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
+import com.mnasat.nashmi.courier.ui.activity.newLogin.setUserPassword.SetPasswordActivity2
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
@@ -45,6 +45,8 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
 
     private lateinit var auth: FirebaseAuth
 
+    var enableBack = false
+    var timeRemaining = 0L
     private var storedVerificationId: String? = ""
     private var countryCode: String? = ""
     private var phoneNumber: String? = ""
@@ -65,9 +67,9 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
     private var dialog: AlertDialog? = null
 
     internal var cTimer: CountDownTimer? = null
-    private var fromForgetPassword = ""
 
     lateinit var userDetails: User
+    var activityName : String?= ""
 
     lateinit var rootView: View
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,10 +81,12 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
         userDetails.verified = false
 
         dialog = SpotsDialog.Builder().setCancelable(false).setContext(this).build()
+        activityName = intent?.getStringExtra("ActivityName")
+        Log.d("TestingLogin", activityName.toString())
 
         initLoginCallBacks()
         Log.d("TestingPhone ", userDetails.phoneNumber)
-        loginWithFirebase(this@VerificationActivity2, "+"+userDetails.phoneNumber, callbacks!!)
+        loginWithFirebase(this@VerificationActivity2, "+" + userDetails.phoneNumber, callbacks!!)
 
         rootView = findViewById(R.id.root)
         etFirstNumberFromLeft.requestFocus()
@@ -181,8 +185,7 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
                 }
             }
             R.id.btnEdit -> {
-                //todo onbackpressed
-                finish()
+                onBackPressed()
             }
             R.id.tvResendVeri -> {
 
@@ -193,14 +196,23 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
 
                 countDownTimer()
                 dialog?.show()
-                loginWithFirebase(this, "+"+userDetails.phoneNumber, callbacks!!)
+                loginWithFirebase(this, "+" + userDetails.phoneNumber, callbacks!!)
 
             }
         }
     }
 
     override fun onBackPressed() {
-        doToast(this, getString(R.string.wait_your_sms_code_in_its_way))
+
+        if(enableBack){
+            var className = Class.forName(activityName!!)
+            val intent = Intent(this@VerificationActivity2, className)
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or  Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish()
+            return
+        }
+        doToast(this, getString(R.string.wait_your_sms_code_in_its_way) +" "+ getString(R.string.you_can_retry_after)+" $timeRemaining "+getString(R.string.seconds))
         return
     }
 
@@ -331,7 +343,7 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
 
             NashmiApplication.accessToken = user.accessToken
             NashmiApplication.refreshToken = user.refreshToken
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN,   it!!.response.access_token)
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it!!.response.access_token)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
         })
     }
@@ -356,11 +368,14 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
                 tvResendVeri.isEnabled = false
                 tvResendVeri.setTextColor(resources.getColor(R.color.paynegrey))
                 tvTimer.setTextColor(resources.getColor(R.color.selectiveyellow))
+                timeRemaining =  millisUntilFinished / 1000
                 tvTimer.text = "Wait 00:" + millisUntilFinished / 1000
             }
 
             override fun onFinish() {
                 tvResendVeri.isEnabled = true
+                enableBack = true
+                doToast(this@VerificationActivity2, getString(R.string.you_can_retry_now))
                 tvResendVeri.setTextColor(resources.getColor(R.color.selectiveyellow))
                 tvTimer.setTextColor(resources.getColor(R.color.paynegrey))
             }

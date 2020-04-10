@@ -86,9 +86,6 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
     }
 
     override fun onBackPressed() {
-        super.onBackPressed()
-
-        //todo press back to return to loginActivity ??
         val intent = Intent(this, LoginActivity2::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
@@ -114,10 +111,10 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
             tvForgetPassword -> {
                 user.isForgetPassword = true
                 PrefsUtils.setUserInfo(user, this)
-                startActivity(Intent(this, VerificationActivity2::class.java)
-                        .putExtra(FORGET_PASSWORD, FORGET_PASSWORD)
-                        .putExtra(COUNTRY_CODE, countryCode)
-                        .putExtra(PHONE_NUMBER, phoneNumber))
+                val intent = Intent(this, VerificationActivity2::class.java)
+                intent.putExtra("ActivityName", SetPasswordActivity2::class.java.name.toString())
+                startActivity(intent)
+                this@SetPasswordActivity2.finish()
             }
             btnConfirm -> {
                 if (checkValidation()) {

@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.activity.completeprofile
+package com.mnasat.nashmi.courier.ui.activity.newLogin.completeProfile
 
 import android.app.Activity
 import androidx.lifecycle.Observer
@@ -10,7 +10,6 @@ import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_complete_profile.*
 import android.graphics.BitmapFactory
@@ -21,21 +20,16 @@ import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
-import com.mnasat.nashmi.courier.model.regions.City
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
+import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword.CreatePasswordActivity2
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
-import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_change_phone_number.*
-import kotlinx.android.synthetic.main.fragment_add_compensation.*
-import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
@@ -411,6 +405,11 @@ class CompleteProfileActivity2 : BaseActivity(), RegionsCustomDialog.RegionsList
         user.nationalId = et_idNumber.text.toString().trim()
 
         return true
+    }
+
+    override fun onBackPressed() {
+        doToast(this, getString(R.string.please_complete_your_profile))
+        return
     }
 
 }

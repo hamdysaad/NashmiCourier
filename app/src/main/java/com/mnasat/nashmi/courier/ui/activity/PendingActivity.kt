@@ -177,4 +177,11 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         user.nationalId = it.nationalId
         PrefsUtils.setUserInfo(user, this!!)
     }
+
+    override fun onBackPressed() {
+        val intent = Intent(this, LoginActivity2::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
+    }
 }

@@ -117,12 +117,14 @@ class LoginActivity2 : BaseActivity() {
             if (!it.response!!.exists!!) {
                 // todo navigate to verification activity and add observeLoginRespoonse in onCreate
                 val intent = Intent(this@LoginActivity2, VerificationActivity2::class.java)
+                intent.putExtra("ActivityName", LoginActivity2::class.java.name.toString())
                 startActivity(intent)
                 return@Observer
             }
 
             if (!it.response!!.hasPassword!!) {
                 val intent = Intent(this@LoginActivity2, VerificationActivity2::class.java)
+                intent.putExtra("ActivityName", LoginActivity2::class.java.name.toString())
                 startActivity(intent)
                 return@Observer
             }

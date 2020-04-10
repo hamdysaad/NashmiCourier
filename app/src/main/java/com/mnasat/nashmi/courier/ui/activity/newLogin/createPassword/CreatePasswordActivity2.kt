@@ -105,7 +105,8 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
     }
 
     override fun onBackPressed() {
-        super.onBackPressed()
+        doToast(this, getString(R.string.please_create_a_password))
+        return
     }
 
     private fun checkTextValidity(editTextChanges: EditText, editText1: EditText, editText2: EditText) {
