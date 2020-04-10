@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.multiple.orderPanel
 
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -53,12 +54,14 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
         initAdapter()
 
-        fetchListQueue()
 
     }
 
     private fun listenSocketMethods() {
-        mainModel.listenSocketMethods()
+        Handler().postDelayed({
+            mainModel.listenSocketMethods()
+            fetchListQueue()
+        }, 500)
     }
 
     private fun initUI() {

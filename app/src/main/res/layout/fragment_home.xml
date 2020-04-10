@@ -199,12 +199,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:layout_marginBottom="15dp"
+        android:layout_marginBottom="5dp"
         android:background="@color/fui_transparent"
         android:src="@drawable/detect_location"
         android:visibility="visible"
-        app:layout_constraintBottom_toTopOf="@+id/driverOnOrOffContainer"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         tools:ignore="ContentDescription" />
 
     <LinearLayout

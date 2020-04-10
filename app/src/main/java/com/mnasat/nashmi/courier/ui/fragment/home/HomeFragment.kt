@@ -357,8 +357,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private fun addListeners() {
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+            navigateToOrderPanel()
         })
 
         btn_detect_location.setOnClickListener {
@@ -418,6 +417,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         dismissOrderView()
 
+        navigateToOrderPanel()
+    }
+
+    private fun navigateToOrderPanel() {
         (activity as MainActivity).navController!!.popBackStack()
         (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
     }
@@ -465,6 +468,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         })
 
+
         mainModel.orderReceivedLiveData.observe(this, Observer {
             orderState = it
             displayReceivedOrder()
@@ -497,10 +501,20 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
 
         mainModel.orderDeclinedLiveData.observe(this, Observer {
+            navigateToOrderPanel()
+        })
+
+        mainModel.isOrderCanceled.observe(this, Observer {
+            navigateToOrderPanel()
+        })
+
+        mainModel.isStoreCanceled.observe(this, Observer {
+            navigateToOrderPanel()
         })
 
         mainModel.orderDismissLiveData.observe(this, Observer {
             dismissOrderView()
+            navigateToOrderPanel()
         })
 
         model.errorMessage.observe(this, Observer {

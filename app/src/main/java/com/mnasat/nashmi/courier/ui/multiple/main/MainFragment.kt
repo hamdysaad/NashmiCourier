@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.multiple.main
 
 import android.os.Bundle
+import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -62,7 +63,9 @@ class MainFragment : BaseFragment() {
     }
 
     private fun listenSocketMethods() {
-        model.listenSocketMethods()
+        Handler().postDelayed({
+            model.listenSocketMethods()
+        }, 500)
     }
 
     private fun addObservers() {

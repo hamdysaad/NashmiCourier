@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.multiple.runningOrders
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -80,7 +81,9 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun listenSocketMethods() {
-        mainFragmentModel.listenSocketMethods()
+        Handler().postDelayed({
+            mainFragmentModel.listenSocketMethods()
+        }, 500)
     }
 
     private fun getRunningOrders() {
