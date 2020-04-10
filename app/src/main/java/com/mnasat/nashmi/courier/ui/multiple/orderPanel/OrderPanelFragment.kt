@@ -11,8 +11,10 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NEARBY
@@ -142,15 +144,35 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     override fun onListQueueOrdersItemClick(position: Int) {
-        if (FastSave.getInstance().getString(ORDER_ID, "").isNotEmpty()) {
-            showErrorToast(activity!!, getString(R.string.you_have_running_order))
+        if (!checkInternet(context!!)) {
             return
         }
 
+        val model = MainActivityViewModel()
+        model.getDriverStates()
+        model.mLDDriverStateResponse.observe(this, Observer {
+            if (it.response == null) {
+                navigateToHome(listQueueData[position])
+                return@Observer
+            }
+
+            if (it.response.order.orderStatus == OrderStatus.ASSIGNING_DRIVER) {
+                navigateToHome(listQueueData[position])
+                return@Observer
+            }
+
+
+            showErrorToast(activity!!, getString(R.string.you_have_running_order))
+        })
+
+
+    }
+
+    fun navigateToHome(response: Response) {
         (activity as MainActivity).navController!!.popBackStack()
         (activity as MainActivity).navController!!.navigate(R.id.homeFragment, Bundle().apply {
             putBoolean(ORDER_FROM_LIST_QUEUE, true)
-            putSerializable(LIST_QUEUE_ORDER_DETAILS, listQueueData[position])
+            putSerializable(LIST_QUEUE_ORDER_DETAILS, response)
         })
     }
 

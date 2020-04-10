@@ -57,7 +57,7 @@ import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
 import java.util.ArrayList
 
 
-class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
+class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
     private lateinit var rootView: View
@@ -418,7 +418,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
 
         dismissOrderView()
 
-
+        (activity as MainActivity).navController!!.popBackStack()
+        (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
     }
 
     private fun dismissOrderView() {
@@ -458,8 +459,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback , FragmentLifecycle {
     }
 
     private fun addObservers() {
-
-
 
 
         model.getDirectionLiveData.observe(this, Observer {
