@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.multiple.main
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -36,6 +37,11 @@ class MainFragmentViewModel : ViewModel() {
     val orderDismissLiveData = MutableLiveData<Boolean>()
     val orderReceivedLiveData = MutableLiveData<Response>()
     val queueListLiveData = MutableLiveData<ArrayList<Response>>()
+    val receiveMessageResponse = MutableLiveData<Boolean>()
+    val orderStatusResponse = MutableLiveData<JsonObject>()
+    var isOrderCanceled = MutableLiveData<Boolean>()
+    var isStoreCanceled = MutableLiveData<Boolean>()
+
 
     fun listenSocketMethods() {
         listenAddToQueue()
@@ -46,6 +52,35 @@ class MainFragmentViewModel : ViewModel() {
         listenOrderManualAssigned()
         listenOrderReceived()
         listenQueueList()
+        listenToStoreCanceled()
+        listenReceiveMessage()
+        listenToOrderCanceled()
+        listenOrderStatus()
+    }
+
+    private fun listenToOrderCanceled() {
+        SocketService.instance?.subscribe(ORDERED_CANCELED, HubEventListener {
+            isOrderCanceled.postValue(true)
+        })
+    }
+
+    private fun listenOrderStatus() {
+        SocketService.instance?.subscribe(ORDER_STATUS_UPDATED, HubEventListener {
+            val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
+            orderStatusResponse.postValue(statusObject!!)
+        })
+    }
+
+    private fun listenToStoreCanceled() {
+        SocketService.instance?.subscribe(STORE_ORDER_CANCELED, HubEventListener {
+            isStoreCanceled.postValue(true)
+        })
+    }
+
+    private fun listenReceiveMessage() {
+        SocketService.instance?.subscribe(RECEIVE_MESSAGE, HubEventListener {
+            receiveMessageResponse.postValue(true)
+        })
     }
 
     private fun listenQueueList() {

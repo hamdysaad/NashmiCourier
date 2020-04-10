@@ -41,7 +41,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
             tvDeliveryFee.text = orders[position].order.deliveryFee.toString()
             val statusIndex = orders[position].order.orderStatus - 2
             stepView.go(statusIndex, true)
-            tvOrderState.text = mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex].toString()
+            tvOrderState.text = mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex - 1].toString()
             Glide.with(mContext).load(identityURL + orders[position].user.profilePictureUrl).into(tvClientImage)
 
             //customize color

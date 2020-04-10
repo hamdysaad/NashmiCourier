@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
@@ -14,6 +15,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.ARG_COURIER
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
@@ -23,6 +25,8 @@ import kotlinx.android.synthetic.main.fragment_running_orders.*
 
 class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
     private var orders = mutableListOf<Response>()
+    private val mainFragmentModel by viewModels<MainFragmentViewModel>()
+    private val mainActivityModel by viewModels<MainActivityViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -34,12 +38,22 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         getRunningOrders()
 
+        listenSocketMethods()
+
+        addObservers()
+
     }
 
-    private fun getRunningOrders() {
-        val model = MainActivityViewModel()
-        model.getDriverStates()
-        model.mLDDriverStateResponse.observe(this, Observer {
+    private fun addObservers() {
+
+        mainFragmentModel.receiveMessageResponse.observe(this, Observer {
+        })
+
+        mainFragmentModel.isOrderCanceled.observe(this, Observer {
+            getRunningOrders()
+        })
+
+        mainActivityModel.mLDDriverStateResponse.observe(this, Observer {
             if (it.response == null) {
                 displayNoRunningOrders()
                 return@Observer
@@ -55,6 +69,14 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
             orders.add(it.response)
             initAdapter()
         })
+    }
+
+    private fun listenSocketMethods() {
+        mainFragmentModel.listenSocketMethods()
+    }
+
+    private fun getRunningOrders() {
+        mainActivityModel.getDriverStates()
     }
 
     private fun displayNoRunningOrders() {

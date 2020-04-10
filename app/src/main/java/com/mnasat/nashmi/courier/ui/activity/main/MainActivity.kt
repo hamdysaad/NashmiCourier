@@ -79,6 +79,7 @@ import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFrag
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
+import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
@@ -420,6 +421,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isBankAccountFragment = false
         var instance: MainActivity? = null
     }
+
     var user: User = User()
 
     private var counter = 0
@@ -832,8 +834,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun navigateToHome() {
-        navController?.popBackStack(R.id.homeFragment, true)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.mainFragment)
+        navController?.popBackStack()
+        navController?.navigate(R.id.mainFragment, Bundle().apply {
+            putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
+        })
     }
 
     private fun popUpFragment() {
@@ -1011,7 +1015,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ivProfilePicture = findViewById(R.id.iv_profile_picture_menu)
         btnOpenIdentity = findViewById(R.id.btnOpenIdentity)
 
-        btnOpenIdentity!!.setOnClickListener{
+        btnOpenIdentity!!.setOnClickListener {
             IdentityDialog().showDialog(this)
 
         }
