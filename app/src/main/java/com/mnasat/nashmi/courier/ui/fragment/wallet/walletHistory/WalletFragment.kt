@@ -16,8 +16,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
@@ -150,8 +150,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         sharedViewModel.walletValueLiveData.observe(activity!!, Observer {
             if (isAdded && it != null) {
                 tv_wallet_value_wallet_main.text = it.toString()
-                if (NetworkingUtils.isNetworkConnected)
-                    model.getTransactionHistory()
+                //if (NetworkingUtils.isNetworkConnected)
+                    //model.getTransactionHistory()
             }
         })
     }
