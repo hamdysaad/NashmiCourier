@@ -1,7 +1,8 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
+/*import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes*/
 import android.annotation.SuppressLint
-import androidx.lifecycle.Observer
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -12,27 +13,27 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.provider.Settings
-import androidx.annotation.IdRes
-import com.google.android.material.navigation.NavigationView
-import androidx.core.content.ContextCompat
-import androidx.core.view.GravityCompat
-import androidx.appcompat.app.ActionBarDrawerToggle
 import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.annotation.IdRes
+import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.core.content.ContextCompat
+import androidx.core.view.GravityCompat
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
-import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
-import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
+import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
@@ -52,25 +53,27 @@ import com.mnasat.nashmi.courier.service.restarter.JobService
 import com.mnasat.nashmi.courier.service.restarter.RestartServiceBroadcastReceiver
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
-import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword.CreatePasswordActivity2
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
+import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.identityDialog.IdentityDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
-import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
+import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
+import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
+import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
@@ -81,14 +84,12 @@ import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragme
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
+import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
+import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
-import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
-/*import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.UserAttributes*/
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -97,7 +98,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import org.json.JSONObject
-import java.util.ArrayList
+import java.util.*
 import kotlin.coroutines.CoroutineContext
 
 
@@ -500,6 +501,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         registerBroadcastReceiver()
         observeSupportNotifications()
         addSideMenuListeners()
+        loadInitialAPI()
 
         //TODO()register broadcast here
 //        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -522,6 +524,23 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         launchServiceThroughBroadcast()
 
+    }
+
+    private fun loadInitialAPI() {
+
+        //general config
+        val model = HomeViewModel()
+        model.getGeneralConfiguration()
+        model.getGeneralConfigLiveData.observe(this, Observer {
+            GeneralConfig.instance = it.response!!
+
+        })
+
+        //polygon points
+        model.getPolygonsGeometry()
+        model.getPolygonsLiveData.observe(this, Observer { it ->
+            PolygonUtils.saveGeometricPolygon(it.response?.geometries!!)
+        })
     }
 
     private fun addSideMenuListeners() {

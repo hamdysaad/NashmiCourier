@@ -31,8 +31,8 @@ import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
-import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
@@ -44,17 +44,7 @@ import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
-import kotlinx.android.synthetic.main.fragment_home.btn_detect_location
-import kotlinx.android.synthetic.main.fragment_home.driver_new_order_footer
-import kotlinx.android.synthetic.main.fragment_home.header
-import kotlinx.android.synthetic.main.fragment_home.orderItemsContainer
-import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
-import kotlinx.android.synthetic.main.fragment_home.rvOrderItems
-import kotlinx.android.synthetic.main.fragment_home.tvAddressDistance
-import kotlinx.android.synthetic.main.fragment_home.tvLocationName
-import kotlinx.android.synthetic.main.fragment_home.tvPlaceDistance
-import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
-import java.util.ArrayList
+import java.util.*
 
 
 class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
@@ -86,7 +76,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         getDriverState()
 
-        getGeneralConfig()
 
         checkOrderFromQueue()
 
@@ -100,13 +89,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     }
 
-    private fun getGeneralConfig() {
-        model.getGeneralConfiguration()
-        model.getGeneralConfigLiveData.observe(this, Observer {
-            GeneralConfig.instance = it.response!!
-
-        })
-    }
 
     private fun checkOrderFromQueue() {
         if (arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) == null) {
@@ -482,12 +464,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             drawHeatMap()
         })
 
-        model.getPolygonsLiveData.observe(this, Observer { it ->
-            if (!::map.isInitialized)
-                return@Observer
 
-            PolygonUtils.drawPolygonsGeometryMap(map, it.response?.geometries!!)
-        })
 
         mainModel.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
             ordersPoints.putAll(newHeatPoint)
@@ -529,8 +506,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
         setMapStyle(map, activity!!)
-        model.getPolygonsGeometry()
         detectCurrentLocation()
+        PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
     }
 
     private fun addMarkers() {
