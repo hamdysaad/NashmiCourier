@@ -141,6 +141,11 @@
         <service
             android:name=".service.SocketService"
             android:enabled="true" />
+
+        <service
+            android:name=".service.SignalRService"
+            android:enabled="true" />
+
         <service
             android:name=".fcm.MyFirebaseMessagingService"
             android:stopWithTask="false">

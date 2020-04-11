@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.base
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
 import android.app.NotificationChannel
@@ -35,7 +36,7 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 
 
-class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
+class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks {
 
     override fun onActivityPaused(activity: Activity?) {
 
@@ -67,6 +68,9 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
 
         var accessToken: String = ""
         var refreshToken: String = ""
+
+        @SuppressLint("StaticFieldLeak")
+        lateinit var context: Context
     }
 
     override fun onCreate() {
@@ -76,6 +80,7 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         instance = this
+        context = applicationContext
 //        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
         MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
@@ -98,7 +103,7 @@ class NashmiApplication : Application(),Application.ActivityLifecycleCallbacks {
         })
     }*/
 
-    private fun createNotificationChannel(channelType : String) {
+    private fun createNotificationChannel(channelType: String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val notificationChannel = NotificationChannel(channelType, getString(R.string.app_name2), NotificationManager.IMPORTANCE_HIGH)
             notificationChannel.description = "Notification Channel"
