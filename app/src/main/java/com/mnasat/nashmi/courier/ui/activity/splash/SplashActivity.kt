@@ -18,7 +18,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
@@ -29,6 +28,7 @@ import com.mnasat.nashmi.courier.utilis.logView
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 import com.mnasat.nashmi.courier.utilis.restartApp
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import io.fabric.sdk.android.Fabric
@@ -75,9 +75,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         lastAppVersionLiveData.observe(this, Observer {
-            if (it == null) {
-                return@Observer
-            }
+            if (it == null) return@Observer
             if (it) {
                 GlobalScope.launch(Dispatchers.Main) {
                     if (!isSessionValidate())
@@ -239,7 +237,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             viewModel.statusCode.observe(this, Observer { integer ->
                 if (integer != null && (integer == 401 || integer == 500)) {
                     Handler().postDelayed({
-                        startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
+                        startActivity(Intent(this@SplashActivity, LoginActivity2::class.java))
                         finish()
                     }, SPLASH_DISPLAY_LENGTH.toLong())
                 }
@@ -258,7 +256,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != null && FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty())
                 mainIntent = Intent(this@SplashActivity, MainActivity::class.java)
             else {
-                mainIntent = Intent(this@SplashActivity, LoginActivity::class.java)
+                mainIntent = Intent(this@SplashActivity, LoginActivity2::class.java)
             }
 
             startActivity(mainIntent)
@@ -357,7 +355,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             startActivity(Intent(this, TutorialActivity::class.java))
             finish()
         } else {
-            startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
+            startActivity(Intent(this@SplashActivity, LoginActivity2::class.java))
             finish()
         }
     }

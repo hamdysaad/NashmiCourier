@@ -448,6 +448,11 @@
     <string name="there_are_no_running_orders_now">There are no running orders now</string>
     <string name="go_to_order_panel">Go to the order panel, accept orders and start delivery</string>
     <string name="all_delivery_values_is_yours">All delivery value is yours</string>
+    <string name="please_complete_your_profile">Please complete your profile</string>
+    <string name="please_create_a_password">Please create password</string>
+    <string name="you_can_retry_after">You can retry after</string>
+    <string name="seconds">Seconds</string>
+    <string name="you_can_retry_now">You can retry now</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

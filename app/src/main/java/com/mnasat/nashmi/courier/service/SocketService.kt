@@ -47,6 +47,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
 import com.mnasat.nashmi.courier.utilis.*
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 import org.java_websocket.exceptions.WebsocketNotConnectedException
@@ -174,7 +175,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 }
 
 
-                var maxDistance = if (FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 200f else 50f
+                var maxDistance = if (FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 1000f else 50f
 
                 if (location != null && lastKnownLocation != null) {
                     val distance = location?.distanceTo(lastKnownLocation)
@@ -806,7 +807,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
                                 startMainActivity(false)
                             } else {
-                                val intent = Intent(this@SocketService, LoginActivity::class.java)
+                                val intent = Intent(this@SocketService, LoginActivity2::class.java)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
