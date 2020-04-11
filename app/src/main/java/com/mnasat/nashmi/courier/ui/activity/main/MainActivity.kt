@@ -22,6 +22,7 @@ import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.NavController
@@ -84,6 +85,7 @@ import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragme
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
@@ -444,6 +446,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var lastLocation: Location? = null
     private var callUs: String? = null
     var isConnected: Boolean = false
+    var statusLiveDate = MutableLiveData<Boolean>()
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
@@ -540,6 +543,18 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         model.getPolygonsGeometry()
         model.getPolygonsLiveData.observe(this, Observer { it ->
             PolygonUtils.saveGeometricPolygon(it.response?.geometries!!)
+        })
+
+        //driverStatus
+        val mainFragmentModel = MainFragmentViewModel()
+        mainFragmentModel.getDriverStatus()
+        mainFragmentModel.getDriverStatusLiveData.observe(this, Observer {
+            if (it.response == null)
+                return@Observer
+
+            instance!!.isConnected = it.response.isOnline
+            SocketService.instance!!.updateForegroundService(it.response.isOnline)
+            statusLiveDate.postValue(it.response.isOnline)
         })
     }
 

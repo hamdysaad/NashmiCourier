@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.multiple.main
 
 import android.os.Bundle
 import android.os.Handler
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,8 +16,6 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
-import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
 import com.mnasat.nashmi.courier.utilis.*
@@ -45,6 +42,7 @@ class MainFragment : BaseFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        initUI()
 
         initViewPager()
 
@@ -57,9 +55,6 @@ class MainFragment : BaseFragment() {
         addObservers()
 
         getCurrentLocation()
-
-        getDriverStatus()
-
     }
 
     private fun listenSocketMethods() {
@@ -76,22 +71,10 @@ class MainFragment : BaseFragment() {
             SocketService.instance!!.updateForegroundService(it.response.isOnline)
             MainActivity.instance!!.isConnected = it.response.isOnline
             VibrationUtils.playVibrationTick(context!!, 75)
-        })
-
-        model.getDriverStatusLiveData.observe(this, Observer {
-            if (it.response == null)
-                return@Observer
-
-            toggleSwitch.isOn = it.response.isOnline
-            MainActivity.instance!!.isConnected = it.response.isOnline
-            SocketService.instance!!.updateForegroundService(it.response.isOnline)
+            MainActivity.instance?.statusLiveDate?.postValue(it.response.isOnline)
         })
 
 
-    }
-
-    private fun getDriverStatus() {
-        model.getDriverStatus()
     }
 
     private fun getCurrentLocation() {
@@ -142,7 +125,9 @@ class MainFragment : BaseFragment() {
     private fun initUI() {
         (activity as MainActivity).showOrHideToolbarButtonsButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-
+        MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
+            toggleSwitch?.isOn = isOnline
+        })
     }
 
     override fun onResume() {
