@@ -20,7 +20,6 @@ import android.util.Log
 import android.view.*
 import android.widget.ImageView
 import android.widget.RelativeLayout
-import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.*
@@ -45,7 +44,6 @@ import com.mnasat.nashmi.courier.socket.SocketTypes
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
 import com.mnasat.nashmi.courier.utilis.*
@@ -320,7 +318,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     override fun onError(exception: Exception?) {
         Log.d("TestingSocket", "onError " + exception!!.message.toString())
         exception!!.printStackTrace()
-        isSocketConnected = false
+       // isSocketConnected = false
 
         if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {
             Log.d("TestingSocket", "onError !serviceFinished + !isSocketConnected " + exception!!.message.toString())
@@ -368,9 +366,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         connectivityReceiver = ConnectivityReceiver()
         batteryReceiver = BatteryReceiver()
         observeLocationRequestPriority()
-        connection!!.connect()
-        trackingConnection!!.connect()
-        connection?.addListener(this)
+        doConnectSocket()
 
         //for first connection
         isFirstLaunch = RESET_COUNTER
@@ -518,9 +514,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             trackingConnection = WebSocketHubConnectionP2(TRACKING_URL, TOKEN)
             //          trackingConnection = WebSocketHubConnectionP2("http://10.1.10.110/trackcourier", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIrMjAxMjkwMDAwOTk5LTUiLCJqdGkiOiI3NTVkOTYzNy02MzJhLTRjYTQtYmQ5Mi03OGJlYmQ1ODAyMjMiLCJVc2VyTmFtZSI6IisyMDEyOTAwMDA5OTktNSIsIlVzZXJJZCI6IjNiZDhhNzg1LWI4MTItNDg5Zi1iMTZmLTE2N2RjNzk2NWUyYSIsIlVzZXJUeXBlIjoiNSIsIlVzZXJMYW5ndWFnZSI6ImFyLVNBIiwiUGhvbmVOdW1iZXIiOiIrMjAxMjkwMDAwOTk5IiwiQ29tcGxldGVkUHJvZmlsZSI6IkZhbHNlIiwiRmNtVG9rZW4iOiIiLCJIYXNQYXNzd29yZCI6IkZhbHNlIiwibmJmIjoxNTgyNTM5MjE3LCJleHAiOjE1ODI1NDI4MTcsImlzcyI6Imh0dHA6Ly9zdGFnZS5uYXNobWkuY28vIiwiYXVkIjoiaHR0cDovL3N0YWdlLm5hc2htaS5jby8ifQ.O84afk7dYy3jsoK9ZJRqVJUamHl5GcibCR-l-uzNmyg")
+            Log.d("TestingSocket", "connect()")
             connection!!.connect()
             trackingConnection!!.connect()
             connection?.addListener(this)
+            isSocketConnected=true
         }
     }
 
