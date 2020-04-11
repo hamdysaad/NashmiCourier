@@ -725,8 +725,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     drawerLayout.closeDrawer(GravityCompat.START)
                 else {
                     drawerLayout.openDrawer(GravityCompat.START)
-                    if (NetworkingUtils.isNetworkConnected)
-                        getDriverBalance()
                 }
             }
             ibNotification ->
