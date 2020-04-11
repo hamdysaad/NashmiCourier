@@ -1,11 +1,11 @@
 package com.mnasat.nashmi.courier.ui.activity.splash
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
 import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
@@ -55,6 +55,8 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
     }
 
 
+
+
     suspend fun checkSession(): Response<CheckSessionResponse> {
         val request = CheckSessionRequest()
         request.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
@@ -64,15 +66,10 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
     }
 
 
-    suspend fun getMinimumVersion(): String {
-        return withTimeout(TIMEOUT) {
-            ApiManager().networkInterface.getAppVersion().await().body()!!.response.minimumSupportVersion
-        }
-    }
 
-    suspend fun getStoreVersion(): String {
+    suspend fun getVersion(): com.mnasat.nashmi.courier.model.appVersion.Response {
         return withTimeout(TIMEOUT) {
-            ApiManager().networkInterface.getAppVersion().await().body()!!.response.lastVersion
+            ApiManager().networkInterface.getAppVersion().await().body()!!.response
         }
 
     }

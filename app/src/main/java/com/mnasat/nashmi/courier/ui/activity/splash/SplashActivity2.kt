@@ -46,7 +46,7 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
     }
 
     private var mainIntent: Intent? = null
-    private var SPLASH_DISPLAY_LENGTH = 1500
+    private var SPLASH_DISPLAY_LENGTH = 1100
     private lateinit var viewModel: SplashActivityViewModel
     private var mFirebaseAnalytics: FirebaseAnalytics? = null
     private var lastAppVersionLiveData = MutableLiveData<Boolean>()
@@ -217,7 +217,7 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
                 if (user.verified) {
                     Log.d("TestingSplash", "verified")
 
-                    if(user.isForgetPassword){
+                    if (user.isForgetPassword) {
                         Log.d("TestingSplash", "forget pass")
 
                         startActivity(Intent(this@SplashActivity2, CreatePasswordActivity2::class.java))
@@ -226,7 +226,7 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
                     }
 
 
-                    if(!isCompleted){
+                    if (!isCompleted) {
                         Log.d("TestingSplash", "not complete")
 
                         startActivity(Intent(this@SplashActivity2, CompleteProfileActivity::class.java))
@@ -235,7 +235,7 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
                     }
 
 
-                    if(isSuspended || !isActivated){
+                    if (isSuspended || !isActivated) {
 //                        Log.d("TestingSplash", "not activated or suspended")
 
                         startActivity(Intent(this@SplashActivity2, PendingActivity::class.java))
@@ -246,7 +246,7 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
 
                     launchActivity()
 
-                } else  {
+                } else {
 //                    Log.d("TestingSplash", "not verified")
                     if (!hasPassword) {
 //                        Log.d("TestingSplash", "no pass")
@@ -298,9 +298,10 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
 
     private suspend fun isLatestVersion() {
         try {
+            val response = viewModel.getVersion()
             val currentVersion = applicationContext.getVersionName()
-            val storeVersion = viewModel.getStoreVersion()
-            val minimumVersion = viewModel.getMinimumVersion()
+            val storeVersion = response.lastVersion
+            val minimumVersion = response.minimumSupportVersion
 
             if (currentVersion < storeVersion) {
                 val intent = Intent(this, ForceUpdateActivity::class.java)
