@@ -141,6 +141,7 @@ fun loginWithFirebaseUI(fragmentActivity: androidx.fragment.app.FragmentActivity
 
 fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, phoneNumber: String, callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks) {
 
+    Log.d("TestingFirebase ", "LoginWithFirebase Triggered")
 
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.METHOD, fragmentActivity.javaClass.name)
@@ -151,7 +152,6 @@ fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, 
 
     Log.v("loginWithFirebase", "verifyPhoneNumber $phoneNumber")
     if (phoneNumber.isNotEmpty()) {
-        Log.d("TestingFirebase ", "LoginWithFirebase triggered")
         PhoneAuthProvider.getInstance().verifyPhoneNumber(
                 phoneNumber,      // Phone number to verify
                 60,               // Timeout duration
