@@ -75,9 +75,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         lastAppVersionLiveData.observe(this, Observer {
-            if (it == null) {
-                return@Observer
-            }
+            if (it == null) return@Observer
             if (it) {
                 GlobalScope.launch(Dispatchers.Main) {
                     if (!isSessionValidate())

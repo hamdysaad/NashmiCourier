@@ -67,8 +67,9 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
 //        Log.d("TestingPhone createpass ", userDetails.numberWithoutCountryCode)
 //        Log.d("TestingPhone createpass ", userDetails.phoneNumber)
         phoneNumber = userDetails.phoneNumber
-
-        etUserNumber.setText("+$phoneNumber")
+        userDetails.enteredPassword = false
+        PrefsUtils.setUserInfo(userDetails, this)
+        etUserNumber.setText(phoneNumber)
 
         checkTextValidity(etPassword, etConfirmPassword, etUserNumber)
         checkTextValidity(etConfirmPassword, etPassword, etUserNumber)

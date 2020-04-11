@@ -57,8 +57,10 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
 
 //        countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE, countryCode)
 //        phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER, phoneNumber)
+        user.enteredPassword = false
+        PrefsUtils.setUserInfo(user, this)
 
-        etUserNumber.text = "+${user.phoneNumber}"
+        etUserNumber.text = user.phoneNumber
 
         observeLoginWithPasswordResponse()
 
@@ -126,7 +128,7 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
 //                            else -> countryCode + "" + /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim()
 //                        }
 
-                        phoneNumber = "+${user.phoneNumber}"
+                        phoneNumber = user.phoneNumber
                         password = etPassword.text.toString().trim()
 
                         // todo remove fast save
@@ -152,6 +154,13 @@ class SetPasswordActivity2 : BaseActivity(), View.OnClickListener {
             val isSuspended = it.response!!.isSuspended
             val userAccessToken = it.response!!.accessToken
             val refreshToken = it.response!!.refreshToken
+
+            user.enteredPassword = true
+            user.accessToken = it.response!!.accessToken!!
+            user.refreshToken = it.response!!.refreshToken!!
+            user.isComplete = it.response!!.isComplete!!
+            user.verified = true
+            PrefsUtils.setUserInfo(user, this)
 
             // todo remove fast save
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)

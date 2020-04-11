@@ -75,7 +75,7 @@
         <service android:name=".service.FetchAddressIntentService" />
 
         <activity
-            android:name=".ui.activity.splash.SplashActivity"
+            android:name=".ui.activity.splash.SplashActivity2"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -185,6 +185,7 @@
         <activity android:name=".ui.activity.newLogin.changePhoneNumber.ChangePhoneNumberActivity2" />
         <activity android:name=".ui.activity.newLogin.createPassword.CreatePasswordActivity2" />
         <activity android:name=".ui.activity.newLogin.completeProfile.CompleteProfileActivity2" />
+        <activity android:name=".ui.activity.splash.SplashActivity" />
 
 
         <service android:name=".service.restarter.JobService"

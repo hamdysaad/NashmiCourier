@@ -71,13 +71,14 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
 
         userDetails = PrefsUtils.getUserInfo(this)
         userDetails.verified = false
-
+        PrefsUtils.setUserInfo(userDetails, this)
+        tvPhoneNumber.text = userDetails.phoneNumber
         dialog = SpotsDialog.Builder().setCancelable(false).setContext(this).build()
         activityName = intent?.getStringExtra("ActivityName")
 
         initLoginCallBacks()
         Log.d("TestingPhone ", userDetails.phoneNumber)
-        loginWithFirebase(this@VerificationActivity2, "+" + userDetails.phoneNumber, callbacks!!)
+        loginWithFirebase(this@VerificationActivity2,  userDetails.phoneNumber, callbacks!!)
 
         rootView = findViewById(R.id.root)
         etFirstNumberFromLeft.requestFocus()
@@ -91,23 +92,7 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
         Log.d(TAG, "deviceId " + FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
         Log.d(TAG, "ACCESS TOKEN " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
 
-        if (phoneNumber != null && countryCode != null) {
 
-            when {
-                countryCode!!.startsWith("+") -> tvPhoneNumber.text = countryCode + "" + phoneNumber
-                else -> tvPhoneNumber.text = "+$countryCode$phoneNumber"
-            }
-
-            setUserPhoneNumber()
-        } else {
-
-            countryCode = userDetails.countryCode.toString()
-            phoneNumber = userDetails.numberWithoutCountryCode.toString()
-            storedVerificationId = FastSave.getInstance().getString(USER_VERIFICATION_ID, "")
-
-            tvPhoneNumber.text = "+$countryCode$phoneNumber"
-            setUserPhoneNumber()
-        }
 
         model!!.refreshTokenMutableLiveData.observe(this, Observer<String> {
             if (it != null && it != "") {
@@ -139,14 +124,6 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
     }
 
 
-    private fun setUserPhoneNumber() {
-        when {
-            phoneNumber!!.length > 9 && phoneNumber!!.startsWith("0") ->
-                user.phoneNumber = "+" + countryCode + "" + phoneNumber!!.substring(1)
-
-            else -> user.phoneNumber = "+" + countryCode + "" + phoneNumber!!
-        }
-    }
 
     override fun onClick(v: View?) {
         when (v?.id) {
@@ -187,7 +164,7 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
                 enableBack = false
                 countDownTimer()
                 dialog?.show()
-                loginWithFirebase(this, "+" + userDetails.phoneNumber, callbacks!!)
+                loginWithFirebase(this,  userDetails.phoneNumber, callbacks!!)
 
             }
         }
@@ -340,6 +317,7 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
             user.isComplete = it.response.isComplete
             user.isActivated = it.response.isActivated
             user.isSuspended = it.response.isSuspended
+            user.hasPassword = it.response.hasPassword
 
             PrefsUtils.setUserInfo(user, this)
 
