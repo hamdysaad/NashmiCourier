@@ -50,7 +50,7 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<Response>, private
                 }
                 OrderType.MERCHANT -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_merchant_view)
-                    //   storeName.text = item.store.fullName
+                    tvNameQueueItem.text = item.store?.fullName
                 }
             }
 
