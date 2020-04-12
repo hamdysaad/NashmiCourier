@@ -318,7 +318,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     override fun onError(exception: Exception?) {
         Log.d("TestingSocket", "onError " + exception!!.message.toString())
         exception!!.printStackTrace()
-       // isSocketConnected = false
+        // isSocketConnected = false
 
         if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {
             Log.d("TestingSocket", "onError !serviceFinished + !isSocketConnected " + exception!!.message.toString())
@@ -382,7 +382,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 Handler(LOOPER).postDelayed({
                     if (!isSocketConnected && isFirstLaunch == RESET_COUNTER && socketConnectionCounter == RESET_COUNTER) {
                         Log.d("TestingSocket", "Connectivity receiver !isSocketConnected")
-                                  doConnectSocket()
+                        doConnectSocket()
                         socketConnectionCounter++
                     }
                 }, SEND_MESSAGE_DELAY)
@@ -484,22 +484,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             val errorType = infoObject!!.get("errorType").asInt
             val message = infoObject.get("message").asString
             if (errorType == UNAUTHORIZED /*|| errorType == DISALLOWED_OPERATION*/) {
-                try {
-                    syncRefreshToken()
-
-                    try {
-                        Handler(LOOPER).postDelayed({
-                            if (isSocketConnected && event != null && parameters != null) {
-                                sendMessage(event!!, parameters!!)
-                            }
-                        }, SEND_MESSAGE_DELAY)
-
-                    } catch (e: WebsocketNotConnectedException) {
-
-                    }
-                } catch (e: InterruptedException) {
-                    e.printStackTrace()
-                }
+                logOut()
             }
         }
         subscribe(SOCKET_ERROR, eventListener)
@@ -518,7 +503,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             connection!!.connect()
             trackingConnection!!.connect()
             connection?.addListener(this)
-            isSocketConnected=true
+            isSocketConnected = true
         }
     }
 

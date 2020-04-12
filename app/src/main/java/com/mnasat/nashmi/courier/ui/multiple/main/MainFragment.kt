@@ -16,6 +16,7 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
 import com.mnasat.nashmi.courier.utilis.*
@@ -72,6 +73,11 @@ class MainFragment : BaseFragment() {
             MainActivity.instance!!.isConnected = it.response.isOnline
             VibrationUtils.playVibrationTick(context!!, 75)
             MainActivity.instance?.statusLiveDate?.postValue(it.response.isOnline)
+        })
+
+        model.orderReceivedLiveData.observe(this, Observer {
+            if (viewPagerMain?.currentItem == HomeTabs.RUNNING_ORDER)
+                viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
         })
 
 
