@@ -453,6 +453,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         })
 
+        MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
+            checkOnlineStatus(isOnline)
+        })
+
 
         mainModel.orderReceivedLiveData.observe(this, Observer {
             orderState = it
@@ -502,6 +506,16 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
     }
 
+    private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
+        if (!::orderState.isInitialized)
+            return
+
+        if (isOnline!!)
+            displayReceivedOrder()
+        else
+            dismissOrderView()
+    }
+
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
@@ -546,5 +560,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     override fun onResumeFragment() {
+        checkOnlineStatus()
     }
 }

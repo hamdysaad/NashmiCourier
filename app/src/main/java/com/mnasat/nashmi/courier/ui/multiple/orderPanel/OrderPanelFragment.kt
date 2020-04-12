@@ -5,12 +5,10 @@ import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -76,6 +74,9 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         if (!NetworkingUtils.isNetworkConnected)
             return
 
+        if (!MainActivity.instance?.isConnected!!)
+            return
+
         mainModel.requestQueueList(filterType)
     }
 
@@ -89,6 +90,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun addObservers() {
+
+        MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
+            checkOnlineStatus(isOnline)
+        })
+
         mainModel.addedToQueueLiveData.observe(this, Observer {
             fetchListQueue()
         })
@@ -102,17 +108,33 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
                 return@Observer
 
             if (queueList.isEmpty()) {
-                rvListQueue.visibility = View.GONE
-                emptyViewContainer.visibility = View.VISIBLE
+                hideOrdersList()
                 return@Observer
             }
 
-            rvListQueue.visibility = View.VISIBLE
-            emptyViewContainer.visibility = View.GONE
+            visibleOrderList()
+
             setListQueueData(queueList)
 
         })
 
+    }
+
+    private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
+        if (isOnline!! && listQueueData.isNotEmpty())
+            visibleOrderList()
+        else
+            hideOrdersList()
+    }
+
+    private fun visibleOrderList() {
+        rvListQueue.visibility = View.VISIBLE
+        emptyViewContainer.visibility = View.GONE
+    }
+
+    private fun hideOrdersList() {
+        rvListQueue.visibility = View.GONE
+        emptyViewContainer.visibility = View.VISIBLE
     }
 
     private fun setListQueueData(listQueueOrders: ArrayList<Response>) {
@@ -185,6 +207,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
     override fun onResumeFragment() {
         fetchListQueue()
+        checkOnlineStatus()
     }
 
 }
