@@ -59,6 +59,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private lateinit var map: GoogleMap
     private lateinit var currentLatLng: LatLng
     private lateinit var orderState: Response
+    private var isFromQueue: Boolean = false
     private val model by viewModels<HomeViewModel>()
     private val mainModel by viewModels<MainFragmentViewModel>()
 
@@ -75,7 +76,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         initUI()
 
         getDriverState()
-
 
         checkOrderFromQueue()
 
@@ -96,7 +96,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         }
 
         orderState = arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) as Response
-        orderState.order.isFromQueue = true
+        isFromQueue = true
         displayReceivedOrder()
 
     }
@@ -435,7 +435,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         }
 
 
-        if (orderState.order.isFromQueue)
+        if (isFromQueue)
             SocketService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
         else
             SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
@@ -538,10 +538,17 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
             currentLatLng = LatLng(location.latitude, location.longitude)
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-            model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
+            getHeatMapAPI()
             addMarkers()
             updateDistances()
         }
+    }
+
+    private fun getHeatMapAPI() {
+        if (isFromQueue)
+            return
+
+        model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
     }
 
 

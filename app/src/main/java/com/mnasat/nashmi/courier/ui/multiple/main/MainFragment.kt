@@ -25,8 +25,8 @@ import kotlinx.android.synthetic.main.fragment_main.*
 class MainFragment : BaseFragment() {
 
     private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private lateinit var currentLatLng: LatLng
     private val model by viewModels<MainFragmentViewModel>()
+    lateinit var currentLatLng: LatLng
 
     companion object {
         var instance: MainFragment? = null
