@@ -1143,23 +1143,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onBackPressed() {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
-        } else {
-            //if back pressed from home fragment then finish
-            val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
-            navHost?.let { navFragment ->
-                if (navFragment.childFragmentManager.primaryNavigationFragment is HomeFragment) {
-                    navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
-                        try {
-                            this.finishAffinity()
-                        } catch (e: IllegalStateException) {
-                            e.printStackTrace()
-                        }
-                    }
-                } else {
-                    super.onBackPressed()
-                }
-            }
+            return
         }
+
+        super.onBackPressed()
+
     }
 
 
