@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.completeProfile.CompleteProfileActivity2
 import com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword.CreatePasswordActivity2
 import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
 import com.mnasat.nashmi.courier.ui.activity.newLogin.setUserPassword.SetPasswordActivity2
@@ -227,7 +228,7 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
                     if (!isCompleted) {
                         Log.d("TestingSplash", "not complete")
 
-                        startActivity(Intent(this@SplashActivity2, CompleteProfileActivity::class.java))
+                        startActivity(Intent(this@SplashActivity2, CompleteProfileActivity2::class.java))
                         finish()
                         return@Observer
                     }

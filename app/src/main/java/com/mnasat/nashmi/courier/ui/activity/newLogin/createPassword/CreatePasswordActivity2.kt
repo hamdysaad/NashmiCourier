@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.completeProfile.CompleteProfileActivity2
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_create_password.*
 import kotlinx.android.synthetic.main.activity_create_password.btnConfirm
@@ -212,7 +213,7 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
                 FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.refreshToken!!)
 
                 if (!userDetails.isComplete) {
-                    startActivity(Intent(this, CompleteProfileActivity::class.java))
+                    startActivity(Intent(this, CompleteProfileActivity2::class.java))
                     finish()
                     return@Observer
                 }
@@ -298,7 +299,7 @@ class CreatePasswordActivity2 : BaseActivity(), View.OnClickListener {
 
 
             if (!userDetails.isComplete) {
-                startActivity(Intent(this, CompleteProfileActivity::class.java))
+                startActivity(Intent(this, CompleteProfileActivity2::class.java))
                 finish()
                 return@Observer
             }
