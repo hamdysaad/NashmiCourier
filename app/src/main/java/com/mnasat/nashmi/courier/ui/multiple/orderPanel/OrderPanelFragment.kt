@@ -193,7 +193,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
     }
 
-    fun navigateToHome(response: Response) {
+    private fun navigateToHome(response: Response) {
         (activity as MainActivity).navController!!.popBackStack()
         (activity as MainActivity).navController!!.navigate(R.id.homeFragment, Bundle().apply {
             putBoolean(ORDER_FROM_LIST_QUEUE, true)

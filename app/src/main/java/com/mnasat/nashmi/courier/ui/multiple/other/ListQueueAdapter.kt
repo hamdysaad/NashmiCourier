@@ -22,7 +22,7 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<Response>, private
         viewHolder.itemView.apply {
             //update UI
 
-            tvNameQueueItem.text = item.order.dropOffLocationDetails
+            tvNameQueueItem.text = item.order.pickupLocationDetails
             tvUserName.text = item.user.fullName
             tvDeliveryFee.text = (item.order.deliveryFee + item.order.extraFee.toDouble()).toString()
             tvDistanceFromStoreToClient.text = round(item.order.distance.toFloat(), 1).toString()

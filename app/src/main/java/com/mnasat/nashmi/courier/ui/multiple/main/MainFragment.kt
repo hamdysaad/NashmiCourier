@@ -9,7 +9,6 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -55,7 +54,6 @@ class MainFragment : BaseFragment() {
 
         addObservers()
 
-        getCurrentLocation()
     }
 
     private fun listenSocketMethods() {
@@ -84,16 +82,10 @@ class MainFragment : BaseFragment() {
     }
 
     private fun getCurrentLocation() {
-        checkLocationPermissions(activity = activity!!)
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity!!)
-        fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
-            if (location == null) {
-                doToast(context!!, getString(R.string.open_gps))
-                return@addOnSuccessListener
-            }
-
-            currentLatLng = LatLng(location.latitude, location.longitude)
-        }
+        FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
+            currentLatLng = LatLng(it.latitude, it.longitude)
+            SocketService.instance?.updateDriverLocation(currentLatLng.latitude, currentLatLng.longitude)
+        })
     }
 
     private fun addListeners() {
@@ -118,6 +110,7 @@ class MainFragment : BaseFragment() {
 
     }
 
+
     private fun setSpecificTab() {
         if (arguments == null)
             return
@@ -139,6 +132,7 @@ class MainFragment : BaseFragment() {
     override fun onResume() {
         super.onResume()
         initUI()
+        getCurrentLocation()
     }
 
     private fun initViewPager() {

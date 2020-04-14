@@ -43,6 +43,7 @@ import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.SocketTypes
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
@@ -138,19 +139,14 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
         } catch (e: RuntimeException) {
             e.printStackTrace()
-            if (NetworkingUtils.isNetworkConnected && e.message!!.trim() == "Notconnected")
-                Log.d("TestingSocket", "sendMessage networkConnected + exception message = notconnected " + e.message.toString())
-
+            isSocketConnected = false
             doConnectSocket()
-        } catch (e: OutOfMemoryError) {
-            e.printStackTrace()
-        } catch (e: WebsocketNotConnectedException) {
-
         }
     }
 
     @SuppressLint("MissingPermission", "LongLogTag")
     override fun onConnected() {
+
         Log.v("testSocket", "onConnected")
 
         isSocketConnected = true
@@ -483,8 +479,11 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
             val errorType = infoObject!!.get("errorType").asInt
             val message = infoObject.get("message").asString
-            if (errorType == UNAUTHORIZED /*|| errorType == DISALLOWED_OPERATION*/) {
+            if (errorType == UNAUTHORIZED) {
                 logOut()
+            }
+            if (errorType == DUPLICATE_CONNECTIONS) {
+                doToast(context, "DUPLICATE_CONNECTIONS")
             }
         }
         subscribe(SOCKET_ERROR, eventListener)

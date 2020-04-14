@@ -20,7 +20,7 @@ var orderingURL = BASE_URL.plus("ordering/")
 var identityURL = BASE_URL.plus("identity/")
 
 //country codes
-const val COUNTRY_CODE_EGYPT =  "+20"
+const val COUNTRY_CODE_EGYPT = "+20"
 const val COUNTRY_CODE_SAUDI = "+966"
 
 //map pickup location
@@ -54,7 +54,7 @@ const val ORDER_PER_WEEK_DATE_TO: String = "order_per_week_date_to"
 const val ORDER_DATE: String = "order_date"
 const val CAMERA_PERMISSION: Int = 555
 const val REQUEST = 112
-const val REQUEST_PERMISSION_CODE = 0
+const val REQUEST_PERMISSION_CODE = 1
 const val USER_ACCESS_TOKEN = "user_access_token"
 const val IS_TOKEN_REFRESHED = "is_token_refreshed"
 const val IS_SYNC_TOKEN_REFRESHED = "is_sync_token_refreshed"
@@ -86,11 +86,11 @@ var DRIVER_STATE_OBEJCT = "driver_state_object"
 const val USER_NAME = "user_name"
 const val USER_EMAIL = "user_email"
 const val USER_COUNTRY_CODE = "phone_country_code"
- var USER_PHONE_NUMBER = "user_phone_number"
- var DRIVER_PHONE_NUMBER = "driver_phone_number"
- var USER_IMAGE = "user_image"
- var NATIONAL_ID_IMAGE = "user_phone_number"
- var IS_FIRST_INSTALL = "is_first_install"
+var USER_PHONE_NUMBER = "user_phone_number"
+var DRIVER_PHONE_NUMBER = "driver_phone_number"
+var USER_IMAGE = "user_image"
+var NATIONAL_ID_IMAGE = "user_phone_number"
+var IS_FIRST_INSTALL = "is_first_install"
 const val REFRESH_TOKEN = "refresh_token"
 const val LANGUAGE_CHANGED = "language_changed"
 const val PICKUP_LAT = "pickup_lat"
@@ -144,7 +144,7 @@ const val CHAT_SESSION_DATA: String = "chat_session_data"
 var IS_PROFILE_COMPLETED: String = "is_profile_completed"
 const val REQUEST_NETWORK_PERMISSIONS = 1001
 const val REQUEST_CALL_PERMISSIONS = 1
-const val SELECT_IMAGE= 600
+const val SELECT_IMAGE = 600
 const val ISSUING_INVOICE = 620
 const val SHARE_LOCATION = 630
 const val CANCEL_ORDER = 640

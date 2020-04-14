@@ -130,7 +130,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun displayReceivedOrder() {
-        disableBackButton(rootView, true, activity!!)
+
         header?.slideDown()
         showViewWithSlideUp(driver_new_order_footer)
         orderItemsContainer.visibility = View.VISIBLE
@@ -510,9 +510,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         if (!::orderState.isInitialized)
             return
 
-        if (isOnline!!)
-            displayReceivedOrder()
-        else
+        if (!isOnline!!)
             dismissOrderView()
     }
 
@@ -543,14 +541,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
             addMarkers()
             updateDistances()
-            updateDriverLocation()
-        }
-    }
-
-    private fun updateDriverLocation() {
-        try {
-            SocketService.instance?.updateDriverLocation(currentLatLng.latitude, currentLatLng.longitude)
-        } catch (e: Exception) {
         }
     }
 
