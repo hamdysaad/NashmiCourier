@@ -5,17 +5,20 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
-import dagger.Module
-import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
-import dagger.Provides
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.TokenAuthenticator
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
+import com.mnasat.nashmi.courier.utilis.getAppLanguage
+import com.mnasat.nashmi.courier.utilis.syncRefreshToken
+import dagger.Module
+import dagger.Provides
 import okhttp3.Dispatcher
+import okhttp3.OkHttpClient
 import okhttp3.Response
+import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
@@ -121,19 +124,18 @@ class NetworkModule {
                             .build()
 
                     var response: Response? = null
-                        response = chain.proceed(newRequest)
-                        if (response?.code() == 401) {
-                            if (FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED, "").isEmpty() || FastSave.getInstance().getString(IS_SYNC_TOKEN_REFRESHED, "") == "false") {
-                                syncRefreshToken()
-                                val newRequest = request.newBuilder() //modified request with the new access token
-                                        .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                                        .addHeader("Accept-Language", getAppLanguage())
-                                        .header("Connection", "close")
-                                        .build()
+                    response = chain.proceed(newRequest)
+                    if (response?.code() == 401) {
+                        syncRefreshToken()
+                        val newRequest = request.newBuilder() //modified request with the new access token
+                                .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+                                .addHeader("Accept-Language", getAppLanguage())
+                                .header("Connection", "close")
+                                .build()
 
-                                response = chain.proceed(newRequest) // proceed with the response
-                            }
-                        }
+                        response = chain.proceed(newRequest) // proceed with the response
+                    }
+
 
 
                     response!!
