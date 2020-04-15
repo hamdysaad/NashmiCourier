@@ -49,9 +49,11 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.ProcessMainClass
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.service.restarter.JobService
 import com.mnasat.nashmi.courier.service.restarter.RestartServiceBroadcastReceiver
+import com.mnasat.nashmi.courier.service.startSignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
@@ -182,7 +184,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
 //            launchService()
-            launchServiceThroughBroadcast()
+            //   launchServiceThroughBroadcast()
 
             Handler().postDelayed({
                 when (notificationType) {
@@ -246,14 +248,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (isOnline) {
             Handler().postDelayed({
                 //                launchService()
-                launchServiceThroughBroadcast()
+                //        launchServiceThroughBroadcast()
 
 
             }, 2000)
         } else {
             isOrderFinished = true
 //            stopService()
-            stopWithoutKillingService()
+            //        stopWithoutKillingService()
         }
     }
 
@@ -262,7 +264,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
             if (SocketService.instance == null) {
 //                launchService()
-                launchServiceThroughBroadcast()
+                //          launchServiceThroughBroadcast()
 
             }
         } catch (e: RuntimeException) {
@@ -358,7 +360,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onChatFragmentInteract() {
 //        launchService()
-        launchServiceThroughBroadcast()
+        //      launchServiceThroughBroadcast()
 
     }
 
@@ -505,6 +507,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         observeSupportNotifications()
         addSideMenuListeners()
         loadInitialAPI()
+        startSignalRService()
 
         //TODO()register broadcast here
 //        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -525,7 +528,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
-        launchServiceThroughBroadcast()
+        //     launchServiceThroughBroadcast()
 
     }
 
@@ -553,7 +556,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 return@Observer
 
             instance!!.isConnected = it.response.isOnline
-            SocketService.instance!!.updateForegroundService(it.response.isOnline)
+            //SocketService.instance!!.updateForegroundService(it.response.isOnline)
             statusLiveDate.postValue(it.response.isOnline)
         })
     }
@@ -1198,8 +1201,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
 //            val intent = Intent(this, SocketService::class.java)
 //            stopService(intent)
-            if (SocketService.mConnection != null)
-                unbindService(SocketService.mConnection)
+            //          if (SocketService.mConnection != null)
+            //              unbindService(SocketService.mConnection)
         } catch (e: RuntimeException) {
             e.printStackTrace()
         } catch (e: IllegalArgumentException) {
@@ -1325,11 +1328,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onDestroy() {
         super.onDestroy()
+        SignalRService.instance!!.stopSelf()
+
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()
         } else {
-            stopWithoutKillingService()
+            //        stopWithoutKillingService()
 
         }
 

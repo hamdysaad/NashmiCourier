@@ -1,7 +1,8 @@
 package com.mnasat.nashmi.courier.ui.activity
 
+/*import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes*/
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import androidx.lifecycle.Observer
@@ -14,7 +15,6 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
@@ -25,8 +25,6 @@ import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
-/*import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.UserAttributes*/
 import kotlinx.android.synthetic.main.activity_pending.*
 
 class PendingActivity : BaseActivity(), View.OnClickListener {
@@ -148,7 +146,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
     private fun doLogout(isLoggedOut: Boolean) {
         if(SocketService.isSocketConnected){
-            MainActivity.instance?.stopService()
+        //    MainActivity.instance?.stopService()
         }
         if (isLoggedOut) {
 

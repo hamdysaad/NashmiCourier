@@ -9,6 +9,7 @@ import android.util.Log
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
@@ -16,9 +17,9 @@ import com.mnasat.nashmi.courier.socket.CONNECTION_INFO
 import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.accessToken
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
+import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.isInternetConnected
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 import kotlinx.coroutines.Dispatchers
@@ -159,7 +160,7 @@ class SignalRService : LifecycleService(), HubConnectionListener {
             val errorType = infoObject!!.get("errorType").asInt
             if (errorType == INVALID_TOKEN) {
                 GlobalScope.launch(Dispatchers.Main) {
-                     refreshAccessToken()
+                    refreshAccessToken()
                     restartService()
                 }
             }
@@ -178,13 +179,14 @@ class SignalRService : LifecycleService(), HubConnectionListener {
     private fun doConnectSocket() {
         if (!isConnected) {
             try {
+                isConnected = true
+                val accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
                 connection = WebSocketHubConnectionP2(SOCKET_URL, "Bearer $accessToken")
                 val connect = SocketConnection()
                 Thread(connect).start()
                 connection.addListener(this)
                 subscribeConnectionInfo()
                 subscribeSocketError()
-                isConnected = true
             } catch (e: java.lang.Exception) {
             }
 

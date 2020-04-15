@@ -271,7 +271,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             toggleSwitch.isOn = true
 
         } else {
-            MainActivity.instance?.launchServiceThroughBroadcast()
+    //        MainActivity.instance?.launchServiceThroughBroadcast()
             toggleSwitch.isOn = false
 
         }
@@ -731,7 +731,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             toggleSwitch.isOn = true
 
         } else {
-            MainActivity.instance?.launchServiceThroughBroadcast()
+//            MainActivity.instance?.launchServiceThroughBroadcast()
             toggleSwitch.isOn = false
 
         }
@@ -875,7 +875,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             VibrationUtils.playVibrationTick(context!!, 75)
             enableToggleSwitch()
             ServiceUtils.setStopService(false, context!!)
-            MainActivity.instance?.launchServiceThroughBroadcast()
+//            MainActivity.instance?.launchServiceThroughBroadcast()
 
         } else {
 
@@ -883,7 +883,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
             VibrationUtils.playVibrationTick(context!!, 75)
             disableToggleSwitch()
             ServiceUtils.setStopService(true, context!!)
-            MainActivity.instance?.stopService()
+     //       MainActivity.instance?.stopService()
             //for opening sservice
             if (lastLocation != null)
                 mListener?.onPickupLocationFragmentInteract(false, lastLocation!!)
