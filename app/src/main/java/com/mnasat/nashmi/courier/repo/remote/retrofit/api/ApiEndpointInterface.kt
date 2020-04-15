@@ -1,12 +1,15 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
-import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
+import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
+import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
+import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
+import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
@@ -16,36 +19,6 @@ import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBank
 import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
-import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
-import com.mnasat.nashmi.courier.model.complains.ComplainsModel
-import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
-import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
-import com.mnasat.nashmi.courier.model.direction.Direction
-import com.mnasat.nashmi.courier.model.fcm.FcmResponse
-import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
-import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
-import com.mnasat.nashmi.courier.model.my_orders.MyOrdersResponse
-import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
-import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.*
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
-import com.mnasat.nashmi.courier.model.faq.FaqResponse
-import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadRequest
-import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadResponse
-import com.mnasat.nashmi.courier.model.order_details.OrderDetailsResponse
-import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
-import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
-import com.mnasat.nashmi.courier.model.rate.RateUserModel
-import com.mnasat.nashmi.courier.model.rate.RateUserResponse
-import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
-import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
-import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
-import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
-import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
 import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.model.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.model.compensation.details.CompensationDetailsResponse
@@ -53,13 +26,45 @@ import com.mnasat.nashmi.courier.model.compensation.list.CompensationListRespons
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
+import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
+import com.mnasat.nashmi.courier.model.complains.ComplainsModel
+import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
+import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
+import com.mnasat.nashmi.courier.model.direction.Direction
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.faq.FaqResponse
+import com.mnasat.nashmi.courier.model.fcm.FcmResponse
+import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfigurationResponse
+import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
+import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
+import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadRequest
+import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadResponse
+import com.mnasat.nashmi.courier.model.my_orders.MyOrdersResponse
+import com.mnasat.nashmi.courier.model.order_details.OrderDetailsResponse
+import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
+import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
+import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
+import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.model.rate.RateUserResponse
+import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
+import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
+import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenRequest
+import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.supportChat.SupportChatResponse
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -95,6 +100,9 @@ interface ApiEndpointInterface {
 
     @POST(ApiUrls.REFRESH_TOKEN)
     fun refreshToken(@Body refreshToken: RefreshTokenModel): Call<LoginResponse>
+
+    @POST(ApiUrls.REFRESH_TOKEN)
+    fun getRefreshTokenAsync(@Body refreshToken: RefreshTokenRequest):  Deferred<Response<RefreshTokenResponse>>
 
     @POST(ApiUrls.REFRESH_TOKEN)
     fun refreshUserToken(@Body refreshToken: RefreshTokenModel): Observable<LoginResponse>

@@ -4,13 +4,11 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.IntentFilter
 import android.net.ConnectivityManager
-import android.os.Bundle
 import android.os.IBinder
 import android.util.Log
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
-import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
@@ -161,7 +159,7 @@ class SignalRService : LifecycleService(), HubConnectionListener {
             val errorType = infoObject!!.get("errorType").asInt
             if (errorType == INVALID_TOKEN) {
                 GlobalScope.launch(Dispatchers.Main) {
-                    // refreshAccessToken()
+                     refreshAccessToken()
                     restartService()
                 }
             }
@@ -173,7 +171,7 @@ class SignalRService : LifecycleService(), HubConnectionListener {
             return
 
         stopSelf()
-        startSocketServiceOld()
+        startSignalRService()
     }
 
 
@@ -198,7 +196,7 @@ class SignalRService : LifecycleService(), HubConnectionListener {
 
 
 //start service from any activity
-fun startSocketServiceOld() {
+fun startSignalRService() {
     try {
         val socketServiceIntent = Intent(context, SignalRService::class.java)
         context.startService(socketServiceIntent)
