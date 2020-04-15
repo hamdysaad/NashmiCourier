@@ -1,51 +1,45 @@
 package com.mnasat.nashmi.courier.ui.supportChat.socket
 
 import android.annotation.SuppressLint
-import android.app.Activity
-import android.app.PendingIntent
-import android.content.*
+import android.content.Intent
+import android.content.IntentFilter
 import android.net.ConnectivityManager
-import android.os.Binder
 import android.os.IBinder
 import android.util.Log
-import androidx.core.app.NotificationCompat
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SUPPORT_SOCKET_URL
+import com.mnasat.nashmi.courier.service.FailedMessage
+import com.mnasat.nashmi.courier.service.refreshAccessToken
+import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.utilis.CONNECTION_INFO
+import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 import com.mnasat.nashmi.courier.utilis.SoundUtils
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.smartarmenia.dotnetcoresignalrclientjava.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
-//const val SUPPORT_CHAT_NOTIFICATION_ID = "support_chat_notification_id"
+@SuppressLint("Registered")
 class SupportChatSocketService : LifecycleService(), HubConnectionListener {
 
 
     private lateinit var connectivityReceiver: SocketConnectivityReceiver
-    private val myBinder = LocalBinder()
+    private lateinit var connection: HubConnection
     var isConnected: Boolean = false
-    private var event: String = ""
-    private lateinit var parameters: Any
 
 
     companion object {
-        private lateinit var connection: HubConnection
         var instance: SupportChatSocketService? = null
+        val connected = MutableLiveData<Boolean>()
         var connectionId: String = ""
-        val mConnection = object : ServiceConnection {
-            override fun onServiceConnected(name: ComponentName, service: IBinder) {
-                instance = (service as LocalBinder).service
-            }
-
-            override fun onServiceDisconnected(name: ComponentName) {
-                instance = null
-            }
-        }
     }
 
     override fun onCreate() {
@@ -56,8 +50,8 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
 
 
     @SuppressLint("MissingSuperCall")
-    override fun onBind(intent: Intent): IBinder {
-        return myBinder
+    override fun onBind(intent: Intent): IBinder? {
+        return null
     }
 
     override fun onDestroy() {
@@ -73,9 +67,13 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
         unregisterReceiver(connectivityReceiver)
     }
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+    override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
+
+        instance = this
+
         doConnectSocket()
+
 
         //listen on internet connectivity
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
@@ -90,8 +88,8 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
     }
 
     fun sendMessage(event: String, parameters: Any) {
-        this.event = event
-        this.parameters = parameters
+        FailedMessage.event = event
+        FailedMessage.parameters = parameters
 
         try {
             connection.invoke(event, parameters)
@@ -108,10 +106,35 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
         doConnectSocket()
     }
 
+    private fun subscribeSocketError() {
+        connection.subscribeToEvent(SOCKET_ERROR) {
+            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val errorType = infoObject!!.get("errorType").asInt
+            if (errorType == INVALID_TOKEN) {
+                GlobalScope.launch(Dispatchers.Main) {
+                    refreshAccessToken()
+                    restartService()
+                }
+            }
+
+        }
+    }
 
     override fun onConnected() {
         isConnected = true
+        connected.postValue(true)
+        sendFailedMessageIfFound()
         Log.e(SOCKET_TAG, "socket connected")
+    }
+
+    private fun sendFailedMessageIfFound() {
+        if (FailedMessage.event.isEmpty()) {
+            return
+        }
+
+        connection.invoke(FailedMessage.event, FailedMessage.parameters)
+        FailedMessage.clear()
+
     }
 
     override fun onMessage(message: HubMessage?) {
@@ -124,10 +147,7 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
 
     }
 
-    override fun onError(exception: Exception?) {
-        exception!!.cause
-        //  Log.e(SOCKET_TAG, exception.message)
-
+    override fun onError(exception: java.lang.Exception?) {
     }
 
 
@@ -142,23 +162,16 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
         connection.subscribeToEvent(event, eventListener)
     }
 
-
-    inner class LocalBinder : Binder() {
-        val service: SupportChatSocketService
-            get() {
-                return this@SupportChatSocketService
-
-            }
-    }
-
     private fun doConnectSocket() {
         if (!isConnected) {
-            connection = WebSocketHubConnectionP2(SUPPORT_SOCKET_URL, "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+            isConnected = true
+            val accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+            connection = WebSocketHubConnectionP2(SUPPORT_SOCKET_URL, "Bearer $accessToken")
             val connect = SocketConnection()
             Thread(connect).start()
             connection.addListener(this)
             subscribeConnectionInfo()
-            isConnected = true
+            subscribeSocketError()
         }
     }
 
@@ -173,61 +186,14 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
         connection.subscribeToEvent(CONNECTION_INFO, eventListener)
     }
 
-    private fun reconnect() {
-        Log.e(SOCKET_TAG, "reconnect")
-        isConnected = false
-        doConnectSocket()
-
-        if (event != "")
-            sendMessage(event, parameters)
-
+    fun restartService() {
+        stopSelf()
+        startSupportChatSocketService()
     }
-
-
-/*
-    private fun startForegroundNotification() {
-        val intent = Intent()
-        val pendingIntent = PendingIntent.getActivities(this, 0, arrayOf(intent), 0)
-        try {
-            val notificationBuilder = NotificationCompat.Builder(this, SUPPORT_CHAT_NOTIFICATION_ID)
-                    .setSmallIcon(R.drawable.ic_notification)
-                    .setContentTitle(getString(R.string.nasmi_service))
-                    .setContentText(getString(R.string.nashmi_service_running))
-                    .setAutoCancel(false)
-                    .setLights(Color.RED, 1000, 1000)
-                    .setDefaults(0)
-                    .setContentIntent(pendingIntent)
-
-            val notificationManager: NotificationManager = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-
-                val importance = NotificationManager.IMPORTANCE_LOW
-                val notificationChannel = NotificationChannel(SERVICE_NOTIFICATION_ID, getString(R.string.app_name2), importance)
-                notificationChannel.enableLights(true)
-                notificationChannel.lightColor = Color.RED
-                notificationChannel.enableVibration(true)
-                notificationChannel.setSound(null, null)
-                notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-                assert(notificationManager != null)
-                notificationBuilder.setChannelId(SERVICE_NOTIFICATION_ID)
-                notificationManager.createNotificationChannel(notificationChannel)
-            }
-
-            notificationManager.notify(mNotificationId, notificationBuilder.build())
-            startForeground(mNotificationId, notificationBuilder.build())
-        } catch (e: Exception) {
-
-        }
-    }
-*/
 }
 
-
 //start service from any activity
-fun startSupportChatSocketService(activity: Activity) {
-    val socketServiceIntent = Intent(activity, SupportChatSocketService::class.java)
-    ContextCompat.startForegroundService(activity, socketServiceIntent)
-    activity.startService(socketServiceIntent)
-    activity.bindService(socketServiceIntent, SupportChatSocketService.mConnection, Context.BIND_AUTO_CREATE)
+fun startSupportChatSocketService() {
+    val socketServiceIntent = Intent(context, SupportChatSocketService::class.java)
+    context.startService(socketServiceIntent)
 }

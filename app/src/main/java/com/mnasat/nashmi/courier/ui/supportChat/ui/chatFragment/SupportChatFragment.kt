@@ -8,11 +8,9 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.os.Handler
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Base64
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -33,8 +31,6 @@ import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message
-
-
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
 import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
@@ -56,7 +52,10 @@ import kotlinx.android.synthetic.main.fragment_support_chat.btnChatActions
 import kotlinx.android.synthetic.main.fragment_support_chat.btn_send_message
 import kotlinx.android.synthetic.main.fragment_support_chat.view.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
@@ -127,15 +126,16 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
         SupportChatPrefs.setOpenedSessionId(sessionInfo.id)
 
-        model.markAsRead(sessionInfo.id)
+        SupportChatSocketService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                socketViewModel.listenReceiveMessage()
+                socketViewModel.listenCloseSession()
+            }
+        })
 
-        Handler().postDelayed({
-            if (!SupportChatSocketService.instance!!.isConnected)
-                return@postDelayed
+        listenReceiveMessage()
+        listenCloseSession()
 
-            listenReceiveMessage()
-            listenCloseSession()
-        }, 400)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             if (!NetworkingUtils.isNetworkConnected)
@@ -306,6 +306,9 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
 
             }
+
+            if (sessionInfo.id.isNotEmpty())
+                model.markAsRead(sessionInfo.id)
         })
         model.markAsRead.observe(this, androidx.lifecycle.Observer { messages ->
 
@@ -401,7 +404,6 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
     private fun listenReceiveMessage() {
-        socketViewModel.listenReceiveMessage()
         socketViewModel.receivedMessage.observe(this, androidx.lifecycle.Observer { responseObject ->
             val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
 
@@ -440,17 +442,13 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
     private fun listenCloseSession() {
-        try {
-            socketViewModel.listenCloseSession()
-            socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
-                if (sessionId == sessionInfo.id) {
-                    doToast(context!!, "session closed")
-                    closeSession()
-                }
-            })
-        } catch (e: KotlinNullPointerException) {
+        socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
+            if (sessionId == sessionInfo.id) {
+                doToast(context!!, "session closed")
+                closeSession()
+            }
+        })
 
-        }
 
     }
 
