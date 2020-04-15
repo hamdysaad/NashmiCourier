@@ -933,13 +933,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun menuItemClicked(position: Int) {
         when (position) {
             MENU_HOME -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    if (navController!!.graph.startDestination != navController!!.currentDestination?.id) {
-                        setFragmentDestination(R.id.homeFragment, null)
-                        setFloatingButtonVisibility(false)
-                    }
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
+                navController?.popBackStack()
+                navController?.navigate(R.id.mainFragment)
             }
             ORDERS_PANEL -> {
                 if (!checkInternet(this))
