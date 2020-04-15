@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.ui.fragment.home
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
-import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -102,9 +101,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun listenSocketMethods() {
-        Handler().postDelayed({
-            mainModel.listenSocketMethods()
-        }, 500)
+        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                mainModel.listenSocketMethods()
+            }
+        })
     }
 
     private fun getDriverState() {

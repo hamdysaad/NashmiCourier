@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.multiple.runningOrders
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +11,7 @@ import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
@@ -81,9 +81,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun listenSocketMethods() {
-        Handler().postDelayed({
-            mainFragmentModel.listenSocketMethods()
-        }, 500)
+        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                mainFragmentModel.listenSocketMethods()
+            }
+        })
     }
 
     private fun getRunningOrders() {

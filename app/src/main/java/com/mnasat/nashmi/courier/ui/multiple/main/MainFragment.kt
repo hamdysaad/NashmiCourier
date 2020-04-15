@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.multiple.main
 
 import android.os.Bundle
-import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +11,7 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
@@ -56,9 +56,11 @@ class MainFragment : BaseFragment() {
     }
 
     private fun listenSocketMethods() {
-        Handler().postDelayed({
-            model.listenSocketMethods()
-        }, 500)
+        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                model.listenSocketMethods()
+            }
+        })
     }
 
     private fun addObservers() {

@@ -13,8 +13,8 @@ import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenReque
 
 suspend fun refreshAccessToken() {
     val req = RefreshTokenRequest()
-    req.accessToken = accessToken
-    req.refreshToken = refreshToken
+    req.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+    req.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
     val refreshTokenResponse = ApiManager().networkInterface.getRefreshTokenAsync(req).await()
     if (refreshTokenResponse.isSuccessful) {
         accessToken = refreshTokenResponse.body()!!.response.accessToken

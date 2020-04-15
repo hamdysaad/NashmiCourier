@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.IntentFilter
 import android.net.ConnectivityManager
+import android.os.Handler
 import android.os.IBinder
 import android.util.Log
 import androidx.lifecycle.LifecycleService
@@ -172,7 +173,10 @@ class SignalRService : LifecycleService(), HubConnectionListener {
             return
 
         stopSelf()
-        startSignalRService()
+        Handler().postDelayed({
+            startSignalRService()
+        }, 1000)
+
     }
 
 
