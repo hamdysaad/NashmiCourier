@@ -20,7 +20,6 @@ import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
-import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_CLICK
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.PrefsUtils

@@ -32,7 +32,7 @@ import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
@@ -396,7 +396,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             return
         }
 
-        SocketService.instance?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
+        SignalRService.instance?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
             orderId = orderState.order.id
         })
 
@@ -436,9 +436,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
         if (isFromQueue)
-            SocketService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
+            SignalRService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
         else
-            SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
+            SignalRService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
 
         FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
 

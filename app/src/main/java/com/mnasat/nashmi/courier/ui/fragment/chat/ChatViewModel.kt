@@ -7,14 +7,12 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.RECEIVER_CONST
 import com.mnasat.nashmi.courier.utilis.*
-
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.*
-import java.lang.RuntimeException
 import java.net.ConnectException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
@@ -31,15 +29,15 @@ class ChatViewModel : ViewModel() {
     private var orderId: String = ""
 
     fun sendMessage(request: MessageRequest) {
-        request.connectionId = SocketService.connectionId
+        request.connectionId = SignalRService.connectionId
         request.isDriver = true
         SoundUtils.playSendChatMessageSound()
-        SocketService.instance!!.sendMessage(SEND_MESSAGE, request)
+        SignalRService.instance!!.sendMessage(SEND_MESSAGE, request)
     }
 
     fun listenReceiveMessage() {
-        if (SocketService.instance != null) {
-            SocketService.instance!!.subscribe(RECEIVE_MESSAGE, HubEventListener {
+        if (SignalRService.instance != null) {
+            SignalRService.instance!!.subscribe(RECEIVE_MESSAGE, HubEventListener {
                 val responseObject: JsonObject? = it!!.arguments[0].asJsonObject
                 val msgResponse = Parser.getChatMessageFromJson(responseObject!!)
                 handleReceivedMessage(msgResponse)
@@ -127,28 +125,28 @@ class ChatViewModel : ViewModel() {
 
         when (msgResponse.type) {
             MessageResponse.TEXT -> {
-                val senderType = if (msgResponse.connectionId == SocketService.connectionId) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
+                val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.message!!)
                         .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
                         .build())
             }
 
             MessageResponse.IMAGE -> {
-                val senderType = if (msgResponse.connectionId == SocketService.connectionId) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
+                val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.imageUrl!!)
                         .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
                         .build())
 
             }
             MessageResponse.LOCATION -> {
-                val senderType = if (msgResponse.connectionId == SocketService.connectionId) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
+                val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.location!!)
                         .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
                         .build())
             }
 
             MessageResponse.VOICE -> {
-                val senderType = if (msgResponse.connectionId == SocketService.connectionId) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
+                val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.voiceNoteUrl!!)
                         .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
                         .build())
@@ -160,7 +158,7 @@ class ChatViewModel : ViewModel() {
 
 
     fun sendCancelReason(request: CancelOrderModel) {
-        SocketService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
+        SignalRService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
 
 

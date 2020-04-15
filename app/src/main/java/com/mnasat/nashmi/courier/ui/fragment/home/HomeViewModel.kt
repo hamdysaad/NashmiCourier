@@ -15,7 +15,6 @@ import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfiguration
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
-import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.Parser

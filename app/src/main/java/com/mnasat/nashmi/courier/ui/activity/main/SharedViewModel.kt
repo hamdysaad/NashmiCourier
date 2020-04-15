@@ -1,12 +1,11 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
 import android.location.Location
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import android.util.Log
-import com.mnasat.nashmi.courier.service.SocketService
-import com.mnasat.nashmi.courier.socket.*
-
+import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.socket.RECEIVE_MESSAGE
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 
 
@@ -15,7 +14,7 @@ class SharedViewModel : ViewModel() {
     val issueInvoicePriceLiveData = MutableLiveData<String>()
     val walletValueLiveData = MutableLiveData<Double>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
-    val mSocketService = SocketService.instance
+    val mSocketService = SignalRService.instance
     val updatedLocationLiveData = MutableLiveData<Location>()
     val orderCancelledBySystemLiveData = MutableLiveData<Boolean>()
     val acceptOrderAutomaticallyLiveData = MutableLiveData<Boolean>()

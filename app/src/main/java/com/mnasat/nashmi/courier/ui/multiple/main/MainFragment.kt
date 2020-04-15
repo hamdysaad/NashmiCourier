@@ -12,7 +12,6 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
@@ -67,7 +66,7 @@ class MainFragment : BaseFragment() {
             if (it.response == null)
                 return@Observer
 
-            SocketService.instance!!.updateForegroundService(it.response.isOnline)
+            //SocketService.instance!!.updateForegroundService(it.response.isOnline)
             MainActivity.instance!!.isConnected = it.response.isOnline
             VibrationUtils.playVibrationTick(context!!, 75)
             MainActivity.instance?.statusLiveDate?.postValue(it.response.isOnline)
@@ -84,7 +83,7 @@ class MainFragment : BaseFragment() {
     private fun getCurrentLocation() {
         FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
             currentLatLng = LatLng(it.latitude, it.longitude)
-            SocketService.instance?.updateDriverLocation(currentLatLng.latitude, currentLatLng.longitude)
+          //  SocketService.instance?.updateDriverLocation(currentLatLng.latitude, currentLatLng.longitude)
         })
     }
 

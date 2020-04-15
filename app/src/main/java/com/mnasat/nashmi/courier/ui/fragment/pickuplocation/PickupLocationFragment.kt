@@ -46,6 +46,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
@@ -977,7 +978,7 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
                         model.subscribeSocketError()
                         observeOrderDetails.postValue(null)
                         acceptOrderModel.orderId = orderId
-                        SocketService.instance?.sendMessage(DECLINE_ORDER, acceptOrderModel)
+                        SignalRService.instance?.sendMessage(DECLINE_ORDER, acceptOrderModel)
                         dismissView()
                         model.getOrdersHitMap(lastLocation!!.latitude, lastLocation!!.longitude)
                     } else
@@ -1011,9 +1012,9 @@ open class PickupLocationFragment : androidx.fragment.app.Fragment()
         if (NetworkingUtils.isNetworkConnected) {
             acceptOrderModel.orderId = orderId
             if (isFromListQueue) {
-                SocketService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptOrderModel)
+                SignalRService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptOrderModel)
             } else {
-                SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
+                SignalRService.instance?.sendMessage(ACCEPT_ORDER, acceptOrderModel)
             }
 
             isOrderAccepted = true

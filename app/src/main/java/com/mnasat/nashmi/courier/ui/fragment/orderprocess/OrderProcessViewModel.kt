@@ -1,22 +1,21 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import android.util.Log
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
-import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.*
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
-
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -50,7 +49,7 @@ class OrderProcessViewModel : ViewModel() {
 
 
     @SuppressLint("StaticFieldLeak")
-    val mSocketService = SocketService.instance
+    val mSocketService = SignalRService.instance
     var step = MutableLiveData<Int>()
     var counter = 1
 
@@ -128,7 +127,7 @@ class OrderProcessViewModel : ViewModel() {
 
 
     fun listenToOrderCanceled() {
-        SocketService.instance?.subscribe(ORDERED_CANCELED, HubEventListener {
+        SignalRService.instance?.subscribe(ORDERED_CANCELED, HubEventListener {
             Log.d(TAG, "" + it.arguments[0])
             if (it!!.arguments[0] != null) {
                 isOrderCanceled.postValue(true)
@@ -137,7 +136,7 @@ class OrderProcessViewModel : ViewModel() {
     }
 
     fun listenToStoreCanceled() {
-        SocketService.instance?.subscribe(STORE_ORDER_CANCELED, HubEventListener {
+        SignalRService.instance?.subscribe(STORE_ORDER_CANCELED, HubEventListener {
             Log.d(TAG, "" + it.arguments[0])
             if (it!!.arguments[0] != null) {
                 isStoreCanceled.postValue(true)
@@ -146,7 +145,7 @@ class OrderProcessViewModel : ViewModel() {
     }
 
     fun sendCancelReason(request: CancelOrderModel) {
-        SocketService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
+        SignalRService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
 
 

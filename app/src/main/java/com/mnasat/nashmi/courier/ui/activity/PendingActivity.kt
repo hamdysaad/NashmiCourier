@@ -13,7 +13,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -145,9 +144,6 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 */
 
     private fun doLogout(isLoggedOut: Boolean) {
-        if(SocketService.isSocketConnected){
-        //    MainActivity.instance?.stopService()
-        }
         if (isLoggedOut) {
 
             FCMManager.deleteFCMToken()

@@ -4,9 +4,8 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
-import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
-import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.ORDER_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.RECEIVE_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.REMOVE_ORDER_FROM_LIST_QUEUE
@@ -16,7 +15,7 @@ import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 
 class NearbyOrdersRepo {
     private val TAG = NearbyOrdersRepo::class.java.simpleName
-    private val mSocketService = SocketService.instance
+    private val mSocketService = SignalRService.instance
 
     fun requestListQueue(isHighestPrice: Boolean) {
         val requestListQueueModel = RequestListQueueModel()
