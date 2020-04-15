@@ -44,7 +44,6 @@ import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
@@ -57,7 +56,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
@@ -215,7 +213,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private var orderStep = MutableLiveData<Int>()
     var status = 0
     private var orderStatus = MutableLiveData<Int>()
-    lateinit var pickupLocationViewModel: PickupLocationViewModel
     private var mListener: OnOrderProcessFragmentInteract? = null
     var isDirectionDrawn = false
     var oldLocationLat: Double? = null
@@ -275,7 +272,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
-        pickupLocationViewModel = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
 
@@ -1171,29 +1167,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
     }
 
-    var sendDriverLocationModel = SendDriverLocationModel()
     private fun updateDriverLocation() {
-        val driverStatusModel = ChangeDriverStatusModel()
-
-        val location = Location()
-        location.apply {
+        val sendDriverLocationModel = SendDriverLocationModel()
+        sendDriverLocationModel.location =  Location().apply {
             latitude = easyWayLocation.latitude
             longitude = easyWayLocation.longitude
-            sendDriverLocationModel.location = this
-            model.updateDriverLocation(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
         }
-
-
-        driverStatusModel.let {
-            it.isOnline = true
-            it.latitude = easyWayLocation.latitude
-            it.longitude = easyWayLocation.longitude
-        }.apply {
-            if (NetworkingUtils.isNetworkConnected)
-                pickupLocationViewModel.changeDriverStatus(driverStatusModel)
-            else
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-        }
+        model.updateDriverLocation(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
     }
 
 
