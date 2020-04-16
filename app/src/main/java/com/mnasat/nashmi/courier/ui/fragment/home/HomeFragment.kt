@@ -61,6 +61,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private var isFromQueue: Boolean = false
     private val model by viewModels<HomeViewModel>()
     private val mainModel by viewModels<MainFragmentViewModel>()
+    private val mainActivityModel by viewModels<MainActivityViewModel>()
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -112,22 +113,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         if (!MainActivity.instance!!.isConnected)
             return
 
-        val model = MainActivityViewModel()
-        model.getDriverStates()
-        model.mLDDriverStateResponse.observe(this, Observer {
-            if (it.response == null) return@Observer
-            orderState = it.response
-
-            if (orderState.order.orderStatus == ASSIGNING_DRIVER) {
-                displayReceivedOrder()
-                return@Observer
-            }
-
-//            if (orderState.order.orderStatus in DRIVER_ASSIGNED..DELIVERED) {
-//                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
-//                return@Observer
-//            }
-        })
+        mainActivityModel.getDriverStates()
     }
 
     private fun displayReceivedOrder() {
@@ -449,10 +435,21 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun addObservers() {
 
+        mainActivityModel.mLDDriverStateResponse.observe(this, Observer {
+            if (it.response == null) return@Observer
+            orderState = it.response
 
-        model.getDirectionLiveData.observe(this, Observer {
+            if (orderState.order.orderStatus == ASSIGNING_DRIVER) {
+                displayReceivedOrder()
+                return@Observer
+            }
 
+//            if (orderState.order.orderStatus in DRIVER_ASSIGNED..DELIVERED) {
+//                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+//                return@Observer
+//            }
         })
+
 
         MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
             checkOnlineStatus(isOnline)
