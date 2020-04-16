@@ -4,11 +4,11 @@ import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.addCallback
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -149,7 +149,7 @@ class NearbyOrdersFragment : Fragment()
         listQueueAdapter.clear()
         listQueueData.addAll(listQueueOrders)
         listQueueData.map {
-            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, this))
+            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null, this))
         }
         //   listQueueAdapter.notifyDataSetChanged()
 //        viewModel.nearbyOrdersLiveData.removeObservers(viewLifecycleOwner)

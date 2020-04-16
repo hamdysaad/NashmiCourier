@@ -8,6 +8,7 @@ import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -32,6 +33,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     private var listQueueAdapter = GroupAdapter<ViewHolder>()
     private var listQueueData = ArrayList<Response>()
     private var filterType = OrdersFilter.NEARBY
+    private var currentLatLng: LatLng? = null
     private val mainModel by viewModels<MainFragmentViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -52,7 +54,14 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
         initAdapter()
 
+        getCurrentLocation()
+    }
 
+    private fun getCurrentLocation() {
+        FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
+            currentLatLng = LatLng(it.latitude, it.longitude)
+            fetchListQueue()
+        })
     }
 
     private fun listenSocketMethods() {
@@ -144,7 +153,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         listQueueAdapter.clear()
         listQueueData.addAll(listQueueOrders)
         listQueueData.map {
-            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, this))
+            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, currentLatLng, this))
         }
     }
 
