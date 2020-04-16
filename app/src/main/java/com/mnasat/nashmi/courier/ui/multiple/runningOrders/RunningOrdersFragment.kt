@@ -28,6 +28,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     private var orders = mutableListOf<Response>()
     private val mainFragmentModel by viewModels<MainFragmentViewModel>()
     private val mainActivityModel by viewModels<MainActivityViewModel>()
+    private lateinit var adapter: RunningOrdersAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -36,6 +37,8 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        initAdapter()
 
         getRunningOrders()
 
@@ -60,6 +63,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         })
 
         mainActivityModel.mLDDriverStateResponse.observe(this, Observer {
+
             orders.clear()
 
             if (it.response == null) {
@@ -76,7 +80,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
             layoutNoRunningOrders.visibility = View.GONE
             rvRunningOrders.visibility = View.VISIBLE
             orders.add(it.response)
-            initAdapter()
+            adapter.notifyDataSetChanged()
         })
     }
 
@@ -98,7 +102,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun initAdapter() {
-        val adapter = RunningOrdersAdapter(orders, context!!, this)
+        adapter = RunningOrdersAdapter(orders, context!!, this)
         val rvRecent = rvRunningOrders as AnimatedRecyclerView
         rvRecent.adapter = adapter
         adapter.notifyDataSetChanged()
