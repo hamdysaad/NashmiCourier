@@ -75,8 +75,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         initUI()
 
-        getDriverState()
-
         checkOrderFromQueue()
 
         initMap()
@@ -107,13 +105,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 mainModel.listenSocketMethods()
             }
         })
-    }
-
-    private fun getDriverState() {
-        if (!MainActivity.instance!!.isConnected)
-            return
-
-        mainActivityModel.getDriverStates()
     }
 
     private fun displayReceivedOrder() {
@@ -461,7 +452,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             displayReceivedOrder()
         })
 
-        model.getHeatMapLiveData.observe(this, Observer { nearstHeatPoints ->
+        mainModel.getHeatMapLiveData.observe(this, Observer { nearstHeatPoints ->
             ordersPoints = nearstHeatPoints
             drawHeatMap()
         })
@@ -536,7 +527,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
             currentLatLng = LatLng(location.latitude, location.longitude)
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-            getHeatMapAPI()
             addMarkers()
             updateDistances()
         }
@@ -546,7 +536,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         if (isFromQueue)
             return
 
-        model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
+        mainModel.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
     }
 
 
@@ -556,5 +546,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     override fun onResumeFragment() {
         checkOnlineStatus()
+        getHeatMapAPI()
+
     }
 }

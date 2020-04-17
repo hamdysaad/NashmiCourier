@@ -17,4 +17,10 @@ class MainFragmentRepo: BaseRepository()  {
             ApiManager().networkInterface.postDriverStatusAsync(request).await()
         })
     }
+
+    suspend fun getHeatPoint(latitude:Double,longitude:Double): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getOrdersHitMapAsync(latitude,longitude).await()
+        })
+    }
 }

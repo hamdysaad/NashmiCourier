@@ -8,7 +8,6 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.appizona.yehiahd.fastsave.FastSave
-import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -17,6 +16,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
@@ -27,7 +27,6 @@ import kotlinx.android.synthetic.main.fragment_main.*
 
 class MainFragment : BaseFragment() {
 
-    private lateinit var fusedLocationClient: FusedLocationProviderClient
     private val model by viewModels<MainFragmentViewModel>()
     lateinit var currentLatLng: LatLng
 
@@ -57,6 +56,8 @@ class MainFragment : BaseFragment() {
 
         addObservers()
 
+        getCurrentLocation()
+
     }
 
     private fun listenSocketMethods() {
@@ -66,6 +67,15 @@ class MainFragment : BaseFragment() {
             }
         })
     }
+
+    private fun getCurrentLocation() {
+        FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
+            currentLatLng = LatLng(it.latitude, it.longitude)
+            model.requestQueueList()
+            sendCurrentLocation()
+        })
+    }
+
 
     private fun addObservers() {
         model.changeDriverStatusLiveData.observe(this, Observer {
@@ -82,21 +92,26 @@ class MainFragment : BaseFragment() {
                 viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
         })
 
+        model.queueListLiveData.observe(this, Observer {
+            val model = MainActivityViewModel()
+            model.getDriverStates()
+            model.mLDDriverStateResponse.observe(this, Observer {
+                this.model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
+            })
+        })
+
 
     }
 
-    private fun getCurrentLocation() {
-        FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
-            currentLatLng = LatLng(it.latitude, it.longitude)
-            SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
-                    SendDriverLocationModel().apply {
-                        location = Location().apply {
-                            latitude = currentLatLng.latitude
-                            longitude = currentLatLng.longitude
-                        }
-                        orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                    })
-        })
+    private fun sendCurrentLocation() {
+        SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
+                SendDriverLocationModel().apply {
+                    location = Location().apply {
+                        latitude = currentLatLng.latitude
+                        longitude = currentLatLng.longitude
+                    }
+                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                })
     }
 
     private fun addListeners() {

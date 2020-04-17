@@ -54,21 +54,13 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
         initAdapter()
 
-        getCurrentLocation()
     }
 
-    private fun getCurrentLocation() {
-        FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
-            currentLatLng = LatLng(it.latitude, it.longitude)
-            fetchListQueue()
-        })
-    }
 
     private fun listenSocketMethods() {
         SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
             if (connected) {
                 mainModel.listenSocketMethods()
-                fetchListQueue()
             }
         })
     }

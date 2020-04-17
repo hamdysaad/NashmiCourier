@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
+import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.service.SignalRService
@@ -25,6 +26,7 @@ class MainFragmentViewModel : ViewModel() {
 
     val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
+    val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMessage = MutableLiveData<String>()
 
     //socket observers
@@ -97,7 +99,7 @@ class MainFragmentViewModel : ViewModel() {
         })
     }
 
-    fun requestQueueList(filterType: Int) {
+    fun requestQueueList(filterType: Int = OrdersFilter.NEARBY) {
         val requestListQueueModel = RequestListQueueModel()
         requestListQueueModel.setIsHighestPrice(filterType == OrdersFilter.HIGHEST_PRICE)
         SignalRService.instance?.sendMessage(ORDER_LIST_QUEUE, requestListQueueModel)
@@ -179,6 +181,30 @@ class MainFragmentViewModel : ViewModel() {
                     if (driverStatusResponse.response == null)
                         return@launch
                     changeDriverStatusLiveData.postValue(driverStatusResponse)
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
+    fun getHeatPoint(latitude: Double, longitude: Double) {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getHeatPoint(latitude, longitude)) {
+                is APICallResult.Success<*> -> {
+                    val ordersHitMapResponse = response.data as OrdersHitMapResponse
+                    if (ordersHitMapResponse.response == null)
+                        return@launch
+
+                    val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)
+                    if (ordersPoints.isEmpty())
+                        return@launch
+
+                    getHeatMapLiveData.postValue(ordersPoints)
                 }
 
                 is APICallResult.Error<*> -> {
