@@ -4,7 +4,6 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
-import java.lang.RuntimeException
 import java.net.ConnectException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
@@ -16,7 +15,7 @@ class MainActivityRepo {
     suspend fun getDriverStates(responseListener: ResponseListener) {
         try {
             withTimeout(TIMEOUT) {
-                val result = ApiManager().networkInterface.getDriverState().await()
+                val result = ApiManager().networkInterface.getDriverStateAsync().await()
                 when {
                     result.code() == 200 -> responseListener.onSuccess(result)
                     result.code() == 500 || result.code() == 400 -> responseListener.onFailure()

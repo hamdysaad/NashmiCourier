@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
@@ -25,6 +26,7 @@ class MainFragmentViewModel : ViewModel() {
     private var repo = MainFragmentRepo()
 
     val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
+    val getDriverStateLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMessage = MutableLiveData<String>()
@@ -162,6 +164,23 @@ class MainFragmentViewModel : ViewModel() {
                     if (driverStatusResponse.response == null)
                         return@launch
                     getDriverStatusLiveData.postValue(driverStatusResponse)
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
+    fun getDriverState() {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getDriverState()) {
+                is APICallResult.Success<*> -> {
+                    val driverStateResponse = response.data as GetDriverOrderStatesResponse
+                    getDriverStateLiveData.postValue(driverStateResponse)
                 }
 
                 is APICallResult.Error<*> -> {

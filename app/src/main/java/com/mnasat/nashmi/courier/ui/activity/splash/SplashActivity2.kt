@@ -18,7 +18,6 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.newLogin.completeProfile.CompleteProfileActivity2
@@ -197,7 +196,7 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
                 }
                 Log.d("TestingSplash", "driverStatusResponseIsNotNull")
                 val isCompleted: Boolean = driverStatusResponse!!.response.isCompleted
-                val isActivated = driverStatusResponse!!.response.isActivated
+                val isActivated = true//driverStatusResponse!!.response.isActivated
                 val isSuspended = driverStatusResponse!!.response.isSuspended
                 val hasPassword = user.hasPassword
                 val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")

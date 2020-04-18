@@ -6,6 +6,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.utilis.round
 import com.xwray.groupie.Item
@@ -15,12 +16,14 @@ import kotlinx.android.synthetic.main.item_queue_order.view.*
 
 class ListQueueAdapter(private val listQueueOrders: ArrayList<Response>,
                        private val mContext: Context,
-                       private val currentLatLng: LatLng?,
+                       private var currentLatLng: LatLng?,
                        var mListener: OnListQueueOrdersItemClickListener) : Item<ViewHolder>() {
 
     @SuppressLint("SetTextI18n")
     override fun bind(viewHolder: ViewHolder, position: Int) {
         val item = listQueueOrders[position]
+
+        currentLatLng = MainFragment.instance?.currentLatLng
 
         viewHolder.itemView.apply {
             //update UI

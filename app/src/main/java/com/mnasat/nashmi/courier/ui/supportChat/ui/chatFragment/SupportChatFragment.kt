@@ -534,7 +534,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         try {
             mJob.cancel()
             hideKeyboardFromFragment(context!!, rootView)
-            model.markAsRead(sessionInfo.id)
+            //model.markAsRead(sessionInfo.id)
         } catch (e: java.lang.Exception) {
         }
     }

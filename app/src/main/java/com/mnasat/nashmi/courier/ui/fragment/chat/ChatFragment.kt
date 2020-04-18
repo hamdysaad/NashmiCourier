@@ -346,7 +346,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         if (NetworkingUtils.isNetworkConnected) {
             try {
-                model.getChat()
             } catch (e: SSLHandshakeException) {
                 e.printStackTrace()
             } catch (e: UnknownHostException) {
@@ -385,6 +384,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
 
         mainActivityViewModel?.mLDDriverStateResponse?.observe(this, Observer {
+            model.getChat()
             if (it == null || it.response == null) return@Observer
             if (it.response != null) {
                 if (it.response.order != null) {

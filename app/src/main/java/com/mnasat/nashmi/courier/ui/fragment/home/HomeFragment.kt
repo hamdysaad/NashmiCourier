@@ -38,6 +38,7 @@ import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
@@ -533,8 +534,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun getHeatMapAPI() {
-        if (isFromQueue)
+        if (!isAdded)
             return
+
+        if (!::currentLatLng.isInitialized) {
+            currentLatLng = MainFragment.instance?.currentLatLng!!
+        }
 
         mainModel.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
     }

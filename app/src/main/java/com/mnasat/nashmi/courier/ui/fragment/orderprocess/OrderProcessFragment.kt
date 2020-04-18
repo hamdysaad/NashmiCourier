@@ -1116,7 +1116,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         addMapMarker()
         Log.d(TAG, "Order Process update driver location")
-        updateDriverLocation()
+       // updateDriverLocation()
         map?.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
         map?.setOnInfoWindowClickListener(this)
 

@@ -13,9 +13,9 @@ import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.ARG_COURIER
@@ -27,7 +27,6 @@ import kotlinx.android.synthetic.main.fragment_running_orders.*
 class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
     private var orders = mutableListOf<Response>()
     private val mainFragmentModel by viewModels<MainFragmentViewModel>()
-    private val mainActivityModel by viewModels<MainActivityViewModel>()
     private lateinit var adapter: RunningOrdersAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -39,8 +38,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         super.onViewCreated(view, savedInstanceState)
 
         initAdapter()
-
-        getRunningOrders()
 
         listenSocketMethods()
 
@@ -62,7 +59,8 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
             getRunningOrders()
         })
 
-        mainActivityModel.mLDDriverStateResponse.observe(this, Observer {
+
+        MainFragment.instance?.model?.getDriverStateLiveData?.observe(this, Observer {
 
             orders.clear()
 
@@ -93,7 +91,10 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun getRunningOrders() {
-        mainActivityModel.getDriverStates()
+        if (!isAdded)
+        return
+
+        mainFragmentModel.getDriverState()
     }
 
     private fun displayNoRunningOrders() {
@@ -113,6 +114,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onResumeFragment() {
+        getRunningOrders()
     }
 
     override fun onClick(pos: Int) {

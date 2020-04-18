@@ -89,7 +89,7 @@ class SignalRService : LifecycleService(), HubConnectionListener {
 
         try {
             connection.invoke(event, parameters)
-            Log.e(SOCKET_TAG, "invoke Successfully")
+            Log.e(SOCKET_TAG, "invoke Successfully : $event")
         } catch (e: RuntimeException) {
             onInvokeError(e)
         }

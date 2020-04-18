@@ -12,6 +12,12 @@ class MainFragmentRepo: BaseRepository()  {
         })
     }
 
+    suspend fun getDriverState(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getDriverStateAsync().await()
+        })
+    }
+
     suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {
         return callApi(call = {
             ApiManager().networkInterface.postDriverStatusAsync(request).await()

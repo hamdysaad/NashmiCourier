@@ -16,7 +16,6 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
@@ -27,8 +26,9 @@ import kotlinx.android.synthetic.main.fragment_main.*
 
 class MainFragment : BaseFragment() {
 
-    private val model by viewModels<MainFragmentViewModel>()
-    lateinit var currentLatLng: LatLng
+    val model by viewModels<MainFragmentViewModel>()
+    var currentLatLng: LatLng? = null
+    var hasInstance: Boolean = false
 
     companion object {
         var instance: MainFragment? = null
@@ -56,8 +56,6 @@ class MainFragment : BaseFragment() {
 
         addObservers()
 
-        getCurrentLocation()
-
     }
 
     private fun listenSocketMethods() {
@@ -72,7 +70,7 @@ class MainFragment : BaseFragment() {
         FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
             currentLatLng = LatLng(it.latitude, it.longitude)
             model.requestQueueList()
-            sendCurrentLocation()
+            //sendCurrentLocation()
         })
     }
 
@@ -93,10 +91,13 @@ class MainFragment : BaseFragment() {
         })
 
         model.queueListLiveData.observe(this, Observer {
-            val model = MainActivityViewModel()
-            model.getDriverStates()
-            model.mLDDriverStateResponse.observe(this, Observer {
-                this.model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
+            if (hasInstance)
+                return@Observer
+
+            model.getDriverState()
+            model.getDriverStateLiveData.observe(this, Observer {
+                model.getHeatPoint(currentLatLng?.latitude!!, currentLatLng?.longitude!!)
+                hasInstance = true
             })
         })
 
@@ -107,8 +108,8 @@ class MainFragment : BaseFragment() {
         SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
-                        latitude = currentLatLng.latitude
-                        longitude = currentLatLng.longitude
+                        latitude = currentLatLng?.latitude
+                        longitude = currentLatLng?.longitude
                     }
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 })
@@ -120,15 +121,15 @@ class MainFragment : BaseFragment() {
                 return@setOnToggledListener
             }
 
-            if (!::currentLatLng.isInitialized) {
+            if (currentLatLng == null) {
                 doToast(context!!, getString(R.string.open_gps))
                 return@setOnToggledListener
             }
 
             model.changeDriverStatus(ChangeDriverStatusModel().apply {
                 isOnline = isOn
-                latitude = currentLatLng.latitude
-                longitude = currentLatLng.longitude
+                latitude = currentLatLng?.latitude
+                longitude = currentLatLng?.longitude
             })
 
 
