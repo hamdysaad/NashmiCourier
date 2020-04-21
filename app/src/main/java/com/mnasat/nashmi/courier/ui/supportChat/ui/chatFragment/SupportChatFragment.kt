@@ -40,7 +40,6 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportChatActivity
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
-import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.fileName
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.permissionToRecordAccepted
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.player
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.recorder
@@ -173,66 +172,51 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         }
 
         ib_voice_support_chat_horizontal.setOnTouchListener { v, event ->
-
             if (!hasRecordPermission(activity!!)) {
                 requestRecordPermission(activity!!)
                 return@setOnTouchListener false
             }
 
-
             when (event.action) {
+
+                //start recording
                 MotionEvent.ACTION_DOWN -> {
                     x1Coordinate = event.x
                     y1Coordinate = event.y
                     include__chat_voice_record.visibility = View.VISIBLE
                     cl_normal_footer_chat_support.visibility = View.GONE
-                    try {
-
-                        RecordHelper.startRecording()
-                        cTimer!!.start()
-
-                    } catch (e: Exception) {
-
-                    }
+                    RecordHelper.startRecording()
+                    cTimer!!.start()
                 }
 
                 MotionEvent.ACTION_UP -> {
                     x2Coordinate = event.x
                     y2Coordinate = event.y
 
-                    //detect swipe
+                    //delete recorded
                     if (isSwipingLeftOrRight(x1Coordinate, x2Coordinate, y1Coordinate, y2Coordinate)) {
-                        cl_normal_footer_chat_support.visibility = View.VISIBLE
-                        include__chat_voice_record.visibility = View.GONE
+                        YoYo.with(Techniques.Wobble).duration(500).onEnd {
+                            stopRecorder()
+                        }.playOn(iv_delete_basket)
                         return@setOnTouchListener false
                     }
 
-                    include__chat_voice_record.visibility = View.GONE
-                    cl_normal_footer_chat_support.visibility = View.VISIBLE
-                    cTimer!!.cancel()
-                    RecordHelper.stopRecording()
+                    stopRecorder()
 
+
+                    //ignore record less than 2 second
                     if (voiceDuration < 2) {
                         doToast(context!!, getString(R.string.hold_to_record))
                         voiceDuration = 0
                         return@setOnTouchListener false
                     }
 
-
                     voiceDuration = 0
                     //send voice
                     val request = SendMessageRequest()
                     request.chatSessionId = sessionInfo.id
                     request.type = MessageResponse.VOICE
-                    /*  fileConverter(activity!!, object : VoiceRecorderDelegate {
-                          override fun onFileConverted(convertedFile: File) {
-                              val bytes = convertedFile.readBytes()
-                              request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                              socketViewModel.sendMessage(request)
-                              Log.d(TAG, "voice is sent " + request.voiceNoteBase64)
-                          }
-                      })*/
-                    val bytes = File(fileName).readBytes()
+                    val bytes = File(RecordHelper.fileName).readBytes()
                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
                     socketViewModel.sendMessage(request)
 
@@ -528,6 +512,15 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
     }
 
+    private fun stopRecorder() {
+        try {
+            include__chat_voice_record.visibility = View.GONE
+            cl_normal_footer_chat_support.visibility = View.VISIBLE
+            cTimer!!.cancel()
+            RecordHelper.stopRecording()
+        } catch (e: Exception) {
+        }
+    }
 
     override fun onDestroy() {
         super.onDestroy()

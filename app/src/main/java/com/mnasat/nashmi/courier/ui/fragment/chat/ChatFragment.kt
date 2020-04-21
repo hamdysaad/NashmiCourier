@@ -241,12 +241,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 return@setOnTouchListener false
             }
 
-
             when (event.action) {
+
+                //start recording
                 MotionEvent.ACTION_DOWN -> {
                     x1Coordinate = event.x
                     y1Coordinate = event.y
-
                     include_order_chat_voice_record.visibility = View.VISIBLE
                     normal_footer_chat_screen.visibility = View.GONE
                     RecordHelper.startRecording()
@@ -257,18 +257,18 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     x2Coordinate = event.x
                     y2Coordinate = event.y
 
-                    //detect swipe
+                    //delete recorded
                     if (isSwipingLeftOrRight(x1Coordinate, x2Coordinate, y1Coordinate, y2Coordinate)) {
-                        normal_footer_chat_screen.visibility = View.VISIBLE
-                        include_order_chat_voice_record.visibility = View.GONE
+                        YoYo.with(Techniques.Wobble).duration(500).onEnd {
+                            stopRecorder()
+                        }.playOn(iv_delete_basket)
                         return@setOnTouchListener false
                     }
 
-                    include_order_chat_voice_record.visibility = View.GONE
-                    normal_footer_chat_screen.visibility = View.VISIBLE
-                    cTimer!!.cancel()
-                    RecordHelper.stopRecording()
+                    stopRecorder()
 
+
+                    //ignore record less than 2 second
                     if (voiceDuration < 2) {
                         doToast(context!!, getString(R.string.hold_to_record))
                         voiceDuration = 0
@@ -280,14 +280,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     val request = MessageRequest()
                     request.orderId = orderId
                     request.type = MessageResponse.VOICE
-                    /*fileConverter(activity!!, object : VoiceRecorderDelegate {
-                        override fun onFileConverted(convertedFile: File) {
-                            val bytes = convertedFile.readBytes()
-                            request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                            model.sendMessage(request)
-                        }
-                    })*/
-
                     val bytes = File(RecordHelper.fileName).readBytes()
                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
                     model.sendMessage(request)
@@ -635,6 +627,16 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 e.printStackTrace()
             }
 
+        }
+    }
+
+    private fun stopRecorder() {
+        try {
+            include_order_chat_voice_record.visibility = View.GONE
+            normal_footer_chat_screen.visibility = View.VISIBLE
+            cTimer!!.cancel()
+            RecordHelper.stopRecording()
+        } catch (e: Exception) {
         }
     }
 
