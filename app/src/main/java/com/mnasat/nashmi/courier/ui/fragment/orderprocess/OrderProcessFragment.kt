@@ -921,7 +921,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
         }
 
+        updateOrderStatusOnUI()
+    }
 
+    private fun updateOrderStatusOnUI() {
         when {
             orderType == EXTRA_FEES -> {
                 if (step == 3) {
@@ -945,8 +948,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         }
         userData?.isDisableCancelOrder = true
         orderStatus.postValue(step)
-
-
     }
 
     private fun observeSocketUpdateOrderStatus() {
@@ -955,8 +956,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             step++
 
             updateOrderState(false, true)
-
-
         })
     }
 
@@ -1116,7 +1115,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         addMapMarker()
         Log.d(TAG, "Order Process update driver location")
-       // updateDriverLocation()
+        // updateDriverLocation()
         map?.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
         map?.setOnInfoWindowClickListener(this)
 
@@ -1169,7 +1168,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     private fun updateDriverLocation() {
         val sendDriverLocationModel = SendDriverLocationModel()
-        sendDriverLocationModel.location =  Location().apply {
+        sendDriverLocationModel.location = Location().apply {
             latitude = easyWayLocation.latitude
             longitude = easyWayLocation.longitude
         }
