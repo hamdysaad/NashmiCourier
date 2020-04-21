@@ -103,7 +103,7 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
     private fun onInvokeError(e: RuntimeException) {
         e.printStackTrace()
         Log.e(SOCKET_TAG, "invoke failed")
-        doConnectSocket()
+        restartService()
     }
 
     private fun subscribeSocketError() {
