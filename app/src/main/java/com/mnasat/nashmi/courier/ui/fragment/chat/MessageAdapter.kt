@@ -2,19 +2,8 @@ package com.mnasat.nashmi.courier.ui.fragment.chat
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.BitmapFactory
-import androidx.recyclerview.widget.RecyclerView
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
-import com.makeramen.roundedimageview.RoundedImageView
-import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.squareup.picasso.Picasso
-import java.io.IOException
-import java.net.URL
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.media.AudioManager
 import android.media.MediaPlayer
@@ -22,17 +11,24 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.SeekBar
-import androidx.constraintlayout.widget.ConstraintLayout
+import android.widget.TextView
 import com.bumptech.glide.Glide
-import com.bumptech.glide.request.RequestOptions
+import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.BASE_URL
+import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.fragment_order_process.*
+import com.squareup.picasso.Picasso
 import kotlinx.coroutines.*
+import java.io.IOException
+import java.net.URL
 
 
 class MessageAdapter(private val listener: ChatImageClickListener, private val context: Context, private val mMessages: List<Message>) : androidx.recyclerview.widget.RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
@@ -42,7 +38,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
     }
 
     var messageType: Int = 0
-    var chatImageURL = BASE_URL +"ordering/"
+    var chatImageURL = BASE_URL + "ordering/"
     var player: MediaPlayer? = null
     var hasPlayingVoice: Boolean = false
     var voiceCurrentPosition: Int = 0
@@ -243,7 +239,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
             mTimeView = itemView.findViewById(R.id.tv_time_item_chat) as TextView
 
             when (messageType) {
-                Message.TYPE_TEXT_SENT ->{
+                Message.TYPE_TEXT_SENT -> {
                     mMessageView = itemView.findViewById(R.id.tv_chat_message_sent) as TextView
 //                    itemView.findViewById<ConstraintLayout>(R.id.include_message_time).visibility = View.GONE
                 }
@@ -274,13 +270,8 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
         fun setImageMessage(imgPath: Any) {
             if (null == mImageView) return
             val imgURL = chatImageURL + imgPath as String
+            Glide.with(context).load(imgURL).into(mImageView!!)
 
-            Picasso
-                    .get()
-                    .load(imgURL)
-                    .resize(100, 100)
-                    .onlyScaleDown()
-                    .into(mImageView!!)
         }
 
         fun setImage(imgURL: String) = runBlocking {
@@ -300,6 +291,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
                 System.out.println(e)
             }
         }
+
         fun rotateImage(imgURL: String): Bitmap {
             val url = URL(imgURL)
             val image = BitmapFactory.decodeStream(url.openConnection().getInputStream())
@@ -308,6 +300,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
 
             return rotate(image, -90)
         }
+
         private fun rotate(bm: Bitmap, rotation: Int): Bitmap {
             if (rotation != 0) {
                 val matrix = Matrix()

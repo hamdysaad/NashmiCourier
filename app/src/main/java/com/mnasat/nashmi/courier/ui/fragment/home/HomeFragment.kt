@@ -421,8 +421,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
 
-        (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
-
     }
 
     private fun addObservers() {
@@ -470,8 +468,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             updateHeatMap()
         })
 
-        mainModel.manualAssignLiveData.observe(this, Observer {
-            acceptOrder()
+        mainModel.driverAcceptedOrderLiveData.observe(this, Observer {
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
         })
 
         mainModel.orderDeclinedLiveData.observe(this, Observer {

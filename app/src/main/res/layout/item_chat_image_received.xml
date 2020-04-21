@@ -7,12 +7,12 @@
 
     <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/iv_chat_image_received"
-        android:layout_width="300dp"
-        android:layout_height="200dp"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
         android:layout_marginStart="5dp"
         android:paddingStart="5dp"
         android:paddingEnd="5dp"
-        android:scaleType="fitXY"
+        android:scaleType="centerInside"
         app:riv_corner_radius="15dp"
         app:riv_border_width="2dp"
         app:riv_border_color="@color/black"

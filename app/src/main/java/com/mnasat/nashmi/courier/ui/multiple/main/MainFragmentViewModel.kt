@@ -36,7 +36,7 @@ class MainFragmentViewModel : ViewModel() {
     //socket observers
     val addedToQueueLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val removedFromQueueLiveData = MutableLiveData<String>()
-    val manualAssignLiveData = MutableLiveData<Boolean>()
+    val driverAcceptedOrderLiveData = MutableLiveData<Boolean>()
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
     val orderDismissLiveData = MutableLiveData<Boolean>()
     val orderReceivedLiveData = MutableLiveData<Response>()
@@ -134,7 +134,7 @@ class MainFragmentViewModel : ViewModel() {
 
     private fun listenOrderManualAssigned() {
         SignalRService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
-            manualAssignLiveData.postValue(true)
+            driverAcceptedOrderLiveData.postValue(true)
         })
     }
 
