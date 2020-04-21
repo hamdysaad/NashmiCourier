@@ -18,6 +18,12 @@ class MainFragmentRepo: BaseRepository()  {
         })
     }
 
+    suspend fun getRunningOrders(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getRunningOrdersAsync().await()
+        })
+    }
+
     suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {
         return callApi(call = {
             ApiManager().networkInterface.postDriverStatusAsync(request).await()

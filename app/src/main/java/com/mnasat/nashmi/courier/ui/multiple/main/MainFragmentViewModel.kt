@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
+import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.service.SignalRService
@@ -27,6 +28,7 @@ class MainFragmentViewModel : ViewModel() {
 
     val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val getDriverStateLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
+    val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse>()
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMessage = MutableLiveData<String>()
@@ -190,6 +192,24 @@ class MainFragmentViewModel : ViewModel() {
 
         }
     }
+
+    fun getRunningOrders() {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getRunningOrders()) {
+                is APICallResult.Success<*> -> {
+                    val responseBody = response.data as RunningOrdersResponse
+                    runningOrdersLiveData.postValue(responseBody)
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
 
     fun changeDriverStatus(request: ChangeDriverStatusModel) {
         viewModelScope.launch(Dispatchers.Main) {

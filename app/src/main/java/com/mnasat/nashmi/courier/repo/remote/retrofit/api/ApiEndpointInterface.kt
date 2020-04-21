@@ -52,6 +52,7 @@ import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
+import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
@@ -102,7 +103,7 @@ interface ApiEndpointInterface {
     fun refreshToken(@Body refreshToken: RefreshTokenModel): Call<LoginResponse>
 
     @POST(ApiUrls.REFRESH_TOKEN)
-    fun getRefreshTokenAsync(@Body refreshToken: RefreshTokenRequest):  Deferred<Response<RefreshTokenResponse>>
+    fun getRefreshTokenAsync(@Body refreshToken: RefreshTokenRequest): Deferred<Response<RefreshTokenResponse>>
 
     @POST(ApiUrls.REFRESH_TOKEN)
     fun refreshUserToken(@Body refreshToken: RefreshTokenModel): Observable<LoginResponse>
@@ -313,5 +314,9 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.GENERAL_CONFIGURATION)
     fun getGeneralConfigurationAsync()
             : Deferred<Response<GeneralConfigurationResponse>>
+
+    @GET(ApiUrls.RUNNING_ORDERS)
+    fun getRunningOrdersAsync()
+            : Deferred<Response<RunningOrdersResponse>>
 
 }

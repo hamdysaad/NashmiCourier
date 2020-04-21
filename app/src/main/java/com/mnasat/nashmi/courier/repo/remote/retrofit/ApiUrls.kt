@@ -63,6 +63,7 @@ object ApiUrls {
     const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"
     const val CREATE_COMPENSATION = "/complaint/api/1/Compensation/Create"
     const val GENERAL_CONFIGURATION = "/common/api/1/GeneralConfiguration/GeneralConfiguration"
+    const val RUNNING_ORDERS = "commonquery/api/1/CommonQuery/Driver/CurrentOrders"
 
 
 }

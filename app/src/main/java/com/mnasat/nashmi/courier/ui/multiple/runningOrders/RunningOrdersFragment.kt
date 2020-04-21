@@ -92,7 +92,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     private fun getRunningOrders() {
         if (!isAdded)
-        return
+            return
 
         mainFragmentModel.getDriverState()
     }
