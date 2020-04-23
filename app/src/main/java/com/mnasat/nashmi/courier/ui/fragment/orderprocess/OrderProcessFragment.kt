@@ -952,9 +952,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     private fun observeSocketUpdateOrderStatus() {
         model.orderStatusResponse.observe(this, Observer {
+            return@Observer
             Log.d(TAG, "Socket: Order updated")
             step++
-
             updateOrderState(false, true)
         })
     }
