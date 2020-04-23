@@ -54,7 +54,7 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-     //   Fabric.with(this, Crashlytics())
+        //   Fabric.with(this, Crashlytics())
         enableFullScreen(this)
         setContentView(R.layout.activity_splash)
 
@@ -196,7 +196,7 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
                 }
                 Log.d("TestingSplash", "driverStatusResponseIsNotNull")
                 val isCompleted: Boolean = driverStatusResponse!!.response.isCompleted
-                val isActivated = true//driverStatusResponse!!.response.isActivated
+                val isActivated = driverStatusResponse!!.response.isActivated
                 val isSuspended = driverStatusResponse!!.response.isSuspended
                 val hasPassword = user.hasPassword
                 val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
