@@ -197,10 +197,11 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
 
                 }
                 Log.d("TestingSplash", "driverStatusResponseIsNotNull")
-                val isCompleted: Boolean = driverStatusResponse!!.response.isCompleted
-                val isActivated = driverStatusResponse!!.response.isActivated
-                val isSuspended = driverStatusResponse!!.response.isSuspended
+                val isCompleted: Boolean = driverStatusResponse.response.isCompleted
+                val isActivated = driverStatusResponse.response.isActivated
+                val isSuspended = driverStatusResponse.response.isSuspended
                 val hasPassword = user.hasPassword
+                Log.d("TestingPass ", "Pass  "+user.hasPassword.toString())
                 val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 
 
@@ -234,6 +235,14 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
                         return@Observer
                     }
 
+                    if (!hasPassword) {
+                        Log.d("TestingSplash", "no pass")
+
+                        startActivity(Intent(this@SplashActivity2, CreatePasswordActivity2::class.java))
+                        finish()
+                        return@Observer
+                    }
+
 
                     if (isSuspended || !isActivated) {
 //                        Log.d("TestingSplash", "not activated or suspended")
@@ -242,27 +251,27 @@ class SplashActivity2 : BaseActivity(), View.OnClickListener {
                         finish()
                         return@Observer
                     }
-//                    Log.d("TestingSplash", "main")
+                    Log.d("TestingSplash", "main")
 
                     launchActivity()
 
                 } else {
-//                    Log.d("TestingSplash", "not verified")
+                    Log.d("TestingSplash", "not verified")
                     if (!hasPassword) {
-//                        Log.d("TestingSplash", "no pass")
+                        Log.d("TestingSplash", "no pass")
 
                         startActivity(Intent(this@SplashActivity2, CreatePasswordActivity2::class.java))
                         finish()
                         return@Observer
                     }
                     if (hasPassword && !user.enteredPassword) {
-//                        Log.d("TestingSplash", "has pass + not entered it")
+                        Log.d("TestingSplash", "has pass + not entered it")
 
                         startActivity(Intent(this@SplashActivity2, SetPasswordActivity2::class.java))
                         finish()
                         return@Observer
                     }
-//                    Log.d("TestingSplash", "else login")
+                    Log.d("TestingSplash", "else login")
 
                     startActivity(Intent(this@SplashActivity2, LoginActivity2::class.java))
                     finish()

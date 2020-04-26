@@ -258,6 +258,7 @@ class VerificationActivity2 : BaseActivity(), View.OnClickListener {
 
                     userDetails.verified = true
                     PrefsUtils.setUserInfo(userDetails, this)
+                    Log.d("TestingVerified ", "verified "+PrefsUtils.getUserInfo(this).verified.toString())
 
                     login()
                     if (userDetails.isForgetPassword) {
