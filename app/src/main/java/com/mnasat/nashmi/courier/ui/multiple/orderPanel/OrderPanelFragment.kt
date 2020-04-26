@@ -129,13 +129,13 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun visibleOrderList() {
-        rvListQueue.visibility = View.VISIBLE
-        emptyViewContainer.visibility = View.GONE
+        rvListQueue?.visibility = View.VISIBLE
+        emptyViewContainer?.visibility = View.GONE
     }
 
     private fun hideOrdersList() {
-        rvListQueue.visibility = View.GONE
-        emptyViewContainer.visibility = View.VISIBLE
+        rvListQueue?.visibility = View.GONE
+        emptyViewContainer?.visibility = View.VISIBLE
     }
 
     private fun setListQueueData(listQueueOrders: ArrayList<Response>) {
@@ -143,7 +143,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         listQueueAdapter.clear()
         listQueueData.addAll(listQueueOrders)
         listQueueData.map {
-            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null,this))
+            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null, this))
         }
     }
 
@@ -207,6 +207,9 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     override fun onResumeFragment() {
+        if (!isAdded)
+            return
+
         fetchListQueue()
         checkOnlineStatus()
     }
