@@ -20,7 +20,6 @@ import android.util.Log
 import android.view.*
 import android.widget.ImageView
 import android.widget.RelativeLayout
-import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.*
@@ -44,9 +43,10 @@ import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.SocketTypes
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
 import com.mnasat.nashmi.courier.utilis.*
 import com.smartarmenia.dotnetcoresignalrclientjava.*
 import org.java_websocket.exceptions.WebsocketNotConnectedException
@@ -127,8 +127,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     fun sendMessage(event: String?, parameters: Any?, socketType: Int = SocketTypes.NORMAL) {
-        Log.d("TestingSocket", "sendMessage")
-
+        Log.v("debugSocket", "event=$event")
         this.event = event
         this.parameters = parameters
         try {
@@ -139,21 +138,14 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
         } catch (e: RuntimeException) {
             e.printStackTrace()
-            if (NetworkingUtils.isNetworkConnected && e.message!!.trim() == "Notconnected")
-                Log.d("TestingSocket", "sendMessage networkConnected + exception message = notconnected " + e.message.toString())
-
+            isSocketConnected = false
             doConnectSocket()
-        } catch (e: OutOfMemoryError) {
-            e.printStackTrace()
-        } catch (e: WebsocketNotConnectedException) {
-
+          //  logOut()
         }
     }
 
     @SuppressLint("MissingPermission", "LongLogTag")
     override fun onConnected() {
-        Log.v("testSocket", "onConnected")
-
         isSocketConnected = true
         isFirstLaunch++
         fusedLocationClient.requestLocationUpdates(locationRequest, getPendingIntent())
@@ -174,7 +166,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                 }
 
 
-                var maxDistance = if (FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 200f else 50f
+                var maxDistance = if (FastSave.getInstance().getString(ORDER_ID, "").isEmpty()) 1000f else 50f
 
                 if (location != null && lastKnownLocation != null) {
                     val distance = location?.distanceTo(lastKnownLocation)
@@ -294,7 +286,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     override fun onDisconnected() {
-        Log.d("TestingSocket", "onDisconnected")
 
         cancelTimer()
         fusedLocationClient.removeLocationUpdates(getPendingIntent())
@@ -302,7 +293,6 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         isFirstLaunch = RESET_COUNTER
 
         if (!isServiceFinished && !isSocketConnected) {
-            Log.d("TestingSocket", "onDisconnected !serviceFinished + !isSocketConnected ")
 
             try {
                 Handler(LOOPER).postDelayed({
@@ -317,12 +307,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     }
 
     override fun onError(exception: Exception?) {
-        Log.d("TestingSocket", "onError " + exception!!.message.toString())
         exception!!.printStackTrace()
-        isSocketConnected = false
+        // isSocketConnected = false
 
         if ((!isServiceFinished && !isSocketConnected) || exception is java.lang.RuntimeException) {
-            Log.d("TestingSocket", "onError !serviceFinished + !isSocketConnected " + exception!!.message.toString())
 
             try {
                 Handler(LOOPER).postDelayed({
@@ -367,9 +355,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         connectivityReceiver = ConnectivityReceiver()
         batteryReceiver = BatteryReceiver()
         observeLocationRequestPriority()
-        connection!!.connect()
-        trackingConnection!!.connect()
-        connection?.addListener(this)
+        doConnectSocket()
 
         //for first connection
         isFirstLaunch = RESET_COUNTER
@@ -379,13 +365,10 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, androidx.lifecycle.Observer {
-            Log.d("TestingSocket", "connectivity receiver " + it.toString())
-
             if (!it!!) {
                 Handler(LOOPER).postDelayed({
                     if (!isSocketConnected && isFirstLaunch == RESET_COUNTER && socketConnectionCounter == RESET_COUNTER) {
-                        Log.d("TestingSocket", "Connectivity receiver !isSocketConnected")
-                                  doConnectSocket()
+                        doConnectSocket()
                         socketConnectionCounter++
                     }
                 }, SEND_MESSAGE_DELAY)
@@ -486,23 +469,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
             val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
             val errorType = infoObject!!.get("errorType").asInt
             val message = infoObject.get("message").asString
-            if (errorType == UNAUTHORIZED /*|| errorType == DISALLOWED_OPERATION*/) {
-                try {
-                    syncRefreshToken()
-
-                    try {
-                        Handler(LOOPER).postDelayed({
-                            if (isSocketConnected && event != null && parameters != null) {
-                                sendMessage(event!!, parameters!!)
-                            }
-                        }, SEND_MESSAGE_DELAY)
-
-                    } catch (e: WebsocketNotConnectedException) {
-
-                    }
-                } catch (e: InterruptedException) {
-                    e.printStackTrace()
-                }
+            if (errorType == UNAUTHORIZED) {
+               // logOut()
+                doHandlerToast(context, "UNAUTHORIZED")
+            }
+            if (errorType == DUPLICATE_CONNECTIONS) {
+               // doHandlerToast(context, "duplicate connection")
             }
         }
         subscribe(SOCKET_ERROR, eventListener)
@@ -510,13 +482,12 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
 
 
     private fun doConnectSocket() {
-        Log.d("TestingSocket", "Calling doConnect")
 
         if (!isSocketConnected) {
+            isSocketConnected = true
             TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
             connection = WebSocketHubConnectionP2(SERVER_URL, TOKEN)
             trackingConnection = WebSocketHubConnectionP2(TRACKING_URL, TOKEN)
-            //          trackingConnection = WebSocketHubConnectionP2("http://10.1.10.110/trackcourier", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIrMjAxMjkwMDAwOTk5LTUiLCJqdGkiOiI3NTVkOTYzNy02MzJhLTRjYTQtYmQ5Mi03OGJlYmQ1ODAyMjMiLCJVc2VyTmFtZSI6IisyMDEyOTAwMDA5OTktNSIsIlVzZXJJZCI6IjNiZDhhNzg1LWI4MTItNDg5Zi1iMTZmLTE2N2RjNzk2NWUyYSIsIlVzZXJUeXBlIjoiNSIsIlVzZXJMYW5ndWFnZSI6ImFyLVNBIiwiUGhvbmVOdW1iZXIiOiIrMjAxMjkwMDAwOTk5IiwiQ29tcGxldGVkUHJvZmlsZSI6IkZhbHNlIiwiRmNtVG9rZW4iOiIiLCJIYXNQYXNzd29yZCI6IkZhbHNlIiwibmJmIjoxNTgyNTM5MjE3LCJleHAiOjE1ODI1NDI4MTcsImlzcyI6Imh0dHA6Ly9zdGFnZS5uYXNobWkuY28vIiwiYXVkIjoiaHR0cDovL3N0YWdlLm5hc2htaS5jby8ifQ.O84afk7dYy3jsoK9ZJRqVJUamHl5GcibCR-l-uzNmyg")
             connection!!.connect()
             trackingConnection!!.connect()
             connection?.addListener(this)
@@ -806,7 +777,7 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
                             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
                                 startMainActivity(false)
                             } else {
-                                val intent = Intent(this@SocketService, LoginActivity::class.java)
+                                val intent = Intent(this@SocketService, LoginActivity2::class.java)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)

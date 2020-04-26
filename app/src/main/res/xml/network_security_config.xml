@@ -10,4 +10,7 @@
         <domain includeSubdomains="true">stage.nashmi.co</domain>
     </domain-config>
 
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">dev.nashmi.co</domain>
+    </domain-config>
 </network-security-config>

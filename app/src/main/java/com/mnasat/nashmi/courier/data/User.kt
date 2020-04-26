@@ -7,11 +7,27 @@ class User {
     //collect data
     var name: String = ""
     var email: String
-    var gender: String= GENDER_MALE
+    var gender: String = GENDER_MALE
     var profilePicture: String
     var token: String
     var deviceId: String
+
+
     var phoneNumber: String
+    var countryCode: Int
+    var numberWithoutCountryCode: String
+
+    var isForgetPassword: Boolean = false
+    var isChangingPhone: Boolean = false
+
+
+    var enteredPassword: Boolean
+    var verified: Boolean
+    var hasPassword: Boolean
+    var isComplete: Boolean = false
+    var isActivated: Boolean = false
+    var isSuspended: Boolean = false
+
     var nationalIdPicture: String
     var nationalId: String
     var profilePictureImg: Bitmap
@@ -39,12 +55,25 @@ class User {
         profilePictureImg = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)
         token = ""
         deviceId = ""
-        profilePictureUrl=""
-        profilePicturePath=""
+        profilePictureUrl = ""
+        profilePicturePath = ""
         imgLocalPath = ""
 
         areaId = 0
         cityId = 0
+        countryCode = 0
+        numberWithoutCountryCode = ""
+
+        enteredPassword = false
+        verified = false
+        hasPassword = false
+
+        isForgetPassword = false
+        isChangingPhone = false
+
+        isSuspended = false
+        isActivated = false
+        isComplete = false
 
     }
 }

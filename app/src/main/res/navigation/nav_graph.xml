@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/mainFragment">
 
 
 
@@ -142,5 +142,20 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.identity.IdentityFragment"
         android:label="fragment_identity"
         tools:layout="@layout/fragment_identity" />
+    <fragment
+        android:id="@+id/mainFragment"
+        android:name="com.mnasat.nashmi.courier.ui.multiple.main.MainFragment"
+        android:label="fragment_main"
+        tools:layout="@layout/fragment_main" />
+    <fragment
+        android:id="@+id/runningOrdersFragment"
+        android:name="com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment"
+        android:label="fragment_running_orders"
+        tools:layout="@layout/fragment_running_orders" />
+    <fragment
+        android:id="@+id/orderPanelFragment"
+        android:name="com.mnasat.nashmi.courier.ui.multiple.orderPanel.OrderPanelFragment"
+        android:label="fragment_order_panel"
+        tools:layout="@layout/fragment_order_panel" />
 
 </navigation>

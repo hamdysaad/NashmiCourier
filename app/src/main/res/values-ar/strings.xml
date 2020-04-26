@@ -260,6 +260,7 @@
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
     <string name="notes">ملاحظات</string>
     <string name="delivery_fee">رسوم التوصيل</string>
+    <string name="delivery_value">قيمة التوصيل</string>
     <string name="cant_issue_invoice">لا يمكن إصدار الفاتورة قبل استلام الطلب</string>
     <string name="order_price">سعر الطلب</string>
     <string name="bill">فاتورة</string>
@@ -450,6 +451,17 @@
     <string name="update_national_id">برجاء تجديد رقم الهوية من الملف الشخصي</string>
     <string name="invalid_national_id">عفوا, رقم الهوية خطأ, برجاء تغييره!!</string>
     <string name="order_in_rest_is_ready_receive_it">الطلب جاهز في المتجر خبره عن اسمك واستلمه</string>
+    <string name="this_order_farther_than">لا يمكنك قبول طلب ابعد منك بمسافة</string>
+    <string name="map">الخريطة</string>
+    <string name="running_order">الطلبات الجارية</string>
+    <string name="there_are_no_running_orders_now">لا يوجد طلبات جارية الان</string>
+    <string name="go_to_order_panel">اذهب الي قائمة الطلبات واقبل الطلبات وابداء في التوصيل</string>
+    <string name="all_delivery_values_is_yours">كل قيمة التوصيل لك</string>
+    <string name="please_complete_your_profile">برجاء اكمال الملف الشخصي</string>
+    <string name="please_create_a_password">برجاء انشاء كلمة مرور</string>
+    <string name="you_can_retry_after">يمكنك المحاولة مرة اخرى بعد</string>
+    <string name="seconds">ثانية</string>
+    <string name="you_can_retry_now">يمكنك المحاولة الان</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

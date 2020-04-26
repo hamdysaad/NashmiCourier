@@ -22,6 +22,7 @@ import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
 import androidx.lifecycle.Observer
 import android.graphics.BitmapFactory
+import android.util.Log
 import androidx.activity.addCallback
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
@@ -33,6 +34,7 @@ import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.newLogin.changePhoneNumber.ChangePhoneNumberActivity2
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
@@ -46,7 +48,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             phoneNumberContainer -> {
-                startActivity(Intent(activity!!, ChangePhoneNumberActivity::class.java))
+                startActivity(Intent(activity!!, ChangePhoneNumberActivity2::class.java))
             }
 
             passwordContainer -> {
@@ -131,9 +133,13 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
             user.accessToken = it.response.accessToken
             user.refreshToken = it.response.refreshToken
 
+            Log.d("TestingImage", "fragment observeCompleteProfile before"+user.profilePicturePath)
 
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.accessToken)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+            getProfile()
+            Log.d("TestingImage", "fragment observeCompleteProfile after"+user.profilePicturePath)
+
 
 
         })
@@ -188,10 +194,11 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         actions()
 
         getProfile()
+        Log.d("TestingImage", "fragment onViewCreated"+user.profilePicturePath)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
         })
 
         etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER, "")
@@ -228,6 +235,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         user.nationalId = it.nationalId
         mListener?.onPersonalProfileFragmentInteraction(user)
         PrefsUtils.setUserInfo(user, context!!)
+        FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
+
     }
 
     private fun updateUI(it: ProfileResponse.ProfileInfo) {

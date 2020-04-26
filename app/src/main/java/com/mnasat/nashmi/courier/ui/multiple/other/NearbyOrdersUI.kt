@@ -1,14 +1,16 @@
-package com.mnasat.nashmi.courier.ui.fragment.nearby_orders
+package com.mnasat.nashmi.courier.ui.multiple.other
 
 import android.content.Context
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.HIGHEST_PRICE
+import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NEARBY
 
 
 fun setTapsBackground(activeView: TextView, dimmedView: TextView,type: Int ,activity: Context) {
-    setActiveAndDimmedViewBackgroundDrawable(activeView, dimmedView, type,activity)
-    setActiveAndDimmedViewsTextColor(activeView, dimmedView,activity)
+    setActiveAndDimmedViewBackgroundDrawable(activeView, dimmedView, type, activity)
+    setActiveAndDimmedViewsTextColor(activeView, dimmedView, activity)
 }
 
 fun setActiveAndDimmedViewsTextColor(activeView: TextView, dimmedView: TextView, activity: Context) {

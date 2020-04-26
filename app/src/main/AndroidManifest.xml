@@ -75,7 +75,7 @@
         <service android:name=".service.FetchAddressIntentService" />
 
         <activity
-            android:name=".ui.activity.splash.SplashActivity"
+            android:name=".ui.activity.splash.SplashActivity2"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -99,8 +99,7 @@
         <activity
             android:name=".ui.activity.login.LoginActivity"
             android:label="Login"
-            android:screenOrientation="portrait"
-            android:launchMode="singleInstance"/>
+            android:screenOrientation="portrait"/>
 
         <activity
             android:name=".utilis.WebViewActivity"
@@ -142,6 +141,11 @@
         <service
             android:name=".service.SocketService"
             android:enabled="true" />
+
+        <service
+            android:name=".service.SignalRService"
+            android:enabled="true" />
+
         <service
             android:name=".fcm.MyFirebaseMessagingService"
             android:stopWithTask="false">
@@ -180,6 +184,13 @@
             android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity"
             android:screenOrientation="portrait" />
         <activity android:name=".ui.supportChat.ui.activity.SupportChatActivity" />
+        <activity android:name=".ui.activity.newLogin.login.LoginActivity2" />
+        <activity android:name=".ui.activity.newLogin.setUserPassword.SetPasswordActivity2" />
+        <activity android:name=".ui.activity.newLogin.verification.VerificationActivity2" />
+        <activity android:name=".ui.activity.newLogin.changePhoneNumber.ChangePhoneNumberActivity2" />
+        <activity android:name=".ui.activity.newLogin.createPassword.CreatePasswordActivity2" />
+        <activity android:name=".ui.activity.newLogin.completeProfile.CompleteProfileActivity2" />
+        <activity android:name=".ui.activity.splash.SplashActivity" />
 
 
         <service android:name=".service.restarter.JobService"

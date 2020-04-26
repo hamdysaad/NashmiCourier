@@ -8,11 +8,9 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.os.Handler
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Base64
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -33,8 +31,6 @@ import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message
-
-
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
 import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
@@ -44,7 +40,6 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportChatActivity
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
-import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.fileName
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.permissionToRecordAccepted
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.player
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.recorder
@@ -56,7 +51,10 @@ import kotlinx.android.synthetic.main.fragment_support_chat.btnChatActions
 import kotlinx.android.synthetic.main.fragment_support_chat.btn_send_message
 import kotlinx.android.synthetic.main.fragment_support_chat.view.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
@@ -114,7 +112,11 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         if (Locale.getDefault().language == "ar") {
             iv_back_headr_support_chat.rotationY = 180f
             btn_send_message.rotationY = 180f
+            gif_voice_note.rotationY = 180f
+            linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
         }
+
+
         sessionInfo = getSessionInfo()
 
         model.getChat(sessionInfo)
@@ -123,15 +125,16 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
         SupportChatPrefs.setOpenedSessionId(sessionInfo.id)
 
-        model.markAsRead(sessionInfo.id)
+        SupportChatSocketService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                socketViewModel.listenReceiveMessage()
+                socketViewModel.listenCloseSession()
+            }
+        })
 
-        Handler().postDelayed({
-            if (!SupportChatSocketService.instance!!.isConnected)
-                return@postDelayed
+        listenReceiveMessage()
+        listenCloseSession()
 
-            listenReceiveMessage()
-            listenCloseSession()
-        }, 400)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             if (!NetworkingUtils.isNetworkConnected)
@@ -169,66 +172,51 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         }
 
         ib_voice_support_chat_horizontal.setOnTouchListener { v, event ->
-
             if (!hasRecordPermission(activity!!)) {
                 requestRecordPermission(activity!!)
                 return@setOnTouchListener false
             }
 
-
             when (event.action) {
+
+                //start recording
                 MotionEvent.ACTION_DOWN -> {
                     x1Coordinate = event.x
                     y1Coordinate = event.y
                     include__chat_voice_record.visibility = View.VISIBLE
                     cl_normal_footer_chat_support.visibility = View.GONE
-                    try {
-
-                        RecordHelper.startRecording()
-                        cTimer!!.start()
-
-                    } catch (e: Exception) {
-
-                    }
+                    RecordHelper.startRecording()
+                    cTimer!!.start()
                 }
 
                 MotionEvent.ACTION_UP -> {
                     x2Coordinate = event.x
                     y2Coordinate = event.y
 
-                    //detect swipe
+                    //delete recorded
                     if (isSwipingLeftOrRight(x1Coordinate, x2Coordinate, y1Coordinate, y2Coordinate)) {
-                        cl_normal_footer_chat_support.visibility = View.VISIBLE
-                        include__chat_voice_record.visibility = View.GONE
+                        YoYo.with(Techniques.Wobble).duration(500).onEnd {
+                            stopRecorder()
+                        }.playOn(iv_delete_basket)
                         return@setOnTouchListener false
                     }
 
-                    include__chat_voice_record.visibility = View.GONE
-                    cl_normal_footer_chat_support.visibility = View.VISIBLE
-                    cTimer!!.cancel()
-                    RecordHelper.stopRecording()
+                    stopRecorder()
 
+
+                    //ignore record less than 2 second
                     if (voiceDuration < 2) {
                         doToast(context!!, getString(R.string.hold_to_record))
                         voiceDuration = 0
                         return@setOnTouchListener false
                     }
 
-
                     voiceDuration = 0
                     //send voice
                     val request = SendMessageRequest()
                     request.chatSessionId = sessionInfo.id
                     request.type = MessageResponse.VOICE
-                    /*  fileConverter(activity!!, object : VoiceRecorderDelegate {
-                          override fun onFileConverted(convertedFile: File) {
-                              val bytes = convertedFile.readBytes()
-                              request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                              socketViewModel.sendMessage(request)
-                              Log.d(TAG, "voice is sent " + request.voiceNoteBase64)
-                          }
-                      })*/
-                    val bytes = File(fileName).readBytes()
+                    val bytes = File(RecordHelper.fileName).readBytes()
                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
                     socketViewModel.sendMessage(request)
 
@@ -302,6 +290,9 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
 
             }
+
+            if (sessionInfo.id.isNotEmpty())
+                model.markAsRead(sessionInfo.id)
         })
         model.markAsRead.observe(this, androidx.lifecycle.Observer { messages ->
 
@@ -397,7 +388,6 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
     private fun listenReceiveMessage() {
-        socketViewModel.listenReceiveMessage()
         socketViewModel.receivedMessage.observe(this, androidx.lifecycle.Observer { responseObject ->
             val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
 
@@ -436,17 +426,13 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
     private fun listenCloseSession() {
-        try {
-            socketViewModel.listenCloseSession()
-            socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
-                if (sessionId == sessionInfo.id) {
-                    doToast(context!!, "session closed")
-                    closeSession()
-                }
-            })
-        } catch (e: KotlinNullPointerException) {
+        socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
+            if (sessionId == sessionInfo.id) {
+                doToast(context!!, "session closed")
+                closeSession()
+            }
+        })
 
-        }
 
     }
 
@@ -526,13 +512,22 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
     }
 
+    private fun stopRecorder() {
+        try {
+            include__chat_voice_record.visibility = View.GONE
+            cl_normal_footer_chat_support.visibility = View.VISIBLE
+            cTimer!!.cancel()
+            RecordHelper.stopRecording()
+        } catch (e: Exception) {
+        }
+    }
 
     override fun onDestroy() {
         super.onDestroy()
         try {
             mJob.cancel()
             hideKeyboardFromFragment(context!!, rootView)
-            model.markAsRead(sessionInfo.id)
+            //model.markAsRead(sessionInfo.id)
         } catch (e: java.lang.Exception) {
         }
     }

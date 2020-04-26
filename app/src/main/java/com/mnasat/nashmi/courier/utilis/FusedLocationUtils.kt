@@ -60,12 +60,13 @@ class FusedLocationUtils(activity: Activity) {
     }
 
 
+
     fun requestLocationUpdates(): LiveData<Location>? {
         if (ActivityCompat.checkSelfPermission(activity,
                         android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(activity,
                     arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
-                    1)
+                    REQUEST_PERMISSION_CODE)
             return null
         }
 

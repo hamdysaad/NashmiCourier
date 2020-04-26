@@ -1,7 +1,8 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
+/*import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes*/
 import android.annotation.SuppressLint
-import androidx.lifecycle.Observer
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -12,27 +13,28 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.provider.Settings
-import androidx.annotation.IdRes
-import com.google.android.material.navigation.NavigationView
-import androidx.core.content.ContextCompat
-import androidx.core.view.GravityCompat
-import androidx.appcompat.app.ActionBarDrawerToggle
 import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.annotation.IdRes
+import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.core.content.ContextCompat
+import androidx.core.view.GravityCompat
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
-import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
-import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
+import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
@@ -47,29 +49,34 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.ProcessMainClass
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.service.restarter.JobService
 import com.mnasat.nashmi.courier.service.restarter.RestartServiceBroadcastReceiver
+import com.mnasat.nashmi.courier.service.startSignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
-import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
+import com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword.CreatePasswordActivity2
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
+import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.identityDialog.IdentityDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
-import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment
 import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment
+import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
+import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
+import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
@@ -79,14 +86,14 @@ import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFrag
 import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
+import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
+import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
-import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
-/*import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.UserAttributes*/
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -95,7 +102,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import org.json.JSONObject
-import java.util.ArrayList
+import java.util.*
 import kotlin.coroutines.CoroutineContext
 
 
@@ -177,7 +184,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
 //            launchService()
-            launchServiceThroughBroadcast()
+            //   launchServiceThroughBroadcast()
 
             Handler().postDelayed({
                 when (notificationType) {
@@ -241,14 +248,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (isOnline) {
             Handler().postDelayed({
                 //                launchService()
-                launchServiceThroughBroadcast()
+                //        launchServiceThroughBroadcast()
 
 
             }, 2000)
         } else {
             isOrderFinished = true
 //            stopService()
-            stopWithoutKillingService()
+            //        stopWithoutKillingService()
         }
     }
 
@@ -257,7 +264,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
             if (SocketService.instance == null) {
 //                launchService()
-                launchServiceThroughBroadcast()
+                //          launchServiceThroughBroadcast()
 
             }
         } catch (e: RuntimeException) {
@@ -353,7 +360,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onChatFragmentInteract() {
 //        launchService()
-        launchServiceThroughBroadcast()
+        //      launchServiceThroughBroadcast()
 
     }
 
@@ -380,7 +387,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.homeFragment)
+                        .navigate(R.id.mainFragment)
             }
         }
     }
@@ -420,6 +427,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var isBankAccountFragment = false
         var instance: MainActivity? = null
     }
+
     var user: User = User()
 
     private var counter = 0
@@ -440,6 +448,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var lastLocation: Location? = null
     private var callUs: String? = null
     var isConnected: Boolean = false
+    var statusLiveDate = MutableLiveData<Boolean>()
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
@@ -497,6 +506,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         registerBroadcastReceiver()
         observeSupportNotifications()
         addSideMenuListeners()
+        loadInitialAPI()
+        startSignalRService()
 
         //TODO()register broadcast here
 //        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -517,8 +528,37 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
-        launchServiceThroughBroadcast()
+        //     launchServiceThroughBroadcast()
 
+    }
+
+    private fun loadInitialAPI() {
+
+        //general config
+        val model = HomeViewModel()
+        model.getGeneralConfiguration()
+        model.getGeneralConfigLiveData.observe(this, Observer {
+            GeneralConfig.instance = it.response!!
+
+        })
+
+        //polygon points
+        model.getPolygonsGeometry()
+        model.getPolygonsLiveData.observe(this, Observer { it ->
+            PolygonUtils.saveGeometricPolygon(it.response?.geometries!!)
+        })
+
+        //driverStatus
+        val mainFragmentModel = MainFragmentViewModel()
+        mainFragmentModel.getDriverStatus()
+        mainFragmentModel.getDriverStatusLiveData.observe(this, Observer {
+            if (it.response == null)
+                return@Observer
+
+            instance!!.isConnected = it.response.isOnline
+            //SocketService.instance!!.updateForegroundService(it.response.isOnline)
+            statusLiveDate.postValue(it.response.isOnline)
+        })
     }
 
     private fun addSideMenuListeners() {
@@ -693,7 +733,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         when (v) {
             fbOrderReceived -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.homeFragment, null, navOptions)
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.mainFragment, null, navOptions)
                 } else {
                     Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -703,8 +743,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     drawerLayout.closeDrawer(GravityCompat.START)
                 else {
                     drawerLayout.openDrawer(GravityCompat.START)
-                    if (NetworkingUtils.isNetworkConnected)
-                        getDriverBalance()
                 }
             }
             ibNotification ->
@@ -832,8 +870,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun navigateToHome() {
-        navController?.popBackStack(R.id.homeFragment, true)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.homeFragment)
+        navController?.popBackStack()
+        navController?.navigate(R.id.mainFragment, Bundle().apply {
+            putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
+        })
     }
 
     private fun popUpFragment() {
@@ -893,13 +933,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun menuItemClicked(position: Int) {
         when (position) {
             MENU_HOME -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    if (navController!!.graph.startDestination != navController!!.currentDestination?.id) {
-                        setFragmentDestination(R.id.homeFragment, null)
-                        setFloatingButtonVisibility(false)
-                    }
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
+                navController?.popBackStack()
+                navController?.navigate(R.id.mainFragment)
             }
             ORDERS_PANEL -> {
                 if (!checkInternet(this))
@@ -1011,7 +1046,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ivProfilePicture = findViewById(R.id.iv_profile_picture_menu)
         btnOpenIdentity = findViewById(R.id.btnOpenIdentity)
 
-        btnOpenIdentity!!.setOnClickListener{
+        btnOpenIdentity!!.setOnClickListener {
             IdentityDialog().showDialog(this)
 
         }
@@ -1071,7 +1106,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (it?.response == null) return@Observer
 
             if (!it.response!!.hasPassword!!) {
-                startActivity(Intent(this, CreatePasswordActivity::class.java)
+                startActivity(Intent(this, CreatePasswordActivity2::class.java)
                         .putExtra(FROM_MAIN_ACTIVITY, FROM_MAIN_ACTIVITY)
                         .putExtra(USER_PHONE_NUMBER, phoneNumber))
                 return@Observer
@@ -1106,23 +1141,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onBackPressed() {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
-        } else {
-            //if back pressed from home fragment then finish
-            val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
-            navHost?.let { navFragment ->
-                if (navFragment.childFragmentManager.primaryNavigationFragment is HomeFragment) {
-                    navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
-                        try {
-                            this.finishAffinity()
-                        } catch (e: IllegalStateException) {
-                            e.printStackTrace()
-                        }
-                    }
-                } else {
-                    super.onBackPressed()
-                }
-            }
+            return
         }
+
+        super.onBackPressed()
+
     }
 
 
@@ -1173,8 +1196,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
 //            val intent = Intent(this, SocketService::class.java)
 //            stopService(intent)
-            if (SocketService.mConnection != null)
-                unbindService(SocketService.mConnection)
+            //          if (SocketService.mConnection != null)
+            //              unbindService(SocketService.mConnection)
         } catch (e: RuntimeException) {
             e.printStackTrace()
         } catch (e: IllegalArgumentException) {
@@ -1300,11 +1323,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onDestroy() {
         super.onDestroy()
+        SignalRService.instance!!.stopSelf()
+
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()
         } else {
-            stopWithoutKillingService()
+            //        stopWithoutKillingService()
 
         }
 

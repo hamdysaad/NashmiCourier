@@ -367,7 +367,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         }
 
         if (!this.isPhotoIdSelected) {
-            YoYo.with(Techniques.Shake).duration(500).playOn(ivIdPhoto)
+            YoYo.with(Techniques.Shake).duration(500).playOn(idPhotoContainer)
             Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
             return false
         }

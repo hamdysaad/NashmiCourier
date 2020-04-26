@@ -16,6 +16,11 @@ object PolygonUtils {
     var areas = mutableMapOf<String, List<LatLng>>()
     var destinationAreaName: String = ""
     var polygonArea: List<LatLng> = mutableListOf()
+    var geometries: List<Geometries> = mutableListOf()
+
+    fun saveGeometricPolygon(geometries: List<Geometries>) {
+        this.geometries = geometries
+    }
 
     fun containsLocation(geoJsonLayer: GeoJsonLayer, point: LatLng): Boolean {
         var result = false

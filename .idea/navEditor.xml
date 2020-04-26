@@ -173,7 +173,7 @@
                       </LayoutPositions>
                     </value>
                   </entry>
-                  <entry key="i">
+                  <entry key="identityFragment">
                     <value>
                       <LayoutPositions>
                         <option name="myPosition">
@@ -192,6 +192,18 @@
                           <Point>
                             <option name="x" value="75" />
                             <option name="y" value="343" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                  <entry key="mainFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="-853" />
+                            <option name="y" value="11" />
                           </Point>
                         </option>
                       </LayoutPositions>
@@ -228,6 +240,18 @@
                           <Point>
                             <option name="x" value="256" />
                             <option name="y" value="12" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                  <entry key="orderPanelFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="-863" />
+                            <option name="y" value="344" />
                           </Point>
                         </option>
                       </LayoutPositions>
@@ -283,6 +307,18 @@
                               </value>
                             </entry>
                           </map>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                  <entry key="runningOrdersFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="-1110" />
+                            <option name="y" value="7" />
+                          </Point>
                         </option>
                       </LayoutPositions>
                     </value>

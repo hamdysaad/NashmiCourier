@@ -34,3 +34,6 @@ const val RECEIVE_LIST_QUEUE = "ReceiveQueueOrder"
 const val REMOVE_ORDER_FROM_LIST_QUEUE = "RemoveFromQueue"
 const val ITEM_ADDED_TO_LIST_QUEUE = "AddToQueue"
 
+const val GENERAL_ERROR = 2
+const val INVALID_TOKEN = 0
+

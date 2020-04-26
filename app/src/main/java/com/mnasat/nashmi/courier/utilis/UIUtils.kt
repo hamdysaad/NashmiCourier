@@ -48,6 +48,7 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
@@ -66,7 +67,7 @@ fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
 }
 
 fun restartToActivity(context: Context) {
-    val mStartActivity = Intent(context, LoginActivity::class.java)
+    val mStartActivity = Intent(context, LoginActivity2::class.java)
     val mPendingIntentId = 123456
     val mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId, mStartActivity, PendingIntent.FLAG_CANCEL_CURRENT)
     val mgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -140,6 +141,7 @@ fun loginWithFirebaseUI(fragmentActivity: androidx.fragment.app.FragmentActivity
 
 fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, phoneNumber: String, callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks) {
 
+    Log.d("TestingFirebase ", "LoginWithFirebase Triggered")
 
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.METHOD, fragmentActivity.javaClass.name)
@@ -150,7 +152,6 @@ fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, 
 
     Log.v("loginWithFirebase", "verifyPhoneNumber $phoneNumber")
     if (phoneNumber.isNotEmpty()) {
-        Log.d("TestingFirebase ", "LoginWithFirebase triggered")
         PhoneAuthProvider.getInstance().verifyPhoneNumber(
                 phoneNumber,      // Phone number to verify
                 60,               // Timeout duration
@@ -173,6 +174,16 @@ fun changeLanguage(context: Context, language: String) {
     context.resources.updateConfiguration(config, context.resources.displayMetrics)
 }
 
+
+fun hideKeyboard(activity: Activity) {
+    val inputManager = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+    if (activity.currentFocus != null) {
+        inputManager.hideSoftInputFromWindow(
+                activity.currentFocus!!.windowToken,
+                InputMethodManager.HIDE_NOT_ALWAYS
+        )
+    }
+}
 fun switchLanguage(activity: Activity?) {
     var langCode = ""
 
@@ -309,7 +320,7 @@ fun restartApp(activity: Activity) {
 }
 
 fun restartApp(activity: Application) {
-    val restartApp = Intent(activity, LoginActivity::class.java)
+    val restartApp = Intent(activity, LoginActivity2::class.java)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)

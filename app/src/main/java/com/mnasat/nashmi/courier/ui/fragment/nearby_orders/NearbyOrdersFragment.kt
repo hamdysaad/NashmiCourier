@@ -4,18 +4,20 @@ import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.addCallback
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
+import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
+import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
@@ -26,7 +28,9 @@ const val HIGHEST_PRICE = 2
 
 class NearbyOrdersFragment : Fragment()
         , View.OnClickListener
-        , ListQueueAdapter.OnListQueueOrdersItemClickListener {
+        , ListQueueAdapter.OnListQueueOrdersItemClickListener
+        , FragmentLifecycle {
+
 
     private val TAG = NearbyOrdersFragment::class.java.simpleName
     private var listener: OnNearbyOrdersFragmentInteractionListener? = null
@@ -54,8 +58,7 @@ class NearbyOrdersFragment : Fragment()
 
     private fun addlisteners() {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.homeFragment)
+            activity!!.moveTaskToBack(true)
         })
     }
 
@@ -87,6 +90,7 @@ class NearbyOrdersFragment : Fragment()
             adapter = listQueueAdapter
         }
     }
+
 
     private fun requestListQueue(isHighestPrice: Boolean) {
         if (NetworkingUtils.isNetworkConnected)
@@ -145,7 +149,7 @@ class NearbyOrdersFragment : Fragment()
         listQueueAdapter.clear()
         listQueueData.addAll(listQueueOrders)
         listQueueData.map {
-            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, this))
+            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null, this))
         }
         //   listQueueAdapter.notifyDataSetChanged()
 //        viewModel.nearbyOrdersLiveData.removeObservers(viewLifecycleOwner)
@@ -194,6 +198,13 @@ class NearbyOrdersFragment : Fragment()
 
     interface OnNearbyOrdersFragmentInteractionListener {
         fun onNearbyOrdersFragmentInteraction(listQueueOrderDetails: Response)
+    }
+
+    override fun onPauseFragment() {
+
+    }
+
+    override fun onResumeFragment() {
     }
 
 }

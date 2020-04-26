@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
 
+//import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.fileConverter
 import android.annotation.SuppressLint
 import android.app.Activity
-import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -13,9 +13,6 @@ import android.net.ConnectivityManager
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.util.Base64
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -23,13 +20,16 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
-import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
@@ -38,23 +38,21 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChatActionsDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.order_details.OrderDetailsDialog
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
-import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.VoiceRecorderDelegate
-//import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.fileConverter
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_chat.*
-import kotlinx.android.synthetic.main.fragment_chat.iv_search_driver_loading
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
@@ -63,6 +61,7 @@ import rx.android.schedulers.AndroidSchedulers
 import java.io.File
 import java.net.ConnectException
 import java.net.UnknownHostException
+import java.util.*
 import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
@@ -203,6 +202,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         initVoiceFooter()
         RecordHelper.init(activity!!)
 
+        if (Locale.getDefault().language == "ar") {
+            gif_voice_note.rotationY = 180f
+            btn_send_message.rotationY = 180f
+            linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
+        }
+
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             if (NetworkingUtils.isNetworkConnected) {
                 mainActivityViewModel?.getDriverStates()
@@ -236,12 +241,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 return@setOnTouchListener false
             }
 
-
             when (event.action) {
+
+                //start recording
                 MotionEvent.ACTION_DOWN -> {
                     x1Coordinate = event.x
                     y1Coordinate = event.y
-
                     include_order_chat_voice_record.visibility = View.VISIBLE
                     normal_footer_chat_screen.visibility = View.GONE
                     RecordHelper.startRecording()
@@ -252,18 +257,18 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     x2Coordinate = event.x
                     y2Coordinate = event.y
 
-                    //detect swipe
+                    //delete recorded
                     if (isSwipingLeftOrRight(x1Coordinate, x2Coordinate, y1Coordinate, y2Coordinate)) {
-                        normal_footer_chat_screen.visibility = View.VISIBLE
-                        include_order_chat_voice_record.visibility = View.GONE
+                        YoYo.with(Techniques.Wobble).duration(500).onEnd {
+                            stopRecorder()
+                        }.playOn(iv_delete_basket)
                         return@setOnTouchListener false
                     }
 
-                    include_order_chat_voice_record.visibility = View.GONE
-                    normal_footer_chat_screen.visibility = View.VISIBLE
-                    cTimer!!.cancel()
-                    RecordHelper.stopRecording()
+                    stopRecorder()
 
+
+                    //ignore record less than 2 second
                     if (voiceDuration < 2) {
                         doToast(context!!, getString(R.string.hold_to_record))
                         voiceDuration = 0
@@ -275,14 +280,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     val request = MessageRequest()
                     request.orderId = orderId
                     request.type = MessageResponse.VOICE
-                    /*fileConverter(activity!!, object : VoiceRecorderDelegate {
-                        override fun onFileConverted(convertedFile: File) {
-                            val bytes = convertedFile.readBytes()
-                            request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                            model.sendMessage(request)
-                        }
-                    })*/
-
                     val bytes = File(RecordHelper.fileName).readBytes()
                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
                     model.sendMessage(request)
@@ -333,10 +330,14 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             mainActivityViewModel?.getDriverStates()
         }
 
+        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                model.listenReceiveMessage()
+            }
+        })
+
         if (NetworkingUtils.isNetworkConnected) {
-            reListenOnReceiveMessage()
             try {
-                model.getChat()
             } catch (e: SSLHandshakeException) {
                 e.printStackTrace()
             } catch (e: UnknownHostException) {
@@ -375,6 +376,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
 
         mainActivityViewModel?.mLDDriverStateResponse?.observe(this, Observer {
+            model.getChat()
             if (it == null || it.response == null) return@Observer
             if (it.response != null) {
                 if (it.response.order != null) {
@@ -625,6 +627,16 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 e.printStackTrace()
             }
 
+        }
+    }
+
+    private fun stopRecorder() {
+        try {
+            include_order_chat_voice_record.visibility = View.GONE
+            normal_footer_chat_screen.visibility = View.VISIBLE
+            cTimer!!.cancel()
+            RecordHelper.stopRecording()
+        } catch (e: Exception) {
         }
     }
 

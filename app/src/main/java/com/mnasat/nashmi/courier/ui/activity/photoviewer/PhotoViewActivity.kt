@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.ui.activity.photoviewer
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
@@ -20,12 +19,13 @@ class PhotoViewActivity : BaseActivity() {
         if (imagePathIntent != null) {
             val imgPath = imagePathIntent.getStringExtra(PHOTO_URL)
             val imgURL = orderingURL + imgPath
-            Glide.with(this).load(imgURL).into(photo_view_fragment)
+            Glide.with(this).load(imgURL).into(photo_view_activity)
         }
-        photo_view_fragment.isZoomable = true
-        photo_view_fragment.setOnOutsidePhotoTapListener {
+        photo_view_activity.isZoomable = true
+        photo_view_activity.setOnOutsidePhotoTapListener {
             finish()
         }
+
         ib_back_photo_view.setOnClickListener {
             finish()
         }

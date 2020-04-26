@@ -1,0 +1,214 @@
+package com.mnasat.nashmi.courier.ui.multiple.orderPanel
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.activity.addCallback
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderStatus
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.HIGHEST_PRICE
+import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NEARBY
+import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
+import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
+import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
+import com.mnasat.nashmi.courier.utilis.*
+import com.xwray.groupie.GroupAdapter
+import com.xwray.groupie.ViewHolder
+import kotlinx.android.synthetic.main.fragment_nearby_orders.*
+
+
+class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersItemClickListener, FragmentLifecycle {
+    private var listQueueAdapter = GroupAdapter<ViewHolder>()
+    private var listQueueData = ArrayList<Response>()
+    private var filterType = OrdersFilter.NEARBY
+    private val mainModel by viewModels<MainFragmentViewModel>()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
+                              savedInstanceState: Bundle?): View? {
+        return inflater.inflate(R.layout.fragment_order_panel, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        initUI()
+
+        listenSocketMethods()
+
+        addListeners()
+
+        addObservers()
+
+        initAdapter()
+
+    }
+
+
+    private fun listenSocketMethods() {
+        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                mainModel.listenSocketMethods()
+            }
+        })
+    }
+
+    private fun initUI() {
+        if (!MainActivity.instance!!.isConnected) {
+            rvListQueue.visibility = View.GONE
+            emptyViewContainer.visibility = View.VISIBLE
+            return
+        }
+    }
+
+    private fun fetchListQueue() {
+        if (!NetworkingUtils.isNetworkConnected)
+            return
+
+        if (!MainActivity.instance?.isConnected!!)
+            return
+
+        mainModel.requestQueueList(filterType)
+    }
+
+    private fun initAdapter() {
+        listQueueData.clear()
+        listQueueAdapter.clear()
+        rvListQueue.apply {
+            layoutManager = LinearLayoutManager(activity)
+            adapter = listQueueAdapter
+        }
+    }
+
+    private fun addObservers() {
+
+        MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
+            checkOnlineStatus(isOnline)
+        })
+
+        mainModel.addedToQueueLiveData.observe(this, Observer {
+            fetchListQueue()
+        })
+
+        mainModel.removedFromQueueLiveData.observe(this, Observer {
+            fetchListQueue()
+        })
+
+        mainModel.queueListLiveData.observe(this, Observer { queueList ->
+            if (queueList == null)
+                return@Observer
+
+            if (queueList.isEmpty()) {
+                hideOrdersList()
+                return@Observer
+            }
+
+            visibleOrderList()
+
+            setListQueueData(queueList)
+
+        })
+
+    }
+
+    private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
+        if (isOnline!! && listQueueData.isNotEmpty())
+            visibleOrderList()
+        else
+            hideOrdersList()
+    }
+
+    private fun visibleOrderList() {
+        rvListQueue.visibility = View.VISIBLE
+        emptyViewContainer.visibility = View.GONE
+    }
+
+    private fun hideOrdersList() {
+        rvListQueue.visibility = View.GONE
+        emptyViewContainer.visibility = View.VISIBLE
+    }
+
+    private fun setListQueueData(listQueueOrders: ArrayList<Response>) {
+        listQueueData.clear()
+        listQueueAdapter.clear()
+        listQueueData.addAll(listQueueOrders)
+        listQueueData.map {
+            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null,this))
+        }
+    }
+
+    private fun addListeners() {
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            activity!!.moveTaskToBack(true)
+        })
+
+        tvNearby.setOnClickListener {
+            if (filterType != OrdersFilter.NEARBY) {
+                filterType = OrdersFilter.NEARBY
+                setTapsBackground(tvNearby, tvHighestPrice, NEARBY, activity!!)
+                fetchListQueue()
+            }
+        }
+
+        tvHighestPrice.setOnClickListener {
+            if (filterType != OrdersFilter.HIGHEST_PRICE) {
+                filterType = OrdersFilter.HIGHEST_PRICE
+                setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, activity!!)
+                fetchListQueue()
+            }
+        }
+    }
+
+    override fun onListQueueOrdersItemClick(position: Int) {
+        if (!checkInternet(context!!)) {
+            return
+        }
+
+        val model = MainActivityViewModel()
+        model.getDriverStates()
+        model.mLDDriverStateResponse.observe(this, Observer {
+            if (it.response == null) {
+                navigateToHome(listQueueData[position])
+                return@Observer
+            }
+
+            if (it.response.order.orderStatus == OrderStatus.ASSIGNING_DRIVER) {
+                navigateToHome(listQueueData[position])
+                return@Observer
+            }
+
+
+            showErrorToast(activity!!, getString(R.string.you_have_running_order))
+        })
+
+
+    }
+
+    private fun navigateToHome(response: Response) {
+        (activity as MainActivity).navController!!.popBackStack()
+        (activity as MainActivity).navController!!.navigate(R.id.homeFragment, Bundle().apply {
+            putBoolean(ORDER_FROM_LIST_QUEUE, true)
+            putSerializable(LIST_QUEUE_ORDER_DETAILS, response)
+        })
+    }
+
+    override fun onPauseFragment() {
+
+    }
+
+    override fun onResumeFragment() {
+        fetchListQueue()
+        checkOnlineStatus()
+    }
+
+}

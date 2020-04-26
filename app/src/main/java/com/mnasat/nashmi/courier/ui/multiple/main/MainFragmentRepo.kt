@@ -1,0 +1,38 @@
+package com.mnasat.nashmi.courier.ui.multiple.main
+
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.repo.repo.BaseRepository
+
+class MainFragmentRepo: BaseRepository()  {
+
+    suspend fun getDriverStatus(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getDriverStatusAsync().await()
+        })
+    }
+
+    suspend fun getDriverState(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getDriverStateAsync().await()
+        })
+    }
+
+    suspend fun getRunningOrders(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getRunningOrdersAsync().await()
+        })
+    }
+
+    suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.postDriverStatusAsync(request).await()
+        })
+    }
+
+    suspend fun getHeatPoint(latitude:Double,longitude:Double): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getOrdersHitMapAsync(latitude,longitude).await()
+        })
+    }
+}

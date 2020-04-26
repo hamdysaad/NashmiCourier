@@ -1,11 +1,11 @@
 
 package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
 
-import java.io.Serializable;
-import java.util.List;
-
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
+
+import java.io.Serializable;
+import java.util.List;
 
 public class Order implements Serializable {
 
@@ -81,10 +81,6 @@ public class Order implements Serializable {
     @SerializedName("orderType")
     @Expose
     private String orderType;
-
-    @SerializedName("isFromQueue")
-    @Expose
-    public Boolean isFromQueue = false;
 
     @SerializedName("extraFee")
     @Expose

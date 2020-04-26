@@ -3,11 +3,11 @@ package com.mnasat.nashmi.courier.ui.fragment.home
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
-import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.addCallback
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
@@ -28,39 +28,26 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
-import com.mnasat.nashmi.courier.data.OrderStatus.DELIVERED
-import com.mnasat.nashmi.courier.data.OrderStatus.DRIVER_ASSIGNED
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.service.SocketService
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
-import kotlinx.android.synthetic.main.fragment_home.btn_detect_location
-import kotlinx.android.synthetic.main.fragment_home.driverOnOrOffContainer
-import kotlinx.android.synthetic.main.fragment_home.driver_new_order_footer
-import kotlinx.android.synthetic.main.fragment_home.header
-import kotlinx.android.synthetic.main.fragment_home.orderItemsContainer
-import kotlinx.android.synthetic.main.fragment_home.orderPanelContainer
-import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
-import kotlinx.android.synthetic.main.fragment_home.rvOrderItems
-import kotlinx.android.synthetic.main.fragment_home.toggleSwitch
-import kotlinx.android.synthetic.main.fragment_home.tvAddressDistance
-import kotlinx.android.synthetic.main.fragment_home.tvLocationName
-import kotlinx.android.synthetic.main.fragment_home.tvPlaceDistance
-import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
-import java.util.ArrayList
+import java.util.*
 
 
-class HomeFragment : BaseFragment(), OnMapReadyCallback {
+class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
     private lateinit var rootView: View
@@ -72,7 +59,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     private lateinit var map: GoogleMap
     private lateinit var currentLatLng: LatLng
     private lateinit var orderState: Response
+    private var isFromQueue: Boolean = false
     private val model by viewModels<HomeViewModel>()
+    private val mainModel by viewModels<MainFragmentViewModel>()
+    private val mainActivityModel by viewModels<MainActivityViewModel>()
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -86,10 +76,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
         initUI()
 
-        getDriverState()
-
-        getGeneralConfig()
-
         checkOrderFromQueue()
 
         initMap()
@@ -102,13 +88,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
     }
 
-    private fun getGeneralConfig() {
-        model.getGeneralConfiguration()
-        model.getGeneralConfigLiveData.observe(this, Observer {
-            GeneralConfig.instance = it.response
-
-        })
-    }
 
     private fun checkOrderFromQueue() {
         if (arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) == null) {
@@ -116,44 +95,25 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }
 
         orderState = arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) as Response
-        orderState.order.isFromQueue = true
+        isFromQueue = true
         displayReceivedOrder()
 
     }
 
     private fun listenSocketMethods() {
-        Handler().postDelayed({
-            model.listenSocketMethods()
-        }, 1000)
-    }
-
-    private fun getDriverState() {
-        val model = MainActivityViewModel()
-        model.getDriverStates()
-        model.mLDDriverStateResponse.observe(this, Observer {
-            if (it.response == null) return@Observer
-            orderState = it.response
-
-            if (orderState.order.orderStatus == ASSIGNING_DRIVER) {
-                displayReceivedOrder()
-                return@Observer
-            }
-
-            if (orderState.order.orderStatus in DRIVER_ASSIGNED..DELIVERED) {
-                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
-                return@Observer
+        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                mainModel.listenSocketMethods()
             }
         })
     }
 
     private fun displayReceivedOrder() {
-        orderPanelContainer?.visibility = View.GONE
-        disableBackButton(rootView, true, activity!!)
+
         header?.slideDown()
         showViewWithSlideUp(driver_new_order_footer)
         orderItemsContainer.visibility = View.VISIBLE
         showViewWithSlideUp(orderItemsContainer)
-        driverOnOrOffContainer?.visibility = View.GONE
         btn_detect_location?.visibility = View.GONE
 
         setUIData()
@@ -355,16 +315,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
     }
 
     private fun initUI() {
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-        (activity as MainActivity).setFloatingButtonVisibility(false)
-        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
-
-        model.getDriverStatus()
 
     }
 
     private fun addListeners() {
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            navigateToOrderPanel()
+        })
 
         btn_detect_location.setOnClickListener {
             if (!::currentLatLng.isInitialized) {
@@ -388,28 +346,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             return@setOnTouchListener false
         }
 
-        toggleSwitch.setOnToggledListener { _, isOn ->
-            if (!checkInternet(context!!)) {
-                return@setOnToggledListener
-            }
 
-            if (!::currentLatLng.isInitialized) {
-                doToast(context!!, getString(R.string.open_gps))
-                return@setOnToggledListener
-            }
-
-            model.changeDriverStatus(ChangeDriverStatusModel().apply {
-                isOnline = isOn
-                latitude = currentLatLng.latitude
-                longitude = currentLatLng.longitude
-            })
-
-        }
-
-        orderPanelContainer.setOnClickListener {
-            (activity as MainActivity).navController!!.navigate(R.id.nearbyOrdersFragment)
-
-        }
     }
 
 
@@ -438,22 +375,25 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             return
         }
 
-        SocketService.instance?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
+        SignalRService.instance?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
             orderId = orderState.order.id
         })
 
         dismissOrderView()
 
+        navigateToOrderPanel()
+    }
 
+    private fun navigateToOrderPanel() {
+        (activity as MainActivity).navController!!.popBackStack()
+        (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
     }
 
     private fun dismissOrderView() {
-        driverOnOrOffContainer.visibility = View.VISIBLE
         btn_detect_location.visibility = View.VISIBLE
         header.slideUp()
         hideViewWithSlideDown(driver_new_order_footer)
         hideViewWithSlideDown(orderItemsContainer)
-        orderPanelContainer?.visibility = View.VISIBLE
     }
 
     private fun acceptOrder() {
@@ -464,8 +404,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             return
 
         if (!inAcceptDistance()) {
-            doToast(context!!, "this Order if farther than " +
-                    "${GeneralConfig.instance.maxAcceptDistance}")
+            doToast(context!!, getString(R.string.this_order_farther_than) +
+                    "${GeneralConfig.instance.maxAcceptDistance}".plus(" ").plus(getString(R.string.km)))
             return
         }
 
@@ -474,86 +414,101 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }
 
 
-        if (orderState.order.isFromQueue)
-            SocketService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
+        if (isFromQueue)
+            SignalRService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
         else
-            SocketService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
+            SignalRService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
 
         FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
-
-        (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
 
     }
 
     private fun addObservers() {
-        model.getDriverStatusLiveData.observe(this, Observer {
-            if (it.response == null)
+
+        mainActivityModel.mLDDriverStateResponse.observe(this, Observer {
+            if (it.response == null) return@Observer
+            orderState = it.response
+
+            if (orderState.order.orderStatus == ASSIGNING_DRIVER) {
+                displayReceivedOrder()
                 return@Observer
+            }
 
-            toggleSwitch.isOn = it.response.isOnline
-            MainActivity.instance!!.isConnected = it.response.isOnline
-            SocketService.instance!!.updateForegroundService(it.response.isOnline)
+//            if (orderState.order.orderStatus in DRIVER_ASSIGNED..DELIVERED) {
+//                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+//                return@Observer
+//            }
         })
 
-        model.changeDriverStatusLiveData.observe(this, Observer {
-            SocketService.instance!!.updateForegroundService(it.response.isOnline)
-            MainActivity.instance!!.isConnected = it.response.isOnline
-            VibrationUtils.playVibrationTick(context!!, 75)
+
+        MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
+            checkOnlineStatus(isOnline)
         })
 
-        model.getDirectionLiveData.observe(this, Observer {
 
-        })
-
-        model.orderReceivedLiveData.observe(this, Observer {
+        mainModel.orderReceivedLiveData.observe(this, Observer {
             orderState = it
             displayReceivedOrder()
         })
 
-        model.getHeatMapLiveData.observe(this, Observer { nearstHeatPoints ->
+        mainModel.getHeatMapLiveData.observe(this, Observer { nearstHeatPoints ->
             ordersPoints = nearstHeatPoints
             drawHeatMap()
         })
 
-        model.getPolygonsLiveData.observe(this, Observer { it ->
-            if (!::map.isInitialized)
-                return@Observer
 
-            PolygonUtils.drawPolygonsGeometryMap(map, it.response.geometries)
-        })
 
-        model.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
+        mainModel.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
             ordersPoints.putAll(newHeatPoint)
             updateHeatMap()
         })
 
-        model.removedFromQueueLiveData.observe(this, Observer { removedOrderId ->
+        mainModel.removedFromQueueLiveData.observe(this, Observer { removedOrderId ->
             ordersPoints.remove(removedOrderId)
             updateHeatMap()
         })
 
-        model.manualAssignLiveData.observe(this, Observer {
-            acceptOrder()
+        mainModel.driverAcceptedOrderLiveData.observe(this, Observer {
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
         })
 
-        model.orderDeclinedLiveData.observe(this, Observer {
+        mainModel.orderDeclinedLiveData.observe(this, Observer {
+            navigateToOrderPanel()
         })
 
-        model.orderDismissLiveData.observe(this, Observer {
+        mainModel.isOrderCanceled.observe(this, Observer {
+            navigateToOrderPanel()
+        })
+
+        mainModel.isStoreCanceled.observe(this, Observer {
+            navigateToOrderPanel()
+        })
+
+        mainModel.orderDismissLiveData.observe(this, Observer {
             dismissOrderView()
+            navigateToOrderPanel()
         })
 
         model.errorMessage.observe(this, Observer {
-            doToast(context!!, it)
+            // doToast(context!!, it)
         })
+    }
+
+    private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
+        if (!::orderState.isInitialized)
+            return
+
+        if (!isOnline!!)
+            dismissOrderView()
     }
 
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
         setMapStyle(map, activity!!)
-        model.getPolygonsGeometry()
         detectCurrentLocation()
+        PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
     }
 
     private fun addMarkers() {
@@ -572,19 +527,30 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
             currentLatLng = LatLng(location.latitude, location.longitude)
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-            model.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
             addMarkers()
             updateDistances()
-            updateDriverLocation()
         }
     }
 
-    private fun updateDriverLocation() {
-        try {
-            SocketService.instance?.updateDriverLocation(currentLatLng.latitude, currentLatLng.longitude)
-        } catch (e: Exception) {
+    private fun getHeatMapAPI() {
+        if (!isAdded)
+            return
+
+        if (!::currentLatLng.isInitialized) {
+            currentLatLng = MainFragment.instance?.currentLatLng!!
         }
+
+        mainModel.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
     }
 
 
+    override fun onPauseFragment() {
+
+    }
+
+    override fun onResumeFragment() {
+        checkOnlineStatus()
+        getHeatMapAPI()
+
+    }
 }

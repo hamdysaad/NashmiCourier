@@ -252,6 +252,7 @@
     <string name="order_cancelled_by_support">Cancelled By Support</string>
     <string name="notes">Notes</string>
     <string name="delivery_fee">Delivery fee</string>
+    <string name="delivery_value">Delivery value</string>
     <string name="cant_issue_invoice">Can\'t issue invoice before picking order up</string>
     <string name="order_price">Order price</string>
     <string name="bill">Invoice</string>
@@ -422,7 +423,7 @@
     <string name="new_password_not_matching">New password not matching</string>
     <string name="wait_your_sms_code_in_its_way">Wait your activation code in its way in sms messages</string>
     <string name="old_password_is_long">Current password is wrong</string>
-    <string name="order_canceled_by_support">order canceled by system</string>
+    <string name="order_canceled_by_support">order canceled by support</string>
     <string name="open_gps">open gps please</string>
     <string name="updating_your_info">Your data is being updated</string>
     <string name="the_app_will_be_restart">The app will be restarted </string>
@@ -441,6 +442,17 @@
     <string name="update_national_id">Please update your National ID from Profile</string>
     <string name="invalid_national_id">InValid national ID, Please Change it</string>
     <string name="order_in_rest_is_ready_receive_it">The order is ready in the store.Receipt it</string>
+    <string name="this_order_farther_than">you Can not accept order farther than </string>
+    <string name="map">map</string>
+    <string name="running_order">Running Order</string>
+    <string name="there_are_no_running_orders_now">There are no running orders now</string>
+    <string name="go_to_order_panel">Go to the order panel, accept orders and start delivery</string>
+    <string name="all_delivery_values_is_yours">All delivery value is yours</string>
+    <string name="please_complete_your_profile">Please complete your profile</string>
+    <string name="please_create_a_password">Please create password</string>
+    <string name="you_can_retry_after">You can retry after</string>
+    <string name="seconds">Seconds</string>
+    <string name="you_can_retry_now">You can retry now</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

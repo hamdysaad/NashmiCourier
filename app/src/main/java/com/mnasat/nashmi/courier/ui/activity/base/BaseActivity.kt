@@ -17,7 +17,9 @@ import com.mnasat.nashmi.courier.utilis.LocaleUtils
 import com.mnasat.nashmi.courier.utilis.getDeepLink
 import rx.functions.Action1
 import com.google.android.gms.maps.MapView
+import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.utilis.CrashlyticsUtils
 import rx.Observable
 import rx.android.schedulers.AndroidSchedulers
 import rx.schedulers.Schedulers
@@ -29,6 +31,10 @@ open class BaseActivity : AppCompatActivity() {
     private val DEEP_LINK_DELAY = 3500
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val myTrace = FirebasePerformance.getInstance().newTrace("test_trace")
+        CrashlyticsUtils.setCurrentActivityKey(this::class.java.simpleName)
+        myTrace.start()
 
         Handler().postDelayed({
                     getDeepLink(this, SplashActivity::class.java, TAG)

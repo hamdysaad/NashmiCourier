@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.supportChat.ui.sessionFragment
 
 
 import android.os.Bundle
-import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,14 +13,14 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.ChatMessageType
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
-import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
+import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.utilis.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.Parser
-
+import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
+import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
 import kotlinx.android.synthetic.main.fragment_support_chat_sessions.*
@@ -63,11 +62,6 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
 
 
     private fun listenReceivedMessage() {
-        try {
-            socketViewModel.listenReceiveMessage()
-        } catch (e: KotlinNullPointerException) {
-
-        }
         socketViewModel.receivedMessage.observe(this, androidx.lifecycle.Observer { responseObject ->
             val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
             for (i in 0 until chatSessionList.size) {
@@ -87,29 +81,31 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
     }
 
     private fun listenCloseSession() {
-        try {
-            socketViewModel.listenCloseSession()
-            socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
-                for (i in 0 until chatSessionList.size) {
-                    if (chatSessionList[i].id == sessionId) {
-                        chatSessionList[i].status = SessionStatus.CLOSED
-                        chatSessionAdapter.notifyItemChanged(i)
-                        break
-                    }
+        socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
+            for (i in 0 until chatSessionList.size) {
+                if (chatSessionList[i].id == sessionId) {
+                    chatSessionList[i].status = SessionStatus.CLOSED
+                    chatSessionAdapter.notifyItemChanged(i)
+                    break
                 }
-            })
-        } catch (e: KotlinNullPointerException) {
+            }
+        })
 
-        }
 
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        Handler().postDelayed({
-            listenReceivedMessage()
-            listenCloseSession()
-        }, 600)
+
+        listenReceivedMessage()
+        listenCloseSession()
+
+        SupportChatSocketService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                socketViewModel.listenReceiveMessage()
+                socketViewModel.listenCloseSession()
+            }
+        })
 
         initChatSessionList()
         if (NetworkingUtils.isNetworkConnected)

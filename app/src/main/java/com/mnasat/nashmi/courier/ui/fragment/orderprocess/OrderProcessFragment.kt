@@ -1,11 +1,11 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
 
+/*import com.oguzdev.circularfloatingactionmenu.library.FloatingActionButton
+import com.oguzdev.circularfloatingactionmenu.library.FloatingActionMenu
+import com.oguzdev.circularfloatingactionmenu.library.SubActionButton*/
 import android.Manifest
 import android.annotation.SuppressLint
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -14,18 +14,16 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.SupportMapFragment
-import com.mnasat.nashmi.courier.R
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.annotation.ColorRes
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.appizona.yehiahd.fastsave.FastSave
@@ -34,35 +32,38 @@ import com.bumptech.glide.request.RequestOptions
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
-import com.google.android.gms.maps.model.*
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.Marker
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
+import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
-/*import com.oguzdev.circularfloatingactionmenu.library.FloatingActionButton
-import com.oguzdev.circularfloatingactionmenu.library.FloatingActionMenu
-import com.oguzdev.circularfloatingactionmenu.library.SubActionButton*/
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
-import kotlinx.coroutines.*
-import java.lang.Exception
-import java.lang.NullPointerException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlin.coroutines.CoroutineContext
 
 const val ORDER_PRICE = "-1.0"
@@ -212,7 +213,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private var orderStep = MutableLiveData<Int>()
     var status = 0
     private var orderStatus = MutableLiveData<Int>()
-    lateinit var pickupLocationViewModel: PickupLocationViewModel
     private var mListener: OnOrderProcessFragmentInteract? = null
     var isDirectionDrawn = false
     var oldLocationLat: Double? = null
@@ -245,7 +245,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        (activity as MainActivity).launchServiceThroughBroadcast()
+        //       (activity as MainActivity).launchServiceThroughBroadcast()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -272,21 +272,20 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
-        pickupLocationViewModel = ViewModelProviders.of(this).get(PickupLocationViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
-        if (NetworkingUtils.isNetworkConnected) {
-            model.listenReceiveMessage()
-            model.listenOrderStatus()
-            model.listenOrdersHitMap()
-            model.listenToOrderCanceled()
-            model.listenCloseOrderBySystem()
-            model.listenToStoreCanceled()
-            model.listenOrderReassignedBySupport()
 
-
-        } else
-            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
+            if (connected) {
+                model.listenReceiveMessage()
+                model.listenOrderStatus()
+                model.listenOrdersHitMap()
+                model.listenToOrderCanceled()
+                model.listenCloseOrderBySystem()
+                model.listenToStoreCanceled()
+                model.listenOrderReassignedBySupport()
+            }
+        })
 
         if (NetworkingUtils.isNetworkConnected)
             mainActivityViewModel.getDriverStates()
@@ -337,7 +336,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         super.onViewCreated(view, savedInstanceState)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            Log.d(TAG, "Back is pressed")
+            (activity as MainActivity).navController!!.popBackStack()
+            (activity as MainActivity).navController!!.navigate(R.id.mainFragment, Bundle().apply {
+                putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
+            })
         })
 
         FastSave.getInstance().saveObject(CLIENT_DATA, response)
@@ -690,6 +692,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                 setStepsColors(R.color.brightMaroon)
                                 includeOrderReady.visibility = View.VISIBLE
                                 tvStoreReceivableOrderReady.text = response.order.storeReceivables.toString()
+                                FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
+
                             }
                         }
                     }
@@ -917,7 +921,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
         }
 
+        updateOrderStatusOnUI()
+    }
 
+    private fun updateOrderStatusOnUI() {
         when {
             orderType == EXTRA_FEES -> {
                 if (step == 3) {
@@ -941,18 +948,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         }
         userData?.isDisableCancelOrder = true
         orderStatus.postValue(step)
-
-
     }
 
     private fun observeSocketUpdateOrderStatus() {
         model.orderStatusResponse.observe(this, Observer {
+            return@Observer
             Log.d(TAG, "Socket: Order updated")
             step++
-
             updateOrderState(false, true)
-
-
         })
     }
 
@@ -1112,7 +1115,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         addMapMarker()
         Log.d(TAG, "Order Process update driver location")
-        updateDriverLocation()
+        // updateDriverLocation()
         map?.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
         map?.setOnInfoWindowClickListener(this)
 
@@ -1163,29 +1166,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
     }
 
-    var sendDriverLocationModel = SendDriverLocationModel()
     private fun updateDriverLocation() {
-        val driverStatusModel = ChangeDriverStatusModel()
-
-        val location = Location()
-        location.apply {
+        val sendDriverLocationModel = SendDriverLocationModel()
+        sendDriverLocationModel.location = Location().apply {
             latitude = easyWayLocation.latitude
             longitude = easyWayLocation.longitude
-            sendDriverLocationModel.location = this
-            model.updateDriverLocation(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
         }
-
-
-        driverStatusModel.let {
-            it.isOnline = true
-            it.latitude = easyWayLocation.latitude
-            it.longitude = easyWayLocation.longitude
-        }.apply {
-            if (NetworkingUtils.isNetworkConnected)
-                pickupLocationViewModel.changeDriverStatus(driverStatusModel)
-            else
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-        }
+        model.updateDriverLocation(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
     }
 
 

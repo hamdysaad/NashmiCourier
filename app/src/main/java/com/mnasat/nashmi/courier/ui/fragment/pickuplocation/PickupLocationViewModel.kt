@@ -2,23 +2,23 @@ package com.mnasat.nashmi.courier.ui.fragment.pickuplocation
 
 import android.annotation.SuppressLint
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.direction.Direction
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.fcm.FcmResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
-import com.mnasat.nashmi.courier.service.SocketService
+import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.*
+import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
@@ -27,7 +27,6 @@ import kotlinx.coroutines.withTimeout
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-import java.lang.RuntimeException
 import java.net.ConnectException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
@@ -138,11 +137,11 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
                 socketErrorType.postValue(errorType)
             }
         }
-        SocketService.instance?.subscribe(SOCKET_ERROR, eventListener)
+        SignalRService.instance?.subscribe(SOCKET_ERROR, eventListener)
     }
 
     fun listenToDeclineOrder() {
-        SocketService.instance?.subscribe(ORDER_DECLINED, HubEventListener {
+        SignalRService.instance?.subscribe(ORDER_DECLINED, HubEventListener {
             val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
             declineOrderResponse.postValue(statusObject!!)
         })
@@ -150,7 +149,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
 
 
     fun listenToOrderAssigned() {
-        SocketService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
+        SignalRService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
             val statusObject = it!!.arguments[0].asJsonObject
             isOrderAssigned.postValue(true)
             Log.d(TAG, it.toString())
@@ -158,7 +157,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     }
 
     fun listenOnQueue() {
-        SocketService.instance?.subscribe(ITEM_ADDED_TO_LIST_QUEUE, HubEventListener {
+        SignalRService.instance?.subscribe(ITEM_ADDED_TO_LIST_QUEUE, HubEventListener {
             val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
             val orderId = jsonObject!!.get("orderId").asString
             val latitude = jsonObject.get("latitude").asDouble
@@ -166,14 +165,14 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
             addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
         })
 
-        SocketService.instance?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
+        SignalRService.instance?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
             val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
             val orderId = jsonObject!!.get("orderId").asString
             removedFromQueueLiveData.postValue(orderId)
 
         })
 
-        SocketService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
+        SignalRService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
             manualAssignLiveData.postValue(true)
 
         })
@@ -192,7 +191,7 @@ class PickupLocationViewModel(application: Application) : AndroidViewModel(appli
     var isOrderDismissedValue = false
 
     fun listenToOrderDismiss() {
-        SocketService.instance?.subscribe(ORDERED_DISMISSED, HubEventListener {
+        SignalRService.instance?.subscribe(ORDERED_DISMISSED, HubEventListener {
             FastSave.getInstance().deleteValue(ORDER_ID)
             Log.d("PickupLocationViewModel", "" + it.arguments[0])
             if (it!!.arguments[0] != null) {
