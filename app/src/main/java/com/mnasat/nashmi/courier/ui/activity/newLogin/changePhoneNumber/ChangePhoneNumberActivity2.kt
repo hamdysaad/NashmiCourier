@@ -129,6 +129,7 @@ class ChangePhoneNumberActivity2 : BaseActivity(), View.OnClickListener {
                 dialog?.dismiss()
                 return@Observer
             }
+            user.phoneNumber = "+$newCountryCode$newPhoneNumber"
             user.isChangingPhone = true
             PrefsUtils.setUserInfo(user, this)
 
