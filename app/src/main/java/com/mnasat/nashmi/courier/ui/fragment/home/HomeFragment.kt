@@ -330,6 +330,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 return@setOnClickListener
             }
 
+            if (!::map.isInitialized) {
+                return@setOnClickListener
+            }
+
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
         }
 
