@@ -20,12 +20,12 @@ class LoginResponse() {
         @SerializedName("refreshToken")
         var refreshToken: String = ""
 
-        @SerializedName("isComplete")
+        @SerializedName("isCompleted")
         var isComplete: Boolean = false
 
-        //for driver activation state only
-        @SerializedName("isCompleted")
-        var isCompleted: Boolean = false
+//        //for driver activation state only
+//        @SerializedName("isCompleted")
+//        var isCompleted: Boolean = false
 
         @SerializedName("isActivated")
         var isActivated: Boolean = false

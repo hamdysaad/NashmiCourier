@@ -10,7 +10,6 @@ import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.enablelocation.EnableLocationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_complete_profile.*
 import android.graphics.BitmapFactory
@@ -21,20 +20,16 @@ import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
-import com.mnasat.nashmi.courier.model.regions.City
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
-import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_change_phone_number.*
-import kotlinx.android.synthetic.main.fragment_add_compensation.*
-import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
@@ -73,16 +68,29 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     var cityId = 0
     var regionId = 0
     var citiesList: List<RegionResponse>? = null
+
+
     lateinit var mainActivityViewModel: MainActivityViewModel
     private lateinit var viewModel: SplashActivityViewModel
     private lateinit var authViewModel: AuthViewModel
+    private lateinit var model: CompleteProfileViewModel
+
+
     private var phoneNumber = ""
+
+    lateinit var userDetails: User
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_complete_profile)
         Nammu.init(this)
-        val model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
+
+
+
+        userDetails = PrefsUtils.getUserInfo(this)
+
+         model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
@@ -174,7 +182,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         authViewModel.checkHasPasswordLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
-            if (it.response!!.hasPassword!!) {
+            if (it.response!!.hasPassword!! && user.enteredPassword) {
                 mainActivityViewModel.getUser()
                 observeDriverActivationStatus()
             } else {
@@ -191,6 +199,12 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
                 val isActivated = driverStatusResponse.response.isActivated
                 val isSuspended = driverStatusResponse.response.isSuspended
+
+                NashmiApplication.accessToken = driverStatusResponse!!.response.access_token
+                NashmiApplication.refreshToken = driverStatusResponse.response.refreshToken
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN, driverStatusResponse!!.response.access_token)
+                FastSave.getInstance().saveString(REFRESH_TOKEN, driverStatusResponse.response.refreshToken)
+
                 val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 
                 if (userAccessToken.isNotEmpty()) {
@@ -397,6 +411,11 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         user.nationalId = et_idNumber.text.toString().trim()
 
         return true
+    }
+
+    override fun onBackPressed() {
+        doToast(this, getString(R.string.please_complete_your_profile))
+        return
     }
 
 }

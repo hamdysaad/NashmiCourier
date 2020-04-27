@@ -2,32 +2,21 @@ package com.mnasat.nashmi.courier.ui.activity.login
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
-import android.widget.Toast
+import androidx.activity.viewModels
+import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
-import com.google.firebase.FirebaseException
-import com.google.firebase.FirebaseTooManyRequestsException
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
-import com.google.firebase.auth.PhoneAuthCredential
-import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
-import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.sign_in_layout.*
@@ -38,21 +27,20 @@ import java.util.*
 class LoginActivity : BaseActivity() {
 
     private val TAG = "LoginActivity"
-    private var storedVerificationId: String? = ""
     private var countryCode: String? = ""
     private var phoneNumber: String? = ""
-    private var lang: String? = ""
-    private var resendToken: PhoneAuthProvider.ForceResendingToken? = null
+
     private var isFCMTokenSent: Boolean? = false
     private var dialog: AlertDialog? = null
-    var callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks? = null
+
     var user: User = User()
-    private var model: LoginViewModel? = null
 
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var driverTerms: String? = null
     private var driverPrivacy: String? = null
-    private lateinit var authViewModel: AuthViewModel
+
+    private val authViewModel by viewModels<AuthViewModel>()
+    private val model by viewModels<LoginViewModel>()
 
     @SuppressLint("LogNotTimber")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,17 +48,10 @@ class LoginActivity : BaseActivity() {
         setContentView(R.layout.sign_in_layout)
         remoteConfig = initFireBaseRemoteConfig()
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
-        //init ViewModel
-
-        authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
-
 
         btn_langauge.setOnClickListener {
             changeLanguage()
         }
-
-        initFireBaseCallBack()
-        model = ViewModelProviders.of(this@LoginActivity).get(LoginViewModel::class.java)
 
         model!!.isFCMTokenSent.observe(this, Observer<Boolean> {
             isFCMTokenSent = it
@@ -78,39 +59,30 @@ class LoginActivity : BaseActivity() {
 
 
         btnNext.setOnClickListener {
-            //check InternetConnection
             if (!isInternetConnected(this)) {
                 showErrorToast(this, getString(R.string.no_internet_connection))
-            } else {
-                btnNext.isEnabled = false
-                if (etPhoneNumber.text.toString().length in 9..11) {
-                    dialog?.show()
-                    countryCode = tvCountryCode.selectedCountryCode.toString()
-                    phoneNumber = etPhoneNumber.text.toString()
-
-                    if (phoneNumber!!.first() == '0')
-                        phoneNumber = phoneNumber!!.substring(1)
-
-
-//                    registerIntercomUser(phoneNumber!!)
-                    FastSave.getInstance().saveString(USER_COUNTRY_CODE, "+" + tvCountryCode.selectedCountryCode.toString())
-                    FastSave.getInstance().saveString(USER_PHONE_NUMBER, phoneNumber)
-
-
-                    // Hereeeeeeeeeeeeeeee
-//                    login()
-                    checkPhoneNumberWithPassword()
-                    observeCheckPhoneNumberLivedata()
-
-                    /* //send verification code
-                     loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)*/
-
-                } else {
-                    Toast.makeText(this@LoginActivity, getString(R.string.incorrect_phone_number), Toast.LENGTH_SHORT).show()
-                    btnNext.isEnabled = true
-                }
+                return@setOnClickListener
+            }
+            if (etPhoneNumber.text.toString().length !in 9..11) {
+                showErrorToast(this, getString(R.string.incorrect_phone_number))
+                return@setOnClickListener
             }
 
+            btnNext.isEnabled = false
+            dialog?.show()
+            countryCode = tvCountryCode.selectedCountryCode.toString()
+            phoneNumber = etPhoneNumber.text.toString()
+
+            if (phoneNumber!!.first() == '0')
+                phoneNumber = phoneNumber!!.substring(1)
+
+            user.phoneNumber =  "+$countryCode$phoneNumber"
+            user.countryCode = tvCountryCode.selectedCountryCodeAsInt
+            user.numberWithoutCountryCode = phoneNumber.toString()
+            PrefsUtils.setUserInfo(user, this)
+
+            observeCheckPhoneNumberLivedata()
+            checkPhoneNumberWithPassword()
         }
 
         parseRemoteConfigStaticUrls()
@@ -129,82 +101,34 @@ class LoginActivity : BaseActivity() {
 
     }
 
-    private fun observeLoginResponse() {
-        model!!.observableLoginResponse.observe(this, Observer {
-            user.token = it!!.response.access_token
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
-            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
-
-            Log.d("LoginActivity", "Refresh token :" + FastSave.getInstance().getString(REFRESH_TOKEN, ""))
-            Log.d("LoginActivity", "Access token :" + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-
-            when {
-
-                it.response.isComplete && it.response.isActivated && !it.response.isSuspended -> {
-                    Log.d("LoginActivity", "IsComplete :" + it.response.isComplete)
-                    val verificationViewModel = ViewModelProviders.of(this).get(VerificationViewModel::class.java)
-                    verificationViewModel.getUser(FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                    verificationViewModel.profileInfo.observe(this, Observer {
-                        user.name = it!!.fullName
-                        user.gender = it.gender
-                        user.profilePicturePath = it.profilePictureUrl
-                        PrefsUtils.setUserInfo(user, applicationContext)
-                        FastSave.getInstance().saveString(USER_NAME, it.fullName)
-                        FastSave.getInstance().saveString(USER_EMAIL, it.email)
-
-                        FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
-                        saveLocale(it)
-                        Log.d("LoginActivity", "Start MainActivity")
-                        startCertainActivity(MainActivity::class.java, "")
-                    })
-
-                }
-                it.response.isComplete && !it.response.isActivated -> {
-                    Log.d("LoginActivity", "Start Pending Activity")
-                    startCertainActivity(PendingActivity::class.java, "")
-                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
-
-                }
-                it.response.isComplete && it.response.isSuspended -> {
-                    Log.d("LoginActivity", "Start Suspending Activity")
-                    startCertainActivity(PendingActivity::class.java, "1")
-                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, true)
-
-                }
-                else -> {
-                    Log.d("LoginActivity", "Start Complete Profile Activity")
-                    startCertainActivity(CompleteProfileActivity::class.java, "")
-                    FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED, false)
-
-                }
-            }
-        })
-
-    }
 
     private fun observeCheckPhoneNumberLivedata() {
         btnNext.isEnabled = false
         authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
-            if (it?.response == null) return@Observer
-
             dialog?.dismiss()
+
+            if (it?.response == null) return@Observer
+            user.hasPassword = it.response?.hasPassword!!
+            PrefsUtils.setUserInfo(user, this)
+
             if (!it.response!!.exists!!) {
-                observeLoginResponse()
-                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+                // todo navigate to verification activity and add observeLoginRespoonse in onCreate
+                val intent = Intent(this@LoginActivity, VerificationActivity::class.java)
+                intent.putExtra("ActivityName", LoginActivity::class.java.name.toString())
+                startActivity(intent)
                 return@Observer
             }
 
             if (!it.response!!.hasPassword!!) {
-                loginWithFirebase(this, "+" + countryCode + "" + phoneNumber, callbacks!!)
+                val intent = Intent(this@LoginActivity, VerificationActivity::class.java)
+                intent.putExtra("ActivityName", LoginActivity::class.java.name.toString())
+                startActivity(intent)
                 return@Observer
             }
 
             if (it.response!!.hasPassword!!) {
-                startActivity(Intent(this@LoginActivity, SetPasswordActivity::class.java)
-                        .putExtra(COUNTRY_CODE, "+" + tvCountryCode.selectedCountryCode.toString())
-                        .putExtra(PHONE_NUMBER, etPhoneNumber.text.toString())
-                )
-
+                login()
+                startActivity(Intent(this@LoginActivity, SetPasswordActivity::class.java))
             }
         })
     }
@@ -235,102 +159,29 @@ class LoginActivity : BaseActivity() {
     }
 
 
-    @SuppressLint("LogNotTimber")
-    private fun signInWithPhoneAuthCredential(credential: PhoneAuthCredential, auth: FirebaseAuth) {
-        auth.signInWithCredential(credential)
-                .addOnCompleteListener { task ->
-                    if (task.isSuccessful) {
-                        Log.d("TestingFirebase", "LoginActivity Task successful")
-
-                        logEvent(this, "VerifySuccessFully", Bundle())
-                        // Sign in success, update UI with the signed-in user's information
-                        login()
-                    } else {
-
-                        if (task.exception is FirebaseAuthInvalidCredentialsException) {
-                            // The verification code entered was invalid
-                            Toast.makeText(this@LoginActivity, ""
-                                    + (task.exception as FirebaseAuthInvalidCredentialsException).errorCode + ": "
-                                    + (task.exception as FirebaseAuthInvalidCredentialsException).message
-                                    , Toast.LENGTH_LONG).show()
-//                            Toast.makeText(this@LoginActivity, getString(R.string.verification_code_entered_is_invalid), Toast.LENGTH_LONG).show()
-                            return@addOnCompleteListener
-                        }
-
-                        login()
-
-                    }
-                }
-    }
-
     private fun login() {
+        val user = User()
+        user.phoneNumber = "+$countryCode$phoneNumber"
         model!!.addUser(user)
         btnNext.isEnabled = false
         FastSave.getInstance().saveString(IS_MOBILE_VERIFIED, "true")
+        model!!.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
+            user.accessToken = it!!.response.access_token
+            user.refreshToken = it.response.refreshToken
+            user.isComplete = it.response.isComplete
+            user.isActivated = it.response.isActivated
+            user.isSuspended = it.response.isSuspended
+            user.hasPassword = it.response.hasPassword
+
+            PrefsUtils.setUserInfo(user, this)
+
+            NashmiApplication.accessToken = it!!.response.access_token
+            NashmiApplication.refreshToken = it.response.refreshToken
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it!!.response.access_token)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+        })
     }
 
-
-    @SuppressLint("LogNotTimber")
-    private fun initFireBaseCallBack() {
-        callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
-
-            override fun onVerificationCompleted(credential: PhoneAuthCredential) {
-
-                if (!this@LoginActivity.isFinishing && dialog != null)
-                    dialog?.dismiss()
-
-                Log.d("Sh", "onVerificationCompleted:" + credential)
-                user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-                when {
-                    etPhoneNumber.text.toString().length > 10 && etPhoneNumber.text.toString().startsWith("0") ->
-                        user.phoneNumber = "+" + countryCode + "" + etPhoneNumber.text.toString().substring(1)
-
-                    else -> user.phoneNumber = "+" + countryCode + "" + etPhoneNumber.text.toString()
-                }
-
-                signInWithPhoneAuthCredential(credential, FirebaseAuth.getInstance())
-            }
-
-            override fun onVerificationFailed(e: FirebaseException) {
-                btnNext.isEnabled = true
-                dialog?.dismiss()
-                Log.w(TAG, "onVerificationFailed", e);
-                e.printStackTrace()
-                if (e is FirebaseAuthInvalidCredentialsException) {
-                    e.printStackTrace()
-                    showErrorToast(this@LoginActivity, "Invalid request")
-                } else if (e is FirebaseTooManyRequestsException) {
-                    e.printStackTrace()
-                    showErrorToast(this@LoginActivity, getString(R.string.too_many_requests))
-                }
-            }
-
-            override fun onCodeSent(
-                    verificationId: String,
-                    token: PhoneAuthProvider.ForceResendingToken
-            ) {
-                if (verificationId != null)
-                    FastSave.getInstance().saveString(USER_VERIFICATION_ID, verificationId)
-                btnNext.isEnabled = false
-                try {
-                    if (!this@LoginActivity.isFinishing && dialog != null && dialog!!.isShowing)
-                        dialog?.dismiss()
-                } catch (e: IllegalArgumentException) {
-                    e.printStackTrace()
-                }
-
-                // Save verification ID and resending token so we can use them later
-                storedVerificationId = verificationId
-                resendToken = token
-
-                val intent = Intent(this@LoginActivity, VerificationActivity::class.java)
-                intent.putExtra(COUNTRY_CODE, tvCountryCode.selectedCountryCode.toString())
-                intent.putExtra(PHONE_NUMBER, etPhoneNumber.text.toString())
-                intent.putExtra(FIREBASE_VERIFICATION_ID, verificationId)
-                startActivity(intent)
-            }
-        }
-    }
 
     private fun parseRemoteConfigStaticUrls() {
         val staticUrlsString = remoteConfig.getString(STATIC_URLS)
@@ -359,4 +210,5 @@ class LoginActivity : BaseActivity() {
         user.nationalId = it.nationalId
         PrefsUtils.setUserInfo(user, this!!)
     }
+
 }
