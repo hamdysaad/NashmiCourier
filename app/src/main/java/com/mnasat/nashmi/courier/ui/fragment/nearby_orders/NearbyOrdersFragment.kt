@@ -205,6 +205,8 @@ class NearbyOrdersFragment : Fragment()
     }
 
     override fun onResumeFragment() {
+        if (!isAdded)
+            return
     }
 
 }

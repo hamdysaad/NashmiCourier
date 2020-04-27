@@ -536,10 +536,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         if (!isAdded)
             return
 
-        if (!::currentLatLng.isInitialized) {
-            currentLatLng = MainFragment.instance?.currentLatLng!!
+        if (MainFragment.instance?.currentLatLng == null) {
+            return
         }
 
+        currentLatLng = MainFragment.instance?.currentLatLng!!
         mainModel.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
     }
 
@@ -549,6 +550,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     override fun onResumeFragment() {
+        if (!isAdded)
+            return
+
         checkOnlineStatus()
         getHeatMapAPI()
 

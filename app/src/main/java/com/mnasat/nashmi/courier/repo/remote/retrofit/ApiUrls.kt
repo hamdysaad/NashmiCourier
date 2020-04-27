@@ -8,8 +8,8 @@ object ApiUrls {
 
     //    const val BASE_URL = "http://192.168.43.96/"
     const val BASE_URL = "https://api.nashmi.co/"
-//       const val BASE_URL = "http://dev.nashmi.co/"
-//        const val BASE_URL = "http://stage.nashmi.co/"
+    //   const val BASE_URL = "http://dev.nashmi.co/"
+    // const val BASE_URL = "http://stage.nashmi.co/"
     const val SOCKET_URL = BASE_URL + "socket"
     const val SUPPORT_SOCKET_URL = BASE_URL + "chat"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"

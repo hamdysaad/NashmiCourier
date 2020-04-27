@@ -1323,7 +1323,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onDestroy() {
         super.onDestroy()
-        SignalRService.instance!!.stopSelf()
+        SignalRService.instance?.stopSelf()
 
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {

@@ -96,6 +96,9 @@ class MainFragment : BaseFragment() {
 
             model.getDriverState()
             model.getDriverStateLiveData.observe(this, Observer {
+                if (currentLatLng == null)
+                    return@Observer
+
                 model.getHeatPoint(currentLatLng?.latitude!!, currentLatLng?.longitude!!)
                 hasInstance = true
             })
