@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number
 
 import android.app.AlertDialog
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
 import android.view.View
@@ -13,11 +12,10 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputPhoneLength
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkIsTheSamePhoneNumber
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkTextValidity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
@@ -35,9 +33,14 @@ class ChangePhoneNumberActivity : BaseActivity(), View.OnClickListener {
     private lateinit var viewModel: AuthViewModel
     private var dialog: AlertDialog? = null
 
+    lateinit var user: User
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_change_phone_number)
+
+        user = PrefsUtils.getUserInfo(this)
+
         viewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
         dialog = SpotsDialog
                 .Builder()
@@ -124,11 +127,13 @@ class ChangePhoneNumberActivity : BaseActivity(), View.OnClickListener {
                 dialog?.dismiss()
                 return@Observer
             }
+            user.phoneNumber = "+$newCountryCode$newPhoneNumber"
+            user.isChangingPhone = true
+            PrefsUtils.setUserInfo(user, this)
 
-            startActivity(Intent(this, VerificationActivity::class.java)
-                    .putExtra(FROM_CHANGE_PHONE_NUMBER, FROM_CHANGE_PHONE_NUMBER)
-                    .putExtra(COUNTRY_CODE, newCountryCode)
-                    .putExtra(PHONE_NUMBER, newPhoneNumber))
+           val intent =  Intent(this, VerificationActivity::class.java)
+            intent.putExtra("ActivityName", ChangePhoneNumberActivity::class.java.name.toString())
+            startActivity(intent)
 
             finish()
             dialog?.dismiss()

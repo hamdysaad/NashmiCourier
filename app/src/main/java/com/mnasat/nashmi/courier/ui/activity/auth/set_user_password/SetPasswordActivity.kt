@@ -2,35 +2,33 @@ package com.mnasat.nashmi.courier.ui.activity.auth.set_user_password
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
 import android.text.InputType
 import android.view.View
 import android.widget.EditText
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextIsEmpty
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.checkInputTextLength
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
+import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_set_password.*
-import kotlinx.android.synthetic.main.layout_chat_voice_record.*
-import kotlinx.android.synthetic.main.sign_in_layout.*
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 
@@ -38,24 +36,31 @@ class SetPasswordActivity : BaseActivity(), View.OnClickListener {
 
 
     private var isClicked = false
-    private lateinit var viewModel: AuthViewModel
+    private val viewModel by viewModels<AuthViewModel>()
+
     private var countryCode: String? = ""
     private var phoneNumber = ""
+
+    lateinit var user: User
 
     @SuppressLint("SetTextI18n")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_set_password)
 
-        viewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
-        countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE, countryCode)
-        phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER, phoneNumber)
+        user = PrefsUtils.getUserInfo(this)
+        countryCode = user.countryCode.toString()
+        phoneNumber = user.numberWithoutCountryCode
 
-        etUserNumber.text = countryCode + phoneNumber
+//        countryCode = FastSave.getInstance().getString(USER_COUNTRY_CODE, countryCode)
+//        phoneNumber = FastSave.getInstance().getString(USER_PHONE_NUMBER, phoneNumber)
+        user.enteredPassword = false
+        PrefsUtils.setUserInfo(user, this)
+
+        etUserNumber.text = user.phoneNumber
 
         observeLoginWithPasswordResponse()
-        observeErrorMessage()
 
         checkTextValidity(etPassword)
 
@@ -81,7 +86,6 @@ class SetPasswordActivity : BaseActivity(), View.OnClickListener {
     }
 
     override fun onBackPressed() {
-        super.onBackPressed()
         val intent = Intent(this, LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
@@ -101,31 +105,31 @@ class SetPasswordActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
-    private fun observeErrorMessage() {
-        viewModel.errorMessageLiveData.observe(this, Observer {
-            YoYo.with(Techniques.Shake).duration(1000).playOn(constraintLayout5)
-            Toast.makeText(this, getString(R.string.incorrect_password), Toast.LENGTH_SHORT).show()
-        })
-    }
 
     override fun onClick(v: View?) {
         when (v) {
             tvForgetPassword -> {
-                startActivity(Intent(this, VerificationActivity::class.java)
-                        .putExtra(FORGET_PASSWORD, FORGET_PASSWORD)
-                        .putExtra(COUNTRY_CODE, countryCode)
-                        .putExtra(PHONE_NUMBER, phoneNumber))
+                user.isForgetPassword = true
+                PrefsUtils.setUserInfo(user, this)
+                val intent = Intent(this, VerificationActivity::class.java)
+                intent.putExtra("ActivityName", SetPasswordActivity::class.java.name.toString())
+                startActivity(intent)
+                this@SetPasswordActivity.finish()
             }
             btnConfirm -> {
                 if (checkValidation()) {
                     LoginWithPasswordModel().apply {
-                        phoneNumber = when {
-                            /*etUserNumber.text.toString()*/this@SetPasswordActivity.phoneNumber.trim().length > 9 && /*etUserNumber.text.toString()*/this@SetPasswordActivity.phoneNumber.trim().startsWith("0") ->
-                                countryCode + "" + etUserNumber.text.toString().trim().substring(1)
+//                        phoneNumber = when {
+//                            /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim().length > 9 && /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim().startsWith("0") ->
+//                                countryCode + "" + etUserNumber.text.toString().trim().substring(1)
+//
+//                            else -> countryCode + "" + /*etUserNumber.text.toString()*/this@SetPasswordActivity2.phoneNumber.trim()
+//                        }
 
-                            else -> countryCode + "" + /*etUserNumber.text.toString()*/this@SetPasswordActivity.phoneNumber.trim()
-                        }
+                        phoneNumber = user.phoneNumber
                         password = etPassword.text.toString().trim()
+
+                        // todo remove fast save
                         fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
                         viewModel.loginWithPassword(this)
 
@@ -149,6 +153,15 @@ class SetPasswordActivity : BaseActivity(), View.OnClickListener {
             val userAccessToken = it.response!!.accessToken
             val refreshToken = it.response!!.refreshToken
 
+            user.enteredPassword = true
+            user.accessToken = it.response!!.accessToken!!
+            user.refreshToken = it.response!!.refreshToken!!
+            user.isComplete = it.response!!.isComplete!!
+            user.verified = true
+            user.hasPassword = true
+            PrefsUtils.setUserInfo(user, this)
+
+            // todo remove fast save
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
             FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
 
@@ -173,6 +186,11 @@ class SetPasswordActivity : BaseActivity(), View.OnClickListener {
                 startActivity(Intent(this, SplashActivity::class.java))
                 finish()
             }
+        })
+
+        viewModel.errorMessageLiveData.observe(this, Observer {
+            YoYo.with(Techniques.Shake).duration(1000).playOn(constraintLayout5)
+            Toast.makeText(this, getString(R.string.incorrect_password), Toast.LENGTH_SHORT).show()
         })
     }
 

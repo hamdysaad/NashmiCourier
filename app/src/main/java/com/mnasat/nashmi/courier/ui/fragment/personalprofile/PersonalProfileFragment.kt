@@ -31,10 +31,9 @@ import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordRespon
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.newLogin.changePhoneNumber.ChangePhoneNumberActivity2
+import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
@@ -48,7 +47,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             phoneNumberContainer -> {
-                startActivity(Intent(activity!!, ChangePhoneNumberActivity2::class.java))
+                startActivity(Intent(activity!!, ChangePhoneNumberActivity::class.java))
             }
 
             passwordContainer -> {

@@ -59,7 +59,7 @@ import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword.CreatePasswordActivity2
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
@@ -1106,7 +1106,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (it?.response == null) return@Observer
 
             if (!it.response!!.hasPassword!!) {
-                startActivity(Intent(this, CreatePasswordActivity2::class.java)
+                startActivity(Intent(this, CreatePasswordActivity::class.java)
                         .putExtra(FROM_MAIN_ACTIVITY, FROM_MAIN_ACTIVITY)
                         .putExtra(USER_PHONE_NUMBER, phoneNumber))
                 return@Observer
