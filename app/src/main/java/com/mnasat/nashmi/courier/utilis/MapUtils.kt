@@ -1,11 +1,9 @@
 package com.mnasat.nashmi.courier.utilis
 
-import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.IntentSender
 import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.graphics.Bitmap
@@ -14,17 +12,17 @@ import android.location.Address
 import android.location.Geocoder
 import android.location.Location
 import android.net.Uri
-import androidx.core.app.ActivityCompat
 import android.util.Log
-import android.view.animation.LinearInterpolator
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction
 import com.akexorcist.googledirection.model.Leg
 import com.akexorcist.googledirection.util.DirectionConverter
-import com.google.android.gms.common.api.ResolvableApiException
-import com.google.android.gms.location.*
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
+import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.*
@@ -239,7 +237,7 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
     Location.distanceBetween(pickupLocationLat!!, pickupLocationLng!!,
             dropoffLocationLat!!, dropoffLocationLng!!, distance)
 
-    return distance[0] <= 1200
+    return distance[0] <= 1000 * 100
 }
 
 
