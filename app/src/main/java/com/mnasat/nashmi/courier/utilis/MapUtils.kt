@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -13,22 +12,17 @@ import android.location.Geocoder
 import android.location.Location
 import android.net.Uri
 import android.util.Log
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction
 import com.akexorcist.googledirection.model.Leg
 import com.akexorcist.googledirection.util.DirectionConverter
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationCallback
-import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.CURRENT_LOCATION_MARKER
-import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import java.io.IOException
 import java.util.*
 
@@ -198,18 +192,6 @@ private fun bitmapDescriptorFromVector(context: Context, vectorResId: Int): Bitm
         draw(Canvas(bitmap))
         BitmapDescriptorFactory.fromBitmap(bitmap)
     }
-}
-
-
-fun startLocationUpdates(activity: Activity, locationCallback: LocationCallback, locationRequest: LocationRequest, fusedLocationClient: FusedLocationProviderClient) {
-    if (ActivityCompat.checkSelfPermission(activity,
-                    android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-        ActivityCompat.requestPermissions(activity,
-                arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
-                PickupLocationFragment.LOCATION_PERMISSION_REQUEST_CODE)
-        return
-    }
-    fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null /* Looper */)
 }
 
 fun calcDistanceBetweenTwoLocations(pickupLocationLat: Double?, pickupLocationLng: Double?,

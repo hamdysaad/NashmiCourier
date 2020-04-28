@@ -11,7 +11,6 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
-import com.crashlytics.android.Crashlytics
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.R
@@ -30,7 +29,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
-import io.fabric.sdk.android.Fabric
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 import kotlinx.android.synthetic.main.force_update_view.*
 import kotlinx.coroutines.Dispatchers
@@ -58,7 +56,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Fabric.with(this, Crashlytics())
+        //Fabric.with(this, Crashlytics())
         enableFullScreen(this)
         setContentView(R.layout.activity_splash)
 

@@ -50,6 +50,7 @@ import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
+import com.mnasat.nashmi.courier.model.queue.OrderQueueResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
@@ -324,5 +325,12 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.RUNNING_ORDERS)
     fun getRunningOrdersAsync()
             : Deferred<Response<RunningOrdersResponse>>
+
+    @GET(ApiUrls.ORDER_QUEUE)
+    fun getOrderQueueAsync(
+            @Query("latitude") latitude: Double?,
+            @Query("longitude") longitude: Double?,
+            @Query("highestPrice") highestPrice: Boolean?)
+            : Deferred<Response<OrderQueueResponse>>
 
 }

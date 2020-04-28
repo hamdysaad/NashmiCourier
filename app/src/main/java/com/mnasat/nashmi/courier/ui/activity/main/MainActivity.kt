@@ -78,12 +78,10 @@ import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
 import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
-import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
-import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
@@ -127,7 +125,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         FaqFragment.OnFaqFragmentInteract,
         ChatFragment.OnChatFragmentInteract,
         OrderProcessFragment.OnOrderProcessFragmentInteract,
-        PickupLocationFragment.OnPickupLocationFragmentInteract,
         BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
         BalanceFragment.OnBalanceInteractionListener,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
@@ -136,7 +133,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
-        NearbyOrdersFragment.OnNearbyOrdersFragmentInteractionListener,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener {
 
@@ -242,67 +238,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location?) {
-        if (lastLocation != null)
-            this.lastLocation = lastLocation
-        if (isOnline) {
-            Handler().postDelayed({
-                //                launchService()
-                //        launchServiceThroughBroadcast()
-
-
-            }, 2000)
-        } else {
-            isOrderFinished = true
-//            stopService()
-            //        stopWithoutKillingService()
-        }
-    }
-
-    override fun onPickupLocationFragmentInteract(orderDetails: Response/*, lastLocation: Location*/) {
-
-        try {
-            if (SocketService.instance == null) {
-//                launchService()
-                //          launchServiceThroughBroadcast()
-
-            }
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: KotlinNullPointerException) {
-            e.printStackTrace()
-        }
-
-        this.orderDetails = orderDetails
-
-        Handler().postDelayed({
-            try {
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
-                mainActivityViewModel.mLDDriverStateResponse.postValue(null)
-            } catch (e: NullPointerException) {
-
-            }
-
-        }, 100)
-    }
-
-
-    override fun onOrderPanelInterAction() {
-        Navigation
-                .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.nearbyOrdersFragment, null, navOptions)
-
-    }
-
-
-    override fun onNearbyOrdersFragmentInteraction(listQueueOrderDetails: Response) {
-        val args = Bundle()
-        args.putBoolean(ORDER_FROM_LIST_QUEUE, true)
-        args.putSerializable(LIST_QUEUE_ORDER_DETAILS, listQueueOrderDetails)
-        Navigation
-                .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.homeFragment, args, navOptions)
-    }
 
     override fun onNotificationsFragmentInteraction(type: Int) {
         when (type) {
@@ -311,11 +246,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun onOrderAccepted(orderDetails: Response) {
-        val args = Bundle()
-        args.putSerializable(LOCATION, orderDetails)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
-    }
 
     override fun onOrderProcessFragmentInteract() {
         sharedViewModel.orderCancelledBySystemLiveData.value = false

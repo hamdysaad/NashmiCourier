@@ -11,6 +11,8 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
+import com.mnasat.nashmi.courier.model.queue.OrderQueueResponse
+import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
@@ -29,6 +31,7 @@ class MainFragmentViewModel : ViewModel() {
     val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val getDriverStateLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse>()
+    val orderQueueLiveData = MutableLiveData<List<QueueItem>>()
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMessage = MutableLiveData<String>()
@@ -244,6 +247,24 @@ class MainFragmentViewModel : ViewModel() {
                         return@launch
 
                     getHeatMapLiveData.postValue(ordersPoints)
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
+    fun getOrderQueue(latitude: Double?, longitude: Double?, filter: Int = OrdersFilter.NEARBY) {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            val highestPrice = (filter == OrdersFilter.HIGHEST_PRICE)
+            when (val response = repo.getOrderQueue(latitude, longitude, highestPrice)) {
+                is APICallResult.Success<*> -> {
+                    val queueResponse = response.data as OrderQueueResponse
+                    orderQueueLiveData.postValue(queueResponse.response)
                 }
 
                 is APICallResult.Error<*> -> {

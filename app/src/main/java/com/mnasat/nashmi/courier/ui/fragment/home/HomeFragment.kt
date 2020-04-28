@@ -37,6 +37,7 @@ import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
@@ -90,13 +91,20 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
     private fun checkOrderFromQueue() {
-        if (arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) == null) {
+        if (arguments?.getSerializable(ORDER_ID_LIST_QUEUE) == null) {
             return
         }
 
-        orderState = arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) as Response
-        isFromQueue = true
-        displayReceivedOrder()
+        val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)!!
+
+        val viewModel = OrderDetailsViewModel()
+        viewModel.getOrdersDetails(orderId)
+        viewModel.observedOrderDetailsResponse.observe(this, Observer {
+            orderState = it.response
+            isFromQueue = true
+            displayReceivedOrder()
+        })
+
 
     }
 

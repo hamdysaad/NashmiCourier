@@ -10,27 +10,31 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.HIGHEST_PRICE
-import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NEARBY
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
+import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
+import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.NEARBY
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.utilis.checkInternet
+import com.mnasat.nashmi.courier.utilis.showErrorToast
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
-import kotlinx.android.synthetic.main.fragment_nearby_orders.*
+import kotlinx.android.synthetic.main.fragment_order_panel.*
 
 
 class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersItemClickListener, FragmentLifecycle {
     private var listQueueAdapter = GroupAdapter<ViewHolder>()
-    private var listQueueData = ArrayList<Response>()
+    private var listQueueData = ArrayList<QueueItem>()
     private var filterType = OrdersFilter.NEARBY
     private val mainModel by viewModels<MainFragmentViewModel>()
 
@@ -78,7 +82,9 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         if (!MainActivity.instance?.isConnected!!)
             return
 
-        mainModel.requestQueueList(filterType)
+        val latLng = MainFragment.instance?.currentLatLng
+
+        mainModel.getOrderQueue(latLng?.latitude, latLng?.longitude, filterType)
     }
 
     private fun initAdapter() {
@@ -104,7 +110,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             fetchListQueue()
         })
 
-        mainModel.queueListLiveData.observe(this, Observer { queueList ->
+        mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
             if (queueList == null)
                 return@Observer
 
@@ -138,7 +144,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         emptyViewContainer?.visibility = View.VISIBLE
     }
 
-    private fun setListQueueData(listQueueOrders: ArrayList<Response>) {
+    private fun setListQueueData(listQueueOrders: List<QueueItem>) {
         listQueueData.clear()
         listQueueAdapter.clear()
         listQueueData.addAll(listQueueOrders)
@@ -181,12 +187,12 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
                 return@Observer
 
             if (it.response == null) {
-                navigateToHome(listQueueData[position])
+                navigateToHome(listQueueData[position].id)
                 return@Observer
             }
 
             if (it.response.order.orderStatus == OrderStatus.ASSIGNING_DRIVER) {
-                navigateToHome(listQueueData[position])
+                navigateToHome(listQueueData[position].id)
                 return@Observer
             }
 
@@ -197,11 +203,10 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
     }
 
-    private fun navigateToHome(response: Response) {
+    private fun navigateToHome(orderId: String) {
         (activity as MainActivity).navController!!.popBackStack()
         (activity as MainActivity).navController!!.navigate(R.id.homeFragment, Bundle().apply {
-            putBoolean(ORDER_FROM_LIST_QUEUE, true)
-            putSerializable(LIST_QUEUE_ORDER_DETAILS, response)
+            putString(ORDER_ID_LIST_QUEUE, orderId)
         })
     }
 
