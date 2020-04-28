@@ -15,6 +15,7 @@ class User {
 
     var phoneNumber: String
     var countryCode: Int
+    var updateProfile: Boolean
     var numberWithoutCountryCode: String
 
     var isForgetPassword: Boolean = false
@@ -74,6 +75,8 @@ class User {
         isSuspended = false
         isActivated = false
         isComplete = false
+
+        updateProfile = false
 
     }
 }

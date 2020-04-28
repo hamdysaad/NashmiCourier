@@ -7,6 +7,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.os.Handler
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -25,12 +26,15 @@ import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
-import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
+import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneRequest
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
+import com.mnasat.nashmi.courier.ui.activity.login.LoginViewModel
+import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.verification_layout.*
@@ -52,6 +56,9 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     var callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks? = null
 
     private val model by viewModels<LoginViewModel>()
+    private val authViewModel by viewModels<AuthViewModel>()
+    private var newPhoneNumberWithoutCountryCode: String? = ""
+    private var newCountryCode: Int? = 0
 
 
     var user: User = User()
@@ -71,13 +78,32 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         userDetails = PrefsUtils.getUserInfo(this)
         userDetails.verified = false
         PrefsUtils.setUserInfo(userDetails, this)
-        tvPhoneNumber.text = userDetails.phoneNumber
+
+
         dialog = SpotsDialog.Builder().setCancelable(false).setContext(this).build()
         activityName = intent?.getStringExtra("ActivityName")
+        newPhoneNumberWithoutCountryCode = intent?.getStringExtra(PHONE_NUMBER_WITHOUT_COUNTRY_CODE)
+        newCountryCode = intent?.getIntExtra(COUNTRY_CODE, 966)
+
+        if (userDetails.isChangingPhone) {
+            tvPhoneNumber.text = "+$newCountryCode$newPhoneNumberWithoutCountryCode"
+        }else{
+            tvPhoneNumber.text = userDetails.phoneNumber
+        }
+
+
 
         initLoginCallBacks()
         Log.d("TestingPhone ", userDetails.phoneNumber)
-        loginWithFirebase(this@VerificationActivity,  userDetails.phoneNumber, callbacks!!)
+        if (userDetails.isChangingPhone) {
+            loginWithFirebase(this@VerificationActivity, "+$newCountryCode$newPhoneNumberWithoutCountryCode", callbacks!!)
+            Log.d("TestingFirebase ", " which phone iSChaingPhone true  " + "+$newCountryCode$newPhoneNumberWithoutCountryCode")
+
+        } else {
+            Log.d("TestingFirebase ", " which phone iSChaingPhone false  " + userDetails.phoneNumber)
+            loginWithFirebase(this@VerificationActivity, userDetails.phoneNumber, callbacks!!)
+
+        }
 
         rootView = findViewById(R.id.root)
         etFirstNumberFromLeft.requestFocus()
@@ -123,7 +149,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     }
 
 
-
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.btnVerify -> {
@@ -140,11 +165,9 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             etForthNumberFromLeft.text.toString() +
                             etFifthNumberFromLeft.text.toString() +
                             etSixthNumberFromLeft.text.toString()
-                    if (storedVerificationId!!.isNotEmpty() && code!!.isNotEmpty()) {
-                        val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
-                        signInWithPhoneAuthCredential(credential, this, auth)
+                    val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+                    signInWithPhoneAuthCredential(credential, this, auth)
 
-                    }
 
                 } else {
 //                    btnVerify.isEnabled = true
@@ -163,7 +186,10 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 enableBack = false
                 countDownTimer()
                 dialog?.show()
-                loginWithFirebase(this,  userDetails.phoneNumber, callbacks!!)
+                if (userDetails.isChangingPhone)
+                    loginWithFirebase(this@VerificationActivity, "+$newCountryCode$newPhoneNumberWithoutCountryCode", callbacks!!)
+                else
+                    loginWithFirebase(this@VerificationActivity, userDetails.phoneNumber, callbacks!!)
 
             }
         }
@@ -188,14 +214,16 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
 //                btnVerify.isEnabled = true
                 dialog?.dismiss()
-//
+                Log.d("TestingFirebase ", " onVerificationCompleted " + credential.smsCode.toString() + " +  " + credential.provider.toString())
+
+
 //                Log.d("TestingFirebase ", " 2 onVerificationCompleted")
 //
 //                Toast.makeText(this@VerificationActivity2, "Verification Success", Toast.LENGTH_LONG)
 //                        .show()
 //
 //
-//                signInWithPhoneAuthCredential(credential, this@VerificationActivity2, auth)
+//                signInWithPhoneAuthCredential(credential, this@VerificationActivity, auth)
 
             }
 
@@ -217,6 +245,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
             override fun onCodeSent(verificationId: String, token: PhoneAuthProvider.ForceResendingToken) {
 //                btnVerify.isEnabled = true
+                Log.d("TestingFirebase ", " onCodeSent " + verificationId.toString() + " + token " + token.toString())
+
                 dialog?.dismiss()
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId
@@ -257,9 +287,52 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
                     userDetails.verified = true
                     PrefsUtils.setUserInfo(userDetails, this)
-                    Log.d("TestingVerified ", "verified "+PrefsUtils.getUserInfo(this).verified.toString())
+                    Log.d("TestingVerified ", "verified " + PrefsUtils.getUserInfo(this).verified.toString())
 
+
+
+                    if (userDetails.isChangingPhone) {
+                        userDetails.isChangingPhone = false
+                            PrefsUtils.setUserInfo(userDetails, this@VerificationActivity)
+
+                        hideKeyboard(this)
+                        val request = ChangePhoneRequest(newPhoneNumber ="+$newCountryCode$newPhoneNumberWithoutCountryCode", userType = 2, fcmToken = PrefsUtils.getFCMToken(this))
+                        authViewModel.newChangePhoneNumber(request)
+                        authViewModel.newChangePhoneNumberLiveData.observe(this, Observer {
+                            userDetails.accessToken = it.response.access_token
+                            userDetails.refreshToken = it.response.refreshToken
+                            userDetails.isComplete = it.response.isComplete
+                            userDetails.isActivated = it.response.isActivated
+                            userDetails.isSuspended = it.response.isSuspended
+                            userDetails.hasPassword = it.response.hasPassword
+                            userDetails.phoneNumber = "+$newCountryCode$newPhoneNumberWithoutCountryCode"
+                            userDetails.numberWithoutCountryCode = newPhoneNumberWithoutCountryCode!!
+                            userDetails.countryCode = newCountryCode!!
+                            userDetails.updateProfile = true
+                            PrefsUtils.setUserInfo(userDetails, this)
+
+                            NashmiApplication.accessToken = it.response.access_token
+                            NashmiApplication.refreshToken = it.response.refreshToken
+                            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
+                            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+                            hideKeyboard(this)
+
+                            try {
+                                AuthCustomDialog().showDialog(
+                                        this,
+                                        CHANGE_PHONE_NUMBER
+                                )
+                                Handler().postDelayed({
+                                    finish()
+                                }, TWO_SECOND)
+                            } catch (exception: Exception) {
+                                finish()
+                            }
+                        })
+                        return@addOnCompleteListener
+                    }
                     login()
+
                     if (userDetails.isForgetPassword) {
                         startActivity(Intent(this, CreatePasswordActivity::class.java))
                         finish()
@@ -279,24 +352,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     }
 
 
-                    if (PrefsUtils.getUserInfo(this).isChangingPhone) {
-                        PrefsUtils.getUserInfo(this).apply {
-                            isChangingPhone = false
-                            PrefsUtils.setUserInfo(this, this@VerificationActivity)
-                        }
-                        hideKeyboard(this)
-
-                        //todo show change phone number dialog
-//                        AuthCustomDialog().showDialog(
-//                                this,
-//                                AuthCustomDialogType.CHANGE_PHONE_NUMBER
-//                        )
-//                        Handler().postDelayed({
-//                            finish()
-//                        }, TWO_SECOND)
-//                        return@addOnCompleteListener
-                    }
-
                     if (PrefsUtils.getUserInfo(this).hasPassword && !PrefsUtils.getUserInfo(this).isForgetPassword) {
                         startActivity(Intent(this, SetPasswordActivity::class.java))
                         finish()
@@ -310,16 +365,16 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     private fun login() {
         val user = User()
         user.phoneNumber = "+$countryCode$phoneNumber"
-        model!!.addUser(user)
-        model!!.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
-            user.accessToken = it!!.response.access_token
-            user.refreshToken = it.response.refreshToken
-            user.isComplete = it.response.isComplete
-            user.isActivated = it.response.isActivated
-            user.isSuspended = it.response.isSuspended
-            user.hasPassword = it.response.hasPassword
+        model.addUser(user)
+        model.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
+            userDetails.accessToken = it!!.response.access_token
+            userDetails.refreshToken = it.response.refreshToken
+            userDetails.isComplete = it.response.isComplete
+            userDetails.isActivated = it.response.isActivated
+            userDetails.isSuspended = it.response.isSuspended
+            userDetails.hasPassword = it.response.hasPassword
 
-            PrefsUtils.setUserInfo(user, this)
+            PrefsUtils.setUserInfo(userDetails, this)
 
             NashmiApplication.accessToken = it!!.response.access_token
             NashmiApplication.refreshToken = it.response.refreshToken
@@ -358,6 +413,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         if (cTimer != null)
             cTimer!!.cancel()
     }
+
     internal fun checkValidation(): Boolean {
         Log.d("TestingValidation ", "Triggered")
         if (etFirstNumberFromLeft.text.isNotEmpty() &&
@@ -418,7 +474,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             }
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-               enableAndDisableButton()
+                enableAndDisableButton()
 
             }
 
@@ -447,6 +503,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     override fun onDestroy() {
         super.onDestroy()
         cancelTimer()
+        userDetails.isChangingPhone = false
+        PrefsUtils.setUserInfo(userDetails, this@VerificationActivity)
     }
 
 

@@ -228,6 +228,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         user = PrefsUtils.getUserInfo(context!!)
         user.name = it!!.fullName
         user.email = it.email
+        user.updateProfile = false
         if (it.gender != null)
             user.gender = it.gender
         user.profilePictureUrl = it.profilePictureUrl
@@ -241,6 +242,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     private fun updateUI(it: ProfileResponse.ProfileInfo) {
         rootView.et_full_name_personal_profile.setText(it.fullName)
         rootView.et_email_personal_profile.setText(it.email)
+        rootView.etPhoneNumber.setText(it.phoneNumber)
         if (it.gender == GENDER_MALE)
             rootView.radioMale_personal_profile.isChecked = true
         else
@@ -289,6 +291,14 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         super.onResume()
         etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER, "")
         (activity as MainActivity).setToolbarTitle(getString(R.string.personal_profile))
+        if(PrefsUtils.getUserInfo(context!!).updateProfile){
+            val model = MainActivityViewModel()
+            model.getUser()
+            model.profileInfo.observe(this, Observer {
+                saveLocal(it)
+                updateUI(it)
+            })
+        }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {

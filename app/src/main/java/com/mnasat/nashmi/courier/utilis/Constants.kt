@@ -45,6 +45,7 @@ const val STATUS_Failure: String = "Failure"
 const val OBSERVALABL_INITIAL_VALUE: String = "initial Value"
 const val COUNTRY_CODE: String = "country_code"
 const val PHONE_NUMBER: String = "phone_number"
+const val PHONE_NUMBER_WITHOUT_COUNTRY_CODE: String = "phone_number_without_country_code"
 const val FIREBASE_VERIFICATION_ID: String = "firebase_verification_id"
 
 const val RESEND_TOKEN: String = "resend_token"

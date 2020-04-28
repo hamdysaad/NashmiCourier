@@ -11,6 +11,8 @@ import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordMod
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
+import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneRequest
+import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -132,6 +134,7 @@ class AuthRepository {
 
 
     var _changePhoneNumberResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()
+    var newChangePhoneLiveData: MutableLiveData<ChangePhoneResponse> = MutableLiveData()
     var changePhoneNumberLiveData: LiveData<SetUserPasswordResponse> = _changePhoneNumberResponseLiveData
 
     fun changePhoneNumber(request: CheckPhoneNumberWithPasswordModel) {
@@ -164,6 +167,42 @@ class AuthRepository {
                 })
 
     }
+
+
+    fun newChangePhone(request: ChangePhoneRequest) {
+        ApiManager().networkInterface.newChangePhoneNumber(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<Response<ChangePhoneResponse>> {
+                    override fun onComplete() {
+
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        disposables.add(d)
+                    }
+
+                    override fun onNext(response: Response<ChangePhoneResponse>) {
+                        val validatePhoneNumberResponse = response.body()
+                        when {
+                            response.isSuccessful -> newChangePhoneLiveData.postValue(validatePhoneNumberResponse)
+                            else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
+                        }
+
+                    }
+
+                    override fun onError(e: Throwable) {
+                        e.printStackTrace()
+
+                    }
+
+                })
+
+    }
+
+
+
+
 
 
     var _forgetPasswordResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()

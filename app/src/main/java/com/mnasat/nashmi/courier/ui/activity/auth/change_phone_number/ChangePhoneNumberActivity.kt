@@ -27,7 +27,7 @@ import kotlinx.android.synthetic.main.activity_change_phone_number.*
 class ChangePhoneNumberActivity : BaseActivity(), View.OnClickListener {
 
     private var currentCountryCode = ""
-    private var newCountryCode = ""
+    private var newCountryCode = 0
     private var currentPhoneNumber = ""
     private var newPhoneNumber = ""
     private lateinit var viewModel: AuthViewModel
@@ -76,7 +76,7 @@ class ChangePhoneNumberActivity : BaseActivity(), View.OnClickListener {
             btnNext -> {
                 dialog?.show()
                 newPhoneNumber = etNewPhoneNumber.text.toString().trim()
-                newCountryCode = tvNewCountryCode.selectedCountryCode.toString()
+                newCountryCode = tvNewCountryCode.selectedCountryCodeAsInt
                 currentCountryCode = tvCurrentCountryCode.text.toString().trim()
                 currentPhoneNumber = etCurrentPhoneNumber.text.toString().trim()
 
@@ -127,12 +127,13 @@ class ChangePhoneNumberActivity : BaseActivity(), View.OnClickListener {
                 dialog?.dismiss()
                 return@Observer
             }
-            user.phoneNumber = "+$newCountryCode$newPhoneNumber"
             user.isChangingPhone = true
             PrefsUtils.setUserInfo(user, this)
 
            val intent =  Intent(this, VerificationActivity::class.java)
             intent.putExtra("ActivityName", ChangePhoneNumberActivity::class.java.name.toString())
+            intent.putExtra(PHONE_NUMBER_WITHOUT_COUNTRY_CODE, newPhoneNumber)
+            intent.putExtra(COUNTRY_CODE, newCountryCode)
             startActivity(intent)
 
             finish()

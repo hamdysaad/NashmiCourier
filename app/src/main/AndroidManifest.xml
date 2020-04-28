@@ -181,12 +181,12 @@
             android:label="Login"
             android:screenOrientation="portrait" />
         <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
-        <activity android:name=".ui.activity.verification.VerificationActivity"
-            android:launchMode="singleInstance" />
+        <activity android:name=".ui.activity.verification.VerificationActivity"/>
+<!--            android:launchMode="singleInstance" -->
         <activity android:name="com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
         <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
-        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity"
-            android:launchMode="singleInstance" />
+        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity"/>
+<!--            android:launchMode="singleInstance" -->
 
 
         <service

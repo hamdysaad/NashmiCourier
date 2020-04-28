@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
@@ -121,8 +122,6 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             e.printStackTrace()
         }
 
-
-
         return true
     }
 
@@ -220,19 +219,16 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         val user = PrefsUtils.getUserInfo(this@SplashActivity)
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty()) {
             if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
-                doToast(context, "no access token and not viewed tutorial - splash")
                 startActivity(Intent(this, TutorialActivity::class.java))
                 finish()
                 return
             }
-            doToast(context, "no access token and view tutorial - splash")
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
             return
         }
 
         if (user.isForgetPassword && user.verified) {
-            doToast(context, "forget password - splash")
             startActivity(Intent(this, CreatePasswordActivity::class.java))
             finish()
             return
@@ -240,10 +236,22 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
         viewModel.getDriverActivationState().observe(this, Observer {
             if (!it.response.isComplete) {
-                doToast(context, "profile not complete - splash")
                 startActivity(Intent(this, CompleteProfileActivity::class.java))
                 finish()
                 return@Observer
+            }
+
+            if(it.response.isSuspended || !it.response.isActivated){
+                startActivity(
+                        Intent(
+                                this,
+                                PendingActivity::class.java
+                        )
+                )
+                finish()
+                return@Observer
+
+
             }
 
             authViewModel.checkHasPassword()
@@ -251,20 +259,20 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                 if (it?.response == null) return@Observer
 
                 if (!it.response!!.hasPassword!!) {
-                    doToast(context, "has no password - splash")
                     startActivity(Intent(this, CreatePasswordActivity::class.java))
                     finish()
                     return@Observer
                 }
 
                 if (it.response?.hasPassword!! && user.enteredPassword) {
-                    doToast(context, "has password and entered it - splash")
 
                     startActivity(Intent(this, MainActivity::class.java))
                     finish()
                     return@Observer
                 }
-                doToast(context, "has password and not entered it - splash")
+
+
+
                 startActivity(Intent(this, SetPasswordActivity::class.java))
                 finish()
                 return@Observer
@@ -272,58 +280,6 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             })
         })
 
-
-    }
-
-    private fun checkPreLoading() {
-        val user = PrefsUtils.getUserInfo(this@SplashActivity)
-//        doToast(BaseApplication.context, "enteredPassword = " + user.enteredPassword.toString())
-
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty() && FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
-            startActivity(Intent(this, TutorialActivity::class.java))
-            finish()
-            return
-        }
-
-        viewModel.getDriverActivationState().observe(this, Observer { it ->
-            if (user.verified) {
-                if (!it.response.hasPassword) {
-                    doToast(context, "has no password - splash")
-                    startActivity(Intent(this, CreatePasswordActivity::class.java))
-                    finish()
-                    return@Observer
-                } else if (it.response.hasPassword && !user.enteredPassword) {
-                    doToast(context, "has password not entered - splash")
-                    startActivity(
-                            Intent(
-                                    this,
-                                    SetPasswordActivity::class.java
-                            )
-                    )
-                    finish()
-
-
-                } else if (it.response.hasPassword && user.enteredPassword && user.isComplete) {
-                    doToast(context, "has password and entered it - splash")
-                    startActivity(Intent(this, MainActivity::class.java))
-                    finish()
-                } else {
-                    doToast(context, "profile not complete - splash")
-
-                    startActivity(Intent(this, CompleteProfileActivity::class.java))
-                    finish()
-                }
-
-            } else if (!user.verified && it.response.hasPassword) {
-                doToast(context, "not verified - splash")
-                startActivity(Intent(this, SetPasswordActivity::class.java))
-                finish()
-            } else {
-                startActivity(Intent(this, LoginActivity::class.java))
-                finish()
-            }
-
-        })
 
     }
 
