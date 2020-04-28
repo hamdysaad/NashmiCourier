@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.multiple.orderPanel
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,7 +16,6 @@ import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
@@ -35,7 +35,7 @@ import kotlinx.android.synthetic.main.fragment_order_panel.*
 class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersItemClickListener, FragmentLifecycle {
     private var listQueueAdapter = GroupAdapter<ViewHolder>()
     private var listQueueData = ArrayList<QueueItem>()
-    private var filterType = OrdersFilter.NEARBY
+    private var filterType = NEARBY
     private val mainModel by viewModels<MainFragmentViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -102,12 +102,13 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             checkOnlineStatus(isOnline)
         })
 
-        mainModel.addedToQueueLiveData.observe(this, Observer {
-            fetchListQueue()
+        mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
+            addItemToQueue(addedItem)
+            Log.v("orderQueueTest","addToOrderQueueLiveData")
         })
 
-        mainModel.removedFromQueueLiveData.observe(this, Observer {
-            fetchListQueue()
+        mainModel.removedFromQueueLiveData.observe(this, Observer { orderId ->
+            removeItemFromQueue(orderId)
         })
 
         mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
@@ -144,10 +145,31 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         emptyViewContainer?.visibility = View.VISIBLE
     }
 
+
     private fun setListQueueData(listQueueOrders: List<QueueItem>) {
         listQueueData.clear()
         listQueueAdapter.clear()
         listQueueData.addAll(listQueueOrders)
+        listQueueData.map {
+            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null, this))
+        }
+    }
+
+    private fun addItemToQueue(item: QueueItem) {
+        listQueueData.add(item)
+        listQueueData.map {
+            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null, this))
+        }
+    }
+
+    private fun removeItemFromQueue(orderId: String) {
+        listQueueData.forEach {
+            if (it.id == orderId) {
+                listQueueData.remove(it)
+                return@forEach
+            }
+        }
+
         listQueueData.map {
             listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null, this))
         }
@@ -159,16 +181,16 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         tvNearby.setOnClickListener {
-            if (filterType != OrdersFilter.NEARBY) {
-                filterType = OrdersFilter.NEARBY
+            if (filterType != NEARBY) {
+                filterType = NEARBY
                 setTapsBackground(tvNearby, tvHighestPrice, NEARBY, activity!!)
                 fetchListQueue()
             }
         }
 
         tvHighestPrice.setOnClickListener {
-            if (filterType != OrdersFilter.HIGHEST_PRICE) {
-                filterType = OrdersFilter.HIGHEST_PRICE
+            if (filterType != HIGHEST_PRICE) {
+                filterType = HIGHEST_PRICE
                 setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, activity!!)
                 fetchListQueue()
             }

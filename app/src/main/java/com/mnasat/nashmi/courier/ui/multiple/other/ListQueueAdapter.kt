@@ -46,7 +46,7 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
 
 
             //customize color
-            when (item.orderType.toInt()) {
+            when (item.orderType) {
                 OrderType.PACKAGE -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_orange)
                 }

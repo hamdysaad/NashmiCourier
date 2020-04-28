@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.multiple.main
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -46,7 +47,7 @@ class MainFragmentViewModel : ViewModel() {
     val orderReceivedLiveData = MutableLiveData<Response>()
     val closeOrderBySystemResponse = MutableLiveData<Boolean>()
     val queueListLiveData = MutableLiveData<ArrayList<Response>>()
-    val addToOrderQueueLiveData = MutableLiveData<Response>()
+    val addToOrderQueueLiveData = MutableLiveData<QueueItem>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
     val orderStatusResponse = MutableLiveData<JsonObject>()
     var isOrderCanceled = MutableLiveData<Boolean>()
@@ -157,6 +158,10 @@ class MainFragmentViewModel : ViewModel() {
 
     private fun listenAddToOrderQueue() {
         SignalRService.instance?.subscribe(ADD_TO_ORDER_QUEUE, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            Log.v("orderQueueTest","ADD_TO_ORDER_QUEUE")
+            val queueItem = Parser.getQueueItemFromJson(jsonObject!!)
+            addToOrderQueueLiveData.postValue(queueItem)
         })
     }
 
