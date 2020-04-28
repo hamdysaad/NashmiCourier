@@ -20,14 +20,13 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
-import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
+import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
+import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
@@ -241,7 +240,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                 return@Observer
             }
 
-            if(it.response.isSuspended || !it.response.isActivated){
+            if (it.response.isSuspended || !it.response.isActivated) {
                 startActivity(
                         Intent(
                                 this,

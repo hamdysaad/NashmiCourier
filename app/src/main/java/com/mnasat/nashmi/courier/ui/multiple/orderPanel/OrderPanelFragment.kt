@@ -177,6 +177,9 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         val model = MainActivityViewModel()
         model.getDriverStates()
         model.mLDDriverStateResponse.observe(this, Observer {
+            if (listQueueData.isEmpty())
+                return@Observer
+
             if (it.response == null) {
                 navigateToHome(listQueueData[position])
                 return@Observer
