@@ -57,6 +57,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
     private val model by viewModels<LoginViewModel>()
     private val authViewModel by viewModels<AuthViewModel>()
+
     private var newPhoneNumberWithoutCountryCode: String? = ""
     private var newCountryCode: Int? = 0
 
@@ -140,8 +141,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         editTextWatcher(etThirdNumberFromLeft, etForthNumberFromLeft)
         editTextWatcher(etForthNumberFromLeft, etFifthNumberFromLeft)
         editTextWatcher(etFifthNumberFromLeft, etSixthNumberFromLeft)
-
-//        editTextWatcherPerfomClick(etSixthNumberFromLeft)
 
         btnVerify.setOnClickListener(this)
         btnEdit.setOnClickListener(this)
@@ -296,7 +295,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             PrefsUtils.setUserInfo(userDetails, this@VerificationActivity)
 
                         hideKeyboard(this)
-                        val request = ChangePhoneRequest(newPhoneNumber ="+$newCountryCode$newPhoneNumberWithoutCountryCode", userType = 2, fcmToken = PrefsUtils.getFCMToken(this))
+                        val request = ChangePhoneRequest(newPhoneNumber ="+$newCountryCode$newPhoneNumberWithoutCountryCode", userType = 2, fcmToken =  FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
                         authViewModel.newChangePhoneNumber(request)
                         authViewModel.newChangePhoneNumberLiveData.observe(this, Observer {
                             userDetails.accessToken = it.response.access_token
@@ -308,7 +307,6 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             userDetails.phoneNumber = "+$newCountryCode$newPhoneNumberWithoutCountryCode"
                             userDetails.numberWithoutCountryCode = newPhoneNumberWithoutCountryCode!!
                             userDetails.countryCode = newCountryCode!!
-                            userDetails.updateProfile = true
                             PrefsUtils.setUserInfo(userDetails, this)
 
                             NashmiApplication.accessToken = it.response.access_token

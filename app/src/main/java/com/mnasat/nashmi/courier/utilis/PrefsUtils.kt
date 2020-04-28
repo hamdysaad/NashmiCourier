@@ -34,7 +34,6 @@ class PrefsUtils {
             user.isActivated = sharedPreference.getBoolean("isActivated", false)
             user.isSuspended = sharedPreference.getBoolean("isSuspended", false)
             user.isComplete = sharedPreference.getBoolean("isComplete", false)
-            user.updateProfile = sharedPreference.getBoolean("updateProfile", false)
 
             return user
         }
@@ -60,7 +59,6 @@ class PrefsUtils {
             editor.putBoolean("hasPassword", user.hasPassword)
             editor.putBoolean("isChangingPhone", user.isChangingPhone)
             editor.putBoolean("isForgetPassword", user.isForgetPassword)
-            editor.putBoolean("updateProfile", user.updateProfile)
 
             editor.putBoolean("isComplete", user.isComplete)
             editor.putBoolean("isActivated", user.isActivated)
