@@ -56,10 +56,10 @@ import com.mnasat.nashmi.courier.service.restarter.RestartServiceBroadcastReceiv
 import com.mnasat.nashmi.courier.service.startSignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
@@ -940,6 +940,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 if (!checkInternet(this))
                     return
 
+                setToolbarTitle(getString(R.string.orders_panel))
                 setFragmentDestination(R.id.nearbyOrdersFragment, null)
             }
             PERSONAL_PROFILE -> {
