@@ -38,6 +38,7 @@ class MainFragmentViewModel : ViewModel() {
 
     //socket observers
     val addedToQueueLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+    val addedToHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val removedFromQueueLiveData = MutableLiveData<String>()
     val driverAcceptedOrderLiveData = MutableLiveData<Boolean>()
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
@@ -45,6 +46,7 @@ class MainFragmentViewModel : ViewModel() {
     val orderReceivedLiveData = MutableLiveData<Response>()
     val closeOrderBySystemResponse = MutableLiveData<Boolean>()
     val queueListLiveData = MutableLiveData<ArrayList<Response>>()
+    val addToOrderQueueLiveData = MutableLiveData<Response>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
     val orderStatusResponse = MutableLiveData<JsonObject>()
     var isOrderCanceled = MutableLiveData<Boolean>()
@@ -65,6 +67,8 @@ class MainFragmentViewModel : ViewModel() {
         listenToOrderCanceled()
         listenOrderStatus()
         listenCloseOrderBySystem()
+        listenAddToOrderQueue()
+        listenAddToHitMap()
     }
 
     private fun listenToOrderCanceled() {
@@ -148,6 +152,21 @@ class MainFragmentViewModel : ViewModel() {
             val latitude = jsonObject.get("latitude").asDouble
             val longitude = jsonObject.get("longitude").asDouble
             addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+        })
+    }
+
+    private fun listenAddToOrderQueue() {
+        SignalRService.instance?.subscribe(ADD_TO_ORDER_QUEUE, HubEventListener {
+        })
+    }
+
+    private fun listenAddToHitMap() {
+        SignalRService.instance?.subscribe(ADD_TO_HIT_MAP, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val orderId = jsonObject!!.get("orderId").asString
+            val latitude = jsonObject.get("latitude").asDouble
+            val longitude = jsonObject.get("longitude").asDouble
+            addedToHeatMapLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
         })
     }
 

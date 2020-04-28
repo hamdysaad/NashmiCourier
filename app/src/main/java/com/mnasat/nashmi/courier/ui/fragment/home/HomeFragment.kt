@@ -470,7 +470,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
 
-        mainModel.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
+        mainModel.addedToHeatMapLiveData.observe(this, Observer { newHeatPoint ->
             ordersPoints.putAll(newHeatPoint)
             updateHeatMap()
         })
