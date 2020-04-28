@@ -104,14 +104,14 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
         mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
             addItemToQueue(addedItem)
-            Log.v("orderQueueTest","addToOrderQueueLiveData")
+            Log.v("orderQueueTest", "addToOrderQueueLiveData")
         })
 
         mainModel.removedFromQueueLiveData.observe(this, Observer { orderId ->
             removeItemFromQueue(orderId)
         })
 
-        mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
+        MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
             if (queueList == null)
                 return@Observer
 

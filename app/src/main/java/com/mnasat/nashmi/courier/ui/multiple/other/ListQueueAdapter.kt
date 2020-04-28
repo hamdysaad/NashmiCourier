@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
+import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.utilis.round
 import com.xwray.groupie.Item
 import com.xwray.groupie.ViewHolder
@@ -33,15 +34,12 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
             tvDistanceFromStoreToClient.text = round(item.distance.toFloat(), 1).toString()
 
             //distance from courier to store
-
-
-            val distanceToPickup = 0f
-//                    calcDistanceBetweenTwoLocations(
-//                    currentLatLng?.latitude,
-//                    currentLatLng?.longitude,
-//                    item.pickupLocation.latitude,
-//                    item.pickupLocation.longitude
-//            )
+            val distanceToPickup = calcDistanceBetweenTwoLocations(
+                    currentLatLng?.latitude,
+                    currentLatLng?.longitude,
+                    item.pickupLocation.latitude,
+                    item.pickupLocation.longitude
+            )
             tvDistanceFromCourierToStore.text = round(distanceToPickup, 1).toString()
 
 

@@ -185,7 +185,6 @@ object Parser {
         item.deliveryFee = jsonObject.get("deliveryFee").asDouble
         item.pickupLocationDetails = jsonObject.get("pickupLocationDetails").asString
         item.distance = jsonObject.get("distance").asDouble
-        item.deliveryFeeAfterDiscount = jsonObject.get("deliveryFeeAfterDiscount").asDouble
         item.deliveryFee = jsonObject.get("extraFee").asDouble
         item.extraStoreFee = jsonObject.get("extraStoreFee").asDouble
         item.orderType = jsonObject.get("orderType").asInt

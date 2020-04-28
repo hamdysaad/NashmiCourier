@@ -871,7 +871,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     return
 
                 setToolbarTitle(getString(R.string.orders_panel))
-                setFragmentDestination(R.id.nearbyOrdersFragment, null)
+                setFragmentDestination(R.id.orderPanelFragment, null)
             }
             PERSONAL_PROFILE -> {
                 if (!checkInternet(this))
