@@ -309,6 +309,9 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             userDetails.countryCode = newCountryCode!!
                             PrefsUtils.setUserInfo(userDetails, this)
 
+                            FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, "+$newCountryCode$newPhoneNumberWithoutCountryCode")
+
+
                             NashmiApplication.accessToken = it.response.access_token
                             NashmiApplication.refreshToken = it.response.refreshToken
                             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)

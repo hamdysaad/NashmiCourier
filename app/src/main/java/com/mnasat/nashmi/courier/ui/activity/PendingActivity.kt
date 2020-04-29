@@ -122,7 +122,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
             if (it != null) {
                 FastSave.getInstance().saveString(USER_NAME, it.fullName)
                 FastSave.getInstance().saveString(USER_EMAIL, it.email)
-                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
+                FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
 //                initIntercomUserData()
                 saveLocale(it)
             }
