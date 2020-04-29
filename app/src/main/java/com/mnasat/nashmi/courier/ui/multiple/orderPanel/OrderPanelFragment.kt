@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.multiple.orderPanel
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -103,28 +102,37 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
-            addItemToQueue(addedItem)
-            Log.v("orderQueueTest", "addToOrderQueueLiveData")
+            val list = ArrayList<QueueItem>()
+            list.add(addedItem)
+            displayQueueOrders(list)
         })
 
         mainModel.removedFromQueueLiveData.observe(this, Observer { orderId ->
             removeItemFromQueue(orderId)
         })
 
-        MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
-            if (queueList == null)
-                return@Observer
-
-            if (queueList.isEmpty()) {
-                hideOrdersList()
-                return@Observer
-            }
-
-            visibleOrderList()
-
-            setListQueueData(queueList)
-
+        mainModel.orderQueueLiveData.observe(this, Observer {
+            displayQueueOrders(it)
         })
+
+        MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
+            displayQueueOrders(queueList)
+        })
+
+    }
+
+    private fun displayQueueOrders(queueList: List<QueueItem>?) {
+        if (queueList == null)
+            return
+
+        if (queueList.isEmpty()) {
+            hideOrdersList()
+            return
+        }
+
+        visibleOrderList()
+
+        setListQueueData(queueList)
 
     }
 
@@ -156,6 +164,8 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun addItemToQueue(item: QueueItem) {
+        listQueueData.clear()
+        listQueueAdapter.clear()
         listQueueData.add(item)
         listQueueData.map {
             listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null, this))
@@ -170,9 +180,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             }
         }
 
-        listQueueData.map {
-            listQueueAdapter.add(ListQueueAdapter(listQueueData, activity!!, null, this))
-        }
+        displayQueueOrders(listQueueData)
     }
 
     private fun addListeners() {
