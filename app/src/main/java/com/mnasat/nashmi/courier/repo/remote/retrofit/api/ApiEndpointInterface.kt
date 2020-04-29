@@ -328,8 +328,8 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.ORDER_QUEUE)
     fun getOrderQueueAsync(
-            @Query("latitude") latitude: Double?,
-            @Query("longitude") longitude: Double?,
+            @Query("Location.Latitude") latitude: Double?,
+            @Query("Location.Longitude") longitude: Double?,
             @Query("highestPrice") highestPrice: Boolean?)
             : Deferred<Response<OrderQueueResponse>>
 
