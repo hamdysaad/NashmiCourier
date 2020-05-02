@@ -70,7 +70,7 @@ class MainFragment : BaseFragment() {
         FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
             currentLatLng = LatLng(it.latitude, it.longitude)
             model.getOrderQueue(it.latitude, it.longitude)
-            //sendCurrentLocation()
+            sendCurrentLocation()
         })
     }
 
