@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.activity.main
 
 /*import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes*/
-import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -48,11 +47,7 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.service.ProcessMainClass
 import com.mnasat.nashmi.courier.service.SignalRService
-import com.mnasat.nashmi.courier.service.SocketService
-import com.mnasat.nashmi.courier.service.restarter.JobService
-import com.mnasat.nashmi.courier.service.restarter.RestartServiceBroadcastReceiver
 import com.mnasat.nashmi.courier.service.startSignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
@@ -1079,87 +1074,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
-
-    fun launchService() {
-        try {
-            if (NetworkingUtils.isNetworkConnected) {
-                socketServiceIntent = Intent(this, SocketService::class.java)
-                ContextCompat.startForegroundService(this, socketServiceIntent!!)
-                //for taking an object from service
-                bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-                setOnErrorFailedExceptionHandler()
-            } else {
-                isUpdateLocationOn = false
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-    }
-
-    fun launchServiceThroughBroadcast() {
-
-        socketServiceIntent = Intent(this, SocketService::class.java)
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            RestartServiceBroadcastReceiver.scheduleJob(this)
-            Log.d(TAG, "schedule job")
-
-        } else {
-            val bck = ProcessMainClass()
-            bck.launchService(this)
-            Log.d(TAG, "launch from main")
-
-        }
-        bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-    }
-
-    @SuppressLint("LongLogTag")
-    private fun stopWithoutKillingService() {
-        Log.d("TestingServiceUtils - main - onDestroy", "calling stop without killing")
-
-//        isUpdateLocationOn = false
-//        if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
-//            SocketService.instance?.connection?.disconnect()
-//            SocketService.instance?.disConnectSocket()
-//        }
-
-        try {
-//            val intent = Intent(this, SocketService::class.java)
-//            stopService(intent)
-            //          if (SocketService.mConnection != null)
-            //              unbindService(SocketService.mConnection)
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: IllegalArgumentException) {
-            e.printStackTrace()
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        }
-
-    }
-
-
-    fun stopService() {
-        isUpdateLocationOn = false
-        if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
-            SocketService.instance?.disConnectSocket()
-        }
-
-        try {
-            JobService.stopJob(this)
-            val intent = Intent(this, SocketService::class.java)
-            stopService(intent)
-            unbindService(SocketService.mConnection)
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: IllegalArgumentException) {
-            e.printStackTrace()
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        }
-
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

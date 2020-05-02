@@ -127,10 +127,6 @@
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
 
         <service
-            android:name=".service.SocketService"
-            android:enabled="true" />
-
-        <service
             android:name=".service.SignalRService"
             android:enabled="true" />
 
