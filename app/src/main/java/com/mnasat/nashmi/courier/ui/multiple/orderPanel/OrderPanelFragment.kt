@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.multiple.orderPanel
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -111,10 +110,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
         mainModel.removedFromQueueLiveData.observe(this, Observer { orderId ->
 
-            Log.e("testQueue", "orderId=$orderId")
             val removedIndex = queue.indexOfFirst { it.id == orderId }
-
-            Log.e("testQueue", "lastIndex=$removedIndex")
 
             if (removedIndex == -1)
                 return@Observer
