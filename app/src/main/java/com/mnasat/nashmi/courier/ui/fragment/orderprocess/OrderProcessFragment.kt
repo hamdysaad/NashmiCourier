@@ -925,6 +925,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun updateOrderStatusOnUI() {
+        updateDriverLocation()
         when {
             orderType == EXTRA_FEES -> {
                 if (step == 3) {
@@ -1115,7 +1116,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         addMapMarker()
         Log.d(TAG, "Order Process update driver location")
-        // updateDriverLocation()
+        updateDriverLocation()
         map?.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
         map?.setOnInfoWindowClickListener(this)
 
@@ -1167,12 +1168,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun updateDriverLocation() {
-        val sendDriverLocationModel = SendDriverLocationModel()
-        sendDriverLocationModel.location = Location().apply {
-            latitude = easyWayLocation.latitude
-            longitude = easyWayLocation.longitude
-        }
-        model.updateDriverLocation(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
+        SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
+                SendDriverLocationModel().apply {
+                    location = Location().apply {
+                        latitude = easyWayLocation.latitude
+                        longitude = easyWayLocation.longitude
+                    }
+                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                })
     }
 
 
