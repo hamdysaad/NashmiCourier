@@ -100,19 +100,22 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
+            if (queue.contains(addedItem))
+                return@Observer
+
             queue.add(addedItem)
             mAdapter.notifyItemInserted(queue.size - 1)
             visibleOrderList()
         })
 
         mainModel.removedFromQueueLiveData.observe(this, Observer { orderId ->
-            queue.forEachIndexed { index, queueItem ->
-                if (queueItem.id == orderId) {
-                    queue.remove(queueItem)
-                    mAdapter.notifyItemRemoved(index)
-                    return@forEachIndexed
-                }
-            }
+            val removedIndex = queue.filter { it.id == orderId }.lastIndex
+
+            if (removedIndex == -1)
+                return@Observer
+
+            queue.removeAt(removedIndex)
+            mAdapter.notifyItemRemoved(removedIndex)
 
             if (queue.isEmpty())
                 hideOrdersList()
