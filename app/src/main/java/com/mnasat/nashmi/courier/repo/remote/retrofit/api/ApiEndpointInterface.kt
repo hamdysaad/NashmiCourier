@@ -18,6 +18,8 @@ import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBank
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
 import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
+import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneRequest
+import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
 import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.model.compensation.create.response.CreateCompensationResponse
@@ -48,6 +50,7 @@ import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
+import com.mnasat.nashmi.courier.model.queue.OrderQueueResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
@@ -276,6 +279,10 @@ interface ApiEndpointInterface {
     @POST(ApiUrls.CHANGE_PHONE_NUMBER)
     fun changePhoneNumber(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<SetUserPasswordResponse>>
 
+
+    @POST(ApiUrls.CHANGE_PHONE_NUMBER)
+    fun newChangePhoneNumber(@Body request: ChangePhoneRequest): Observable<Response<ChangePhoneResponse>>
+
     @POST(ApiUrls.FORGET_PASSWORD)
     fun forgetPassword(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<SetUserPasswordResponse>>
 
@@ -318,5 +325,12 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.RUNNING_ORDERS)
     fun getRunningOrdersAsync()
             : Deferred<Response<RunningOrdersResponse>>
+
+    @GET(ApiUrls.ORDER_QUEUE)
+    fun getOrderQueueAsync(
+            @Query("Location.Latitude") latitude: Double?,
+            @Query("Location.Longitude") longitude: Double?,
+            @Query("highestPrice") highestPrice: Boolean?)
+            : Deferred<Response<OrderQueueResponse>>
 
 }

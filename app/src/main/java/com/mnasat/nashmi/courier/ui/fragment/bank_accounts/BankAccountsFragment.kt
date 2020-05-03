@@ -5,27 +5,27 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import androidx.activity.addCallback
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
+import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.STATUS_Failure
 import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
 import dmax.dialog.SpotsDialog
+import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
 
 const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
@@ -125,6 +125,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
     private fun observeSetPrimaryBankAccount() {
         model.primaryLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
+            if (oldPrimaryAccountPosition == bankAccountsList.size) return@Observer
 
             if (it.status == STATUS_SUCCESS) {
                 if (oldPrimaryAccountPosition != -1) {

@@ -37,6 +37,7 @@ import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
@@ -90,13 +91,20 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
     private fun checkOrderFromQueue() {
-        if (arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) == null) {
+        if (arguments?.getSerializable(ORDER_ID_LIST_QUEUE) == null) {
             return
         }
 
-        orderState = arguments?.getSerializable(LIST_QUEUE_ORDER_DETAILS) as Response
-        isFromQueue = true
-        displayReceivedOrder()
+        val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)!!
+
+        val viewModel = OrderDetailsViewModel()
+        viewModel.getOrdersDetails(orderId)
+        viewModel.observedOrderDetailsResponse.observe(this, Observer {
+            orderState = it.response
+            isFromQueue = true
+            displayReceivedOrder()
+        })
+
 
     }
 
@@ -330,6 +338,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 return@setOnClickListener
             }
 
+            if (!::map.isInitialized) {
+                return@setOnClickListener
+            }
+
             map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
         }
 
@@ -458,7 +470,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
 
-        mainModel.addedToQueueLiveData.observe(this, Observer { newHeatPoint ->
+        mainModel.addedToHeatMapLiveData.observe(this, Observer { newHeatPoint ->
             ordersPoints.putAll(newHeatPoint)
             updateHeatMap()
         })
@@ -536,10 +548,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         if (!isAdded)
             return
 
-        if (!::currentLatLng.isInitialized) {
-            currentLatLng = MainFragment.instance?.currentLatLng!!
+        if (MainFragment.instance?.currentLatLng == null) {
+            return
         }
 
+        currentLatLng = MainFragment.instance?.currentLatLng!!
         mainModel.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
     }
 
@@ -549,6 +562,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     override fun onResumeFragment() {
+        if (!isAdded)
+            return
+
         checkOnlineStatus()
         getHeatMapAPI()
 

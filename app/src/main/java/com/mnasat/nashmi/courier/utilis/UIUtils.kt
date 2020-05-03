@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.utilis
 
-import android.Manifest
 import android.app.Activity
 import android.app.AlarmManager
 import android.app.Application
@@ -8,7 +7,6 @@ import android.app.PendingIntent
 import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
@@ -18,9 +16,6 @@ import android.os.Looper
 import android.provider.Settings
 import androidx.annotation.ColorRes
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import androidx.core.app.ActivityCompat
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
 import androidx.core.content.ContextCompat
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
@@ -46,10 +41,8 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.newLogin.login.LoginActivity2
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
+import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import java.io.ByteArrayOutputStream
@@ -67,7 +60,7 @@ fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
 }
 
 fun restartToActivity(context: Context) {
-    val mStartActivity = Intent(context, LoginActivity2::class.java)
+    val mStartActivity = Intent(context, LoginActivity::class.java)
     val mPendingIntentId = 123456
     val mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId, mStartActivity, PendingIntent.FLAG_CANCEL_CURRENT)
     val mgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -320,7 +313,7 @@ fun restartApp(activity: Activity) {
 }
 
 fun restartApp(activity: Application) {
-    val restartApp = Intent(activity, LoginActivity2::class.java)
+    val restartApp = Intent(activity, LoginActivity::class.java)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)

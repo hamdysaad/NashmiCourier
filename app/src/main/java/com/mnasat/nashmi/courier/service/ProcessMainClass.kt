@@ -8,7 +8,7 @@ import android.util.Log
 class ProcessMainClass {
     private fun setServiceIntent(context: Context) {
         if (serviceIntent == null) {
-            serviceIntent = Intent(context, SocketService::class.java)
+            serviceIntent = Intent(context, SignalRService::class.java)
         }
     }
 

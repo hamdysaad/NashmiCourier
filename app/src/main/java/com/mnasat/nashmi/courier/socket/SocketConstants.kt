@@ -33,6 +33,8 @@ const val ORDER_LIST_QUEUE = "OrderQueue"
 const val RECEIVE_LIST_QUEUE = "ReceiveQueueOrder"
 const val REMOVE_ORDER_FROM_LIST_QUEUE = "RemoveFromQueue"
 const val ITEM_ADDED_TO_LIST_QUEUE = "AddToQueue"
+const val ADD_TO_ORDER_QUEUE = "AddToOrderQueue"
+const val ADD_TO_HIT_MAP = "AddToHitMap"
 
 const val GENERAL_ERROR = 2
 const val INVALID_TOKEN = 0

@@ -18,11 +18,11 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="TASKS" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.FLASHLIGHT"/>
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
 
-    <uses-permission android:name="android.permission.RECEIVE_LAUNCH_BROADCASTS"/>
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-<!--    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION"/>-->
+    <uses-permission android:name="android.permission.RECEIVE_LAUNCH_BROADCASTS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!--    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION"/>-->
 
 
     <application
@@ -38,10 +38,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity android:name=".ui.compensation.activity.CompensationActivity"></activity>
-        <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
-        <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
-        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity"/>
+        <activity android:name=".ui.compensation.activity.CompensationActivity" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
@@ -55,18 +52,10 @@
             android:resource="@color/colorAccent" />
 
         <activity android:name=".ui.activity.bank.CreateBankAccount" />
-        <activity
-            android:name=".ui.activity.photoviewer.PhotoViewActivity"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.activity.order_details.OrderDetailsActivity"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.activity.LocationPermissionActivity"
-            android:screenOrientation="portrait" />
+        <activity android:name=".ui.activity.photoviewer.PhotoViewActivity" />
+        <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity" />
+        <activity android:name=".ui.activity.order_details.OrderDetailsActivity" />
+        <activity android:name=".ui.activity.LocationPermissionActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -74,9 +63,7 @@
 
         <service android:name=".service.FetchAddressIntentService" />
 
-        <activity
-            android:name=".ui.activity.splash.SplashActivity2"
-            android:screenOrientation="portrait">
+        <activity android:name=".ui.activity.splash.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -96,10 +83,7 @@
                     android:scheme="http" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".ui.activity.login.LoginActivity"
-            android:label="Login"
-            android:screenOrientation="portrait"/>
+
 
         <activity
             android:name=".utilis.WebViewActivity"
@@ -115,8 +99,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity"
-            android:launchMode="singleInstance"/>
+
         <activity
             android:name=".ui.activity.main.MainActivity"
             android:hardwareAccelerated="true"
@@ -127,20 +110,21 @@
         <activity android:name=".ui.activity.nointernetconnection.NoInternetConnection" />
 
         <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="@string/google_maps_key" />
 
-        <activity android:name=".ui.activity.base.BaseActivity" />
-        <activity android:name=".ui.activity.verification.VerificationActivity"
-            android:launchMode="singleInstance"/>
+        <activity
+            android:name=".ui.activity.base.BaseActivity"
+            android:screenOrientation="fullSensor" />
+
 
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
-
-        <service
-            android:name=".service.SocketService"
-            android:enabled="true" />
 
         <service
             android:name=".service.SignalRService"
@@ -156,44 +140,29 @@
         <service
             android:name=".ui.supportChat.socket.SupportChatSocketService"
             android:enabled="true" />
-        <!--
-<provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="@string/freshchat_file_provider_authority"
-            android:exported="false"
-            android:grantUriPermissions="true"
-            tools:replace="android:authorities">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/freshchat_file_provider_paths"
-                tools:replace="android:resource" />
-        </provider>
-        -->
-        <activity
-            android:name=".ui.activity.PendingActivity"
-            android:screenOrientation="portrait" />
+
+        <activity android:name=".ui.activity.PendingActivity" />
         <activity android:name=".ui.activity.Test" />
         <activity
             android:name=".ui.activity.tutorial.TutorialActivity"
-            android:screenOrientation="portrait"
             android:theme="@style/activityTheme" />
-        <activity
-            android:name=".ui.activity.forceUpdate.ForceUpdateActivity"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity"
-            android:screenOrientation="portrait" />
+        <activity android:name=".ui.activity.forceUpdate.ForceUpdateActivity" />
+        <activity android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity" />
         <activity android:name=".ui.supportChat.ui.activity.SupportChatActivity" />
-        <activity android:name=".ui.activity.newLogin.login.LoginActivity2" />
-        <activity android:name=".ui.activity.newLogin.setUserPassword.SetPasswordActivity2" />
-        <activity android:name=".ui.activity.newLogin.verification.VerificationActivity2" />
-        <activity android:name=".ui.activity.newLogin.changePhoneNumber.ChangePhoneNumberActivity2" />
-        <activity android:name=".ui.activity.newLogin.createPassword.CreatePasswordActivity2" />
-        <activity android:name=".ui.activity.newLogin.completeProfile.CompleteProfileActivity2" />
-        <activity android:name=".ui.activity.splash.SplashActivity" />
+        <activity
+            android:name=".ui.activity.login.LoginActivity"
+            android:label="Login" />
+        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
+        <activity android:name=".ui.activity.verification.VerificationActivity" />
+        <!--            android:launchMode="singleInstance" -->
+        <activity android:name="com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
+        <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
+        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" />
+        <!--            android:launchMode="singleInstance" -->
 
 
-        <service android:name=".service.restarter.JobService"
+        <service
+            android:name=".service.restarter.JobService"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
 
@@ -203,22 +172,23 @@
             android:exported="true"
             android:label="StartMyServiceAtBootReceiver">
             <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED"/>
-                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
-                <action android:name="uk.ac.shef.oak.activity_recognition.sensor_service.RestartSensor"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="uk.ac.shef.oak.activity_recognition.sensor_service.RestartSensor" />
+
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </receiver>
 
-        <receiver android:name=".recievers.BatteryReceiver" >
+        <receiver android:name=".recievers.BatteryReceiver">
             <intent-filter>
-                <action android:name="android.intent.action.BATTERY_LOW" >
-                </action>
+                <action android:name="android.intent.action.BATTERY_LOW"></action>
             </intent-filter>
         </receiver>
 
-        <receiver android:name=".service.locationUpdates.LocationUpdatesBroadcastReceiver"
+        <receiver
+            android:name=".service.locationUpdates.LocationUpdatesBroadcastReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.mnasat.nashmi.courier.service.locationUpdates.locationupdatespendingintent.ACTION_PROCESS_UPDATES" />
@@ -226,8 +196,6 @@
         </receiver>
 
     </application>
-
-
 
 
 </manifest>

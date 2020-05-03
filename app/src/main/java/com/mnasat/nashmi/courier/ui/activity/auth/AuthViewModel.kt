@@ -13,6 +13,8 @@ import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordMod
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
+import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneRequest
+import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneResponse
 import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -50,9 +52,13 @@ class AuthViewModel() : ViewModel() {
         authRepository.changePassword(request)
     }
 
-    var changePhoneNumberLiveData : LiveData<SetUserPasswordResponse> = authRepository.changePhoneNumberLiveData
+    var newChangePhoneNumberLiveData : LiveData<ChangePhoneResponse> = authRepository.newChangePhoneLiveData
     fun changePhoneNumber(request: CheckPhoneNumberWithPasswordModel){
         authRepository.changePhoneNumber(request)
+    }
+
+    fun newChangePhoneNumber(request: ChangePhoneRequest){
+        authRepository.newChangePhone(request)
     }
 
     var forgetPasswordLiveData : LiveData<SetUserPasswordResponse> = authRepository.forgetPasswordLiveData

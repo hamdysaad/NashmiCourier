@@ -13,15 +13,12 @@ import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesR
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
+import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
-import org.json.JSONObject
 import org.json.JSONArray
-import org.json.JSONException
-import java.lang.Exception
-import kotlin.coroutines.resume
-import kotlin.coroutines.suspendCoroutine
+import org.json.JSONObject
 
 
 object Parser {
@@ -182,6 +179,20 @@ object Parser {
         return taskQueueList
     }
 
+    fun getQueueItemFromJson(jsonObject: JsonObject): QueueItem {
+        val item = QueueItem()
+        item.id = jsonObject.get("id").asString
+        item.deliveryFee = jsonObject.get("deliveryFee").asDouble
+        item.pickupLocationDetails = jsonObject.get("pickupLocationDetails").asString
+        item.distance = jsonObject.get("distance").asDouble
+        item.extraFee = jsonObject.get("extraFee").asDouble
+        item.extraStoreFee = jsonObject.get("extraStoreFee").asDouble
+        item.orderType = jsonObject.get("orderType").asInt
+        val pickup = jsonObject.get("pickupLocation").asJsonObject
+        item.pickupLocation.latitude = pickup.get("latitude").asDouble
+        item.pickupLocation.longitude = pickup.get("longitude").asDouble
+        return item
+    }
 
     fun getCourierFromJson(jsonObject: JsonObject): Courier {
         val courier = Courier()
@@ -193,6 +204,7 @@ object Parser {
         courier.isBusy = jsonObject.get("isBusy").asBoolean
         return courier
     }
+
 
     fun getChatMessageFromJson(jsonObject: JsonObject): MessageResponse {
         val messageResponse = MessageResponse()

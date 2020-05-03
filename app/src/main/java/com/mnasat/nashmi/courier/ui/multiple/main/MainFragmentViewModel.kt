@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.multiple.main
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -11,6 +12,8 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
 import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
+import com.mnasat.nashmi.courier.model.queue.OrderQueueResponse
+import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
@@ -29,12 +32,14 @@ class MainFragmentViewModel : ViewModel() {
     val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val getDriverStateLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse>()
+    val orderQueueLiveData = MutableLiveData<List<QueueItem>>()
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMessage = MutableLiveData<String>()
 
     //socket observers
     val addedToQueueLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+    val addedToHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val removedFromQueueLiveData = MutableLiveData<String>()
     val driverAcceptedOrderLiveData = MutableLiveData<Boolean>()
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
@@ -42,6 +47,7 @@ class MainFragmentViewModel : ViewModel() {
     val orderReceivedLiveData = MutableLiveData<Response>()
     val closeOrderBySystemResponse = MutableLiveData<Boolean>()
     val queueListLiveData = MutableLiveData<ArrayList<Response>>()
+    val addToOrderQueueLiveData = MutableLiveData<QueueItem>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
     val orderStatusResponse = MutableLiveData<JsonObject>()
     var isOrderCanceled = MutableLiveData<Boolean>()
@@ -62,6 +68,8 @@ class MainFragmentViewModel : ViewModel() {
         listenToOrderCanceled()
         listenOrderStatus()
         listenCloseOrderBySystem()
+        listenAddToOrderQueue()
+        listenAddToHitMap()
     }
 
     private fun listenToOrderCanceled() {
@@ -145,6 +153,25 @@ class MainFragmentViewModel : ViewModel() {
             val latitude = jsonObject.get("latitude").asDouble
             val longitude = jsonObject.get("longitude").asDouble
             addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+        })
+    }
+
+    private fun listenAddToOrderQueue() {
+        SignalRService.instance?.subscribe(ADD_TO_ORDER_QUEUE, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            Log.v("orderQueueTest","ADD_TO_ORDER_QUEUE")
+            val queueItem = Parser.getQueueItemFromJson(jsonObject!!)
+            addToOrderQueueLiveData.postValue(queueItem)
+        })
+    }
+
+    private fun listenAddToHitMap() {
+        SignalRService.instance?.subscribe(ADD_TO_HIT_MAP, HubEventListener {
+            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val orderId = jsonObject!!.get("orderId").asString
+            val latitude = jsonObject.get("latitude").asDouble
+            val longitude = jsonObject.get("longitude").asDouble
+            addedToHeatMapLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
         })
     }
 
@@ -244,6 +271,24 @@ class MainFragmentViewModel : ViewModel() {
                         return@launch
 
                     getHeatMapLiveData.postValue(ordersPoints)
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
+    fun getOrderQueue(latitude: Double?, longitude: Double?, filter: Int = OrdersFilter.NEARBY) {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            val highestPrice = (filter == OrdersFilter.HIGHEST_PRICE)
+            when (val response = repo.getOrderQueue(latitude, longitude, highestPrice)) {
+                is APICallResult.Success<*> -> {
+                    val queueResponse = response.data as OrderQueueResponse
+                    orderQueueLiveData.postValue(queueResponse.response)
                 }
 
                 is APICallResult.Error<*> -> {

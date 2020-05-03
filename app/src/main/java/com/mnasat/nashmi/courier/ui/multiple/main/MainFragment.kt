@@ -69,8 +69,8 @@ class MainFragment : BaseFragment() {
     private fun getCurrentLocation() {
         FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
             currentLatLng = LatLng(it.latitude, it.longitude)
-            model.requestQueueList()
-            //sendCurrentLocation()
+            model.getOrderQueue(it.latitude, it.longitude)
+            sendCurrentLocation()
         })
     }
 
@@ -90,12 +90,15 @@ class MainFragment : BaseFragment() {
                 viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
         })
 
-        model.queueListLiveData.observe(this, Observer {
+        model.orderQueueLiveData.observe(this, Observer {
             if (hasInstance)
                 return@Observer
 
             model.getDriverState()
             model.getDriverStateLiveData.observe(this, Observer {
+                if (currentLatLng == null)
+                    return@Observer
+
                 model.getHeatPoint(currentLatLng?.latitude!!, currentLatLng?.longitude!!)
                 hasInstance = true
             })

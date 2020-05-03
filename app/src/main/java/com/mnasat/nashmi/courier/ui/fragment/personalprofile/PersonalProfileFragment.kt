@@ -31,10 +31,9 @@ import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordRespon
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.newLogin.changePhoneNumber.ChangePhoneNumberActivity2
+import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
@@ -48,7 +47,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             phoneNumberContainer -> {
-                startActivity(Intent(activity!!, ChangePhoneNumberActivity2::class.java))
+                startActivity(Intent(activity!!, ChangePhoneNumberActivity::class.java))
             }
 
             passwordContainer -> {
@@ -242,6 +241,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     private fun updateUI(it: ProfileResponse.ProfileInfo) {
         rootView.et_full_name_personal_profile.setText(it.fullName)
         rootView.et_email_personal_profile.setText(it.email)
+        rootView.etPhoneNumber.setText(it.phoneNumber)
         if (it.gender == GENDER_MALE)
             rootView.radioMale_personal_profile.isChecked = true
         else
@@ -266,6 +266,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
     }
     private fun updateUIFromLocale() {
+
         rootView.et_full_name_personal_profile.setText(user.name)
         rootView.et_email_personal_profile.setText(user.email)
         if (user.gender == GENDER_MALE)
@@ -290,6 +291,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         super.onResume()
         etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER, "")
         (activity as MainActivity).setToolbarTitle(getString(R.string.personal_profile))
+        user = PrefsUtils.getUserInfo(context!!)
+        rootView.etPhoneNumber.setText(user.phoneNumber)
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {

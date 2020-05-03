@@ -91,9 +91,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun getRunningOrders() {
-        if (!isAdded)
-            return
-
         mainFragmentModel.getDriverState()
     }
 
@@ -114,6 +111,9 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onResumeFragment() {
+        if (!isAdded)
+            return
+
         getRunningOrders()
     }
 

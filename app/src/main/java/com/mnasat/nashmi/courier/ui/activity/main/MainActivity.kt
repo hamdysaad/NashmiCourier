@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.activity.main
 
 /*import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes*/
-import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -48,18 +47,14 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.service.ProcessMainClass
 import com.mnasat.nashmi.courier.service.SignalRService
-import com.mnasat.nashmi.courier.service.SocketService
-import com.mnasat.nashmi.courier.service.restarter.JobService
-import com.mnasat.nashmi.courier.service.restarter.RestartServiceBroadcastReceiver
 import com.mnasat.nashmi.courier.service.startSignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.ui.activity.newLogin.createPassword.CreatePasswordActivity2
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
@@ -78,12 +73,10 @@ import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
 import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
-import com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
-import com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
@@ -127,7 +120,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         FaqFragment.OnFaqFragmentInteract,
         ChatFragment.OnChatFragmentInteract,
         OrderProcessFragment.OnOrderProcessFragmentInteract,
-        PickupLocationFragment.OnPickupLocationFragmentInteract,
         BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
         BalanceFragment.OnBalanceInteractionListener,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
@@ -136,7 +128,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
-        NearbyOrdersFragment.OnNearbyOrdersFragmentInteractionListener,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener {
 
@@ -242,67 +233,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    override fun onPickupLocationFragmentInteract(isOnline: Boolean, lastLocation: Location?) {
-        if (lastLocation != null)
-            this.lastLocation = lastLocation
-        if (isOnline) {
-            Handler().postDelayed({
-                //                launchService()
-                //        launchServiceThroughBroadcast()
-
-
-            }, 2000)
-        } else {
-            isOrderFinished = true
-//            stopService()
-            //        stopWithoutKillingService()
-        }
-    }
-
-    override fun onPickupLocationFragmentInteract(orderDetails: Response/*, lastLocation: Location*/) {
-
-        try {
-            if (SocketService.instance == null) {
-//                launchService()
-                //          launchServiceThroughBroadcast()
-
-            }
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: KotlinNullPointerException) {
-            e.printStackTrace()
-        }
-
-        this.orderDetails = orderDetails
-
-        Handler().postDelayed({
-            try {
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
-                mainActivityViewModel.mLDDriverStateResponse.postValue(null)
-            } catch (e: NullPointerException) {
-
-            }
-
-        }, 100)
-    }
-
-
-    override fun onOrderPanelInterAction() {
-        Navigation
-                .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.nearbyOrdersFragment, null, navOptions)
-
-    }
-
-
-    override fun onNearbyOrdersFragmentInteraction(listQueueOrderDetails: Response) {
-        val args = Bundle()
-        args.putBoolean(ORDER_FROM_LIST_QUEUE, true)
-        args.putSerializable(LIST_QUEUE_ORDER_DETAILS, listQueueOrderDetails)
-        Navigation
-                .findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.homeFragment, args, navOptions)
-    }
 
     override fun onNotificationsFragmentInteraction(type: Int) {
         when (type) {
@@ -311,11 +241,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun onOrderAccepted(orderDetails: Response) {
-        val args = Bundle()
-        args.putSerializable(LOCATION, orderDetails)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, args, navOptions)
-    }
 
     override fun onOrderProcessFragmentInteract() {
         sharedViewModel.orderCancelledBySystemLiveData.value = false
@@ -940,7 +865,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 if (!checkInternet(this))
                     return
 
-                setFragmentDestination(R.id.nearbyOrdersFragment, null)
+                setToolbarTitle(getString(R.string.orders_panel))
+                setFragmentDestination(R.id.orderPanelFragment, null)
             }
             PERSONAL_PROFILE -> {
                 if (!checkInternet(this))
@@ -1106,7 +1032,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (it?.response == null) return@Observer
 
             if (!it.response!!.hasPassword!!) {
-                startActivity(Intent(this, CreatePasswordActivity2::class.java)
+                startActivity(Intent(this, CreatePasswordActivity::class.java)
                         .putExtra(FROM_MAIN_ACTIVITY, FROM_MAIN_ACTIVITY)
                         .putExtra(USER_PHONE_NUMBER, phoneNumber))
                 return@Observer
@@ -1148,87 +1074,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
-
-    fun launchService() {
-        try {
-            if (NetworkingUtils.isNetworkConnected) {
-                socketServiceIntent = Intent(this, SocketService::class.java)
-                ContextCompat.startForegroundService(this, socketServiceIntent!!)
-                //for taking an object from service
-                bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-                setOnErrorFailedExceptionHandler()
-            } else {
-                isUpdateLocationOn = false
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-    }
-
-    fun launchServiceThroughBroadcast() {
-
-        socketServiceIntent = Intent(this, SocketService::class.java)
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            RestartServiceBroadcastReceiver.scheduleJob(this)
-            Log.d(TAG, "schedule job")
-
-        } else {
-            val bck = ProcessMainClass()
-            bck.launchService(this)
-            Log.d(TAG, "launch from main")
-
-        }
-        bindService(socketServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-    }
-
-    @SuppressLint("LongLogTag")
-    private fun stopWithoutKillingService() {
-        Log.d("TestingServiceUtils - main - onDestroy", "calling stop without killing")
-
-//        isUpdateLocationOn = false
-//        if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
-//            SocketService.instance?.connection?.disconnect()
-//            SocketService.instance?.disConnectSocket()
-//        }
-
-        try {
-//            val intent = Intent(this, SocketService::class.java)
-//            stopService(intent)
-            //          if (SocketService.mConnection != null)
-            //              unbindService(SocketService.mConnection)
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: IllegalArgumentException) {
-            e.printStackTrace()
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        }
-
-    }
-
-
-    fun stopService() {
-        isUpdateLocationOn = false
-        if ((SocketService.instance != null)/* && SocketService?.instance?.connection!!.isConnected*/) {
-            SocketService.instance?.disConnectSocket()
-        }
-
-        try {
-            JobService.stopJob(this)
-            val intent = Intent(this, SocketService::class.java)
-            stopService(intent)
-            unbindService(SocketService.mConnection)
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: IllegalArgumentException) {
-            e.printStackTrace()
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        }
-
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -1323,7 +1168,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onDestroy() {
         super.onDestroy()
-        SignalRService.instance!!.stopSelf()
+        SignalRService.instance?.stopSelf()
 
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
