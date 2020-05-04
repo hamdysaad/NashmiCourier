@@ -89,7 +89,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         if (userDetails.isChangingPhone) {
             tvPhoneNumber.text = "+$newCountryCode$newPhoneNumberWithoutCountryCode"
-        }else{
+        } else {
             tvPhoneNumber.text = userDetails.phoneNumber
         }
 
@@ -166,13 +166,13 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             etFifthNumberFromLeft.text.toString() +
                             etSixthNumberFromLeft.text.toString()
 
-               try{
-                   if (!this::mCredential.isInitialized)
-                       mCredential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
-                   signInWithPhoneAuthCredential(mCredential, this, auth)
-               }catch (e: Exception){
-                   doToast(this,"Error")
-               }
+                    try {
+                        if (!this::mCredential.isInitialized)
+                            mCredential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+                        signInWithPhoneAuthCredential(mCredential, this, auth)
+                    } catch (e: Exception) {
+                        doToast(this, "Error")
+                    }
 
                 } else {
 //                    btnVerify.isEnabled = true
@@ -239,7 +239,9 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 dialog?.dismiss()
                 Log.w(TAG, "onVerificationFailed", e)
                 Log.d("TestingFirebase ", " 2 onVerificationFailed")
+                Log.d("TestingFirebase ", e.message!!)
                 e.printStackTrace()
+                doToast(this@VerificationActivity,e.message!!)
                 if (e is FirebaseAuthInvalidCredentialsException) {
                     Toast.makeText(this@VerificationActivity, ""
                             + e.errorCode + ": "
@@ -300,10 +302,10 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
                     if (userDetails.isChangingPhone) {
                         userDetails.isChangingPhone = false
-                            PrefsUtils.setUserInfo(userDetails, this@VerificationActivity)
+                        PrefsUtils.setUserInfo(userDetails, this@VerificationActivity)
 
                         hideKeyboard(this)
-                        val request = ChangePhoneRequest(newPhoneNumber ="+$newCountryCode$newPhoneNumberWithoutCountryCode", userType = 2, fcmToken =  FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
+                        val request = ChangePhoneRequest(newPhoneNumber = "+$newCountryCode$newPhoneNumberWithoutCountryCode", userType = 2, fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
                         authViewModel.newChangePhoneNumber(request)
                         authViewModel.newChangePhoneNumberLiveData.observe(this, Observer {
                             userDetails.accessToken = it.response.access_token
