@@ -54,6 +54,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     private var resendToken: PhoneAuthProvider.ForceResendingToken? = null
     var code: String? = null
     var callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks? = null
+    lateinit var mCredential: PhoneAuthCredential
 
     private val model by viewModels<LoginViewModel>()
     private val authViewModel by viewModels<AuthViewModel>()
@@ -164,9 +165,14 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             etForthNumberFromLeft.text.toString() +
                             etFifthNumberFromLeft.text.toString() +
                             etSixthNumberFromLeft.text.toString()
-                    val credential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
-                    signInWithPhoneAuthCredential(credential, this, auth)
 
+               try{
+                   if (!this::mCredential.isInitialized)
+                       mCredential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+                   signInWithPhoneAuthCredential(mCredential, this, auth)
+               }catch (e: Exception){
+                   doToast(this,"Error")
+               }
 
                 } else {
 //                    btnVerify.isEnabled = true
@@ -212,6 +218,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
 //                btnVerify.isEnabled = true
+                mCredential = credential
+
                 dialog?.dismiss()
                 Log.d("TestingFirebase ", " onVerificationCompleted " + credential.smsCode.toString() + " +  " + credential.provider.toString())
 
