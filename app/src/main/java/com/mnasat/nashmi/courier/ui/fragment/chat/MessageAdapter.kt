@@ -21,7 +21,7 @@ import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.ChatTypes
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.BASE_URL
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
@@ -38,7 +38,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
     }
 
     var messageType: Int = 0
-    var chatImageURL = BASE_URL + "ordering/"
+    var chatImageURL =  NetworkConstants.getBaseUrl() + "ordering/"
     var player: MediaPlayer? = null
     var hasPlayingVoice: Boolean = false
     var voiceCurrentPosition: Int = 0

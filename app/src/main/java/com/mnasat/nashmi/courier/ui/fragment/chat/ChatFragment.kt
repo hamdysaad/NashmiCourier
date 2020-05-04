@@ -38,6 +38,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
@@ -160,7 +161,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private val TAG = ChatFragment::class.java.simpleName
     private var mListener: OnChatFragmentInteract? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
-    val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
+    val imageBaseUrl =  NetworkConstants.getBaseUrl() + "identity/"
     private lateinit var orderProcessViewModel: OrderProcessViewModel
     private var mainActivityViewModel: MainActivityViewModel? = null
     private var stepNumber = 0

@@ -37,6 +37,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.service.locationUpdates.LocationUpdatesBroadcastReceiver
 import com.mnasat.nashmi.courier.service.utilites.Globals
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
@@ -105,8 +106,8 @@ class SocketService : LifecycleService(), HubConnectionListener, LifecycleObserv
     companion object {
         var connectionId: String = ""
         var isSocketConnected = false
-        val SERVER_URL = ApiUrls.BASE_URL + "socket"
-        val TRACKING_URL = ApiUrls.BASE_URL + "trackcourier"
+        val SERVER_URL = NetworkConstants.getBaseUrl() + "socket"
+        val TRACKING_URL = NetworkConstants.getBaseUrl() + "trackcourier"
         var TOKEN = "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
         var instance: SocketService? = null
 

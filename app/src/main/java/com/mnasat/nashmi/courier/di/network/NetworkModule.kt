@@ -7,8 +7,8 @@ import com.google.gson.GsonBuilder
 import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.utilis.TokenAuthenticator
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.getAppLanguage
@@ -75,7 +75,7 @@ class NetworkModule {
     fun retrofit(okHttpClient: OkHttpClient, gson: Gson, remoteConfig: FirebaseRemoteConfig, cacheExpiration: Long): Retrofit {
 
         val retrofitBuilder: Retrofit.Builder = Retrofit.Builder()
-                .baseUrl(ApiUrls.BASE_URL)
+                .baseUrl(NetworkConstants.getBaseUrl())
 //                .baseUrl(remoteConfig.getString("BASE_URL"))
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())

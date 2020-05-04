@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.utilis
 
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.BASE_URL
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 
 
 //request code send from login Activity to firebase Activity
@@ -16,8 +16,8 @@ const val TIMEOUT = 9000L
 const val ARABIC_SAUDIA = "ar-SA"
 const val ENGLISH_US = "en-US"
 
-var orderingURL = BASE_URL.plus("ordering/")
-var identityURL = BASE_URL.plus("identity/")
+var orderingURL = NetworkConstants.getBaseUrl().plus("ordering/")
+var identityURL = NetworkConstants.getBaseUrl().plus("identity/")
 
 //country codes
 const val COUNTRY_CODE_EGYPT = "+20"
@@ -101,7 +101,7 @@ const val CURRENT_LAT = "current_lat"
 const val CURRENT_LNG = "current_lng"
 const val ORDER_NUMBER = "order_number"
 const val STOP_FOREGROUND_ACTION = "stop_foreground_action"
-var complaintURL = BASE_URL.plus("complaint/")
+var complaintURL = NetworkConstants.getBaseUrl().plus("complaint/")
 
 var FCM_NOTIFICATION_TYPE: String = "notificationType"
 

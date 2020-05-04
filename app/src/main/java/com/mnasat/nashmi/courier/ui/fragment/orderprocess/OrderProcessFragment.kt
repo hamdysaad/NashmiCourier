@@ -48,6 +48,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -231,7 +232,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     var userData: Response? = null
     var args: Bundle? = null
     lateinit var rootView: View
-    val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
+    val imageBaseUrl =  NetworkConstants.getBaseUrl() + "identity/"
     var locationName = ""
     var orderItems: ArrayList<Item> = ArrayList()
     var extraStoresItems: ArrayList<Item> = ArrayList()

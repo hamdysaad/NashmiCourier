@@ -31,4 +31,21 @@ object NetworkConstants {
 
     //Generic
     const val generic = 3
+
+
+    //Base urls
+    private  val QA: Int = com.mnasat.nashmi.courier.BuildConfig.QA
+    private const val BASE_URL_PRODUCATION = "https://api.nashmi.co/"
+    private const val BASE_URL_DEVELOPMENT = "http://dev.nashmi.co/"
+    private const val BASE_URL_STAGING = "http://stage.nashmi.co/"
+
+    fun getBaseUrl(): String {
+        return when (QA){
+            0-> BASE_URL_DEVELOPMENT
+            1-> BASE_URL_STAGING
+            2-> BASE_URL_PRODUCATION
+            else -> BASE_URL_DEVELOPMENT
+        }
+
+    }
 }

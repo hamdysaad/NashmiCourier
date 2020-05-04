@@ -19,6 +19,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.utilis.CLIENT_DATA
 
 
@@ -38,7 +39,7 @@ class RateDialog {
     private var ivImage: ImageView? = null
     private var tvName: TextView? = null
     private var tvError: TextView? = null
-    val imageBaseUrl = ApiUrls.BASE_URL + "identity/"
+    val imageBaseUrl =  NetworkConstants.getBaseUrl() + "identity/"
 
 
     // use singleton design pattern to create single instance of RetrofitClient for the app

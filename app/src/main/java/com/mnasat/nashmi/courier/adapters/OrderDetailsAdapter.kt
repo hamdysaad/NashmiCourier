@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_details_item.view.*
 
@@ -20,7 +21,7 @@ import java.util.ArrayList
 /**
  * Created by shehab on 1/29/2018.
  */
-const val orderItemsImageBaseUrl = ApiUrls.BASE_URL + "ordering/"
+ val orderItemsImageBaseUrl =NetworkConstants.getBaseUrl() + "ordering/"
 
 class OrderDetailsAdapter(var items: ArrayList<Item>,
                           var mContext: Context,
