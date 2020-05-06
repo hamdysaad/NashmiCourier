@@ -123,7 +123,12 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClickCall(pos: Int) {
-        makeCall(activity!!, orders[pos].user.phoneNumber)
+        val phone = orders[pos].user?.phoneNumber
+
+        if (phone.isNullOrEmpty())
+            return
+
+        makeCall(activity!!, phone)
     }
 
     override fun onClickBill(pos: Int) {
