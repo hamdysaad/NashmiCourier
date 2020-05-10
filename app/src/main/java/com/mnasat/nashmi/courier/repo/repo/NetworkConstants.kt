@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.repo.repo
 
+import com.mnasat.nashmi.courier.repo.remote.retrofit.FlavorType
+
 object NetworkConstants {
 
     //Success
@@ -41,9 +43,9 @@ object NetworkConstants {
 
     fun getBaseUrl(): String {
         return when (QA){
-            0-> BASE_URL_DEVELOPMENT
-            1-> BASE_URL_STAGING
-            2-> BASE_URL_PRODUCATION
+            FlavorType.DEVELOPING.value-> BASE_URL_DEVELOPMENT
+            FlavorType.STAGING.value-> BASE_URL_STAGING
+            FlavorType.PRODUCTION.value-> BASE_URL_PRODUCATION
             else -> BASE_URL_DEVELOPMENT
         }
 

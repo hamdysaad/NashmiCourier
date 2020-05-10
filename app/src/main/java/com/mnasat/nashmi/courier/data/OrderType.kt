@@ -6,4 +6,6 @@ object OrderType {
     const val SERVE = 3
     const val SEARCH = 4
     const val MERCHANT = 5
+    const val GROCERY = 6
+    const val PHARMACY = 7
 }

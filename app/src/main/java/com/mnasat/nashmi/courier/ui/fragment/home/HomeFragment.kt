@@ -276,6 +276,15 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 tvLocationName.text = orderState.store?.fullName
 
             }
+
+            OrderType.GROCERY -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_grocery_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_grocery_view)
+            }
+            OrderType.PHARMACY -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_pharmacy_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_pharmacy_view)
+            }
         }
 
     }

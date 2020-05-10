@@ -47,7 +47,6 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
@@ -694,8 +693,22 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                 includeOrderReady.visibility = View.VISIBLE
                                 tvStoreReceivableOrderReady.text = response.order.storeReceivables.toString()
                                 FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
-
                             }
+
+                            response.order.orderType == OrderType.GROCERY.toString() -> {
+                                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_grocery_header)
+                                btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_gorcery)
+                                setStepsColors(R.color.dark_slate_blue)
+                            }
+                            response.order.orderType == OrderType.PHARMACY.toString() -> {
+                                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_pharmacy_header)
+                                btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_pharmacy)
+                                setStepsColors(R.color.mountain_meadow)
+                            }
+
+
+
+
                         }
                     }
                 }

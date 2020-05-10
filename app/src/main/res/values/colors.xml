@@ -101,6 +101,8 @@
   <color name="flames">#FFEA5822</color>
   <color name="taupe_grey_2">#939393</color>
   <color name="medium_jungle_green">#2b2b2b</color>
+    <color name="dark_slate_blue">#403D83</color>
+    <color name="mountain_meadow">#25BF96</color>
 
 </resources>
 
