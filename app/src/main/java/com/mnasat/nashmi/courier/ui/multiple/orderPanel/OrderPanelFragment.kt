@@ -4,10 +4,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.model.queue.QueueItem
@@ -22,10 +24,7 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE
-import com.mnasat.nashmi.courier.utilis.checkInternet
-import com.mnasat.nashmi.courier.utilis.showErrorToast
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 
 
@@ -203,28 +202,18 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             return
         }
 
-        val model = MainActivityViewModel()
-        model.getDriverStates()
-        model.mLDDriverStateResponse.observe(this, Observer {
-            if (queue.isEmpty())
-                return@Observer
-
-            if (position == queue.size)
-                return@Observer
-
-            if (it.response == null) {
-                navigateToHome(queue[position].id)
-                return@Observer
-            }
-
-            if (it.response.order.orderStatus == OrderStatus.ASSIGNING_DRIVER) {
-                navigateToHome(queue[position].id)
-                return@Observer
-            }
-
-
+        if (FastSave.getInstance().getString(ORDER_ID, "").isNotEmpty()) {
             showErrorToast(activity!!, getString(R.string.you_have_running_order))
-        })
+            return
+        }
+
+        if (queue.isEmpty())
+            return
+
+        if (position == queue.size)
+            return
+
+        navigateToHome(queue[position].id)
 
 
     }

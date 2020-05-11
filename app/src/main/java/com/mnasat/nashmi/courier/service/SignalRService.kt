@@ -58,13 +58,14 @@ class SignalRService : LifecycleService(), HubConnectionListener {
         super.onDestroy()
         try {
             connection.disconnect()
+            unregisterReceiver(connectivityReceiver)
+
         } catch (e: Exception) {
         }
 
 
         Log.e(SOCKET_TAG, "service destroyed")
 
-        unregisterReceiver(connectivityReceiver)
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
