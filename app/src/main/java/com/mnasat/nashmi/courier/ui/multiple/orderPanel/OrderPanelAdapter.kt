@@ -71,6 +71,13 @@ class OrderPanelAdapter(
                 OrderType.MERCHANT -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_merchant_view)
                 }
+                OrderType.GROCERY -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
+                }
+                OrderType.PHARMACY -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pharmacy_view)
+                }
+
             }
 
             setOnClickListener {

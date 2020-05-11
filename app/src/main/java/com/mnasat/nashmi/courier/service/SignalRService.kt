@@ -126,6 +126,7 @@ class SignalRService : LifecycleService(), HubConnectionListener {
     override fun onDisconnected() {
         isConnected = false
         Log.e(SOCKET_TAG, "socket disConnected")
+        restartService()
 
     }
 
@@ -173,9 +174,7 @@ class SignalRService : LifecycleService(), HubConnectionListener {
             return
 
         stopSelf()
-        Handler().postDelayed({
-            startSignalRService()
-        }, 1000)
+        startSignalRService()
 
     }
 

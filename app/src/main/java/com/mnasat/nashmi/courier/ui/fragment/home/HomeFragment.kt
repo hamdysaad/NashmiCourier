@@ -276,6 +276,15 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 tvLocationName.text = orderState.store?.fullName
 
             }
+
+            OrderType.GROCERY -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_grocery_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_grocery_view)
+            }
+            OrderType.PHARMACY -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_pharmacy_header)
+                tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_pharmacy_view)
+            }
         }
 
     }
@@ -433,6 +442,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
 
+        (activity as MainActivity).navController!!.popBackStack()
+        (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+
     }
 
     private fun addObservers() {
@@ -481,8 +493,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
 
         mainModel.driverAcceptedOrderLiveData.observe(this, Observer {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+
         })
 
         mainModel.orderDeclinedLiveData.observe(this, Observer {

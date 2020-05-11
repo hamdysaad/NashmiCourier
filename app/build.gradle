@@ -10,6 +10,8 @@ apply plugin: 'io.fabric'
 apply plugin: 'com.google.firebase.firebase-perf'
 apply plugin: 'kotlin-kapt'
 
+def QA = 0
+
 
 android {
     compileSdkVersion 29
@@ -17,8 +19,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 22
         targetSdkVersion 29
-        versionCode 55
-        versionName "3.11"
+        versionCode 57
+        versionName "3.13"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -55,6 +57,32 @@ android {
 
     aaptOptions {
         cruncherEnabled = false
+    }
+
+
+    flavorDimensions "developer"
+
+    productFlavors.all {
+        QA = 0
+        buildConfigField "int", "QA", "" + QA
+    }
+    productFlavors {
+        developing {
+            dimension "developer"
+            QA = 0
+            buildConfigField "int", "QA", "" + QA
+        }
+        staging {
+            dimension "developer"
+            QA = 1
+            buildConfigField "int", "QA", "" + QA
+        }
+        production {
+            dimension "developer"
+            QA = 2
+            buildConfigField "int", 'QA', "" + QA
+        }
+
     }
 
 

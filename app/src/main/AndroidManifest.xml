@@ -161,39 +161,12 @@
         <!--            android:launchMode="singleInstance" -->
 
 
-        <service
-            android:name=".service.restarter.JobService"
-            android:permission="android.permission.BIND_JOB_SERVICE" />
-
-
-        <receiver
-            android:name=".service.restarter.RestartServiceBroadcastReceiver"
-            android:enabled="true"
-            android:exported="true"
-            android:label="StartMyServiceAtBootReceiver">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="uk.ac.shef.oak.activity_recognition.sensor_service.RestartSensor" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </receiver>
-
         <receiver android:name=".recievers.BatteryReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW"></action>
             </intent-filter>
         </receiver>
 
-        <receiver
-            android:name=".service.locationUpdates.LocationUpdatesBroadcastReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.mnasat.nashmi.courier.service.locationUpdates.locationupdatespendingintent.ACTION_PROCESS_UPDATES" />
-            </intent-filter>
-        </receiver>
 
     </application>
 

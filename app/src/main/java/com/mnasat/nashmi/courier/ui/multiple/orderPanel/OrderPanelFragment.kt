@@ -100,6 +100,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
+            if (!MainActivity.instance?.isConnected!!) {
+                hideOrdersList()
+                return@Observer
+            }
+
             if (queue.contains(addedItem))
                 return@Observer
 
@@ -133,6 +138,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun displayQueueOrders(queueList: List<QueueItem>?) {
+        if (!MainActivity.instance?.isConnected!!) {
+            hideOrdersList()
+            return
+        }
+
         if (queueList == null)
             return
 
@@ -199,15 +209,15 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             if (queue.isEmpty())
                 return@Observer
 
+            if (position == queue.size)
+                return@Observer
+
             if (it.response == null) {
                 navigateToHome(queue[position].id)
                 return@Observer
             }
 
             if (it.response.order.orderStatus == OrderStatus.ASSIGNING_DRIVER) {
-                if (position == queue.size)
-                    return@Observer
-
                 navigateToHome(queue[position].id)
                 return@Observer
             }

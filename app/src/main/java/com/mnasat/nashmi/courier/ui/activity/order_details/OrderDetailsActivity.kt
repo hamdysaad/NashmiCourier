@@ -31,6 +31,7 @@ import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
@@ -136,7 +137,7 @@ class OrderDetailsActivity : BaseActivity(),
     private var issueInvoiceImage = ""
     private var storeLocationLiveData = MutableLiveData<LatLng>()
     private var clientLocationLiveData = MutableLiveData<LatLng>()
-    private var imageBaseUrl = ApiUrls.BASE_URL + "identity/"
+    private var imageBaseUrl = NetworkConstants.getBaseUrl() + "identity/"
     var extraStoresItems: ArrayList<Item> = ArrayList()
     var orderItems: ArrayList<Item> = ArrayList()
 

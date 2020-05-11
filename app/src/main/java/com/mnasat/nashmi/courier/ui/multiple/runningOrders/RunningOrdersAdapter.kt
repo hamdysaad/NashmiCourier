@@ -31,12 +31,12 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
         //update data
         holder.apply {
             tvStoreName.text = orders[position].order.pickupLocationDetails
-            tvClientNAme.text = orders[position].user.fullName
+            tvClientNAme.text = orders[position].user?.fullName
             tvDeliveryFee.text = orders[position].order.deliveryFee.toString()
             val statusIndex = orders[position].order.orderStatus - 2
             stepView.go(statusIndex, true)
             tvOrderState.text = mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex - 1].toString()
-            Glide.with(mContext).load(identityURL + orders[position].user.profilePictureUrl).into(tvClientImage)
+            Glide.with(mContext).load(identityURL + orders[position].user?.profilePictureUrl).into(tvClientImage)
 
             //customize color
             when (orders[position].order.orderType.toInt()) {
@@ -52,6 +52,14 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
                 OrderType.MERCHANT -> {
                     setCustomColor(R.color.brightMaroon, R.drawable.order_process_merchant_header)
                     tvStoreName.text = orders[position].store.fullName
+                }
+
+                OrderType.GROCERY -> {
+                    setCustomColor(R.color.dark_slate_blue, R.drawable.order_process_grocery_header)
+
+                }
+                OrderType.PHARMACY -> {
+                    setCustomColor(R.color.mountain_meadow, R.drawable.order_process_pharmacy_header)
                 }
             }
         }

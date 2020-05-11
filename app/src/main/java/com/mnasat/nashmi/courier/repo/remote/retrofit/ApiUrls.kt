@@ -1,17 +1,15 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit
 
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+
 /**
  * Created by shehab on 11/2/2019.
  */
 
 object ApiUrls {
 
-    //    const val BASE_URL = "http://192.168.43.96/"
-    const val BASE_URL = "https://api.nashmi.co/"
-    //    const val BASE_URL = "http://dev.nashmi.co/"
-//      const val BASE_URL = "http://stage.nashmi.co/"
-    const val SOCKET_URL = BASE_URL + "socket"
-    const val SUPPORT_SOCKET_URL = BASE_URL + "chat"
+    final val SOCKET_URL = NetworkConstants.getBaseUrl() + "socket"
+    final val SUPPORT_SOCKET_URL = NetworkConstants.getBaseUrl() + "chat"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val FAQ = "common/api/1.0/Faq/driver/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"
