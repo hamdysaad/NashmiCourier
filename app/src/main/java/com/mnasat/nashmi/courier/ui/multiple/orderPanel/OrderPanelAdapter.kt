@@ -47,6 +47,7 @@ class OrderPanelAdapter(
             tvDeliveryFee.text = (item.deliveryFee + item.extraFee).toString()
             tvDistanceFromStoreToClient.text = round(item.distance.toFloat(), 1).toString()
 
+
             //distance from courier to store
             val distanceToPickup = calcDistanceBetweenTwoLocations(
                     currentLatLng?.latitude,
@@ -55,7 +56,15 @@ class OrderPanelAdapter(
                     item.pickupLocation.longitude
             )
             tvDistanceFromCourierToStore.text = round(distanceToPickup, 1).toString()
+            tvDistanceFromCourierToClient.text = round(distanceToPickup, 1).toString()
 
+            if (item.orderType == OrderType.GROCERY || item.orderType == OrderType.PHARMACY) {
+                llDistanceFromTo.visibility = View.GONE
+                llDistanceTo.visibility = View.VISIBLE
+            } else {
+                llDistanceFromTo.visibility = View.VISIBLE
+                llDistanceTo.visibility = View.GONE
+            }
 
             //customize color
             when (item.orderType) {
@@ -71,11 +80,17 @@ class OrderPanelAdapter(
                 OrderType.MERCHANT -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_merchant_view)
                 }
-                OrderType.GROCERY -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
-                }
                 OrderType.PHARMACY -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pharmacy_view)
+                    tvOrderNearest.text=context.getString(R.string.order_from_nearest_pharmacy)
+                    tvOrderNearest.setTextColor(context.resources.getColor(R.color.mountain_meadow))
+                    ivOrderSeparator.setImageResource(R.drawable.ic_pharmacy_item)
+                }
+                OrderType.GROCERY -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
+                    tvOrderNearest.text=context.getString(R.string.order_from_nearest_gorcery)
+                    tvOrderNearest.setTextColor(context.resources.getColor(R.color.dark_slate_blue))
+                    ivOrderSeparator.setImageResource(R.drawable.ic_garcey_item)
                 }
 
             }

@@ -14,7 +14,24 @@
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintTop_toTopOf="parent">
 
+
+
     <!--header-->
+    <TextView
+        android:id="@+id/tvNameQueueItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_yellow_cornered_bg"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:paddingBottom="5dp"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        tools:text="McDonald’s" />
+
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -54,6 +71,7 @@
         </LinearLayout>
 
         <LinearLayout
+            tools:visibility="gone"
             android:id="@+id/llDistanceFromTo"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -141,6 +159,7 @@
         <!--all distance to goarcy or pharmacy -->
 
         <LinearLayout
+            tools:visibility="visible"
             android:visibility="gone"
             android:id="@+id/llDistanceTo"
             android:layout_width="0dp"
@@ -160,9 +179,10 @@
                 tools:ignore="HardcodedText" />
 
             <ImageView
+                android:id="@+id/ivOrderSeparator"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:scaleType="fitXY"
+                android:layout_height="15dp"
+
                 android:src="@drawable/ic_pharmacy_item"
                 tools:ignore="ContentDescription" />
 
@@ -210,6 +230,14 @@
 
     </LinearLayout>
 
+
+    <!--separator-->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginTop="5dp"
+        android:background="@color/grey_200"
+        android:visibility="visible" />
     <!--body-->
     <LinearLayout
         android:layout_width="match_parent"
@@ -274,28 +302,10 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!--separator-->
-    <TextView
-        android:id="@+id/tvNameQueueItem"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/top_yellow_cornered_bg"
-        android:gravity="center"
-        android:maxLines="1"
-        android:paddingStart="5dp"
-        android:paddingEnd="5dp"
-        android:paddingBottom="5dp"
-        android:textColor="@color/white"
-        android:textSize="15sp"
-        tools:text="McDonald’s" />
+
 
     <!--footer-->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:layout_marginTop="5dp"
-        android:background="@color/grey_200"
-        android:visibility="visible" />
+
 
 </LinearLayout>
 
