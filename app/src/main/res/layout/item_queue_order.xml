@@ -15,21 +15,6 @@
     app:layout_constraintTop_toTopOf="parent">
 
     <!--header-->
-    <TextView
-        android:id="@+id/tvNameQueueItem"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/top_yellow_cornered_bg"
-        android:gravity="center"
-        android:maxLines="1"
-        android:paddingStart="5dp"
-        android:paddingEnd="5dp"
-        android:paddingBottom="5dp"
-        android:textColor="@color/white"
-        android:textSize="15sp"
-        tools:text="McDonald’s" />
-
-    <!--body-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -68,17 +53,105 @@
 
         </LinearLayout>
 
-        <!--distance user to store-->
         <LinearLayout
+            android:id="@+id/llDistanceFromTo"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:layout_weight="3"
+            android:orientation="horizontal">
+            <!--distance user to store-->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                tools:ignore="UseCompoundDrawables">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_distance_queue_item"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/tvDistanceFromCourierToStore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2.5"
+                    android:textColor="@color/outer_space"
+                    android:textSize="24sp"
+                    tools:ignore="HardcodedText" />
+
+            </LinearLayout>
+
+            <!--store info-->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                tools:ignore="UseCompoundDrawables">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_store_location"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/storeName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/store"
+                    android:textColor="@color/black"
+                    android:textSize="12sp"
+                    tools:ignore="HardcodedText" />
+
+
+            </LinearLayout>
+
+            <!--distance courier to store-->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                tools:ignore="UseCompoundDrawables">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_distance_queue_item"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/tvDistanceFromStoreToClient"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2.5"
+                    android:textColor="@color/outer_space"
+                    android:textSize="24sp"
+                    tools:ignore="HardcodedText" />
+
+            </LinearLayout>
+        </LinearLayout>
+        <!--all distance to goarcy or pharmacy -->
+
+        <LinearLayout
+            android:visibility="gone"
+            android:id="@+id/llDistanceTo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="3"
             android:gravity="center"
             android:orientation="vertical"
             tools:ignore="UseCompoundDrawables">
 
             <TextView
-                android:id="@+id/tvDistanceFromCourierToStore"
+                android:id="@+id/tvDistanceFromCourierToClient"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="2.5"
@@ -87,63 +160,21 @@
                 tools:ignore="HardcodedText" />
 
             <ImageView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_distance_queue_item"
-                tools:ignore="ContentDescription" />
-
-        </LinearLayout>
-
-        <!--store info-->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            tools:ignore="UseCompoundDrawables">
-
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_store_location"
+                android:scaleType="fitXY"
+                android:src="@drawable/ic_pharmacy_item"
                 tools:ignore="ContentDescription" />
 
             <TextView
-                android:id="@+id/storeName"
+                android:id="@+id/tvOrderNearest"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/store"
-                android:textColor="@color/black"
-                android:textSize="12sp"
-                tools:ignore="HardcodedText" />
+                android:layout_marginTop="3dp"
+                android:text="@string/order_from_nearest_pharmacy"
+                android:textColor="@color/mountain_meadow"
+                android:textSize="11sp" />
 
-
-        </LinearLayout>
-
-        <!--distance courier to store-->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            tools:ignore="UseCompoundDrawables">
-
-            <TextView
-                android:id="@+id/tvDistanceFromStoreToClient"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="2.5"
-                android:textColor="@color/outer_space"
-                android:textSize="24sp"
-                tools:ignore="HardcodedText" />
-
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_distance_queue_item"
-                tools:ignore="ContentDescription" />
 
         </LinearLayout>
 
@@ -179,15 +210,7 @@
 
     </LinearLayout>
 
-    <!--separator-->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:layout_marginTop="5dp"
-        android:background="@color/grey_200"
-        android:visibility="visible" />
-
-    <!--footer-->
+    <!--body-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -232,14 +255,6 @@
             android:textColor="@color/mango_tango"
             android:textSize="13sp" />
 
-        <View
-            android:layout_width="2dp"
-            android:layout_height="match_parent"
-            android:layout_margin="10dp"
-            android:layout_marginTop="5dp"
-            android:background="@color/grey_200"
-            android:visibility="gone" />
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -249,7 +264,38 @@
             android:textColor="@color/mango_tango"
             android:textSize="14sp"
             android:visibility="gone" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:layout_margin="10dp"
+            android:layout_marginTop="5dp"
+            android:background="@color/grey_200"
+            android:visibility="gone" />
     </LinearLayout>
+
+    <!--separator-->
+    <TextView
+        android:id="@+id/tvNameQueueItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_yellow_cornered_bg"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:paddingBottom="5dp"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        tools:text="McDonald’s" />
+
+    <!--footer-->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginTop="5dp"
+        android:background="@color/grey_200"
+        android:visibility="visible" />
 
 </LinearLayout>
 
