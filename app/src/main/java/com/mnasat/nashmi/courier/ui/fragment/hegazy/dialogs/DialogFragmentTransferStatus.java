@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatImageView;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.DialogFragment;
 
 import com.mnasat.nashmi.courier.R;
@@ -64,10 +65,15 @@ public class DialogFragmentTransferStatus extends DialogFragment {
                 if (transferStatus != null) {
                     switch (transferStatus) {
                         case Constants.TRANSFER_DONE:
-
+                            ivTransferStatus.setImageResource(R.drawable.icon_awesome_check_circle);
+                            tvDoneSend.setText(getString(R.string.transfer_done));
+                            tvApplicableAmount.setText(getString(R.string.transfer_applicable_amount));
                             break;
                         case Constants.TRANSFER_FAILED:
-
+                            ivTransferStatus.setImageResource(R.drawable.icon_material_error_outline);
+                            tvDoneSend.setText(getString(R.string.transfer_sorry));
+                            tvDoneSend.setTextColor(ContextCompat.getColor(getActivity(), R.color.coral_red));
+                            tvApplicableAmount.setText(getString(R.string.transfer_try_again));
                             break;
                         default:
                             break;

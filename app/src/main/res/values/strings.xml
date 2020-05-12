@@ -479,9 +479,11 @@
     <item>Change status to completing delivery</item>
     <item>Completed delivery</item>
   </string-array>
+  <string name="transfer_done">تم ارسال المعامله للبنك بملغ 450 ريال</string>
   <string name="n_450">تم ارسال المعامله للبنك بملغ 450 ريال</string>
-  <string name="n_450">تم ارسال المعامله للبنك بملغ 450 ريال</string>
-  <string name="n_0">الرصيد القابل للسحب (0) ريال</string>
+  <string name="transfer_applicable_amount">الرصيد القابل للسحب (0) ريال</string>
   <string name="resource">موافق</string>
+  <string name="transfer_sorry">ناسف تعذر تحويل الملغ</string>
+  <string name="transfer_try_again">ناسف تعذر تحويل الملغ</string>
 </resources>
 
