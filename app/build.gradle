@@ -9,6 +9,7 @@ apply plugin: 'kotlin-android-extensions'
 apply plugin: 'io.fabric'
 apply plugin: 'com.google.firebase.firebase-perf'
 apply plugin: 'kotlin-kapt'
+apply plugin: 'com.jakewharton.butterknife'
 
 
 android {
@@ -48,6 +49,8 @@ android {
         abortOnError false
     }
 
+
+    // Butterknife requires Java 8.
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
@@ -244,6 +247,13 @@ dependencies {
     //circular floating button
 //    implementation 'com.oguzdev:CircularFloatingActionMenu:1.0.2'
 //    implementation 'com.rany.albeg.wein:spring-fab-menu:1.0.1'
+
+
+    implementation 'com.jakewharton:butterknife:10.2.1'
+    kapt 'com.jakewharton:butterknife-compiler:10.2.1'
+    implementation 'com.intuit.ssp:ssp-android:1.0.6'
+    implementation 'com.intuit.sdp:sdp-android:1.0.6'
+
 }
 repositories {
     mavenCentral()

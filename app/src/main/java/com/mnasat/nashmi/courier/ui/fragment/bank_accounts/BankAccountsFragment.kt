@@ -165,7 +165,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         })
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
@@ -180,7 +179,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
         }
     }
-
 
     override fun onResume() {
         super.onResume()
