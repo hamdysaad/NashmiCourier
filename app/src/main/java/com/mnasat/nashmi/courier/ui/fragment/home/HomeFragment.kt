@@ -548,15 +548,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private fun detectCurrentLocation() {
         checkLocationPermissions(activity = activity!!)
         fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
-            if (location? == null) {
-                doToast(context!!, getString(R.string.open_gps))
-                return@addOnSuccessListener
+            location?.let {
+                currentLatLng = LatLng(it.latitude, it.longitude)
+                map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                addMarkers()
+                updateDistances()
             }
-
-            currentLatLng = LatLng(location.latitude, location.longitude)
-            map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-            addMarkers()
-            updateDistances()
         }
     }
 
