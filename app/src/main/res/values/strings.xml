@@ -485,5 +485,7 @@
   <string name="resource">موافق</string>
   <string name="transfer_sorry">ناسف تعذر تحويل الملغ</string>
   <string name="transfer_try_again">ناسف تعذر تحويل الملغ</string>
+  <string name="resource">سيتم مسح جميع بيانات الحساب</string>
+    <string name="all_data_will_removed">سيتم مسح جميع بيانات الحساب</string>
 </resources>
 

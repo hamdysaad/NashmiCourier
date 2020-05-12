@@ -464,6 +464,7 @@
     <string name="you_can_retry_now">يمكنك المحاولة الان</string>
     <string name="transfer_sorry">ناسف تعذر تحويل الملغ</string>
     <string name="transfer_try_again">ناسف تعذر تحويل الملغ</string>
+    <string name="all_data_will_removed">سيتم مسح جميع بيانات الحساب</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

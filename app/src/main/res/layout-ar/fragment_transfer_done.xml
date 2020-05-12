@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:cardCornerRadius="@dimen/_20ssp"
+    app:cardElevation="@dimen/_10sdp"
+    android:layout_margin="@dimen/_20sdp"
+    >
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivTransferStatus"
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="@dimen/_120sdp"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:scaleType="centerCrop"
+            app:srcCompat="@drawable/icon_awesome_check_circle" />
+
+        <TextView
+            android:textAllCaps="false"
+            android:id="@+id/tvDoneSend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:text="@string/transfer_done"
+            android:textColor="@color/Olive_Drab"
+            android:textSize="@dimen/_17ssp"
+            android:textStyle="bold"
+
+            />
+
+        <TextView
+            android:textAllCaps="false"
+
+            android:id="@+id/tvApplicableAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/transfer_applicable_amount"
+            android:textColor="@color/battleship_grey"
+            android:textSize="@dimen/_15ssp"
+            android:textStyle="bold"
+
+            />
+
+
+        <Button
+            android:textAllCaps="false"
+
+            android:id="@+id/btnAgree"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginEnd="@dimen/_30sdp"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:background="@drawable/accept_button_bg"
+            android:text="@string/accept"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_17ssp"
+            app:srcCompat="@drawable/accept_button_bg" />
+
+    </LinearLayout>
+
+
+</androidx.cardview.widget.CardView>
