@@ -548,7 +548,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private fun detectCurrentLocation() {
         checkLocationPermissions(activity = activity!!)
         fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
-            if (location == null) {
+            if (location? == null) {
                 doToast(context!!, getString(R.string.open_gps))
                 return@addOnSuccessListener
             }

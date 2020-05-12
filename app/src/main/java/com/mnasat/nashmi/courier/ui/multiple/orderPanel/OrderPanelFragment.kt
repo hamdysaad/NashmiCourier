@@ -210,7 +210,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         if (queue.isEmpty())
             return
 
-        if (position == queue.size)
+        if (position >= queue.size)
             return
 
         navigateToHome(queue[position].id)
