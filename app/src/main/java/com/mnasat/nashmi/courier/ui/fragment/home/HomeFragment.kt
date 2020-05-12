@@ -440,6 +440,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         else
             SignalRService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
 
+        progressBarHome?.visibility = View.VISIBLE
+
     }
 
     private fun addObservers() {
@@ -491,6 +493,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+            progressBarHome?.visibility = View.GONE
         })
 
         mainModel.orderDeclinedLiveData.observe(this, Observer {

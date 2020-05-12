@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
@@ -97,6 +98,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     private fun displayNoRunningOrders() {
         layoutNoRunningOrders.visibility = View.VISIBLE
         rvRunningOrders.visibility = View.GONE
+        FastSave.getInstance().saveString(ORDER_ID, "")
     }
 
     private fun initAdapter() {
