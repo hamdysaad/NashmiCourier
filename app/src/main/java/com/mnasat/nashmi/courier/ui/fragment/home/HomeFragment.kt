@@ -516,6 +516,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         model.errorMessage.observe(this, Observer {
             // doToast(context!!, it)
         })
+
+        mainModel.socketErrorLiveData.observe(this, Observer { socketErrorMessage ->
+            doToast(context!!, socketErrorMessage)
+            progressBarHome?.visibility = View.GONE
+        })
     }
 
     private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {

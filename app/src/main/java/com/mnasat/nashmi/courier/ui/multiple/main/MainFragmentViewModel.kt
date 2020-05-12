@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -40,6 +41,7 @@ class MainFragmentViewModel : ViewModel() {
     //socket observers
     val addedToQueueLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val addedToHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+    val socketErrorLiveData = MutableLiveData<String>()
     val removedFromQueueLiveData = MutableLiveData<String>()
     val driverAcceptedOrderLiveData = MutableLiveData<Boolean>()
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
@@ -70,6 +72,15 @@ class MainFragmentViewModel : ViewModel() {
         listenCloseOrderBySystem()
         listenAddToOrderQueue()
         listenAddToHitMap()
+        listenSocketError()
+    }
+
+    private fun listenSocketError() {
+        SignalRService.instance?.subscribe(SOCKET_ERROR, HubEventListener {
+            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
+            val errorMessage = infoObject!!.get("message").asString
+            socketErrorLiveData.postValue(errorMessage)
+        })
     }
 
     private fun listenToOrderCanceled() {
@@ -159,7 +170,7 @@ class MainFragmentViewModel : ViewModel() {
     private fun listenAddToOrderQueue() {
         SignalRService.instance?.subscribe(ADD_TO_ORDER_QUEUE, HubEventListener {
             val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
-            Log.v("orderQueueTest","ADD_TO_ORDER_QUEUE")
+            Log.v("orderQueueTest", "ADD_TO_ORDER_QUEUE")
             val queueItem = Parser.getQueueItemFromJson(jsonObject!!)
             addToOrderQueueLiveData.postValue(queueItem)
         })
