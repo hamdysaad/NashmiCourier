@@ -258,6 +258,5 @@ dependencies {
 repositories {
     mavenCentral()
     maven { url 'https://maven.fabric.io/public' }
-
 }
 apply plugin: 'com.google.gms.google-services'
