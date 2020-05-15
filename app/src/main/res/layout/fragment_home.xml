@@ -239,6 +239,7 @@
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
+            android:maxLines="1"
             app:layout_constraintBottom_toTopOf="@+id/rvOrderItems"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

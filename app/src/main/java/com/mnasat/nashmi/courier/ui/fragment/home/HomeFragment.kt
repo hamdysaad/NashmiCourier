@@ -351,7 +351,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 return@setOnClickListener
             }
 
-            map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+            map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
         }
 
         btnAccept.setOnClickListener {
@@ -571,7 +571,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
             location?.let {
                 currentLatLng = LatLng(it.latitude, it.longitude)
-                map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
                 addMarkers()
                 updateDistances()
             }
