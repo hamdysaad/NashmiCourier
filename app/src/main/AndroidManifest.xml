@@ -168,6 +168,12 @@
         </receiver>
 
 
+        <!-- Define your service -->
+        <service
+            android:name=".service.jobschedular.NetworkSchedulerService"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+
     </application>
 
 
