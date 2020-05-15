@@ -129,13 +129,13 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
             displayQueueOrders(queueList)
             // Hide swipe to refresh icon animation
-            swipeRefresh.isRefreshing = false
+//            swipeRefresh.isRefreshing = false
         })
 
         MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
             displayQueueOrders(queueList)
             // Hide swipe to refresh icon animation
-            swipeRefresh.isRefreshing = false
+//            swipeRefresh.isRefreshing = false
         })
 
     }
@@ -184,6 +184,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             activity!!.moveTaskToBack(true)
         })
 
+        swiperefreshOrderPanel.setOnRefreshListener {
+            fetchListQueue()
+            swiperefreshOrderPanel.isRefreshing = false
+        }
+
         tvNearby.setOnClickListener {
             if (filterType != NEARBY) {
                 filterType = NEARBY
@@ -200,7 +205,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             }
         }
 
-        swipeRefresh.setOnRefreshListener { fetchListQueue() }
+//        swipeRefresh.setOnRefreshListener { fetchListQueue() }
     }
 
     override fun onListQueueOrdersItemClick(position: Int) {

@@ -56,7 +56,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private lateinit var mProvider: HeatmapTileProvider
     private lateinit var mOverlay: TileOverlay
     private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private lateinit var currentLocationMarker: Marker
     private lateinit var map: GoogleMap
     private lateinit var currentLatLng: LatLng
     private lateinit var orderState: Response
@@ -103,6 +102,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             orderState = it.response
             isFromQueue = true
             displayReceivedOrder()
+            addMarkers()
         })
 
 
@@ -351,7 +351,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 return@setOnClickListener
             }
 
-            map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+            map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
         }
 
         btnAccept.setOnClickListener {
@@ -536,13 +536,34 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         map = googleMap
         setMapStyle(map, activity!!)
         detectCurrentLocation()
+        detectCurrentLocation()
         PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
     }
 
     private fun addMarkers() {
-        val markerOptions = MarkerOptions().position(currentLatLng)
-        markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
-        currentLocationMarker = map.addMarker(markerOptions)
+
+        //courier marker
+        map.addMarker(MarkerOptions().apply {
+            position(currentLatLng)
+            icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+        })
+
+
+        if (!::orderState.isInitialized)
+            return
+
+        //store marker
+        map.addMarker(MarkerOptions().apply {
+            position(LatLng(orderState.order.pickupLocation.latitude, orderState.order.pickupLocation.longitude))
+            icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_store))
+        })
+
+
+        //client marker
+        map.addMarker(MarkerOptions().apply {
+            position(LatLng(orderState.order.dropOffLocation.latitude, orderState.order.dropOffLocation.longitude))
+            icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_client))
+        })
     }
 
     private fun detectCurrentLocation() {
@@ -550,7 +571,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
             location?.let {
                 currentLatLng = LatLng(it.latitude, it.longitude)
-                map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
+                map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
                 addMarkers()
                 updateDistances()
             }

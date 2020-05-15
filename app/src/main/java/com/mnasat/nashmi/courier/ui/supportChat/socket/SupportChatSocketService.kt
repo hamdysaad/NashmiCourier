@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.IntentFilter
 import android.net.ConnectivityManager
-import android.os.Handler
 import android.os.IBinder
 import android.util.Log
 import androidx.lifecycle.LifecycleService
@@ -36,6 +35,7 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
     private lateinit var connection: HubConnection
     var isConnected: Boolean = false
 
+
     companion object {
         var instance: SupportChatSocketService? = null
         val connected = MutableLiveData<Boolean>()
@@ -60,6 +60,8 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
             connection.disconnect()
         } catch (e: Exception) {
         }
+
+
         Log.e(SOCKET_TAG, "service destroyed")
 
         unregisterReceiver(connectivityReceiver)
@@ -69,7 +71,19 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
         super.onStartCommand(intent, flags, startId)
 
         instance = this
+
         doConnectSocket()
+
+
+        //listen on internet connectivity
+        val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
+        registerReceiver(connectivityReceiver, filter)
+        connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
+            if (!isConnect!!) {
+                doConnectSocket()
+            }
+        })
+
         return START_NOT_STICKY
     }
 
@@ -137,47 +151,29 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
     }
 
 
+    internal inner class SocketConnection : Runnable {
+        override fun run() {
+            connection.connect()
+        }
+    }
+
+
     fun subscribe(event: String, eventListener: HubEventListener) {
         connection.subscribeToEvent(event, eventListener)
     }
 
-
-    @Synchronized
     private fun doConnectSocket() {
-        try {
-            if (!this::connection.isInitialized) {
-                val accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
-                connection = WebSocketHubConnectionP2(SUPPORT_SOCKET_URL, "Bearer $accessToken")
-                connectSocket()
-                listenBroadcastNetworkChangeListener()
-            } else if (!connection.isConnected) {
-                connectSocket();
-            }
-        } catch (e: java.lang.Exception) {
+        if (!isConnected) {
+            isConnected = true
+            val accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+            connection = WebSocketHubConnectionP2(SUPPORT_SOCKET_URL, "Bearer $accessToken")
+            val connect = SocketConnection()
+            Thread(connect).start()
+            connection.addListener(this)
+            subscribeConnectionInfo()
+            subscribeSocketError()
         }
     }
-
-    private fun listenBroadcastNetworkChangeListener() {
-        //Do register after 2sec to connection is prepare
-        Handler().postDelayed({
-            //listen on internet connectivity
-            registerReceiver(connectivityReceiver, IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"))
-            connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
-                if (isConnect) {
-                    doConnectSocket()
-                }
-            })
-        }, 2000)
-    }
-
-    private fun connectSocket() {
-        connection.connect()
-        connection.addListener(this)
-        subscribeConnectionInfo()
-        subscribeSocketError()
-
-    }
-
 
     private fun subscribeConnectionInfo() {
         val eventListener = HubEventListener {
