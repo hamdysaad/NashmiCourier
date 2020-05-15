@@ -180,6 +180,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             activity!!.moveTaskToBack(true)
         })
 
+        swiperefreshOrderPanel.setOnRefreshListener {
+            fetchListQueue()
+            swiperefreshOrderPanel.isRefreshing = false
+        }
+
         tvNearby.setOnClickListener {
             if (filterType != NEARBY) {
                 filterType = NEARBY
