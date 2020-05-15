@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
+import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
@@ -11,7 +12,7 @@ import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.RECEIVER_CONST
 import com.mnasat.nashmi.courier.utilis.*
-import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
+
 import kotlinx.coroutines.*
 import java.net.ConnectException
 import java.net.UnknownHostException
@@ -37,11 +38,10 @@ class ChatViewModel : ViewModel() {
 
     fun listenReceiveMessage() {
         if (SignalRService.instance != null) {
-            SignalRService.instance!!.subscribe(RECEIVE_MESSAGE, HubEventListener {
-                val responseObject: JsonObject? = it!!.arguments[0].asJsonObject
-                val msgResponse = Parser.getChatMessageFromJson(responseObject!!)
+            SignalRService.instance!!.subscribe(RECEIVE_MESSAGE, Action1 {
+                val msgResponse = Parser.getChatMessageFromJson(it)
                 handleReceivedMessage(msgResponse)
-                messageResponse.postValue(responseObject)
+                messageResponse.postValue(it)
             })
         }
     }

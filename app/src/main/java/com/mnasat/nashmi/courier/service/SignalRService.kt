@@ -2,17 +2,19 @@ package com.mnasat.nashmi.courier.service
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.IntentFilter
-import android.net.ConnectivityManager
 import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
+import android.system.Os.socket
 import android.util.Log
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
+import com.microsoft.signalr.Action
+import com.microsoft.signalr.Action1
+import com.microsoft.signalr.HubConnectionBuilder
+import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.socket.CONNECTION_INFO
 import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
@@ -22,28 +24,37 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.co
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.isInternetConnected
-import com.smartarmenia.dotnetcoresignalrclientjava.*
+import io.reactivex.Single
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import java.util.concurrent.TimeUnit
 
-class SignalRService : LifecycleService(), HubConnectionListener {
+
+class SignalRService : LifecycleService() {
 
 
-    private lateinit var connectivityReceiver: SocketConnectivityReceiver
-    private lateinit var connection: HubConnection
-    private var isConnected: Boolean = false
+    private lateinit var hubConnection: com.microsoft.signalr.HubConnection
 
 
     companion object {
         val connected = MutableLiveData<Boolean>()
         var instance: SignalRService? = null
         var connectionId: String = ""
+
+        //start service from any activity
+        fun startSignalRService() {
+            try {
+                val socketServiceIntent = Intent(context, SignalRService::class.java)
+                context.startService(socketServiceIntent)
+            } catch (e: Exception) {
+            }
+
+        }
     }
 
     override fun onCreate() {
         super.onCreate()
-        connectivityReceiver = SocketConnectivityReceiver()
     }
 
 
@@ -55,41 +66,30 @@ class SignalRService : LifecycleService(), HubConnectionListener {
     override fun onDestroy() {
         super.onDestroy()
         try {
-            connection.disconnect()
         } catch (e: Exception) {
         }
 
-
         Log.e(SOCKET_TAG, "service destroyed")
 
-        unregisterReceiver(connectivityReceiver)
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
-
         instance = this
-        doConnectSocket()
-
-        //listen on internet connectivity
-        val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
-        registerReceiver(connectivityReceiver, filter)
-        connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
-            if (!isConnect!!) {
-                doConnectSocket()
-            }
-        })
-
+        openSocket()
         return START_NOT_STICKY
     }
+
 
     fun sendMessage(event: String, parameters: Any) {
         FailedMessage.event = event
         FailedMessage.parameters = parameters
 
         try {
-            connection.invoke(event, parameters)
-            Log.e(SOCKET_TAG, "invoke Successfully : $event")
+            if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
+                hubConnection.invoke(event, parameters)
+                Log.e(SOCKET_TAG, "invoke Successfully : $event")
+            }
         } catch (e: RuntimeException) {
             onInvokeError(e)
         }
@@ -98,114 +98,102 @@ class SignalRService : LifecycleService(), HubConnectionListener {
     private fun onInvokeError(e: RuntimeException) {
         e.printStackTrace()
         Log.e(SOCKET_TAG, "invoke failed")
-        restartService()
+        openSocket()
     }
 
-
-    override fun onConnected() {
-        isConnected = true
-        connected.postValue(true)
-        sendFailedMessageIfFound()
-
-        Log.e(SOCKET_TAG, "socket connected")
-    }
 
     private fun sendFailedMessageIfFound() {
         if (FailedMessage.event.isEmpty()) {
             return
         }
 
-        connection.invoke(FailedMessage.event, FailedMessage.parameters)
+        if (hubConnection.connectionState == HubConnectionState.CONNECTED)
+            hubConnection.invoke(FailedMessage.event, FailedMessage.parameters)
         FailedMessage.clear()
     }
 
-    override fun onMessage(message: HubMessage?) {
-        message!!.arguments
+
+    fun subscribe(event: String, callback: Action1<JsonObject>) {
+        hubConnection.on(event, callback, JsonObject::class.java)
+        Log.e(SOCKET_TAG, "subscribe=$event")
     }
 
-    override fun onDisconnected() {
-        isConnected = false
-        Log.e(SOCKET_TAG, "socket disConnected")
-        restartService()
-
+    fun subscribe(event: String, callback: Action) {
+        hubConnection.on(event, callback)
+        Log.e(SOCKET_TAG, "subscribe=$event")
     }
 
-    override fun onError(exception: Exception?) {
+    fun subscribeString(event: String, callback: Action1<String>) {
+        hubConnection.on(event, callback, String::class.java)
+        Log.e(SOCKET_TAG, "subscribe=$event")
     }
 
-
-    internal inner class SocketConnection : Runnable {
-        override fun run() {
-            connection.connect()
-        }
-    }
-
-
-    fun subscribe(event: String, eventListener: HubEventListener) {
-        connection.subscribeToEvent(event, eventListener)
-    }
 
     private fun subscribeConnectionInfo() {
-        val eventListener = HubEventListener {
-            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
-            connectionId = infoObject!!.get("connectionId").asString
-            Log.e(SOCKET_TAG, "connectionId=$connectionId")
 
+        hubConnection.on(CONNECTION_INFO, { infoObject: JsonObject ->
+            Log.e(SOCKET_TAG, "$infoObject")
+            connectionId = infoObject.get("connectionId").asString
+        }, JsonObject::class.java)
 
-        }
-        connection.subscribeToEvent(CONNECTION_INFO, eventListener)
     }
 
     private fun subscribeSocketError() {
-        connection.subscribeToEvent(SOCKET_ERROR) {
-            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
-            val errorType = infoObject!!.get("errorType").asInt
+        hubConnection.on(SOCKET_ERROR, { infoObject: JsonObject ->
+            val errorType = infoObject.get("errorType").asInt
             if (errorType == INVALID_TOKEN) {
                 GlobalScope.launch(Dispatchers.Main) {
                     refreshAccessToken()
                     restartService()
                 }
             }
-        }
+        }, JsonObject::class.java)
     }
 
-    fun restartService() {
+    private fun restartService() {
         if (!isInternetConnected(NashmiApplication.instance?.applicationContext!!))
             return
-
         stopSelf()
         startSignalRService()
 
     }
 
+    @Synchronized
+    private fun openSocket() {
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
+        if (!this::hubConnection.isInitialized)
+            hubConnection = HubConnectionBuilder.create(SOCKET_URL)
+                    .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                    .build()
 
-    private fun doConnectSocket() {
-        if (!isConnected) {
-            try {
-                isConnected = true
-                val accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
-                connection = WebSocketHubConnectionP2(SOCKET_URL, "Bearer $accessToken")
-                val connect = SocketConnection()
-                Thread(connect).start()
-                connection.addListener(this)
-                subscribeConnectionInfo()
-                subscribeSocketError()
-            } catch (e: java.lang.Exception) {
-            }
 
+        val start = hubConnection.start()
+        start.doOnError { Log.e(SOCKET_TAG, "socket error" + it.printStackTrace()) }
+        start.doOnEvent { Log.e(SOCKET_TAG, "socket error" + it.printStackTrace()) }
+
+
+
+        hubConnection.keepAliveInterval = 100000
+        hubConnection.onClosed {
+            Log.e(SOCKET_TAG, "connection closed")
+            openSocket()
+            connected.postValue(false)
         }
-    }
 
 
-}
 
 
-//start service from any activity
-fun startSignalRService() {
-    try {
-        val socketServiceIntent = Intent(context, SignalRService::class.java)
-        context.startService(socketServiceIntent)
-    } catch (e: Exception) {
+        sendFailedMessageIfFound()
+        subscribeConnectionInfo()
+        subscribeSocketError()
+
+        connected.postValue(true)
+
+//        Handler(Looper.getMainLooper()).postDelayed({
+//            Log.e(SOCKET_TAG, if (hubConnection.connectionState === HubConnectionState.CONNECTED) "connection connected" else "connection error")
+//            connected.postValue(hubConnection.connectionState === HubConnectionState.CONNECTED)
+//        }, 3000)
+
     }
 
 }

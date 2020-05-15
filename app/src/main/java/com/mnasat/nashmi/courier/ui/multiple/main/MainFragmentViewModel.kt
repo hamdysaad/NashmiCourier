@@ -6,6 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
+import com.microsoft.signalr.Action
+import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -22,7 +24,7 @@ import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
-import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -76,48 +78,45 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenSocketError() {
-        SignalRService.instance?.subscribe(SOCKET_ERROR, HubEventListener {
-            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
-            val errorMessage = infoObject!!.get("message").asString
+        SignalRService.instance?.subscribe(SOCKET_ERROR, Action1 {
+            val errorMessage = it.get("message").asString
             socketErrorLiveData.postValue(errorMessage)
         })
     }
 
     private fun listenToOrderCanceled() {
-        SignalRService.instance?.subscribe(ORDERED_CANCELED, HubEventListener {
+        SignalRService.instance?.subscribe(ORDERED_CANCELED,  Action {
             isOrderCanceled.postValue(true)
         })
     }
 
     private fun listenCloseOrderBySystem() {
-        SignalRService.instance?.subscribe(CLOSE_ORDER_BY_SYSTEM, HubEventListener {
+        SignalRService.instance?.subscribe(CLOSE_ORDER_BY_SYSTEM, Action {
             closeOrderBySystemResponse.postValue(true)
         })
     }
 
     private fun listenOrderStatus() {
-        SignalRService.instance?.subscribe(ORDER_STATUS_UPDATED, HubEventListener {
-            val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
-            orderStatusResponse.postValue(statusObject!!)
+        SignalRService.instance?.subscribe(ORDER_STATUS_UPDATED, Action1 {
+            orderStatusResponse.postValue(it)
         })
     }
 
     private fun listenToStoreCanceled() {
-        SignalRService.instance?.subscribe(STORE_ORDER_CANCELED, HubEventListener {
+        SignalRService.instance?.subscribe(STORE_ORDER_CANCELED, Action {
             isStoreCanceled.postValue(true)
         })
     }
 
     private fun listenReceiveMessage() {
-        SignalRService.instance?.subscribe(RECEIVE_MESSAGE, HubEventListener {
+        SignalRService.instance?.subscribe(RECEIVE_MESSAGE, Action {
             receiveMessageResponse.postValue(true)
         })
     }
 
     private fun listenQueueList() {
-        SignalRService.instance?.subscribe(RECEIVE_LIST_QUEUE, HubEventListener {
-            val jsonArray = it!!.arguments[0].asJsonArray
-            val queueList = Parser.getOrdersListQueueFromJson(jsonArray.toString())
+        SignalRService.instance?.subscribe(RECEIVE_LIST_QUEUE, Action1 {
+            val queueList = Parser.getOrdersListQueueFromJson(it.toString())
             queueListLiveData.postValue(queueList)
         })
     }
@@ -129,67 +128,61 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenOrderReceived() {
-        SignalRService.instance?.subscribe(RECEIVED_ORDER, HubEventListener {
-            val jsonData = it!!.arguments[0].asJsonObject
-            val orderState = Parser.getClientDataFromJson(jsonData.toString())
+        SignalRService.instance?.subscribe(RECEIVED_ORDER, Action1 {
+            val orderState = Parser.getClientDataFromJson(it.toString())
             orderReceivedLiveData.postValue(orderState)
         })
     }
 
     private fun listenDismissOrder() {
-        SignalRService.instance?.subscribe(ORDERED_DISMISSED, HubEventListener {
-            if (it!!.arguments[0] != null) {
+        SignalRService.instance?.subscribe(ORDERED_DISMISSED, Action1 {
+            if (it != null) {
                 orderDismissLiveData.postValue(true)
             }
         })
     }
 
     private fun listenOrderDeclined() {
-        SignalRService.instance?.subscribe(ORDER_DECLINED, HubEventListener {
-            val statusObject: JsonObject? = it!!.arguments[0].asJsonObject
-            orderDeclinedLiveData.postValue(statusObject!!)
+        SignalRService.instance?.subscribe(ORDER_DECLINED, Action1 {
+            orderDeclinedLiveData.postValue(it)
         })
     }
 
     private fun listenOrderManualAssigned() {
-        SignalRService.instance?.subscribe(DRIVER_ACCEPTED_ORDER, HubEventListener {
+        SignalRService.instance?.subscribeString(DRIVER_ACCEPTED_ORDER, Action1 {
             driverAcceptedOrderLiveData.postValue(true)
         })
     }
 
     private fun listenAddToQueue() {
-        SignalRService.instance?.subscribe(ITEM_ADDED_TO_LIST_QUEUE, HubEventListener {
-            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
-            val orderId = jsonObject!!.get("orderId").asString
-            val latitude = jsonObject.get("latitude").asDouble
-            val longitude = jsonObject.get("longitude").asDouble
+        SignalRService.instance?.subscribe(ITEM_ADDED_TO_LIST_QUEUE, Action1 {
+            val orderId = it.get("orderId").asString
+            val latitude = it.get("latitude").asDouble
+            val longitude = it.get("longitude").asDouble
             addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
         })
     }
 
     private fun listenAddToOrderQueue() {
-        SignalRService.instance?.subscribe(ADD_TO_ORDER_QUEUE, HubEventListener {
-            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
+        SignalRService.instance?.subscribe(ADD_TO_ORDER_QUEUE, Action1 {
             Log.v("orderQueueTest", "ADD_TO_ORDER_QUEUE")
-            val queueItem = Parser.getQueueItemFromJson(jsonObject!!)
+            val queueItem = Parser.getQueueItemFromJson(it!!)
             addToOrderQueueLiveData.postValue(queueItem)
         })
     }
 
     private fun listenAddToHitMap() {
-        SignalRService.instance?.subscribe(ADD_TO_HIT_MAP, HubEventListener {
-            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
-            val orderId = jsonObject!!.get("orderId").asString
-            val latitude = jsonObject.get("latitude").asDouble
-            val longitude = jsonObject.get("longitude").asDouble
+        SignalRService.instance?.subscribe(ADD_TO_HIT_MAP, Action1 {
+            val orderId = it!!.get("orderId").asString
+            val latitude = it.get("latitude").asDouble
+            val longitude = it.get("longitude").asDouble
             addedToHeatMapLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
         })
     }
 
     private fun listenRemoveFromQueue() {
-        SignalRService.instance?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, HubEventListener {
-            val jsonObject: JsonObject? = it!!.arguments[0].asJsonObject
-            val orderId = jsonObject!!.get("orderId").asString
+        SignalRService.instance?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, Action1 {
+            val orderId = it.get("orderId").asString
             removedFromQueueLiveData.postValue(orderId)
         })
     }

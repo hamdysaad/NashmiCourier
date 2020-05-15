@@ -4,9 +4,10 @@ import android.location.Location
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.microsoft.signalr.Action
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.RECEIVE_MESSAGE
-import com.smartarmenia.dotnetcoresignalrclientjava.HubEventListener
+
 
 
 class SharedViewModel : ViewModel() {
@@ -47,7 +48,7 @@ class SharedViewModel : ViewModel() {
     }
 
     fun listenReceiveMessage() {
-        mSocketService?.subscribe(RECEIVE_MESSAGE, HubEventListener {
+        mSocketService?.subscribe(RECEIVE_MESSAGE, Action {
             receiveMessageResponse.postValue(true)
         })
     }

@@ -1,38 +1,32 @@
 package com.mnasat.nashmi.courier.ui.activity.base
 
+//import io.intercom.android.sdk.Intercom
+/*import cafe.adriel.androidaudioconverter.AndroidAudioConverter
+import cafe.adriel.androidaudioconverter.callback.ILoadCallback*/
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.job.JobInfo
+import android.app.job.JobScheduler
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
-import android.content.ServiceConnection
-import android.content.pm.ActivityInfo
+import android.content.IntentFilter
+import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
-import android.os.IBinder
+import android.widget.Toast
+import androidx.annotation.RequiresApi
 import com.appizona.yehiahd.fastsave.FastSave
-import com.crashlytics.android.Crashlytics
 import com.google.android.gms.maps.MapsInitializer
-import com.google.android.gms.tasks.OnCompleteListener
-import com.google.firebase.iid.FirebaseInstanceId
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
-import com.mnasat.nashmi.courier.utilis.CHANNEL_CLICK
-import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
-import com.mnasat.nashmi.courier.utilis.PrefsUtils
-import io.fabric.sdk.android.Fabric
-//import io.intercom.android.sdk.Intercom
-import android.app.AlarmManager
-import android.app.PendingIntent
-/*import cafe.adriel.androidaudioconverter.AndroidAudioConverter
-import cafe.adriel.androidaudioconverter.callback.ILoadCallback*/
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.service.jobschedular.NetworkSchedulerService
+import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 
 
 class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks {
@@ -85,9 +79,24 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
         createNotificationChannel(CHANNEL_ID)
         FCMManager.prepareFCMToken(baseContext)
         subscribeMainTopic()
+        scheduleNetworkAlarmJob()
+
 
 //        initAudioConverter()
 
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    private fun scheduleNetworkAlarmJob() {
+        val myJob = JobInfo.Builder(0, ComponentName(this, NetworkSchedulerService::class.java))
+                .setRequiresCharging(true)
+                .setMinimumLatency(1000)
+                .setOverrideDeadline(2000)
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setPersisted(true)
+                .build()
+        val jobScheduler = getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
+        jobScheduler.schedule(myJob)
     }
 
 /*    private fun initAudioConverter(){

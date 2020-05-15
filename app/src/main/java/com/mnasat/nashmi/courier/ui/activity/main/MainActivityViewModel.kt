@@ -25,10 +25,10 @@ class MainActivityViewModel : ViewModel() {
     var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
 
-  /*  fun getDriverState() {
-        mLDDriverStateResponse = mainActivityRepo.getDriverStates()
-    }
-*/
+    /*  fun getDriverState() {
+          mLDDriverStateResponse = mainActivityRepo.getDriverStates()
+      }
+  */
 
 
     fun getDriverStates() {
