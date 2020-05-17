@@ -27,6 +27,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+
     <TextView
         android:id="@+id/tvHighestPrice"
         android:layout_width="120dp"
@@ -45,31 +46,6 @@
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toEndOf="@+id/tvNearby"
         app:layout_constraintTop_toTopOf="@+id/tvNearby" />
-
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/swiperefreshOrderPanel"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvHighestPrice">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvListQueue"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:background="@drawable/snow_top_cornered_bg"
-            android:padding="0dp"
-            android:visibility="visible"
-
-            tools:listitem="@layout/item_queue_order">
-
-        </androidx.recyclerview.widget.RecyclerView>
-
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/emptyViewContainer"
@@ -112,5 +88,31 @@
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swiperefreshOrderPanel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvHighestPrice">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvListQueue"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@drawable/snow_top_cornered_bg"
+            android:padding="0dp"
+            android:visibility="visible"
+
+            tools:listitem="@layout/item_queue_order">
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

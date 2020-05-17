@@ -122,10 +122,14 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
         mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
             displayQueueOrders(queueList)
+            // Hide swipe to refresh icon animation
+//            swipeRefresh.isRefreshing = false
         })
 
         MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
             displayQueueOrders(queueList)
+            // Hide swipe to refresh icon animation
+//            swipeRefresh.isRefreshing = false
         })
 
     }
@@ -194,6 +198,8 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
                 fetchListQueue()
             }
         }
+
+//        swipeRefresh.setOnRefreshListener { fetchListQueue() }
     }
 
     override fun onListQueueOrdersItemClick(position: Int) {
