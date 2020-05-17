@@ -7,6 +7,8 @@
 
 
 
+    <argument android:name="chosenBank"
+        app:argType="com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item"/>
 
     <fragment
         android:id="@+id/faqFragment"
@@ -159,8 +161,13 @@
         tools:layout="@layout/fragment_order_panel" />
     <fragment
         android:id="@+id/accountDetailsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.acountDetails.AccountDetailsFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.selectAccount.SelectAccountFragment"
         android:label="fragment_account_details"
-        tools:layout="@layout/fragment_account_details" />
+        tools:layout="@layout/fragment_select_account" />
+    <fragment
+        android:id="@+id/confirmTransactionFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ConfirmTransactionFragment"
+        android:label="fragment_confirm_transaction"
+        tools:layout="@layout/fragment_confirm_transaction" />
 
 </navigation>

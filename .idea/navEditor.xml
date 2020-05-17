@@ -161,6 +161,18 @@
                       </LayoutPositions>
                     </value>
                   </entry>
+                  <entry key="confirmTransactionFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="-1709" />
+                            <option name="y" value="-901" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
                   <entry key="faqFragment">
                     <value>
                       <LayoutPositions>

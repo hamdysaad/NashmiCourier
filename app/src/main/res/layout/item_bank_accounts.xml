@@ -4,9 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="15dp"
-    android:background="@drawable/bank_item_account_bg"
-    android:elevation="5dp">
+
+    >
 
 
     <LinearLayout
@@ -14,6 +13,8 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="end"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
         android:visibility="gone"
         android:orientation="horizontal">
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -71,27 +72,31 @@
         android:id="@+id/bankDetailsContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:elevation="1dp"
+        android:elevation="5dp"
+        android:layout_margin="15dp"
         android:visibility="visible"
-        android:background="@color/whitesmoke">
+        android:background="@drawable/bank_item_account_bg"
+>
 
         <TextView
             android:id="@+id/textView36"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="30dp"
+            android:layout_marginTop="5dp"
             android:text="@string/bank_name"
             android:textColor="@color/outer_space"
-            app:layout_constraintBottom_toBottomOf="@+id/tvBankName"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.15"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tvBankName" />
+            app:layout_constraintTop_toTopOf="parent" />
+
 
         <TextView
             android:id="@+id/tvBankName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginStart="25dp"
+            android:layout_marginTop="7dp"
             android:background="@drawable/gray_border_cornered_bg"
             android:ems="10"
             android:hint="@string/bank_name_"
@@ -101,27 +106,26 @@
             android:paddingBottom="8dp"
             android:textColor="@color/outer_space"
             android:textColorHint="@color/whitesmoke"
-            app:layout_constraintStart_toEndOf="@+id/textView36"
-            app:layout_constraintTop_toTopOf="parent" />
-
+            app:layout_constraintStart_toStartOf="@+id/textView36"
+            app:layout_constraintTop_toBottomOf="@+id/textView36" />
 
         <TextView
             android:id="@+id/textView38"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
             android:text="@string/acc_no"
             android:textColor="@color/outer_space"
-            app:layout_constraintBottom_toBottomOf="@+id/tvAccountNumber"
             app:layout_constraintStart_toStartOf="@+id/textView36"
-            app:layout_constraintTop_toTopOf="@+id/tvAccountNumber" />
+            app:layout_constraintTop_toBottomOf="@+id/tvBankName" />
 
         <TextView
             android:id="@+id/tvAccountNumber"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp"
+            android:layout_marginStart="25dp"
+            android:layout_marginTop="7dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/gray_border_cornered_bg"
             android:ems="10"
             android:hint="@string/bank_name_"
@@ -132,17 +136,17 @@
             android:textColor="@color/outer_space"
             android:textColorHint="@color/whitesmoke"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/textView36"
-            app:layout_constraintTop_toBottomOf="@+id/tvBankName" />
+            app:layout_constraintStart_toStartOf="@+id/textView38"
+            app:layout_constraintTop_toBottomOf="@+id/textView38" />
 
         <ImageView
             android:id="@+id/ivPrimary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="30dp"
-            app:layout_constraintBottom_toTopOf="@+id/tvAccountNumber"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/tvBankName"
-            app:layout_constraintTop_toBottomOf="@+id/tvBankName"
+            app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_primary_dimmed" />
 
 

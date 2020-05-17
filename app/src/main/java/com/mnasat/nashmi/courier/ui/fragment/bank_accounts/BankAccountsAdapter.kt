@@ -7,10 +7,8 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.annotation.NonNull
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenViewHolder
-import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import kotlinx.android.synthetic.main.item_bank_accounts.view.*
@@ -23,6 +21,7 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
     interface OnBankAccountAdapterListener {
         fun onItemRemoved(position: Int, bankId: String)
         fun onSetPrimary(position: Int, oldPosition: Int, accountId: String)
+        fun onClick(position: Int)
     }
 
     var primaryAccountPosition = -1
@@ -38,7 +37,7 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
         holder.tvBankName.text = bankAccountsList[position].bankName
         holder.tvAccountNumber.text = bankAccountsList[position].number
 
-        if (bankAccountsList[position].isPrimary) {
+        if (bankAccountsList[position].isPrimary!!) {
             primaryAccountPosition = position
             holder.ivPrimary.setImageResource(R.drawable.ic_primary_active)
         } else {
@@ -47,7 +46,7 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
 
         holder.deleteButton.setOnClickListener {
             try {
-                mListener.onItemRemoved(position, bankAccountsList[position].id)
+                mListener.onItemRemoved(position, bankAccountsList[position].id!!)
 
             } catch (e: IndexOutOfBoundsException) {
                 e.printStackTrace()
@@ -56,12 +55,17 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
 
         holder.setPrimaryBtn.setOnClickListener {
             try {
-                mListener.onSetPrimary(position, primaryAccountPosition, bankAccountsList[position].id)
+                mListener.onSetPrimary(position, primaryAccountPosition, bankAccountsList[position].id!!)
             } catch (e: Exception) {
             }
         }
 
-
+        holder.bankDetailsContainer.setOnClickListener {
+            try {
+                mListener.onClick(position)
+            } catch (e: Exception) {
+            }
+        }
     }
 
     override fun getItemCount(): Int {

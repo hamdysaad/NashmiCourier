@@ -39,6 +39,9 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         model.setPrimaryBankAccount(accountId)
     }
 
+    override fun onClick(position: Int) {
+    }
+
     override fun onItemRemoved(position: Int, bankId: String) {
         dialog?.show()
         deletedBankItemPosition = position

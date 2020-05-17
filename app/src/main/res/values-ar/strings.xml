@@ -465,6 +465,17 @@
     <string name="order_from_nearest_pharmacy">الطلب من اقرب صيدلية في الطريق</string>
     <string name="order_from_nearest_gorcery">الطلب من اقرب سوبر ماركت في الطريق</string>
     <string name="money_withdraw">سحب الرصيد</string>
+    <string name="available_bank_only">متاح الان فقط السحب من البنك الاهلي التجاري</string>
+    <string name="available_balance">الرصيد المتاح للسحب</string>
+    <string name="please_insert_the_amount_to_be_transferred">ادخل المبلغ المراد تحويلة</string>
+    <string name="example_50_sar">مثال 50 SAR</string>
+    <string name="money_will_be_transferred_to_the_following_bank_account">سيتم التحويل الي الحساب الاتي</string>
+    <string name="transfer">تحويل</string>
+    <string name="money_sent">تم ارسال المعامله للبنك بملغ</string>
+    <string name="money_not_sent">ناسف تعذر تحويل الملغ</string>
+    <string name="money_valid_for_withdrawal">الرصيد القابل للسحب</string>
+    <string name="check_account_number">حاول مرة اخري وتاكد من رقم الحساب</string>
+    <string name="RAS">ريال</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

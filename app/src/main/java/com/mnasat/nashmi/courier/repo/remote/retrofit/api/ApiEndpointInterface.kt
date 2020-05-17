@@ -56,6 +56,8 @@ import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
+import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
+import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
@@ -220,6 +222,8 @@ interface ApiEndpointInterface {
             @Query("PageSize") PageSize: Int = 100000
     ): Deferred<Response<TransactionHistoryResponse>>
 
+    @GET("payments/api/1/BalanceClaim/UserClaimRequest")
+    fun claimMoney(@Body request: UserClaimRequest): Deferred<Response<UserClaimResponse>>
 
     @POST(ApiUrls.BANK_ACCOUNT)
     fun createBankAccount(@Body request: BankAccountModel): Observable<Response<CreateBankAccountResponse>>

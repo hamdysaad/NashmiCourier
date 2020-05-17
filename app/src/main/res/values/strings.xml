@@ -455,7 +455,18 @@
     <string name="you_can_retry_now">You can retry now</string>
     <string name="order_from_nearest_pharmacy">Order form nearest pharmacy in way</string>
     <string name="order_from_nearest_gorcery">Order form nearest gorcery in way</string>
-    <string name="money_withdraw">Money Withdraw</string>
+    <string name="money_withdraw">Money Withdrawal</string>
+    <string name="available_bank_only">Withdrawal is available only through National Commercial Bank"</string>
+    <string name="available_balance">Available Balance</string>
+    <string name="please_insert_the_amount_to_be_transferred">Please insert the amount to be transferred</string>
+    <string name="example_50_sar">example 50 SAR</string>
+    <string name="money_will_be_transferred_to_the_following_bank_account">Money will be transferred to the following account</string>
+    <string name="transfer">Transfer</string>
+    <string name="money_sent">Amount Sent to the bank is</string>
+    <string name="money_not_sent">Money transfer failed</string>
+    <string name="money_valid_for_withdrawal">Money valid for withdrawal is</string>
+    <string name="check_account_number">Please try again and check the account number</string>
+    <string name="RAS">RAS</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

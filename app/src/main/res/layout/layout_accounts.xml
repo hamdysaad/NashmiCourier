@@ -33,7 +33,7 @@
             android:layout_marginTop="15dp"
             android:layout_marginBottom="11dp"
             android:text="Home 1"
-            android:textColor="@color/black"
+            android:textColor="@color/pastol_grey"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/radioButtonCash"
@@ -41,14 +41,13 @@
             app:layout_constraintTop_toTopOf="parent" />
 
 
-        <RadioButton
+        <ImageView
             android:id="@+id/radioButtonCash"
             android:layout_width="35dp"
             android:layout_height="35dp"
             android:layout_marginEnd="10dp"
             android:clickable="false"
-            android:elevation="5dp"
-            android:theme="@style/radioButtonTheme"
+            android:src="@drawable/ic_checked_disabled"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -64,22 +63,19 @@
         android:layout_marginStart="15dp"
         android:layout_marginTop="20dp"
         android:layout_marginEnd="15dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="15dp"
         android:background="@drawable/accounts_item_background_grey"
         android:elevation="5dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/textView23"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/layout_withdraw_cash">
-
-
 
 
         <TextView
             android:id="@+id/tvWithdrawBankTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-
             android:layout_marginStart="15dp"
             android:text="Home 1"
             android:textColor="@color/black"
@@ -89,14 +85,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <RadioButton
+        <ImageView
             android:id="@+id/radioButtonBank"
             android:layout_width="35dp"
             android:layout_height="35dp"
             android:layout_marginEnd="10dp"
             android:clickable="false"
-            android:elevation="5dp"
-            android:theme="@style/radioButtonTheme"
+            android:src="@drawable/ic_checked_orange"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -105,6 +100,17 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <TextView
+        android:id="@+id/textView23"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="25dp"
+        android:textSize="11sp"
+        android:textColor="@color/battleship_grey"
+        android:text="@string/available_bank_only"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
