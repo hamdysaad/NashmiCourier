@@ -455,6 +455,7 @@
     <string name="you_can_retry_now">You can retry now</string>
     <string name="order_from_nearest_pharmacy">Order form nearest pharmacy in way</string>
     <string name="order_from_nearest_gorcery">Order form nearest gorcery in way</string>
+    <string name="money_withdraw">Money Withdraw</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

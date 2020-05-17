@@ -68,6 +68,18 @@
             <LayoutPositions>
               <option name="myPositions">
                 <map>
+                  <entry key="accountDetailsFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="-1037" />
+                            <option name="y" value="-919" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
                   <entry key="balancePerDayFragment">
                     <value>
                       <LayoutPositions>
