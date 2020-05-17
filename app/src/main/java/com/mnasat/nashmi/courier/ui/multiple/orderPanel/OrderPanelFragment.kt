@@ -75,8 +75,6 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         if (!NetworkingUtils.isNetworkConnected)
             return
 
-        if (!MainActivity.instance?.isConnected!!)
-            return
 
         val latLng = MainFragment.instance?.currentLatLng
 
@@ -99,10 +97,6 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
-            if (!MainActivity.instance?.isConnected!!) {
-                hideOrdersList()
-                return@Observer
-            }
 
             if (queue.contains(addedItem))
                 return@Observer
