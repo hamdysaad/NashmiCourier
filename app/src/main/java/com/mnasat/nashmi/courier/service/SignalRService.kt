@@ -116,15 +116,16 @@ class SignalRService : LifecycleService() {
     fun subscribe(event: String, callback: Action1<JsonObject>) {
         hubConnection.on(event, callback, JsonObject::class.java)
         Log.e(SOCKET_TAG, "subscribe=$event")
+
+    }
+
+    fun subscribeAction1Object(event: String, callback: Action1<Object>) {
+        hubConnection.on(event, callback, Object::class.java)
+        Log.e(SOCKET_TAG, "subscribe=$event")
     }
 
     fun subscribe(event: String, callback: Action) {
         hubConnection.on(event, callback)
-        Log.e(SOCKET_TAG, "subscribe=$event")
-    }
-
-    fun subscribeString(event: String, callback: Action1<String>) {
-        hubConnection.on(event, callback, String::class.java)
         Log.e(SOCKET_TAG, "subscribe=$event")
     }
 
@@ -161,38 +162,34 @@ class SignalRService : LifecycleService() {
     @Synchronized
     private fun openSocket() {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
-        if (!this::hubConnection.isInitialized)
-            hubConnection = HubConnectionBuilder.create(SOCKET_URL)
-                    .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
-                    .build()
-
+//        if (!this::hubConnection.isInitialized)
+        hubConnection = HubConnectionBuilder.create(SOCKET_URL)
+                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                .build()
 
         val start = hubConnection.start()
-        start.doOnError { Log.e(SOCKET_TAG, "socket error" + it.printStackTrace()) }
-        start.doOnEvent { Log.e(SOCKET_TAG, "socket error" + it.printStackTrace()) }
+        start.doOnEvent {
+            Log.e(SOCKET_TAG, "socket event ")
+            it?.printStackTrace()
+        }.doOnError {
+            Log.e(SOCKET_TAG, "socket error ")
+            it.printStackTrace()
+        }.doOnTerminate{
+            Log.e(SOCKET_TAG, "socket terminate ")
+        }.blockingAwait()
 
-
-
-        hubConnection.keepAliveInterval = 100000
+        hubConnection.keepAliveInterval = 10000000
+        hubConnection.serverTimeout=10000000
         hubConnection.onClosed {
             Log.e(SOCKET_TAG, "connection closed")
             openSocket()
             connected.postValue(false)
         }
 
-
-
-
         sendFailedMessageIfFound()
         subscribeConnectionInfo()
         subscribeSocketError()
-
         connected.postValue(true)
-
-//        Handler(Looper.getMainLooper()).postDelayed({
-//            Log.e(SOCKET_TAG, if (hubConnection.connectionState === HubConnectionState.CONNECTED) "connection connected" else "connection error")
-//            connected.postValue(hubConnection.connectionState === HubConnectionState.CONNECTED)
-//        }, 3000)
 
     }
 

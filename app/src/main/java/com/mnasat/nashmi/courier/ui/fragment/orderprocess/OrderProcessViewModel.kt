@@ -73,7 +73,7 @@ class OrderProcessViewModel : ViewModel() {
 
 
     fun listenReceiveMessage() {
-        mSocketService?.subscribe(RECEIVE_MESSAGE, Action  {
+        mSocketService?.subscribeAction1Object(RECEIVE_MESSAGE, Action1  {
             receiveMessageResponse.postValue(true)
         })
     }
@@ -99,7 +99,7 @@ class OrderProcessViewModel : ViewModel() {
 
 
     fun listenCloseOrderBySystem() {
-        mSocketService?.subscribe(CLOSE_ORDER_BY_SYSTEM, Action  {
+        mSocketService?.subscribeAction1Object(CLOSE_ORDER_BY_SYSTEM, Action1  {
             Log.d(TAG, "Socket Order closed by system")
             closeOrderBySystemResponse.postValue(true)
         })
@@ -107,7 +107,7 @@ class OrderProcessViewModel : ViewModel() {
 
 
     fun listenOrderReassignedBySupport() {
-        mSocketService?.subscribe(ORDER_REASSIGNED_BY_SUPPORT, Action  {
+        mSocketService?.subscribeAction1Object(ORDER_REASSIGNED_BY_SUPPORT, Action1  {
             Log.d(TAG, "Order closed by support")
             closeOrderBySystemResponse.postValue(true)
         })
@@ -180,13 +180,12 @@ class OrderProcessViewModel : ViewModel() {
 
     fun subscribeSocketError() {
         mSocketService?.subscribe(SOCKET_ERROR, Action1  {
-
-            val errorType = it!!.get("errorType").asInt
-            val message = it.get("message").asString
-            Log.e(TAG, "errorType=$errorType")
-            Log.e(TAG, "message=$message")
-            if (errorType == DISALLOWED_OPERATION) {
-                socketErrorType.postValue(errorType)
+                val errorType = it.get("errorType").asInt
+                val message = it.get("message").asString
+                Log.e(TAG, "errorType=$errorType")
+                Log.e(TAG, "message=$message")
+                if (errorType == DISALLOWED_OPERATION) {
+                    socketErrorType.postValue(errorType)
             }
         })
     }

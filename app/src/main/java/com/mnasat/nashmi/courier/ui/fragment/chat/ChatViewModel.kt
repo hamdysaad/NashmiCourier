@@ -39,9 +39,9 @@ class ChatViewModel : ViewModel() {
     fun listenReceiveMessage() {
         if (SignalRService.instance != null) {
             SignalRService.instance!!.subscribe(RECEIVE_MESSAGE, Action1 {
-                val msgResponse = Parser.getChatMessageFromJson(it)
-                handleReceivedMessage(msgResponse)
-                messageResponse.postValue(it)
+                    val msgResponse = Parser.getChatMessageFromJson(it)
+                    handleReceivedMessage(msgResponse)
+                    messageResponse.postValue(it)
             })
         }
     }

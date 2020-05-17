@@ -79,19 +79,20 @@ class MainFragmentViewModel : ViewModel() {
 
     private fun listenSocketError() {
         SignalRService.instance?.subscribe(SOCKET_ERROR, Action1 {
-            val errorMessage = it.get("message").asString
-            socketErrorLiveData.postValue(errorMessage)
+
+                val errorMessage = it.get("message").asString
+                socketErrorLiveData.postValue(errorMessage)
         })
     }
 
     private fun listenToOrderCanceled() {
-        SignalRService.instance?.subscribe(ORDERED_CANCELED,  Action {
+        SignalRService.instance?.subscribeAction1Object(ORDERED_CANCELED, Action1{
             isOrderCanceled.postValue(true)
         })
     }
 
     private fun listenCloseOrderBySystem() {
-        SignalRService.instance?.subscribe(CLOSE_ORDER_BY_SYSTEM, Action {
+        SignalRService.instance?.subscribeAction1Object(CLOSE_ORDER_BY_SYSTEM, Action1{
             closeOrderBySystemResponse.postValue(true)
         })
     }
@@ -103,13 +104,13 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenToStoreCanceled() {
-        SignalRService.instance?.subscribe(STORE_ORDER_CANCELED, Action {
+        SignalRService.instance?.subscribeAction1Object(STORE_ORDER_CANCELED, Action1 {
             isStoreCanceled.postValue(true)
         })
     }
 
     private fun listenReceiveMessage() {
-        SignalRService.instance?.subscribe(RECEIVE_MESSAGE, Action {
+        SignalRService.instance?.subscribeAction1Object(RECEIVE_MESSAGE, Action1 {
             receiveMessageResponse.postValue(true)
         })
     }
@@ -149,41 +150,42 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenOrderManualAssigned() {
-        SignalRService.instance?.subscribeString(DRIVER_ACCEPTED_ORDER, Action1 {
+        SignalRService.instance?.subscribeAction1Object(DRIVER_ACCEPTED_ORDER, Action1 {
             driverAcceptedOrderLiveData.postValue(true)
         })
     }
 
     private fun listenAddToQueue() {
         SignalRService.instance?.subscribe(ITEM_ADDED_TO_LIST_QUEUE, Action1 {
-            val orderId = it.get("orderId").asString
-            val latitude = it.get("latitude").asDouble
-            val longitude = it.get("longitude").asDouble
-            addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+
+                val orderId = it.get("orderId").asString
+                val latitude = it.get("latitude").asDouble
+                val longitude = it.get("longitude").asDouble
+                addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
         })
     }
 
     private fun listenAddToOrderQueue() {
         SignalRService.instance?.subscribe(ADD_TO_ORDER_QUEUE, Action1 {
-            Log.v("orderQueueTest", "ADD_TO_ORDER_QUEUE")
-            val queueItem = Parser.getQueueItemFromJson(it!!)
-            addToOrderQueueLiveData.postValue(queueItem)
+                Log.v("orderQueueTest", "ADD_TO_ORDER_QUEUE")
+                val queueItem = Parser.getQueueItemFromJson(it!!)
+                addToOrderQueueLiveData.postValue(queueItem)
         })
     }
 
     private fun listenAddToHitMap() {
         SignalRService.instance?.subscribe(ADD_TO_HIT_MAP, Action1 {
-            val orderId = it!!.get("orderId").asString
-            val latitude = it.get("latitude").asDouble
-            val longitude = it.get("longitude").asDouble
-            addedToHeatMapLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+                val orderId = it.get("orderId").asString
+                val latitude = it.get("latitude").asDouble
+                val longitude = it.get("longitude").asDouble
+                addedToHeatMapLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
         })
     }
 
     private fun listenRemoveFromQueue() {
         SignalRService.instance?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, Action1 {
-            val orderId = it.get("orderId").asString
-            removedFromQueueLiveData.postValue(orderId)
+                val orderId = it.get("orderId").asString
+                removedFromQueueLiveData.postValue(orderId)
         })
     }
 
