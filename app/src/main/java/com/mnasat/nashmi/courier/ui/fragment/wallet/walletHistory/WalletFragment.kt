@@ -237,6 +237,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         if (transaction !is TransactionItem)
             return
 
+        
         val intent = Intent(context, TransactionDetailsActivity::class.java)
         intent.putExtra(ARG_TRANASCTION_DETAILS, transaction)
         startActivity(intent)
