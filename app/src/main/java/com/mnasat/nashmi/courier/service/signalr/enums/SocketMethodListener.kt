@@ -1,0 +1,24 @@
+package com.mnasat.nashmi.courier.service.signalr.enums
+
+enum class SocketMethodListener(var method: String) {
+    RECEIVED_ORDER("RecievedOrder"),
+    RECEIVE_MESSAGE("ReceiveMessage"),
+    DRIVER_ACCEPTED_ORDER("DriverAcceptedOrder"),
+    CONNECTION_INFO("ConnectionInfo"),
+    ORDER_STATUS_UPDATED("OrderStatusUpdated"),
+    ORDERS_HIT_MAP("OrdersHitMap"),
+    ORDER_DECLINED("OrderDeclined"),
+    ORDERED_DISMISSED("DismissOrder"),
+    ORDERED_CANCELED("OrderCanceled"),
+    STORE_ORDER_CANCELED("StoreOrderCanceled"),
+    INVOICE_ISSUED("InvoiceIssued"),
+    INVOICE_ISSUED_UPDATED("InvoiceIssuedUpdated"),
+    CLOSE_ORDER_BY_SYSTEM("CloseOrderBySystem"),
+    ORDER_REASSIGNED_BY_SUPPORT("OrderReAssignedBySupport"),
+    RECEIVE_LIST_QUEUE("ReceiveQueueOrder"),
+    REMOVE_ORDER_FROM_LIST_QUEUE("RemoveFromQueue"),
+    ITEM_ADDED_TO_LIST_QUEUE("AddToQueue"),
+    ADD_TO_ORDER_QUEUE("AddToOrderQueue"),
+    ADD_TO_HIT_MAP("AddToHitMap"),
+    SOCKET_ERROR("SocketError")
+}

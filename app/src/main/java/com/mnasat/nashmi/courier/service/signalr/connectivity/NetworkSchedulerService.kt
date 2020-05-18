@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.service.jobschedular
+package com.mnasat.nashmi.courier.service.signalr.connectivity
 
 import android.app.Service
 import android.app.job.JobParameters
@@ -7,7 +7,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.util.Log
-import com.mnasat.nashmi.courier.service.jobschedular.ConnectivityReceiver.ConnectivityReceiverListener
+import com.mnasat.nashmi.courier.service.signalr.connectivity.ConnectivityReceiver.ConnectivityReceiverListener
 
 class NetworkSchedulerService : JobService(), ConnectivityReceiverListener {
     private var mConnectivityReceiver: ConnectivityReceiver? = null

@@ -126,7 +126,7 @@ dependencies {
 
     //Google directions
     implementation 'com.google.maps:google-maps-services:0.9.1'
-    implementation 'org.slf4j:slf4j-simple:1.7.25'
+
 
     //Glide
     implementation 'com.github.bumptech.glide:glide:4.10.0'
@@ -182,6 +182,7 @@ dependencies {
 
     //signalR
     implementation 'com.microsoft.signalr:signalr:3.0.0'
+    implementation group: 'org.slf4j', name: 'slf4j-android', version: '1.7.7'
 
 
     implementation 'com.google.firebase:firebase-crash:16.2.1'

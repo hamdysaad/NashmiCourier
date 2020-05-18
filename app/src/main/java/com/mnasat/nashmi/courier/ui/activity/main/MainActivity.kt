@@ -47,8 +47,8 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.service.SignalRService
-import com.mnasat.nashmi.courier.service.SignalRService.Companion.startSignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService.Companion.startSignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
@@ -239,7 +239,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             BACK -> popUpFragment()
         }
     }
-
 
 
     override fun onOrderProcessFragmentInteract() {
@@ -711,10 +710,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             checkFloatingButtonOverlayPermission()
 
             rateDialog = null
-            unregisterReceiver(mSocketOrderReceived)
-            unregisterReceiver(mSocketLocationUpdated)
-            unregisterReceiver(mFCMWalletUpdated)
-            unregisterReceiver(BatteryUtils.mBatInfoReceiver)
+            if (mSocketOrderReceived.isOrderedBroadcast)
+                unregisterReceiver(mSocketOrderReceived)
+            if (mSocketLocationUpdated.isOrderedBroadcast)
+                unregisterReceiver(mSocketLocationUpdated)
+            if (mFCMWalletUpdated.isOrderedBroadcast)
+                unregisterReceiver(mFCMWalletUpdated)
+            if (BatteryUtils.mBatInfoReceiver.isOrderedBroadcast)
+                unregisterReceiver(BatteryUtils.mBatInfoReceiver)
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }

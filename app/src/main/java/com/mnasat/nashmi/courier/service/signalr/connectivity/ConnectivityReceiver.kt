@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.service.jobschedular
+package com.mnasat.nashmi.courier.service.signalr.connectivity
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -6,8 +6,9 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.os.Build
 import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
+
 
 class ConnectivityReceiver internal constructor(private val mConnectivityReceiverListener: ConnectivityReceiverListener) : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -16,11 +17,13 @@ class ConnectivityReceiver internal constructor(private val mConnectivityReceive
         val serviceIntent = Intent(context, SignalRService::class.java)
         if (isConnected(context)) {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != "") {
+
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    context.startForegroundService(serviceIntent);
+                    context.startForegroundService(serviceIntent)
                 } else {
-                    context.startService(serviceIntent);
+                    context.startService(serviceIntent)
                 }
+
             }
         } else {
             context.stopService(serviceIntent)

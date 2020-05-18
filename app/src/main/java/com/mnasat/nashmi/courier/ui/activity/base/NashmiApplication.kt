@@ -12,11 +12,8 @@ import android.app.job.JobInfo
 import android.app.job.JobScheduler
 import android.content.ComponentName
 import android.content.Context
-import android.content.IntentFilter
-import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
-import android.widget.Toast
 import androidx.annotation.RequiresApi
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
@@ -25,7 +22,7 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
-import com.mnasat.nashmi.courier.service.jobschedular.NetworkSchedulerService
+import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 
 

@@ -8,7 +8,8 @@ import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
 import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
-
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 
 
 class SupportSocketViewModel : ViewModel() {
@@ -18,25 +19,31 @@ class SupportSocketViewModel : ViewModel() {
 
 
     fun listenReceiveMessage() {
-        SupportChatSocketService.instance!!.subscribe(SUPPORT_RECEIVE_MESSAGE, Action1<JsonObject> {
-            receivedMessage.postValue(it)
-        })
+        SupportChatSocketService.instance?.supportReceiveMessage!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    receivedMessage.postValue(it)
+
+                })
+
     }
 
     fun sendMessage(request: SendMessageRequest) {
         request.connectionId = SupportChatSocketService.connectionId
 //        if (OrderStatePrefs.hasOrder()) {
-        request.orderId = FastSave.getInstance().getString(ORDER_ID,"")
-        request.orderNumber = FastSave.getInstance().getString(ORDER_NUMBER,"")
+        request.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+        request.orderNumber = FastSave.getInstance().getString(ORDER_NUMBER, "")
 //        }
         SupportChatSocketService.instance?.sendMessage(SUPPORT_SEND_MESSAGE, request)
     }
 
 
     fun listenCloseSession() {
-        SupportChatSocketService.instance!!.subscribe(SUPPORT_CLOSE_MESSAGE, Action1 {
-            val sessionId = it!!.get("id").asString
-            closedSession.postValue(sessionId)
-        })
+        SupportChatSocketService.instance?.closedMessage!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    val sessionId = it!!.get("id").asString
+                    closedSession.postValue(sessionId)
+                })
     }
 }

@@ -48,7 +48,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -273,19 +273,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+        model.listenReceiveMessage()
+        model.listenOrderStatus()
+        model.listenOrdersHitMap()
+        model.listenToOrderCanceled()
+        model.listenCloseOrderBySystem()
+        model.listenToStoreCanceled()
+        model.listenOrderReassignedBySupport()
 
-
-        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                model.listenReceiveMessage()
-                model.listenOrderStatus()
-                model.listenOrdersHitMap()
-                model.listenToOrderCanceled()
-                model.listenCloseOrderBySystem()
-                model.listenToStoreCanceled()
-                model.listenOrderReassignedBySupport()
-            }
-        })
 
         if (NetworkingUtils.isNetworkConnected)
             mainActivityViewModel.getDriverStates()

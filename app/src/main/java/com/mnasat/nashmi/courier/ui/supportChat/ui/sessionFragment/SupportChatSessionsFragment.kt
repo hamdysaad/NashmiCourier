@@ -100,12 +100,9 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         listenReceivedMessage()
         listenCloseSession()
 
-        SupportChatSocketService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                socketViewModel.listenReceiveMessage()
-                socketViewModel.listenCloseSession()
-            }
-        })
+        socketViewModel.listenReceiveMessage()
+        socketViewModel.listenCloseSession()
+
 
         initChatSessionList()
         if (NetworkingUtils.isNetworkConnected)

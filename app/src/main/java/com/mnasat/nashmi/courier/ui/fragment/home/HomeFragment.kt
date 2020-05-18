@@ -31,7 +31,7 @@ import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
@@ -109,11 +109,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun listenSocketMethods() {
-        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                mainModel.listenSocketMethods()
-            }
-        })
+        mainModel.listenSocketMethods()
     }
 
     private fun displayReceivedOrder() {
@@ -542,11 +538,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun addMarkers() {
 
-        //courier marker
-        map.addMarker(MarkerOptions().apply {
-            position(currentLatLng)
-            icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
-        })
+        if (this::currentLatLng.isInitialized)
+        //courier markerr
+            map.addMarker(MarkerOptions().apply {
+                position(currentLatLng)
+                icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+            })
 
 
         if (!::orderState.isInitialized)

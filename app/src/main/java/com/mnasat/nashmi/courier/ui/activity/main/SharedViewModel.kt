@@ -4,11 +4,12 @@ import android.location.Location
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.microsoft.signalr.Action
 import com.microsoft.signalr.Action1
-import com.mnasat.nashmi.courier.service.SignalRService
-import com.mnasat.nashmi.courier.socket.RECEIVE_MESSAGE
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 
+import com.mnasat.nashmi.courier.utilis.Parser
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 
 
 class SharedViewModel : ViewModel() {
@@ -49,9 +50,14 @@ class SharedViewModel : ViewModel() {
     }
 
     fun listenReceiveMessage() {
-        mSocketService?.subscribeAction1Object(RECEIVE_MESSAGE, Action1 {
+
+        SignalRService.instance?.receiveMessage!!.
+        subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
             receiveMessageResponse.postValue(true)
-        })
+                })
+
     }
 
 }

@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
-import com.microsoft.signalr.Action
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -19,11 +18,16 @@ import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
+
+
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
+import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -66,6 +70,7 @@ class MainFragmentViewModel : ViewModel() {
         listenDismissOrder()
         listenOrderManualAssigned()
         listenOrderReceived()
+
         listenQueueList()
         listenToStoreCanceled()
         listenReceiveMessage()
@@ -75,51 +80,76 @@ class MainFragmentViewModel : ViewModel() {
         listenAddToOrderQueue()
         listenAddToHitMap()
         listenSocketError()
+
+
     }
 
     private fun listenSocketError() {
         SignalRService.instance?.subscribe(SOCKET_ERROR, Action1 {
 
-                val errorMessage = it.get("message").asString
-                socketErrorLiveData.postValue(errorMessage)
+            val errorMessage = it.get("message").asString
+            socketErrorLiveData.postValue(errorMessage)
         })
     }
 
     private fun listenToOrderCanceled() {
-        SignalRService.instance?.subscribeAction1Object(ORDERED_CANCELED, Action1{
-            isOrderCanceled.postValue(true)
-        })
+        SignalRService.instance?.orderedCanceled!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    isOrderCanceled.postValue(true)
+                })
+
     }
 
     private fun listenCloseOrderBySystem() {
-        SignalRService.instance?.subscribeAction1Object(CLOSE_ORDER_BY_SYSTEM, Action1{
-            closeOrderBySystemResponse.postValue(true)
-        })
+        SignalRService.instance?.closeOrderBySystem!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    closeOrderBySystemResponse.postValue(true)
+
+                })
+
     }
 
     private fun listenOrderStatus() {
-        SignalRService.instance?.subscribe(ORDER_STATUS_UPDATED, Action1 {
-            orderStatusResponse.postValue(it)
-        })
+        SignalRService.instance?.orderStatusUpdated!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    orderStatusResponse.postValue(it)
+
+                })
+
     }
 
     private fun listenToStoreCanceled() {
-        SignalRService.instance?.subscribeAction1Object(STORE_ORDER_CANCELED, Action1 {
-            isStoreCanceled.postValue(true)
-        })
+        SignalRService.instance?.storeOrderCanceled!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    isStoreCanceled.postValue(true)
+
+                })
+
     }
 
     private fun listenReceiveMessage() {
-        SignalRService.instance?.subscribeAction1Object(RECEIVE_MESSAGE, Action1 {
-            receiveMessageResponse.postValue(true)
-        })
+
+        SignalRService.instance?.receiveMessage!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    receiveMessageResponse.postValue(true)
+                })
+
     }
 
     private fun listenQueueList() {
-        SignalRService.instance?.subscribe(RECEIVE_LIST_QUEUE, Action1 {
-            val queueList = Parser.getOrdersListQueueFromJson(it.toString())
-            queueListLiveData.postValue(queueList)
-        })
+        SignalRService.instance?.receiveListQueue!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    val queueList = Parser.getOrdersListQueueFromJson(it.toString())
+                    queueListLiveData.postValue(queueList)
+
+                })
+
     }
 
     fun requestQueueList(filterType: Int = OrdersFilter.NEARBY) {
@@ -129,64 +159,88 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenOrderReceived() {
-        SignalRService.instance?.subscribe(RECEIVED_ORDER, Action1 {
-            val orderState = Parser.getClientDataFromJson(it.toString())
-            orderReceivedLiveData.postValue(orderState)
-        })
+        SignalRService.instance?.receivedOrder!!
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    val orderState = Parser.getClientDataFromJson(it.toString())
+                    orderReceivedLiveData.postValue(orderState)
+                })
+
     }
 
     private fun listenDismissOrder() {
-        SignalRService.instance?.subscribe(ORDERED_DISMISSED, Action1 {
-            if (it != null) {
-                orderDismissLiveData.postValue(true)
-            }
-        })
+        SignalRService.instance?.orderDismissed!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    if (it != null) {
+                        orderDismissLiveData.postValue(true)
+                    }
+                })
     }
 
     private fun listenOrderDeclined() {
-        SignalRService.instance?.subscribe(ORDER_DECLINED, Action1 {
-            orderDeclinedLiveData.postValue(it)
-        })
+        SignalRService.instance?.orderDecline!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    orderDeclinedLiveData.postValue(it)
+                })
     }
 
     private fun listenOrderManualAssigned() {
-        SignalRService.instance?.subscribeAction1Object(DRIVER_ACCEPTED_ORDER, Action1 {
-            driverAcceptedOrderLiveData.postValue(true)
-        })
+        SignalRService.instance?.driverAcceptedOrder!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    driverAcceptedOrderLiveData.postValue(it)
+                })
+
     }
 
     private fun listenAddToQueue() {
-        SignalRService.instance?.subscribe(ITEM_ADDED_TO_LIST_QUEUE, Action1 {
 
-                val orderId = it.get("orderId").asString
-                val latitude = it.get("latitude").asDouble
-                val longitude = it.get("longitude").asDouble
-                addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
-        })
+        SignalRService.instance?.itemAddedToListQueue!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    val orderId = it.get("orderId").asString
+                    val latitude = it.get("latitude").asDouble
+                    val longitude = it.get("longitude").asDouble
+                    addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+                })
+
     }
 
     private fun listenAddToOrderQueue() {
-        SignalRService.instance?.subscribe(ADD_TO_ORDER_QUEUE, Action1 {
-                Log.v("orderQueueTest", "ADD_TO_ORDER_QUEUE")
-                val queueItem = Parser.getQueueItemFromJson(it!!)
-                addToOrderQueueLiveData.postValue(queueItem)
-        })
+        SignalRService.instance?.addToOrderQueue!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    Log.v("orderQueueTest", "ADD_TO_ORDER_QUEUE")
+                    val queueItem = Parser.getQueueItemFromJson(it!!)
+                    addToOrderQueueLiveData.postValue(queueItem)
+                })
+
     }
 
     private fun listenAddToHitMap() {
-        SignalRService.instance?.subscribe(ADD_TO_HIT_MAP, Action1 {
-                val orderId = it.get("orderId").asString
-                val latitude = it.get("latitude").asDouble
-                val longitude = it.get("longitude").asDouble
-                addedToHeatMapLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
-        })
+        SignalRService.instance?.addToHitMap!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    val orderId = it.get("orderId").asString
+                    val latitude = it.get("latitude").asDouble
+                    val longitude = it.get("longitude").asDouble
+                    addedToHeatMapLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+
+                })
     }
 
     private fun listenRemoveFromQueue() {
-        SignalRService.instance?.subscribe(REMOVE_ORDER_FROM_LIST_QUEUE, Action1 {
-                val orderId = it.get("orderId").asString
-                removedFromQueueLiveData.postValue(orderId)
-        })
+        SignalRService.instance?.removeOrderFromListQueue!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    val orderId = it.get("orderId").asString
+                    removedFromQueueLiveData.postValue(orderId)
+
+                })
+
     }
 
 

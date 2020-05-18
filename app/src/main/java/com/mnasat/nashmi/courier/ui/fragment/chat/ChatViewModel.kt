@@ -8,10 +8,13 @@ import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
+
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.RECEIVER_CONST
 import com.mnasat.nashmi.courier.utilis.*
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 
 import kotlinx.coroutines.*
 import java.net.ConnectException
@@ -37,13 +40,15 @@ class ChatViewModel : ViewModel() {
     }
 
     fun listenReceiveMessage() {
-        if (SignalRService.instance != null) {
-            SignalRService.instance!!.subscribe(RECEIVE_MESSAGE, Action1 {
+        SignalRService.instance?.receiveMessage!!.
+                subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
                     val msgResponse = Parser.getChatMessageFromJson(it)
                     handleReceivedMessage(msgResponse)
                     messageResponse.postValue(it)
-            })
-        }
+                })
+
     }
 
 
