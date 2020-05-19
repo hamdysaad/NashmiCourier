@@ -3,6 +3,10 @@ package com.mnasat.nashmi.courier.utilis
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.BASE_URL
 
 
+const val TRANSFER_STATUS = "TRANSFER_STATUS"
+const val TRANSFER_DONE = "TRANSFER_DONE"
+const val TRANSFER_FAILED = "TRANSFER_FAILED"
+
 //request code send from login Activity to firebase Activity
 const val RC_FIREBASE_SIGN_IN: Int = 123
 const val RC_OPEN_CAMERA: Int = 101

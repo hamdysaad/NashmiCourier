@@ -72,7 +72,8 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
 
         val tvBankName: TextView = itemView.tvBankName
         val tvAccountNumber: TextView = itemView.tvAccountNumber
-        val bankDetailsContainer: ConstraintLayout = itemView.bankDetailsContainer
+//        val bankDetailsContainer: ConstraintLayout = itemView.bankDetailsContainer
+        val bankDetailsContainer: LinearLayout = itemView.bankDetailsContainer
         val container: LinearLayout = itemView.container
         val setPrimaryBtn: ConstraintLayout = itemView.constraint_set_primary
         val deleteButton: ConstraintLayout = itemView.constraint_delete_btn_container

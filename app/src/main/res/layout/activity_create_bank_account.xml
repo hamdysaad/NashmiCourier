@@ -192,9 +192,10 @@
             android:background="@drawable/gray_border_cornered_bg"
             android:elevation="5dp"
             android:ems="10"
+
             android:hint="GB XXXX XXXX XXXX XXXX"
             android:textSize="14sp"
-            android:maxLength="50"
+            android:maxLength="30"
             android:inputType="textPassword"
             android:paddingStart="15dp"
             android:paddingTop="5dp"

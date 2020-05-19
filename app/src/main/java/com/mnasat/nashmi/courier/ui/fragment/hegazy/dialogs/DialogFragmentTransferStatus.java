@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,7 +13,6 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.DialogFragment;
 
 import com.mnasat.nashmi.courier.R;
-import com.mnasat.nashmi.courier.ui.fragment.hegazy.Constants;
 import com.mnasat.nashmi.courier.utilis.ConstantsKt;
 
 import butterknife.BindView;
@@ -60,16 +58,16 @@ public class DialogFragmentTransferStatus extends DialogFragment {
         super.onViewCreated(view, savedInstanceState);
 
         if (getArguments() != null) {
-            if (getArguments().containsKey(Constants.TRANSFER_STATUS)) {
-                String transferStatus = getArguments().getString(Constants.TRANSFER_STATUS);
+            if (getArguments().containsKey(ConstantsKt.TRANSFER_STATUS)) {
+                String transferStatus = getArguments().getString(ConstantsKt.TRANSFER_STATUS);
                 if (transferStatus != null) {
                     switch (transferStatus) {
-                        case Constants.TRANSFER_DONE:
+                        case ConstantsKt.TRANSFER_DONE:
                             ivTransferStatus.setImageResource(R.drawable.icon_awesome_check_circle);
                             tvDoneSend.setText(getString(R.string.transfer_done));
                             tvApplicableAmount.setText(getString(R.string.transfer_applicable_amount));
                             break;
-                        case Constants.TRANSFER_FAILED:
+                        case ConstantsKt.TRANSFER_FAILED:
                             ivTransferStatus.setImageResource(R.drawable.icon_material_error_outline);
                             tvDoneSend.setText(getString(R.string.transfer_sorry));
                             tvDoneSend.setTextColor(ContextCompat.getColor(getActivity(), R.color.coral_red));

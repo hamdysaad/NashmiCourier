@@ -9,9 +9,6 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.isInternetConnected
-import com.mnasat.nashmi.courier.utilis.showErrorToast
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import android.content.Intent
 import android.text.InputType
@@ -19,6 +16,9 @@ import com.mnasat.nashmi.courier.model.banks_list.Response
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.dialogs.BanksListDialog
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.CREATE_BANK_ACCOUNT_REQUEST_CODE
+import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentDeleteAccount
+import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentTransferStatus
+import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 
 
@@ -55,6 +55,24 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         ivBack.setOnClickListener(this)
         btnSave.setOnClickListener(this)
         etBankName.setOnClickListener(this)
+
+
+        //fot testing showing dialogFragmentTransferStatus dialog
+        val dialogFragmentTransferStatus =
+                DialogFragmentTransferStatus.newInstance();
+        val bundle: Bundle =  Bundle()
+//        bundle.putString(TRANSFER_STATUS, TRANSFER_DONE)
+        bundle.putString(TRANSFER_STATUS, TRANSFER_FAILED)
+        dialogFragmentTransferStatus.arguments = bundle
+        dialogFragmentTransferStatus.show(supportFragmentManager,
+                DialogFragmentTransferStatus::javaClass.name)
+
+        //fot testing showing dialogFragmentDeleteAccount dialog
+//        val dialogFragmentDeleteAccount =
+//                DialogFragmentDeleteAccount.newInstance();
+//        dialogFragmentDeleteAccount.show(supportFragmentManager,
+//                DialogFragmentDeleteAccount::javaClass.name)
+
     }
 
 
