@@ -94,7 +94,7 @@ class ConfirmTransactionFragment : BaseFragment() {
             return false
         }
         amount = rootview.etAmount.text.toString()
-        request = UserClaimRequest(amount = Integer.parseInt(amount), bankAccountId = chosenBank!!.bankId!!, claimType = 1)
+        request = UserClaimRequest(amount = Integer.parseInt(amount), bankAccountId = chosenBank!!.bankId!!, claimType = ClaimType.NCBBank.value)
         return true
 
 
@@ -113,8 +113,8 @@ class ConfirmTransactionFragment : BaseFragment() {
         if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this, Observer {
-                if (it.response != null){
-                    rootview.tv_wallet_value_wallet_main.text =  it.response.balance.toString()
+                if (it.response != null) {
+                    rootview.tv_wallet_value_wallet_main.text = it.response.balance.toString()
                     walletValue = it.response.balance
                 }
 
