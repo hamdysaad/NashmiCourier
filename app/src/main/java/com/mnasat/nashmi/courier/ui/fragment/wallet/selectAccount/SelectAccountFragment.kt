@@ -15,13 +15,14 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
 /**
  * A simple [Fragment] subclass.
  */
-class SelectAccountFragment : Fragment(), BankAccountsAdapter.OnBankAccountAdapterListener {
+class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountAdapterListener {
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var bankAccountsList: ArrayList<Item> = ArrayList()

@@ -30,7 +30,7 @@ class ClaimResponseDialog {
 
     var btnConfirm: Button? = null
     var tvStatus: TextView? = null
-    var tvDescription: Button? = null
+    var tvDescription: TextView? = null
     var ivStatus: ImageView? = null
 
 

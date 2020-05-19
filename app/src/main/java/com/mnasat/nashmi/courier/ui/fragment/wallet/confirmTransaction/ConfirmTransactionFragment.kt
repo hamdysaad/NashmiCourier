@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.rate.CLAIM_FAILED
 import com.mnasat.nashmi.courier.ui.dialogs.rate.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.ui.dialogs.rate.ClaimResponseDialog
+import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
@@ -27,7 +28,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
 
-class ConfirmTransactionFragment : Fragment() {
+class ConfirmTransactionFragment : BaseFragment() {
 
     lateinit var request: UserClaimRequest
     var walletValue: Double = 0.0
@@ -92,7 +93,7 @@ class ConfirmTransactionFragment : Fragment() {
             doToast(context!!, "Error choosing bank, please try again!")
             return false
         }
-        amount = rootView.etAmount.text.toString()
+        amount = rootview.etAmount.text.toString()
         request = UserClaimRequest(amount = Integer.parseInt(amount), bankAccountId = chosenBank!!.bankId!!, claimType = 1)
         return true
 

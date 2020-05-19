@@ -222,7 +222,7 @@ interface ApiEndpointInterface {
             @Query("PageSize") PageSize: Int = 100000
     ): Deferred<Response<TransactionHistoryResponse>>
 
-    @GET("payments/api/1/BalanceClaim/UserClaimRequest")
+    @POST("payments/api/1/BalanceClaim/UserClaimRequest")
     fun claimMoney(@Body request: UserClaimRequest): Deferred<Response<UserClaimResponse>>
 
     @POST(ApiUrls.BANK_ACCOUNT)
