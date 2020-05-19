@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/_15sdp"
+    android:layout_margin="@dimen/_5sdp"
     android:background="@drawable/bank_item_account_bg"
     android:elevation="5dp"
     app:cardCornerRadius="@dimen/_20sdp"
@@ -105,7 +105,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_40sdp"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="@dimen/_5sdp"
                     android:background="@drawable/gray_border_cornered_bg"
                     android:ems="10"
                     android:hint="@string/bank_name_"
@@ -122,6 +122,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
                 android:orientation="vertical">
 
                 <TextView
@@ -141,7 +142,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_40sdp"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="@dimen/_5sdp"
                     android:layout_marginBottom="20dp"
                     android:background="@drawable/gray_border_cornered_bg"
                     android:ems="10"
@@ -163,28 +164,38 @@
             android:id="@+id/llDeleteAccount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            app:layout_constraintBottom_toTopOf="@+id/tvAccountNumber"
 
+            app:layout_constraintBottom_toTopOf="@+id/tvAccountNumber"
             app:layout_constraintStart_toEndOf="@+id/tvBankName"
             app:layout_constraintTop_toBottomOf="@+id/tvBankName">
 
-            <androidx.appcompat.widget.AppCompatImageView
+<!--            <androidx.appcompat.widget.AppCompatImageView-->
+<!--                android:id="@+id/ivPrimary"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:scaleType="centerCrop"-->
+<!--                app:srcCompat="@drawable/delete_bank_account" />-->
+
+            <ImageView
                 android:id="@+id/ivPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:scaleType="centerCrop"
-                app:srcCompat="@drawable/delete_bank_account" />
+                android:src="@drawable/delete_bank_account" />
+
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-10dp"
+                android:padding="@dimen/_3sdp"
                 android:text="@string/delete"
                 android:textColor="@color/cool_gray"
-                android:textSize="@dimen/_10ssp"
+                android:textSize="@dimen/_8ssp"
                 android:textStyle="bold"
 
                 />

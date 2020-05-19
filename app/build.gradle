@@ -19,8 +19,7 @@ android {
         minSdkVersion 22
         targetSdkVersion 29
         versionCode 55
-//        versionName "3.11"
-        versionName "3.15"
+        versionName "3.16"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

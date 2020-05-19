@@ -19,19 +19,20 @@
             android:id="@+id/ivTransferStatus"
             android:layout_width="@dimen/_120sdp"
             android:layout_height="@dimen/_120sdp"
-            android:layout_marginTop="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_15sdp"
             android:scaleType="centerCrop"
             app:srcCompat="@drawable/icon_awesome_check_circle" />
 
         <TextView
             android:textAllCaps="false"
             android:id="@+id/tvDoneSend"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"
             android:text="@string/transfer_done"
             android:textColor="@color/Olive_Drab"
-            android:textSize="@dimen/_17ssp"
+            android:gravity="center"
+            android:textSize="@dimen/_13ssp"
             android:textStyle="bold"
 
             />
@@ -44,7 +45,7 @@
             android:layout_height="wrap_content"
             android:text="@string/transfer_applicable_amount"
             android:textColor="@color/battleship_grey"
-            android:textSize="@dimen/_15ssp"
+            android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
 
             />
@@ -52,7 +53,6 @@
 
         <Button
             android:textAllCaps="false"
-
             android:id="@+id/btnAgree"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

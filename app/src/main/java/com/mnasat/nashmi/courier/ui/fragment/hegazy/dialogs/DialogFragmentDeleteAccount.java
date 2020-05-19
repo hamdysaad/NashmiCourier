@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs;
 
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,6 +12,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 import com.mnasat.nashmi.courier.R;
+
+import java.util.Objects;
 
 import butterknife.ButterKnife;
 import butterknife.OnClick;
@@ -38,6 +42,15 @@ public class DialogFragmentDeleteAccount extends DialogFragment {
         View view = inflater.inflate(R.layout.fragment_delete_account,
                 container, false);
         ButterKnife.bind(DialogFragmentDeleteAccount.this, view);
+
+        //cant-make-the-custom-dialogfragment-transparent-over-the-fragment
+        getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        Objects.requireNonNull(getDialog().getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+
+        setCancelable(false);
+
+
+
         return view;
     }
 
@@ -49,8 +62,7 @@ public class DialogFragmentDeleteAccount extends DialogFragment {
 
     @OnClick(R.id.btnAgreeToDelete)
     public void btnAgreeToDelete(View v) {
-
-
+        dismiss();
     }
 
 
@@ -59,4 +71,16 @@ public class DialogFragmentDeleteAccount extends DialogFragment {
         dismiss();
     }
 
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        //custom w and h
+        int width = getResources().getDimensionPixelSize(R.dimen.popup_width);
+        int height = getResources().getDimensionPixelSize(R.dimen.popup_height);
+        Objects.requireNonNull(Objects.requireNonNull(getDialog()).getWindow()).setLayout(width, height);
+
+
+    }
 }

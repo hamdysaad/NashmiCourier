@@ -57,21 +57,6 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         etBankName.setOnClickListener(this)
 
 
-        //fot testing showing dialogFragmentTransferStatus dialog
-        val dialogFragmentTransferStatus =
-                DialogFragmentTransferStatus.newInstance();
-        val bundle: Bundle =  Bundle()
-//        bundle.putString(TRANSFER_STATUS, TRANSFER_DONE)
-        bundle.putString(TRANSFER_STATUS, TRANSFER_FAILED)
-        dialogFragmentTransferStatus.arguments = bundle
-        dialogFragmentTransferStatus.show(supportFragmentManager,
-                DialogFragmentTransferStatus::javaClass.name)
-
-        //fot testing showing dialogFragmentDeleteAccount dialog
-//        val dialogFragmentDeleteAccount =
-//                DialogFragmentDeleteAccount.newInstance();
-//        dialogFragmentDeleteAccount.show(supportFragmentManager,
-//                DialogFragmentDeleteAccount::javaClass.name)
 
     }
 

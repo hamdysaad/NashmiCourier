@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs;
 
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,6 +16,8 @@ import androidx.fragment.app.DialogFragment;
 
 import com.mnasat.nashmi.courier.R;
 import com.mnasat.nashmi.courier.utilis.ConstantsKt;
+
+import java.util.Objects;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -44,12 +48,33 @@ public class DialogFragmentTransferStatus extends DialogFragment {
         super.onCreate(savedInstanceState);
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        //custom w and h
+        int width = getResources().getDimensionPixelSize(R.dimen.popup_width);
+        int height = getResources().getDimensionPixelSize(R.dimen.popup_height);
+        Objects.requireNonNull(Objects.requireNonNull(getDialog()).getWindow()).setLayout(width, height);
+
+
+    }
+
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater,
+                             @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_transfer_done,
                 container, false);
         ButterKnife.bind(DialogFragmentTransferStatus.this, view);
+
+        //cant-make-the-custom-dialogfragment-transparent-over-the-fragment
+        getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        Objects.requireNonNull(getDialog().getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+
+        setCancelable(false);
+
         return view;
     }
 
@@ -88,4 +113,8 @@ public class DialogFragmentTransferStatus extends DialogFragment {
     }
 
 
+    @Override
+    public void setCancelable(boolean cancelable) {
+        super.setCancelable(cancelable);
+    }
 }

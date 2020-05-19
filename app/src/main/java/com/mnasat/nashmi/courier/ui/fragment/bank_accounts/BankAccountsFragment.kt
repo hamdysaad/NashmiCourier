@@ -21,9 +21,9 @@ import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.STATUS_Failure
-import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
+import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentDeleteAccount
+import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentTransferStatus
+import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
@@ -75,6 +75,26 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
         initBankAccountList()
         btnAddAccount.setOnClickListener(this)
+
+
+        //fot testing showing dialogFragmentTransferStatus dialog
+//        val dialogFragmentTransferStatus =
+//                DialogFragmentTransferStatus.newInstance();
+//        val bundle: Bundle =  Bundle()
+//        bundle.putString(TRANSFER_STATUS, TRANSFER_DONE)
+////        bundle.putString(TRANSFER_STATUS, TRANSFER_FAILED)
+//        dialogFragmentTransferStatus.arguments = bundle
+//        dialogFragmentTransferStatus.show(childFragmentManager,
+//                DialogFragmentTransferStatus::javaClass.name)
+
+//        fot testing showing dialogFragmentDeleteAccount dialog
+//        val dialogFragmentDeleteAccount =
+//                DialogFragmentDeleteAccount.newInstance();
+//        dialogFragmentDeleteAccount.show(childFragmentManager,
+//                DialogFragmentDeleteAccount::javaClass.name)
+
+
+
     }
 
 
