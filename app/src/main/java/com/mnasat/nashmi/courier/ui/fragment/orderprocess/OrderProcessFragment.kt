@@ -136,9 +136,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             if (id == 1) {
                 Log.d(TAG, "step " + step)
 
-                when {
-                    orderType != NORMAL_ORDER -> updateOrderState(false, false)
-                    else -> updateOrderState(true, false)
+                when(orderType) {
+                      NORMAL_ORDER, OrderType.GROCERY.toString(), OrderType.PHARMACY.toString(), ORDER_PACKAGE -> updateOrderState(true, false)
+                    else -> updateOrderState(false, false)
                 }
 
             }
