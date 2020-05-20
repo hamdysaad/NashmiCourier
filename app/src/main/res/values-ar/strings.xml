@@ -84,7 +84,8 @@
     <string name="resend_verification">إعادة إرسال رمز التنشيط</string>
     <string name="write_your_phone_number">من فضلك قم بكتابة رقم الهاتف</string>
     <string name="phone_number">رقم الهاتف</string>
-
+    <string name="apply_tawakkalna">قدم على توكلنا</string>
+    <string name="permission_tawakkalna">استفسر عن تصريح توكلنا</string>
     <string name="mail_address_required">البريد الاكترونى مطلوب</string>
     <string name="verification_code_is_not_correct">الرقم التاكيدى غير صحيح</string>
     <string name="with_nashmi_dont_worry">الشقردي يسوي أي شي</string>
