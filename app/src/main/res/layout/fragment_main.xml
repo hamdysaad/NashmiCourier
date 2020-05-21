@@ -22,25 +22,27 @@
             android:orientation="vertical">
 
             <segmented_control.widget.custom.android.com.segmentedcontrol.SegmentedControl
+
+                android:padding="5dp"
                 android:id="@+id/segmented_control"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
+                android:layout_marginStart="10dp"
                 android:layout_marginTop="8dp"
-
+                android:layout_marginEnd="10dp"
                 app:columnCount="3"
-
-                app:unSelectedStrokeColor="@color/lightgray"
-                app:selectedTextColor="@color/white"
-                app:unSelectedTextColor="@color/old_lavender"
-                app:selectedBackgroundColor="@color/colorAccent"
-                app:textHorizontalPadding="6dp"
-                app:textSize="16sp"
                 app:distributeEvenly="true"
                 app:radius="15dp"
                 app:segments="@array/home_tab_item"
-                app:textVerticalPadding="6dp" />
+                app:selectedBackgroundColor="@color/colorAccent"
+                app:selectedTextColor="@color/white"
+                app:textHorizontalPadding="6dp"
+                app:textSize="14sp"
+                app:strokeWidth="1dp"
+                app:textVerticalPadding="6dp"
+                app:unSelectedStrokeColor="@color/lightgray"
+                app:unSelectedTextColor="@color/old_lavender" />
+
             <androidx.viewpager.widget.ViewPager
                 android:background="@color/white"
                 android:id="@+id/viewPagerMain"
@@ -68,7 +70,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <androidx.cardview.widget.CardView
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="4dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="30dp"
