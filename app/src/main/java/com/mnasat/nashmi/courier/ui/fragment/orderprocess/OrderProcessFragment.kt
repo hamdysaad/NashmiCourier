@@ -136,8 +136,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             if (id == 1) {
                 Log.d(TAG, "step " + step)
 
-                when(orderType) {
-                      NORMAL_ORDER, OrderType.GROCERY.toString(), OrderType.PHARMACY.toString(), ORDER_PACKAGE -> updateOrderState(true, false)
+                when (orderType) {
+                    NORMAL_ORDER, OrderType.GROCERY.toString(), OrderType.PHARMACY.toString(), ORDER_PACKAGE -> updateOrderState(true, false)
                     else -> updateOrderState(false, false)
                 }
 
@@ -231,7 +231,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     var userData: Response? = null
     var args: Bundle? = null
     lateinit var rootView: View
-    val imageBaseUrl =  NetworkConstants.getBaseUrl() + "identity/"
+    val imageBaseUrl = NetworkConstants.getBaseUrl() + "identity/"
     var locationName = ""
     var orderItems: ArrayList<Item> = ArrayList()
     var extraStoresItems: ArrayList<Item> = ArrayList()
@@ -691,7 +691,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_merchant)
                                 setStepsColors(R.color.brightMaroon)
                                 includeOrderReady.visibility = View.VISIBLE
-                                tvStoreReceivableOrderReady.text = response.order.storeReceivables.toString()
+                                tvStoreReceivableOrderReady.text = if (response.order.storeReceivables > 0) response.order.storeReceivables.toString() else "0"
                                 FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
                             }
 
@@ -705,8 +705,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_pharmacy)
                                 setStepsColors(R.color.mountain_meadow)
                             }
-
-
 
 
                         }

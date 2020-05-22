@@ -463,8 +463,8 @@
     <string name="you_can_retry_after">يمكنك المحاولة مرة اخرى بعد</string>
     <string name="seconds">ثانية</string>
     <string name="you_can_retry_now">يمكنك المحاولة الان</string>
-    <string name="order_from_nearest_pharmacy">الطلب من اقرب صيدلية في الطريق</string>
-    <string name="order_from_nearest_gorcery">الطلب من اقرب سوبر ماركت في الطريق</string>
+    <string name="order_from_nearest_pharmacy">توجه الى اقرب صيدلية</string>
+    <string name="order_from_nearest_gorcery"> توجه الى اقرب سوبر ماركت </string>
     <string name="your_order_will_appear_here">"سيتم اظهار الطلبات هنا "</string>
     <string name="change_status_to_accept_order">غير الحالة لمتصل لقبول الطلبات</string>
 

@@ -103,12 +103,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="2.5"
-                    android:layout_marginTop="-8dp"
+                    android:layout_marginTop="-6dp"
                     android:textColor="@color/outer_space"
-                    android:textSize="24sp"
+                    android:textSize="20sp"
+                    android:lines="1"
                     tools:ignore="HardcodedText" />
                     <TextView
-                        android:layout_marginTop="-8dp"
+                        android:layout_marginTop="-6dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/km"
@@ -177,18 +178,19 @@
                     android:gravity="center"
                     android:background="@drawable/ic_rectangle_cost">
                     <TextView
-                        android:layout_marginTop="-8dp"
-                        android:padding="5dp"
+                        android:layout_marginTop="-6dp"
+
                         android:gravity="center"
                         android:id="@+id/tvDistanceFromStoreToClient"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="2.5"
                         android:textColor="@color/outer_space"
-                        android:textSize="24sp"
+                            android:textSize="20sp"
+                        android:maxLines="1"
                         tools:ignore="HardcodedText" />
                     <TextView
-                        android:layout_marginTop="-8dp"
+                        android:layout_marginTop="-6dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/km"
@@ -241,14 +243,14 @@
                     android:id="@+id/tvDistanceFromCourierToClient"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="-8dp"
+                    android:layout_marginTop="-6dp"
 
                     android:text="2.5"
                     android:textColor="@color/outer_space"
                     android:textSize="24sp"
                     tools:ignore="HardcodedText" />
                 <TextView
-                    android:layout_marginTop="-8dp"
+                    android:layout_marginTop="-6dp"
 
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
