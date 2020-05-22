@@ -56,6 +56,12 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         btnSave.setOnClickListener(this)
         etBankName.setOnClickListener(this)
 
+        llShowCurrency.setOnClickListener {
+            Toast.makeText(applicationContext, "Show curr", Toast.LENGTH_SHORT)
+                    .show()
+
+
+        }
 
 
     }

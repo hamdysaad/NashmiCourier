@@ -107,7 +107,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         }
     }
 
-
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
@@ -116,6 +115,9 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         observeGetBankAccountsLiveData()
         observeDeleteBankAccount()
         observeSetPrimaryBankAccount()
+
+
+
     }
 
 

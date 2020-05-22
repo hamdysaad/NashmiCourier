@@ -465,6 +465,8 @@
     <string name="transfer_sorry">ناسف تعذر تحويل الملغ</string>
     <string name="transfer_try_again">ناسف تعذر تحويل الملغ</string>
     <string name="all_data_will_removed">سيتم مسح جميع بيانات الحساب</string>
+    <string name="bank_currency">العمله</string>
+    <string name="reyal">ريال المملكه العربيه السعوديه</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
