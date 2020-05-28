@@ -98,10 +98,11 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
         }
 
         override fun notifyStartOpen() {
-            container.visibility = View.GONE
+            container.visibility = View.VISIBLE
         }
 
         override fun notifyEndOpen() {
+
             container.visibility = View.VISIBLE
         }
     }

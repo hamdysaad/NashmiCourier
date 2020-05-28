@@ -19,8 +19,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 22
         targetSdkVersion 29
-        versionCode 60
-        versionName "3.16"
+        versionCode 61
+        versionName "3.17"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -266,6 +266,10 @@ dependencies {
     //Groupie Recyclerview
     implementation 'com.xwray:groupie:2.1.0'
     implementation 'com.xwray:groupie-kotlin-android-extensions:2.1.0'
+
+    //segmented tab layout
+    implementation 'com.github.RobertApikyan:SegmentedControl:1.2.0'
+
 
     /* //audio recorder
     implementation 'com.github.adrielcafe:AndroidAudioConverter:0.0.8'*/

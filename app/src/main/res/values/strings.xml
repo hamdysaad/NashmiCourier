@@ -452,9 +452,13 @@
     <string name="please_create_a_password">Please create password</string>
     <string name="you_can_retry_after">You can retry after</string>
     <string name="seconds">Seconds</string>
+    <string name="apply_tawakkalna">Apply for Tawakkalna</string>
+    <string name="permission_tawakkalna">Check for Tawakkalna Permission</string>
     <string name="you_can_retry_now">You can retry now</string>
     <string name="order_from_nearest_pharmacy">Order form nearest pharmacy in way</string>
     <string name="order_from_nearest_gorcery">Order form nearest gorcery in way</string>
+    <string name="your_order_will_appear_here">Orders will appear here </string>
+    <string name="change_status_to_accept_order">Change status to connect to accept order</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

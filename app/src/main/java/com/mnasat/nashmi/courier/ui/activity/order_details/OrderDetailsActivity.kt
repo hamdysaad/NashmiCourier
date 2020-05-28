@@ -265,7 +265,7 @@ class OrderDetailsActivity : BaseActivity(),
             if (user!!.order != null && user!!.order.storeReceivables != null
                     && user!!.order.orderType == OrderType.MERCHANT.toString()) {
                 storeReceivablesContainer.visibility = View.VISIBLE
-                tvStoreReceivablesValue.text = user!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar))
+                tvStoreReceivablesValue.text =  if (user!!.order.storeReceivables>0) user!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar)) else " 0 ".plus(getString(R.string.sar))
             }
 
 

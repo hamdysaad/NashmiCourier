@@ -103,6 +103,12 @@
   <color name="medium_jungle_green">#2b2b2b</color>
     <color name="dark_slate_blue">#403D83</color>
     <color name="mountain_meadow">#25BF96</color>
+    <color name="old_lavender">#747474</color>
+    <color name="white_smoke">#f8f8f8</color>
+    <color name="white_smoke2">#fafafa</color>
+    <color name="toolbar_divider">#EAEAEA</color>
+    <color name="isabelline">#efefef</color>
+    <color name="international_orange2">#ff4f01</color>
 
 </resources>
 

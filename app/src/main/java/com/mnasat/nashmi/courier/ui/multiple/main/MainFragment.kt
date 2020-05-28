@@ -29,6 +29,7 @@ class MainFragment : BaseFragment() {
     val model by viewModels<MainFragmentViewModel>()
     var currentLatLng: LatLng? = null
     var hasInstance: Boolean = false
+    lateinit var viewPagerAdapter: MainViewPagerAdapter
 
     companion object {
         var instance: MainFragment? = null
@@ -131,7 +132,6 @@ class MainFragment : BaseFragment() {
                 longitude = currentLatLng?.longitude
             })
 
-
         }
 
     }
@@ -162,14 +162,23 @@ class MainFragment : BaseFragment() {
     }
 
     private fun initViewPager() {
-        tabMain.addTab(tabMain.newTab().setText(R.string.orders_panel))
-        tabMain.addTab(tabMain.newTab().setText(R.string.running_order))
-        tabMain.addTab(tabMain.newTab().setText(R.string.map))
-        tabMain.tabGravity = com.google.android.material.tabs.TabLayout.GRAVITY_FILL
-        val viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.context!!)
+        if (getAppLanguage() == "en-US") {
+            segmented_control.setSelectedSegment(0)
+        } else {
+            segmented_control.setSelectedSegment(2)
+        }
+        segmented_control.setOnSegmentSelectRequestListener {
+            if (getAppLanguage() == "en-US") {
+                viewPagerMain.currentItem = it.sectionPosition
+            } else {
+                viewPagerMain.currentItem = 2 - it.sectionPosition
+
+            }
+            true
+        }
+
+        viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.context!!)
         viewPagerMain!!.adapter = viewPagerAdapter
-        viewPagerMain.addOnPageChangeListener(com.google.android.material.tabs.TabLayout.TabLayoutOnPageChangeListener(tabMain))
-        tabMain.setupWithViewPager(viewPagerMain)
         viewPagerMain.offscreenPageLimit = 1
         viewPagerMain?.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             var currentPosition = 0
@@ -185,6 +194,13 @@ class MainFragment : BaseFragment() {
                 (viewPagerAdapter.getItem(position) as FragmentLifecycle).onResumeFragment()
                 (viewPagerAdapter.getItem(currentPosition) as FragmentLifecycle).onPauseFragment()
                 currentPosition = position
+
+                if (getAppLanguage() == "en-US") {
+                    segmented_control.setSelectedSegment(currentPosition)
+                } else {
+                    segmented_control.setSelectedSegment(2 - currentPosition)
+                }
+
             }
 
         })

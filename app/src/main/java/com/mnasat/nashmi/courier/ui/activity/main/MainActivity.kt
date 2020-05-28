@@ -112,7 +112,11 @@ const val COMPENSATION = 9
 const val SHGRADI_SERVICE = 10
 const val MENU_SETTINGS = 11
 const val MENU_VIDEO_TUTORIAL = 12
+const val APPLY_TAWAKKALNA = 13
+const val PERMESSION_TAWAKKALNA = 14
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
+const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
+const val PERMESSION_TAWAKKALNA_URL = "https://permit.shgardi.app/home/GetDriverStatus"
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -832,6 +836,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.shgardi_service), R.drawable.ic_shgardi_service_vector, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
         menuList.add(MenuModel(getString(R.string.video_tutorial), R.drawable.ic_video, ""))
+        menuList.add(MenuModel(getString(R.string.apply_tawakkalna), R.drawable.icon_ionic_ios_document, ""))
+        menuList.add(MenuModel(getString(R.string.permission_tawakkalna), R.drawable.icon_feather_help_circle, ""))
 
 
         val layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
@@ -950,6 +956,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             MENU_VIDEO_TUTORIAL -> {
                 when {
                     NetworkingUtils.isNetworkConnected -> openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            APPLY_TAWAKKALNA -> {
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(APPLY_TAWAKKALNA_URL, getString(R.string.apply_tawakkalna), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            PERMESSION_TAWAKKALNA -> {
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(PERMESSION_TAWAKKALNA_URL, getString(R.string.permission_tawakkalna), this)
                     else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
             }

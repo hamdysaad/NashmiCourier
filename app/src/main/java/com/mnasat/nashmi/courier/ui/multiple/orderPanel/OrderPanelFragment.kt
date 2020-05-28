@@ -57,19 +57,13 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun initUI() {
-        if (!MainActivity.instance!!.isConnected) {
-            rvListQueue.visibility = View.GONE
-            emptyViewContainer.visibility = View.VISIBLE
-            return
-        }
+        checkOnlineStatus(MainActivity.instance!!.isConnected)
     }
 
     private fun fetchListQueue() {
         if (!NetworkingUtils.isNetworkConnected)
             return
 
-        if (!MainActivity.instance?.isConnected!!)
-            return
 
         val latLng = MainFragment.instance?.currentLatLng
 
@@ -92,10 +86,6 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
-            if (!MainActivity.instance?.isConnected!!) {
-                hideOrdersList()
-                return@Observer
-            }
 
             if (queue.contains(addedItem))
                 return@Observer
@@ -135,7 +125,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
     private fun displayQueueOrders(queueList: List<QueueItem>?) {
         if (!MainActivity.instance?.isConnected!!) {
-            hideOrdersList()
+            showNotConnected()
             return
         }
 
@@ -155,20 +145,31 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
-        if (isOnline!! && queue.isNotEmpty())
-            visibleOrderList()
-        else
-            hideOrdersList()
+
+        when {
+            !isOnline!! -> showNotConnected()
+            queue.isNotEmpty() -> visibleOrderList()
+            else -> hideOrdersList()
+        }
+
     }
 
     private fun visibleOrderList() {
-        rvListQueue?.visibility = View.VISIBLE
+        swiperefreshOrderPanel?.visibility = View.VISIBLE
         emptyViewContainer?.visibility = View.GONE
+        clNotConnect.visibility = View.GONE
     }
 
     private fun hideOrdersList() {
-        rvListQueue?.visibility = View.GONE
         emptyViewContainer?.visibility = View.VISIBLE
+        swiperefreshOrderPanel?.visibility = View.GONE
+        clNotConnect.visibility = View.GONE
+    }
+
+    private fun showNotConnected() {
+        swiperefreshOrderPanel.visibility = View.GONE
+        emptyViewContainer.visibility = View.GONE
+        clNotConnect.visibility = View.VISIBLE
     }
 
 
