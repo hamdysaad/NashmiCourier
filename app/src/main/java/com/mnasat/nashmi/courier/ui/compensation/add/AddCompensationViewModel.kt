@@ -15,9 +15,8 @@ import com.mnasat.nashmi.courier.ui.compensation.bean.Policy
 import com.mnasat.nashmi.courier.ui.compensation.bean.Question
 import com.mnasat.nashmi.courier.ui.compensation.repo.CompensationRepo
 import com.mnasat.nashmi.courier.utilis.Parser
-
 import kotlinx.coroutines.launch
-import java.util.ArrayList
+import java.util.*
 
 class AddCompensationViewModel : ViewModel() {
 
@@ -50,7 +49,6 @@ class AddCompensationViewModel : ViewModel() {
 
     fun getMyOrdersToday() {
         viewModelScope.launch {
-
             when (val response = repo.getMyOrdersToday()) {
                 is APICallResult.Success<*> -> {
                     val orders = Parser.getMyOrdersToday(response.data as MyOrdersTodayResponse?)

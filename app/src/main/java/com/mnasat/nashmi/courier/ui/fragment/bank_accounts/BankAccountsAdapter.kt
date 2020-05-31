@@ -4,25 +4,25 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.*
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.annotation.NonNull
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenViewHolder
-import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import kotlinx.android.synthetic.main.item_bank_accounts.view.*
-import java.lang.Exception
-import java.util.ArrayList
+import java.util.*
 
-class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
+class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayList<Item>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
 
 
     interface OnBankAccountAdapterListener {
-        fun onItemRemoved(position: Int, bankId: String)
-        fun onSetPrimary(position: Int, oldPosition: Int, accountId: String)
+        fun onItemRemoved(position: Int, bankId: String?, isPrimary: Boolean?)
+        fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?)
+        fun onClick(position: Int)
     }
 
     var primaryAccountPosition = -1
@@ -38,16 +38,36 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
         holder.tvBankName.text = bankAccountsList[position].bankName
         holder.tvAccountNumber.text = bankAccountsList[position].number
 
-        if (bankAccountsList[position].isPrimary) {
-            primaryAccountPosition = position
-            holder.ivPrimary.setImageResource(R.drawable.ic_primary_active)
+        if (showDelete) {
+            holder.ivDelete.visibility = View.VISIBLE
+            holder.ivPrimary.visibility = View.GONE
+            holder.tvDeleteBank.visibility = View.VISIBLE
+
         } else {
-            holder.ivPrimary.setImageResource(R.drawable.ic_primary_dimmed)
+            holder.ivDelete.visibility = View.GONE
+            holder.ivPrimary.visibility = View.VISIBLE
+            holder.tvDeleteBank.visibility = View.GONE
+            if (bankAccountsList[position].isPrimary!!) {
+                primaryAccountPosition = position
+                holder.ivPrimary.setImageResource(R.drawable.ic_primary_active)
+            } else {
+                holder.ivPrimary.setImageResource(R.drawable.ic_primary_dimmed)
+            }
         }
+
 
         holder.deleteButton.setOnClickListener {
             try {
-                mListener.onItemRemoved(position, bankAccountsList[position].id)
+                mListener.onItemRemoved(position, bankAccountsList[position].id!!, bankAccountsList[position].isPrimary)
+
+            } catch (e: IndexOutOfBoundsException) {
+                e.printStackTrace()
+            }
+        }
+        holder.ivDelete.setOnClickListener {
+
+            try {
+                mListener.onItemRemoved(position, bankAccountsList[position].id, bankAccountsList[position].isPrimary)
 
             } catch (e: IndexOutOfBoundsException) {
                 e.printStackTrace()
@@ -56,12 +76,17 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
 
         holder.setPrimaryBtn.setOnClickListener {
             try {
-                mListener.onSetPrimary(position, primaryAccountPosition, bankAccountsList[position].id)
+                mListener.onSetPrimary(position, primaryAccountPosition, bankAccountsList[position].id!!)
             } catch (e: Exception) {
             }
         }
 
-
+        holder.bankDetailsContainer.setOnClickListener {
+            try {
+                mListener.onClick(position)
+            } catch (e: Exception) {
+            }
+        }
     }
 
     override fun getItemCount(): Int {
@@ -72,11 +97,14 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
 
         val tvBankName: TextView = itemView.tvBankName
         val tvAccountNumber: TextView = itemView.tvAccountNumber
-        val bankDetailsContainer: ConstraintLayout = itemView.bankDetailsContainer
+        val tvDeleteBank: TextView = itemView.tvDeleteBank
+        //        val bankDetailsContainer: ConstraintLayout = itemView.bankDetailsContainer
+        val bankDetailsContainer: LinearLayout = itemView.bankDetailsContainer
         val container: LinearLayout = itemView.container
         val setPrimaryBtn: ConstraintLayout = itemView.constraint_set_primary
         val deleteButton: ConstraintLayout = itemView.constraint_delete_btn_container
         val ivPrimary: ImageView = itemView.ivPrimary
+        val ivDelete: ImageView = itemView.ivDeleteAccount
 
         @NonNull
         override fun getSwipeView(): View {

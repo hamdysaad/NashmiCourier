@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.activity.forceUpdate
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
@@ -20,6 +21,10 @@ class ForceUpdateActivity : BaseActivity() {
     lateinit var minimumVersion: String
     lateinit var currentVersion: String
 
+    companion object{
+        val TAG: String = ForceUpdateActivity::class.java.simpleName
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_force_update)
@@ -28,6 +33,9 @@ class ForceUpdateActivity : BaseActivity() {
         minimumVersion = intent.getStringExtra("minimumVersion")
         currentVersion = applicationContext.getVersionName()
 
+        Log.e(TAG ,storeVersion)
+        Log.e(TAG ,minimumVersion)
+        Log.e(TAG ,currentVersion)
 
         btn_skip_update.visibility = if (currentVersion < minimumVersion) View.GONE else View.VISIBLE
 
