@@ -7,6 +7,7 @@
     android:layout_marginStart="20dp"
     android:layout_marginTop="30dp"
     android:layout_marginEnd="20dp"
+    android:layout_gravity="center_vertical"
     android:layout_marginBottom="30dp"
     android:background="@drawable/change_password_cornered_bg">
 
@@ -15,12 +16,13 @@
         android:id="@+id/ivSatus"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="25dp"
         android:src="@drawable/claim_success"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_percent=".6"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        tools:layout_editor_absoluteY="25dp" />
+        app:layout_constraintTop_toTopOf="parent" />
 
 
     <TextView

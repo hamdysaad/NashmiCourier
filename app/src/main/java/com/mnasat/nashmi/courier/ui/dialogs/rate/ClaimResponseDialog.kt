@@ -38,7 +38,7 @@ class ClaimResponseDialog {
     fun showDialog(activity: Activity, type: Int,remaining:String?,amount: String?) {
         dialog = Dialog(activity)
         context = activity
-        dialog?.window?.setGravity(Gravity.TOP)
+        dialog?.window?.setGravity(Gravity.CENTER)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.claim_reponse_dialog)
 
