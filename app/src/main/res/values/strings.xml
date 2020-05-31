@@ -506,6 +506,8 @@
     <string name="reyal">(ريال المملكه العربيه السعوديه)</string>
     <string name="dummy_bank">"البنك الاهلي التجاري NCB "</string>
     <string name="cannot_delete_primary_account">Cannot delete primary account</string>
+    <string name="cash_withdraw">Cash Withdraw</string>
+    <string name="withdraw_from_bank_account">Withdraw from Bank account</string>
 
 
 </resources>

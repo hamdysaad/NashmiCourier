@@ -4,7 +4,9 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.*
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.annotation.NonNull
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
@@ -12,10 +14,9 @@ import atownsend.swipeopenhelper.SwipeOpenViewHolder
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import kotlinx.android.synthetic.main.item_bank_accounts.view.*
-import java.lang.Exception
-import java.util.ArrayList
+import java.util.*
 
-class BankAccountsAdapter(var showDelete:Boolean, var bankAccountsList: ArrayList<Item>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
+class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayList<Item>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
 
 
     interface OnBankAccountAdapterListener {
@@ -37,12 +38,15 @@ class BankAccountsAdapter(var showDelete:Boolean, var bankAccountsList: ArrayLis
         holder.tvBankName.text = bankAccountsList[position].bankName
         holder.tvAccountNumber.text = bankAccountsList[position].number
 
-        if(showDelete){
+        if (showDelete) {
             holder.ivDelete.visibility = View.VISIBLE
             holder.ivPrimary.visibility = View.GONE
-        }else{
+            holder.tvDeleteBank.visibility = View.VISIBLE
+
+        } else {
             holder.ivDelete.visibility = View.GONE
             holder.ivPrimary.visibility = View.VISIBLE
+            holder.tvDeleteBank.visibility = View.GONE
             if (bankAccountsList[position].isPrimary!!) {
                 primaryAccountPosition = position
                 holder.ivPrimary.setImageResource(R.drawable.ic_primary_active)
@@ -93,7 +97,8 @@ class BankAccountsAdapter(var showDelete:Boolean, var bankAccountsList: ArrayLis
 
         val tvBankName: TextView = itemView.tvBankName
         val tvAccountNumber: TextView = itemView.tvAccountNumber
-//        val bankDetailsContainer: ConstraintLayout = itemView.bankDetailsContainer
+        val tvDeleteBank: TextView = itemView.tvDeleteBank
+        //        val bankDetailsContainer: ConstraintLayout = itemView.bankDetailsContainer
         val bankDetailsContainer: LinearLayout = itemView.bankDetailsContainer
         val container: LinearLayout = itemView.container
         val setPrimaryBtn: ConstraintLayout = itemView.constraint_set_primary

@@ -483,6 +483,8 @@
     <string name="reyal">ريال المملكه العربيه السعوديه</string>
     <string name="dummy_bank">"البنك الاهلي التجاري NCB "</string>
     <string name="cannot_delete_primary_account">لا يمكن ازاله الحساب الأساسي</string>
+    <string name="cash_withdraw">السحب نقدا</string>
+    <string name="withdraw_from_bank_account">السحب من الحساب البنكي</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

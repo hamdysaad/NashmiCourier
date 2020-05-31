@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.dialogs.rate
+package com.mnasat.nashmi.courier.ui.dialogs
 
 import android.app.Activity
 import android.app.Dialog
@@ -15,7 +15,6 @@ import android.widget.TextView
 import androidx.annotation.RequiresApi
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.claim_reponse_dialog.*
-import org.jetbrains.annotations.Nullable
 
 /**
  * Created by Shehab on 12/04/2019.
