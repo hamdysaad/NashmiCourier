@@ -58,6 +58,7 @@ object ApiUrls {
     const val ORDERS_HIT_MAP = "ordering/api/1/Orders/OrdersHitMap"
     const val GET_COMPENSATION_QUESTIONS = "complaint/api/1/CompensationQuestion/GetAll"
     const val GET_MY_ORDERS_TODAY = "commonquery/Api/1/CommonQuery/Driver/myOrderToday"
+    const val GET_AVAILABLE_CURRENCIES = "/api/1/Currency/GetActive"
     const val GET_COMPENSATION_LIST = "complaint/api/1/Compensation/GetPage"
     const val GET_COMPENSATION_POLICIES = "complaint/api/1/CompensationPolicy/GetAll"
     const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"

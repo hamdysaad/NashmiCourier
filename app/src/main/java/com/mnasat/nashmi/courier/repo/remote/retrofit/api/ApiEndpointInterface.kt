@@ -300,6 +300,10 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.GET_MY_ORDERS_TODAY)
     fun getMyOrdersTodayAsync(): Deferred<Response<MyOrdersTodayResponse>>
 
+    @GET(ApiUrls.GET_AVAILABLE_CURRENCIES)
+    fun getAvailableCurrenciesAsync():
+            Deferred<Response<MyOrdersTodayResponse>>
+
     @GET(ApiUrls.GET_COMPENSATION_POLICIES)
     fun getCompensationsPoliciesAsync(): Deferred<Response<CompensationPoliciesResponse>>
 

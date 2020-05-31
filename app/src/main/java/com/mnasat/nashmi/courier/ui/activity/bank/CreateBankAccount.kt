@@ -1,25 +1,26 @@
 package com.mnasat.nashmi.courier.ui.activity.bank
 
 import android.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
-import kotlinx.android.synthetic.main.activity_create_bank_account.*
-import android.content.Intent
-import android.text.InputType
 import com.mnasat.nashmi.courier.model.banks_list.Response
+import com.mnasat.nashmi.courier.model.currency.CurrencyItem
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.dialogs.BanksListDialog
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.CREATE_BANK_ACCOUNT_REQUEST_CODE
-import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentDeleteAccount
-import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentTransferStatus
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.kotlin.SelectCurrencyDialog
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.isInternetConnected
+import com.mnasat.nashmi.courier.utilis.showErrorToast
 import dmax.dialog.SpotsDialog
+import kotlinx.android.synthetic.main.activity_create_bank_account.*
 
 
 class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.OnBanksListInteractListener {
@@ -45,7 +46,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
 
 
 
-        if (NetworkingUtils.isNetworkConnected){
+        if (NetworkingUtils.isNetworkConnected) {
             model.getBanksList()
         }
 
@@ -57,8 +58,19 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         etBankName.setOnClickListener(this)
 
         llShowCurrency.setOnClickListener {
-            Toast.makeText(applicationContext, "Show curr", Toast.LENGTH_SHORT)
+            Toast.makeText(applicationContext, "Show curr",
+                    Toast.LENGTH_SHORT)
                     .show()
+            SelectCurrencyDialog().showDialog(
+                    this,
+                    applicationContext,
+                    object : SelectCurrencyDialog.SelectCurrencyListener {
+                        override fun onSelectCurrency(currencyItem: CurrencyItem) {
+                            TODO("Not yet implemented")
+
+
+                        }
+                    })
 
 
         }
@@ -118,7 +130,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             if (NetworkingUtils.isNetworkConnected) {
                 dialog?.show()
                 model.createBankAccount(request)
-            }else
+            } else
                 Toast.makeText(this@CreateBankAccount, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
     }
