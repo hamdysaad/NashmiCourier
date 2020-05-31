@@ -21,9 +21,9 @@ import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.STATUS_Failure
-import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
+import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentDeleteAccount
+import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentTransferStatus
+import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
@@ -32,21 +32,27 @@ const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
 
 class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapter.OnBankAccountAdapterListener {
 
-    override fun onSetPrimary(position: Int, oldPosition: Int, accountId: String) {
+    override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
 
-        oldPrimaryAccountPosition = oldPosition
+        oldPrimaryAccountPosition = oldPosition!!
         newPrimaryAccountPosition = position
-        model.setPrimaryBankAccount(accountId)
+        model.setPrimaryBankAccount(accountId!!)
     }
 
     override fun onClick(position: Int) {
     }
 
-    override fun onItemRemoved(position: Int, bankId: String) {
+    override fun onItemRemoved(position: Int, bankId: String?, isPrimary: Boolean?) {
+        if(isPrimary!!){
+            doToast(context!!, getString(R.string.cannot_delete_primary_account))
+            return
+        }
         dialog?.show()
         deletedBankItemPosition = position
-        model.deleteBankAccount(bankId)
+        model.deleteBankAccount(bankId!!)
     }
+
+
 
     private val TAG = BankAccountsFragment::class.java.simpleName
     private var listener: OnBankAccountsFragmentInteractionListener? = null
@@ -78,6 +84,26 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
         initBankAccountList()
         btnAddAccount.setOnClickListener(this)
+
+
+        //fot testing showing dialogFragmentTransferStatus dialog
+//        val dialogFragmentTransferStatus =
+//                DialogFragmentTransferStatus.newInstance();
+//        val bundle: Bundle =  Bundle()
+//        bundle.putString(TRANSFER_STATUS, TRANSFER_DONE)
+////        bundle.putString(TRANSFER_STATUS, TRANSFER_FAILED)
+//        dialogFragmentTransferStatus.arguments = bundle
+//        dialogFragmentTransferStatus.show(childFragmentManager,
+//                DialogFragmentTransferStatus::javaClass.name)
+
+//        fot testing showing dialogFragmentDeleteAccount dialog
+//        val dialogFragmentDeleteAccount =
+//                DialogFragmentDeleteAccount.newInstance();
+//        dialogFragmentDeleteAccount.show(childFragmentManager,
+//                DialogFragmentDeleteAccount::javaClass.name)
+
+
+
     }
 
 
@@ -90,7 +116,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         }
     }
 
-
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
@@ -99,6 +124,9 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         observeGetBankAccountsLiveData()
         observeDeleteBankAccount()
         observeSetPrimaryBankAccount()
+
+
+
     }
 
 
@@ -143,7 +171,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = BankAccountsAdapter(bankAccountsList, activity!!, this)
+        bankAccountsAdapter = BankAccountsAdapter(true, bankAccountsList, activity!!, this)
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
@@ -168,7 +196,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         })
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
@@ -183,7 +210,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
         }
     }
-
 
     override fun onResume() {
         super.onResume()

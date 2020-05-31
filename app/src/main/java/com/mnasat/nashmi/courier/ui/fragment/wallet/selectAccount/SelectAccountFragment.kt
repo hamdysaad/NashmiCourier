@@ -19,9 +19,7 @@ import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
-/**
- * A simple [Fragment] subclass.
- */
+
 class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountAdapterListener {
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
@@ -41,7 +39,7 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     }
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = BankAccountsAdapter(bankAccountsList, activity!!, this)
+        bankAccountsAdapter = BankAccountsAdapter(false,bankAccountsList, activity!!, this)
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
@@ -65,11 +63,13 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         })
     }
 
-    override fun onItemRemoved(position: Int, bankId: String) {
+    override fun onItemRemoved(position: Int, bankId: String?, isPrimary: Boolean?) {
+
     }
 
-    override fun onSetPrimary(position: Int, oldPosition: Int, accountId: String) {
+    override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
     }
+
 
     override fun onClick(position: Int) {
         val bundle = bundleOf("chosenBank" to bankAccountsList[position])

@@ -94,7 +94,7 @@ class ConfirmTransactionFragment : BaseFragment() {
             return false
         }
         amount = rootview.etAmount.text.toString()
-        request = UserClaimRequest(amount = Integer.parseInt(amount), bankAccountId = chosenBank!!.bankId!!, claimType = ClaimType.NCBBank.value)
+        request = UserClaimRequest(amount = Integer.parseInt(amount), bankAccountId = chosenBank!!.id!!, claimType = ClaimType.NCBBank.value)
         return true
 
 

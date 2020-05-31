@@ -12,6 +12,9 @@ public class BankAccountModel implements Serializable
     @SerializedName("bankName")
     @Expose
     private String bankName;
+    @SerializedName("currencyId")
+    @Expose
+    private String currencyId;
     @SerializedName("number")
     @Expose
     private String number;
@@ -64,4 +67,11 @@ public class BankAccountModel implements Serializable
         this.iban = iban;
     }
 
+    public String getCurrencyId() {
+        return currencyId;
+    }
+
+    public void setCurrencyId(String currencyId) {
+        this.currencyId = currencyId;
+    }
 }

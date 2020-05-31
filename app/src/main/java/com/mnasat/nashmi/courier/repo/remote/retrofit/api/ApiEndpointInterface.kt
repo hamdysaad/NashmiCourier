@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
+import com.mnasat.nashmi.courier.model.currency.AvailableCurrenciesResponse
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -303,6 +304,10 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.GET_MY_ORDERS_TODAY)
     fun getMyOrdersTodayAsync(): Deferred<Response<MyOrdersTodayResponse>>
+
+    @GET(ApiUrls.GET_AVAILABLE_CURRENCIES)
+    fun getAvailableCurrenciesAsync():
+            Deferred<Response<AvailableCurrenciesResponse>>
 
     @GET(ApiUrls.GET_COMPENSATION_POLICIES)
     fun getCompensationsPoliciesAsync(): Deferred<Response<CompensationPoliciesResponse>>
