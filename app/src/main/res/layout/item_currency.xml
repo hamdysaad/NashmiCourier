@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="45dp"
     android:layout_margin="@dimen/_10sdp"
@@ -10,7 +12,7 @@
 
     <TextView
         android:id="@+id/tvCurrencyName"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:gravity="center_horizontal"
@@ -18,6 +20,8 @@
         android:textColor="@color/yellow_orange"
         android:textSize="@dimen/_15ssp"
         android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/ivCurrencyChecked"
+        app:layout_constraintStart_toStartOf="parent"
 
         />
 
@@ -25,11 +29,14 @@
         android:id="@+id/ivCurrencyChecked"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginRight="@dimen/_20sdp"
+        android:layout_marginEnd="@dimen/_20sdp"
         android:scaleType="centerCrop"
         android:src="@drawable/orange_checked"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvCurrencyName"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="MissingPrefix" />
 
-        />
 
-
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
