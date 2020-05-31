@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.bank_accounts
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
@@ -21,9 +22,11 @@ import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentDeleteAccount
-import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.DialogFragmentTransferStatus
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.ui.dialogs.DeleteBankAccountDialog
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.STATUS_Failure
+import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
+import com.mnasat.nashmi.courier.utilis.doToast
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
@@ -42,16 +45,21 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
     override fun onClick(position: Int) {
     }
 
+    @SuppressLint("NewApi")
     override fun onItemRemoved(position: Int, bankId: String?, isPrimary: Boolean?) {
-        if(isPrimary!!){
+        if (isPrimary!!) {
             doToast(context!!, getString(R.string.cannot_delete_primary_account))
             return
         }
-        dialog?.show()
-        deletedBankItemPosition = position
-        model.deleteBankAccount(bankId!!)
-    }
+        DeleteBankAccountDialog().showDialog(activity!!, object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
+            override fun onDialogConfirmed() {
+                dialog?.show()
+                deletedBankItemPosition = position
+                model.deleteBankAccount(bankId!!)
+            }
+        })
 
+    }
 
 
     private val TAG = BankAccountsFragment::class.java.simpleName
@@ -103,7 +111,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 //                DialogFragmentDeleteAccount::javaClass.name)
 
 
-
     }
 
 
@@ -124,7 +131,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         observeGetBankAccountsLiveData()
         observeDeleteBankAccount()
         observeSetPrimaryBankAccount()
-
 
 
     }

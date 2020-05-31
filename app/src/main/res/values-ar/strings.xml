@@ -485,6 +485,7 @@
     <string name="cannot_delete_primary_account">لا يمكن ازاله الحساب الأساسي</string>
     <string name="cash_withdraw">السحب نقدا</string>
     <string name="withdraw_from_bank_account">السحب من الحساب البنكي</string>
+    <string name="account_details_will_be_deleted">سيتم مسح جميع بيانات الحساب</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
