@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
@@ -19,22 +20,28 @@ import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.kotlin.SelectCurrenc
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.isInternetConnected
 import com.mnasat.nashmi.courier.utilis.showErrorToast
+import com.mnasat.nashmi.courier.viewmodel.CurrencyViewModel
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
+import kotlinx.android.synthetic.main.push_notification_custom_view.view.*
 
+// todo use fragment instead of activity
 
 class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.OnBanksListInteractListener {
+    private var currencies = ArrayList<CurrencyItem>()
 
     override fun onBankListInteraction(bankName: String, bankId: String) {
         etBankName.setText(bankName)
         this.bankId = bankId
     }
 
+    val currecnyViewModel by viewModels<CurrencyViewModel>()
+
     lateinit var model: BankAccountViewModel
     private var banksList: ArrayList<Response> = ArrayList()
     private var bankId = ""
     private var dialog: AlertDialog? = null
-
+    private var selectedCurrencyItem = ""
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_bank_account)
@@ -43,9 +50,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
         etBankName.inputType = InputType.TYPE_NULL
 
-
-
-
+        getCurrencies()
         if (NetworkingUtils.isNetworkConnected) {
             model.getBanksList()
         }
@@ -55,27 +60,32 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
 
         ivBack.setOnClickListener(this)
         btnSave.setOnClickListener(this)
-        etBankName.setOnClickListener(this)
+        etBankNameLayout.setOnClickListener(this)
 
         llShowCurrency.setOnClickListener {
-            Toast.makeText(applicationContext, "Show curr",
-                    Toast.LENGTH_SHORT)
-                    .show()
-            SelectCurrencyDialog().showDialog(
-                    this,
-                    applicationContext,
-                    object : SelectCurrencyDialog.SelectCurrencyListener {
-                        override fun onSelectCurrency(currencyItem: CurrencyItem) {
-                            TODO("Not yet implemented")
-
-
-                        }
-                    })
-
-
+            currecnyViewModel.getAvailableCurrencies()
         }
 
 
+    }
+
+    private fun getCurrencies() {
+        currecnyViewModel.currenciesLiveData.observe(this@CreateBankAccount, Observer {
+            if (it.isNotEmpty()) {
+                currencies.clear()
+                currencies = it
+                // todo use activity context instead of application context
+                SelectCurrencyDialog().showDialog(
+                        this@CreateBankAccount,
+                        currencies,
+                        object : SelectCurrencyDialog.SelectCurrencyListener {
+                            override fun onSelectCurrency(currencyItem: CurrencyItem) {
+                                etBanCurrency.setText(currencyItem.currencyTitle)
+                                selectedCurrencyItem = currencyItem.id
+                            }
+                        })
+            }
+        })
     }
 
 
@@ -90,7 +100,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
                     createBankAccount()
                 }
             }
-            etBankName -> {
+            etBankNameLayout -> {
                 val dialog = BanksListDialog()
                 dialog.showBanksDialog(banksList, this, this)
             }
@@ -122,6 +132,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
 
             it.name = etFullName.text.toString()
 //            it.bankName = etBankName.text.toString()
+            it.currencyId = selectedCurrencyItem
             it.number = etAccountNumber.text.toString()
             it.iban = etIBAN.text.toString()
             it.bankId = bankId

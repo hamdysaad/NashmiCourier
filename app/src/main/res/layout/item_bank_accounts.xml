@@ -186,7 +186,13 @@
                 android:layout_height="wrap_content"
                 android:scaleType="centerCrop"
                 android:src="@drawable/delete_bank_account" />
-
+            <ImageView
+                android:id="@+id/ivDeleteAccount"
+                android:visibility="gone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:scaleType="centerCrop"
+                android:src="@drawable/delete_bank_account" />
 
             <TextView
                 android:layout_width="wrap_content"

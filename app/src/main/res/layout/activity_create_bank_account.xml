@@ -6,6 +6,8 @@
     android:layout_height="match_parent"
     android:fillViewport="true">
 
+<!--    todo try to use constraint layout-->
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -13,11 +15,9 @@
         android:orientation="vertical"
         tools:context=".ui.activity.bank.CreateBankAccount">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_height="match_parent">
 
             <ImageView
                 android:id="@+id/ivBack"
@@ -32,9 +32,13 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="0dp"
                 android:gravity="center"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
                     android:id="@+id/imageView20"
@@ -66,7 +70,7 @@
 
 
             </LinearLayout>
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <View
             android:id="@+id/view8"
@@ -135,41 +139,60 @@
             android:gravity="center_vertical"
             android:orientation="vertical">
 
-
             <TextView
                 android:id="@+id/tvBankNameDummy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="30dp"
-                android:text="@string/bank_name_"
+                android:text="@string/bank_name"
                 android:textColor="@color/yellow_orange"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="@+id/etFullName"
                 app:layout_constraintTop_toBottomOf="@+id/etFullName" />
 
-            <EditText
-                android:id="@+id/etBankName"
+            <LinearLayout
+                android:id="@+id/etBankNameLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/gray_border_cornered_bg"
-                android:elevation="5dp"
-                android:ems="10"
-                android:focusable="false"
-                android:hint="@string/enter_your_bank_name"
-                android:paddingStart="15dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="15dp"
-                android:paddingBottom="8dp"
-                android:textColor="@color/outer_space"
-                android:textColorHint="@color/ashgrey"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/etFullName"
-                app:layout_constraintStart_toStartOf="@+id/etFullName"
-                app:layout_constraintTop_toBottomOf="@+id/tvBankNameDummy"
-                tools:ignore="Autofill,TextFields" />
+                android:background="@drawable/orange_border_cornered_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/_2sdp">
+
+                <ImageView
+                    android:layout_width="@dimen/_25sdp"
+                    android:layout_height="@dimen/_25sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:padding="@dimen/_5sdp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/menu_white" />
+
+
+                <EditText
+                    android:id="@+id/etBankName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/gray_border_cornered_bg"
+                    android:elevation="5dp"
+                    android:ems="10"
+                    android:focusable="false"
+                    android:hint="@string/dummy_bank"
+                    android:paddingStart="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="15dp"
+                    android:paddingBottom="8dp"
+                    android:textColor="@color/outer_space"
+                    android:textColorHint="@color/ashgrey"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="@+id/etFullName"
+                    app:layout_constraintStart_toStartOf="@+id/etFullName"
+                    app:layout_constraintTop_toBottomOf="@+id/tvBankNameDummy"
+                    tools:ignore="Autofill,TextFields" />
+            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
@@ -330,11 +353,13 @@
 
         <Button
             android:id="@+id/btnSave"
-            android:layout_width="0dp"
+            android:layout_width="300dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="60dp"
+            android:layout_marginBottom="25dp"
             android:background="@drawable/yellow_cornered_btn"
             android:text="@string/save"
+            android:layout_gravity="center_horizontal"
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:layout_constraintEnd_toEndOf="@+id/etIBAN"

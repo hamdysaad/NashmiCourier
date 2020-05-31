@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="45dp"
     android:layout_margin="@dimen/_10sdp"
     android:background="@drawable/full_cornered_gray"
     android:gravity="center_vertical"
@@ -10,12 +10,11 @@
 
     <TextView
         android:id="@+id/tvCurrencyName"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:gravity="center"
+        android:gravity="center_horizontal"
         android:padding="@dimen/_7sdp"
-        android:text="ريال(المملكه العربيه السعوديه)"
         android:textColor="@color/yellow_orange"
         android:textSize="@dimen/_15ssp"
         android:textStyle="bold"

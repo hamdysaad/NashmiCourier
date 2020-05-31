@@ -39,7 +39,11 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         model.setPrimaryBankAccount(accountId)
     }
 
-    override fun onItemRemoved(position: Int, bankId: String) {
+    override fun onItemRemoved(position: Int, bankId: String, isPrimary: Boolean) {
+        if(isPrimary){
+            doToast(context!!, getString(R.string.cannot_delete_primary_account))
+            return
+        }
         dialog?.show()
         deletedBankItemPosition = position
         model.deleteBankAccount(bankId)
@@ -162,7 +166,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = BankAccountsAdapter(bankAccountsList, activity!!, this)
+        bankAccountsAdapter = BankAccountsAdapter(true, bankAccountsList, activity!!, this)
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter

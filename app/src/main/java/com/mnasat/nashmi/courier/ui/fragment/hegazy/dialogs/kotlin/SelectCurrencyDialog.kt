@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.adapters.currency.CurrencyAdapter
 import com.mnasat.nashmi.courier.model.currency.CurrencyItem
 import com.mnasat.nashmi.courier.viewmodel.CurrencyViewModel
 import kotlinx.android.synthetic.main.dialog_compensation_order_number.*
+import kotlinx.android.synthetic.main.dialog_select_currency.*
 
 class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
 
@@ -28,7 +29,6 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
     private var layoutManager: LinearLayoutManager? = null
     private var ordersNumberAdapter: CurrencyAdapter? = null
     private var currencies = ArrayList<CurrencyItem>()
-    var activity: Activity? = null
     var context: Context? = null
     var application: Application? = null
 
@@ -36,15 +36,16 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
     var dialog: Dialog? = null
 
 
-    fun showDialog(activity: Activity,
-                   context: Context,
+    // todo activity is redundant, context is used here
+    fun showDialog(context: Context,
+                   currencyList:ArrayList<CurrencyItem>,
                    listener: SelectCurrencyListener) {
-        dialog = Dialog(activity)
+        dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(true)
         dialog?.setContentView(R.layout.dialog_select_currency)
         mListener = listener
-        this.activity = activity
+        this.currencies = currencyList
         this.context = context
 //        ownerFragment = fragment
 
@@ -58,25 +59,16 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
         window?.setWindowAnimations(R.style.DialogAnimation)
         dialog?.show()
         initAdapter()
-        getCurrencies()
     }
 
-    private fun getCurrencies() {
-        val model = CurrencyViewModel()
-        model.getAvailableCurrencies()
-        model.currenciesLiveData.observe(activity, Observer {
-            currencies.addAll(it)
-            ordersNumberAdapter!!.notifyDataSetChanged()
-        })
-    }
+
 
     private fun initAdapter() {
-        currencies.clear()
-        layoutManager = LinearLayoutManager(activity!!)
-        ordersNumberAdapter = CurrencyAdapter(currencies, activity!!, this)
-        dialog!!.rvCompensationOrderNumbers.layoutManager = layoutManager
-        dialog!!.rvCompensationOrderNumbers.setHasFixedSize(true)
-        dialog!!.rvCompensationOrderNumbers.adapter = ordersNumberAdapter
+        layoutManager = LinearLayoutManager(context!!)
+        ordersNumberAdapter = CurrencyAdapter(currencies, context!!, this)
+        dialog!!.rvSelectCurrency.layoutManager = layoutManager
+        dialog!!.rvSelectCurrency.setHasFixedSize(true)
+        dialog!!.rvSelectCurrency.adapter = ordersNumberAdapter
     }
 
     override fun onItemClick(pos: Int) {
@@ -89,8 +81,4 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
 
 }
 
-private fun <T> MutableLiveData<T>.observe(activity: Activity?, observer: Observer<T>) {
-    TODO("Not yet implemented")
-
-}
 

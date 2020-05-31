@@ -8,7 +8,7 @@ class CurrencyRepo : BaseRepository() {
 
     suspend fun getAvailableCurrencies(): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getMyOrdersTodayAsync().await()
+            ApiManager().networkInterface.getAvailableCurrenciesAsync().await()
         })
     }
 

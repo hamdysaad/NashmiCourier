@@ -17,11 +17,11 @@ import kotlinx.android.synthetic.main.item_bank_accounts.view.*
 import java.lang.Exception
 import java.util.ArrayList
 
-class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
+class BankAccountsAdapter(var showDelete:Boolean, var bankAccountsList: ArrayList<Item>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
 
 
     interface OnBankAccountAdapterListener {
-        fun onItemRemoved(position: Int, bankId: String)
+        fun onItemRemoved(position: Int, bankId: String, isPrimary: Boolean)
         fun onSetPrimary(position: Int, oldPosition: Int, accountId: String)
     }
 
@@ -38,16 +38,33 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
         holder.tvBankName.text = bankAccountsList[position].bankName
         holder.tvAccountNumber.text = bankAccountsList[position].number
 
-        if (bankAccountsList[position].isPrimary) {
-            primaryAccountPosition = position
-            holder.ivPrimary.setImageResource(R.drawable.ic_primary_active)
-        } else {
-            holder.ivPrimary.setImageResource(R.drawable.ic_primary_dimmed)
+        if(showDelete){
+            holder.ivDelete.visibility = View.VISIBLE
+            holder.ivPrimary.visibility = View.GONE
+        }else{
+            holder.ivDelete.visibility = View.GONE
+            holder.ivPrimary.visibility = View.VISIBLE
+            if (bankAccountsList[position].isPrimary) {
+                primaryAccountPosition = position
+                holder.ivPrimary.setImageResource(R.drawable.ic_primary_active)
+            } else {
+                holder.ivPrimary.setImageResource(R.drawable.ic_primary_dimmed)
+            }
         }
+
 
         holder.deleteButton.setOnClickListener {
             try {
-                mListener.onItemRemoved(position, bankAccountsList[position].id)
+                mListener.onItemRemoved(position, bankAccountsList[position].id, bankAccountsList[position].isPrimary)
+
+            } catch (e: IndexOutOfBoundsException) {
+                e.printStackTrace()
+            }
+        }
+        holder.ivDelete.setOnClickListener {
+
+            try {
+                mListener.onItemRemoved(position, bankAccountsList[position].id, bankAccountsList[position].isPrimary)
 
             } catch (e: IndexOutOfBoundsException) {
                 e.printStackTrace()
@@ -78,6 +95,7 @@ class BankAccountsAdapter(var bankAccountsList: ArrayList<Item>, var mContext: C
         val setPrimaryBtn: ConstraintLayout = itemView.constraint_set_primary
         val deleteButton: ConstraintLayout = itemView.constraint_delete_btn_container
         val ivPrimary: ImageView = itemView.ivPrimary
+        val ivDelete: ImageView = itemView.ivDeleteAccount
 
         @NonNull
         override fun getSwipeView(): View {

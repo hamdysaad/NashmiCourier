@@ -489,6 +489,8 @@
     <string name="all_data_will_removed">سيتم مسح جميع بيانات الحساب</string>
     <string name="bank_currency">Currency</string>
     <string name="reyal">(ريال المملكه العربيه السعوديه)</string>
+    <string name="dummy_bank">"البنك الاهلي التجاري NCB "</string>
+    <string name="cannot_delete_primary_account">Cannot delete primary account</string>
 
 
 </resources>

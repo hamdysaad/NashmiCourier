@@ -21,8 +21,9 @@
     <com.mlsdev.animatedrv.AnimatedRecyclerView
         android:id="@+id/rvSelectCurrency"
         android:layout_width="match_parent"
-        android:layout_height="300dp"
+        android:layout_height="wrap_content"
         android:layout_margin="20dp"
+        android:minHeight="@dimen/_150sdp"
         android:visibility="visible"
         app:animationDuration="600"
         app:layoutAnimation="@anim/layout_animation_from_bottom"

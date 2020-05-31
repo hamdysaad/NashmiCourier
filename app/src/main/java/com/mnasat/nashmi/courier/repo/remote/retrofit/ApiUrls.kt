@@ -7,9 +7,9 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit
 object ApiUrls {
 
     //    const val BASE_URL = "http://192.168.43.96/"
-    const val BASE_URL = "https://api.nashmi.co/"
+//    const val BASE_URL = "https://api.nashmi.co/"
     //    const val BASE_URL = "http://dev.nashmi.co/"
-//      const val BASE_URL = "http://stage.nashmi.co/"
+      const val BASE_URL = "http://stage.nashmi.co/"
     const val SOCKET_URL = BASE_URL + "socket"
     const val SUPPORT_SOCKET_URL = BASE_URL + "chat"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
@@ -58,7 +58,7 @@ object ApiUrls {
     const val ORDERS_HIT_MAP = "ordering/api/1/Orders/OrdersHitMap"
     const val GET_COMPENSATION_QUESTIONS = "complaint/api/1/CompensationQuestion/GetAll"
     const val GET_MY_ORDERS_TODAY = "commonquery/Api/1/CommonQuery/Driver/myOrderToday"
-    const val GET_AVAILABLE_CURRENCIES = "/api/1/Currency/GetActive"
+    const val GET_AVAILABLE_CURRENCIES = "payments/api/1/Currency/GetActive"
     const val GET_COMPENSATION_LIST = "complaint/api/1/Compensation/GetPage"
     const val GET_COMPENSATION_POLICIES = "complaint/api/1/CompensationPolicy/GetAll"
     const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"
