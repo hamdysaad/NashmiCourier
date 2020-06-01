@@ -5,6 +5,7 @@ import io.intercom.android.sdk.UserAttributes*/
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
@@ -17,6 +18,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.ui.activity.main.APPLY_TAWAKKALNA_URL
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
@@ -25,6 +27,7 @@ import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_pending.*
+import kotlinx.android.synthetic.main.custom_toolbar.view.*
 
 class PendingActivity : BaseActivity(), View.OnClickListener {
 
@@ -52,8 +55,11 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         }
 
 
+        toolbar.tvCustomToolbarText.text = getString(R.string.sagardi_agancy)
+        toolbar.ib_menu_main_fragment.visibility = View.GONE
+        toolbar.ibNotification.visibility = View.GONE
         when {
-            NetworkingUtils.isNetworkConnected ->{
+            NetworkingUtils.isNetworkConnected -> {
                 mainActivityViewModel.getUser()
                 observeDriverActivationStatus()
             }
@@ -70,6 +76,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
         btnLogout.setOnClickListener(this)
         btnIntercom.setOnClickListener(this)
+        btnTwokolna.setOnClickListener(this)
     }
 
     override fun onClick(v: View?) {
@@ -90,6 +97,12 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
+            btnTwokolna->{
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(APPLY_TAWAKKALNA_URL, getString(R.string.apply_tawakkalna), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 
@@ -102,14 +115,14 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 
                 if (userAccessToken.isNotEmpty()) {
-                    if (isActivated && !isSuspended){
+                    if (isActivated && !isSuspended) {
                         val intent = Intent(this, MainActivity::class.java)
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         startActivity(intent)
-                    }else if(isSuspended){
+                    } else if (isSuspended) {
                         tvWaiting.text = getString(R.string.account_is_suspended)
                     }
-                }else{
+                } else {
                     startActivity(Intent(this, SplashActivity::class.java))
                     finish()
                 }

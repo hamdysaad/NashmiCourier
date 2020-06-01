@@ -1217,7 +1217,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                 val options = RequestOptions()
                         .override(100, 100)
-                        .placeholder(R.drawable.ic_logo)
+                        .placeholder(R.drawable.profile_default_image)
                 Glide
                         .with(activity!!)
                         .load(imageBaseUrl + response.user.profilePictureUrl)

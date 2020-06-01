@@ -11,7 +11,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.runningOrders.Response
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
@@ -61,26 +61,20 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         })
 
 
-        MainFragment.instance?.model?.getDriverStateLiveData?.observe(this, Observer {
-
+        mainFragmentModel.runningOrdersLiveData.observe(this, Observer {
             orders.clear()
 
-            if (it.response == null) {
+            if (it.response.isEmpty()) {
                 displayNoRunningOrders()
                 return@Observer
             }
-
-            if (it.response.order.orderStatus == OrderStatus.ASSIGNING_DRIVER) {
-                displayNoRunningOrders()
-                return@Observer
-            }
-
 
             layoutNoRunningOrders.visibility = View.GONE
             rvRunningOrders.visibility = View.VISIBLE
-            orders.add(it.response)
+            orders.addAll(it.response.toMutableList())
             adapter.notifyDataSetChanged()
         })
+
     }
 
     private fun listenSocketMethods() {
@@ -92,7 +86,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun getRunningOrders() {
-        mainFragmentModel.getDriverState()
+        mainFragmentModel.getRunningOrders()
     }
 
     private fun displayNoRunningOrders() {
@@ -116,6 +110,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         if (!isAdded)
             return
 
+
+    }
+
+    override fun onResume() {
+        super.onResume()
         getRunningOrders()
     }
 
@@ -125,17 +124,17 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClickCall(pos: Int) {
-        val phone = orders[pos].user?.phoneNumber
-
-        if (phone.isNullOrEmpty())
-            return
-
-        makeCall(activity!!, phone)
+//        val phone = orders[pos].user?.phoneNumber
+//
+//        if (phone.isNullOrEmpty())
+//            return
+//
+//        makeCall(activity!!, phone)
     }
 
     override fun onClickBill(pos: Int) {
         startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                .putExtra(ORDER_ID, orders[pos].order.id))
+                .putExtra(ORDER_ID, orders[pos].id))
 
     }
 

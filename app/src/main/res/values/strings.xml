@@ -152,7 +152,7 @@
     <string name="failed_to_logout">failed to log out</string>
     <string name="unable_to_login">Unable to login</string>
     <string name="select_image">Choose photo</string>
-    <string name="waiting_for_activation">في انتظار تفعيل الحساب</string>
+    <string name="waiting_for_activation">To activate your account, apply via the link to obtain a permit from the Tawakulna app</string>
     <string name="please_enable_gps">Please enable GPS</string>
     <string name="no_internet">No internet connection</string>
     <string name="update">New update is available</string>
@@ -459,6 +459,9 @@
     <string name="order_from_nearest_gorcery">Order form nearest gorcery in way</string>
     <string name="your_order_will_appear_here">Orders will appear here </string>
     <string name="change_status_to_accept_order">Change status to connect to accept order</string>
+    <string name="inactive">Inactive</string>
+    <string name="contact_us_with_support">Or contact support to inquire about the reason for suspending your account</string>
+    <string name="sagardi_agancy">Shgardia agency</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

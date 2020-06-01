@@ -50,6 +50,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.service.startSignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
@@ -243,7 +244,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             BACK -> popUpFragment()
         }
     }
-
 
 
     override fun onOrderProcessFragmentInteract() {

@@ -22,6 +22,7 @@ object ApiUrls {
     const val SUGGEST = "complaint/api/1.0/Proposals"
     const val ORDER_STATUS = "ordering/api/1.0/Orders/State"
     const val DRIVER_STATE = "commonquery/api/1/CommonQuery/Driver/State"
+
     const val BALANCE = "nwallet/api/1/NWallet"
     const val USER_ACTIVATION_STATUS = "identity/api/2.0/Account/GetUserActivationStatus"
     const val REGIONS = "location/api/1.0/Area/utilities"
@@ -63,5 +64,6 @@ object ApiUrls {
     const val GENERAL_CONFIGURATION = "/common/api/1/GeneralConfiguration/GeneralConfiguration"
     const val RUNNING_ORDERS = "commonquery/api/1/CommonQuery/Driver/CurrentOrders"
     const val ORDER_QUEUE = "ordering/api/1/Orders/OrderQueue"
+
 
 }
