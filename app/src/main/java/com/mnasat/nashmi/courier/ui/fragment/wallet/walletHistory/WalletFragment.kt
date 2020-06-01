@@ -13,6 +13,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
@@ -22,6 +23,8 @@ import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetai
 import com.mnasat.nashmi.courier.utilis.*
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import kotlinx.android.synthetic.main.fragment_wallet.*
+import kotlinx.android.synthetic.main.layout_accounts.*
+import kotlinx.android.synthetic.main.layout_accounts.view.*
 import kotlinx.android.synthetic.main.layout_wallet_main_content.*
 import kotlinx.android.synthetic.main.layout_wallet_transaction_history.*
 import java.net.UnknownHostException
@@ -39,6 +42,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     var emptyView: View? = null
     val TAG = WalletFragment::class.java.simpleName
     private lateinit var sharedViewModel: SharedViewModel
+    lateinit var dialog: BottomSheetDialog
+    private lateinit var accountsView: View
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,10 +63,21 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initDialog()
 
         try {
             walletValue = arguments!!.getDouble(ARG_WALLET_VALUE)
         } catch (e: Exception) {
+        }
+
+
+        btnWithdraw.setOnClickListener{
+            if(walletValue == 0.0){
+                doToast(context!!, "Not enough balance")
+                return@setOnClickListener
+            }
+            if(!dialog.isShowing)
+                dialog.show()
         }
 
         tv_wallet_value_wallet_main.text = walletValue.toString()
@@ -132,6 +148,18 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             }
 
         })
+    }
+
+    private fun initDialog() {
+        dialog = BottomSheetDialog(activity!!)
+        accountsView = LayoutInflater.from(context)
+                .inflate(R.layout.layout_accounts, null)
+        dialog.setContentView(accountsView)
+        accountsView.layout_withdraw_bank.setOnClickListener {
+            dialog.dismiss()
+            (activity as MainActivity).navController!!.navigate(R.id.accountDetailsFragment)
+
+        }
     }
 
 
@@ -237,6 +265,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         if (transaction !is TransactionItem)
             return
 
+        
         val intent = Intent(context, TransactionDetailsActivity::class.java)
         intent.putExtra(ARG_TRANASCTION_DETAILS, transaction)
         startActivity(intent)

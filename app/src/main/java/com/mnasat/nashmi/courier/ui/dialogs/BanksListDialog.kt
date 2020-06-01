@@ -5,6 +5,8 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.view.Gravity
+import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import android.view.Window
@@ -51,7 +53,6 @@ class BanksListDialog : BanksListAdapter.OnBankListAdapterItemClick {
         dialog?.setContentView(R.layout.banks_list_layout)
         dialog?.setCancelable(true)
 
-        banksArrayListData.addAll(banksListData)
         etSearch = dialog?.findViewById(R.id.etSearch)
         banksList = dialog?.findViewById(R.id.banksList)
         banksList?.setHasFixedSize(true)
@@ -60,18 +61,17 @@ class BanksListDialog : BanksListAdapter.OnBankListAdapterItemClick {
         adapter = BanksListAdapter(banksArrayListData , this)
         banksList?.adapter = adapter
 
-        RxTextView.textChanges(etSearch!!).debounce(0, TimeUnit.SECONDS)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe {
-                    if (etSearch!!.text.toString().isNotEmpty()) {
-                        adapter?.getFilter()?.filter(it)
-                    }else{
-                        banksArrayListData.clear()
-                        banksArrayListData.addAll(banksListData)
-                        adapter?.notifyDataSetChanged()
-                    }
-                }
-        dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        banksArrayListData.clear()
+        banksArrayListData.addAll(banksListData)
+        adapter?.notifyDataSetChanged()
+        val window = dialog?.window
+        window?.setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        window?.setGravity(Gravity.BOTTOM)
+        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        window?.setWindowAnimations(R.style.DialogAnimation)
         dialog?.show()
     }
 }

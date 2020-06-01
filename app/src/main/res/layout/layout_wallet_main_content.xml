@@ -87,7 +87,7 @@
         android:id="@+id/cl_wallet_value_main"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="80dp"
+        android:layout_marginTop="40dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cl_header_wallet_main_fragment">
@@ -97,7 +97,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             tools:text="100.50"
-            android:textColor="@color/taupe"
+            android:textColor="@color/olive_drape"
             android:textSize="48sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -119,9 +119,9 @@
         android:id="@+id/cl_recent_transaction"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="35dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_wallet_value_main">
+        app:layout_constraintTop_toBottomOf="@+id/btnWithdraw">
 
         <TextView
             android:id="@+id/tv_recent_transaction_main_wallet"
@@ -162,4 +162,21 @@
             app:layout_constraintTop_toBottomOf="@id/view_recent_transaction_wallet"
             tools:listitem="@layout/item_transaction_history" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <Button
+        android:id="@+id/btnWithdraw"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:textColor="@color/white"
+        android:paddingStart="10dp"
+        android:textAllCaps="false"
+        android:paddingEnd="10dp"
+        android:textStyle="bold"
+        android:textSize="17sp"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/extra_rounded_yellow_orange"
+        android:text="@string/money_withdraw"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cl_wallet_value_main" />
 </androidx.constraintlayout.widget.ConstraintLayout>
