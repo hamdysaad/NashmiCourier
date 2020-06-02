@@ -524,6 +524,8 @@
     <string name="not_enough_balance">Balance is not enough</string>
     <string name="alahli_bank">National Commercial Bank (NCB)</string>
     <string name="only_alahli_supported">Only Al Ahli Bank is supported right now!</string>
+    <string name="service_isnt_available_now">Service is not available now</string>
+    <string name="please_try_again_later">Please try again later</string>
 
 
 </resources>

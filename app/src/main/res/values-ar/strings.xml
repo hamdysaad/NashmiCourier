@@ -497,6 +497,8 @@
     <string name="not_enough_balance">عفوا الرصيد المتاح غير كافي</string>
     <string name="alahli_bank">البنك الأهلي</string>
     <string name="only_alahli_supported">متاح حاليا التحويل للبنك الأهلي فقط</string>
+    <string name="service_isnt_available_now">الخدمة غير متاحة الان</string>
+    <string name="please_try_again_later">من فضلك حاول مرة اخري لاحقا</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

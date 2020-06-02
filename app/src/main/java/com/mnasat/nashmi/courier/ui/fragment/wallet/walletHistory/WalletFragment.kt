@@ -1,11 +1,16 @@
 package com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory
 
 import android.annotation.SuppressLint
+import android.app.Dialog
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
+import android.widget.Button
 import androidx.activity.addCallback
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -19,8 +24,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
-import com.mnasat.nashmi.courier.ui.fragment.wallet.ClaimItem
-import com.mnasat.nashmi.courier.ui.fragment.wallet.ClaimRequestViewModel
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
@@ -43,9 +46,9 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     var emptyView: View? = null
     val TAG = WalletFragment::class.java.simpleName
     private lateinit var sharedViewModel: SharedViewModel
-    lateinit var dialog: BottomSheetDialog
+    lateinit var withdrawOptionsDialog: BottomSheetDialog
     private lateinit var accountsView: View
-    val claimRequestTypeViewModel by viewModels<ClaimRequestViewModel>()
+
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,22 +68,18 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        initDialog()
+        initWithdrawOptionsDialog()
 
         try {
             walletValue = arguments!!.getDouble(ARG_WALLET_VALUE)
         } catch (e: Exception) {
         }
 
+        observeBanksResponse()
 
         btnWithdraw.setOnClickListener {
-            checkStatus()
-//            if(walletValue == 0.0){
-////                doToast(context!!, "Not enough balance")
-////                return@setOnClickListener
-////            }
-////            if(!dialog.isShowing)
-////                dialog.show()
+            doRequest()
+            btnWithdraw.isEnabled = false
         }
 
         tv_wallet_value_wallet_main.text = walletValue.toString()
@@ -95,11 +94,11 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
         }
 
-        model.errorMessage.observe(this, Observer { errorMessage ->
+        model.errorMessage.observe(viewLifecycleOwner, Observer { errorMessage ->
             doToast(context!!, errorMessage)
         })
 
-        model.transactionHistoryResponse.observe(this, Observer { response ->
+        model.transactionHistoryResponse.observe(viewLifecycleOwner, Observer { response ->
             transactions.clear()
             transactions = parseTransactionHistoryResponse(response)
             displayRecentTransactions()
@@ -153,39 +152,49 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
     }
 
-    // todo claims is never used
-    private var claims = ArrayList<ClaimItem>()
+    private fun doRequest() {
+        model.getAvailableClaims()
+    }
 
 
-    private fun checkStatus() {
+    private fun observeBanksResponse() {
+        model.banksResponse.observe(viewLifecycleOwner, Observer {
+            btnWithdraw.isEnabled = true
 
-        // todo we can use viewLifeCycleOwner instead of this in fragments
-        //  also as a good practice we can make the request after button click , while observing the response in onViewCreated method
-        //  because if the user clicks many times, mulitple observers will be assigned
-        claimRequestTypeViewModel.claimsLiveData.observe(this, Observer {
-            if (it.isNotEmpty()) {
-                if (it[0].isAvailable) {
-                    // todo excellent chaining of conditions perfect
-                    if (walletValue == 0.0) {
-                        doToast(context!!, "Not enough balance")
-
-                        //todo we need return statement here, and show Dialog (service not available) because if we continue code execution, even though the walletValue is zero,
-                        // he will be able to go to through the next step in money transfer, the below dialog is used for selecting bank and continuing money transfer process
-                    }
-                    if (!dialog.isShowing)
-                        dialog.show()
-                }
+            if (it?.response == null) {
+                showNotAvailableDialog()
+                return@Observer
             }
+            if (!it.response[0].isAvailable) {
+                showNotAvailableDialog()
+                return@Observer
+            }
+            if (walletValue == 0.0) {
+                doToast(requireContext(), context!!.getString(R.string.not_enough_balance))
+                return@Observer
+            }
+            if (!withdrawOptionsDialog.isShowing)
+                withdrawOptionsDialog.show()
+
+
+        })
+        model.banksResponseError.observe(viewLifecycleOwner, Observer {
+            btnWithdraw.isEnabled = true
+            showNotAvailableDialog()
         })
     }
 
-    private fun initDialog() {
-        dialog = BottomSheetDialog(activity!!)
+    private fun showNotAvailableDialog() {
+        ServiceNotAvailableDialog().showDialog()
+    }
+
+    private fun initWithdrawOptionsDialog() {
+        withdrawOptionsDialog = BottomSheetDialog(activity!!)
         accountsView = LayoutInflater.from(context)
                 .inflate(R.layout.layout_accounts, null)
-        dialog.setContentView(accountsView)
+        withdrawOptionsDialog.setContentView(accountsView)
         accountsView.layout_withdraw_bank.setOnClickListener {
-            dialog.dismiss()
+            withdrawOptionsDialog.dismiss()
             (activity as MainActivity).navController!!.navigate(R.id.accountDetailsFragment)
 
         }
@@ -265,7 +274,6 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }
 
-
     @SuppressLint("WrongConstant")
     private fun displayAllTransactionHistory() {
         rvHistory = rootView.findViewById(R.id.rv_transaction_history) as RecyclerView
@@ -298,6 +306,34 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         val intent = Intent(context, TransactionDetailsActivity::class.java)
         intent.putExtra(ARG_TRANASCTION_DETAILS, transaction)
         startActivity(intent)
+    }
+
+    inner class ServiceNotAvailableDialog {
+        var dialog: Dialog? = null
+        lateinit var btnConfirmDialog: Button
+
+
+        fun showDialog() {
+            dialog = Dialog(activity!!)
+            dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog?.setContentView(R.layout.layout_service_not_available_dialog)
+            dialog?.setCancelable(true)
+
+            btnConfirmDialog = dialog?.findViewById(R.id.btnConfirmDialog)!!
+
+
+            btnConfirmDialog.setOnClickListener {
+                dialog?.dismiss()
+            }
+
+
+            dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            if(!dialog!!.isShowing)
+            dialog?.show()
+        }
+
+
     }
 
 }

@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_delete_account_dialog" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\group_3125-vector\android\drawable\group_3125.svg" />
+                            <entry key="outputName" value="ic_bank_service_not_available" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\New folder\noSerive\android\drawable\group_3119.svg" />
                           </map>
                         </option>
                       </PersistentState>

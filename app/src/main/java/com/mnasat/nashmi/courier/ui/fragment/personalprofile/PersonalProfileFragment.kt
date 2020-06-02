@@ -37,7 +37,7 @@ import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhon
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import kotlinx.android.synthetic.main.fragment_personal_profile.*
 import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
 import pl.tajchert.nammu.Nammu

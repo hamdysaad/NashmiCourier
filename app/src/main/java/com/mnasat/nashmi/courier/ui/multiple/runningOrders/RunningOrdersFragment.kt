@@ -10,18 +10,15 @@ import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.model.runningOrders.Response
 import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.ARG_COURIER
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 
 

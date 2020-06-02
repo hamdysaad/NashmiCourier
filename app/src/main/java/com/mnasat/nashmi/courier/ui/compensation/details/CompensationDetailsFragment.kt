@@ -15,7 +15,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.compensation.add.CompensationQuestionAdapter
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.utilis.complaintURL
 import com.mnasat.nashmi.courier.utilis.toTimeDate
@@ -25,7 +25,6 @@ import kotlinx.android.synthetic.main.layout_compensation_attached_notes.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
 import kotlinx.android.synthetic.main.layout_compensation_select_image.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
-import kotlinx.android.synthetic.main.push_notification_custom_view.*
 import java.util.*
 
 

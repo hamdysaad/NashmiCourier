@@ -18,8 +18,6 @@ import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
-import com.mnasat.nashmi.courier.ui.fragment.wallet.AvailableClaimsResponse
-import com.mnasat.nashmi.courier.ui.fragment.wallet.ClaimItem
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONArray
 import org.json.JSONObject
@@ -281,20 +279,6 @@ object Parser {
             currencies.add(currencyItem)
         }
         return currencies
-    }
-
-
-    // todo very good idea for transforming responses into the required one but the response from the api is already the same as ClaimItem
-    fun getAvailableClaims(response: AvailableClaimsResponse?):
-            ArrayList<ClaimItem>? {
-        val claims = arrayListOf<ClaimItem>()
-        response!!.response.forEach {
-            val claimItem = ClaimItem()
-            claimItem.name = it.name
-            claimItem.name = it.name
-            claims.add(claimItem)
-        }
-        return claims
     }
 
 

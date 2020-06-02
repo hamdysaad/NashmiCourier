@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
@@ -16,13 +17,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 
 class WalletViewModel : ViewModel() {
-    val transactionHistoryResponse = MutableLiveData<TransactionHistoryResponse>()
-    val errorMessage = MutableLiveData<String>()
 
     val repo = WalletRepo()
 
-    val claimResponse = MutableLiveData<UserClaimResponse>()
-    val claimError = MutableLiveData<String>()
+    val transactionHistoryResponse = MutableLiveData<TransactionHistoryResponse>()
+    val errorMessage = MutableLiveData<String>()
+
     fun getTransactionHistory() {
         GlobalScope.launch(Dispatchers.Main) {
             val response =
@@ -39,12 +39,15 @@ class WalletViewModel : ViewModel() {
                 return@launch
             }
 
-
             transactionHistoryResponse.postValue(response.body())
         }
     }
 
-    suspend fun claimMoney(request: UserClaimRequest){
+
+    val claimResponse = MutableLiveData<UserClaimResponse>()
+    val claimError = MutableLiveData<String>()
+
+    suspend fun claimMoney(request: UserClaimRequest) {
         viewModelScope.launch {
             when (val response = repo.claimMoney(request)) {
                 is APICallResult.Success<*> -> {
@@ -53,6 +56,23 @@ class WalletViewModel : ViewModel() {
 
                 is APICallResult.Error<*> -> {
                     claimError.postValue(response.toErrorMessage().toString())
+                }
+            }
+        }
+    }
+
+    internal val banksResponse = MutableLiveData<AvailableClaimsResponse>()
+    internal val banksResponseError = MutableLiveData<Int>()
+
+    fun getAvailableClaims() {
+        viewModelScope.launch {
+            when (val response = repo.getAvailableClaims()) {
+                is APICallResult.Success<*> -> {
+                    banksResponse.postValue(response.data as AvailableClaimsResponse)
+                }
+
+                is APICallResult.Error<*> -> {
+                    banksResponseError.postValue(response.toErrorMessage())
                 }
             }
         }

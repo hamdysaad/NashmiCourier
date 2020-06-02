@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
 import com.mnasat.nashmi.courier.utilis.BANK_ALAHLI_ID
 import com.mnasat.nashmi.courier.utilis.doToast

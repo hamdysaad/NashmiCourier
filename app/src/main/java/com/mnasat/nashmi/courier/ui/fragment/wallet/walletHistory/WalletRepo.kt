@@ -10,4 +10,10 @@ class WalletRepo: BaseRepository(){
             ApiManager().networkInterface.claimMoney(request).await()
         })
     }
+    suspend fun getAvailableClaims(): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getAvailableClaimsAsync().await()
+        })
+    }
+
 }

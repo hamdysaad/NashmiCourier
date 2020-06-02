@@ -65,7 +65,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
-import com.mnasat.nashmi.courier.ui.fragment.wallet.AvailableClaimsResponse
+import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
@@ -310,12 +310,9 @@ interface ApiEndpointInterface {
     fun getAvailableCurrenciesAsync():
             Deferred<Response<AvailableCurrenciesResponse>>
 
-
-    // todo you didn't call the api
     @GET(ApiUrls.CLAIM_REQUEST_TYPE)
     fun getAvailableClaimsAsync():
             Deferred<Response<AvailableClaimsResponse>>
-
 
     @GET(ApiUrls.GET_COMPENSATION_POLICIES)
     fun getCompensationsPoliciesAsync(): Deferred<Response<CompensationPoliciesResponse>>
