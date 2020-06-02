@@ -9,18 +9,6 @@
     android:orientation="vertical">
 
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="5dp"
-        android:id="@+id/viewIphoneSlider"
-        android:background="@color/ashgrey"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-
-        />
-
-
     <com.mlsdev.animatedrv.AnimatedRecyclerView
         android:id="@+id/rvSelectCurrency"
         android:layout_width="match_parent"
@@ -28,14 +16,16 @@
         android:layout_margin="20dp"
         android:minHeight="@dimen/_150sdp"
         android:visibility="visible"
-        app:layout_constraintEnd_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/viewIphoneSlider"
         app:animationDuration="600"
         app:layoutAnimation="@anim/layout_animation_from_bottom"
         app:layoutManagerOrientation="vertical"
         app:layoutManagerReverse="false"
         app:layoutManagerType="linear"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         tools:itemCount="5"
         tools:listitem="@layout/item_currency" />
 
