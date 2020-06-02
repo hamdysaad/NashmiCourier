@@ -96,6 +96,7 @@ class ConfirmTransactionFragment : BaseFragment() {
             return false
         }
         if (Integer.parseInt(etAmount.text.toString()) > walletValue) {
+            doToast(context!!, getString(R.string.not_enough_balance))
             rootview.etAmount.error = context!!.getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
             return false
         }
