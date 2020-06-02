@@ -169,8 +169,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                     if (walletValue == 0.0) {
                         doToast(context!!, "Not enough balance")
 
-                        //todo we need return statement here, because if we continue code execution, even though the walletValue is zero,
-                        // he will be able to go to through the next step in money transfer
+                        //todo we need return statement here, and show Dialog (service not available) because if we continue code execution, even though the walletValue is zero,
+                        // he will be able to go to through the next step in money transfer, the below dialog is used for selecting bank and continuing money transfer process
                     }
                     if (!dialog.isShowing)
                         dialog.show()
