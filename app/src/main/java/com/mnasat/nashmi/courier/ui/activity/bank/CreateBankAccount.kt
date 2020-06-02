@@ -152,11 +152,6 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             return false
         }
 
-        if (etFullName.text.toString().trim().length < 15) {
-            etFullName.error = getString(R.string.min)
-            return false
-        }
-
         if (etFullName.text.toString().trim().length > 100) {
             etFullName.error = getString(R.string.max)
             return false
@@ -167,19 +162,13 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         }
 
 
-
-        if (etIBAN.text.toString().trim().length < 15) {
-            etIBAN.error = getString(R.string.min)
+        if (etIBAN.text.toString().trim().length < 10) {
+            etIBAN.error = getString(R.string.min_10)
             return false
         }
 
-        if (etIBAN.text.toString().trim().length > 30) {
-            etIBAN.error = getString(R.string.max_30)
-            return false
-        }
-
-        if (etAccountNumber.text.toString().trim().length < 8) {
-            etAccountNumber.error = getString(R.string.min_8)
+        if (etAccountNumber.text.toString().trim().length <10) {
+            etAccountNumber.error = getString(R.string.min_10)
             return false
         }
 

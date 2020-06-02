@@ -36,7 +36,8 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.tvBankName.text = bankAccountsList[position].bankName
-        holder.tvAccountNumber.text = bankAccountsList[position].number
+        holder.tvAccountNumber.text = holder.hideBankAccountNumber(bankAccountsList[position].number!!)
+        var isClicked = false
 
         if (showDelete) {
             holder.ivDelete.visibility = View.VISIBLE
@@ -87,6 +88,18 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
             } catch (e: Exception) {
             }
         }
+
+        holder.ivShowBank.setOnClickListener {
+            if (isClicked) {
+                isClicked = false
+                holder.ivShowBank.setImageResource(R.drawable.ic_password_visible)
+                holder.tvAccountNumber.text = holder.hideBankAccountNumber(bankAccountsList[position].number!!)
+            } else {
+                isClicked = true
+                holder.ivShowBank.setImageResource(R.drawable.ic_password_invisible)
+                holder.tvAccountNumber.text = bankAccountsList[position].number
+            }
+        }
     }
 
     override fun getItemCount(): Int {
@@ -98,12 +111,14 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
         val tvBankName: TextView = itemView.tvBankName
         val tvAccountNumber: TextView = itemView.tvAccountNumber
         val tvDeleteBank: TextView = itemView.tvDeleteBank
+
         //        val bankDetailsContainer: ConstraintLayout = itemView.bankDetailsContainer
         val bankDetailsContainer: LinearLayout = itemView.bankDetailsContainer
         val container: LinearLayout = itemView.container
         val setPrimaryBtn: ConstraintLayout = itemView.constraint_set_primary
         val deleteButton: ConstraintLayout = itemView.constraint_delete_btn_container
         val ivPrimary: ImageView = itemView.ivPrimary
+        val ivShowBank: ImageView = itemView.ivShowBank
         val ivDelete: ImageView = itemView.ivDeleteAccount
 
         @NonNull
@@ -132,6 +147,23 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
         override fun notifyEndOpen() {
 
             container.visibility = View.VISIBLE
+        }
+
+        fun hideBankAccountNumber(number: String): String {
+            if (number.isNullOrBlank())
+                return ""
+
+            var finalText = ""
+            try {
+                var hidden = ""
+                for (i in 0 until (number.length - 4)) {
+                    hidden += "*"
+                }
+                finalText = hidden + number.takeLast(4)
+            } catch (e: Exception) {
+                finalText = ""
+            }
+            return finalText
         }
     }
 }

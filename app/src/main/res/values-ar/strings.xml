@@ -305,6 +305,7 @@
     <string name="iban">اى بان</string>
     <string name="min">يجب أن يكون الحد الأدنى لعدد الأحرف هو 15</string>
     <string name="min_8">يجب أن يكون الحد الأدنى لعدد الأحرف هو 8</string>
+    <string name="min_10">يجب أن يكون الحد الأدنى لعدد الأحرف هو 10</string>
     <string name="max">الحد الأقصى لعدد الأحرف هو 100</string>
     <string name="max_30">الحد الأقصى لعدد الأحرف هو 30</string>
     <string name="max_60">الحد الأقصى لعدد الأحرف هو 60</string>

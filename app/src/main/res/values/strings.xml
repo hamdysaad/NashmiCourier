@@ -294,6 +294,7 @@
     <string name="iban">IBAN</string>
     <string name="min">Minimum characters must be 15</string>
     <string name="min_8">Minimum characters must be 8</string>
+    <string name="min_10">Minimum characters must be 10</string>
     <string name="bank_name_not_empty">Please select bank name</string>
     <string name="max">Maximum characters are 100</string>
     <string name="max_30">Maximum characters are 30</string>
