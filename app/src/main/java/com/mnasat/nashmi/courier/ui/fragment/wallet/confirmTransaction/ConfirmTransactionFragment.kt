@@ -63,7 +63,7 @@ class ConfirmTransactionFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         if (chosenBank != null) {
             rootview.tvBankName.text = chosenBank?.bankName.toString()
-            rootview.tvAccountNumber.text = chosenBank?.iban.toString()
+            rootview.tvAccountNumber.text = chosenBank?.number.toString()
         }
         rootview.btnTransfer.setOnClickListener {
             if (validate()) {

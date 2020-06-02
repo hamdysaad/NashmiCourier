@@ -471,7 +471,7 @@
     <string name="money_not_sent">Money transfer failed</string>
     <string name="money_valid_for_withdrawal">Money valid for withdrawal is</string>
     <string name="check_account_number">Please try again and check the account number</string>
-    <string name="RAS">RAS</string>
+    <string name="SAR">SAR</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>

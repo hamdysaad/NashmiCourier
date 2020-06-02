@@ -475,7 +475,7 @@
     <string name="money_not_sent">ناسف تعذر تحويل الملغ</string>
     <string name="money_valid_for_withdrawal">الرصيد القابل للسحب</string>
     <string name="check_account_number">حاول مرة اخري وتاكد من رقم الحساب</string>
-    <string name="RAS">ريال</string>
+    <string name="SAR">ريال</string>
     <string name="transfer_sorry">ناسف تعذر تحويل الملغ</string>
     <string name="transfer_try_again">ناسف تعذر تحويل الملغ</string>
     <string name="all_data_will_removed">سيتم مسح جميع بيانات الحساب</string>
