@@ -18,6 +18,8 @@ import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
+import com.mnasat.nashmi.courier.ui.fragment.wallet.AvailableClaimsResponse
+import com.mnasat.nashmi.courier.ui.fragment.wallet.ClaimItem
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import org.json.JSONArray
 import org.json.JSONObject
@@ -280,6 +282,20 @@ object Parser {
         }
         return currencies
     }
+
+
+    fun getAvailableClaims(response: AvailableClaimsResponse?):
+            ArrayList<ClaimItem>? {
+        val claims = arrayListOf<ClaimItem>()
+        response!!.response.forEach {
+            val claimItem = ClaimItem()
+            claimItem.name = it.name
+            claimItem.name = it.name
+            claims.add(claimItem)
+        }
+        return claims
+    }
+
 
     fun getCompensationsList(response: CompensationListResponse?): java.util.ArrayList<CompensationItem> {
         val compensations = arrayListOf<CompensationItem>()

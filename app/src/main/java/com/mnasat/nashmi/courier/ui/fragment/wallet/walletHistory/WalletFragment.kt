@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.addCallback
+import androidx.activity.viewModels
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
@@ -16,12 +17,18 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.currency.CurrencyItem
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.kotlin.SelectCurrencyDialog
+import com.mnasat.nashmi.courier.ui.fragment.wallet.ClaimItem
+import com.mnasat.nashmi.courier.ui.fragment.wallet.ClaimRequestViewModel
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.viewmodel.CurrencyViewModel
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
+import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import kotlinx.android.synthetic.main.fragment_wallet.*
 import kotlinx.android.synthetic.main.layout_accounts.*
 import kotlinx.android.synthetic.main.layout_accounts.view.*
@@ -44,6 +51,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     private lateinit var sharedViewModel: SharedViewModel
     lateinit var dialog: BottomSheetDialog
     private lateinit var accountsView: View
+    val claimRequestTypeViewModel by viewModels<ClaimRequestViewModel>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -71,13 +79,14 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         }
 
 
-        btnWithdraw.setOnClickListener{
-            if(walletValue == 0.0){
-                doToast(context!!, "Not enough balance")
-                return@setOnClickListener
-            }
-            if(!dialog.isShowing)
-                dialog.show()
+        btnWithdraw.setOnClickListener {
+            checkStatus()
+//            if(walletValue == 0.0){
+////                doToast(context!!, "Not enough balance")
+////                return@setOnClickListener
+////            }
+////            if(!dialog.isShowing)
+////                dialog.show()
         }
 
         tv_wallet_value_wallet_main.text = walletValue.toString()
@@ -150,6 +159,24 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
     }
 
+    private var claims = ArrayList<ClaimItem>()
+
+
+    private fun checkStatus() {
+
+        claimRequestTypeViewModel.claimsLiveData.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                if (it[0].isAvailable) {
+                    if (walletValue == 0.0) {
+                        doToast(context!!, "Not enough balance")
+                    }
+                    if (!dialog.isShowing)
+                        dialog.show()
+                }
+            }
+        })
+    }
+
     private fun initDialog() {
         dialog = BottomSheetDialog(activity!!)
         accountsView = LayoutInflater.from(context)
@@ -179,7 +206,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             if (isAdded && it != null) {
                 tv_wallet_value_wallet_main.text = it.toString()
                 //if (NetworkingUtils.isNetworkConnected)
-                    //model.getTransactionHistory()
+                //model.getTransactionHistory()
             }
         })
     }
@@ -265,7 +292,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         if (transaction !is TransactionItem)
             return
 
-        
+
         val intent = Intent(context, TransactionDetailsActivity::class.java)
         intent.putExtra(ARG_TRANASCTION_DETAILS, transaction)
         startActivity(intent)

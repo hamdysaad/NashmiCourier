@@ -65,6 +65,7 @@ object ApiUrls {
     const val GENERAL_CONFIGURATION = "/common/api/1/GeneralConfiguration/GeneralConfiguration"
     const val RUNNING_ORDERS = "commonquery/api/1/CommonQuery/Driver/CurrentOrders"
     const val ORDER_QUEUE = "ordering/api/1/Orders/OrderQueue"
+    const val CLAIM_REQUEST_TYPE = "payments/api/1/BalanceClaim/ClaimRequestType"
 
 
 }
