@@ -153,16 +153,24 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
     }
 
+    // todo claims is never used
     private var claims = ArrayList<ClaimItem>()
 
 
     private fun checkStatus() {
 
+        // todo we can use viewLifeCycleOwner instead of this in fragments
+        //  also as a good practice we can make the request after button click , while observing the response in onViewCreated method
+        //  because if the user clicks many times, mulitple observers will be assigned
         claimRequestTypeViewModel.claimsLiveData.observe(this, Observer {
             if (it.isNotEmpty()) {
                 if (it[0].isAvailable) {
+                    // todo excellent chaining of conditions perfect
                     if (walletValue == 0.0) {
                         doToast(context!!, "Not enough balance")
+
+                        //todo we need return statement here, because if we continue code execution, even though the walletValue is zero,
+                        // he will be able to go to through the next step in money transfer
                     }
                     if (!dialog.isShowing)
                         dialog.show()

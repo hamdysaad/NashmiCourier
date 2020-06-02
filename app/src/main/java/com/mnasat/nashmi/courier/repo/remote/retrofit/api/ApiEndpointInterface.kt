@@ -311,6 +311,7 @@ interface ApiEndpointInterface {
             Deferred<Response<AvailableCurrenciesResponse>>
 
 
+    // todo you didn't call the api
     @GET(ApiUrls.CLAIM_REQUEST_TYPE)
     fun getAvailableClaimsAsync():
             Deferred<Response<AvailableClaimsResponse>>

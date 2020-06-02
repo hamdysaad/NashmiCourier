@@ -21,6 +21,7 @@ class ClaimRequestViewModel : ViewModel() {
     internal val errorSingleLiveEvent = MutableLiveData<Int>()
 
 
+    // todo we can related functions to the same viewmodel for good packaging so add it to WalletViewModel + function is not called
     fun getAvailableCurrencies() {
         viewModelScope.launch {
             when (val response = repo.getAvailableClaims()) {

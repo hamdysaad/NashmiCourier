@@ -284,6 +284,7 @@ object Parser {
     }
 
 
+    // todo very good idea for transforming responses into the required one but the response from the api is already the same as ClaimItem
     fun getAvailableClaims(response: AvailableClaimsResponse?):
             ArrayList<ClaimItem>? {
         val claims = arrayListOf<ClaimItem>()
