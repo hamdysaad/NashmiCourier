@@ -493,6 +493,10 @@
     <string name="inactive">غير متاح</string>
     <string name="contact_us_with_support">او تواصل مع الدعم للاستفسار عن سبب ايقاف حسابك</string>
     <string name="sagardi_agancy">توكيل شقردي</string>
+    <string name="amount_cannot_be_greater_than">الرصيد المتاح للسحب</string>
+    <string name="not_enough_balance">عفوا الرصيد المتاح غير كافي</string>
+    <string name="alahli_bank">البنك الأهلي</string>
+    <string name="only_alahli_supported">متاح حاليا التحويل للبنك الأهلي فقط</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

@@ -17,6 +17,8 @@ import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
+import com.mnasat.nashmi.courier.utilis.BANK_ALAHLI_ID
+import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
 
@@ -72,6 +74,10 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
 
 
     override fun onClick(position: Int) {
+        if(bankAccountsList[position].bankId != BANK_ALAHLI_ID){
+            doToast(context!!, getString(R.string.only_alahli_supported))
+            return
+        }
         val bundle = bundleOf("chosenBank" to bankAccountsList[position])
         (activity as MainActivity).navController!!.navigate(R.id.confirmTransactionFragment, bundle)
 

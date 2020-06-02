@@ -72,10 +72,10 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
 
         btnWithdraw.setOnClickListener{
-//            if(walletValue == 0.0){
-//                doToast(context!!, "Not enough balance")
-//                return@setOnClickListener
-//            }
+            if(walletValue == 0.0){
+                doToast(context!!, getString(R.string.not_enough_balance))
+                return@setOnClickListener
+            }
             if(!dialog.isShowing)
                 dialog.show()
         }

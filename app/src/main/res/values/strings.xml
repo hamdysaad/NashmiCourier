@@ -520,6 +520,10 @@
     <string name="cash_withdraw">Cash Withdraw</string>
     <string name="withdraw_from_bank_account">Withdraw from Bank account</string>
     <string name="account_details_will_be_deleted">Account Details will be deleted</string>
+    <string name="amount_cannot_be_greater_than">Amount cannot be greater than</string>
+    <string name="not_enough_balance">Balance is not enough</string>
+    <string name="alahli_bank">National Commercial Bank (NCB)</string>
+    <string name="only_alahli_supported">Only Al Ahli Bank is supported right now!</string>
 
 
 </resources>
