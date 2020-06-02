@@ -8,11 +8,13 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.runningOrders.Response
 import com.mnasat.nashmi.courier.utilis.identityURL
 import com.shuhart.stepview.StepView
+import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 
 class RunningOrdersAdapter(private var orders: MutableList<Response>,
@@ -30,16 +32,27 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
 
         //update data
         holder.apply {
-            tvStoreName.text = orders[position].order.pickupLocationDetails
-            tvClientNAme.text = orders[position].user?.fullName
-            tvDeliveryFee.text = orders[position].order.deliveryFee.toString()
-            val statusIndex = orders[position].order.orderStatus - 2
+            tvStoreName.text = orders[position].pickup_Details
+            tvClientNAme.text = orders[position].name
+            tvDeliveryFee.text = orders[position].finalTotal.toString()
+                    .plus(" ")
+                    .plus(mContext.getString(R.string.sar))
+
+            val statusIndex = orders[position].orderStatus - 2
             stepView.go(statusIndex, true)
             tvOrderState.text = mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex - 1].toString()
-            Glide.with(mContext).load(identityURL + orders[position].user?.profilePictureUrl).into(tvClientImage)
+
+            val options = RequestOptions()
+                    .override(100, 100)
+                    .placeholder(R.drawable.profile_default_image)
+            Glide
+                    .with(mContext)
+                    .load(identityURL + orders[position].profileImageURL)
+                    .apply(options)
+                    .into(tvClientImage)
 
             //customize color
-            when (orders[position].order.orderType.toInt()) {
+            when (orders[position].orderType) {
                 OrderType.PACKAGE -> {
                     setCustomColor(R.color.international_orange, R.drawable.order_process_international_orange_header)
                 }
@@ -51,7 +64,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
                 }
                 OrderType.MERCHANT -> {
                     setCustomColor(R.color.brightMaroon, R.drawable.order_process_merchant_header)
-                    tvStoreName.text = orders[position].store.fullName
+//                    tvStoreName.text = orders[position].pickup_Details
                 }
 
                 OrderType.GROCERY -> {
@@ -71,7 +84,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
             }
 
             ibCallRunningOrder.setOnClickListener {
-                mListener.onClickCall(position)
+//                mListener.onClickCall(position)
 
             }
             ibChatRunningOrder.setOnClickListener {

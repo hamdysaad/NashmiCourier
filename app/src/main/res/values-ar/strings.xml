@@ -155,7 +155,7 @@
     <string name="logout">تسجيل خروج</string>
     <string name="failed_to_logout">فشل تسجيل الخروج</string>
     <string name="select_image">اختر صورة</string>
-    <string name="waiting_for_activation">في انتظار تفعيل الحساب</string>
+    <string name="waiting_for_activation">لتنشيط حسابك قم بالتقديم عبر الرابط للحصول على تصريح من تطبيق توكلنا</string>
     <string name="please_enable_gps">من فضلك قم بفتح تحديد الموقع</string>
     <string name="no_internet">لا يوجد اتصال بالأنترنت</string>
     <string name="update">تحديث جديد متاح</string>
@@ -489,6 +489,9 @@
     <string name="order_from_nearest_gorcery"> توجه الى اقرب سوبر ماركت </string>
     <string name="your_order_will_appear_here">"سيتم اظهار الطلبات هنا "</string>
     <string name="change_status_to_accept_order">غير الحالة لمتصل لقبول الطلبات</string>
+    <string name="inactive">غير متاح</string>
+    <string name="contact_us_with_support">او تواصل مع الدعم للاستفسار عن سبب ايقاف حسابك</string>
+    <string name="sagardi_agancy">توكيل شقردي</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
