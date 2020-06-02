@@ -7,6 +7,13 @@ const val TRANSFER_STATUS = "TRANSFER_STATUS"
 const val TRANSFER_DONE = "TRANSFER_DONE"
 const val TRANSFER_FAILED = "TRANSFER_FAILED"
 
+val BANK_ALAHLI_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
+    0, 1 -> "00612720-ca7f-4f25-974e-c4e86a27de95" // dev && stage
+    else -> "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
+}
+//const val BANK_ALAHLI_ID = "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
+//const val BANK_ALAHLI_ID = "00612720-ca7f-4f25-974e-c4e86a27de95" // dev && stage
+
 //request code send from login Activity to firebase Activity
 const val RC_FIREBASE_SIGN_IN: Int = 123
 const val RC_OPEN_CAMERA: Int = 101

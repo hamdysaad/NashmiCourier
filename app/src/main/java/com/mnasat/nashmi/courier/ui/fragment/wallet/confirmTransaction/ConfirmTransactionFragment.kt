@@ -10,6 +10,7 @@ import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_FAILED
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
@@ -18,6 +19,7 @@ import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
+import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.view.*
 import kotlinx.android.synthetic.main.item_bank_accounts.view.tvAccountNumber
 import kotlinx.android.synthetic.main.item_bank_accounts.view.tvBankName
@@ -51,6 +53,7 @@ class ConfirmTransactionFragment : BaseFragment() {
             if (it == null) return@Observer
             showDialog = true
             getDriverBalance()
+            navigateToMain()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
             ClaimResponseDialog().showDialog(activity = activity!!, amount = null, remaining = null, type = CLAIM_FAILED)
@@ -58,12 +61,17 @@ class ConfirmTransactionFragment : BaseFragment() {
         })
     }
 
+    private fun navigateToMain() {
+        (activity as MainActivity).navController!!.popBackStack()
+        (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+    }
+
     @SuppressLint("NewApi")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         if (chosenBank != null) {
             rootview.tvBankName.text = chosenBank?.bankName.toString()
-            rootview.tvAccountNumber.text = chosenBank?.iban.toString()
+            rootview.tvAccountNumber.text = chosenBank?.number.toString()
         }
         rootview.btnTransfer.setOnClickListener {
             if (validate()) {
@@ -76,7 +84,7 @@ class ConfirmTransactionFragment : BaseFragment() {
 
     private fun validate(): Boolean {
         if (walletValue == 0.0) {
-            doToast(context!!, "Your balance is 0.0")
+            doToast(context!!, getString(R.string.not_enough_balance))
             return false
         }
         if (rootview.etAmount.text.isEmpty()) {
@@ -85,6 +93,11 @@ class ConfirmTransactionFragment : BaseFragment() {
         }
         if (Integer.parseInt(rootview.etAmount.text.toString()).equals(0)) {
             rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
+            return false
+        }
+        if (Integer.parseInt(etAmount.text.toString()) > walletValue) {
+            doToast(context!!, getString(R.string.not_enough_balance))
+            rootview.etAmount.error = context!!.getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
             return false
         }
         if (chosenBank == null) {
@@ -116,9 +129,13 @@ class ConfirmTransactionFragment : BaseFragment() {
                     walletValue = it.response.balance
                 }
 
-                if (showDialog) {
-                    ClaimResponseDialog().showDialog(activity = activity!!, amount = amount, remaining = walletValue.toString(), type = CLAIM_SUCCESS)
-                    showDialog = false
+                try {
+                    if (showDialog) {
+                        ClaimResponseDialog().showDialog(activity = activity!!, amount = amount, remaining = walletValue.toString(), type = CLAIM_SUCCESS)
+                        showDialog = false
+                    }
+                } catch (e: Exception) {
+
                 }
 
             })

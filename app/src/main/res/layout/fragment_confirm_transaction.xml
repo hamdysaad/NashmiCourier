@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:layout_marginTop="50dp"
     android:background="@color/white"
     android:layout_height="match_parent"
     tools:context=".ui.fragment.wallet.confirmTransaction.ConfirmTransactionFragment">
@@ -17,7 +18,6 @@
         android:id="@+id/constraintLayout13"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
         android:background="@color/white"
         android:elevation="5dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -155,7 +155,7 @@
             android:layout_margin="15dp"
             android:layout_marginStart="15dp"
             android:layout_marginTop="20dp"
-            android:layout_marginEnd="15dp"
+            android:layout_marginEnd="10dp"
             android:layout_marginBottom="20dp"
             android:background="@drawable/rounded_white"
             android:elevation="5dp"
@@ -173,17 +173,18 @@
                 android:text="@string/bank_name"
                 android:textColor="@color/outer_space"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.15"
+                app:layout_constraintHorizontal_bias="0.08"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
 
             <TextView
                 android:id="@+id/tvBankName"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="25dp"
                 android:layout_marginTop="7dp"
+                android:layout_marginEnd="10dp"
                 android:background="@drawable/gray_border_cornered_bg"
                 android:ems="10"
                 android:hint="@string/bank_name_"
@@ -193,6 +194,7 @@
                 android:paddingBottom="8dp"
                 android:textColor="@color/outer_space"
                 android:textColorHint="@color/whitesmoke"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/textView36"
                 app:layout_constraintTop_toBottomOf="@+id/textView36" />
 
@@ -208,10 +210,11 @@
 
             <TextView
                 android:id="@+id/tvAccountNumber"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="25dp"
                 android:layout_marginTop="7dp"
+                android:layout_marginEnd="10dp"
                 android:layout_marginBottom="10dp"
                 android:background="@drawable/gray_border_cornered_bg"
                 android:ems="10"
@@ -223,6 +226,7 @@
                 android:textColor="@color/outer_space"
                 android:textColorHint="@color/whitesmoke"
                 app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/textView38"
                 app:layout_constraintTop_toBottomOf="@+id/textView38" />
 
