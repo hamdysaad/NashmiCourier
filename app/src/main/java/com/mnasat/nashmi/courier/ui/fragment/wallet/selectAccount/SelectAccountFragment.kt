@@ -87,4 +87,9 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
 
     }
 
+    override fun onResume() {
+        super.onResume()
+        model.getBankAccounts()
+    }
+
 }

@@ -19,6 +19,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.utilis.hideBankAccountNumber
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.view.*
 import kotlinx.android.synthetic.main.item_bank_accounts.view.tvAccountNumber
@@ -29,6 +30,7 @@ import kotlinx.coroutines.launch
 
 
 class ConfirmTransactionFragment : BaseFragment() {
+    var isClicked = false
 
     lateinit var request: UserClaimRequest
     var walletValue: Double = 0.0
@@ -71,13 +73,25 @@ class ConfirmTransactionFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         if (chosenBank != null) {
             rootview.tvBankName.text = chosenBank?.bankName.toString()
-            rootview.tvAccountNumber.text = chosenBank?.number.toString()
+            rootview.tvAccountNumber.text = hideBankAccountNumber(chosenBank?.number.toString())
         }
         rootview.btnTransfer.setOnClickListener {
             if (validate()) {
                 GlobalScope.launch(Dispatchers.Main) {
                     walletViewModel.claimMoney(request)
                 }
+            }
+        }
+
+        ivShowBank.setOnClickListener {
+            if (isClicked) {
+                isClicked = false
+                ivShowBank.setImageResource(R.drawable.ic_password_visible)
+                tvAccountNumber.text = hideBankAccountNumber(chosenBank?.number.toString())
+            } else {
+                isClicked = true
+                ivShowBank.setImageResource(R.drawable.ic_password_invisible)
+                tvAccountNumber.text = chosenBank?.number.toString()
             }
         }
     }
@@ -95,11 +109,17 @@ class ConfirmTransactionFragment : BaseFragment() {
             rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
+        if (Integer.parseInt(etAmount.text.toString()) > 2000) {
+            doToast(context!!, getString(R.string.max_value_for_transaction))
+            return false
+        }
         if (Integer.parseInt(etAmount.text.toString()) > walletValue) {
             doToast(context!!, getString(R.string.not_enough_balance))
             rootview.etAmount.error = context!!.getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
             return false
         }
+
+
         if (chosenBank == null) {
             doToast(context!!, "Error choosing bank, please try again!")
             return false

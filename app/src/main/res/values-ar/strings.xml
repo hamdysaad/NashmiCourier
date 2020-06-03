@@ -503,6 +503,7 @@
     <string name="please_select_currency">برجاء اختيار العملة</string>
     <string name="go_to_bank_account_screen">الذهاب الي صفحة الحساب البنكي</string>
     <string name="please_add_bank_account_first">يرجي اضافة حساب بنكي اولا</string>
+    <string name="max_value_for_transaction">الحدالاقصى المسموح به لعملية السحالب اواحدة 2000 ريال</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

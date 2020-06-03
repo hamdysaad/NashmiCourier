@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.ui.dialogs.BanksListDialog
+import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.CREATE_BANK_ACCOUNT_REQUEST_CODE
 import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.kotlin.SelectCurrencyDialog
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
@@ -121,13 +122,16 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
     }
 
     private fun observeCreateBankAccountResponse() {
+
         model.bankAccountLiveData.observe(this, Observer {
             if (it != null) {
                 dialog?.dismiss()
-                model.getBankAccounts()
+                val intent = Intent()
+                setResult(CREATE_BANK_ACCOUNT_REQUEST_CODE, intent) // You can also send result without any data using setResult(int resultCode)
                 finish()
             }
         })
+
         model.bankAccountError.observe(this, Observer {
             doToast(context, it.toString())
         })

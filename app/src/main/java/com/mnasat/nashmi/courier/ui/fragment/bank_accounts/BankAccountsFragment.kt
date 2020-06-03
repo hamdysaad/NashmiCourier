@@ -31,6 +31,7 @@ import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
 
+const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
 
 class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapter.OnBankAccountAdapterListener {
 
@@ -117,7 +118,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         when (v) {
             btnAddAccount -> {
                 val intent = Intent(activity, CreateBankAccount::class.java)
-                this.startActivity(intent)
+                this.startActivityForResult(intent, CREATE_BANK_ACCOUNT_REQUEST_CODE)
             }
         }
     }
@@ -201,7 +202,20 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         })
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
+            try {
+                Log.d(TAG, "OnActivityResult")
+                if (NetworkingUtils.isNetworkConnected) {
+                    model.getBankAccounts()
+                }
+            } catch (e: Exception) {
 
+            }
+
+        }
+    }
 
     override fun onResume() {
         super.onResume()

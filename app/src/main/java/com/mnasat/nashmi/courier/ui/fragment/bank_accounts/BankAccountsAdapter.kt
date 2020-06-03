@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenViewHolder
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
+import com.mnasat.nashmi.courier.utilis.hideBankAccountNumber
 import kotlinx.android.synthetic.main.item_bank_accounts.view.*
 import java.util.*
 
@@ -36,7 +37,7 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.tvBankName.text = bankAccountsList[position].bankName
-        holder.tvAccountNumber.text = holder.hideBankAccountNumber(bankAccountsList[position].number!!)
+        holder.tvAccountNumber.text = hideBankAccountNumber(bankAccountsList[position].number!!)
         var isClicked = false
 
         if (showDelete) {
@@ -93,7 +94,7 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
             if (isClicked) {
                 isClicked = false
                 holder.ivShowBank.setImageResource(R.drawable.ic_password_visible)
-                holder.tvAccountNumber.text = holder.hideBankAccountNumber(bankAccountsList[position].number!!)
+                holder.tvAccountNumber.text = hideBankAccountNumber(bankAccountsList[position].number!!)
             } else {
                 isClicked = true
                 holder.ivShowBank.setImageResource(R.drawable.ic_password_invisible)
@@ -149,21 +150,6 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
             container.visibility = View.VISIBLE
         }
 
-        fun hideBankAccountNumber(number: String): String {
-            if (number.isNullOrBlank())
-                return ""
 
-            var finalText = ""
-            try {
-                var hidden = ""
-                for (i in 0 until (number.length - 4)) {
-                    hidden += "*"
-                }
-                finalText = hidden + number.takeLast(4)
-            } catch (e: Exception) {
-                finalText = ""
-            }
-            return finalText
-        }
     }
 }
