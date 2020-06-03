@@ -330,7 +330,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         when (type) {
             PHOTO_VIEW -> {
                 startActivity(Intent(this@MainActivity, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, imgPath))
+                        .putExtra(PHOTO_URL, orderingURL.plus(imgPath)))
             }
         }
     }

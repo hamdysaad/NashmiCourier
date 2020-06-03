@@ -29,6 +29,8 @@ const val ENGLISH_US = "en-US"
 
 var orderingURL = NetworkConstants.getBaseUrl().plus("ordering/")
 var identityURL = NetworkConstants.getBaseUrl().plus("identity/")
+var complaintURL = NetworkConstants.getBaseUrl().plus("complaint/")
+var catalogURL = NetworkConstants.getBaseUrl().plus("catalog/")
 
 //country codes
 const val COUNTRY_CODE_EGYPT = "+20"
@@ -112,7 +114,7 @@ const val CURRENT_LAT = "current_lat"
 const val CURRENT_LNG = "current_lng"
 const val ORDER_NUMBER = "order_number"
 const val STOP_FOREGROUND_ACTION = "stop_foreground_action"
-var complaintURL = NetworkConstants.getBaseUrl().plus("complaint/")
+
 
 var FCM_NOTIFICATION_TYPE: String = "notificationType"
 
