@@ -7,11 +7,11 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.currency.CurrencyItem
+import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
 import kotlinx.android.synthetic.main.item_currency.view.*
 import java.util.*
 
-class CurrencyAdapter(private var currencies: ArrayList<CurrencyItem>,
+class CurrencyAdapter(private var currencies: ArrayList<CurrenciesResponse>,
                       private var mContext: Context,
                       private var mListener: OnItemClickListener)
     : androidx.recyclerview.widget.RecyclerView.Adapter<CurrencyAdapter.ViewHolder>() {
@@ -25,7 +25,7 @@ class CurrencyAdapter(private var currencies: ArrayList<CurrencyItem>,
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         val currency = currencies[position]
-        holder.tvCurrencyTitle.text = currency.currencyTitle
+        holder.tvCurrencyTitle.text = currency.name
 
 
         holder.itemView.setOnClickListener {

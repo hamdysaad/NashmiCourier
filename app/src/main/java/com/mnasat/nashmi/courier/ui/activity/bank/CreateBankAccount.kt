@@ -4,6 +4,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -12,7 +13,7 @@ import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.banks_list.Response
-import com.mnasat.nashmi.courier.model.currency.CurrencyItem
+import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.ui.dialogs.BanksListDialog
@@ -29,7 +30,7 @@ import kotlinx.android.synthetic.main.activity_create_bank_account.*
 // todo use fragment instead of activity
 
 class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.OnBanksListInteractListener {
-    private var currencies = ArrayList<CurrencyItem>()
+    private var currencies = ArrayList<CurrenciesResponse>()
 
     override fun onBankListInteraction(bankName: String, bankId: String) {
         etBankName.setText(bankName)
@@ -72,19 +73,26 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
 
     private fun getCurrencies() {
         currecnyViewModel.currenciesLiveData.observe(this@CreateBankAccount, Observer {
-            if (it.isNotEmpty()) {
-                currencies.clear()
-                currencies = it
-                SelectCurrencyDialog().showDialog(
-                        this@CreateBankAccount,
-                        currencies,
-                        object : SelectCurrencyDialog.SelectCurrencyListener {
-                            override fun onSelectCurrency(currencyItem: CurrencyItem) {
-                                etBanCurrency.setText(currencyItem.currencyTitle)
-                                selectedCurrencyItem = currencyItem.id
-                            }
-                        })
-            }
+            if (it == null) return@Observer
+            if (it.response == null) return@Observer
+            currencies.clear()
+            currencies = it.response as ArrayList<CurrenciesResponse>
+            SelectCurrencyDialog().showDialog(
+                    this@CreateBankAccount,
+                    currencies,
+                    object : SelectCurrencyDialog.SelectCurrencyListener {
+                        override fun onSelectCurrency(currency: CurrenciesResponse) {
+//                            if (!currency.isActivee){
+//                                doToast(context, "Current Currency is not supported")
+//                                return
+//                            }
+                            etBanCurrency.setText(currency.name)
+                            selectedCurrencyItem = currency.id
+                            Log.d("TestingCurrency", "currency callback" + currency.id)
+
+                        }
+                    })
+
         })
     }
 
@@ -180,8 +188,9 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             etAccountNumber.error = getString(R.string.max_60)
             return false
         }
-        if(selectedCurrencyItem.isEmpty()){
-            doToast(context,getString(R.string.please_select_currency) )
+        if (selectedCurrencyItem.isEmpty()) {
+            Log.d("TestingCurrency", "currency validation" + selectedCurrencyItem.toString())
+            doToast(context, getString(R.string.please_select_currency))
             etBanCurrency.requestFocus()
             etBanCurrency.error = getString(R.string.please_select_currency)
             return false

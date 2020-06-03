@@ -11,8 +11,6 @@ import com.mnasat.nashmi.courier.model.compensation.list.CompensationListRespons
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
-import com.mnasat.nashmi.courier.model.currency.AvailableCurrenciesResponse
-import com.mnasat.nashmi.courier.model.currency.CurrencyItem
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.queue.QueueItem
@@ -270,16 +268,7 @@ object Parser {
         return orders
     }
 
-    fun getAvailableCurrencies(response: AvailableCurrenciesResponse?):
-            ArrayList<CurrencyItem>? {
-        val currencies = arrayListOf<CurrencyItem>()
-        response!!.response.forEach {
-            val currencyItem = CurrencyItem()
-            currencyItem.currencyTitle = it.name
-            currencies.add(currencyItem)
-        }
-        return currencies
-    }
+
 
 
     fun getCompensationsList(response: CompensationListResponse?): java.util.ArrayList<CompensationItem> {

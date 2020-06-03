@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.kotlin
 
-import android.app.Activity
 import android.app.Application
 import android.app.Dialog
 import android.content.Context
@@ -9,26 +8,22 @@ import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.currency.CurrencyAdapter
-import com.mnasat.nashmi.courier.model.currency.CurrencyItem
-import com.mnasat.nashmi.courier.viewmodel.CurrencyViewModel
-import kotlinx.android.synthetic.main.dialog_compensation_order_number.*
+import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
 import kotlinx.android.synthetic.main.dialog_select_currency.*
 
 class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
 
     interface SelectCurrencyListener {
-        fun onSelectCurrency(currency: CurrencyItem)
+        fun onSelectCurrency(currency: CurrenciesResponse)
     }
 
     var mListener: SelectCurrencyListener? = null
     private var layoutManager: LinearLayoutManager? = null
     private var ordersNumberAdapter: CurrencyAdapter? = null
-    private var currencies = ArrayList<CurrencyItem>()
+    private var currencies = ArrayList<CurrenciesResponse>()
     var context: Context? = null
     var application: Application? = null
 
@@ -36,9 +31,8 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
     var dialog: Dialog? = null
 
 
-    // todo activity is redundant, context is used here
     fun showDialog(context: Context,
-                   currencyList:ArrayList<CurrencyItem>,
+                   currencyList:ArrayList<CurrenciesResponse>,
                    listener: SelectCurrencyListener) {
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -67,7 +61,6 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
         layoutManager = LinearLayoutManager(context!!)
         ordersNumberAdapter = CurrencyAdapter(currencies, context!!, this)
         dialog!!.rvSelectCurrency.layoutManager = layoutManager
-        dialog!!.rvSelectCurrency.setHasFixedSize(true)
         dialog!!.rvSelectCurrency.adapter = ordersNumberAdapter
     }
 
