@@ -899,7 +899,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             MENU_MY_WALLET -> {
 
                 val bundle = Bundle()
-                bundle.putDouble(ARG_WALLET_VALUE, walletValue)
                 setFragmentDestination(R.id.walletFragment, bundle)
 
 

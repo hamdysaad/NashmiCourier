@@ -23,6 +23,7 @@ import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
@@ -49,6 +50,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     lateinit var withdrawOptionsDialog: BottomSheetDialog
     private lateinit var accountsView: View
 
+    val mainActivityViewModel by viewModels<MainActivityViewModel>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,11 +72,9 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         super.onViewCreated(view, savedInstanceState)
         initWithdrawOptionsDialog()
 
-        try {
-            walletValue = arguments!!.getDouble(ARG_WALLET_VALUE)
-        } catch (e: Exception) {
-        }
-
+        mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
+            walletValue = it.response.balance
+        })
         observeBanksResponse()
 
         btnWithdraw.setOnClickListener {
@@ -330,8 +330,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
             dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-            if(!dialog!!.isShowing)
-            dialog?.show()
+            if (!dialog!!.isShowing)
+                dialog?.show()
         }
 
 
