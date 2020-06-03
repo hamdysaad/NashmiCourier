@@ -132,6 +132,9 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
                 finish()
             }
         })
+        model.bankAccountError.observe(this, Observer {
+            doToast(context, it.toString())
+        })
     }
 
     private fun createBankAccount() {
@@ -161,7 +164,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         }
 
         if (etFullName.text.toString().trim().length < 10) {
-            etIBAN.error = getString(R.string.min_10)
+            etFullName.error = getString(R.string.min_10)
             return false
         }
         if (etFullName.text.toString().trim().length > 100) {
@@ -172,7 +175,6 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             etBankName.error = getString(R.string.bank_name_not_empty)
             return false
         }
-
 
         if (etIBAN.text.toString().trim().length < 10) {
             etIBAN.error = getString(R.string.min_10)
