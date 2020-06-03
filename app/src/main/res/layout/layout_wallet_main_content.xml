@@ -118,8 +118,9 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_recent_transaction"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginTop="35dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnWithdraw">
 
@@ -148,8 +149,8 @@
         <com.mlsdev.animatedrv.AnimatedRecyclerView
             android:id="@+id/rv_recent_transaction"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="60dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="15dp"
             android:padding="5dp"
             android:visibility="visible"
             app:animationDuration="600"
@@ -157,6 +158,7 @@
             app:layoutManagerOrientation="vertical"
             app:layoutManagerReverse="false"
             app:layoutManagerType="linear"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/view_recent_transaction_wallet"
