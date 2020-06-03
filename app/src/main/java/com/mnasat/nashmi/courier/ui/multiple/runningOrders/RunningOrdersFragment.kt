@@ -116,8 +116,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClick(pos: Int) {
+        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
         (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+        (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment, Bundle().apply {
+            putString(ORDER_ID, orders[pos].id)
+        })
     }
 
     override fun onClickCall(pos: Int) {
@@ -130,12 +133,14 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClickBill(pos: Int) {
+        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
         startActivity(Intent(activity, OrderDetailsActivity::class.java)
                 .putExtra(ORDER_ID, orders[pos].id))
 
     }
 
     override fun onClickChat(pos: Int) {
+        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
         (activity as MainActivity).navController!!.popBackStack()
         (activity as MainActivity).navController!!.navigate(R.id.chatFragment, Bundle().apply {
             putSerializable(ARG_COURIER, orders[pos])

@@ -12,10 +12,10 @@ import javax.net.ssl.SSLHandshakeException
 class MainActivityRepo {
 
 
-    suspend fun getDriverStates(responseListener: ResponseListener) {
+    suspend fun getDriverStates(orderId: String, responseListener: ResponseListener) {
         try {
             withTimeout(TIMEOUT) {
-                val result = ApiManager().networkInterface.getDriverStateAsync().await()
+                val result = ApiManager().networkInterface.getDriverStateAsync(orderId).await()
                 when {
                     result.code() == 200 -> responseListener.onSuccess(result)
                     result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
@@ -28,13 +28,13 @@ class MainActivityRepo {
             e.printStackTrace()
         } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
-        } catch (e: SSLHandshakeException){
+        } catch (e: SSLHandshakeException) {
             e.printStackTrace()
-        } catch(e : UnknownHostException){
+        } catch (e: UnknownHostException) {
             e.printStackTrace()
-        } catch(e : SSLException){
+        } catch (e: SSLException) {
             e.printStackTrace()
-        } catch(e : ConnectException){
+        } catch (e: ConnectException) {
             e.printStackTrace()
         }
 
@@ -57,13 +57,13 @@ class MainActivityRepo {
             e.printStackTrace()
         } catch (e: TimeoutCancellationException) {
             e.printStackTrace()
-        } catch (e: SSLHandshakeException){
+        } catch (e: SSLHandshakeException) {
             e.printStackTrace()
-        } catch(e : UnknownHostException){
+        } catch (e: UnknownHostException) {
             e.printStackTrace()
-        } catch(e : SSLException){
+        } catch (e: SSLException) {
             e.printStackTrace()
-        } catch(e : ConnectException){
+        } catch (e: ConnectException) {
             e.printStackTrace()
         }
     }

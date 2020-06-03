@@ -287,8 +287,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
         })
 
+
         if (NetworkingUtils.isNetworkConnected)
-            mainActivityViewModel.getDriverStates()
+            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
         else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 

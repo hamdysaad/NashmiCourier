@@ -211,7 +211,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             if (NetworkingUtils.isNetworkConnected) {
-                mainActivityViewModel?.getDriverStates()
+                mainActivityViewModel?.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
                 FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
                 MainActivity.isNotificationChat = false
             } else
@@ -328,7 +328,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         if (NetworkingUtils.isNetworkConnected) {
             orderProcessViewModel.listenToOrderCanceled()
-            mainActivityViewModel?.getDriverStates()
+            mainActivityViewModel?.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
         }
 
         SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->

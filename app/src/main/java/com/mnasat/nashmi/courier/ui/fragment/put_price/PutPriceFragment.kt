@@ -69,7 +69,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
         askForWriteToExternalStoragePermission(activity!!)
 
         if (NetworkingUtils.isNetworkConnected) {
-            mainActivityViewModel.getDriverStates()
+            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
         }
 
         observeOrderState()
@@ -214,7 +214,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                     return
                 }
                 ivImage.setImageBitmap(bitmap)
-                base64Image= encodeBitmapToBase64(bitmap)!!
+                base64Image = encodeBitmapToBase64(bitmap)!!
             }
 
             else -> EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
@@ -227,7 +227,7 @@ class PutPriceFragment : androidx.fragment.app.Fragment(), View.OnClickListener 
                     var bitmap = BitmapFactory.decodeFile(imagePath)
                     bitmap = BitmapUtils.rotateBitmap(imagePath, bitmap)
                     ivImage.setImageBitmap(bitmap)
-                    base64Image= encodeBitmapToBase64(bitmap)!!
+                    base64Image = encodeBitmapToBase64(bitmap)!!
                 }
             })
         }

@@ -95,14 +95,15 @@ class MainFragment : BaseFragment() {
             if (hasInstance)
                 return@Observer
 
-            model.getDriverState()
-            model.getDriverStateLiveData.observe(this, Observer {
-                if (currentLatLng == null)
-                    return@Observer
 
-                model.getHeatPoint(currentLatLng?.latitude!!, currentLatLng?.longitude!!)
-                hasInstance = true
-            })
+//            model.getDriverState()
+//            model.getDriverStateLiveData.observe(this, Observer {
+//                if (currentLatLng == null)
+//                    return@Observer
+//
+//                model.getHeatPoint(currentLatLng?.latitude!!, currentLatLng?.longitude!!)
+//                hasInstance = true
+//            })
         })
 
 
