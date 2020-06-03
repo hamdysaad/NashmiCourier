@@ -109,11 +109,17 @@ class ConfirmTransactionFragment : BaseFragment() {
             rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
+        if (Integer.parseInt(etAmount.text.toString()) > 2000) {
+            doToast(context!!, getString(R.string.max_value_for_transaction))
+            return false
+        }
         if (Integer.parseInt(etAmount.text.toString()) > walletValue) {
             doToast(context!!, getString(R.string.not_enough_balance))
             rootview.etAmount.error = context!!.getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
             return false
         }
+
+
         if (chosenBank == null) {
             doToast(context!!, "Error choosing bank, please try again!")
             return false
