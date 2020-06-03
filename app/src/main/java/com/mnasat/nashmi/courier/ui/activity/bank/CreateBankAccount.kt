@@ -151,6 +151,10 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             return false
         }
 
+        if (etFullName.text.toString().trim().length < 10) {
+            etIBAN.error = getString(R.string.min_10)
+            return false
+        }
         if (etFullName.text.toString().trim().length > 100) {
             etFullName.error = getString(R.string.max)
             return false
