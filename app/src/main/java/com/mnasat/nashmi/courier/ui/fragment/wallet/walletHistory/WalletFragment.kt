@@ -277,6 +277,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     @SuppressLint("WrongConstant")
     private fun displayAllTransactionHistory() {
         rvHistory = rootView.findViewById(R.id.rv_transaction_history) as RecyclerView
+        rvHistory.setHasFixedSize(true)
         rvHistory.layoutManager = LinearLayoutManager(context!!, LinearLayoutManager.VERTICAL, false)
         adapterHistory = TransactionHistoryAdapter(context!!, transactions, this)
         rvHistory.adapter = adapterHistory
@@ -288,7 +289,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         loop@ for (i in 0 until transactions.size) {
             if (transactions[i] is TransactionItem)
                 recentTransactions.add(transactions[i])
-            if (recentTransactions.size == 3) break@loop
+//            if (recentTransactions.size == 3) break@loop
         }
 
         val adapterRecent = TransactionHistoryAdapter(context!!, recentTransactions, this)
