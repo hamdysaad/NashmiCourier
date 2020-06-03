@@ -56,7 +56,7 @@
             android:layout_marginBottom="60dp"
             android:background="@drawable/yellow_cornered_btn"
             android:paddingBottom="5dp"
-            android:text="@string/add_your_account"
+            android:text="Please add a bank account first"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="18sp"

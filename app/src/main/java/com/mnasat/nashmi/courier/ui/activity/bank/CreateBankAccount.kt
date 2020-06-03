@@ -127,8 +127,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         model.bankAccountLiveData.observe(this, Observer {
             if (it != null) {
                 dialog?.dismiss()
-                val intent = Intent()
-                setResult(CREATE_BANK_ACCOUNT_REQUEST_CODE, intent) // You can also send result without any data using setResult(int resultCode)
+                model.getBankAccounts()
                 finish()
             }
         })

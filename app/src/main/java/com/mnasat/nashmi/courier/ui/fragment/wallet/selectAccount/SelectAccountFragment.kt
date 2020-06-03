@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.wallet.selectAccount
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
+import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
@@ -35,6 +37,10 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         super.onViewCreated(view, savedInstanceState)
         initBankAccountList()
         observeGetBankAccountsLiveData()
+
+        btnAddAccount.setOnClickListener {
+            activity!!.startActivity(Intent(activity!!, CreateBankAccount::class.java))
+        }
 
     }
     private fun initBankAccountList() {
