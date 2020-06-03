@@ -72,6 +72,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         super.onViewCreated(view, savedInstanceState)
         initWithdrawOptionsDialog()
 
+        mainActivityViewModel.getBalance()
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
             walletValue = it.response.balance
         })
