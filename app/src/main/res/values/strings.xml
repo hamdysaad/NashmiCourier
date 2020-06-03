@@ -528,6 +528,9 @@
     <string name="please_try_again_later">Please try again later</string>
     <string name="please_select_account_number">Please select account number</string>
     <string name="please_select_currency">Please select currency item</string>
+    <string name="go_to_bank_account_screen">Go to Bank Account Screen</string>
+    <string name="please_add_bank_account_first">Please Add Bank Account First</string>
+    <string name="max_value_for_transaction">The withdrawal process does not exceed 2000 SAR per transaction</string>
 
 
 </resources>

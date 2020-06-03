@@ -54,6 +54,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
+import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
@@ -363,6 +364,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         cancelOrderContainer.setOnClickListener(this)
         tvGoogleMap.setOnClickListener(this)
         btnChangeStatus.setOnClickListener(this)
+        iv_search_driver_loading.setOnClickListener(this)
         btn_detect_location.setOnClickListener(this)
         tvLocationName.setOnClickListener(this)
         ivFloatingButton.setOnClickListener(this)
@@ -553,6 +555,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
+            }
+
+
+            iv_search_driver_loading -> {
+                startActivity(Intent(context!!, PhotoViewActivity::class.java)
+                        .putExtra("photoURL", identityURL.plus(response.user.profilePictureUrl)))
             }
 
             ivFloatingButton -> {

@@ -330,7 +330,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         when (type) {
             PHOTO_VIEW -> {
                 startActivity(Intent(this@MainActivity, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, imgPath))
+                        .putExtra(PHOTO_URL, orderingURL.plus(imgPath)))
             }
         }
     }
@@ -899,7 +899,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             MENU_MY_WALLET -> {
 
                 val bundle = Bundle()
-                bundle.putDouble(ARG_WALLET_VALUE, walletValue)
                 setFragmentDestination(R.id.walletFragment, bundle)
 
 

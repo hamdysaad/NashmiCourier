@@ -27,8 +27,6 @@ import com.mnasat.nashmi.courier.viewmodel.CurrencyViewModel
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
 
-// todo use fragment instead of activity
-
 class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.OnBanksListInteractListener {
     private var currencies = ArrayList<CurrenciesResponse>()
 
@@ -124,6 +122,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
     }
 
     private fun observeCreateBankAccountResponse() {
+
         model.bankAccountLiveData.observe(this, Observer {
             if (it != null) {
                 dialog?.dismiss()
@@ -132,6 +131,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
                 finish()
             }
         })
+
         model.bankAccountError.observe(this, Observer {
             doToast(context, it.toString())
         })
