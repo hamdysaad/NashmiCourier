@@ -14,10 +14,12 @@ import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAcco
 import com.mnasat.nashmi.courier.model.banks_list.Response
 import com.mnasat.nashmi.courier.model.currency.CurrencyItem
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.ui.dialogs.BanksListDialog
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.CREATE_BANK_ACCOUNT_REQUEST_CODE
 import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.kotlin.SelectCurrencyDialog
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.doToast
 import com.mnasat.nashmi.courier.utilis.isInternetConnected
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 import com.mnasat.nashmi.courier.viewmodel.CurrencyViewModel
@@ -73,7 +75,6 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             if (it.isNotEmpty()) {
                 currencies.clear()
                 currencies = it
-                // todo use activity context instead of application context
                 SelectCurrencyDialog().showDialog(
                         this@CreateBankAccount,
                         currencies,
@@ -177,6 +178,12 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
 
         if (etAccountNumber.text.toString().trim().length > 60) {
             etAccountNumber.error = getString(R.string.max_60)
+            return false
+        }
+        if(selectedCurrencyItem.isEmpty()){
+            doToast(context,getString(R.string.please_select_currency) )
+            etBanCurrency.requestFocus()
+            etBanCurrency.error = getString(R.string.please_select_currency)
             return false
         }
 

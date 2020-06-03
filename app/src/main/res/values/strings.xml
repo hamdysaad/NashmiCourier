@@ -527,6 +527,7 @@
     <string name="service_isnt_available_now">Service is not available now</string>
     <string name="please_try_again_later">Please try again later</string>
     <string name="please_select_account_number">Please select account number</string>
+    <string name="please_select_currency">Please select currency item</string>
 
 
 </resources>
