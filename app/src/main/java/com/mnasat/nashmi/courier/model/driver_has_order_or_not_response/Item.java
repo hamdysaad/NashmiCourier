@@ -1,7 +1,8 @@
 package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
-import java.io.Serializable;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
+
+import java.io.Serializable;
 
 public class Item implements Serializable
 {
@@ -22,6 +23,18 @@ public class Item implements Serializable
     @SerializedName("isExtra")
     @Expose
     private Boolean isExtra;
+
+    public Boolean getFromCatalog() {
+        return isFromCatalog;
+    }
+
+    public void setFromCatalog(Boolean fromCatalog) {
+        isFromCatalog = fromCatalog;
+    }
+
+    @SerializedName("isFromCatalog")
+    @Expose
+    private Boolean isFromCatalog;
 
     @SerializedName("note")
     @Expose
