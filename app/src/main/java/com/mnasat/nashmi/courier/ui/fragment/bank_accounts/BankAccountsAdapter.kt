@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.bank_accounts
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -61,25 +62,39 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
         holder.deleteButton.setOnClickListener {
             try {
                 mListener.onItemRemoved(position, bankAccountsList[position].id!!, bankAccountsList[position].isPrimary)
-
+                notifyDataSetChanged()
             } catch (e: IndexOutOfBoundsException) {
                 e.printStackTrace()
             }
         }
         holder.ivDelete.setOnClickListener {
-
+            var newPosition = 0
+            newPosition = if (position == bankAccountsList.size) (position - 1) else position
             try {
-                mListener.onItemRemoved(position, bankAccountsList[position].id, bankAccountsList[position].isPrimary)
+                mListener.onItemRemoved(newPosition, bankAccountsList[newPosition].id, bankAccountsList[newPosition].isPrimary)
+                notifyItemRemoved(newPosition)
+                notifyDataSetChanged()
+                Log.d("TestingDelete ", "Delete complete " + newPosition.toString())
+
 
             } catch (e: IndexOutOfBoundsException) {
+                Log.d("TestingDelete ", "Delete catch " + newPosition.toString())
+
                 e.printStackTrace()
             }
         }
 
         holder.setPrimaryBtn.setOnClickListener {
+            var newPosition = 0
+            newPosition = if (position == bankAccountsList.size) (position - 1) else position
             try {
-                mListener.onSetPrimary(position, primaryAccountPosition, bankAccountsList[position].id!!)
+                mListener.onSetPrimary(newPosition, primaryAccountPosition, bankAccountsList[newPosition].id!!)
+                notifyDataSetChanged()
+                Log.d("TestingDelete ", "primary success " + newPosition.toString())
+
             } catch (e: Exception) {
+                Log.d("TestingDelete ", "primary catch " + newPosition.toString())
+
             }
         }
 
@@ -133,7 +148,6 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
         }
 
         override fun getEndHiddenViewSize(): Float {
-
             return container.measuredWidth.toFloat()
         }
 
@@ -146,7 +160,6 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
         }
 
         override fun notifyEndOpen() {
-
             container.visibility = View.VISIBLE
         }
 

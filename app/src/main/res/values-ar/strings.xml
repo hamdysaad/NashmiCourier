@@ -471,7 +471,7 @@
     <string name="example_50_sar">مثال 50 SAR</string>
     <string name="money_will_be_transferred_to_the_following_bank_account">سيتم التحويل الي الحساب الاتي</string>
     <string name="transfer">تحويل</string>
-    <string name="money_sent">تم ارسال المعامله للبنك بملغ</string>
+    <string name="money_sent">تم ارسال المعامله للبنك بمبلغ</string>
     <string name="money_not_sent">ناسف تعذر تحويل الملغ</string>
     <string name="money_valid_for_withdrawal">الرصيد القابل للسحب</string>
     <string name="check_account_number">حاول مرة اخري وتاكد من رقم الحساب</string>
@@ -504,6 +504,7 @@
     <string name="go_to_bank_account_screen">الذهاب الي صفحة الحساب البنكي</string>
     <string name="please_add_bank_account_first">يرجي اضافة حساب بنكي اولا</string>
     <string name="max_value_for_transaction">الحدالاقصى المسموح به لعملية السحالب اواحدة 2000 ريال</string>
+    <string name="currency_is_not_supported">هذه العملة غير متاحة حاليا</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

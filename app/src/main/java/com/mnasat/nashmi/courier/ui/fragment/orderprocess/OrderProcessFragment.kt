@@ -624,6 +624,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     private fun observeDriverStateLiveData() {
         mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
+
             if (it == null) {
                 return@Observer
             }
@@ -636,6 +637,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
             if (it.response != null) {
 
+                response = it.response
+                userData = it.response
 
                 orderItems.clear()
                 if (it.response.order != null && it.response.order.items != null) {
@@ -658,8 +661,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                         userImage = it.response.user.profilePictureUrl
 
                 }
-                response = it.response
-                userData = it.response
+
 
 
 
@@ -1062,7 +1064,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     private fun initOrderDetailsList(orderItems: ArrayList<Item>) {
         rvDetails?.layoutManager = LinearLayoutManager(context)
-        orderDetailsAdapter = OrderDetailsAdapter(orderItems, activity!!, this)
+        orderDetailsAdapter = OrderDetailsAdapter(orderItems, activity!!, this,
+                orderType = response.order.orderType.toInt())
         rvDetails?.adapter = orderDetailsAdapter
     }
 

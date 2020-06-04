@@ -217,7 +217,8 @@ class OrderDetailsActivity : BaseActivity(),
 
     private fun initListItems(items: ArrayList<Item>) {
         itemsList?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
-        orderDetailsAdapter = OrderDetailsAdapter(items, this, this)
+        orderDetailsAdapter = OrderDetailsAdapter(items, this, this,
+                user!!.order.orderType.toInt())
         itemsList?.adapter = orderDetailsAdapter
     }
 
