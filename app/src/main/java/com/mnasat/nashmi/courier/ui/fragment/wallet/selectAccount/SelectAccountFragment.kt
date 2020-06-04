@@ -10,6 +10,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
@@ -28,6 +29,7 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var bankAccountsList: ArrayList<Item> = ArrayList()
     private val model by viewModels<BankAccountViewModel>()
+    private var helper: SwipeOpenItemTouchHelper? = null
 
     private var oldPrimaryAccountPosition = -1
     private var newPrimaryAccountPosition = -1
@@ -53,6 +55,10 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
+        helper = SwipeOpenItemTouchHelper(SwipeOpenItemTouchHelper.SimpleCallback(
+                SwipeOpenItemTouchHelper.END or SwipeOpenItemTouchHelper.START))
+        helper?.attachToRecyclerView(rvBankAccounts)
+        helper?.setCloseOnAction(false)
 
     }
 

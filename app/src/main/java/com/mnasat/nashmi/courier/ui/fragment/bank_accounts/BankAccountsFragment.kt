@@ -37,9 +37,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
 
     override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
 
-        oldPrimaryAccountPosition = oldPosition!!
-        newPrimaryAccountPosition = position
-        model.setPrimaryBankAccount(accountId!!)
     }
 
     override fun onClick(position: Int) {
@@ -67,7 +64,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
     lateinit var model: BankAccountViewModel
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
-    private var helper: SwipeOpenItemTouchHelper? = null
     private var bankAccountsList: ArrayList<Item> = ArrayList()
     private var deletedBankItemPosition = -1
     private var dialog: AlertDialog? = null
@@ -127,10 +123,8 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
 
-
         observeGetBankAccountsLiveData()
         observeDeleteBankAccount()
-        observeSetPrimaryBankAccount()
 
 
     }
@@ -159,21 +153,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
     }
 
 
-    private fun observeSetPrimaryBankAccount() {
-        model.primaryLiveData.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
-            if (oldPrimaryAccountPosition == bankAccountsList.size) return@Observer
-
-            if (it.status == STATUS_SUCCESS) {
-                if (oldPrimaryAccountPosition != -1) {
-                    bankAccountsList[oldPrimaryAccountPosition].isPrimary = false
-                    bankAccountsAdapter!!.notifyItemChanged(oldPrimaryAccountPosition)
-                }
-                bankAccountsList[newPrimaryAccountPosition].isPrimary = true
-                bankAccountsAdapter!!.notifyItemChanged(newPrimaryAccountPosition)
-            }
-        })
-    }
 
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
@@ -181,10 +160,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
-        helper = SwipeOpenItemTouchHelper(SwipeOpenItemTouchHelper.SimpleCallback(
-                SwipeOpenItemTouchHelper.END or SwipeOpenItemTouchHelper.START))
-        helper?.attachToRecyclerView(rvBankAccounts)
-        helper?.setCloseOnAction(false)
     }
 
     private fun observeGetBankAccountsLiveData() {
