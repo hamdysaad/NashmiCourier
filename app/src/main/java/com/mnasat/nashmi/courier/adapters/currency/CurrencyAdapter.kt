@@ -7,7 +7,9 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.R2.id.ivCurrencyChecked
 import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import kotlinx.android.synthetic.main.item_currency.view.*
 import java.util.*
 
@@ -23,10 +25,10 @@ class CurrencyAdapter(private var currencies: ArrayList<CurrenciesResponse>,
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        holder.setDesign(position)
 
         val currency = currencies[position]
         holder.tvCurrencyTitle.text = currency.name
-
 
         holder.itemView.setOnClickListener {
             mListener.onItemClick(position)
@@ -44,7 +46,20 @@ class CurrencyAdapter(private var currencies: ArrayList<CurrenciesResponse>,
         var ivCurrencyImgChecked: ImageView = itemView.ivCurrencyChecked
 //        var view: View = itemView.viewItemCompensationDialog
 
+        fun setDesign(position: Int){
+            when(position){
+                0 -> {
+                    tvCurrencyTitle.setTextColor(context.resources.getColor(R.color.yellow_orange))
+                    ivCurrencyImgChecked.setImageDrawable(context.getDrawable(R.drawable.orange_checked))
+                }
+                else -> {
+                    tvCurrencyTitle.setTextColor(context.resources.getColor(R.color.battleship_grey))
+                    ivCurrencyImgChecked.setImageDrawable(context.getDrawable(R.drawable.ic_checked_disabled))
+                }
+            }
+        }
     }
+
 
     interface OnItemClickListener {
         fun onItemClick(pos: Int)
