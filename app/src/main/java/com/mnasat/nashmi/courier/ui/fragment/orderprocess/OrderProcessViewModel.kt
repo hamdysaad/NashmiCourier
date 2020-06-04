@@ -40,7 +40,7 @@ class OrderProcessViewModel : ViewModel() {
     val ordersHitMapResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedUpdatedResponse = MutableLiveData<JsonObject>()
-    val receiveMessageResponse = MutableLiveData<Boolean>()
+    val receiveMessageResponse = MutableLiveData<String>()
     val closeOrderBySystemResponse = MutableLiveData<Boolean>()
 
 
@@ -90,7 +90,7 @@ class OrderProcessViewModel : ViewModel() {
         SignalRService.instance?.receiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
-                    receiveMessageResponse.postValue(true)
+                    receiveMessageResponse.postValue( it.get("orderId").asString)
 
                 })
 

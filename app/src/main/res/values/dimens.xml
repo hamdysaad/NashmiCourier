@@ -1,4 +1,8 @@
 <resources>
+
+    <dimen name="popup_width">250dp</dimen>
+    <dimen name="popup_height">350dp</dimen>
+
     <!-- Default screen margins, per the Android Design guidelines. -->
     <dimen name="activity_horizontal_margin">16dp</dimen>
     <dimen name="activity_vertical_margin">16dp</dimen>

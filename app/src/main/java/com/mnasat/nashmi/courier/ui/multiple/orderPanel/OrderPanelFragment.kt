@@ -8,12 +8,11 @@ import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
@@ -155,20 +154,21 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun visibleOrderList() {
+        rvListQueue?.visibility = View.VISIBLE
         swiperefreshOrderPanel?.visibility = View.VISIBLE
         emptyViewContainer?.visibility = View.GONE
         clNotConnect.visibility = View.GONE
     }
 
     private fun hideOrdersList() {
+        swiperefreshOrderPanel?.visibility = View.VISIBLE
         emptyViewContainer?.visibility = View.VISIBLE
-        swiperefreshOrderPanel?.visibility = View.GONE
+        rvListQueue?.visibility = View.GONE
         clNotConnect.visibility = View.GONE
     }
 
     private fun showNotConnected() {
         swiperefreshOrderPanel.visibility = View.GONE
-        emptyViewContainer.visibility = View.GONE
         clNotConnect.visibility = View.VISIBLE
     }
 
@@ -207,10 +207,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             return
         }
 
-        if (FastSave.getInstance().getString(ORDER_ID, "").isNotEmpty()) {
-            showErrorToast(activity!!, getString(R.string.you_have_running_order))
-            return
-        }
+        // to accept one order only
+//        if (FastSave.getInstance().getString(ORDER_ID, "").isNotEmpty()) {
+//            showErrorToast(activity!!, getString(R.string.you_have_running_order))
+//            return
+//        }
 
         if (queue.isEmpty())
             return

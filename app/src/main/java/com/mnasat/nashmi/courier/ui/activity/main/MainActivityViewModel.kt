@@ -31,9 +31,9 @@ class MainActivityViewModel : ViewModel() {
   */
 
 
-    fun getDriverStates() {
+    fun getDriverStates(orderId:String) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            mainActivityRepo?.getDriverStates(object : ResponseListener {
+            mainActivityRepo?.getDriverStates(orderId,object : ResponseListener {
                 override fun onSuccess(response: retrofit2.Response<*>) {
                     driverStateResponse = response.body() as GetDriverOrderStatesResponse
                     mLDDriverStateResponse.postValue(driverStateResponse)
@@ -56,25 +56,25 @@ class MainActivityViewModel : ViewModel() {
 
 
     fun isDriverHasOrder() {
-        myJob = CoroutineScope(Dispatchers.IO).launch {
-            mainActivityRepo?.getDriverStates(object : ResponseListener {
-                override fun onSuccess(response: retrofit2.Response<*>) {
-                    driverStateResponse = response.body() as GetDriverOrderStatesResponse
-                    isDriverHasOrderLiveData.postValue(driverStateResponse)
-                }
-
-                override fun onFailure(response: retrofit2.Response<*>) {
-                    if (response.body() !=null){
-                        driverStateResponse = response.body() as GetDriverOrderStatesResponse
-                        isDriverHasOrderLiveData.postValue(driverStateResponse)
-                    }
-                }
-
-                override fun onFailure() {
-
-                }
-            })
-        }
+//        myJob = CoroutineScope(Dispatchers.IO).launch {
+//            mainActivityRepo?.getDriverStates(object : ResponseListener {
+//                override fun onSuccess(response: retrofit2.Response<*>) {
+//                    driverStateResponse = response.body() as GetDriverOrderStatesResponse
+//                    isDriverHasOrderLiveData.postValue(driverStateResponse)
+//                }
+//
+//                override fun onFailure(response: retrofit2.Response<*>) {
+//                    if (response.body() !=null){
+//                        driverStateResponse = response.body() as GetDriverOrderStatesResponse
+//                        isDriverHasOrderLiveData.postValue(driverStateResponse)
+//                    }
+//                }
+//
+//                override fun onFailure() {
+//
+//                }
+//            })
+//        }
     }
 
     val profileInfo: MutableLiveData<ProfileResponse.ProfileInfo> = MutableLiveData()

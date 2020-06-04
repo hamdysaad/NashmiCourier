@@ -14,7 +14,7 @@ import com.daimajia.androidanimations.library.YoYo
 
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.utilis.ARG_SETTING_TUTORIAL
 import com.mnasat.nashmi.courier.utilis.DISPLAYED
 import com.mnasat.nashmi.courier.utilis.TUTORIALS_BUNDLE

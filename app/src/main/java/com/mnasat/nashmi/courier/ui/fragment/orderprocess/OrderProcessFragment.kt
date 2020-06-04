@@ -54,6 +54,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
+import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
@@ -283,7 +284,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
         if (NetworkingUtils.isNetworkConnected)
-            mainActivityViewModel.getDriverStates()
+            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
         else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
@@ -344,9 +345,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
         orderProcessViewModel.receiveMessageResponse.observe(this, Observer {
-            tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
-            val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
-            tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()
+            if (orderId!! == it) {
+                tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
+                val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
+                tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()
+            }
         })
 
 
@@ -357,6 +360,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         cancelOrderContainer.setOnClickListener(this)
         tvGoogleMap.setOnClickListener(this)
         btnChangeStatus.setOnClickListener(this)
+        iv_search_driver_loading.setOnClickListener(this)
         btn_detect_location.setOnClickListener(this)
         tvLocationName.setOnClickListener(this)
         ivFloatingButton.setOnClickListener(this)
@@ -549,6 +553,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 }
             }
 
+
+            iv_search_driver_loading -> {
+                startActivity(Intent(context!!, PhotoViewActivity::class.java)
+                        .putExtra("photoURL", identityURL.plus(response.user.profilePictureUrl)))
+            }
+
             ivFloatingButton -> {
                 when {
                     cancelOrderContainer.visibility == View.GONE -> slideViewDownWithAlpha(cancelOrderContainer)
@@ -655,6 +665,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
                 if (response.order != null) {
+                    cv_info_process_order.visibility = View.GONE
                     pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
                     dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
                     extraStoreFee = response.order.extraStoreFee
@@ -691,11 +702,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                             }
 
                             response.order.orderType == OrderType.GROCERY.toString() -> {
+                                cv_info_process_order.visibility = View.VISIBLE
+                                tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
                                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_grocery_header)
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_gorcery)
                                 setStepsColors(R.color.dark_slate_blue)
                             }
                             response.order.orderType == OrderType.PHARMACY.toString() -> {
+                                cv_info_process_order.visibility = View.VISIBLE
+                                tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
                                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_pharmacy_header)
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_pharmacy)
                                 setStepsColors(R.color.mountain_meadow)
@@ -1212,7 +1227,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                 val options = RequestOptions()
                         .override(100, 100)
-                        .placeholder(R.drawable.ic_logo)
+                        .placeholder(R.drawable.profile_default_image)
                 Glide
                         .with(activity!!)
                         .load(imageBaseUrl + response.user.profilePictureUrl)

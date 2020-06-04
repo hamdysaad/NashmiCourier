@@ -152,7 +152,7 @@
     <string name="failed_to_logout">failed to log out</string>
     <string name="unable_to_login">Unable to login</string>
     <string name="select_image">Choose photo</string>
-    <string name="waiting_for_activation">في انتظار تفعيل الحساب</string>
+    <string name="waiting_for_activation">To activate your account, apply via the link to obtain a permit from the Tawakulna app</string>
     <string name="please_enable_gps">Please enable GPS</string>
     <string name="no_internet">No internet connection</string>
     <string name="update">New update is available</string>
@@ -294,6 +294,7 @@
     <string name="iban">IBAN</string>
     <string name="min">Minimum characters must be 15</string>
     <string name="min_8">Minimum characters must be 8</string>
+    <string name="min_10">Minimum characters must be 10</string>
     <string name="bank_name_not_empty">Please select bank name</string>
     <string name="max">Maximum characters are 100</string>
     <string name="max_30">Maximum characters are 30</string>
@@ -395,11 +396,8 @@
     <string name="attached_images">Attached images</string>
     <string name="compensation_policies">Compensation Policies</string>
     <string name="dear_shgardi_your_request_for_compensation_has_been_submitted_in_application_no">Dear Shgardi, Your request for compensation has been submitted in application No.</string>
-
-
-    <!-- Error messages -->
     <string name="offline_error_message">You are offline</string>
-    <string name="no_connection_error_message">Well&#8230;, there\'s no internet connection. Please, Check it and try again</string>
+    <string name="no_connection_error_message">Well…, there\'s no internet connection. Please, Check it and try again</string>
     <string name="client_side_error_message">We couldn\'t get what you\'re looking for. Please, try again later</string>
     <string name="server_side_error_message">Our servers are overloaded at the moment. Please, try again later</string>
     <string name="api_query_limit_exceeded_error_message">The API query limit has been exceeded. Please, try again later</string>
@@ -426,7 +424,7 @@
     <string name="order_canceled_by_support">order canceled by support</string>
     <string name="open_gps">open gps please</string>
     <string name="updating_your_info">Your data is being updated</string>
-    <string name="the_app_will_be_restart">The app will be restarted </string>
+    <string name="the_app_will_be_restart">The app will be restarted</string>
     <string name="order_canceled_from_store">Order canceled from store</string>
     <string name="store_discount">Store discount</string>
     <string name="store_receivables">Store Receivables</string>
@@ -442,7 +440,7 @@
     <string name="update_national_id">Please update your National ID from Profile</string>
     <string name="invalid_national_id">InValid national ID, Please Change it</string>
     <string name="order_in_rest_is_ready_receive_it">The order is ready in the store.Receipt it</string>
-    <string name="this_order_farther_than">you Can not accept order farther than </string>
+    <string name="this_order_farther_than">you Can not accept order farther than</string>
     <string name="map">map</string>
     <string name="running_order">Running Order</string>
     <string name="there_are_no_running_orders_now">There are no running orders now</string>
@@ -455,10 +453,25 @@
     <string name="apply_tawakkalna">Apply for Tawakkalna</string>
     <string name="permission_tawakkalna">Check for Tawakkalna Permission</string>
     <string name="you_can_retry_now">You can retry now</string>
-    <string name="order_from_nearest_pharmacy">Order form nearest pharmacy in way</string>
-    <string name="order_from_nearest_gorcery">Order form nearest gorcery in way</string>
+    <string name="order_from_nearest_pharmacy">Go to nearest pharmacy</string>
+    <string name="order_from_nearest_gorcery">Go to nearest supermarket</string>
     <string name="your_order_will_appear_here">Orders will appear here </string>
     <string name="change_status_to_accept_order">Change status to connect to accept order</string>
+    <string name="inactive">Inactive</string>
+    <string name="contact_us_with_support">Or contact support to inquire about the reason for suspending your account</string>
+    <string name="sagardi_agancy">Shgardia agency</string>
+    <string name="money_withdraw">Money Withdrawal</string>
+    <string name="available_bank_only">Withdrawal is available only through National Commercial Bank"</string>
+    <string name="available_balance">Available Balance</string>
+    <string name="please_insert_the_amount_to_be_transferred">Please insert the amount to be transferred</string>
+    <string name="example_50_sar">example 50 SAR</string>
+    <string name="money_will_be_transferred_to_the_following_bank_account">Money will be transferred to the following account</string>
+    <string name="transfer">Transfer</string>
+    <string name="money_sent">Amount Sent to the bank is</string>
+    <string name="money_not_sent">Money transfer failed</string>
+    <string name="money_valid_for_withdrawal">Money valid for withdrawal is</string>
+    <string name="check_account_number">Please try again and check the account number</string>
+    <string name="SAR">SAR</string>
 
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
@@ -492,5 +505,33 @@
         <item>Change status to completing delivery</item>
         <item>Completed delivery</item>
     </string-array>
+    <string name="transfer_done">تم ارسال المعامله للبنك بملغ 450 ريال</string>
+    <string name="n_450">تم ارسال المعامله للبنك بملغ 450 ريال</string>
+    <string name="transfer_applicable_amount">الرصيد القابل للسحب (0) ريال</string>
+    <string name="resource">موافق</string>
+    <string name="transfer_sorry">ناسف تعذر تحويل الملغ</string>
+    <string name="transfer_try_again">ناسف تعذر تحويل الملغ</string>
+    <!--  <string name="resource">سيتم مسح جميع بيانات الحساب</string>-->
+    <string name="all_data_will_removed">سيتم مسح جميع بيانات الحساب</string>
+    <string name="bank_currency">Currency</string>
+    <string name="reyal">(ريال المملكه العربيه السعوديه)</string>
+    <string name="dummy_bank">"البنك الاهلي التجاري NCB "</string>
+    <string name="cannot_delete_primary_account">Cannot delete primary account</string>
+    <string name="cash_withdraw">Cash Withdraw</string>
+    <string name="withdraw_from_bank_account">Withdraw from Bank account</string>
+    <string name="account_details_will_be_deleted">Account Details will be deleted</string>
+    <string name="amount_cannot_be_greater_than">Amount cannot be greater than</string>
+    <string name="not_enough_balance">Balance is not enough</string>
+    <string name="alahli_bank">National Commercial Bank (NCB)</string>
+    <string name="only_alahli_supported">Only Al Ahli Bank is supported right now!</string>
+    <string name="service_isnt_available_now">Service is not available now</string>
+    <string name="please_try_again_later">Please try again later</string>
+    <string name="please_select_account_number">Please select account number</string>
+    <string name="please_select_currency">Please select currency item</string>
+    <string name="go_to_bank_account_screen">Go to Bank Account Screen</string>
+    <string name="please_add_bank_account_first">Please Add Bank Account First</string>
+    <string name="max_value_for_transaction">The withdrawal process does not exceed 2000 SAR per transaction</string>
+
+
 </resources>
 

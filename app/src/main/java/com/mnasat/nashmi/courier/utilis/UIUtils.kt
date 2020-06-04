@@ -381,3 +381,20 @@ fun startSettingsInstalledAppDetails(activity: Activity) {
     intent.addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
     activity.startActivity(intent)
 }
+
+fun hideBankAccountNumber(number: String): String {
+    if (number.isNullOrBlank())
+        return ""
+
+    var finalText = ""
+    try {
+        var hidden = ""
+        for (i in 0 until (number.length - 4)) {
+            hidden += "*"
+        }
+        finalText = hidden + number.takeLast(4)
+    } catch (e: Exception) {
+        finalText = ""
+    }
+    return finalText
+}

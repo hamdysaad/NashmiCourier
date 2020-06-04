@@ -14,13 +14,9 @@ class PhotoViewActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_photo_view)
 
+        val imgURL = intent?.getStringExtra(PHOTO_URL)
+        Glide.with(this).load(imgURL).into(photo_view_activity)
 
-        val imagePathIntent = intent
-        if (imagePathIntent != null) {
-            val imgPath = imagePathIntent.getStringExtra(PHOTO_URL)
-            val imgURL = orderingURL + imgPath
-            Glide.with(this).load(imgURL).into(photo_view_activity)
-        }
         photo_view_activity.isZoomable = true
         photo_view_activity.setOnOutsidePhotoTapListener {
             finish()

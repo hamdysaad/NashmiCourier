@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.fragment
+package com.mnasat.nashmi.courier.ui.activity.base
 
 import android.os.Bundle
 import com.mnasat.nashmi.courier.utilis.CrashlyticsUtils

@@ -50,6 +50,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.SignalRService.Companion.startSignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
@@ -80,6 +81,7 @@ import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFrag
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
@@ -262,6 +264,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     override fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
+        // to check if has running order or not after finish order
+        MainFragment.instance?.model?.getRunningOrders()
         if (NetworkingUtils.isNetworkConnected) {
             this.orderId = orderId
             this.userId = userId
@@ -329,7 +333,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         when (type) {
             PHOTO_VIEW -> {
                 startActivity(Intent(this@MainActivity, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, imgPath))
+                        .putExtra(PHOTO_URL, orderingURL.plus(imgPath)))
             }
         }
     }
@@ -902,7 +906,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             MENU_MY_WALLET -> {
 
                 val bundle = Bundle()
-                bundle.putDouble(ARG_WALLET_VALUE, walletValue)
                 setFragmentDestination(R.id.walletFragment, bundle)
 
 

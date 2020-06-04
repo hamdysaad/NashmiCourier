@@ -22,6 +22,7 @@ object ApiUrls {
     const val SUGGEST = "complaint/api/1.0/Proposals"
     const val ORDER_STATUS = "ordering/api/1.0/Orders/State"
     const val DRIVER_STATE = "commonquery/api/1/CommonQuery/Driver/State"
+
     const val BALANCE = "nwallet/api/1/NWallet"
     const val USER_ACTIVATION_STATUS = "identity/api/2.0/Account/GetUserActivationStatus"
     const val REGIONS = "location/api/1.0/Area/utilities"
@@ -56,6 +57,7 @@ object ApiUrls {
     const val ORDERS_HIT_MAP = "ordering/api/1/Orders/OrdersHitMap"
     const val GET_COMPENSATION_QUESTIONS = "complaint/api/1/CompensationQuestion/GetAll"
     const val GET_MY_ORDERS_TODAY = "commonquery/Api/1/CommonQuery/Driver/myOrderToday"
+    const val GET_AVAILABLE_CURRENCIES = "payments/api/1/Currency/GetActive"
     const val GET_COMPENSATION_LIST = "complaint/api/1/Compensation/GetPage"
     const val GET_COMPENSATION_POLICIES = "complaint/api/1/CompensationPolicy/GetAll"
     const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"
@@ -63,5 +65,7 @@ object ApiUrls {
     const val GENERAL_CONFIGURATION = "/common/api/1/GeneralConfiguration/GeneralConfiguration"
     const val RUNNING_ORDERS = "commonquery/api/1/CommonQuery/Driver/CurrentOrders"
     const val ORDER_QUEUE = "ordering/api/1/Orders/OrderQueue"
+    const val CLAIM_REQUEST_TYPE = "payments/api/1/BalanceClaim/ClaimRequestType"
+
 
 }

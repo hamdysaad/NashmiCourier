@@ -1,39 +1,47 @@
 package com.mnasat.nashmi.courier.ui.activity.bank
 
 import android.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.isInternetConnected
-import com.mnasat.nashmi.courier.utilis.showErrorToast
-import kotlinx.android.synthetic.main.activity_create_bank_account.*
-import android.content.Intent
-import android.text.InputType
 import com.mnasat.nashmi.courier.model.banks_list.Response
+import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.ui.dialogs.BanksListDialog
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.CREATE_BANK_ACCOUNT_REQUEST_CODE
+import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.kotlin.SelectCurrencyDialog
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.utilis.isInternetConnected
+import com.mnasat.nashmi.courier.utilis.showErrorToast
+import com.mnasat.nashmi.courier.viewmodel.CurrencyViewModel
 import dmax.dialog.SpotsDialog
-
+import kotlinx.android.synthetic.main.activity_create_bank_account.*
 
 class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.OnBanksListInteractListener {
+    private var currencies = ArrayList<CurrenciesResponse>()
 
     override fun onBankListInteraction(bankName: String, bankId: String) {
         etBankName.setText(bankName)
         this.bankId = bankId
     }
 
+    val currecnyViewModel by viewModels<CurrencyViewModel>()
+
     lateinit var model: BankAccountViewModel
     private var banksList: ArrayList<Response> = ArrayList()
     private var bankId = ""
     private var dialog: AlertDialog? = null
-
+    private var selectedCurrencyItem = ""
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_bank_account)
@@ -42,10 +50,8 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
         etBankName.inputType = InputType.TYPE_NULL
 
-
-
-
-        if (NetworkingUtils.isNetworkConnected){
+        getCurrencies()
+        if (NetworkingUtils.isNetworkConnected) {
             model.getBanksList()
         }
 
@@ -54,7 +60,38 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
 
         ivBack.setOnClickListener(this)
         btnSave.setOnClickListener(this)
-        etBankName.setOnClickListener(this)
+        etBankNameLayout.setOnClickListener(this)
+
+        llShowCurrency.setOnClickListener {
+            currecnyViewModel.getAvailableCurrencies()
+        }
+
+
+    }
+
+    private fun getCurrencies() {
+        currecnyViewModel.currenciesLiveData.observe(this@CreateBankAccount, Observer {
+            if (it == null) return@Observer
+            if (it.response == null) return@Observer
+            currencies.clear()
+            currencies = it.response as ArrayList<CurrenciesResponse>
+            SelectCurrencyDialog().showDialog(
+                    this@CreateBankAccount,
+                    currencies,
+                    object : SelectCurrencyDialog.SelectCurrencyListener {
+                        override fun onSelectCurrency(currency: CurrenciesResponse) {
+//                            if (!currency.isActivee){
+//                                doToast(context, "Current Currency is not supported")
+//                                return
+//                            }
+                            etBanCurrency.setText(currency.name)
+                            selectedCurrencyItem = currency.id
+                            Log.d("TestingCurrency", "currency callback" + currency.id)
+
+                        }
+                    })
+
+        })
     }
 
 
@@ -69,7 +106,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
                     createBankAccount()
                 }
             }
-            etBankName -> {
+            etBankNameLayout -> {
                 val dialog = BanksListDialog()
                 dialog.showBanksDialog(banksList, this, this)
             }
@@ -85,6 +122,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
     }
 
     private fun observeCreateBankAccountResponse() {
+
         model.bankAccountLiveData.observe(this, Observer {
             if (it != null) {
                 dialog?.dismiss()
@@ -92,6 +130,10 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
                 setResult(CREATE_BANK_ACCOUNT_REQUEST_CODE, intent) // You can also send result without any data using setResult(int resultCode)
                 finish()
             }
+        })
+
+        model.bankAccountError.observe(this, Observer {
+            doToast(context, it.toString())
         })
     }
 
@@ -101,6 +143,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
 
             it.name = etFullName.text.toString()
 //            it.bankName = etBankName.text.toString()
+            it.currencyId = selectedCurrencyItem
             it.number = etAccountNumber.text.toString()
             it.iban = etIBAN.text.toString()
             it.bankId = bankId
@@ -109,7 +152,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             if (NetworkingUtils.isNetworkConnected) {
                 dialog?.show()
                 model.createBankAccount(request)
-            }else
+            } else
                 Toast.makeText(this@CreateBankAccount, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
     }
@@ -120,11 +163,10 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             return false
         }
 
-        if (etFullName.text.toString().trim().length < 15) {
-            etFullName.error = getString(R.string.min)
+        if (etFullName.text.toString().trim().length < 10) {
+            etFullName.error = getString(R.string.min_10)
             return false
         }
-
         if (etFullName.text.toString().trim().length > 100) {
             etFullName.error = getString(R.string.max)
             return false
@@ -134,25 +176,25 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             return false
         }
 
-
-
-        if (etIBAN.text.toString().trim().length < 15) {
-            etIBAN.error = getString(R.string.min)
+        if (etIBAN.text.toString().trim().length < 10) {
+            etIBAN.error = getString(R.string.min_10)
             return false
         }
 
-        if (etIBAN.text.toString().trim().length > 30) {
-            etIBAN.error = getString(R.string.max_30)
-            return false
-        }
-
-        if (etAccountNumber.text.toString().trim().length < 8) {
-            etAccountNumber.error = getString(R.string.min_8)
+        if (etAccountNumber.text.toString().trim().length < 10) {
+            etAccountNumber.error = getString(R.string.min_10)
             return false
         }
 
         if (etAccountNumber.text.toString().trim().length > 60) {
             etAccountNumber.error = getString(R.string.max_60)
+            return false
+        }
+        if (selectedCurrencyItem.isEmpty()) {
+            Log.d("TestingCurrency", "currency validation" + selectedCurrencyItem.toString())
+            doToast(context, getString(R.string.please_select_currency))
+            etBanCurrency.requestFocus()
+            etBanCurrency.error = getString(R.string.please_select_currency)
             return false
         }
 

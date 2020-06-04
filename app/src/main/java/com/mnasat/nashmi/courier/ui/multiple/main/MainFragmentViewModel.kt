@@ -263,22 +263,22 @@ class MainFragmentViewModel : ViewModel() {
         }
     }
 
-    fun getDriverState() {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            when (val response = repo.getDriverState()) {
-                is APICallResult.Success<*> -> {
-                    val driverStateResponse = response.data as GetDriverOrderStatesResponse
-                    getDriverStateLiveData.postValue(driverStateResponse)
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
-                }
-            }
-
-        }
-    }
+//    fun getDriverState(orderId:Int) {
+//        viewModelScope.launch(Dispatchers.Main) {
+//
+//            when (val response = repo.getDriverState(orderId)) {
+//                is APICallResult.Success<*> -> {
+//                    val driverStateResponse = response.data as GetDriverOrderStatesResponse
+//                    getDriverStateLiveData.postValue(driverStateResponse)
+//                }
+//
+//                is APICallResult.Error<*> -> {
+//                    errorMessage.postValue(response.toErrorMessage().toString())
+//                }
+//            }
+//
+//        }
+//    }
 
     fun getRunningOrders() {
         viewModelScope.launch(Dispatchers.Main) {

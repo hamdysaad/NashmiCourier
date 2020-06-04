@@ -109,6 +109,16 @@
     <color name="toolbar_divider">#EAEAEA</color>
     <color name="isabelline">#efefef</color>
     <color name="international_orange2">#ff4f01</color>
+    <color name="olive_drape">#5a9619</color>
+    <color name="white_smoke_2">#f4f4f4</color>
+    <color name="white_smoke_disabled">#f8f8f8</color>
+    <color name="pastol_grey">#cbcbcb</color>
+
+  <color name="Olive_Drab">#FF5A9619</color>
+  <color name="shaffron_yellow">#feb72b</color>
+  <color name="selective_yellow_2">#ffb700</color>
+
+
 
 </resources>
 

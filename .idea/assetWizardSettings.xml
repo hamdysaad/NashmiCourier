@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_success" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\ic_success\android\drawable\icon_feather_check_circle.svg" />
+                            <entry key="outputName" value="ic_bank_service_not_available" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\New folder\noSerive\android\drawable\group_3119.svg" />
                           </map>
                         </option>
                       </PersistentState>

@@ -1,11 +1,16 @@
 package com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory
 
 import android.annotation.SuppressLint
+import android.app.Dialog
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
+import android.widget.Button
 import androidx.activity.addCallback
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -13,15 +18,18 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import kotlinx.android.synthetic.main.fragment_wallet.*
+import kotlinx.android.synthetic.main.layout_accounts.view.*
 import kotlinx.android.synthetic.main.layout_wallet_main_content.*
 import kotlinx.android.synthetic.main.layout_wallet_transaction_history.*
 import java.net.UnknownHostException
@@ -39,6 +47,10 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     var emptyView: View? = null
     val TAG = WalletFragment::class.java.simpleName
     private lateinit var sharedViewModel: SharedViewModel
+    lateinit var withdrawOptionsDialog: BottomSheetDialog
+    private lateinit var accountsView: View
+
+    val mainActivityViewModel by viewModels<MainActivityViewModel>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,10 +70,17 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initWithdrawOptionsDialog()
 
-        try {
-            walletValue = arguments!!.getDouble(ARG_WALLET_VALUE)
-        } catch (e: Exception) {
+        mainActivityViewModel.getBalance()
+        mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
+            walletValue = it.response.balance
+        })
+        observeBanksResponse()
+
+        btnWithdraw.setOnClickListener {
+            doRequest()
+            btnWithdraw.isEnabled = false
         }
 
         tv_wallet_value_wallet_main.text = walletValue.toString()
@@ -76,11 +95,11 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
         }
 
-        model.errorMessage.observe(this, Observer { errorMessage ->
+        model.errorMessage.observe(viewLifecycleOwner, Observer { errorMessage ->
             doToast(context!!, errorMessage)
         })
 
-        model.transactionHistoryResponse.observe(this, Observer { response ->
+        model.transactionHistoryResponse.observe(viewLifecycleOwner, Observer { response ->
             transactions.clear()
             transactions = parseTransactionHistoryResponse(response)
             displayRecentTransactions()
@@ -134,6 +153,54 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
     }
 
+    private fun doRequest() {
+        model.getAvailableClaims()
+    }
+
+
+    private fun observeBanksResponse() {
+        model.banksResponse.observe(viewLifecycleOwner, Observer {
+            btnWithdraw.isEnabled = true
+
+            if (it?.response == null) {
+                showNotAvailableDialog()
+                return@Observer
+            }
+            if (!it.response[0].isAvailable) {
+                showNotAvailableDialog()
+                return@Observer
+            }
+            if (walletValue == 0.0) {
+                doToast(requireContext(), context!!.getString(R.string.not_enough_balance))
+                return@Observer
+            }
+            if (!withdrawOptionsDialog.isShowing)
+                withdrawOptionsDialog.show()
+
+
+        })
+        model.banksResponseError.observe(viewLifecycleOwner, Observer {
+            btnWithdraw.isEnabled = true
+            showNotAvailableDialog()
+        })
+    }
+
+    private fun showNotAvailableDialog() {
+        ServiceNotAvailableDialog().showDialog()
+    }
+
+    private fun initWithdrawOptionsDialog() {
+        withdrawOptionsDialog = BottomSheetDialog(activity!!)
+        accountsView = LayoutInflater.from(context)
+                .inflate(R.layout.layout_accounts, null)
+        withdrawOptionsDialog.setContentView(accountsView)
+        accountsView.layout_withdraw_bank.setOnClickListener {
+            withdrawOptionsDialog.dismiss()
+            (activity as MainActivity).navController!!.navigate(R.id.accountDetailsFragment)
+
+        }
+    }
+
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
@@ -151,7 +218,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             if (isAdded && it != null) {
                 tv_wallet_value_wallet_main.text = it.toString()
                 //if (NetworkingUtils.isNetworkConnected)
-                    //model.getTransactionHistory()
+                //model.getTransactionHistory()
             }
         })
     }
@@ -208,10 +275,10 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }
 
-
     @SuppressLint("WrongConstant")
     private fun displayAllTransactionHistory() {
         rvHistory = rootView.findViewById(R.id.rv_transaction_history) as RecyclerView
+        rvHistory.setHasFixedSize(true)
         rvHistory.layoutManager = LinearLayoutManager(context!!, LinearLayoutManager.VERTICAL, false)
         adapterHistory = TransactionHistoryAdapter(context!!, transactions, this)
         rvHistory.adapter = adapterHistory
@@ -223,7 +290,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         loop@ for (i in 0 until transactions.size) {
             if (transactions[i] is TransactionItem)
                 recentTransactions.add(transactions[i])
-            if (recentTransactions.size == 3) break@loop
+//            if (recentTransactions.size == 3) break@loop
         }
 
         val adapterRecent = TransactionHistoryAdapter(context!!, recentTransactions, this)
@@ -237,9 +304,38 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         if (transaction !is TransactionItem)
             return
 
+
         val intent = Intent(context, TransactionDetailsActivity::class.java)
         intent.putExtra(ARG_TRANASCTION_DETAILS, transaction)
         startActivity(intent)
+    }
+
+    inner class ServiceNotAvailableDialog {
+        var dialog: Dialog? = null
+        lateinit var btnConfirmDialog: Button
+
+
+        fun showDialog() {
+            dialog = Dialog(activity!!)
+            dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog?.setContentView(R.layout.layout_service_not_available_dialog)
+            dialog?.setCancelable(true)
+
+            btnConfirmDialog = dialog?.findViewById(R.id.btnConfirmDialog)!!
+
+
+            btnConfirmDialog.setOnClickListener {
+                dialog?.dismiss()
+            }
+
+
+            dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            if (!dialog!!.isShowing)
+                dialog?.show()
+        }
+
+
     }
 
 }
