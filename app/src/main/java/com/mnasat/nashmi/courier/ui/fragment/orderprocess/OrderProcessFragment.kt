@@ -669,6 +669,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
                 if (response.order != null) {
+                    cv_info_process_order.visibility = View.GONE
                     pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
                     dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
                     extraStoreFee = response.order.extraStoreFee
@@ -705,11 +706,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                             }
 
                             response.order.orderType == OrderType.GROCERY.toString() -> {
+                                cv_info_process_order.visibility = View.VISIBLE
+                                tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
                                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_grocery_header)
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_gorcery)
                                 setStepsColors(R.color.dark_slate_blue)
                             }
                             response.order.orderType == OrderType.PHARMACY.toString() -> {
+                                cv_info_process_order.visibility = View.VISIBLE
+                                tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
                                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_pharmacy_header)
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_pharmacy)
                                 setStepsColors(R.color.mountain_meadow)

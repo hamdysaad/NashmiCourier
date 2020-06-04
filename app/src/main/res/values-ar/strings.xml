@@ -486,8 +486,8 @@
     <string name="cash_withdraw">السحب نقدا</string>
     <string name="withdraw_from_bank_account">السحب من الحساب البنكي</string>
     <string name="account_details_will_be_deleted">سيتم مسح جميع بيانات الحساب</string>
-    <string name="order_from_nearest_pharmacy">توجه الى اقرب صيدلية</string>
-    <string name="order_from_nearest_gorcery"> توجه الى اقرب سوبر ماركت </string>
+    <string name="order_from_nearest_pharmacy"> توجه الى اقرب صيدلية</string>
+    <string name="order_from_nearest_gorcery">توجه الى اقرب سوبر ماركت</string>
     <string name="your_order_will_appear_here">"سيتم اظهار الطلبات هنا "</string>
     <string name="change_status_to_accept_order">غير الحالة لمتصل لقبول الطلبات</string>
     <string name="inactive">غير متاح</string>
