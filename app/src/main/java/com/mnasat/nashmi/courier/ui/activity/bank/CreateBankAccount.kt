@@ -40,7 +40,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
     lateinit var model: BankAccountViewModel
     private var banksList: ArrayList<Response> = ArrayList()
     private var bankId = ""
-    var selectedCurrencyPosition = -1
+    var selectedItemInAdapter = ""
     private var dialog: AlertDialog? = null
     private var selectedCurrencyItem = ""
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -81,19 +81,19 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
                     currencies,
                     object : SelectCurrencyDialog.SelectCurrencyListener {
                         override fun onSelectCurrency(currency: CurrenciesResponse, pos : Int) {
-//                            if (!currency.isActivee){
-//                                doToast(context, "Current Currency is not supported")
-//                                return
-//                            }
-                            selectedCurrencyPosition = pos
+                            if (!currency.isActive){
+                                doToast(context, getString(R.string.currency_is_not_supported))
+                                return
+                            }
+                            selectedItemInAdapter = currency.id
                             etBanCurrency.setText(currency.name)
                             selectedCurrencyItem = currency.id
                             Log.d("SelectedPosition ", "in activity "+pos.toString())
-                            Log.d("SelectedPosition ", "in activity "+selectedCurrencyPosition.toString())
+                            Log.d("SelectedPosition ", "in activity "+selectedItemInAdapter.toString())
 
                         }
                     },
-            selectedCurrencyPosition)
+            selectedItemInAdapter)
 
         })
     }

@@ -16,7 +16,7 @@ import java.util.*
 class CurrencyAdapter(private var currencies: ArrayList<CurrenciesResponse>,
                       private var mContext: Context,
                       private var mListener: OnItemClickListener,
-                      private var selectedPosition: Int
+                      private var selectedItemInAdapter: String
 ) : androidx.recyclerview.widget.RecyclerView.Adapter<CurrencyAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -26,15 +26,15 @@ class CurrencyAdapter(private var currencies: ArrayList<CurrenciesResponse>,
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        if (selectedPosition != -1) {
-            if (position == selectedPosition)
+        val currency = currencies[position]
+        if (selectedItemInAdapter.isNotEmpty()) {
+            if(currency.id == selectedItemInAdapter)
                 holder.showSelected()
             else
                 holder.showNotSelected()
         }
-        Log.d("SelectedPosition ", "in adapter " + selectedPosition.toString())
 
-        val currency = currencies[position]
+
         holder.tvCurrencyTitle.text = currency.name
 
         holder.itemView.setOnClickListener {

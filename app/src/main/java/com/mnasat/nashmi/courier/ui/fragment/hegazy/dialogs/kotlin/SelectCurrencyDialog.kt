@@ -35,7 +35,7 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
     fun showDialog(context: Context,
                    currencyList:ArrayList<CurrenciesResponse>,
                    listener: SelectCurrencyListener,
-                    selectedPosition: Int) {
+                    selectedItemInAdapter: String) {
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(true)
@@ -54,14 +54,14 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimation)
         dialog?.show()
-        initAdapter(selectedPosition)
+        initAdapter(selectedItemInAdapter)
     }
 
 
 
-    private fun initAdapter(selectedPosition: Int) {
+    private fun initAdapter(selectedItemInAdapter: String) {
         layoutManager = LinearLayoutManager(context!!)
-        ordersNumberAdapter = CurrencyAdapter(currencies, context!!, this, selectedPosition)
+        ordersNumberAdapter = CurrencyAdapter(currencies, context!!, this, selectedItemInAdapter)
         dialog!!.rvSelectCurrency.layoutManager = layoutManager
         dialog!!.rvSelectCurrency.adapter = ordersNumberAdapter
     }

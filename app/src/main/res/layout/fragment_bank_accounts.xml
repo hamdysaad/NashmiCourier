@@ -12,7 +12,7 @@
        android:layout_width="match_parent"
        android:layout_height="match_parent"
        android:layout_marginTop="25dp"
-       android:padding="@dimen/_5sdp"
+       android:padding="5dp"
        tools:listitem="@layout/item_bank_accounts"
        android:visibility="visible">
 

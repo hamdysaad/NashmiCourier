@@ -67,8 +67,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
     private var bankAccountsList: ArrayList<Item> = ArrayList()
     private var deletedBankItemPosition = -1
     private var dialog: AlertDialog? = null
-    private var oldPrimaryAccountPosition = -1
-    private var newPrimaryAccountPosition = -1
+
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
