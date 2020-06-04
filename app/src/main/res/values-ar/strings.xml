@@ -471,7 +471,7 @@
     <string name="example_50_sar">مثال 50 SAR</string>
     <string name="money_will_be_transferred_to_the_following_bank_account">سيتم التحويل الي الحساب الاتي</string>
     <string name="transfer">تحويل</string>
-    <string name="money_sent">تم ارسال المعامله للبنك بملغ</string>
+    <string name="money_sent">تم ارسال المعامله للبنك بمبلغ</string>
     <string name="money_not_sent">ناسف تعذر تحويل الملغ</string>
     <string name="money_valid_for_withdrawal">الرصيد القابل للسحب</string>
     <string name="check_account_number">حاول مرة اخري وتاكد من رقم الحساب</string>

@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
 import com.mnasat.nashmi.courier.utilis.BANK_ALAHLI_ID
+import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
@@ -28,6 +29,9 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     private var bankAccountsList: ArrayList<Item> = ArrayList()
     private val model by viewModels<BankAccountViewModel>()
 
+    private var oldPrimaryAccountPosition = -1
+    private var newPrimaryAccountPosition = -1
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_select_account, container, false)
@@ -37,7 +41,7 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         super.onViewCreated(view, savedInstanceState)
         initBankAccountList()
         observeGetBankAccountsLiveData()
-
+        observeSetPrimaryBankAccount()
         btnAddAccount.setOnClickListener {
             activity!!.startActivity(Intent(activity!!, CreateBankAccount::class.java))
         }
@@ -52,7 +56,21 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
 
     }
 
+    private fun observeSetPrimaryBankAccount() {
+        model.primaryLiveData.observe(viewLifecycleOwner, Observer {
+            if (it == null) return@Observer
+            if (oldPrimaryAccountPosition == bankAccountsList.size) return@Observer
 
+            if (it.status == STATUS_SUCCESS) {
+                if (oldPrimaryAccountPosition != -1) {
+                    bankAccountsList[oldPrimaryAccountPosition].isPrimary = false
+                    bankAccountsAdapter!!.notifyItemChanged(oldPrimaryAccountPosition)
+                }
+                bankAccountsList[newPrimaryAccountPosition].isPrimary = true
+                bankAccountsAdapter!!.notifyItemChanged(newPrimaryAccountPosition)
+            }
+        })
+    }
     private fun observeGetBankAccountsLiveData() {
         model.getBankAccounts()
         model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
@@ -74,6 +92,9 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     }
 
     override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
+        oldPrimaryAccountPosition = oldPosition!!
+        newPrimaryAccountPosition = position
+        model.setPrimaryBankAccount(accountId!!)
     }
 
 
