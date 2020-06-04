@@ -62,12 +62,14 @@ private fun SignalRService.orderStatusUpdated() {
         orderStatusUpdated.onNext(it)
     })
 }
+
 private fun SignalRService.orderHitMap() {
     subscribe(SocketMethodListener.ORDERS_HIT_MAP.method, Action1 {
         Log.e(SOCKET_TAG, "ORDERS_HIT_MAP listener=$it")
         orderHitMap.onNext(it)
     })
 }
+
 private fun SignalRService.orderDecline() {
     subscribe(SocketMethodListener.ORDER_DECLINED.method, Action1 {
         Log.e(SOCKET_TAG, "ORDER_DECLINED listener=$it")
@@ -88,60 +90,70 @@ private fun SignalRService.orderedCanceled() {
         orderedCanceled.onNext(it)
     })
 }
+
 private fun SignalRService.storeOrderCanceled() {
     subscribe(SocketMethodListener.STORE_ORDER_CANCELED.method, Action1 {
         Log.e(SOCKET_TAG, "STORE_ORDER_CANCELED listener=$it")
         storeOrderCanceled.onNext(it)
     })
 }
+
 private fun SignalRService.invoiceIssued() {
     subscribe(SocketMethodListener.INVOICE_ISSUED.method, Action1 {
         Log.e(SOCKET_TAG, "INVOICE_ISSUED listener=$it")
         invoiceIssued.onNext(it)
     })
 }
+
 private fun SignalRService.invoiceIssuedUpdated() {
     subscribe(SocketMethodListener.INVOICE_ISSUED_UPDATED.method, Action1 {
         Log.e(SOCKET_TAG, "INVOICE_ISSUED_UPDATED listener=$it")
         invoiceIssuedUpdated.onNext(it)
     })
 }
+
 private fun SignalRService.closeOrderBySystem() {
     subscribe(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method, Action1 {
         Log.e(SOCKET_TAG, "CLOSE_ORDER_BY_SYSTEM listener=$it")
         closeOrderBySystem.onNext(it)
     })
 }
+
 private fun SignalRService.orderReassignedBySupport() {
     subscribe(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method, Action1 {
         Log.e(SOCKET_TAG, "ORDER_REASSIGNED_BY_SUPPORT listener=$it")
         orderReassignedBySupport.onNext(it)
     })
 }
+
 private fun SignalRService.receiveListQueue() {
     subscribe(SocketMethodListener.RECEIVE_LIST_QUEUE.method, Action1 {
         Log.e(SOCKET_TAG, "RECEIVE_LIST_QUEUE listener=$it")
         receiveListQueue.onNext(it)
     })
 }
+
 private fun SignalRService.removeOrderFromListQueue() {
     subscribe(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method, Action1 {
         Log.e(SOCKET_TAG, "REMOVE_ORDER_FROM_LIST_QUEUE listener=$it")
         removeOrderFromListQueue.onNext(it)
     })
 }
+
 private fun SignalRService.itemAddedToListQueue() {
     subscribe(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method, Action1 {
         Log.e(SOCKET_TAG, "ITEM_ADDED_TO_LIST_QUEUE listener=$it")
         itemAddedToListQueue.onNext(it)
     })
 }
+
 private fun SignalRService.addToOrderQueue() {
     subscribe(SocketMethodListener.ADD_TO_ORDER_QUEUE.method, Action1 {
         Log.e(SOCKET_TAG, "ADD_TO_ORDER_QUEUE listener=$it")
         addToOrderQueue.onNext(it)
     })
 }
+
 private fun SignalRService.addToHitMap() {
     subscribe(SocketMethodListener.ADD_TO_HIT_MAP.method, Action1 {
         Log.e(SOCKET_TAG, "ADD_TO_HIT_MAP listener=$it")
@@ -164,7 +176,7 @@ private fun SignalRService.subscribeSocketError() {
         if (errorType == INVALID_TOKEN) {
             GlobalScope.launch(Dispatchers.Main) {
                 refreshAccessToken()
-                restartService()
+                openSocket()
             }
         }
     })

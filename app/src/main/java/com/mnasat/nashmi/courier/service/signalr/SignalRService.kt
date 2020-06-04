@@ -1,10 +1,6 @@
 package com.mnasat.nashmi.courier.service.signalr
 
-import android.annotation.SuppressLint
-import android.content.Intent
-import android.os.IBinder
 import android.util.Log
-import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
@@ -14,17 +10,14 @@ import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.service.FailedMessage
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
-import com.mnasat.nashmi.courier.ui.supportChat.socket.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import com.mnasat.nashmi.courier.utilis.isInternetConnected
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
+import javax.inject.Singleton
 
 
-class SignalRService : LifecycleService() {
+class SignalRService {
 
 
     private lateinit var hubConnection: com.microsoft.signalr.HubConnection
@@ -55,41 +48,16 @@ class SignalRService : LifecycleService() {
         var connectionId: String = ""
 
         //start service from any activity
-        fun startSignalRService() {
-            try {
-                val socketServiceIntent = Intent(context, SignalRService::class.java)
-                context.startService(socketServiceIntent)
-            } catch (e: Exception) {
+        @Synchronized
+        fun createInstance() {
+            if (instance == null) {
+                instance = SignalRService()
+                instance?.openSocket()
             }
-
-        }
-    }
-
-    override fun onCreate() {
-        super.onCreate()
-    }
-
-
-    @SuppressLint("MissingSuperCall")
-    override fun onBind(intent: Intent): IBinder? {
-        return null
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        try {
-        } catch (e: Exception) {
         }
 
-        Log.e(SOCKET_TAG, "service destroyed")
 
-    }
 
-    override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
-        super.onStartCommand(intent, flags, startId)
-        instance = this
-        openSocket()
-        return START_NOT_STICKY
     }
 
 
@@ -138,16 +106,9 @@ class SignalRService : LifecycleService() {
         Log.e(SOCKET_TAG, "subscribe=$event")
     }
 
-    internal fun restartService() {
-        if (!isInternetConnected(NashmiApplication.instance?.applicationContext!!))
-            return
-        stopSelf()
-        startSignalRService()
-
-    }
 
     @Synchronized
-    private fun openSocket() {
+    internal fun openSocket() {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
 
         hubConnection = HubConnectionBuilder.create(SOCKET_URL)

@@ -48,7 +48,7 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.service.signalr.SignalRService.Companion.startSignalRService
+
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
@@ -439,7 +439,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         observeSupportNotifications()
         addSideMenuListeners()
         loadInitialAPI()
-        startSignalRService()
+        SignalRService.createInstance()
 
         //TODO()register broadcast here
 //        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -1194,7 +1194,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onDestroy() {
         super.onDestroy()
-        SignalRService.instance?.stopSelf()
 
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {

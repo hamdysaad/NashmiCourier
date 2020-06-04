@@ -14,19 +14,19 @@ class ConnectivityReceiver internal constructor(private val mConnectivityReceive
     override fun onReceive(context: Context, intent: Intent) {
         sendLocationConnectivityBroadCast(context, isConnected(context))
         mConnectivityReceiverListener.onNetworkConnectionChanged(isConnected(context))
-        val serviceIntent = Intent(context, SignalRService::class.java)
+//        val serviceIntent = Intent(context, SignalRService::class.java)
         if (isConnected(context)) {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != "") {
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    context.startForegroundService(serviceIntent)
+//                    context.startForegroundService(serviceIntent)
                 } else {
-                    context.startService(serviceIntent)
+//                    context.startService(serviceIntent)
                 }
 
             }
         } else {
-            context.stopService(serviceIntent)
+//            context.stopService(serviceIntent)
         }
     }
 
