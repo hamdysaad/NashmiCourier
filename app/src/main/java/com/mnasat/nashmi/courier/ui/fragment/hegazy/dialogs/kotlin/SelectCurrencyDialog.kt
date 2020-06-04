@@ -5,6 +5,7 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.util.Log
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
@@ -17,7 +18,7 @@ import kotlinx.android.synthetic.main.dialog_select_currency.*
 class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
 
     interface SelectCurrencyListener {
-        fun onSelectCurrency(currency: CurrenciesResponse)
+        fun onSelectCurrency(currency: CurrenciesResponse, pos: Int)
     }
 
     var mListener: SelectCurrencyListener? = null
@@ -33,7 +34,8 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
 
     fun showDialog(context: Context,
                    currencyList:ArrayList<CurrenciesResponse>,
-                   listener: SelectCurrencyListener) {
+                   listener: SelectCurrencyListener,
+                    selectedPosition: Int) {
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(true)
@@ -52,21 +54,23 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimation)
         dialog?.show()
-        initAdapter()
+        initAdapter(selectedPosition)
     }
 
 
 
-    private fun initAdapter() {
+    private fun initAdapter(selectedPosition: Int) {
         layoutManager = LinearLayoutManager(context!!)
-        ordersNumberAdapter = CurrencyAdapter(currencies, context!!, this)
+        ordersNumberAdapter = CurrencyAdapter(currencies, context!!, this, selectedPosition)
         dialog!!.rvSelectCurrency.layoutManager = layoutManager
         dialog!!.rvSelectCurrency.adapter = ordersNumberAdapter
     }
 
     override fun onItemClick(pos: Int) {
         val currencyItem = currencies[pos]
-        mListener!!.onSelectCurrency(currencyItem)
+        mListener!!.onSelectCurrency(currencyItem, pos)
+        Log.d("SelectedPosition ", "in dialog "+pos.toString())
+
         dialog!!.dismiss()
 
     }
