@@ -9,8 +9,8 @@ import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
-import com.microsoft.signalr.HubConnection
 import com.microsoft.signalr.HubConnectionBuilder
+
 import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.FailedMessage
@@ -26,8 +26,7 @@ import io.reactivex.subjects.PublishSubject
 class SupportChatSocketService : LifecycleService() {
 
 
-    private lateinit var connectivityReceiver: SocketConnectivityReceiver
-    private lateinit var connection: HubConnection
+    private lateinit var connection: com.microsoft.signalr.HubConnection
     val supportReceiveMessage by lazy { PublishSubject.create<JsonObject>() }
     val closedMessage by lazy { PublishSubject.create<JsonObject>() }
 
@@ -35,12 +34,6 @@ class SupportChatSocketService : LifecycleService() {
         var instance: SupportChatSocketService? = null
         val connected = MutableLiveData<Boolean>()
         var connectionId: String = ""
-    }
-
-    override fun onCreate() {
-        super.onCreate()
-        connectivityReceiver = SocketConnectivityReceiver()
-
     }
 
 
@@ -57,7 +50,7 @@ class SupportChatSocketService : LifecycleService() {
         }
         Log.e(SOCKET_TAG, "service destroyed")
 
-        unregisterReceiver(connectivityReceiver)
+        //
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {

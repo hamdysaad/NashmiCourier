@@ -115,13 +115,13 @@ class MainFragment : BaseFragment() {
                 return@setOnToggledListener
             }
 
+            if (!isOn && hasOrder) {
+                doToast(requireContext(), getString(R.string.you_have_running_order))
+                Handler(Looper.getMainLooper()).postDelayed({toggleSwitch.isOn=true},400)
             if (currentLatLng == null) {
                 doToast(context!!, getString(R.string.open_gps))
                 return@setOnToggledListener
             }
-            if (!isOn && hasOrder) {
-                doToast(requireContext(), getString(R.string.you_have_running_order))
-                Handler(Looper.getMainLooper()).postDelayed({toggleSwitch.isOn=true},400)
 
 
             } else {

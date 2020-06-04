@@ -40,13 +40,14 @@ class ChatViewModel : ViewModel() {
     }
 
     fun listenReceiveMessage() {
-        SignalRService.instance?.receiveMessage!!.
-                subscribeOn(Schedulers.io())
+        SignalRService.instance?.receiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     val msgResponse = Parser.getChatMessageFromJson(it)
-                    handleReceivedMessage(msgResponse)
-                    messageResponse.postValue(it)
+                    if (orderId == msgResponse.orderId) {
+                        handleReceivedMessage(msgResponse)
+                        messageResponse.postValue(it)
+                    }
                 })
 
     }

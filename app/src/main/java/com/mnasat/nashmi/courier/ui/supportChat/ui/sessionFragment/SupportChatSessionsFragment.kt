@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.supportChat.ui.sessionFragment
 
 
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -100,8 +101,11 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         listenReceivedMessage()
         listenCloseSession()
 
-        socketViewModel.listenReceiveMessage()
-        socketViewModel.listenCloseSession()
+
+        Handler().postDelayed({
+            socketViewModel.listenReceiveMessage()
+            socketViewModel.listenCloseSession()
+        }, 400)
 
 
         initChatSessionList()
