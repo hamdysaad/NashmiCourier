@@ -23,12 +23,11 @@ import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DeleteBankAccountDialog
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.STATUS_Failure
-import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
-import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
+import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
+import kotlinx.android.synthetic.main.fragment_help.*
 
 
 const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
@@ -67,11 +66,14 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
     private var bankAccountsList: ArrayList<Item> = ArrayList()
     private var deletedBankItemPosition = -1
     private var dialog: AlertDialog? = null
+    lateinit var rootview: View
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.fragment_bank_accounts, container, false)
+        rootview = inflater.inflate(R.layout.fragment_bank_accounts, container, false)
+        rootview.layoutDirection = setAppViewDirection()
+        return rootview
     }
 
 

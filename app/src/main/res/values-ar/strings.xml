@@ -297,9 +297,9 @@
     <string name="add_your_account">أضف حسابك</string>
     <string name="bank_account">حساب البنك</string>
     <string name="delete">حذف</string>
-    <string name="bank_name">اسم البنك:</string>
+    <string name="bank_name">اسم البنك</string>
     <string name="bank_name_">اسم البنك</string>
-    <string name="acc_no">رقم الحساب:</string>
+    <string name="acc_no">رقم الحساب</string>
     <string name="enter_your_bank_name">أدخل اسم البنك الخاص بك</string>
     <string name="account_no">رقم الحساب</string>
     <string name="iban">اى بان</string>

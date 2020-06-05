@@ -286,7 +286,7 @@
     <string name="add_your_account">Add your account</string>
     <string name="bank_account">Bank account</string>
     <string name="delete">Delete</string>
-    <string name="bank_name">Bank name:</string>
+    <string name="bank_name">Bank name</string>
     <string name="bank_name_">Bank name</string>
     <string name="acc_no">Acc no.</string>
     <string name="enter_your_bank_name">Enter your bank name</string>
@@ -514,8 +514,8 @@
     <!--  <string name="resource">سيتم مسح جميع بيانات الحساب</string>-->
     <string name="all_data_will_removed">سيتم مسح جميع بيانات الحساب</string>
     <string name="bank_currency">Currency</string>
-    <string name="reyal">(ريال المملكه العربيه السعوديه)</string>
-    <string name="dummy_bank">"البنك الاهلي التجاري NCB "</string>
+    <string name="reyal">Saudi Riyal</string>
+    <string name="dummy_bank">"NCB "</string>
     <string name="cannot_delete_primary_account">Cannot delete primary account</string>
     <string name="cash_withdraw">Cash Withdraw</string>
     <string name="withdraw_from_bank_account">Withdraw from Bank account</string>

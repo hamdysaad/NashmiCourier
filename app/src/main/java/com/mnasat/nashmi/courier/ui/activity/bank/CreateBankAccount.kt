@@ -15,14 +15,10 @@ import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAcco
 import com.mnasat.nashmi.courier.model.banks_list.Response
 import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.ui.dialogs.BanksListDialog
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.CREATE_BANK_ACCOUNT_REQUEST_CODE
 import com.mnasat.nashmi.courier.ui.fragment.hegazy.dialogs.kotlin.SelectCurrencyDialog
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.doToast
-import com.mnasat.nashmi.courier.utilis.isInternetConnected
-import com.mnasat.nashmi.courier.utilis.showErrorToast
+import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.viewmodel.CurrencyViewModel
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
@@ -46,6 +42,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_bank_account)
+        mainContainerBank.layoutDirection = setAppViewDirection()
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
 
         model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
@@ -82,7 +79,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
                     object : SelectCurrencyDialog.SelectCurrencyListener {
                         override fun onSelectCurrency(currency: CurrenciesResponse, pos : Int) {
                             if (!currency.isActive){
-                                doToast(context, getString(R.string.currency_is_not_supported))
+                                doToast(this@CreateBankAccount, getString(R.string.currency_is_not_supported))
                                 return
                             }
                             selectedItemInAdapter = currency.id
@@ -137,7 +134,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         })
 
         model.bankAccountError.observe(this, Observer {
-            doToast(context, it.toString())
+            doToast(this@CreateBankAccount, it.toString())
         })
     }
 
@@ -196,7 +193,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
         }
         if (selectedCurrencyItem.isEmpty()) {
             Log.d("TestingCurrency", "currency validation" + selectedCurrencyItem.toString())
-            doToast(context, getString(R.string.please_select_currency))
+            doToast(this@CreateBankAccount, getString(R.string.please_select_currency))
             etBanCurrency.requestFocus()
             etBanCurrency.error = getString(R.string.please_select_currency)
             return false

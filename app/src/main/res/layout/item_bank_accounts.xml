@@ -90,6 +90,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:textDirection="inherit"
                     android:id="@+id/textView36"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -168,6 +169,7 @@
                         android:ems="10"
                         android:hint="@string/bank_name_"
                         android:maxWidth="275dp"
+                        android:paddingStart="15dp"
                         android:paddingTop="5dp"
                         android:paddingEnd="15dp"
                         android:paddingBottom="8dp"
