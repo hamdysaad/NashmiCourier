@@ -164,14 +164,14 @@
 
                     <TextView
                         android:id="@+id/tvAccountNumber"
-                        android:layout_width="275dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:ems="10"
                         android:hint="@string/bank_name_"
                         android:maxWidth="275dp"
-                        android:paddingStart="15dp"
+                        android:paddingStart="5dp"
                         android:paddingTop="5dp"
-                        android:paddingEnd="15dp"
+                        android:paddingEnd="5dp"
                         android:paddingBottom="8dp"
                         android:textColor="@color/outer_space"
                         android:textColorHint="@color/whitesmoke"
