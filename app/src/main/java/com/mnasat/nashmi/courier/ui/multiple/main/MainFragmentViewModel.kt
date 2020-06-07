@@ -51,7 +51,7 @@ class MainFragmentViewModel : ViewModel() {
     val removedFromQueueLiveData = MutableLiveData<String>()
     val driverAcceptedOrderLiveData = MutableLiveData<Boolean>()
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
-    val orderDismissLiveData = MutableLiveData<Boolean>()
+    val orderDismissLiveData = MutableLiveData<String>()
     val orderReceivedLiveData = MutableLiveData<Response>()
     val closeOrderBySystemResponse = MutableLiveData<Boolean>()
     val queueListLiveData = MutableLiveData<ArrayList<Response>>()
@@ -85,7 +85,7 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenSocketError() {
-        SignalRService.instance?.subscribe(SOCKET_ERROR, Action1 {
+        SignalRService.instance?.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
 
             val errorMessage = it.get("message").asString
             socketErrorLiveData.postValue(errorMessage)
@@ -174,7 +174,7 @@ class MainFragmentViewModel : ViewModel() {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     if (it != null) {
-                        orderDismissLiveData.postValue(true)
+                        orderDismissLiveData.postValue(it)
                     }
                 })
     }

@@ -27,7 +27,7 @@ class SignalRService {
     val orderStatusUpdated by lazy { PublishSubject.create<JsonObject>() }
     val orderHitMap by lazy { PublishSubject.create<JsonObject>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject>() }
-    val orderDismissed by lazy { PublishSubject.create<JsonObject>() }
+    val orderDismissed by lazy { PublishSubject.create<String>() }
     val orderedCanceled by lazy { PublishSubject.create<JsonObject>() }
     val storeOrderCanceled by lazy { PublishSubject.create<JsonObject>() }
     val invoiceIssued by lazy { PublishSubject.create<JsonObject>() }
@@ -93,9 +93,9 @@ class SignalRService {
     }
 
 
-    internal fun subscribe(event: String, callback: Action1<JsonObject>) {
+    internal inline fun <reified T> subscribe(event: String, callback: Action1<T>) {
 
-        hubConnection.on(event, callback, JsonObject::class.java)
+        hubConnection.on(event, callback, T::class.java)
         Log.e(SOCKET_TAG, "subscribe=$event")
 
     }

@@ -436,6 +436,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         else
             SignalRService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
 
+        // save open selected order after accepted
+        FastSave.getInstance().saveString(ORDER_ID, acceptModel.orderId)
+
         progressBarHome?.visibility = View.VISIBLE
 
     }
@@ -486,7 +489,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
 
         mainModel.driverAcceptedOrderLiveData.observe(this, Observer {
-//            FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
             MainFragment.instance?.hasOrder = true
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)

@@ -214,7 +214,7 @@ class OrderProcessViewModel : ViewModel() {
 
 
     fun subscribeSocketError() {
-        mSocketService?.subscribe(SOCKET_ERROR, Action1 {
+        mSocketService?.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
             val errorType = it.get("errorType").asInt
             val message = it.get("message").asString
             Log.e(TAG, "errorType=$errorType")
