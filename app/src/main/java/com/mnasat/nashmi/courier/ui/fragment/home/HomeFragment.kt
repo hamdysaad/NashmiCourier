@@ -25,6 +25,7 @@ import com.google.android.gms.maps.model.*
 import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.R2.id.tvExtraFees
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
@@ -165,8 +166,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo() {
-        if (orderState.order.extraFee != "0.0") {
-            extraFeesContainer.visibility = View.VISIBLE
+        if (orderState.order.extraFee != "0.0") { extraFeesContainer.visibility = View.VISIBLE
             tvExtraFees.text = orderState.order.extraFee
         }
 
