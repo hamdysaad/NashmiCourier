@@ -125,12 +125,9 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
         SupportChatPrefs.setOpenedSessionId(sessionInfo.id)
 
-        SupportChatSocketService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                socketViewModel.listenReceiveMessage()
-                socketViewModel.listenCloseSession()
-            }
-        })
+        socketViewModel.listenReceiveMessage()
+        socketViewModel.listenCloseSession()
+
 
         listenReceiveMessage()
         listenCloseSession()

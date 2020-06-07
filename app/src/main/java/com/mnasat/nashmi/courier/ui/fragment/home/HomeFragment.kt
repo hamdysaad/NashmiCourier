@@ -31,7 +31,7 @@ import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
@@ -109,11 +109,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun listenSocketMethods() {
-        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                mainModel.listenSocketMethods()
-            }
-        })
+        mainModel.listenSocketMethods()
     }
 
     private fun displayReceivedOrder() {
@@ -440,6 +436,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         else
             SignalRService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
 
+        // save open selected order after accepted
+        FastSave.getInstance().saveString(ORDER_ID, acceptModel.orderId)
+
         progressBarHome?.visibility = View.VISIBLE
 
     }
@@ -490,7 +489,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
 
         mainModel.driverAcceptedOrderLiveData.observe(this, Observer {
-            FastSave.getInstance().saveString(ORDER_ID, orderState.order.id)
+            MainFragment.instance?.hasOrder = true
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
             progressBarHome?.visibility = View.GONE
@@ -542,11 +541,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun addMarkers() {
 
-        //courier marker
-        map.addMarker(MarkerOptions().apply {
-            position(currentLatLng)
-            icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
-        })
+        if (this::currentLatLng.isInitialized)
+        //courier markerr
+            map.addMarker(MarkerOptions().apply {
+                position(currentLatLng)
+                icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+            })
 
 
         if (!::orderState.isInitialized)

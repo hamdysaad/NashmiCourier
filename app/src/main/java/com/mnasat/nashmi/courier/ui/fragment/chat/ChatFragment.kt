@@ -37,9 +37,8 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -161,7 +160,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private val TAG = ChatFragment::class.java.simpleName
     private var mListener: OnChatFragmentInteract? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
-    val imageBaseUrl =  NetworkConstants.getBaseUrl() + "identity/"
+    val imageBaseUrl = NetworkConstants.getBaseUrl() + "identity/"
     private lateinit var orderProcessViewModel: OrderProcessViewModel
     private var mainActivityViewModel: MainActivityViewModel? = null
     private var stepNumber = 0
@@ -211,7 +210,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             if (NetworkingUtils.isNetworkConnected) {
-                mainActivityViewModel?.getDriverStates()
+                mainActivityViewModel?.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
                 FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
                 MainActivity.isNotificationChat = false
             } else
@@ -328,14 +327,10 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         if (NetworkingUtils.isNetworkConnected) {
             orderProcessViewModel.listenToOrderCanceled()
-            mainActivityViewModel?.getDriverStates()
+            mainActivityViewModel?.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
         }
 
-        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                model.listenReceiveMessage()
-            }
-        })
+        model.listenReceiveMessage()
 
         if (NetworkingUtils.isNetworkConnected) {
             try {
@@ -620,7 +615,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         if (activity != null) {
             try {
-                activity!!.unregisterReceiver(connectivityReceiver)
+                if (connectivityReceiver.isOrderedBroadcast)
+                    activity!!.unregisterReceiver(connectivityReceiver)
                 hideKeyboardFromFragment(activity!!, rootView)
             } catch (e: IllegalArgumentException) {
                 e.printStackTrace()

@@ -48,7 +48,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -274,22 +274,17 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+        model.listenReceiveMessage()
+        model.listenOrderStatus()
+        model.listenOrdersHitMap()
+        model.listenToOrderCanceled()
+        model.listenCloseOrderBySystem()
+        model.listenToStoreCanceled()
+        model.listenOrderReassignedBySupport()
 
-
-        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                model.listenReceiveMessage()
-                model.listenOrderStatus()
-                model.listenOrdersHitMap()
-                model.listenToOrderCanceled()
-                model.listenCloseOrderBySystem()
-                model.listenToStoreCanceled()
-                model.listenOrderReassignedBySupport()
-            }
-        })
 
         if (NetworkingUtils.isNetworkConnected)
-            mainActivityViewModel.getDriverStates()
+            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
         else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
@@ -350,9 +345,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
         orderProcessViewModel.receiveMessageResponse.observe(this, Observer {
-            tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
-            val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
-            tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()
+            if (orderId!! == it) {
+                tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
+                val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
+                tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()
+            }
         })
 
 
@@ -670,6 +667,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
                 if (response.order != null) {
+                    cv_info_process_order.visibility = View.GONE
                     pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
                     dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
                     extraStoreFee = response.order.extraStoreFee
@@ -706,11 +704,15 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                             }
 
                             response.order.orderType == OrderType.GROCERY.toString() -> {
+                                cv_info_process_order.visibility = View.VISIBLE
+                                tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
                                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_grocery_header)
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_gorcery)
                                 setStepsColors(R.color.dark_slate_blue)
                             }
                             response.order.orderType == OrderType.PHARMACY.toString() -> {
+                                cv_info_process_order.visibility = View.VISIBLE
+                                tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
                                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_pharmacy_header)
                                 btnOrderDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.cornered_pharmacy)
                                 setStepsColors(R.color.mountain_meadow)
