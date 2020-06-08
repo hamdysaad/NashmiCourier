@@ -25,7 +25,6 @@ import com.google.android.gms.maps.model.*
 import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.R2.id.tvExtraFees
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderStatus.ASSIGNING_DRIVER
@@ -36,16 +35,19 @@ import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
+import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
+import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
 import java.util.*
 
 
@@ -64,7 +66,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private val model by viewModels<HomeViewModel>()
     private val mainModel by viewModels<MainFragmentViewModel>()
     private val mainActivityModel by viewModels<MainActivityViewModel>()
-
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -89,7 +90,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     }
 
-
     private fun checkOrderFromQueue() {
         if (arguments?.getSerializable(ORDER_ID_LIST_QUEUE) == null) {
             return
@@ -99,13 +99,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         val viewModel = OrderDetailsViewModel()
         viewModel.getOrdersDetails(orderId)
-        viewModel.observedOrderDetailsResponse.observe(this, Observer {
+        viewModel.observedOrderDetailsResponse.observe(viewLifecycleOwner, Observer {
             orderState = it.response
             isFromQueue = true
             displayReceivedOrder()
             addMarkers()
         })
-
 
     }
 
@@ -119,7 +118,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun displayReceivedOrder() {
 
-        header?.slideDown()
+        header_order_cell?.slideDown()
         showViewWithSlideUp(driver_new_order_footer)
         orderItemsContainer.visibility = View.VISIBLE
         showViewWithSlideUp(orderItemsContainer)
@@ -166,7 +165,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo() {
-        if (orderState.order.extraFee != "0.0") { extraFeesContainer.visibility = View.VISIBLE
+        if (orderState.order.extraFee != "0.0") {
+            extraFeesContainer.visibility = View.VISIBLE
             tvExtraFees.text = orderState.order.extraFee
         }
 
@@ -185,7 +185,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         //user info
         val clientProfilePic = identityURL + orderState.user?.profilePictureUrl
-        Glide.with(this).load(clientProfilePic).into(civClientImage)
+        Glide.with(this).load(clientProfilePic).into(iv_user)
         val pickupGeoLocation = orderState.order?.pickupLocationDetails
         tvLocationName.text = pickupGeoLocation
 
@@ -267,12 +267,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_merchant_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_merchant_view)
                 btnAccept.background = ContextCompat.getDrawable(activity!!, R.drawable.accept_button_merchangt_bg)
-                StoreInfo.visibility = View.VISIBLE
+//                StoreInfo.visibility = View.VISIBLE
 
                 val storeProfilePic = identityURL + orderState.store?.profilePictureUrl
                 Glide.with(this).load(storeProfilePic).into(civStoreImage)
                 tvStoreName.text = orderState.store?.fullName
-                storeRatingBar.rating = orderState.store?.rate?.toFloat() ?: 0f
                 tvLocationName.text = orderState.store?.fullName
 
             }
@@ -295,7 +294,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         mapFragment?.getMapAsync(this)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(activity!!)
     }
-
 
     private fun drawHeatMap() {
         if (ordersPoints.isEmpty())
@@ -370,7 +368,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     }
 
-
     private fun toggleItemsSlider() {
         if (tvProductsDummy.visibility == View.VISIBLE) {
             moveViewDownVertically(orderItemsContainer)
@@ -389,7 +386,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
     }
-
 
     private fun rejectOrder() {
         if (!checkInternet(context!!)) {
@@ -412,7 +408,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun dismissOrderView() {
         btn_detect_location.visibility = View.VISIBLE
-        header.slideUp()
+        header_order_cell.slideUp()
         hideViewWithSlideDown(driver_new_order_footer)
         hideViewWithSlideDown(orderItemsContainer)
     }
@@ -531,7 +527,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             dismissOrderView()
     }
 
-
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
         setMapStyle(map, activity!!)
@@ -590,7 +585,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         mainModel.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
     }
 
-
     override fun onPauseFragment() {
 
     }
@@ -603,4 +597,5 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         getHeatMapAPI()
 
     }
+
 }

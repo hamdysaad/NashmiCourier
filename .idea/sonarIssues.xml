@@ -8,12 +8,32 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/bank_accounts/BankAccountsFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/home/HomeFragment.kt">
           <value>
             <set />
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/wallet/walletHistory/WalletFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/drawable/accept_button_bg_driver_cell.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/drawable/reject_button_light_gray.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout-ar/driver_new_order_cell.xml">
           <value>
             <set />
           </value>
@@ -29,6 +49,36 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/fragment_wallet.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/GPStracker/app/src/main/java/com/softexsw/gps/tracker/MapsNew.java">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/GPStracker/app/src/main/java/com/softexsw/gps/tracker/adapters/rv/MyRecyclerViewAdapter.java">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/GPStracker/app/src/main/java/com/softexsw/gps/tracker/adapters/rv/OffLineRecyclerViewAdapter.java">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/GPStracker/app/src/main/java/com/softexsw/gps/tracker/fragments/OfflineCheckinsFragment.java">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/GPStracker/app/src/main/res/layout/child_layout_offline.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/GPStracker/app/src/main/res/layout/fragment_checins_offline.xml">
           <value>
             <set />
           </value>

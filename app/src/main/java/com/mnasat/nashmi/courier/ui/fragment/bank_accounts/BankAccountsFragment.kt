@@ -32,7 +32,8 @@ import kotlinx.android.synthetic.main.fragment_help.*
 
 const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
 
-class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapter.OnBankAccountAdapterListener {
+class BankAccountsFragment : Fragment(), View.OnClickListener,
+        BankAccountsAdapter.OnBankAccountAdapterListener {
 
     override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
 

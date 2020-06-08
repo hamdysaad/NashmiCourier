@@ -16,6 +16,8 @@
         app:layout_constraintTop_toTopOf="parent" />
 
 
+
+
     <TextView
         android:id="@+id/tvGeoLocation"
         android:layout_width="0dp"
@@ -87,11 +89,11 @@
             android:layout_marginTop="2dp"
             android:background="@drawable/top_cornered_yellow_view"
             android:gravity="center"
-            android:maxLines="1"
             android:padding="5dp"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
+            android:maxLines="1"
             app:layout_constraintBottom_toTopOf="@+id/rvOrderItems"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -169,8 +171,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="10dp"
                 android:padding="15dp"
-                android:visibility="gone"
-                tools:listitem="@layout/order_details_item">
+                android:visibility="gone">
 
             </androidx.recyclerview.widget.RecyclerView>
 
@@ -185,7 +186,7 @@
         layout="@layout/driver_new_order_cell"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="visible"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
@@ -211,9 +212,9 @@
     <ProgressBar
         android:id="@+id/progressBarHome"
         style="?android:attr/progressBarStyle"
+        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
