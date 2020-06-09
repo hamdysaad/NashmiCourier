@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.home
 
 import android.annotation.SuppressLint
 import android.graphics.Color
+import android.graphics.PorterDuff
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -43,6 +44,7 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.DrawableUtils.setVectorColor
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
@@ -239,16 +241,29 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             OrderType.NORMAL -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_yellow_view)
+
+
+                customizeStuffColors(R.color.yellow_orange)
+
             }
 
             OrderType.PACKAGE -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_international_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_orange_view)
+
+
+                customizeStuffColors(R.color.international_orange)
+
+
             }
 
             OrderType.SERVE -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_dark_pink_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_dark_pink_view)
+
+
+                customizeStuffColors(R.color.dark_pink)
+
             }
 
             OrderType.SEARCH -> {
@@ -262,6 +277,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //                val params = guideline.layoutParams as ConstraintLayout.LayoutParams
 //                params.guidePercent = 1.0f // 100% // range: 0 <-> 1
 //                guideline.layoutParams = params
+
+
+                customizeStuffColors(R.color.yellow_orange)
+
             }
 
             OrderType.MERCHANT -> {
@@ -275,19 +294,32 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 tvStoreName.text = orderState.store?.fullName
                 tvLocationName.text = orderState.store?.fullName
 
+
+
+
+                customizeStuffColors(R.color.merchantColor)
+
+
             }
 
             OrderType.GROCERY -> {
+
+                Log.e("GROCERY", " GROCERY GROCERYGROCERY")
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_grocery_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_grocery_view)
                 //here will hiding
 
-                //
 
                 llDistanceFromTo.visibility = View.GONE
                 llDistanceTo.visibility = View.VISIBLE
 
+
+                customizeStuffColors(R.color.dark_slate_blue)
+
+
             }
+
+
             OrderType.PHARMACY -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_pharmacy_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_pharmacy_view)
@@ -296,9 +328,23 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 llDistanceFromTo.visibility = View.GONE
                 llDistanceTo.visibility = View.VISIBLE
 
+
+
+                customizeStuffColors(R.color.mountain_meadow)
+
             }
         }
 
+    }
+
+    private fun customizeStuffColors(color: Int) {
+//        setVectorColor(activity!!, ivOrderSeparator,
+//                color)
+        tvOrderNearest.setTextColor(ContextCompat.getColor(activity!!,
+                color))
+
+        ivOrderSeparator.setColorFilter(ContextCompat.getColor(activity!!,
+                color), PorterDuff.Mode.SRC_IN);
     }
 
     private fun initMap() {

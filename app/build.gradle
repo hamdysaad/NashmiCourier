@@ -294,6 +294,7 @@ dependencies {
 
 
     implementation 'com.intuit.sdp:sdp-android:1.0.6'
+    implementation 'com.github.devsideal:VectorChildFinder:1.0.0'
 
 }
 repositories {
