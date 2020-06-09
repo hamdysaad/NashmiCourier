@@ -44,6 +44,7 @@ import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
@@ -56,6 +57,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
+import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
@@ -555,8 +557,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
             iv_search_driver_loading -> {
-                startActivity(Intent(context!!, PhotoViewActivity::class.java)
-                        .putExtra("photoURL", identityURL.plus(response.user.profilePictureUrl)))
+                showDialogCall(response.user)
             }
 
             ivFloatingButton -> {
@@ -567,6 +568,20 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
         }
     }
+
+    private fun showDialogCall(user: User) {
+        val callDialog = InfoDialog(this)
+        callDialog.user = user
+        callDialog.showDialog(requireContext(), object : InfoDialog.UserDialogListener {
+            override fun onDialogDismissed() {
+            }
+
+            override fun onDialogConfirmed(phoneNumber: String) {
+                makeCall(requireActivity(), phoneNumber)
+            }
+        })
+    }
+
 
     private fun setOrderDetailsVisibility(isVisible: Boolean) {
         rvDetails.background = ContextCompat.getDrawable(activity!!, R.drawable.solid_white_bg)

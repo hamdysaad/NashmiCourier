@@ -28,14 +28,13 @@ import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.data.OrderState
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
 import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
 import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
-import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportChatActivity
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
@@ -532,7 +531,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
     override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
         startActivity(Intent(context!!, PhotoViewActivity::class.java)
-                .putExtra("photoURL", complaintURL.plus(imgPath)))
+                .putExtra(PHOTO_URL, complaintURL.plus(imgPath)))
     }
 
 

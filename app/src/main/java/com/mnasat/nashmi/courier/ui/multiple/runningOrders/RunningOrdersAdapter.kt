@@ -14,9 +14,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.runningOrders.Response
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.identityURL
 import com.shuhart.stepview.StepView
-import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 
 class RunningOrdersAdapter(private var orders: MutableList<Response>,
@@ -95,7 +95,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
             }
             ivClientImageRunningOrder.setOnClickListener {
                 context.startActivity(Intent(context!!, PhotoViewActivity::class.java)
-                        .putExtra("photoURL", identityURL.plus(orders[position].profileImageURL)))
+                        .putExtra(PHOTO_URL, identityURL.plus(orders[position].profileImageURL)))
             }
 
         }
