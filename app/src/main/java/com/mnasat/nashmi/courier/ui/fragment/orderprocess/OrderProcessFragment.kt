@@ -41,6 +41,7 @@ import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -55,7 +56,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
@@ -614,9 +614,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun cancelOrder() {
         if (NetworkingUtils.isNetworkConnected) {
             val cancelOrderDialog = CancelOrderDialog()
-            cancelOrderDialog.showDialog(activity!!, orderType.toInt(), object : CancelOrderDialog.CancelOrderListener {
+            cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.ConfirmOrderCanclationListener {
 
-                override fun cancelOrder(reasonId: Int) {
+                override fun onConfirm(reason: OrderCancelReason, extra: String?) {
 
                     if (isAdded) {
                         val cancelOrder = CancelOrderModel()
@@ -624,14 +624,17 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                             cancelOrder.orderId = orderId
                         else
                             cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                        cancelOrder.cancellationReasonId = "" + reasonId
+                        if (!extra.isNullOrEmpty()) {
+                            cancelOrder.CancellationReasonDesc = extra
+                        }
+                        cancelOrder.cancellationReasonId = "" + reason.id
 
                         model.sendCancelReason(cancelOrder)
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()
                     }
                 }
-            })
+            }, orderType.toInt())
         } else {
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }

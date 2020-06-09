@@ -3,74 +3,83 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="350dp"
-    android:background="@drawable/curved_cancel_order_dialog_bg">
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tvTitleCancelOrder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_cornered_yellow"
+        android:elevation="5dp"
+        android:paddingStart="20dp"
+        android:paddingTop="25dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="25dp"
+        android:text="@string/why_do_you_want_to_cancel_this_order"
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/imageView2"
+        android:layout_width="wrap_content"
+        android:layout_height="125dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="5dp"
+        android:src="@drawable/ic_order_cancel"
+        app:layout_constraintBottom_toTopOf="@+id/rv_reasons_cancel_order_dialog"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTitleCancelOrder" />
 
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvReasons"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="25dp"
-        app:layout_constraintBottom_toTopOf="@+id/btnCancel"
-        app:layout_constraintEnd_toEndOf="@+id/btnProcceed"
-        app:layout_constraintStart_toStartOf="@+id/btnCancel"
-        app:layout_constraintTop_toBottomOf="@+id/ivClose">
+        android:id="@+id/rv_reasons_cancel_order_dialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageView2">
+
 
     </androidx.recyclerview.widget.RecyclerView>
 
     <Button
-        android:id="@+id/btnProcceed"
-        android:layout_width="0dp"
+        android:id="@+id/btn_confirm_cancel_order_dialog"
+        android:layout_width="250dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginEnd="30dp"
-        android:background="@drawable/accept_button_bg"
-        android:text="@string/cancel_order"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/button_selector_confirm"
+        android:enabled="false"
+        android:text="@string/confirm"
+        android:elevation="5dp"
         android:textAllCaps="false"
         android:textColor="@color/white"
-        app:layout_constraintBottom_toBottomOf="@+id/btnCancel"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/btnCancel" />
+        app:layout_constraintBottom_toTopOf="@+id/btn_cancel_dialog_reasons"
+        app:layout_constraintEnd_toEndOf="@id/rv_reasons_cancel_order_dialog"
+        app:layout_constraintStart_toStartOf="@id/rv_reasons_cancel_order_dialog"
+        app:layout_constraintTop_toBottomOf="@id/rv_reasons_cancel_order_dialog" />
 
     <Button
-        android:id="@+id/btnCancel"
-        android:layout_width="0dp"
+        android:id="@+id/btn_cancel_dialog_reasons"
+        android:layout_width="250dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="25dp"
-        android:background="@drawable/reject_button_bg"
-        android:text="@string/back"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:elevation="5dp"
+        android:background="@drawable/cornered_snow_bg"
+        android:text="@string/cancel"
         android:textAllCaps="false"
-        android:textColor="@color/white"
+        android:textColor="@color/black"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/btnProcceed"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <ImageView
-        android:id="@+id/ivClose"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:padding="10dp"
-        android:src="@drawable/ic_close_bg_gray"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/textView10"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="7dp"
-        android:text="@string/cancel_order_txt"
-        android:textColor="@color/yellow_orange"
-        app:layout_constraintBottom_toBottomOf="@+id/ivClose"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/ivClose" />
+        app:layout_constraintTop_toBottomOf="@+id/btn_confirm_cancel_order_dialog" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

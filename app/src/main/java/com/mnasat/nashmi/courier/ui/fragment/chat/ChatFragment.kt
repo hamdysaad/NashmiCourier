@@ -32,13 +32,13 @@ import com.daimajia.androidanimations.library.YoYo
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -109,16 +109,19 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             CANCEL_ORDER -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     val cancelOrderDialog = CancelOrderDialog()
-                    cancelOrderDialog.showDialog(activity!!, orderType.toInt(), object : CancelOrderDialog.CancelOrderListener {
-                        override fun cancelOrder(reasonId: Int) {
+                    cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.ConfirmOrderCanclationListener {
+                        override fun onConfirm(reason: OrderCancelReason, extra: String?){
                             val cancelOrder = CancelOrderModel()
                             cancelOrder.orderId = user?.order?.id
-                            cancelOrder.cancellationReasonId = "" + reasonId
+                            cancelOrder.cancellationReasonId = "" + reason.id
+                            if (!extra.isNullOrEmpty()) {
+                                cancelOrder.CancellationReasonDesc = extra
+                            }
                             model.sendCancelReason(cancelOrder)
                             FastSave.getInstance().deleteValue(ORDER_ID)
                             mListener?.onChatFragmentInteract(CANCEL_ORDER)
                         }
-                    })
+                    }, orderType.toInt())
                 } else
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }

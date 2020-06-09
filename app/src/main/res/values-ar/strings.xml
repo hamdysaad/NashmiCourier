@@ -510,7 +510,8 @@
     <string name="user_phone">رقم العميل:</string>
     <string name="confirm_call_user">اتصال</string>
     <string name="cancel_call">الغاء</string>
-
+    <string name="please_add_extra_reason">الرجاء كتابة السبب الاخر</string>
+    <string name="why_do_you_want_to_cancel_this_order">لماذا تريد الغاء الطلب؟</string>
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
         <item>بانتظار استلام الطلب</item>

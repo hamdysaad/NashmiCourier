@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.model.cancellation_reason
 
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.model.OrderCancelReason
 
 class CancellationReasonResponse {
 
@@ -11,5 +12,5 @@ class CancellationReasonResponse {
     val message: String = ""
 
     @SerializedName("response")
-    val response: MutableList<CancellationReasonsModel> = mutableListOf()
+    val response: MutableList<OrderCancelReason> = mutableListOf()
 }

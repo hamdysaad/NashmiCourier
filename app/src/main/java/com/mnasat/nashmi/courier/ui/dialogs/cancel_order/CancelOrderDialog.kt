@@ -1,128 +1,121 @@
 package com.mnasat.nashmi.courier.ui.dialogs.cancel_order
 
-import android.app.Dialog
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import androidx.fragment.app.FragmentActivity
-import androidx.recyclerview.widget.RecyclerView
-import android.view.Window
-import android.widget.Button
-import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.Gravity
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.Toast
+import android.view.Window
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.CancellationReasonsAdapter
-import com.mnasat.nashmi.courier.adapters.RadioAdapter
-import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonsModel
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import kotlin.collections.ArrayList
+import com.mnasat.nashmi.courier.adapters.CancellationReasonAdapter
+import com.mnasat.nashmi.courier.model.OrderCancelReason
+import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
+import com.mnasat.nashmi.courier.repo.repo.APICallResult
+import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.utilis.checkInternet
+import com.mnasat.nashmi.courier.utilis.doToast
+import kotlinx.android.synthetic.main.dialog_cancel_order.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
 
 /**
  * Created by Shehab on 10/03/2018.
  */
 
-class CancelOrderDialog : RadioAdapter.OnRadiobuttonItemClick, View.OnClickListener {
+class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListener {
 
-    override fun onRadioButtonItemClick(position: Int) {
-        reasonPosition = position
-    }
 
-    interface CancelOrderListener {
-        fun cancelOrder(reasonId: Int)
-    }
+    lateinit var dialog: BottomSheetDialog
+    private lateinit var mAdapter: CancellationReasonAdapter
+    private lateinit var recyclerView: androidx.recyclerview.widget.RecyclerView
+    private var reasons: MutableList<OrderCancelReason> = mutableListOf()
+    private lateinit var selectedReason: OrderCancelReason
 
-    var reasonPosition = -1
-    var dialog: Dialog? = null
-    private var btnProcceed: Button? = null
-    private var btnCancel: Button? = null
-    private var ivClose: ImageView? = null
-    private var rvReasons: androidx.recyclerview.widget.RecyclerView? = null
-    var context: Context? = null
-    var mListener: CancelOrderListener? = null
-    private var reasonsList: ArrayList<CancellationReasonsModel>? = null
-    private var cancellationReasonsAdapter: CancellationReasonsAdapter? = null
 
-    private lateinit var viewModel: CancellationReasonsViewModel
+    fun showDialog(context: Context, listener: ConfirmOrderCanclationListener?, orderType: Int) {
 
-    fun showDialog(activity: FragmentActivity,orderType: Int, listener: CancelOrderListener) {
+        if (!checkInternet(context))
+            return
 
-        reasonsList = ArrayList()
-        dialog = Dialog(activity)
-        context = activity
-        dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog?.setContentView(R.layout.dialog_cancel_order)
-        dialog?.setCancelable(false)
 
-        viewModel = ViewModelProviders.of(activity).get(CancellationReasonsViewModel::class.java)
-        viewModel.getCancellationReasons(orderType)
+        dialog = BottomSheetDialog(context)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(true)
+        dialog.setContentView(R.layout.dialog_cancel_order)
 
-        mListener = listener
-        btnProcceed = dialog?.findViewById(R.id.btnProcceed)
-        btnCancel = dialog?.findViewById(R.id.btnCancel)
-        rvReasons = dialog?.findViewById(R.id.rvReasons)
-        ivClose = dialog?.findViewById(R.id.ivClose)
 
-        rvReasons?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
-        cancellationReasonsAdapter = CancellationReasonsAdapter(context!!, reasonsList!!, this)
-        rvReasons?.adapter = cancellationReasonsAdapter
+        GlobalScope.launch(Dispatchers.Main) {
+            var result: CancellationReasonResponse? = null
+            when (val response = CancellationReasonsRepo().getCancellationReason(orderType)) {
+                is APICallResult.Success<*> -> {
+                    result = response.data as CancellationReasonResponse?
+                }
+                is APICallResult.Error<*> -> {
+                    try {
+                        doToast(context, response.toErrorMessage().toString())
+                        dialog.dismiss()
+                    } catch (e: Exception) {
+                    }
 
-        viewModel.observedCancelReasonsResponse.observe(activity, Observer {
-            if (it != null) {
-                reasonsList?.clear()
-                reasonsList?.addAll(it.response)
-                cancellationReasonsAdapter?.notifyDataSetChanged()
+                    return@launch
+                }
             }
-        })
+            reasons = result!!.response
+            recyclerView = dialog.findViewById(R.id.rv_reasons_cancel_order_dialog)!!
+            recyclerView.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
+            mAdapter = CancellationReasonAdapter(this@CancelOrderDialog, reasons, context)
+            recyclerView.adapter = mAdapter
 
-        btnCancel?.setOnClickListener(this)
-        btnProcceed?.setOnClickListener(this)
-        ivClose?.setOnClickListener(this)
 
-        val window = dialog?.window
+        }
+
+
+        dialog.btn_cancel_dialog_reasons.setOnClickListener {
+            dialog.dismiss()
+        }
+
+
+        dialog.btn_confirm_cancel_order_dialog.setOnClickListener {
+            if (selectedReason.name == context.getString(R.string.other)) {
+                if (!mAdapter.getExtra().isNullOrEmpty()) {
+                    listener!!.onConfirm(selectedReason, mAdapter.getExtra())
+                } else {
+                    listener!!.onConfirm(selectedReason, null)
+                }
+            }
+            dialog.dismiss()
+
+        }
+
+
+        val window = dialog.window
         window?.setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.BOTTOM)
-        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        window?.setWindowAnimations(R.style.DialogAnimation)
-        dialog?.show()
+        dialog.show()
+
+
     }
 
-    override fun onClick(v: View?) {
-        when (v) {
-            btnCancel -> {
-                if (NetworkingUtils.isNetworkConnected)
-                    dialog?.dismiss()
-                else
-                    Toast.makeText(context, context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-            btnProcceed -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    if (reasonsList != null)
-                        try {
-                            mListener?.cancelOrder(reasonsList!![reasonPosition].id)
-                            dialog?.dismiss()
-                        } catch (e: ArrayIndexOutOfBoundsException) {
-                            Toast.makeText(context, context!!.getString(R.string.please_select_reason), Toast.LENGTH_SHORT).show()
-                        }
-                } else
-                    Toast.makeText(context, context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-            ivClose -> {
-                if (NetworkingUtils.isNetworkConnected)
-                    dialog?.dismiss()
-                else
-                    Toast.makeText(context, context?.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+    override fun onReasonChecked(position: Int, isChecked: Boolean) {
+        dialog.btn_confirm_cancel_order_dialog.isEnabled = true
 
-            }
+        for (i in 0 until reasons.size) {
+            reasons[i].isChecked = (i == position)
+            selectedReason = reasons[position]
         }
+
+        recyclerView.post {
+            mAdapter.notifyDataSetChanged()
+        }
+
+    }
+
+    interface ConfirmOrderCanclationListener {
+        fun onConfirm(reason: OrderCancelReason, extra: String?)
     }
 }

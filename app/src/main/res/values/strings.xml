@@ -537,6 +537,8 @@
     <string name="user_phone">User Phone:</string>
     <string name="confirm_call_user">Call</string>
     <string name="cancel_call">Cancel</string>
+    <string name="please_add_extra_reason">Please add Reason</string>
+    <string name="why_do_you_want_to_cancel_this_order">Why do you want to cancel this order?</string>
 
 
 </resources>
