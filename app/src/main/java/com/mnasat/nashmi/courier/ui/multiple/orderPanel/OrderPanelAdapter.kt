@@ -58,7 +58,8 @@ class OrderPanelAdapter(
             tvDistanceFromCourierToStore.text = round(distanceToPickup, 1).toString()
             tvDistanceFromCourierToClient.text = round(distanceToPickup, 1).toString()
 
-            if (item.orderType == OrderType.GROCERY || item.orderType == OrderType.PHARMACY) {
+            if (item.orderType == OrderType.GROCERY ||
+                    item.orderType == OrderType.PHARMACY) {
                 llDistanceFromTo.visibility = View.GONE
                 llDistanceTo.visibility = View.VISIBLE
             } else {
@@ -104,7 +105,9 @@ class OrderPanelAdapter(
 
     }
 
-    inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {}
+    inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+
+    }
 
 }
 

@@ -3,6 +3,7 @@
     android:height="7dp"
     android:viewportWidth="185"
     android:viewportHeight="7">
+
   <path
       android:pathData="M181.379,4.094L130.753,4.094L130.753,2.989h50.626Z"
       android:fillColor="#25bf96"/>
