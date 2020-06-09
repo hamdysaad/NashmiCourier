@@ -193,8 +193,9 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.ORDER_DETAILS)
     fun getOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): Deferred<Response<OrderDetailsResponse>>
 
-    @GET(ApiUrls.DRIVER_STATE)
-    fun getDriverStateAsync(): Deferred<Response<GetDriverOrderStatesResponse>>
+    @GET(ApiUrls.DRIVER_STATE+"/{id}")
+    fun getDriverStateAsync(@Path("id") orderId:String): Deferred<Response<GetDriverOrderStatesResponse>>
+
 
     @GET("/notifications/api/1/Notification/Driver/Notifications")
     fun getNotifications(@Query("PageIndex") PageIndex: Int,

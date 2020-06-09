@@ -1,0 +1,183 @@
+package com.mnasat.nashmi.courier.service.signalr.extenstions
+
+import android.util.Log
+import com.google.gson.JsonObject
+import com.microsoft.signalr.Action1
+import com.mnasat.nashmi.courier.service.refreshAccessToken
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
+import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
+import com.mnasat.nashmi.courier.socket.SOCKET_TAG
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+
+fun SignalRService.initialListener() {
+    subscribeConnectionInfo()
+    subscribeSocketError()
+    orderReceived()
+    receiveMessage()
+    driverAcceptedOrder()
+    orderStatusUpdated()
+    orderHitMap()
+    orderDecline()
+    orderDismissed()
+    orderedCanceled()
+    storeOrderCanceled()
+    invoiceIssued()
+    invoiceIssuedUpdated()
+    closeOrderBySystem()
+    orderReassignedBySupport()
+    receiveListQueue()
+    removeOrderFromListQueue()
+    itemAddedToListQueue()
+    addToOrderQueue()
+    addToHitMap()
+}
+
+private fun SignalRService.orderReceived() {
+    subscribe<JsonObject>(SocketMethodListener.RECEIVED_ORDER.method, Action1 {
+        Log.e(SOCKET_TAG, "RECEIVED_ORDER listener=$it")
+        receivedOrder.onNext(it)
+    })
+}
+
+private fun SignalRService.receiveMessage() {
+    subscribe<JsonObject>(SocketMethodListener.RECEIVE_MESSAGE.method, Action1 {
+        Log.e(SOCKET_TAG, "RECEIVE_MESSAGE listener=$it")
+        receiveMessage.onNext(it)
+    })
+}
+
+private fun SignalRService.driverAcceptedOrder() {
+    subscribeAction1Object(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method, Action1 {
+        Log.e(SOCKET_TAG, "DRIVER_ACCEPTED_ORDER listener=$it")
+        driverAcceptedOrder.onNext(true)
+    })
+}
+
+private fun SignalRService.orderStatusUpdated() {
+    subscribe<JsonObject>(SocketMethodListener.ORDER_STATUS_UPDATED.method, Action1 {
+        Log.e(SOCKET_TAG, "ORDER_STATUS_UPDATED listener=$it")
+        orderStatusUpdated.onNext(it)
+    })
+}
+
+private fun SignalRService.orderHitMap() {
+    subscribe<JsonObject>(SocketMethodListener.ORDERS_HIT_MAP.method, Action1 {
+        Log.e(SOCKET_TAG, "ORDERS_HIT_MAP listener=$it")
+        orderHitMap.onNext(it)
+    })
+}
+
+private fun SignalRService.orderDecline() {
+    subscribe<JsonObject>(SocketMethodListener.ORDER_DECLINED.method, Action1 {
+        Log.e(SOCKET_TAG, "ORDER_DECLINED listener=$it")
+        orderDecline.onNext(it)
+    })
+}
+
+private fun SignalRService.orderDismissed() {
+    subscribe<String>(SocketMethodListener.ORDERED_DISMISSED.method, Action1 {
+        Log.e(SOCKET_TAG, "ORDERED_DISMISSED listener=$it")
+        orderDismissed.onNext(it)
+    })
+}
+
+private fun SignalRService.orderedCanceled() {
+    subscribe<JsonObject>(SocketMethodListener.ORDERED_CANCELED.method, Action1 {
+        Log.e(SOCKET_TAG, "ORDERED_CANCELED listener=$it")
+        orderedCanceled.onNext(it)
+    })
+}
+
+private fun SignalRService.storeOrderCanceled() {
+    subscribe<JsonObject>(SocketMethodListener.STORE_ORDER_CANCELED.method, Action1 {
+        Log.e(SOCKET_TAG, "STORE_ORDER_CANCELED listener=$it")
+        storeOrderCanceled.onNext(it)
+    })
+}
+
+private fun SignalRService.invoiceIssued() {
+    subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED.method, Action1 {
+        Log.e(SOCKET_TAG, "INVOICE_ISSUED listener=$it")
+        invoiceIssued.onNext(it)
+    })
+}
+
+private fun SignalRService.invoiceIssuedUpdated() {
+    subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED_UPDATED.method, Action1 {
+        Log.e(SOCKET_TAG, "INVOICE_ISSUED_UPDATED listener=$it")
+        invoiceIssuedUpdated.onNext(it)
+    })
+}
+
+private fun SignalRService.closeOrderBySystem() {
+    subscribe<JsonObject>(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method, Action1 {
+        Log.e(SOCKET_TAG, "CLOSE_ORDER_BY_SYSTEM listener=$it")
+        closeOrderBySystem.onNext(it)
+    })
+}
+
+private fun SignalRService.orderReassignedBySupport() {
+    subscribe<JsonObject>(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method, Action1 {
+        Log.e(SOCKET_TAG, "ORDER_REASSIGNED_BY_SUPPORT listener=$it")
+        orderReassignedBySupport.onNext(it)
+    })
+}
+
+private fun SignalRService.receiveListQueue() {
+    subscribe<JsonObject>(SocketMethodListener.RECEIVE_LIST_QUEUE.method, Action1 {
+        Log.e(SOCKET_TAG, "RECEIVE_LIST_QUEUE listener=$it")
+        receiveListQueue.onNext(it)
+    })
+}
+
+private fun SignalRService.removeOrderFromListQueue() {
+    subscribe<JsonObject>(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method, Action1 {
+        Log.e(SOCKET_TAG, "REMOVE_ORDER_FROM_LIST_QUEUE listener=$it")
+        removeOrderFromListQueue.onNext(it)
+    })
+}
+
+private fun SignalRService.itemAddedToListQueue() {
+    subscribe<JsonObject>(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method, Action1 {
+        Log.e(SOCKET_TAG, "ITEM_ADDED_TO_LIST_QUEUE listener=$it")
+        itemAddedToListQueue.onNext(it)
+    })
+}
+
+private fun SignalRService.addToOrderQueue() {
+    subscribe<JsonObject>(SocketMethodListener.ADD_TO_ORDER_QUEUE.method, Action1 {
+        Log.e(SOCKET_TAG, "ADD_TO_ORDER_QUEUE listener=$it")
+        addToOrderQueue.onNext(it)
+    })
+}
+
+private fun SignalRService.addToHitMap() {
+    subscribe<JsonObject>(SocketMethodListener.ADD_TO_HIT_MAP.method, Action1 {
+        Log.e(SOCKET_TAG, "ADD_TO_HIT_MAP listener=$it")
+        addToHitMap.onNext(it)
+    })
+}
+
+private fun SignalRService.subscribeConnectionInfo() {
+
+    subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject ->
+        Log.e(SOCKET_TAG, "$infoObject")
+        SignalRService.connectionId = infoObject.get("connectionId").asString
+    })
+
+}
+
+private fun SignalRService.subscribeSocketError() {
+    subscribe(SocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
+        val errorType = infoObject.get("errorType").asInt
+        if (errorType == INVALID_TOKEN) {
+            GlobalScope.launch(Dispatchers.Main) {
+                refreshAccessToken()
+                openSocket()
+            }
+        }
+    })
+}

@@ -127,7 +127,7 @@
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
 
         <service
-            android:name=".service.SignalRService"
+            android:name=".service.signalr.SignalRService"
             android:enabled="true" />
 
         <service
@@ -167,6 +167,12 @@
             </intent-filter>
         </receiver>
 
+
+        <!-- Define your service -->
+        <service
+            android:name=".service.signalr.connectivity.NetworkSchedulerService"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
 
     </application>
 

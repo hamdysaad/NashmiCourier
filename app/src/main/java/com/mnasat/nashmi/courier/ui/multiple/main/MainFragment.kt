@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.ui.multiple.main
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,7 +15,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
@@ -28,7 +30,7 @@ class MainFragment : BaseFragment() {
 
     val model by viewModels<MainFragmentViewModel>()
     var currentLatLng: LatLng? = null
-    var hasInstance: Boolean = false
+    var hasOrder: Boolean = false
     lateinit var viewPagerAdapter: MainViewPagerAdapter
 
     companion object {
@@ -60,11 +62,7 @@ class MainFragment : BaseFragment() {
     }
 
     private fun listenSocketMethods() {
-        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
                 model.listenSocketMethods()
-            }
-        })
     }
 
     private fun getCurrentLocation() {
@@ -91,18 +89,10 @@ class MainFragment : BaseFragment() {
                 viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
         })
 
-        model.orderQueueLiveData.observe(this, Observer {
-            if (hasInstance)
-                return@Observer
+        model.getRunningOrders()
+        model.runningOrdersLiveData.observe(viewLifecycleOwner, Observer { it ->
+            hasOrder = it.response.isNotEmpty()
 
-            model.getDriverState()
-            model.getDriverStateLiveData.observe(this, Observer {
-                if (currentLatLng == null)
-                    return@Observer
-
-                model.getHeatPoint(currentLatLng?.latitude!!, currentLatLng?.longitude!!)
-                hasInstance = true
-            })
         })
 
 
@@ -125,16 +115,22 @@ class MainFragment : BaseFragment() {
                 return@setOnToggledListener
             }
 
+            if (!isOn && hasOrder) {
+                doToast(requireContext(), getString(R.string.you_have_running_order))
+                Handler(Looper.getMainLooper()).postDelayed({toggleSwitch.isOn=true},400)
             if (currentLatLng == null) {
                 doToast(context!!, getString(R.string.open_gps))
                 return@setOnToggledListener
             }
 
-            model.changeDriverStatus(ChangeDriverStatusModel().apply {
-                isOnline = isOn
-                latitude = currentLatLng?.latitude
-                longitude = currentLatLng?.longitude
-            })
+
+            } else {
+                model.changeDriverStatus(ChangeDriverStatusModel().apply {
+                    isOnline = isOn
+                    latitude = currentLatLng?.latitude
+                    longitude = currentLatLng?.longitude
+                })
+            }
 
         }
 
