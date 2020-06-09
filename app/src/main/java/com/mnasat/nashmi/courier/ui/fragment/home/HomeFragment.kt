@@ -7,8 +7,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.activity.addCallback
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
@@ -69,6 +69,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
+        Log.e(TAG, "DDDDD OOooo")
         rootView = inflater.inflate(R.layout.fragment_home, container, false)
         return rootView
     }
@@ -118,7 +119,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun displayReceivedOrder() {
 
-        header_order_cell?.slideDown()
+//        header_order_cell?.slideDown()
         showViewWithSlideUp(driver_new_order_footer)
         orderItemsContainer.visibility = View.VISIBLE
         showViewWithSlideUp(orderItemsContainer)
@@ -170,22 +171,23 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             tvExtraFees.text = orderState.order.extraFee
         }
 
-        val params = guideline.layoutParams as ConstraintLayout.LayoutParams
-        params.guidePercent = 0.5f
-        guideline.layoutParams = params
+//        val params = guideline.layoutParams as ConstraintLayout.LayoutParams
+//        params.guidePercent = 0.5f
+//        guideline.layoutParams = params
 
         tvClientName.text = orderState.user?.fullName
         tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee).toString()
 
         if (orderState.order?.distance != null) {
             val calculatedPlaceDistance = round(orderState.order.distance.toFloat(), 1)
-            tvTotalDistance.text = calculatedPlaceDistance.toString() + getString(R.string.km)
-            tvAddressDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
+//            tvTotalDistance.text = calculatedPlaceDistance.toString() + getString(R.string.km)
+//            tvAddressDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
+            tvAddressDistance?.text = calculatedPlaceDistance.toString()
         }
 
         //user info
         val clientProfilePic = identityURL + orderState.user?.profilePictureUrl
-        Glide.with(this).load(clientProfilePic).into(iv_user)
+        Glide.with(this).load(clientProfilePic).into(iv_user as ImageView)
         val pickupGeoLocation = orderState.order?.pickupLocationDetails
         tvLocationName.text = pickupGeoLocation
 
@@ -207,7 +209,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         ), 1)
 
 
-        tvPlaceDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
+//        tvPlaceDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
+        tvPlaceDistance?.text = calculatedPlaceDistance.toString()
+
+
     }
 
     private fun setOrderItemsAdapters() {
@@ -253,14 +258,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             OrderType.SEARCH -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_yellow_view)
-                ivLocation.visibility = View.GONE
-                tvTotalDistance.visibility = View.GONE
-                tvDistanceDummy.visibility = View.GONE
+//                ivLocation.visibility = View.GONE
+//                tvTotalDistance.visibility = View.GONE
+//                tvDistanceDummy.visibility = View.GONE
                 extraFeesContainer.visibility = View.GONE
 
-                val params = guideline.layoutParams as ConstraintLayout.LayoutParams
-                params.guidePercent = 1.0f // 100% // range: 0 <-> 1
-                guideline.layoutParams = params
+//                val params = guideline.layoutParams as ConstraintLayout.LayoutParams
+//                params.guidePercent = 1.0f // 100% // range: 0 <-> 1
+//                guideline.layoutParams = params
             }
 
             OrderType.MERCHANT -> {
@@ -270,7 +275,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //                StoreInfo.visibility = View.VISIBLE
 
                 val storeProfilePic = identityURL + orderState.store?.profilePictureUrl
-                Glide.with(this).load(storeProfilePic).into(civStoreImage)
+                Glide.with(this).load(storeProfilePic).into(civStoreImage as ImageView)
                 tvStoreName.text = orderState.store?.fullName
                 tvLocationName.text = orderState.store?.fullName
 
@@ -279,10 +284,22 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             OrderType.GROCERY -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_grocery_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_grocery_view)
+                //here will hiding
+
+                //
+
+                llDistanceFromTo.visibility = View.GONE
+                llDistanceTo.visibility = View.VISIBLE
+
             }
             OrderType.PHARMACY -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(activity!!, R.drawable.order_process_pharmacy_header)
                 tvLocationName.background = ContextCompat.getDrawable(activity!!, R.drawable.top_cornered_pharmacy_view)
+                //here will hiding
+
+                llDistanceFromTo.visibility = View.GONE
+                llDistanceTo.visibility = View.VISIBLE
+
             }
         }
 
@@ -408,7 +425,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun dismissOrderView() {
         btn_detect_location.visibility = View.VISIBLE
-        header_order_cell.slideUp()
+//        header_order_cell.slideUp()
         hideViewWithSlideDown(driver_new_order_footer)
         hideViewWithSlideDown(orderItemsContainer)
     }
