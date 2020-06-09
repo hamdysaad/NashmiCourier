@@ -277,6 +277,8 @@ dependencies {
     //segmented tab layout
     implementation 'com.github.RobertApikyan:SegmentedControl:1.2.0'
 
+    //bubble layout
+    implementation 'com.github.MasayukiSuda:BubbleLayout:v1.2.1'
 
     /* //audio recorder
     implementation 'com.github.adrielcafe:AndroidAudioConverter:0.0.8'*/

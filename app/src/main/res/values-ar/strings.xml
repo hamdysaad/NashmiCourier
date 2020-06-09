@@ -505,6 +505,11 @@
     <string name="please_add_bank_account_first">يرجي اضافة حساب بنكي اولا</string>
     <string name="max_value_for_transaction">الحدالاقصى المسموح به لعملية السحالب اواحدة 2000 ريال</string>
     <string name="currency_is_not_supported">هذه العملة غير متاحة حاليا</string>
+    <string name="user_details">تفاصيل العميل</string>
+    <string name="user_name">اسم العميل:</string>
+    <string name="user_phone">رقم العميل:</string>
+    <string name="confirm_call_user">اتصال</string>
+    <string name="cancel_call">الغاء</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
