@@ -93,7 +93,7 @@
     <string name="with_nashmi_dont_worry">Shgardia Deliver Everything</string>
     <string name="we_will_send_activitation_code" tools:ignore="MissingTranslation">We\'ll send you an activation code to document your account</string>
     <string name="id_number">Id number</string>
-    <string name="identity_photo">Identity photo</string>
+    <string name="identity_photo">Id number &amp; Image</string>
     <string name="incorrect_phone_number">Incorrect phone number</string>
     <string name="verififcation_code">Confirm code</string>
     <string name="enter_verification_code">Enter confirmation code from your phone</string>
@@ -532,6 +532,10 @@
     <string name="please_add_bank_account_first">Please Add Bank Account First</string>
     <string name="max_value_for_transaction">The withdrawal process does not exceed 2000 SAR per transaction</string>
     <string name="currency_is_not_supported">Current Currency is not supported</string>
+    <string name="signup">Signup</string>
+    <string name="licences_number_is_required">License number is required</string>
+    <string name="license_photo"><![CDATA[License number & Image]]></string>
+    <string name="upload_license_image">"Upload you License Image "</string>
 
 
 </resources>
