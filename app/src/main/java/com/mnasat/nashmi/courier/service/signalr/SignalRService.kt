@@ -57,7 +57,6 @@ class SignalRService {
         }
 
 
-
     }
 
 
@@ -108,7 +107,7 @@ class SignalRService {
 
 
     @Synchronized
-    internal fun openSocket() {
+    fun openSocket() {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
 
         hubConnection = HubConnectionBuilder.create(SOCKET_URL)
@@ -133,6 +132,10 @@ class SignalRService {
         connected.postValue(true)
         initialListener()
 
+    }
+
+    fun closeSocket() {
+        hubConnection.stop()
     }
 
 }
