@@ -121,7 +121,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                             FastSave.getInstance().deleteValue(ORDER_ID)
                             mListener?.onChatFragmentInteract(CANCEL_ORDER)
                         }
-                    }, orderType.toInt())
+                    }, orderType.toInt(),stepNumber)
                 } else
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }

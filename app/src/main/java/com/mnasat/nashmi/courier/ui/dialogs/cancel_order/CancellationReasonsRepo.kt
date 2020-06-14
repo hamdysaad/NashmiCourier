@@ -24,36 +24,36 @@ class CancellationReasonsRepo : BaseRepository() {
             return repository
         }
 
-    suspend fun getCancellationReason(orderType: Int): Any {
+    suspend fun getCancellationReason(orderType: Int, orderStatus: Int): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getCancellationReason(orderType).await()
+            ApiManager().networkInterface.getCancellationReason(orderType,orderStatus).await()
         })
     }
 
-    suspend fun cancellationReasons(orderType: Int, responseListener: ResponseListener) {
-        try {
-            withTimeout(TIMEOUT) {
-                val result = ApiManager().networkInterface.getCancellationReason(orderType).await()
-                when {
-                    result.code() == 200 -> responseListener.onSuccess(result)
-                    else -> responseListener.onFailure()
-                }
-            }
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: Throwable) {
-            e.printStackTrace()
-        } catch (e: TimeoutCancellationException) {
-            e.printStackTrace()
-        } catch (e: SSLHandshakeException) {
-            e.printStackTrace()
-        } catch (e: UnknownHostException) {
-            e.printStackTrace()
-        } catch (e: SSLException) {
-            e.printStackTrace()
-        } catch (e: ConnectException) {
-            e.printStackTrace()
-        }
-    }
+//    suspend fun cancellationReasons(orderType: Int, responseListener: ResponseListener) {
+//        try {
+//            withTimeout(TIMEOUT) {
+//                val result = ApiManager().networkInterface.getCancellationReason(orderType).await()
+//                when {
+//                    result.code() == 200 -> responseListener.onSuccess(result)
+//                    else -> responseListener.onFailure()
+//                }
+//            }
+//        } catch (e: RuntimeException) {
+//            e.printStackTrace()
+//        } catch (e: Throwable) {
+//            e.printStackTrace()
+//        } catch (e: TimeoutCancellationException) {
+//            e.printStackTrace()
+//        } catch (e: SSLHandshakeException) {
+//            e.printStackTrace()
+//        } catch (e: UnknownHostException) {
+//            e.printStackTrace()
+//        } catch (e: SSLException) {
+//            e.printStackTrace()
+//        } catch (e: ConnectException) {
+//            e.printStackTrace()
+//        }
+//    }
 
 }
