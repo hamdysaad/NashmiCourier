@@ -172,7 +172,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //        params.guidePercent = 0.5f
 //        guideline.layoutParams = params
 
-        tvClientName.text = orderState.user?.fullName
+        tvUserName.text = orderState.user?.fullName
         tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee).toString()
 
         if (orderState.order?.distance != null) {

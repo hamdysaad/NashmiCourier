@@ -42,7 +42,6 @@
                     tools:ignore="UseCompoundDrawables">
 
                     <de.hdodenhof.circleimageview.CircleImageView
-                        android:id="@+id/iv_user"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:minWidth="@dimen/_30sdp"
@@ -303,6 +302,7 @@
                     tools:ignore="UseCompoundDrawables">
 
                     <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_user"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:minWidth="@dimen/_30sdp"
@@ -316,7 +316,7 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:maxLines="2"
-                        android:text="عزيز محمد"
+                        android:text="@string/client"
                         android:textColor="@color/black"
                         android:textSize="12sp"
                         tools:ignore="HardcodedText" />

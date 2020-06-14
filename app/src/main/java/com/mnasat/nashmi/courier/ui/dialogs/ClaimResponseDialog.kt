@@ -63,7 +63,7 @@ class ClaimResponseDialog {
                 dialog?.tvStatus!!.setTextColor(activity.getColor(R.color.olive_drape))
                 if(amount!= null && remaining != null){
                     dialog?.tvStatus!!.text = "${activity.getString(R.string.money_sent)} $amount ${activity.getString(R.string.SAR)}"
-                    dialog?.tvDesc!!.text = "${activity.getString(R.string.money_valid_for_withdrawal)} $remaining ${activity.getString(R.string.SAR)}"
+//                    dialog?.tvDesc!!.text = "${activity.getString(R.string.money_valid_for_withdrawal)} $remaining ${activity.getString(R.string.SAR)}"
                 }
                 dialog?.ivSatus!!.setImageResource(R.drawable.claim_success)
             }
