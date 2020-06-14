@@ -2,51 +2,60 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:elevation="5dp"
-    android:layout_marginTop="10dp"
-    android:minHeight="60dp"
-    android:layout_marginBottom="10dp"
-    android:layout_marginEnd="15dp"
-    android:layout_marginStart="15dp"
-    android:background="@drawable/rounded_button_white_smoke22"
     android:layout_height="wrap_content">
 
-
-    <RadioButton
-        style="@style/Widget.AppCompat.CompoundButton.RadioButton"
-        android:id="@+id/radio_button_reason_items"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:button="@drawable/cancellation_reasons_radio_btn"
         android:layout_marginStart="15dp"
-        android:layout_marginTop="5dp"
-        android:paddingBottom="10dp"
-        android:paddingTop="10dp"
-        android:paddingStart="5dp"
-        android:paddingEnd="5dp"
-        android:textAlignment="center"
-        android:textColor="@color/black"
-        android:textSize="13.5sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <EditText
-        android:id="@+id/et_extra_cancel"
-        android:layout_width="0dp"
-        android:layout_height="100dp"
-        android:layout_marginStart="10dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="15dp"
         android:layout_marginBottom="10dp"
-        android:background="@drawable/gainsboro_curved_borders"
-        android:gravity="top"
-        android:hint="@string/other"
-        android:padding="10dp"
-        android:textAllCaps="false"
+        android:background="@drawable/gainsboro_curved_"
+        android:elevation="5dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/radio_button_reason_items"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
 
+        <RadioButton
+            android:id="@+id/radio_button_reason_items"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:gravity="center_vertical"
+            android:paddingTop="10dp"
+            android:paddingEnd="15dp"
+            android:paddingStart="5dp"
+            android:paddingBottom="10dp"
+            android:textColor="@color/black"
+            android:textSize="13.5sp"
+            android:button="@drawable/cancellation_reasons_radio_btn"
+            style="@style/Widget.AppCompat.CompoundButton.RadioButton"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/et_extra_cancel"
+            android:layout_width="0dp"
+            android:layout_height="75dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/gainsboro_curved_borders"
+            android:gravity="top"
+            android:hint="@string/other"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:textAllCaps="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/radio_button_reason_items"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -21,12 +21,12 @@ class CancellationReasonAdapter(
     var extraText: String? = ""
 
     fun getExtra(): String? {
-        if (extraText.isNullOrEmpty()) {
-            doToast(context, context.getString(R.string.please_add_extra_reason))
+        if (extraText.isNullOrEmpty())
             return null
-        }
+
         return extraText
     }
+
 
     override
     fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {

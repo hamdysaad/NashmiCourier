@@ -33,7 +33,7 @@ class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListen
     private lateinit var selectedReason: OrderCancelReason
 
 
-    fun showDialog(context: Context, listener: ConfirmOrderCanclationListener?, orderType: Int) {
+    fun showDialog(context: Context, listener: ConfirmOrderCanclationListener?, orderType: Int, orderStatus: Int) {
 
         if (!checkInternet(context))
             return
@@ -48,7 +48,7 @@ class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListen
 
         GlobalScope.launch(Dispatchers.Main) {
             var result: CancellationReasonResponse? = null
-            when (val response = CancellationReasonsRepo().getCancellationReason(orderType)) {
+            when (val response = CancellationReasonsRepo().getCancellationReason(orderType,orderStatus)) {
                 is APICallResult.Success<*> -> {
                     result = response.data as CancellationReasonResponse?
                 }
@@ -78,17 +78,17 @@ class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListen
 
 
         dialog.btn_confirm_cancel_order_dialog.setOnClickListener {
-            if (selectedReason.name == context.getString(R.string.other)) {
-                if (!mAdapter.getExtra().isNullOrEmpty()) {
-                    listener!!.onConfirm(selectedReason, mAdapter.getExtra())
-                } else {
-                    listener!!.onConfirm(selectedReason, null)
+            if(selectedReason.name == context.getString(R.string.other)){
+                if(mAdapter.getExtra().isNullOrEmpty()){
+                    doToast(context, context.getString(R.string.please_add_extra_reason))
+                    return@setOnClickListener
                 }
-            }
+                listener!!.onConfirm(selectedReason, mAdapter.getExtra())
+            }else
+                listener!!.onConfirm(selectedReason, null)
             dialog.dismiss()
 
         }
-
 
         val window = dialog.window
         window?.setLayout(
