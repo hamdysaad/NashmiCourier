@@ -29,6 +29,7 @@ class User {
     var isSuspended: Boolean = false
 
     var nationalIdPicture: String
+    var licenseNumberPicture: String
     var nationalId: String
     var profilePictureImg: Bitmap
     var imgLocalPath: String
@@ -51,6 +52,7 @@ class User {
         phoneNumber = ""
         nationalIdPicture = ""
         nationalId = ""
+        licenseNumberPicture = ""
 
         profilePictureImg = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)
         token = ""

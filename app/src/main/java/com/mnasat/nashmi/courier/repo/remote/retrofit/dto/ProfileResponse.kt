@@ -34,12 +34,14 @@ class ProfileResponse() {
         @SerializedName("nationalIdImageUrl")
         var nationalIdImageUrl: String = ""
 
+        @SerializedName("licenseNumberPicture")
+        var licenseNumberPicture: String = ""
+
         @SerializedName("nationalIdPicture")
         var nationalIdPicture: String = ""
 
         @SerializedName("nationalId")
         var nationalId: String = ""
-
 
 
     }

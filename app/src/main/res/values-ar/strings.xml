@@ -91,7 +91,7 @@
     <string name="with_nashmi_dont_worry">الشقردي يسوي أي شي</string>
     <string name="we_will_send_activitation_code">سنرسل لك رمز التفعيل لتوثيق حسابك</string>
     <string name="id_number">رقم الهوية</string>
-    <string name="identity_photo">صورة الهوية</string>
+    <string name="identity_photo"> الهوية والصورة</string>
     <string name="incorrect_phone_number">رقم الهاتف غير صحيح</string>
     <string name="verififcation_code">تأكيد الكود</string>
     <string name="enter_verification_code">أدخل رمز التحقق للرسالة التي ستتلقاها علي هاتفك</string>
@@ -512,6 +512,11 @@
     <string name="cancel_call">الغاء</string>
     <string name="please_add_extra_reason">الرجاء كتابة السبب الاخر</string>
     <string name="why_do_you_want_to_cancel_this_order">لماذا تريد الغاء الطلب؟</string>
+    <string name="signup">حساب جديد</string>
+    <string name="licences_number_is_required">رخصة مطلوبة</string>
+    <string name="license_photo">صورة الرخصة </string>
+    <string name="upload_license_image">ارفع صورة الرخصة</string>
+
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
         <item>بانتظار استلام الطلب</item>

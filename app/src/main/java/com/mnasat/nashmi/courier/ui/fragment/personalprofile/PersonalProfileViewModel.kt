@@ -18,6 +18,7 @@ class PersonalProfileViewModel : ViewModel() {
 
     fun updateUser(profileInfo: ProfileResponse.ProfileInfo) {
         this.profileInfo = profileInfo
+
         //call Retrofit
         val call: Call<CompleteProfileResponse> = ApiManager().networkInterface.updateProfile(profileInfo)
         call.enqueue(object : Callback<CompleteProfileResponse> {
