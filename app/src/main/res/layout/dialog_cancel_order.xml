@@ -28,7 +28,7 @@
     <ImageView
         android:id="@+id/imageView2"
         android:layout_width="wrap_content"
-        android:layout_height="150dp"
+        android:layout_height="120dp"
         android:layout_marginTop="10dp"
         android:layout_marginBottom="10dp"
         android:src="@drawable/ic_order_cancel"
@@ -41,7 +41,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_reasons_cancel_order_dialog"
         android:layout_width="match_parent"
-        android:layout_height="225dp"
+        android:layout_height="150dp"
         android:layout_marginBottom="15dp"
         app:layout_constraintBottom_toTopOf="@+id/btn_confirm_cancel_order_dialog"
         app:layout_constraintEnd_toEndOf="parent"
