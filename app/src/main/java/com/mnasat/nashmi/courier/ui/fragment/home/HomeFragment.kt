@@ -85,7 +85,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         initMap()
 
         addListeners()
-
+        moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
         addObservers()
 
         listenSocketMethods()
@@ -171,12 +171,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //        val params = guideline.layoutParams as ConstraintLayout.LayoutParams
 //        params.guidePercent = 0.5f
 //        guideline.layoutParams = params
-        var clientProfilePic:String = ""
-        if(orderState.buyerInfo!=null){
+        var clientProfilePic: String = ""
+        if (orderState.buyerInfo != null) {
             tvUserName.text = orderState.buyerInfo?.fullName
             clientProfilePic = identityURL + orderState.buyerInfo?.profilePictureUrl
         }
-        if(orderState.user!=null){
+        if (orderState.user != null) {
             tvUserName.text = orderState.user?.fullName
             clientProfilePic = identityURL + orderState.user?.profilePictureUrl
         }
@@ -436,7 +436,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun toggleItemsSlider() {
         if (tvProductsDummy.visibility == View.VISIBLE) {
-            moveViewDownVertically(orderItemsContainer)
+
+            moveViewDownVertically(orderItemsContainer,   resources.displayMetrics.density)
             tvProductsDummy.visibility = View.GONE
             extraStoreContainerHome.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE

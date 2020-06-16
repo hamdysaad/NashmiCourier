@@ -2,17 +2,16 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
-import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Context
+import android.transition.Explode
 import android.view.View
+import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import android.view.animation.AnticipateOvershootInterpolator
 import android.view.animation.TranslateAnimation
 import com.mnasat.nashmi.courier.R
-
-import android.view.animation.AnticipateOvershootInterpolator
-import android.transition.Explode
-import android.R.attr.translationY
 
 
 fun slideViewDownWithAlpha(view: View) {
@@ -134,17 +133,35 @@ fun showViewWithSlideUp(view: View?) {
 }
 
 fun moveViewUpVertically(view: View) {
-        ObjectAnimator.ofFloat(view, "translationY", -500f).apply {
-            duration = 100
-            start()
-        }
+    val anim = ValueAnimator.ofInt(view.measuredHeight, -100)
+    anim.addUpdateListener { valueAnimator ->
+        val value = valueAnimator.animatedValue as Int
+        val layoutParams: ViewGroup.LayoutParams = view.layoutParams
+        layoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT
+        view.layoutParams = layoutParams
+    }
+    anim.duration = 100
+    anim.start()
+//        ObjectAnimator.ofFloat(view, "translationY", 0f).apply {
+//            duration = 100
+//            start()
+//        }
 }
 
-fun moveViewDownVertically(view: View) {
-        ObjectAnimator.ofFloat(view, "translationY", 0f).apply {
-            duration = 100
-            start()
-        }
+fun moveViewDownVertically(view: View, density: Float) {
+    val anim = ValueAnimator.ofInt(view.measuredHeight, -100)
+    anim.addUpdateListener { valueAnimator ->
+
+        val layoutParams: ViewGroup.LayoutParams = view.layoutParams
+        layoutParams.height = 150 * density.toInt()
+        view.layoutParams = layoutParams
+    }
+    anim.duration = 100
+    anim.start()
+//        ObjectAnimator.ofFloat(view, "translationY", 750f).apply {
+//            duration = 100
+//            start()
+//        }
 }
 
 fun animateOrderDetailsWithSlideUp(view: View?) {

@@ -1202,9 +1202,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
 
         try {
-            unregisterReceiver(connectivityReceiver)
-            unregisterReceiver(mFCMOrderCancelledBySystem)
-            unregisterReceiver(batteryReceiver)
+            if (connectivityReceiver.isOrderedBroadcast)
+                unregisterReceiver(connectivityReceiver)
+            if (mFCMOrderCancelledBySystem.isOrderedBroadcast)
+                unregisterReceiver(mFCMOrderCancelledBySystem)
+            if (batteryReceiver.isOrderedBroadcast)
+                unregisterReceiver(batteryReceiver)
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }
