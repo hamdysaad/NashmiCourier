@@ -16,6 +16,9 @@ public class Response implements Serializable {
     @SerializedName("user")
     @Expose
     private User user;
+@SerializedName("buyerInfo")
+    @Expose
+    private User buyerInfo;
 
     @SerializedName("store")
     @Expose
@@ -140,5 +143,9 @@ public class Response implements Serializable {
 
     public void setPrice(Double price) {
         this.price = price;
+    }
+
+    public User getBuyerInfo() {
+        return buyerInfo;
     }
 }

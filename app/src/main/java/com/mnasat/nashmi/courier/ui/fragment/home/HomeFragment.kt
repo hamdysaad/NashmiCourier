@@ -164,15 +164,23 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo() {
         if (orderState.order.extraFee != "0.0") {
-            extraFeesContainer.visibility = View.VISIBLE
-            tvExtraFees.text = orderState.order.extraFee
+//            extraStoreContainerHome.visibility = View.VISIBLE
+//            tvExtraFees.text = orderState.order.extraFee
         }
 
 //        val params = guideline.layoutParams as ConstraintLayout.LayoutParams
 //        params.guidePercent = 0.5f
 //        guideline.layoutParams = params
+        var clientProfilePic:String = ""
+        if(orderState.buyerInfo!=null){
+            tvUserName.text = orderState.buyerInfo?.fullName
+            clientProfilePic = identityURL + orderState.buyerInfo?.profilePictureUrl
+        }
+        if(orderState.user!=null){
+            tvUserName.text = orderState.user?.fullName
+            clientProfilePic = identityURL + orderState.user?.profilePictureUrl
+        }
 
-        tvUserName.text = orderState.user?.fullName
         tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee).toString()
 
         if (orderState.order?.distance != null) {
@@ -183,7 +191,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         }
 
         //user info
-        val clientProfilePic = identityURL + orderState.user?.profilePictureUrl
+
         Glide.with(this).load(clientProfilePic).into(iv_user as ImageView)
         val pickupGeoLocation = orderState.order?.pickupLocationDetails
         tvLocationName.text = pickupGeoLocation
