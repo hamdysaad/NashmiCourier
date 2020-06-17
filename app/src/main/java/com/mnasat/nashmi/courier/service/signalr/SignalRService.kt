@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.service.signalr
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
+import com.github.pwittchen.networkevents.library.NetworkHelper
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
@@ -11,6 +12,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.service.FailedMessage
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
@@ -61,6 +63,7 @@ class SignalRService {
 
 
     fun sendMessage(event: String, parameters: Any) {
+
         FailedMessage.event = event
         FailedMessage.parameters = parameters
 
@@ -68,6 +71,8 @@ class SignalRService {
             if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
                 hubConnection.invoke(event, parameters)
                 Log.e(SOCKET_TAG, "invoke Successfully : $event")
+            } else {
+                openSocket()
             }
         } catch (e: RuntimeException) {
             onInvokeError(e)

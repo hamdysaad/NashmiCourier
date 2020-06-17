@@ -57,6 +57,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
+import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
@@ -64,6 +65,7 @@ import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
+import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -373,6 +375,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         ivIssueInvoice.setOnClickListener(this)
         tvComplain.setOnClickListener(this)
         btn_complain.setOnClickListener(this)
+        ivInfo.setOnClickListener(this)
 
     }
 
@@ -566,6 +569,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     else -> slideViewUpWithAlpha(cancelOrderContainer)
                 }
             }
+
+            ivInfo -> {
+                ClientWalletInfoDialog(requireContext()).showDialog()
+            }
         }
     }
 
@@ -634,7 +641,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                         mListener?.onOrderProcessFragmentInteract()
                     }
                 }
-            }, orderType.toInt(),status)
+            }, orderType.toInt(), status)
         } else {
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
