@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.service.signalr
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
-import com.github.pwittchen.networkevents.library.NetworkHelper
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder

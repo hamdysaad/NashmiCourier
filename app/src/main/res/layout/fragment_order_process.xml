@@ -582,6 +582,7 @@
 
         android:id="@+id/tvClientConfirmOrder"
         android:layout_width="0dp"
+
         android:layout_height="wrap_content"
         android:text="@string/client_confirm_order"
         android:textColor="@color/white"
