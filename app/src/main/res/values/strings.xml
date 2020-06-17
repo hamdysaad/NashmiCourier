@@ -541,5 +541,7 @@
   <string name="confirm_client_message">Before departure, ask the customer to confirm receipt of the request through the phone application until the order is completed</string>
   <string name="client_pay_online">The customer paid for our electronics</string>
   <string name="pay_online_message">The full amount of the order will be added to your wallet after confirmation of receipt</string>
+    <string name="client_pay_online_with_wallet">The customer paid via wallet </string>
+  <string name="client_confirm_order">The customer confirmed the order, you can end the order now</string>
 </resources>
 

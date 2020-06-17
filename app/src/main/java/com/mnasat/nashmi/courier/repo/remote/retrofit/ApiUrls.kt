@@ -37,9 +37,13 @@ object ApiUrls {
     const val ORDERS_PER_WEEK = "ordering/api/1/Orders/ListOrdersPerWeek"
     const val ORDERS_PER_DAY = "ordering/api/1/Orders/ListOrdersPerDay"
     const val ORDER_ID = "orderId"
-    const val ORDER_DETAILS = "ordering/api/1/Orders/GetOrder"
+
+    //    const val ORDER_DETAILS = "ordering/api/1/Orders/GetOrder"
+    const val ORDER_DETAILS = "commonquery/api/1/CommonQuery/Order/GetOrder"
+
     const val BANK_ACCOUNT = "payments/api/1/BankAccount"
     const val GET_BANK_ACCOUNT = "payments/api/1/BankAccount/page"
+
     //    const val GET_BANK_ACCOUNT = "payments/api/1/BankAccount/GetByUser"
     const val GET_BANKS_LIST = "payments/api/1/Bank/All"
     const val GET_COMPLAIN_REASONS = "complaint/api/1/ComplaintTypes/GetAllLight"
