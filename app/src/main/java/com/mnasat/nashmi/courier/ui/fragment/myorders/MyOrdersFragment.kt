@@ -87,8 +87,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
         if (NetworkingUtils.isNetworkConnected) {
             viewModel.getMyOrders(pageIndex, pageSize)
-        }
-        else
+        } else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
         viewModel.observedMyordersResponse.observe(viewLifecycleOwner, Observer {
@@ -98,10 +97,10 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
                 it.response.items.size > 0 -> {
                     myOrdersList.addAll(it.response.items)
                     myOrdersAdapter?.notifyDataSetChanged()
-                    if (it.response.hasNextPage){
+                    if (it.response.hasNextPage) {
                         isHasNextPage = true
                         pageIndex++
-                    }else{
+                    } else {
                         isHasNextPage = false
                     }
                 }
@@ -134,18 +133,16 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
 
         scrollListener = object : EndlessRecyclerViewScrollListener(layoutManager!!) {
-           override fun onLoadMore(page: Int, totalItemsCount: Int, view: RecyclerView) {
-               try {
-                   if (NetworkingUtils.isNetworkConnected && isHasNextPage) {
-                       if (progressBar != null) {
-                           progressBar.visibility = View.VISIBLE
-                       }
-                       viewModel.getMyOrders(pageIndex, pageSize)
-                   }
-               }catch (exc: IllegalStateException){
-                   Sentry.captureException(exc)
-               }
-           }
+            override fun onLoadMore(page: Int, totalItemsCount: Int, view: RecyclerView) {
+                try {
+                    if (NetworkingUtils.isNetworkConnected && isHasNextPage) {
+                        progressBar?.visibility = View.VISIBLE
+                        viewModel.getMyOrders(pageIndex, pageSize)
+                    }
+                } catch (exc: IllegalStateException) {
+                    Sentry.captureException(exc)
+                }
+            }
         }
         rvMyOrders.addOnScrollListener(scrollListener!!)
     }

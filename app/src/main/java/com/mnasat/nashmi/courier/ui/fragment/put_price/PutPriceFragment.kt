@@ -170,7 +170,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
             issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
             FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
             model.sendIssueInvoice(ISSUE_INVOICE, issueInvoiceModel)
-            FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
+            FastSave.getInstance().saveInt(IS_ISSUEonImagesPicked_INVOICED, TRUE)
         } catch (ex: NumberFormatException) {
             Sentry.captureException(ex)
         }
