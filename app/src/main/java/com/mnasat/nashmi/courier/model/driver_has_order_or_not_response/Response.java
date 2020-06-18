@@ -45,17 +45,17 @@ public class Response implements Serializable {
     @Expose
     private String notes;
 
-    @SerializedName("IsDelivered")
+    @SerializedName("isDelivered")
     @Expose
     boolean isDelivered;
 
-    @SerializedName("IsPaid")
+    @SerializedName("isPaid")
     @Expose
     boolean isPaid;
 
-    @SerializedName("PaymentType")
+    @SerializedName("paymentType")
     @Expose
-    String paymentType;
+    int paymentType;
 
     private int stepNumber;
 
