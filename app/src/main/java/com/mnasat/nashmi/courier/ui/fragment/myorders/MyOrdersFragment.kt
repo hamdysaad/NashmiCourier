@@ -135,7 +135,9 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
         scrollListener = object : EndlessRecyclerViewScrollListener(layoutManager!!) {
            override fun onLoadMore(page: Int, totalItemsCount: Int, view: RecyclerView) {
                if (NetworkingUtils.isNetworkConnected && isHasNextPage) {
-                   progressBar.visibility = View.VISIBLE
+                   if (progressBar != null){
+                       progressBar.visibility = View.VISIBLE
+                   }
                    viewModel.getMyOrders(pageIndex, pageSize)
                }
             }
