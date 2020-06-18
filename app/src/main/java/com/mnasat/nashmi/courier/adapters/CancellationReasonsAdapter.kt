@@ -42,7 +42,7 @@ class CancellationReasonAdapter(
         val reason = reasons[position]
         viewHolder.setOrderCancelReason(reason)
 
-        if (reason.name == context.getString(R.string.other)) {
+        if (reason.id == 3) {
             viewHolder.setOtherCancelReason()
             viewHolder.etExtraCancel.addTextChangedListener(object : TextWatcher {
                 override fun afterTextChanged(s: Editable?) {
