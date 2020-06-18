@@ -78,7 +78,7 @@ class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListen
 
 
         dialog.btn_confirm_cancel_order_dialog.setOnClickListener {
-            if(selectedReason.name == context.getString(R.string.other)){
+            if (reason.id == 3) {
                 if(mAdapter.getExtra().isNullOrEmpty()){
                     doToast(context, context.getString(R.string.please_add_extra_reason))
                     return@setOnClickListener
