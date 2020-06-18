@@ -543,5 +543,6 @@
   <string name="pay_online_message">The full amount of the order will be added to your wallet after confirmation of receipt</string>
     <string name="client_pay_online_with_wallet">The customer paid via wallet </string>
   <string name="client_confirm_order">The customer confirmed the order, you can end the order now</string>
+  <string name="support">support</string>
 </resources>
 

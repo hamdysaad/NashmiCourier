@@ -110,6 +110,8 @@ class MessageAdapter(
 
             }
 
+
+
         }
 
         // sender profile picture & logo
@@ -186,6 +188,19 @@ class MessageAdapter(
                 }
             }
 
+        }
+
+        //support chat
+        if (message.chatType == ChatTypes.SUPPORT_CHAT) {
+            viewHolder.ivMessageChatLogo?.visibility = View.GONE
+            if (message.type in Message.TYPE_TEXT_SENT..Message.TYPE_VOICE_SEND) {
+                val profilePicURL = PrefsUtils.getUserInfo(context).profilePictureUrl
+                Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
+            } else {
+                viewHolder.ivMessageChatPP?.setBackgroundResource(R.drawable.ic_chat_session)
+                viewHolder.mSenderName?.text = context.getString(R.string.support)
+
+            }
         }
     }
 

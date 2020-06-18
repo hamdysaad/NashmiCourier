@@ -5,6 +5,7 @@ const val SOCKET_URL = "http://api.nashmi.co/socket"
 
 //socket methods
 const val SEND_MESSAGE = "SendMessage"
+const val SEND_MESSAGE_GROUP = "SendMessageGroup"
 const val UPDATE_DRIVER_LOCATION = "UpdateDriverLocation"
 const val DRIVER_CANCEL_ORDER = "DriverCancelOrder"
 const val ACCEPT_ORDER = "AcceptOrder"

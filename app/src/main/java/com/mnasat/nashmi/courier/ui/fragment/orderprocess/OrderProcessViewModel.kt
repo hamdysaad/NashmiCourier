@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
@@ -17,6 +18,7 @@ import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
+import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -42,6 +44,9 @@ class OrderProcessViewModel : ViewModel() {
     val invoiceIssuedUpdatedResponse = MutableLiveData<JsonObject>()
     val receiveMessageResponse = MutableLiveData<String>()
     val closeOrderBySystemResponse = MutableLiveData<Boolean>()
+    val userOrderDeliveredConfirmation = MutableLiveData<Boolean>()
+    val userOrderPaymentTypeUpdated = MutableLiveData<JsonObject>()
+    val userOrderPaidConfirmation = MutableLiveData<Boolean>()
 
 
     private var myJob: Job? = null
@@ -90,7 +95,43 @@ class OrderProcessViewModel : ViewModel() {
         SignalRService.instance?.receiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
-                    receiveMessageResponse.postValue( it.get("orderId").asString)
+                    receiveMessageResponse.postValue(it.get("orderId").asString)
+
+                })
+
+    }
+
+    fun listenUserOrderDeliveredConfirmation() {
+
+        SignalRService.instance?.userOrderDeliveredConfirmation!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    if (FastSave.getInstance().getString(ORDER_ID, "").equals(it.get("orderId").asString))
+                        userOrderDeliveredConfirmation.postValue(true)
+                })
+
+    }
+
+    fun listenUserOrderPaymentTypeUpdated() {
+
+        SignalRService.instance?.userOrderPaymentTypeUpdated!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+
+                    userOrderPaymentTypeUpdated.postValue(it)
+
+                })
+
+    }
+
+
+    fun listenUserOrderPaidConfirmation() {
+
+        SignalRService.instance?.userOrderPaidConfirmation!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    if (FastSave.getInstance().getString(ORDER_ID, "").equals(it.get("orderId").asString))
+                        userOrderPaidConfirmation.postValue(true)
 
                 })
 
@@ -223,6 +264,18 @@ class OrderProcessViewModel : ViewModel() {
                 socketErrorType.postValue(errorType)
             }
         })
+    }
+    fun listenSocketMethods() {
+        listenReceiveMessage()
+        listenOrderStatus()
+        listenOrdersHitMap()
+        listenToOrderCanceled()
+        listenCloseOrderBySystem()
+        listenToStoreCanceled()
+        listenOrderReassignedBySupport()
+        listenUserOrderDeliveredConfirmation()
+        listenUserOrderPaymentTypeUpdated()
+        listenUserOrderPaidConfirmation()
     }
 
     override fun onCleared() {

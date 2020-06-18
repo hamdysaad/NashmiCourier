@@ -36,7 +36,7 @@ class ChatViewModel : ViewModel() {
         request.connectionId = SignalRService.connectionId
         request.isDriver = true
         SoundUtils.playSendChatMessageSound()
-        SignalRService.instance!!.sendMessage(SEND_MESSAGE, request)
+        SignalRService.instance!!.sendMessage(SEND_MESSAGE_GROUP, request)
     }
 
     fun listenReceiveMessage() {
@@ -75,7 +75,7 @@ class ChatViewModel : ViewModel() {
                             var messageType = item.type
                             var messageBody: Any? = null
 
-                            if (!item.isDriver)
+                            if (!item.isMe!!)
                                 messageType = item.type * RECEIVER_CONST
 
                             when (item.type) {

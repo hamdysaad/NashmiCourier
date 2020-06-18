@@ -148,4 +148,12 @@ public class Response implements Serializable {
     public User getBuyerInfo() {
         return buyerInfo;
     }
+
+    public boolean isPaid() {
+        return isPaid;
+    }
+
+    public boolean isDelivered() {
+        return isDelivered;
+    }
 }

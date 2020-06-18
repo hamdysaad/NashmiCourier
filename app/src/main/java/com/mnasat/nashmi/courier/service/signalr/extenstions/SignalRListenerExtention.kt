@@ -33,6 +33,9 @@ fun SignalRService.initialListener() {
     itemAddedToListQueue()
     addToOrderQueue()
     addToHitMap()
+    userOrderDeliveredConfirmation()
+    userOrderPaymentTypeUpdated()
+    userOrderPaidConfirmation()
 }
 
 private fun SignalRService.orderReceived() {
@@ -166,6 +169,33 @@ private fun SignalRService.subscribeConnectionInfo() {
     subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject ->
         Log.e(SOCKET_TAG, "$infoObject")
         SignalRService.connectionId = infoObject.get("connectionId").asString
+    })
+
+}
+
+private fun SignalRService.userOrderDeliveredConfirmation() {
+
+    subscribe<JsonObject>(SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method, Action1 {
+        Log.e(SOCKET_TAG, "USER_ORDER_DELIVERED_CONFIRMATION listener=$it")
+        userOrderDeliveredConfirmation.onNext(it)
+    })
+
+}
+
+private fun SignalRService.userOrderPaymentTypeUpdated() {
+
+    subscribe<JsonObject>(SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED.method, Action1 {
+        Log.e(SOCKET_TAG, "USER_ORDER_PAYMENT_TYPE_UPDATED listener=$it")
+        userOrderPaymentTypeUpdated.onNext(it)
+    })
+
+}
+
+private fun SignalRService.userOrderPaidConfirmation() {
+
+    subscribe<JsonObject>(SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method, Action1 {
+        Log.e(SOCKET_TAG, "USER_ORDER__PAID_CONFIRMATION listener=$it")
+        userOrderPaidConfirmation.onNext(it)
     })
 
 }
