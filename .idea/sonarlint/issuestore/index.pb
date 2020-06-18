@@ -15,3 +15,7 @@ Lapp/src/main/java/com/mnasat/nashmi/courier/ui/activity/main/MainActivity.kt,e
 Wapp/src/main/java/com/mnasat/nashmi/courier/ui/multiple/orderPanel/OrderPanelAdapter.kt,5/0/503d7c064b7257fd729f5cfb2332410d3c68ac12
 s
 Capp/src/main/java/com/mnasat/nashmi/courier/utilis/DrawableUtils.kt,6/a/6ab386d80675b3eb4744230aa51e3061b6af4800
+Å
+Qapp/src/main/java/com/mnasat/nashmi/courier/ui/activity/base/NashmiApplication.kt,2/7/27b6a3695ff1bf2a65c764706bcde1c3869922a7
+P
+ app/src/main/AndroidManifest.xml,8/c/8c55c3ccc257e5907959013f99656e4c8ec3903e

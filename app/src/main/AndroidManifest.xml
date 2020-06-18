@@ -46,6 +46,8 @@
             android:name="io.sentry.dsn"
             android:value="https://5eb4e5c6e8dd49b0a221d1d64a92ecc2@o403440.ingest.sentry.io/5270858"
 
+            />
+
         <!--     To initialize the SDK manually, disable the auto initialization.   -->
         <!--        <meta-data-->
         <!--            android:name="io.sentry.auto-init"-->
