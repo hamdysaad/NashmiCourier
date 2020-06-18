@@ -35,7 +35,6 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
                 .inflate(R.layout.order_details_item, parent, false)
-
         return ViewHolder(v)
     }
 
@@ -48,9 +47,13 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
 
         //determine base url to concatenate on it
         val baseURL = when {
-            orderType == OrderType.MERCHANT -> identityURL
+            orderType == OrderType.MERCHANT -> {
+                identityURL
+            }
             orderType in OrderType.GROCERY..OrderType.PHARMACY
-                    && items[position].fromCatalog -> catalogURL
+                    && items[position].fromCatalog -> {
+                catalogURL
+            }
             else -> orderingURL
         }
 

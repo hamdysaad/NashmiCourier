@@ -18,6 +18,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/adapters/OrderDetailsAdapter.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/service/signalr/SignalRService.kt">
           <value>
             <set />
@@ -49,6 +54,11 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/chat/ChatFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/hegazy/dialogs/kotlin/SelectCurrencyDialog.kt">
           <value>
             <set />
           </value>

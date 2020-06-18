@@ -67,11 +67,12 @@ class SelectCurrencyDialog : CurrencyAdapter.OnItemClickListener {
     }
 
     override fun onItemClick(pos: Int) {
-        val currencyItem = currencies[pos]
-        mListener!!.onSelectCurrency(currencyItem, pos)
-        Log.d("SelectedPosition ", "in dialog "+pos.toString())
-
-        dialog!!.dismiss()
+        if (currencies.isNotEmpty()) {
+            val currencyItem = currencies[pos]
+            mListener!!.onSelectCurrency(currencyItem, pos)
+            Log.d("SelectedPosition ", "in dialog " + pos.toString())
+            dialog!!.dismiss()
+        }
 
     }
 
