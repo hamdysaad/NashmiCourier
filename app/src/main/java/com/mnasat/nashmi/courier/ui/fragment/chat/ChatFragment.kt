@@ -211,6 +211,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
         }
 
+
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             if (NetworkingUtils.isNetworkConnected) {
                 mainActivityViewModel?.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
@@ -555,7 +556,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 if (mimeType!!.contains("image")) {
 
                     var bitmap: Bitmap? = null
-                    bitmap = getImageFromGallery(this.activity!!, intent)
+                    bitmap = getImageFromGallery(activity!!, intent)
+
                     if (bitmap == null) {
                         Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
                         return

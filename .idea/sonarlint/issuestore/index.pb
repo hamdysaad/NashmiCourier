@@ -19,3 +19,15 @@ Capp/src/main/java/com/mnasat/nashmi/courier/utilis/DrawableUtils.kt,6/a/6ab386
 Qapp/src/main/java/com/mnasat/nashmi/courier/ui/activity/base/NashmiApplication.kt,2/7/27b6a3695ff1bf2a65c764706bcde1c3869922a7
 P
  app/src/main/AndroidManifest.xml,8/c/8c55c3ccc257e5907959013f99656e4c8ec3903e
+Ü
+Vapp/src/main/java/com/mnasat/nashmi/courier/model/issue_invoice/IssueInvoiceModel.java,7/d/7dc08b9af422b022390a332ddc3b0da9a6df6590
+ç
+]app/src/main/java/com/mnasat/nashmi/courier/model/driver_has_order_or_not_response/Order.java,a/1/a17196feb973221919c062597b97d190e191f9ab
+ç
+]app/src/main/java/com/mnasat/nashmi/courier/ui/activity/order_details/OrderDetailsActivity.kt,3/4/342c656ddce59db78f7acafd393232ef239c090d
+Ö
+Uapp/src/main/java/com/mnasat/nashmi/courier/ui/fragment/put_price/PutPriceFragment.kt,c/a/ca3d3582fef8235ef07419576528e9647ba2a558
+|
+Lapp/src/main/java/com/mnasat/nashmi/courier/ui/fragment/chat/ChatFragment.kt,1/4/149b5ffad34fe6c41274db65c0aa90eadf67c9c3
+É
+Sapp/src/main/java/com/mnasat/nashmi/courier/ui/supportChat/ui/utils/RecordHelper.kt,d/e/deb5b9b70f41ecc0bd0cf7cb9c704651d4f0c9c4

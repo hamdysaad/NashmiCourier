@@ -31,10 +31,12 @@ import com.esafirm.imagepicker.features.ImagePicker
 import com.esafirm.imagepicker.features.ReturnMode
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import io.sentry.core.Sentry
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
 import java.io.File
+import java.lang.NumberFormatException
 
 
 private const val ARG_PARAM1 = "param1"
@@ -95,7 +97,6 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
                         btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.unactive_btn_rounded_bg)
                     }
                 }
-
             btnSend.isEnabled = false
             btnSend?.setOnClickListener(this)
             uploadPhoto?.setOnClickListener(this)
@@ -161,14 +162,18 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
     }
 
     private fun sendIssueInvoice() {
-        issueInvoiceModel.invoicePrice =
-                etPrice.text.toString().toFloat()
-        Log.e(TAG, "sendIssueInvoice: " + etPrice.text)
-        issueInvoiceModel.invoicePicture = base64Image
-        issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-        FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
-        model.sendIssueInvoice(ISSUE_INVOICE, issueInvoiceModel)
-        FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
+        try {
+            issueInvoiceModel.invoicePrice =
+                    etPrice.text.toString().toFloat()
+            Log.e(TAG, "sendIssueInvoice: " + etPrice.text)
+            issueInvoiceModel.invoicePicture = base64Image
+            issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+            FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
+            model.sendIssueInvoice(ISSUE_INVOICE, issueInvoiceModel)
+            FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
+        } catch (ex: NumberFormatException) {
+            Sentry.captureException(ex)
+        }
     }
 
     override fun onStop() {
