@@ -105,6 +105,18 @@ public class Order implements Serializable {
     @Expose
     private List<Item> items = null;
 
+    @SerializedName("isDelivered")
+    @Expose
+    boolean isDelivered;
+
+    @SerializedName("isPaid")
+    @Expose
+    boolean isPaid;
+
+    @SerializedName("paymentType")
+    @Expose
+    int paymentType;
+
     private List<Item> extraStoreItems = null;
 
     public List<Item> getExtraStoreItems() {
@@ -309,4 +321,11 @@ public class Order implements Serializable {
         this.orderStatus = orderStatus;
     }
 
+    public boolean isPaid() {
+        return isPaid;
+    }
+
+    public boolean isDelivered() {
+        return isDelivered;
+    }
 }

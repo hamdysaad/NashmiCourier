@@ -704,13 +704,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 }
 
 
-                if (response.isDelivered) {
-                    includeOrderPayWalletStatus.visibility = View.GONE
-                    tvClientConfirmOrder.visibility = View.VISIBLE
-                } else if (response.isPaid) {
-                    includeOrderPayWalletStatus.visibility = View.VISIBLE
 
-                }
 
                 if (response.order != null) {
                     cv_info_process_order.visibility = View.GONE
@@ -829,6 +823,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 orderStatus.postValue(step)
                 orderStep.postValue(step)
                 observeOrderDetails.postValue(response)
+
+                if (response.order.isDelivered) {
+                    includeOrderPayWalletStatus.visibility = View.GONE
+                    tvClientConfirmOrder.visibility = View.VISIBLE
+                    cv_info_process_order.visibility = View.GONE
+                } else if (response.order.isPaid) {
+                    includeOrderPayWalletStatus.visibility = View.VISIBLE
+                    cv_info_process_order.visibility = View.GONE
+
+                }
             }
         })
     }
