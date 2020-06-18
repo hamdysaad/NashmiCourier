@@ -95,6 +95,9 @@ class ChatViewModel : ViewModel() {
 
                             val message = Message.Builder(messageType).message(messageBody!!)
                                     .time(item.messageDate.toTimeDate())
+                                    .senderName(item.senderName!!)
+                                    .senderType(item.senderType!!)
+                                    .senderImage(item.senderImageUrl)
                                     .build()
 
                             messages.add(message)
@@ -134,6 +137,10 @@ class ChatViewModel : ViewModel() {
                 val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.message!!)
                         .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .senderName(msgResponse.senderName!!)
+                        .senderType(msgResponse.senderType!!)
+                        .senderImage(msgResponse.senderImageUrl)
+
                         .build())
             }
 
@@ -141,6 +148,9 @@ class ChatViewModel : ViewModel() {
                 val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.imageUrl!!)
                         .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .senderName(msgResponse.senderName!!)
+                        .senderType(msgResponse.senderType!!)
+                        .senderImage(msgResponse.senderImageUrl)
                         .build())
 
             }
@@ -148,6 +158,9 @@ class ChatViewModel : ViewModel() {
                 val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.location!!)
                         .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .senderName(msgResponse.senderName!!)
+                        .senderType(msgResponse.senderType!!)
+                        .senderImage(msgResponse.senderImageUrl)
                         .build())
             }
 
@@ -155,6 +168,9 @@ class ChatViewModel : ViewModel() {
                 val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.voiceNoteUrl!!)
                         .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .senderName(msgResponse.senderName!!)
+                        .senderType(msgResponse.senderType!!)
+                        .senderImage(msgResponse.senderImageUrl)
                         .build())
 
             }

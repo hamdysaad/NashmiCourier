@@ -88,7 +88,7 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
                 viewHolder.itemView.setOnClickListener {
                     try {
                         val location = message.message as MessageResponse.Location
-                        MapUtils.openGoogleMap(context, location.latitude, location.longitude!!)
+                        MapUtils.openGoogleMap(context, message.message!!)
                     } catch (e: Exception) {
 
                     }

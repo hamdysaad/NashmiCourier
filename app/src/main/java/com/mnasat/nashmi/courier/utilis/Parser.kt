@@ -209,6 +209,11 @@ object Parser {
         messageResponse.connectionId = jsonObject.get("connectionId").asString
         messageResponse.type = jsonObject.get("type").asInt
         messageResponse.messageDate = jsonObject.get("messageDate").asString
+        messageResponse.isMe = jsonObject.get("isMe").asBoolean
+        messageResponse.senderName = jsonObject.get("senderName").asString
+        messageResponse.senderType = jsonObject.get("senderType").asInt
+        messageResponse.senderImageUrl = jsonObject.get("senderImageUrl").asString
+
 
         when (messageResponse.type) {
             MessageResponse.TEXT -> {

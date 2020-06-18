@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.socket
 
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.data.ShgardiUserType
 import java.io.Serializable
 
 class MessageResponse() : Serializable {
@@ -45,6 +46,22 @@ class MessageResponse() : Serializable {
     @SerializedName("messageDate")
     @Expose
     var messageDate: String = ""
+
+    @SerializedName("isMe")
+    @Expose
+    var isMe: Boolean? = false
+
+    @SerializedName("senderName")
+    @Expose
+    var senderName: String? = null
+
+    @SerializedName("senderType")
+    @Expose
+    var senderType: Int? = ShgardiUserType.DRIVER
+
+    @SerializedName("senderImageUrl")
+    @Expose
+    var senderImageUrl: String? = null
 
     inner class Location() {
         @SerializedName("latitude")

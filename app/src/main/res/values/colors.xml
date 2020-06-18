@@ -124,8 +124,11 @@
     <color name="darktangerine_2">#ffbd15</color>
     <color name="ucla_gold2">#feb100</color>
     <color name="oval_drap">#5A9619</color>
+    <color name="dimgray_7">#6f6f6f</color>
+    <color name="saintpatrickblue">#2a2a91</color>
+    <color name="brightmaroon">#cc234b</color>
+    <color name="davygrey">#5a5a5a</color>
 
 
-    >>>>>>> feature/licences
 </resources>
 
