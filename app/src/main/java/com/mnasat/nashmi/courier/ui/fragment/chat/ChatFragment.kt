@@ -110,7 +110,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 if (NetworkingUtils.isNetworkConnected) {
                     val cancelOrderDialog = CancelOrderDialog()
                     cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.ConfirmOrderCanclationListener {
-                        override fun onConfirm(reason: OrderCancelReason, extra: String?){
+                        override fun onConfirm(reason: OrderCancelReason, extra: String?) {
                             val cancelOrder = CancelOrderModel()
                             cancelOrder.orderId = user?.order?.id
                             cancelOrder.cancellationReasonId = "" + reason.id
@@ -121,7 +121,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                             FastSave.getInstance().deleteValue(ORDER_ID)
                             mListener?.onChatFragmentInteract(CANCEL_ORDER)
                         }
-                    }, orderType.toInt(),stepNumber)
+                    }, orderType.toInt(), stepNumber)
                 } else
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
@@ -432,7 +432,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                         makeCall(this.activity!!, userData!!.phoneNumber)
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-
                 }
             }
             btnChatActions -> {
@@ -440,7 +439,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     if (NetworkingUtils.isNetworkConnected) {
                         val openChatActions = ChatActionsDialog()
                         if (user != null)
-                            openChatActions.showDialog(activity!!, this, user!!.isDisableCancelOrder, stepNumber)
+                            openChatActions.showDialog(activity!!, this,
+                                    user!!.isDisableCancelOrder, stepNumber)
                     } else {
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 

@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
 
@@ -134,13 +135,17 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
         scrollListener = object : EndlessRecyclerViewScrollListener(layoutManager!!) {
            override fun onLoadMore(page: Int, totalItemsCount: Int, view: RecyclerView) {
-               if (NetworkingUtils.isNetworkConnected && isHasNextPage) {
-                   if (progressBar != null){
-                       progressBar.visibility = View.VISIBLE
+               try {
+                   if (NetworkingUtils.isNetworkConnected && isHasNextPage) {
+                       if (progressBar != null) {
+                           progressBar.visibility = View.VISIBLE
+                       }
+                       viewModel.getMyOrders(pageIndex, pageSize)
                    }
-                   viewModel.getMyOrders(pageIndex, pageSize)
+               }catch (exc: IllegalStateException){
+                   Sentry.captureException(exc)
                }
-            }
+           }
         }
         rvMyOrders.addOnScrollListener(scrollListener!!)
     }

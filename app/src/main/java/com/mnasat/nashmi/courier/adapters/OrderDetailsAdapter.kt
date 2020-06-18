@@ -50,8 +50,9 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
             orderType == OrderType.MERCHANT -> {
                 identityURL
             }
-            orderType in OrderType.GROCERY..OrderType.PHARMACY
-                    && items[position].fromCatalog -> {
+            (orderType in OrderType.GROCERY..OrderType.PHARMACY
+                    && items[position].fromCatalog != null &&
+                    items[position].fromCatalog) -> {
                 catalogURL
             }
             else -> orderingURL
