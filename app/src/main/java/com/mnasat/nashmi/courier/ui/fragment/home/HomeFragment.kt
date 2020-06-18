@@ -284,7 +284,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //                ivLocation.visibility = View.GONE
 //                tvTotalDistance.visibility = View.GONE
 //                tvDistanceDummy.visibility = View.GONE
-                extraFeesContainer.visibility = View.GONE
+                if (extraFeesContainer != null) {
+                    extraFeesContainer.visibility = View.GONE
+                }
 
 //                val params = guideline.layoutParams as ConstraintLayout.LayoutParams
 //                params.guidePercent = 1.0f // 100% // range: 0 <-> 1
