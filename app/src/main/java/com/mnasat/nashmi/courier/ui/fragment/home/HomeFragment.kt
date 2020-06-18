@@ -384,8 +384,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 .build()
 
         try {
-            mOverlay = map.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
+            if (this::map.isInitialized) {
+                mOverlay = map.addTileOverlay(TileOverlayOptions()
+                        .tileProvider(mProvider))
+            }
         } catch (e: Exception) {
+
         }
 
     }
@@ -613,6 +617,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun addMarkers() {
+
+        if (!::map.isInitialized){
+            return
+        }
 
         if (this::currentLatLng.isInitialized)
         //courier markerr
