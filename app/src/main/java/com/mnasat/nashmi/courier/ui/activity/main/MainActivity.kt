@@ -24,11 +24,13 @@ import androidx.core.view.GravityCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
+import com.crashlytics.android.Crashlytics
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
@@ -87,6 +89,8 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import io.sentry.android.core.SentryAndroid
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -561,17 +565,29 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onResume() {
         super.onResume()
         isAppInForeground = true
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
-                mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
-                mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
+        try {
+            LocalBroadcastManager
+                    .getInstance(this)
+                    .registerReceiver(
+                            mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
-                mFCMWalletUpdated, IntentFilter(PAYMENT))
+            LocalBroadcastManager
+                    .getInstance(this)
+                    .registerReceiver(
+                            mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
+
+
+            LocalBroadcastManager.getInstance(this)
+                    .registerReceiver(
+                            mFCMWalletUpdated, IntentFilter(PAYMENT))
+
 //        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
 //                BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
 
+        }catch (ex: Exception){
+            Sentry.captureException(ex)
+        }
 
         if (isOrderFinished) {
             setFloatingButtonVisibility(false)

@@ -246,7 +246,6 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                     if (mimeType != null) {
                         if (mimeType.contains("image")) {
                             try {
-
                                 bitmap = getImageFromGallery(this, data)
                                 if (bitmap != null) {
                                     base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)

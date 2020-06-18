@@ -221,25 +221,30 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun setOrderItemsAdapters() {
-        if (orderState.order.items == null)
-            return
 
-        val orderItems = orderState.order.items.filterNot { it.extra } as? ArrayList
-        val extraOrderItems = orderState.order.items.filter { it.extra } as? ArrayList
+        if (this::orderState.isInitialized) {
 
-        if (!orderItems.isNullOrEmpty()) {
-            rvOrderItems?.layoutManager = LinearLayoutManager(context)
-            val orderDetailsAdapter = OrderDetailsAdapter(orderItems, context!!,
-                    orderType = orderState.order.orderType.toInt())
-            rvOrderItems?.adapter = orderDetailsAdapter
+            if (orderState.order.items == null)
+                return
+
+            val orderItems = orderState.order.items.filterNot { it.extra } as? ArrayList
+            val extraOrderItems = orderState.order.items.filter { it.extra } as? ArrayList
+
+            if (!orderItems.isNullOrEmpty()) {
+                rvOrderItems?.layoutManager = LinearLayoutManager(context)
+                val orderDetailsAdapter = OrderDetailsAdapter(orderItems, context!!,
+                        orderType = orderState.order.orderType.toInt())
+                rvOrderItems?.adapter = orderDetailsAdapter
+            }
+
+            if (!extraOrderItems.isNullOrEmpty()) {
+                rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
+                val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, context!!,
+                        orderType = orderState.order.orderType.toInt())
+                rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+            }
         }
 
-        if (!extraOrderItems.isNullOrEmpty()) {
-            rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
-            val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, context!!,
-                    orderType = orderState.order.orderType.toInt())
-            rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
-        }
 
     }
 
@@ -279,7 +284,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //                ivLocation.visibility = View.GONE
 //                tvTotalDistance.visibility = View.GONE
 //                tvDistanceDummy.visibility = View.GONE
-                extraFeesContainer.visibility = View.GONE
+                if (extraFeesContainer != null) {
+                    extraFeesContainer.visibility = View.GONE
+                }
 
 //                val params = guideline.layoutParams as ConstraintLayout.LayoutParams
 //                params.guidePercent = 1.0f // 100% // range: 0 <-> 1
@@ -377,8 +384,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 .build()
 
         try {
-            mOverlay = map.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
+            if (this::map.isInitialized) {
+                mOverlay = map.addTileOverlay(TileOverlayOptions()
+                        .tileProvider(mProvider))
+            }
         } catch (e: Exception) {
+
         }
 
     }
@@ -437,7 +448,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private fun toggleItemsSlider() {
         if (tvProductsDummy.visibility == View.VISIBLE) {
 
-            moveViewDownVertically(orderItemsContainer,   resources.displayMetrics.density)
+            moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
             tvProductsDummy.visibility = View.GONE
             extraStoreContainerHome.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE
@@ -606,6 +617,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun addMarkers() {
+
+        if (!::map.isInitialized){
+            return
+        }
 
         if (this::currentLatLng.isInitialized)
         //courier markerr
