@@ -208,7 +208,15 @@ object Parser {
         messageResponse.orderId = jsonObject.get("orderId").asString
         messageResponse.connectionId = jsonObject.get("connectionId").asString
         messageResponse.type = jsonObject.get("type").asInt
+        messageResponse.isDriver = jsonObject.get("isDriver").asBoolean
         messageResponse.messageDate = jsonObject.get("messageDate").asString
+        messageResponse.isMe = jsonObject.get("isMe").asBoolean
+        messageResponse.senderName = jsonObject.get("senderName").asString
+        messageResponse.senderType = jsonObject.get("senderType").asInt
+        if (!jsonObject.get("senderImageUrl").isJsonNull)
+        messageResponse.senderImageUrl = jsonObject.get("senderImageUrl").asString
+
+
 
         when (messageResponse.type) {
             MessageResponse.TEXT -> {

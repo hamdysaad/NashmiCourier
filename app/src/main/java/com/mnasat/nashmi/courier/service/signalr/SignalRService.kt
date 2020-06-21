@@ -41,6 +41,9 @@ class SignalRService {
     val addToOrderQueue by lazy { PublishSubject.create<JsonObject>() }
     val addToHitMap by lazy { PublishSubject.create<JsonObject>() }
     val driverAcceptedOrder by lazy { PublishSubject.create<Boolean>() }
+    val userOrderDeliveredConfirmation by lazy { PublishSubject.create<JsonObject>() }
+    val userOrderPaymentTypeUpdated by lazy { PublishSubject.create<JsonObject>() }
+    val userOrderPaidConfirmation by lazy { PublishSubject.create<JsonObject>() }
 
 
     companion object {

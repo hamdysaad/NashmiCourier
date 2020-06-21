@@ -1,39 +1,58 @@
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_marginTop="3dp"
-    android:paddingStart="5dp"
-    android:paddingEnd="5dp">
+    android:layout_marginTop="0dp">
 
+    <include
+        android:id="@+id/include_image_sender"
+        layout="@layout/layout_profile_picture_chat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="5dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.100000024" />
+
+    <ImageView
+        android:id="@+id/ivChatTextBgSent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginBottom="3dp"
+        android:background="@drawable/rounded_button_orange_basket"
+        android:contentDescription="@null"
+        app:layout_constraintBottom_toBottomOf="@id/tv_chat_message_sent"
+        app:layout_constraintEnd_toEndOf="@id/tv_chat_message_sent"
+        app:layout_constraintStart_toStartOf="@id/tv_chat_message_sent"
+        app:layout_constraintTop_toTopOf="@id/tv_chat_message_sent" />
 
     <TextView
         android:id="@+id/tv_chat_message_sent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:background="@drawable/rounded_corner1"
+        android:layout_marginEnd="5dp"
+        android:background="@color/transparent"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
         android:paddingBottom="5dp"
-        tools:text="cahi"
         android:textColor="@color/white"
         android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
+        app:layout_constraintEnd_toStartOf="@+id/include_image_sender"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 
     <include
         android:id="@+id/include_message_time"
         layout="@layout/layout_chat_time_sent"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/tv_chat_message_sent"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentEnd="true"
-        android:layout_marginTop="5dp"
-        android:layout_marginBottom="5dp"
-        android:visibility="visible" />
+        android:layout_marginTop="25dp"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="@id/tv_chat_message_sent"
+        app:layout_constraintTop_toTopOf="@id/tv_chat_message_sent" />
 
-</RelativeLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -45,17 +45,7 @@ public class Response implements Serializable {
     @Expose
     private String notes;
 
-    @SerializedName("IsDelivered")
-    @Expose
-    boolean isDelivered;
 
-    @SerializedName("IsPaid")
-    @Expose
-    boolean isPaid;
-
-    @SerializedName("PaymentType")
-    @Expose
-    String paymentType;
 
     private int stepNumber;
 
@@ -148,4 +138,6 @@ public class Response implements Serializable {
     public User getBuyerInfo() {
         return buyerInfo;
     }
+
+
 }

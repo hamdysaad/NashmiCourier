@@ -11,6 +11,8 @@ class User {
     var profilePicture: String
     var token: String
     var deviceId: String
+    var favoritePlaceId: String = "0"
+    var CurrentLatLng: String = ""
 
 
     var phoneNumber: String

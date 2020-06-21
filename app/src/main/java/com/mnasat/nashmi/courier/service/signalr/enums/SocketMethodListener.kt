@@ -20,5 +20,8 @@ enum class SocketMethodListener(var method: String) {
     ITEM_ADDED_TO_LIST_QUEUE("AddToQueue"),
     ADD_TO_ORDER_QUEUE("AddToOrderQueue"),
     ADD_TO_HIT_MAP("AddToHitMap"),
-    SOCKET_ERROR("SocketError")
+    SOCKET_ERROR("SocketError"),
+    USER_ORDER_DELIVERED_CONFIRMATION("UserOrderDeliveredConfirmation"),
+    USER_ORDER_PAYMENT_TYPE_UPDATED("UserOrderPaymentTypeUpdated"),
+    USER_ORDER__PAID_CONFIRMATION("UserOrderPaidConfirmation")
 }

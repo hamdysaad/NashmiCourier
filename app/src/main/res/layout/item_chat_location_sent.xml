@@ -1,30 +1,38 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="3dp"
 
     >
-
+    <include
+        android:id="@+id/include_image_sender"
+        layout="@layout/layout_profile_picture_chat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="5dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintVertical_bias="0.100000024" />
 
     <ImageView
         android:id="@+id/iv_chat_location_sent"
         android:layout_width="100dp"
         android:layout_height="100dp"
-        android:layout_marginEnd="5dp"
+        android:layout_marginEnd="4dp"
+        android:contentDescription="@null"
         android:src="@drawable/icon_share_location"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/include_image_sender"
         app:layout_constraintTop_toTopOf="parent" />
-
 
     <include
         android:id="@+id/include_message_time"
         layout="@layout/layout_chat_time_sent"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="visible"
         app:layout_constraintEnd_toEndOf="@id/iv_chat_location_sent"
-        app:layout_constraintStart_toStartOf="@id/iv_chat_location_sent"
         app:layout_constraintTop_toBottomOf="@id/iv_chat_location_sent" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>

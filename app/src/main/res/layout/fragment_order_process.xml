@@ -567,6 +567,7 @@
 
     <include
         android:visibility="gone"
+        tools:visibility="visible"
         android:id="@+id/includeOrderPayWalletStatus"
         layout="@layout/layout_order_paid_wallet_process_status"
         android:layout_width="match_parent"

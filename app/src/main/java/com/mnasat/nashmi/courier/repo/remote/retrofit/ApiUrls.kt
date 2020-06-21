@@ -32,7 +32,7 @@ object ApiUrls {
     const val PROFILE = "identity/api/2.0/Account/profile"
     const val CANCELLATION_REASONS = "ordering/api/1.0/CancellationReason/CancelationReasons"
     const val RATE = "rating/api/1/OrderRating/orderrate"
-    const val CHAT = "ordering/api/1.0/Chat/GetChats"
+    const val CHAT = "ordering/api/1.1/Chat/GetChats"
     const val ORDERS_PER_YEAR = "ordering/api/1/Orders/ListOrdersPerYear"
     const val ORDERS_PER_WEEK = "ordering/api/1/Orders/ListOrdersPerWeek"
     const val ORDERS_PER_DAY = "ordering/api/1/Orders/ListOrdersPerDay"

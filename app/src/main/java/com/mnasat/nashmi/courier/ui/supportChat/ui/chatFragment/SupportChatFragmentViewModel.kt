@@ -12,6 +12,7 @@ import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 
 import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
 import com.mnasat.nashmi.courier.utilis.TIMEOUT
+import com.mnasat.nashmi.courier.utilis.toTime
 import kotlinx.coroutines.*
 
 import java.lang.RuntimeException
@@ -67,7 +68,7 @@ class SupportChatFragmentViewModel : ViewModel() {
 
                         val message = Message.Builder(messageType)
                                 .message(messageBody!!)
-                                .time(item.messageDate.toTimeDate())
+                                .time(item.messageDate.toTime())
                                 .chatType(ChatTypes.SUPPORT_CHAT).build()
 
                         messages.add(message)
