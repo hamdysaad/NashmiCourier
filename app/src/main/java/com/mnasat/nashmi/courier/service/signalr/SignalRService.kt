@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.service.FailedMessage
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
@@ -57,11 +58,11 @@ class SignalRService {
         }
 
 
-
     }
 
 
     fun sendMessage(event: String, parameters: Any) {
+
         FailedMessage.event = event
         FailedMessage.parameters = parameters
 
@@ -69,6 +70,8 @@ class SignalRService {
             if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
                 hubConnection.invoke(event, parameters)
                 Log.e(SOCKET_TAG, "invoke Successfully : $event")
+            } else {
+                openSocket()
             }
         } catch (e: RuntimeException) {
             onInvokeError(e)
@@ -108,7 +111,7 @@ class SignalRService {
 
 
     @Synchronized
-    internal fun openSocket() {
+    fun openSocket() {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
 
         hubConnection = HubConnectionBuilder.create(SOCKET_URL)
@@ -133,6 +136,10 @@ class SignalRService {
         connected.postValue(true)
         initialListener()
 
+    }
+
+    fun closeSocket() {
+        hubConnection.stop()
     }
 
 }

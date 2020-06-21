@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.adapters
 
+
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
@@ -8,21 +9,18 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.bumptech.glide.Glide
-
-
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.catalogURL
 import com.mnasat.nashmi.courier.utilis.identityURL
 import com.mnasat.nashmi.courier.utilis.orderingURL
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_details_item.view.*
-
-import java.util.ArrayList
+import java.util.*
 
 /**
  * Created by shehab on 1/29/2018.
@@ -37,7 +35,6 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
                 .inflate(R.layout.order_details_item, parent, false)
-
         return ViewHolder(v)
     }
 
@@ -50,9 +47,14 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
 
         //determine base url to concatenate on it
         val baseURL = when {
-            orderType == OrderType.MERCHANT -> identityURL
-            orderType in OrderType.GROCERY..OrderType.PHARMACY
-                    && items[position].fromCatalog -> catalogURL
+            orderType == OrderType.MERCHANT -> {
+                identityURL
+            }
+            (orderType in OrderType.GROCERY..OrderType.PHARMACY
+                    && items[position].fromCatalog != null &&
+                    items[position].fromCatalog) -> {
+                catalogURL
+            }
             else -> orderingURL
         }
 
@@ -65,7 +67,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
 
         holder.ivOrderImage.setOnClickListener {
             mContext.startActivity(Intent(mContext, PhotoViewActivity::class.java)
-                    .putExtra("photoURL", photoURL))
+                    .putExtra(PHOTO_URL, photoURL))
         }
 
         holder.itemView.setOnClickListener {

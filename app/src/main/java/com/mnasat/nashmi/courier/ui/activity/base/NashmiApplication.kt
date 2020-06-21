@@ -81,6 +81,26 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
 
 //        initAudioConverter()
 
+
+
+        /**
+         * Manual Initialization of the Sentry Android SDK
+         * @Context - Instance of the Android Context
+         * @Options - Call back function that you need to provide to be able to modify the options.
+         * The call back function is provided with the options loaded from the manifest.
+         */
+//        SentryAndroid.init(this) { options: SentryAndroidOptions ->
+//            // Add a callback that will be used before the event is sent to Sentry.
+//            // With this callback, you can modify the event or, when returning null, also discard the event.
+//            options.beforeSend = BeforeSendCallback { event: SentryEvent, hint: Any? ->
+//                if (SentryLevel.DEBUG == event.level)
+//                    return@BeforeSendCallback null
+//                else
+//                    return@BeforeSendCallback event
+//            }
+//        }
+
+
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)

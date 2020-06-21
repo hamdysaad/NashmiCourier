@@ -321,8 +321,12 @@ class OrderDetailsActivity : BaseActivity(),
             }
 
 
-            if (user?.order!!.price.toDouble() != INVOICE_NOT_ISSUED.toDouble()) {
-                totalPrice = user?.order!!.deliveryFee + user?.order!!.price + user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
+            if (user?.order!!.price != null && user?.order!!.price.toDouble() !=
+                    INVOICE_NOT_ISSUED.toDouble()) {
+                totalPrice = user?.order!!.deliveryFee +
+                        user?.order!!.price +
+                        user?.order!!.extraFee.toFloat() +
+                        user!!.order.extraStoreFee
             } else {
                 totalPrice = user?.order!!.deliveryFee + user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
             }

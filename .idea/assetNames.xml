@@ -21,6 +21,8 @@
         <entry key="group_1960" value="ic_cancel_complain" />
         <entry key="group_2102" value="empty_list_queue_view" />
         <entry key="group_2153" value="ic_order_panel" />
+        <entry key="group_3325" value="ic_payment_online_alert" />
+        <entry key="group_3338" value="ic_driver_leave" />
         <entry key="group_354" value="ic_order_price" />
         <entry key="group_355" value="ic_delivery_fee" />
         <entry key="group_365" value="ic_order_price_dimmed" />
@@ -28,6 +30,7 @@
         <entry key="group_416" value="ic_promo" />
         <entry key="group_442" value="ic_promo_code" />
         <entry key="group_482" value="empty_bank_accounts_image" />
+        <entry key="group_606" value="ic_update_image" />
         <entry key="group_72" value="ic_small_back" />
         <entry key="group_94" value="ic_phone_call" />
         <entry key="ic_cancel" value="ic_white_cancel" />
@@ -39,6 +42,8 @@
         <entry key="icon_awesome_th_list" value="ic_orders_panel" />
         <entry key="icon_ionic_md_add_circle_outline" value="ic_add_bank_account" />
         <entry key="line_59" value="gray_line" />
+        <entry key="mask_group_3" value="ic_user_avater" />
+        <entry key="path_9417" value="ic_signup_user" />
         <entry key="s_11" value="group_637" />
       </map>
     </option>

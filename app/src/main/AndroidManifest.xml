@@ -19,6 +19,7 @@
     <uses-permission android:name="TASKS" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FLASHLIGHT" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
     <uses-permission android:name="android.permission.RECEIVE_LAUNCH_BROADCASTS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -38,6 +39,22 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
+
+
+        <!--DSN or Data Source Name-->
+        <meta-data
+            android:name="io.sentry.dsn"
+            android:value="https://5eb4e5c6e8dd49b0a221d1d64a92ecc2@o403440.ingest.sentry.io/5270858"/>
+
+            />
+
+        <!--     To initialize the SDK manually, disable the auto initialization.   -->
+        <!--        <meta-data-->
+        <!--            android:name="io.sentry.auto-init"-->
+        <!--            android:value="false" />-->
+
+
+
         <activity android:name=".ui.compensation.activity.CompensationActivity" />
 
         <meta-data

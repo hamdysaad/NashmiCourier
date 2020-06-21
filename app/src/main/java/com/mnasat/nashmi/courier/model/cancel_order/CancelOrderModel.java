@@ -15,6 +15,18 @@ public class CancelOrderModel implements Serializable
     private String cancellationReasonId;
     private final static long serialVersionUID = -566193703154586375L;
 
+    @SerializedName("CancellationReasonDesc")
+    @Expose
+    public String CancellationReasonDesc;
+
+    public String getCancellationReasonDesc() {
+        return CancellationReasonDesc;
+    }
+
+    public void setCancellationReasonDesc(String cancellationReasonDesc) {
+        CancellationReasonDesc = cancellationReasonDesc;
+    }
+
     public String getOrderId() {
         return orderId;
     }

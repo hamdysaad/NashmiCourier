@@ -25,6 +25,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DeleteBankAccountDialog
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import kotlinx.android.synthetic.main.fragment_help.*
@@ -32,7 +33,8 @@ import kotlinx.android.synthetic.main.fragment_help.*
 
 const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
 
-class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapter.OnBankAccountAdapterListener {
+class BankAccountsFragment : Fragment(), View.OnClickListener,
+        BankAccountsAdapter.OnBankAccountAdapterListener {
 
     override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
 
@@ -144,15 +146,17 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
             dialog?.dismiss()
             if (it.status == STATUS_SUCCESS) {
                 try {
-                    bankAccountsList.removeAt(deletedBankItemPosition)
-                    bankAccountsAdapter!!.notifyItemRemoved(deletedBankItemPosition)
-                } catch (e: java.lang.Exception) {
+                    if (bankAccountsList.isNotEmpty()) {
+                        bankAccountsList.removeAt(deletedBankItemPosition)
+                        bankAccountsAdapter!!.notifyItemRemoved(deletedBankItemPosition)
+                    }
+                } catch (e: IndexOutOfBoundsException) {
+                    Sentry.captureException(e)
                 }
 
             }
         })
     }
-
 
 
     private fun initBankAccountList() {

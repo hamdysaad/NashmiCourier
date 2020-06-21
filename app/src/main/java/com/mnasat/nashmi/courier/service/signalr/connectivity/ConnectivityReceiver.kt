@@ -17,16 +17,10 @@ class ConnectivityReceiver internal constructor(private val mConnectivityReceive
 //        val serviceIntent = Intent(context, SignalRService::class.java)
         if (isConnected(context)) {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != "") {
-
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-//                    context.startForegroundService(serviceIntent)
-                } else {
-//                    context.startService(serviceIntent)
-                }
-
+                SignalRService.instance?.openSocket()
             }
         } else {
-//            context.stopService(serviceIntent)
+            SignalRService.instance?.closeSocket()
         }
     }
 

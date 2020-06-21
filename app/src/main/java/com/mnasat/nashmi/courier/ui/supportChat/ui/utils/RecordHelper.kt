@@ -26,7 +26,6 @@ object RecordHelper {
         // Record to the external cache directory for visibility
         fileName = "${activity!!.externalCacheDir!!.absolutePath}/audiorecordtest.mp3"
         ActivityCompat.requestPermissions(activity, permissions, REQUEST_RECORD_AUDIO_PERMISSION)
-
     }
 
     fun startPlaying(url: String) {

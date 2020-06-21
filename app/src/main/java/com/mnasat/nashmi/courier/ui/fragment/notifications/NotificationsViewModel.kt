@@ -8,7 +8,6 @@ import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
-import java.lang.RuntimeException
 import java.net.ConnectException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
@@ -16,17 +15,14 @@ import javax.net.ssl.SSLHandshakeException
 
 class NotificationsViewModel : ViewModel() {
 
-    private val PageIndex = 0
-    private val PageSize = 50
-
     val notificationsResponse = MutableLiveData<NotificationsResponse>()
     val errorMesage = MutableLiveData<String>()
 
-    suspend fun getNotifications() {
+    suspend fun getNotifications(pageIndex: Int = 1, pageSize: Int = 10) {
         if (NetworkingUtils.isNetworkConnected) {
             try {
                 withTimeout(TIMEOUT) {
-                    val response = ApiManager().networkInterface.getNotifications(PageIndex, PageSize).await()
+                    val response = ApiManager().networkInterface.getNotifications(pageIndex, pageSize).await()
                     if (response.isSuccessful) {
                         notificationsResponse.postValue(response.body())
                     } else {
@@ -51,5 +47,4 @@ class NotificationsViewModel : ViewModel() {
 
         }
     }
-
 }

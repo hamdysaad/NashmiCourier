@@ -6,6 +6,8 @@ class CompleteProfileRequest {
     var gender: String
     var profilePicture: String
     var nationalIdPicture: String
+    var licenseNumberPicture: String
+    var licenseNumber: String
     var areaId: String
     var cityId: String
     var nationalId: String
@@ -15,6 +17,8 @@ class CompleteProfileRequest {
         email = ""
         gender = ""
         profilePicture = ""
+        licenseNumberPicture = ""
+        licenseNumber = ""
         nationalIdPicture = ""
         areaId = ""
         cityId = ""
