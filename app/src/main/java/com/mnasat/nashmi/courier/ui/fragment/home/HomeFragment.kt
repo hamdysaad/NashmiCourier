@@ -163,7 +163,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo() {
-        if (orderState.order.extraFee != "0.0") {
+        if (orderState.order.extraFee != 0.0) {
 //            extraStoreContainerHome.visibility = View.VISIBLE
 //            tvExtraFees.text = orderState.order.extraFee
         }
@@ -172,16 +172,15 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //        params.guidePercent = 0.5f
 //        guideline.layoutParams = params
         var clientProfilePic: String = ""
-        if (orderState.buyerInfo != null) {
-            tvUserName.text = orderState.buyerInfo?.fullName
-            clientProfilePic = identityURL + orderState.buyerInfo?.profilePictureUrl
-        }
-        if (orderState.user != null) {
+        if (orderState.order.buyerInfo != null) {
+            tvUserName.text = orderState.order.buyerInfo?.fullName
+            clientProfilePic = identityURL + orderState.order.buyerInfo?.profilePictureUrl
+        } else if (orderState.user != null) {
             tvUserName.text = orderState.user?.fullName
             clientProfilePic = identityURL + orderState.user?.profilePictureUrl
         }
 
-        tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee).toString()
+        tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee + orderState.order.extraFee.toInt()).toString()
 
         if (orderState.order?.distance != null) {
             val calculatedPlaceDistance = round(orderState.order.distance.toFloat(), 1)
@@ -307,9 +306,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 Glide.with(this).load(storeProfilePic).into(civStoreImage as ImageView)
                 tvStoreName.text = orderState.store?.fullName
                 tvLocationName.text = orderState.store?.fullName
-
-
-
 
                 customizeStuffColors(R.color.merchantColor)
 
@@ -618,7 +614,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun addMarkers() {
 
-        if (!::map.isInitialized){
+        if (!::map.isInitialized) {
             return
         }
 

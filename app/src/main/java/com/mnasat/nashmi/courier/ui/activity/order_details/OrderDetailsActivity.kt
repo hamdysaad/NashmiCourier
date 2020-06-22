@@ -254,7 +254,7 @@ class OrderDetailsActivity : BaseActivity(),
                 }
             }
 
-            if (user!!.order != null && user!!.order.extraFee != null && user!!.order.extraFee.toDouble() > 0.0) {
+            if (user!!.order != null && user!!.order.extraFee > 0.0) {
                 extraFeesContainer.visibility = View.VISIBLE
                 tvExtraFees.text = user!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
             }

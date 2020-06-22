@@ -70,6 +70,10 @@ public class Order implements Serializable {
     @Expose
     private Double deliveryFee;
 
+    @SerializedName("buyerInfo")
+    @Expose
+    private User buyerInfo;
+
     @SerializedName("deliveryFeeAfterDiscount")
     @Expose
     private Double deliveryFeeAfterDiscount;
@@ -84,7 +88,7 @@ public class Order implements Serializable {
 
     @SerializedName("extraFee")
     @Expose
-    private String extraFee;
+    private Double extraFee = 0d;
 
     @SerializedName("storeDiscount")
     @Expose
@@ -96,7 +100,7 @@ public class Order implements Serializable {
 
     @SerializedName("storeReceivables")
     @Expose
-    public Double storeReceivables=0d;
+    public Double storeReceivables = 0d;
 
     @SerializedName("extraStoreFee")
     @Expose
@@ -237,11 +241,11 @@ public class Order implements Serializable {
         this.orderType = orderType;
     }
 
-    public String getExtraFee() {
+    public double getExtraFee() {
         return extraFee;
     }
 
-    public void setExtraFee(String extraFee) {
+    public void setExtraFee(double extraFee) {
         this.extraFee = extraFee;
     }
 
@@ -328,4 +332,9 @@ public class Order implements Serializable {
     public boolean isDelivered() {
         return isDelivered;
     }
+    public User getBuyerInfo() {
+        return buyerInfo;
+    }
+
+
 }

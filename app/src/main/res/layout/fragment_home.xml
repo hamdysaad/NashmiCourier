@@ -7,17 +7,6 @@
     android:focusableInTouchMode="true">
 
 
-    <fragment
-        android:id="@+id/fragmentMapHomeFragment"
-        android:name="com.google.android.gms.maps.SupportMapFragment"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-
-
-
     <TextView
         android:id="@+id/tvGeoLocation"
         android:layout_width="0dp"
@@ -121,19 +110,20 @@
                 android:text="@string/products"
                 android:visibility="gone" />
 
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvOrderItems"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="15dp"
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvOrderItems"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="15dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvLocationName">
 
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvLocationName">
+                </androidx.recyclerview.widget.RecyclerView>
 
-            </androidx.recyclerview.widget.RecyclerView>
+
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -181,6 +171,12 @@
 
             </androidx.recyclerview.widget.RecyclerView>
 
+            <fragment
+                android:id="@+id/fragmentMapHomeFragment"
+                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="0dp" />
+
         </LinearLayout>
 
 
@@ -188,6 +184,7 @@
 
 
     <include
+
         android:id="@+id/driver_new_order_footer"
         layout="@layout/driver_new_order_cell"
         android:layout_width="match_parent"

@@ -107,7 +107,7 @@ object Parser {
         order.dropOffLocation = dropOffLocationObj
         order.id = orderId
 
-        order.extraFee = extraFee
+        order.extraFee = extraFee.toDouble()
         order.extraStoreFee = extraStoreFee.toDouble()
         order.orderType = orderType
         order.pickupGeoLocation = pickupGeoLocation.toString()

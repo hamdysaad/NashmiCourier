@@ -137,7 +137,7 @@ fun moveViewUpVertically(view: View) {
     anim.addUpdateListener { valueAnimator ->
         val value = valueAnimator.animatedValue as Int
         val layoutParams: ViewGroup.LayoutParams = view.layoutParams
-        layoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT
+        layoutParams.height = 0
         view.layoutParams = layoutParams
     }
     anim.duration = 100

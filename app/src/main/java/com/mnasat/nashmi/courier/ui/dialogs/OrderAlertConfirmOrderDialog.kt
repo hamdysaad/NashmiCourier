@@ -35,7 +35,7 @@ class OrderAlertConfirmOrderDialog (var context: Context){
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_confirm_client_finish_order)
         dialog?.setCancelable(true)
-        btnConfirm = dialog?.findViewById(R.id.btnConfirmDialog)
+        btnConfirm = dialog?.findViewById(R.id.btnConfirmClaim)
         btnConfirm?.setOnClickListener {
             dialog?.dismiss()
         }

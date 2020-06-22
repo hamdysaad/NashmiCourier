@@ -241,12 +241,22 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                 Log.d("TestingFirebase ", " 2 onVerificationFailed")
                 Log.d("TestingFirebase ", e.message!!)
                 e.printStackTrace()
-                doToast(this@VerificationActivity,e.message!!)
+                doToast(this@VerificationActivity, e.message!!)
+
                 if (e is FirebaseAuthInvalidCredentialsException) {
+
                     Toast.makeText(this@VerificationActivity, ""
                             + e.errorCode + ": "
                             + e.message
                             , Toast.LENGTH_LONG).show()
+                    if (e.errorCode == "ERROR_INVALID_PHONE_NUMBER") {
+                        val className = Class.forName(activityName!!)
+                        val intent = Intent(this@VerificationActivity, className)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(intent);
+                        finish()
+                        return
+                    }
                 } else if (e is FirebaseTooManyRequestsException) {
 
                 }
