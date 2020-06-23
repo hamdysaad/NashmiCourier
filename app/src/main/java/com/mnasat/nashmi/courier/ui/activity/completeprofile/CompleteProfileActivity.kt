@@ -367,13 +367,15 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             return false
         }
 
+        if (et_email.text.toString().trim().isEmpty()) {
+            et_email.error = getString(R.string.mail_address_required)
+            return false
+        }
+
         // check email is entered but not valid
         if (!Patterns.EMAIL_ADDRESS.matcher(et_email.text.toString()).matches()) {
             et_email.error = getString(R.string.enter_valid_mail)
             return false
-        }
-        if (et_email.text.toString().trim().isEmpty()) {
-            et_email.error = getString(R.string.mail_address_required)
         }
 
         if (et_idNumber.text.toString().trim() == "") {

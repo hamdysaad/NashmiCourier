@@ -52,7 +52,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
 
     private fun listenSocketMethods() {
-                mainModel.listenSocketMethods()
+        mainModel.listenSocketMethods()
     }
 
     private fun initUI() {
@@ -89,9 +89,13 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             if (queue.contains(addedItem))
                 return@Observer
 
-            queue.add(addedItem)
-            mAdapter.notifyItemInserted(queue.size - 1)
-            visibleOrderList()
+            // to make filter to check if item is in adapter or not
+            val filter = mAdapter.listQueueOrders.filter { it.id == addedItem.id }
+            if (filter.isEmpty()) {
+                queue.add(addedItem)
+                mAdapter.notifyItemInserted(queue.size - 1)
+                visibleOrderList()
+            }
         })
 
         mainModel.removedFromQueueLiveData.observe(this, Observer { orderId ->

@@ -838,9 +838,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 orderStep.postValue(step)
                 observeOrderDetails.postValue(response)
 
-                if (!response.order.isDelivered && step == 3) {
-                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-                } else if (response.order.isDelivered) {
+                if (response.order.isPaid && step == 3) {
+                    ClientWalletInfoDialog(requireContext()).showDialog()
+                }
+
+                if (response.order.isDelivered) {
                     includeOrderPayWalletStatus.visibility = View.GONE
                     tvClientConfirmOrder.visibility = View.VISIBLE
                     cv_info_process_order.visibility = View.GONE
@@ -960,6 +962,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
         if (isWithRestrictions && step == 4) {
+            if (!response.order.isDelivered) {
+                OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+                return;
+            }
+
             val isDriverInLocationRange = isDriverInRange(currentLatLng!!.latitude,
                     currentLatLng!!.longitude, dropOffItemLocation?.latitude, dropOffItemLocation?.longitude)
 
