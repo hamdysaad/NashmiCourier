@@ -963,6 +963,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         if (isWithRestrictions && step == 4) {
             if (!response.order.isDelivered) {
+                step--
                 OrderAlertConfirmOrderDialog(requireContext()).showDialog()
                 return;
             }

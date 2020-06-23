@@ -74,6 +74,10 @@ public class Order implements Serializable {
     @Expose
     private User buyerInfo;
 
+    @SerializedName("storeInfo")
+    @Expose
+    private Store store;
+
     @SerializedName("deliveryFeeAfterDiscount")
     @Expose
     private Double deliveryFeeAfterDiscount;
@@ -336,5 +340,11 @@ public class Order implements Serializable {
         return buyerInfo;
     }
 
+    public Store getStore() {
+        return store;
+    }
 
+    public void setStore(Store store) {
+        this.store = store;
+    }
 }
