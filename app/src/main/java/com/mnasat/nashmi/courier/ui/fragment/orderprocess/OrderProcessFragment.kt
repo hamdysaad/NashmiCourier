@@ -838,8 +838,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 orderStep.postValue(step)
                 observeOrderDetails.postValue(response)
 
-                if (!response.order.isDelivered && step == 3) {
-                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+                if (response.order.isPaid && step == 3) {
+                    ClientWalletInfoDialog(requireContext()).showDialog()
                 }
 
                 if (response.order.isDelivered) {
