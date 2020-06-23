@@ -79,6 +79,7 @@ class ChangeDriverStatusCustomDialog {
         }
 
         dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        if(!activity.isFinishing)
         dialog?.show()
     }
 }
