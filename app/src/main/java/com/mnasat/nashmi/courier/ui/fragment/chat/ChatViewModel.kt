@@ -94,7 +94,7 @@ class ChatViewModel : ViewModel() {
                             }
 
                             val message = Message.Builder(messageType).message(messageBody!!)
-                                    .time(item.messageDate.toTimeDate())
+                                    .time(item.messageDate.toTime())
                                     .senderName(item.senderName!!)
                                     .senderType(item.senderType!!)
                                     .senderImage(item.senderImageUrl)
@@ -134,9 +134,9 @@ class ChatViewModel : ViewModel() {
 
         when (msgResponse.type) {
             MessageResponse.TEXT -> {
-                val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
+                val senderType = if (msgResponse.isMe!!) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.message!!)
-                        .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .time(msgResponse.messageDate.toTime()).chatType(ChatTypes.ORDER_CHAT)
                         .senderName(msgResponse.senderName!!)
                         .senderType(msgResponse.senderType!!)
                         .senderImage(msgResponse.senderImageUrl)
@@ -145,9 +145,9 @@ class ChatViewModel : ViewModel() {
             }
 
             MessageResponse.IMAGE -> {
-                val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
+                val senderType = if (msgResponse.isMe!!) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.imageUrl!!)
-                        .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .time(msgResponse.messageDate.toTime()).chatType(ChatTypes.ORDER_CHAT)
                         .senderName(msgResponse.senderName!!)
                         .senderType(msgResponse.senderType!!)
                         .senderImage(msgResponse.senderImageUrl)
@@ -155,9 +155,9 @@ class ChatViewModel : ViewModel() {
 
             }
             MessageResponse.LOCATION -> {
-                val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
+                val senderType = if (msgResponse.isMe!!) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.location!!)
-                        .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .time(msgResponse.messageDate.toTime()).chatType(ChatTypes.ORDER_CHAT)
                         .senderName(msgResponse.senderName!!)
                         .senderType(msgResponse.senderType!!)
                         .senderImage(msgResponse.senderImageUrl)
@@ -165,9 +165,9 @@ class ChatViewModel : ViewModel() {
             }
 
             MessageResponse.VOICE -> {
-                val senderType = if (msgResponse.connectionId == SignalRService.connectionId) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
+                val senderType = if (msgResponse.isMe!!) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
                 receivedMessage.postValue(Message.Builder(senderType).message(msgResponse.voiceNoteUrl!!)
-                        .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .time(msgResponse.messageDate.toTime()).chatType(ChatTypes.ORDER_CHAT)
                         .senderName(msgResponse.senderName!!)
                         .senderType(msgResponse.senderType!!)
                         .senderImage(msgResponse.senderImageUrl)

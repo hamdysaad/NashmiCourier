@@ -86,7 +86,6 @@ class MessageAdapter(
         when (message.senderType) {
 
             ShgardiUserType.DRIVER -> {
-                viewHolder.mSenderName?.text = message.senderName.toString()
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.saintpatrickblue))
                 viewHolder.mMessageView?.background =
                         context.getDrawable(R.drawable.chat_text_bg_driver)
@@ -95,7 +94,7 @@ class MessageAdapter(
             }
 
             ShgardiUserType.STORE -> {
-                viewHolder.mSenderName?.text = context.getString(R.string.you)
+                viewHolder.mSenderName?.text = message.senderName.toString()
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.white))
                 viewHolder.mMessageView?.background =
                         context.getDrawable(R.drawable.chat_text_bg_merchant)
