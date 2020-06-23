@@ -522,6 +522,7 @@
     <string name="client_pay_online_with_wallet">دفع العميل من خلال المحفظة الالكترونية</string>
     <string name="client_confirm_order">العميل أكد استيلام الطلب يمكنك انهاء الطلب الان</string>
     <string name="support">الدعم</string>
+    <string name="string_ok">تم</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
