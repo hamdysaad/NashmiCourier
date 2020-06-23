@@ -163,8 +163,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     private fun sendIssueInvoice() {
         try {
-            issueInvoiceModel.invoicePrice =
-                    etPrice.text.toString().toFloat()
+            issueInvoiceModel.invoicePrice = if(etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
             Log.e(TAG, "sendIssueInvoice: " + etPrice.text)
             issueInvoiceModel.invoicePicture = base64Image
             issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
