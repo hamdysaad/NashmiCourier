@@ -42,7 +42,7 @@ object Parser {
             store.phoneNumber = storeInfo.getString("phoneNumber").toString()
             store.profilePictureUrl = storeInfo.getString("profilePictureUrl")
             store.rate = storeInfo.getDouble("rate")
-            response.store = store
+            response.order.store = store
         }
 
         //parse user info

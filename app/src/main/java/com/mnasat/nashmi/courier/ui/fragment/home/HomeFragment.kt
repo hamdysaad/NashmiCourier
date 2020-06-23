@@ -302,10 +302,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 btnAccept.background = ContextCompat.getDrawable(activity!!, R.drawable.accept_button_merchangt_bg)
 //                StoreInfo.visibility = View.VISIBLE
 
-                val storeProfilePic = identityURL + orderState.store?.profilePictureUrl
+                val storeProfilePic = identityURL + orderState.order.store?.profilePictureUrl
                 Glide.with(this).load(storeProfilePic).into(civStoreImage as ImageView)
-                tvStoreName.text = orderState.store?.fullName
-                tvLocationName.text = orderState.store?.fullName
+                tvStoreName.text = orderState.order.store?.fullName
+                tvLocationName.text = orderState.order.store?.fullName
 
                 customizeStuffColors(R.color.merchantColor)
 
