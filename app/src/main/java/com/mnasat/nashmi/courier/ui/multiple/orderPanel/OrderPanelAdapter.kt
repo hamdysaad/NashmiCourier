@@ -17,7 +17,7 @@ import com.mnasat.nashmi.courier.utilis.round
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 
 class OrderPanelAdapter(
-        private val listQueueOrders: ArrayList<QueueItem>,
+         val listQueueOrders: ArrayList<QueueItem>,
         private val mContext: Context,
         var mListener: ListQueueAdapter.OnListQueueOrdersItemClickListener
 ) : Adapter<OrderPanelAdapter.ViewHolder>() {
