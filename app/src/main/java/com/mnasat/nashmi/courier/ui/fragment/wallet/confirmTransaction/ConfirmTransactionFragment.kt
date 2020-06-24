@@ -55,7 +55,7 @@ class ConfirmTransactionFragment : BaseFragment() {
             if (it == null) return@Observer
             showDialog = true
             getDriverBalance()
-            navigateToMain()
+            navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
             ClaimResponseDialog().showDialog(activity = activity!!, amount = null, remaining = null, type = CLAIM_FAILED)
@@ -63,9 +63,9 @@ class ConfirmTransactionFragment : BaseFragment() {
         })
     }
 
-    private fun navigateToMain() {
+    private fun navigateToWallet() {
         (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+        (activity as MainActivity).navController!!.navigate(R.id.walletFragment)
     }
 
     @SuppressLint("NewApi")
