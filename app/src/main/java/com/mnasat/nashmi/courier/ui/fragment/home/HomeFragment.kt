@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.ui.fragment.home
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.PorterDuff
 import android.os.Bundle
@@ -10,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.activity.addCallback
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
@@ -205,16 +208,17 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         if (!::orderState.isInitialized)
             return
 
-        val calculatedPlaceDistance = round(calcDistanceBetweenTwoLocations(
-                currentLatLng.latitude,
-                currentLatLng.longitude,
+        val distanceToPickup = calcDistanceBetweenTwoLocations(
+                currentLatLng?.latitude,
+                currentLatLng?.longitude,
                 orderState.order?.pickupLocation?.latitude,
                 orderState.order?.pickupLocation?.longitude
-        ), 1)
+        )
+        tvPlaceDistance.text = round(distanceToPickup, 1).toString()
+        tvDistanceFromCourierToClient.text = round(distanceToPickup, 1).toString()
 
 
-//        tvPlaceDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
-        tvPlaceDistance?.text = calculatedPlaceDistance.toString()
+
 
 
     }
@@ -608,7 +612,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         map = googleMap
         setMapStyle(map, activity!!)
         detectCurrentLocation()
-        detectCurrentLocation()
         PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
     }
 
@@ -645,6 +648,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun detectCurrentLocation() {
         checkLocationPermissions(activity = activity!!)
+
         fusedLocationClient.lastLocation.addOnSuccessListener(activity!!) { location ->
             location?.let {
                 currentLatLng = LatLng(it.latitude, it.longitude)
