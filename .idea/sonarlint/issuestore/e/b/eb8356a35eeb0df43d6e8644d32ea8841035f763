@@ -1,18 +1,18 @@
 
-<kotlin:S125"Remove this commented out code.(ñÀëÿüÿÿÿÿ
-7kotlin:S125¨"Remove this commented out code.(ë…´¹
-7kotlin:S125Ñ"Remove this commented out code.(ú£Ôµ
-skotlin:S1186ã"ZAdd a nested comment explaining why this function is empty or complete the implementation.(à…º¶
-xkotlin:S1186¢"ZAdd a nested comment explaining why this function is empty or complete the implementation.(œŠ’šûÿÿÿÿ
->kotlin:S125½"Remove this commented out code.(–±Ù8×¹¶¬.
-=kotlin:S125¼	"Remove this commented out code.(°­ÅV8×¹¶¬.
-7kotlin:S125¹"Remove this commented out code.(ë…´¹
-Ckotlin:S125œ"Remove this commented out code.(ñÀëÿüÿÿÿÿ8×¹¶¬.
-zkotlin:S1186“"ZAdd a nested comment explaining why this function is empty or complete the implementation.(úÎáÁ8×¹¶¬.
-pkotlin:S1144ô"KRemove this unused private "setFragmentDestinationWithNoTransition" method.(åìšÃüÿÿÿÿ8×¹¶¬.
-Skotlin:S1066ï".Merge this "if" statement with the nested one.(ÿ•©®øÿÿÿÿ8×¹¶¬.
-Ckotlin:S125À	"Remove this commented out code.(äù™ùÿÿÿÿ8×¹¶¬.
 Pkotlin:S1135¾"2Complete the task associated to this TODO comment.(¢ŸÒĞøÿÿÿÿ
-=kotlin:S125¾	"Remove this commented out code.(°­ÅV8×¹¶¬.
+skotlin:S1186ã"ZAdd a nested comment explaining why this function is empty or complete the implementation.(à…º¶
+Skotlin:S1066ï".Merge this "if" statement with the nested one.(ÿ•©®øÿÿÿÿ8×¹¶¬.
 rkotlin:S3776õ"RRefactor this method to reduce its Cognitive Complexity from 31 to the 15 allowed.(Óşæ8×¹¶¬.
+7kotlin:S125¨"Remove this commented out code.(ë…´¹
+Ckotlin:S125œ"Remove this commented out code.(ñÀëÿüÿÿÿÿ8×¹¶¬.
+xkotlin:S1186¢"ZAdd a nested comment explaining why this function is empty or complete the implementation.(œŠ’šûÿÿÿÿ
+pkotlin:S1144ô"KRemove this unused private "setFragmentDestinationWithNoTransition" method.(åìšÃüÿÿÿÿ8×¹¶¬.
+<kotlin:S125"Remove this commented out code.(ñÀëÿüÿÿÿÿ
+>kotlin:S125½"Remove this commented out code.(–±Ù8×¹¶¬.
+zkotlin:S1186“"ZAdd a nested comment explaining why this function is empty or complete the implementation.(úÎáÁ8×¹¶¬.
+=kotlin:S125¼	"Remove this commented out code.(°­ÅV8×¹¶¬.
+7kotlin:S125Ñ"Remove this commented out code.(ú£Ôµ
+7kotlin:S125¹"Remove this commented out code.(ë…´¹
+=kotlin:S125¾	"Remove this commented out code.(°­ÅV8×¹¶¬.
+Ckotlin:S125À	"Remove this commented out code.(äù™ùÿÿÿÿ8×¹¶¬.
 €kotlin:S3923½	"[Remove this conditional structure or edit its code blocks so that they're not all the same.(é€¾Àşÿÿÿÿ8×¹¶¬.
