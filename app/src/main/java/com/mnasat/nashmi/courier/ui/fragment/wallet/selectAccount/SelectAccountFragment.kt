@@ -15,8 +15,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
 import com.mnasat.nashmi.courier.utilis.BANK_ALAHLI_ID
 import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
@@ -49,9 +49,10 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         }
 
     }
+
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = BankAccountsAdapter(false,bankAccountsList, activity!!, this)
+        bankAccountsAdapter = BankAccountsAdapter(false, bankAccountsList, activity!!, this)
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
@@ -77,19 +78,21 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
             }
         })
     }
+
     private fun observeGetBankAccountsLiveData() {
         model.getBankAccounts()
         model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
-            if (it != null && it.response != null) {
-                if (it.response.items.isEmpty()) {
-                    emptyViewContainer.visibility = View.VISIBLE
-                    rvBankAccounts.visibility = View.GONE
-                } else {
-                    bankAccountsList.clear()
-                    bankAccountsList.addAll(it.response.items)
-                    bankAccountsAdapter?.notifyDataSetChanged()
-                }
+            if (it == null) return@Observer
+            if (it.response == null) return@Observer
+            if (it.response.items.isEmpty()) {
+                emptyViewContainer.visibility = View.VISIBLE
+                rvBankAccounts.visibility = View.GONE
+            } else {
+                bankAccountsList.clear()
+                bankAccountsList.addAll(it.response.items)
+                bankAccountsAdapter?.notifyDataSetChanged()
             }
+
         })
     }
 
