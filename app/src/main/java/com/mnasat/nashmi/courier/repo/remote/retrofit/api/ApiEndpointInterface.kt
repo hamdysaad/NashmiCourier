@@ -66,6 +66,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
+import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
@@ -96,6 +97,9 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.DRIVER_STATUS)
     fun getDriverStatusAsync(): Deferred<Response<DriverStatusResponse>>
+
+    @GET(ApiUrls.IS_DRIVER_ACTIVE)
+    fun isDriverActive(): Deferred<Response<IsActiveResponse>>
 
     @POST(ApiUrls.DRIVER_STATUS)
     fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Observable<Response<DriverStatusResponse>>

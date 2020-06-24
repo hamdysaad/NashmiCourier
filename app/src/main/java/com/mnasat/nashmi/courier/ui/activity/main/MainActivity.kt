@@ -17,6 +17,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.content.ContextCompat
@@ -393,6 +394,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var authViewModel: AuthViewModel
+    val mainFragmentModel by viewModels<MainFragmentViewModel>()
 
     private lateinit var batteryReceiver: BatteryReceiver
 
@@ -435,7 +437,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
         }
-
+        observeIsDriverActive()
         getDriverBalance()
         checkNotification()
         registerBroadcastReceiver()
@@ -466,6 +468,18 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         //     launchServiceThroughBroadcast()
 
     }
+    private fun observeIsDriverActive(){
+        mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
+            if(it == null) return@Observer
+            if(it.response == null) return@Observer
+            IdentityDialog().showDialog(this, it.response.isActive)
+
+
+        })
+        mainFragmentModel.isDriveActiveError.observe(this@MainActivity, Observer {
+            doToast(this@MainActivity, getString(it))
+        })
+    }
 
     private fun loadInitialAPI() {
 
@@ -484,7 +498,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         })
 
         //driverStatus
-        val mainFragmentModel = MainFragmentViewModel()
         mainFragmentModel.getDriverStatus()
         mainFragmentModel.getDriverStatusLiveData.observe(this, Observer {
             if (it.response == null)
@@ -1014,8 +1027,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         btnOpenIdentity = findViewById(R.id.btnOpenIdentity)
 
         btnOpenIdentity!!.setOnClickListener {
-            IdentityDialog().showDialog(this)
-
+            mainFragmentModel.isDriverActive()
         }
 
         val user = PrefsUtils.getUserInfo(context = baseContext)

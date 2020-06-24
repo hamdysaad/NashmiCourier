@@ -3,22 +3,16 @@ package com.mnasat.nashmi.courier.ui.dialogs.identityDialog
 import android.app.Activity
 import android.app.Dialog
 import android.content.Context
-import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.util.Log
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
-import java.util.*
 
 class IdentityDialog {
     var dialog: Dialog? = null
@@ -36,7 +30,7 @@ class IdentityDialog {
 
     }
 
-    fun showDialog(activity: Activity) {
+    fun showDialog(activity: Activity, isActive: Boolean) {
         dialog = Dialog(activity)
         context = activity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -56,16 +50,15 @@ class IdentityDialog {
             dialog?.dismiss()
         }
 
-        MainActivity.instance?.let {
-            if (it.isConnected) {
-                tvStatus?.text = activity.getString(R.string.active)
-                ivStatus?.setImageResource(R.drawable.ic_success)
-            } else {
-                tvStatus?.text = activity.getString(R.string.inactive)
-                ivStatus?.setImageResource(R.drawable.icon_material_do_not_disturb_on)
+        if (isActive) {
+            tvStatus?.text = activity.getString(R.string.active)
+            ivStatus?.setImageResource(R.drawable.ic_success)
+        } else {
+            tvStatus?.text = activity.getString(R.string.inactive)
+            ivStatus?.setImageResource(R.drawable.icon_material_do_not_disturb_on)
 
-            }
         }
+
 
 
         tvCourierName!!.text = user.name

@@ -13,6 +13,7 @@ object ApiUrls {
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val FAQ = "common/api/1.0/Faq/driver/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"
+    const val IS_DRIVER_ACTIVE = "commonquery/api/1/CommonQuery/Driver/IsActive"
     const val UPDATE_FCM_TOKEN = "identity/api/2.0/Account/FcmToken"
     const val REFRESH_TOKEN = "identity/api/2.0/Account/RefreshToken"
     const val CHANGE_LANGUAGE = "identity/api/2.0/Account/Language"

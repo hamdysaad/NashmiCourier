@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDrive
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
 import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.queue.OrderQueueResponse
@@ -37,6 +38,8 @@ class MainFragmentViewModel : ViewModel() {
     private var repo = MainFragmentRepo()
 
     val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
+    val isDriverActiveLiveData = MutableLiveData<IsActiveResponse>()
+    val isDriveActiveError = MutableLiveData<Int>()
     val getDriverStateLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse>()
     val orderQueueLiveData = MutableLiveData<List<QueueItem>>()
@@ -257,6 +260,21 @@ class MainFragmentViewModel : ViewModel() {
 
                 is APICallResult.Error<*> -> {
                     errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+    fun isDriverActive() {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.isDriverActive()) {
+                is APICallResult.Success<*> -> {
+                    isDriverActiveLiveData.postValue(response.data as IsActiveResponse)
+                }
+
+                is APICallResult.Error<*> -> {
+                    isDriveActiveError.postValue(response.toErrorMessage())
                 }
             }
 
