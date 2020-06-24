@@ -32,7 +32,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/iv_ic_wallet_main_header"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -43,7 +43,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tv_title_wallet_main_header"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -56,7 +56,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <ImageView
+        <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ib_back_header_wallet_main"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -64,8 +64,8 @@
             android:background="@color/transparent"
             android:contentDescription="@null"
             android:padding="20dp"
+            app:srcCompat="@drawable/back_yellow"
             android:visibility="gone"
-            android:src="@drawable/back_yellow"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -96,13 +96,13 @@
             android:id="@+id/tv_wallet_value_wallet_main"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            tools:text="100.50"
             android:textColor="@color/olive_drape"
             android:textSize="48sp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="100.50" />
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
@@ -125,7 +125,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnWithdraw">
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tv_recent_transaction_main_wallet"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -168,19 +168,19 @@
             tools:listitem="@layout/item_transaction_history" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnWithdraw"
         android:layout_width="200dp"
         android:layout_height="50dp"
-        android:textColor="@color/white"
-        android:paddingStart="10dp"
-        android:textAllCaps="false"
-        android:paddingEnd="10dp"
-        android:textStyle="bold"
-        android:textSize="17sp"
         android:layout_marginTop="22dp"
         android:background="@drawable/extra_rounded_yellow_orange"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
         android:text="@string/money_withdraw"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="17sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cl_wallet_value_main" />

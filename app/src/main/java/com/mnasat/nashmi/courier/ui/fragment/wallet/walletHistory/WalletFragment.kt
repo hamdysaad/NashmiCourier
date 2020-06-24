@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -154,13 +155,15 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     }
 
     private fun doRequest() {
+        Log.e(TAG, "doRequest: step1")
         model.getAvailableClaims()
     }
-
 
     private fun observeBanksResponse() {
         model.banksResponse.observe(viewLifecycleOwner, Observer {
             btnWithdraw.isEnabled = true
+
+            Log.e(TAG, "observeBanksResponse: " )
 
             if (it?.response == null) {
                 showNotAvailableDialog()
@@ -171,7 +174,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 return@Observer
             }
             if (walletValue == 0.0) {
-                doToast(requireContext(), context!!.getString(R.string.not_enough_balance))
+                doToast(requireContext(), requireContext().getString(R.string.not_enough_balance))
                 return@Observer
             }
             if (!withdrawOptionsDialog.isShowing)
@@ -181,7 +184,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
         model.banksResponseError.observe(viewLifecycleOwner, Observer {
             btnWithdraw.isEnabled = true
-            showNotAvailableDialog()
+            doToast(context!!, getString(it))
         })
     }
 
@@ -214,7 +217,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     }
 
     private fun observeWalletValueUpdate() {
-        sharedViewModel.walletValueLiveData.observe(activity!!, Observer {
+        sharedViewModel.walletValueLiveData.observe(requireActivity(), Observer {
             if (isAdded && it != null) {
                 tv_wallet_value_wallet_main.text = it.toString()
                 //if (NetworkingUtils.isNetworkConnected)

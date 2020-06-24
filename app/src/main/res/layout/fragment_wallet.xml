@@ -20,4 +20,6 @@
         layout="@layout/layout_wallet_transaction_history"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
+
+
 </com.sothree.slidinguppanel.SlidingUpPanelLayout>

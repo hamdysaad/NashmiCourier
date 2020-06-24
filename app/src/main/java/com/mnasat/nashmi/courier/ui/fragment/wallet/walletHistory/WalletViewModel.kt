@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -17,6 +18,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 
 class WalletViewModel : ViewModel() {
+
+    companion object{
+        var TAG = WalletViewModel::class.java.simpleName
+    }
 
     val repo = WalletRepo()
 
@@ -69,6 +74,7 @@ class WalletViewModel : ViewModel() {
             when (val response = repo.getAvailableClaims()) {
                 is APICallResult.Success<*> -> {
                     banksResponse.postValue(response.data as AvailableClaimsResponse)
+                    Log.e(TAG, "getAvailableClaims: " + response.data.response)
                 }
 
                 is APICallResult.Error<*> -> {
