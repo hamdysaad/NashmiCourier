@@ -169,16 +169,23 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     private fun observeGetBankAccountsLiveData() {
         model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
-            if (it != null && it.response != null) {
+            Log.d("TestingBank ", "observe")
+            if(it == null) return@Observer
+            if(it.response == null) return@Observer
+
                 if (it.response.items.isEmpty()) {
                     emptyViewContainer.visibility = View.VISIBLE
                     rvBankAccounts.visibility = View.GONE
+                    Log.d("TestingBank ", "items empty ")
+
                 } else {
+                    Log.d("TestingBank ", "items not empty ")
+
                     bankAccountsList.clear()
                     bankAccountsList.addAll(it.response.items)
                     bankAccountsAdapter?.notifyDataSetChanged()
                 }
-            }
+
         })
     }
 
@@ -186,6 +193,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
             try {
+                Log.d("TestingBank ", "onResult")
                 Log.d(TAG, "OnActivityResult")
                 if (NetworkingUtils.isNetworkConnected) {
                     model.getBankAccounts()

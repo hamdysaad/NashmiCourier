@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.bank
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -61,6 +62,8 @@ class BankAccountViewModel : ViewModel() {
     }
 
     fun getBankAccounts(): MutableLiveData<GetBankAccountsResponse> {
+        Log.d("TestingBank ", "getting bank accounts")
+
         repository!!.getBankAccounts(object : ResponseListener {
             override fun onFailure() {
 
