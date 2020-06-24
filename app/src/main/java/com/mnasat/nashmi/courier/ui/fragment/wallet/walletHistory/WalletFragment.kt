@@ -184,7 +184,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
         model.banksResponseError.observe(viewLifecycleOwner, Observer {
             btnWithdraw.isEnabled = true
-            showNotAvailableDialog()
+            doToast(context!!, getString(it))
         })
     }
 
