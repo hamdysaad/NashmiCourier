@@ -18,6 +18,7 @@ import androidx.annotation.RequiresApi
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -69,6 +70,7 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
+        MultipleOrderPrefs.init(applicationContext)
         instance = this
         context = applicationContext
 //        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")

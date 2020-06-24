@@ -29,6 +29,7 @@ import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import androidx.lifecycle.Observer
 import com.esafirm.imagepicker.features.ImagePicker
 import com.esafirm.imagepicker.features.ReturnMode
+import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import io.sentry.core.Sentry
@@ -170,6 +171,8 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
             FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
             model.sendIssueInvoice(ISSUE_INVOICE, issueInvoiceModel)
             FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
+            multipleInvoices.put(FastSave.getInstance().getString(ORDER_ID, ""), true)
+
         } catch (ex: NumberFormatException) {
             Sentry.captureException(ex)
         }

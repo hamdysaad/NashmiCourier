@@ -30,13 +30,14 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
-import com.crashlytics.android.Crashlytics
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
+import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -89,7 +90,6 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-import io.sentry.android.core.SentryAndroid
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
@@ -402,6 +402,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         instance = this
+        multipleInvoices = MultipleOrderPrefs.getInvoicesFromSharedPrefs()
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
@@ -585,7 +586,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 //        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
 //                BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
 
-        }catch (ex: Exception){
+        } catch (ex: Exception) {
             Sentry.captureException(ex)
         }
 
@@ -1209,6 +1210,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onDestroy() {
         super.onDestroy()
 
+        MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()
