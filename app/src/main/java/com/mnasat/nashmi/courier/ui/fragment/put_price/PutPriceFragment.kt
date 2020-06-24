@@ -146,7 +146,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
             }
             uploadPhoto -> {
                 try {
-                    openPickupImageDialog(this, activity!!)
+                    finalOpenPickupImageDialog(this@PutPriceFragment, activity!!)
                 } catch (e: SecurityException) {
                     Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
                 }
@@ -201,7 +201,11 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(activity!!, this@PutPriceFragment)
+            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(activity, 0)
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
@@ -227,10 +231,13 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
             else -> EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
+                    Log.d("TestingCamera ", "failed")
                     e!!.printStackTrace()
                 }
 
                 override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
+                    Log.d("TestingCamera ", "success")
+
                     val imagePath = imageFiles[0].absoluteFile.toString()
                     var bitmap = BitmapFactory.decodeFile(imagePath)
                     bitmap = BitmapUtils.rotateBitmap(imagePath, bitmap)
