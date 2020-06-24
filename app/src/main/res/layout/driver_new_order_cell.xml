@@ -46,7 +46,7 @@
                         android:layout_height="wrap_content"
                         android:minWidth="@dimen/_30sdp"
                         android:minHeight="@dimen/_30sdp"
-                        android:src="@drawable/ic_you2"
+                        android:src="@drawable/ic_shagardi_map_icon"
                         tools:ignore="ContentDescription" />
 
                     <TextView
@@ -307,7 +307,7 @@
                         android:layout_height="wrap_content"
                         android:minWidth="@dimen/_30sdp"
                         android:minHeight="@dimen/_30sdp"
-                        android:src="@drawable/ic_you2"
+                        android:src="@drawable/ic_shagardi_map_icon"
                         tools:ignore="ContentDescription" />
 
                     <TextView
