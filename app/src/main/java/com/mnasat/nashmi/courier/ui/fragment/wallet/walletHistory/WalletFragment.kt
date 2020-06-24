@@ -174,7 +174,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 return@Observer
             }
             if (walletValue == 0.0) {
-                doToast(requireContext(), context!!.getString(R.string.not_enough_balance))
+                doToast(requireContext(), requireContext().getString(R.string.not_enough_balance))
                 return@Observer
             }
             if (!withdrawOptionsDialog.isShowing)
@@ -217,7 +217,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     }
 
     private fun observeWalletValueUpdate() {
-        sharedViewModel.walletValueLiveData.observe(activity!!, Observer {
+        sharedViewModel.walletValueLiveData.observe(requireActivity(), Observer {
             if (isAdded && it != null) {
                 tv_wallet_value_wallet_main.text = it.toString()
                 //if (NetworkingUtils.isNetworkConnected)
