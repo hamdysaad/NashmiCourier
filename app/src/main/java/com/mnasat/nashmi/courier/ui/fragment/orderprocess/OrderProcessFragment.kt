@@ -173,7 +173,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             FastSave.getInstance().deleteValue(CLIENT_DATA)
             FastSave.getInstance().deleteValue(DELIVERY_FEE)
             FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
-            if(multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
+            if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
                 multipleInvoices.remove(FastSave.getInstance().getString(ORDER_ID, ""))
             FastSave.getInstance().deleteValue(ORDER_NUMBER)
         } catch (e: TypeCastException) {
@@ -252,6 +252,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private var userName: String = ""
     private var extraStoreFee: Double = 0.0
 
+    var isCash = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         //       (activity as MainActivity).launchServiceThroughBroadcast()
@@ -332,7 +333,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         observeSocketUpdateOrderStatus()
         observeUserOrderDeliveredConfirmation()
         observeUserOrderPaidConfirmation()
-
+        observeUserPaymentMethod()
     }
 
     private fun observeUserOrderPaidConfirmation() {
@@ -341,6 +342,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 //            includeOrderPayWalletStatus.visibility = View.VISIBLE
             // load data again from server
             mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+        })
+    }
+
+    private fun observeUserPaymentMethod() {
+        model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
+            if (it == null) return@Observer
+            isCash = false
         })
     }
 
@@ -634,7 +642,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun setIssueInvoice() {
         when {
             /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE*/
-                !getInvoiceOfCurrentOrder() && (step == 2 || step == 3)
+            !getInvoiceOfCurrentOrder() && (step == 2 || step == 3)
             ->
                 (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
@@ -969,9 +977,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         if (isWithRestrictions && step == 4) {
             if (!response.order.isDelivered) {
-                step--
-                OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-                return;
+                if (!isCash) {
+                    step--
+                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+                    return;
+                }
+
             }
 
             val isDriverInLocationRange = isDriverInRange(currentLatLng!!.latitude,
@@ -1409,9 +1420,10 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 easyWayLocation.onActivityResult(resultCode);
         }
     }
-    fun getInvoiceOfCurrentOrder():Boolean{
-        if(multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
-           return multipleInvoices.getValue(FastSave.getInstance().getString(ORDER_ID, ""))
+
+    fun getInvoiceOfCurrentOrder(): Boolean {
+        if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
+            return multipleInvoices.getValue(FastSave.getInstance().getString(ORDER_ID, ""))
 
         return false
     }
