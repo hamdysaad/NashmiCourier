@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -154,13 +155,15 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     }
 
     private fun doRequest() {
+        Log.e(TAG, "doRequest: step1")
         model.getAvailableClaims()
     }
-
 
     private fun observeBanksResponse() {
         model.banksResponse.observe(viewLifecycleOwner, Observer {
             btnWithdraw.isEnabled = true
+
+            Log.e(TAG, "observeBanksResponse: " )
 
             if (it?.response == null) {
                 showNotAvailableDialog()
