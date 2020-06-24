@@ -219,7 +219,7 @@ fun askForCameraPermissionInFragment(activity: Activity, fragment: Fragment) {
 fun finalOpenEasyCamera(fragment: androidx.fragment.app.Fragment, activity: Activity) {
     if(askForStoragePermissionInFragment(activity, fragment))
         askForCameraPermissionInFragment(activity, fragment)
-   
+
 
 
 

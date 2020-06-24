@@ -170,6 +170,7 @@ const val PUSH_NOTIFICATION_BACK = 45468
 const val CURRENT_ORDER_DETAILS = 670
 const val ORDER_CANCELLED = 12519
 const val IS_ISSUE_INVOICED = "is_issue_invoiced"
+const val INVOICE_MULTIPLE = "invoice_multiple"
 const val DRIVER_HAS_ORDER_ASSIGNED = "driver_has_order_assigned"
 const val DRIVER_DOESNT_HAVE_ORDER = "driver_doesnt_have_order"
 

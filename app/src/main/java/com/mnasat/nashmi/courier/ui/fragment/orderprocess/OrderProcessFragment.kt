@@ -41,6 +41,7 @@ import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
@@ -172,6 +173,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             FastSave.getInstance().deleteValue(CLIENT_DATA)
             FastSave.getInstance().deleteValue(DELIVERY_FEE)
             FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
+            if(multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
+                multipleInvoices.remove(FastSave.getInstance().getString(ORDER_ID, ""))
             FastSave.getInstance().deleteValue(ORDER_NUMBER)
         } catch (e: TypeCastException) {
             e.printStackTrace()
@@ -630,11 +633,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     private fun setIssueInvoice() {
         when {
-            FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (step == 2 || step == 3)
+            /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE*/
+                !getInvoiceOfCurrentOrder() && (step == 2 || step == 3)
             ->
                 (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
-            FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
+            /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE*/
+            getInvoiceOfCurrentOrder() ->
                 startActivity(Intent(activity, OrderDetailsActivity::class.java)
                         .putExtra(ORDER_ID, orderId))
 
@@ -950,10 +955,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun updateOrderState(isWithRestrictions: Boolean, isFromDashBoard: Boolean) {
-        val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
+//        val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
+        val isIssuedInvoiced = getInvoiceOfCurrentOrder()
 
         if (isWithRestrictions && step == 3) {
-            if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
+            if (!isIssuedInvoiced && orderPrice == ORDER_PRICE) {
                 step--
                 (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
                 return
@@ -978,7 +984,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 return;
             }
 
-            if (isIssuedInvoiced != TRUE && orderPrice == ORDER_PRICE) {
+            if (!isIssuedInvoiced && orderPrice == ORDER_PRICE) {
                 step--
                 (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
                 return
@@ -1402,6 +1408,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             LOCATION_SETTING_REQUEST_CODE ->
                 easyWayLocation.onActivityResult(resultCode);
         }
+    }
+    fun getInvoiceOfCurrentOrder():Boolean{
+        if(multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
+           return multipleInvoices.getValue(FastSave.getInstance().getString(ORDER_ID, ""))
+
+        return false
     }
 
 }
