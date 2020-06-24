@@ -234,6 +234,7 @@
                     android:paddingStart="5dp"
                     android:paddingTop="5dp"
                     android:paddingEnd="5dp"
+                    tools:visibility="visible"
                     android:paddingBottom="25dp"
                     android:visibility="gone"
                     tools:listitem="@layout/order_list_item">

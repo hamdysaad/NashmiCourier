@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
+import com.mnasat.nashmi.courier.data.ChatTypes
 
 
 class Message private constructor() {
@@ -16,16 +17,19 @@ class Message private constructor() {
         private set
     var senderImageUrl: String? = null
         private set
+    var imageUrl: String? = null
+        private set
     var senderType: Int? = null
         private set
 
 
     class Builder(private val mType: Int) {
         private var mMessage: Any? = null
-        private var mChatType: Int? = null
+        private var mChatType: Int = ChatTypes.ORDER_CHAT
         private var mTime: String? = null
         private var senderImageUrl: String? = null
         private var senderName: String? = null
+        private var imageUrl: String? = null
         private var mSenderType: Int? = null
 
 
@@ -65,6 +69,7 @@ class Message private constructor() {
             message.time = mTime
             message.senderType = mSenderType
             message.senderName = senderName
+            message.imageUrl = imageUrl
             message.senderImageUrl = senderImageUrl
             return message
         }

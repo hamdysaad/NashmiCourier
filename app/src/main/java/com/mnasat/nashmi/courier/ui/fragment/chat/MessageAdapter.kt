@@ -148,7 +148,9 @@ class MessageAdapter(
 
         when (message.type) {
             Message.TYPE_IMAGE_SEND, Message.TYPE_IMAGE_RECEIVED -> {
-                viewHolder.setImageMessage(message.message!!, message.chatType!!)
+
+                val imageUrl = if (message.imageUrl!=null) message.imageUrl else message.message
+                viewHolder.setImageMessage(imageUrl!!, message.chatType!!)
                 viewHolder.itemView.setOnClickListener {
                     listener.onImageItemClick(position, message.message as String, viewHolder)
                 }
