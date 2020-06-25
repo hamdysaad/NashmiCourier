@@ -524,6 +524,7 @@
     <string name="support">الدعم</string>
     <string name="string_ok">تم</string>
     <string name="i_ban_must_be_letters_or_numbers">الاي بان لابد ان يحتوي علي ارقام و حروف فقط.</string>
+    <string name="invoice_greater_than_zero">قيمة الفاتورة يجب ان تكون اعلي من 0</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
