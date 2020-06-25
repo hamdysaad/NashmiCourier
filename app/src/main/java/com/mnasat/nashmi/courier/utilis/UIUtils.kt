@@ -45,6 +45,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasCallPermission
 import java.io.ByteArrayOutputStream
 import kotlin.system.exitProcess
 

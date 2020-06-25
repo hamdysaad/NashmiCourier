@@ -16,7 +16,6 @@ object PermissionsUtils {
                 && ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
     }
 
-
     fun checkNetworkPermission(activity: Activity) {
         if (ActivityCompat.checkSelfPermission(
                         activity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
@@ -27,7 +26,6 @@ object PermissionsUtils {
             return
         }
     }
-
 
     fun hasCallPermission(activity: Activity): Boolean {
         if (ContextCompat.checkSelfPermission(activity,
@@ -48,7 +46,6 @@ object PermissionsUtils {
                     REQUEST_CALL_PERMISSIONS)
         }
     }
-
 
     fun checkLocationPermissions(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION)
@@ -83,6 +80,7 @@ object PermissionsUtils {
                 123
         )
     }
+
 
 }
 
