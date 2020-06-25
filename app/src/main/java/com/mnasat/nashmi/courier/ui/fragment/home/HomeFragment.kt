@@ -47,6 +47,7 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkLocationPermissions
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*

@@ -96,6 +96,8 @@ fun openPickupImageDialog(fragment: androidx.fragment.app.Fragment, activity: Ac
         openGallery(fragment)
         dialog.dismiss()
     }
+
+
     cameraView!!.setOnClickListener {
 //        openEasyCamera(fragment, context)
         openEasyCamera(fragment, activity)

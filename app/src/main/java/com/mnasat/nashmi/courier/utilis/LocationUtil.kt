@@ -11,6 +11,7 @@ import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import com.google.android.gms.location.LocationServices
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkLocationPermissions
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 

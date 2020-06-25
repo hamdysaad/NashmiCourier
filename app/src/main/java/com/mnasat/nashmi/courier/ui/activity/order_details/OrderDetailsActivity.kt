@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkNetworkPermission
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*

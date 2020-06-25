@@ -27,8 +27,8 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/dateContainer"
-            android:layout_width="76.0dp"
-            android:layout_height="80dp"
+            android:layout_width="70dp"
+            android:layout_height="74dp"
             android:layout_marginStart="15dp"
             android:layout_marginTop="10dp"
             android:background="@drawable/date_rounded_corners"
