@@ -646,6 +646,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun setIssueInvoice() {
+        if(orderType == OrderType.MERCHANT.toString())
+            return
         when {
             /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE*/
             !getInvoiceOfCurrentOrder() && (step == 2 || step == 3)
