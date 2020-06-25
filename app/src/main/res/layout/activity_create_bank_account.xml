@@ -335,7 +335,7 @@
                     android:elevation="5dp"
                     android:ems="10"
                     android:focusable="false"
-                    android:hint="@string/reyal"
+                    android:hint="@string/bank_currency"
                     android:paddingStart="15dp"
                     android:paddingTop="5dp"
                     android:paddingEnd="15dp"
