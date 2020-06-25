@@ -19,8 +19,7 @@ class Message private constructor() {
         private set
     var senderType: Int? = null
         private set
-    var isMe: Boolean? = null
-        private set
+
 
     class Builder(private val mType: Int) {
         private var mMessage: Any? = null
@@ -29,7 +28,6 @@ class Message private constructor() {
         private var senderImageUrl: String? = null
         private var senderName: String? = null
         private var mSenderType: Int? = null
-        private var mIsMe: Boolean? = null
 
 
         fun message(message: Any): Builder {
@@ -59,10 +57,7 @@ class Message private constructor() {
             mSenderType = senderType
             return this
         }
-        fun isMe(isMe: Boolean): Builder{
-            mIsMe = isMe
-            return this
-        }
+
 
         fun build(): Message {
             val message = Message()
@@ -73,7 +68,6 @@ class Message private constructor() {
             message.senderType = mSenderType
             message.senderName = senderName
             message.senderImageUrl = senderImageUrl
-            message.isMe = mIsMe
             return message
         }
     }

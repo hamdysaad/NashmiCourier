@@ -43,9 +43,9 @@ class MessageResponse : Serializable {
     @Expose
     var location: Location? = Location()
 
-    @SerializedName("isMe")
-    @Expose
-    var isMe: Boolean? = false
+//    @SerializedName("isMe")
+//    @Expose
+//    var isMe: Boolean? = false
 
     @SerializedName("senderName")
     @Expose

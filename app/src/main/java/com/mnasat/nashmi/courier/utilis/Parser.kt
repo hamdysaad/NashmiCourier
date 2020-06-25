@@ -210,7 +210,6 @@ object Parser {
         messageResponse.type = jsonObject.get("type").asInt
         messageResponse.isDriver = jsonObject.get("isDriver").asBoolean
         messageResponse.messageDate = jsonObject.get("messageDate").asString
-        messageResponse.isMe = jsonObject.get("isMe").asBoolean
         messageResponse.senderName = jsonObject.get("senderName").asString
         messageResponse.senderType = jsonObject.get("senderType").asInt
         if (!jsonObject.get("senderImageUrl").isJsonNull)

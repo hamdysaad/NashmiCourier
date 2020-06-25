@@ -6,26 +6,22 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.data.ChatTypes
+import com.mnasat.nashmi.courier.data.ShgardiUserType
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-
-import com.mnasat.nashmi.courier.socket.*
-import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.RECEIVER_CONST
+import com.mnasat.nashmi.courier.socket.DRIVER_CANCEL_ORDER
+import com.mnasat.nashmi.courier.socket.MessageRequest
+import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.socket.SEND_MESSAGE_GROUP
 import com.mnasat.nashmi.courier.utilis.*
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
-
-import kotlinx.coroutines.*
-import java.net.ConnectException
-import java.net.UnknownHostException
-import javax.net.ssl.SSLException
-import javax.net.ssl.SSLHandshakeException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 private var myJob: Job? = null
 
@@ -65,7 +61,7 @@ class ChatViewModel : ViewModel() {
                 var messageType = item.type
                 var messageBody: Any? = null
 
-                if (!item.isMe!!)
+                if (item.senderType != ShgardiUserType.DRIVER)
                     messageType = item.type * Message.RECEIVER_CONST
 
                 when (item.type) {
@@ -84,10 +80,9 @@ class ChatViewModel : ViewModel() {
                 }
 
                 val message = Message.Builder(messageType).message(messageBody!!)
-                        .time(item.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                        .time(item.messageDate.toTimeOnly()).chatType(ChatTypes.ORDER_CHAT)
                         .senderType(item.senderType!!)
                         .senderName(item.senderName!!)
-                        .isMe(item.isMe!!)
                         .senderImage(item.senderImageUrl).build()
                 messages.add(message)
             } catch (e: Exception) {
@@ -122,54 +117,50 @@ class ChatViewModel : ViewModel() {
         when (msgResponse.type) {
             MessageResponse.TEXT -> {
                 val senderType =
-                        if (msgResponse.isMe!!) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
+                        if (msgResponse.senderType == ShgardiUserType.DRIVER) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
 
 
                 Log.d("TestingMessage ", "viewModel " + msgResponse.senderType!!)
                 receivedMessage.postValue(
                         Message.Builder(senderType).message(msgResponse.message!!)
-                                .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                                .time(msgResponse.messageDate.toTimeOnly()).chatType(ChatTypes.ORDER_CHAT)
                                 .senderType(msgResponse.senderType!!).senderName(msgResponse.senderName!!)
-                                .isMe(msgResponse.isMe!!)
                                 .senderImage(msgResponse.senderImageUrl).build()
                 )
             }
 
             MessageResponse.IMAGE -> {
                 val senderType =
-                        if (msgResponse.isMe!!) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
+                        if (msgResponse.senderType == ShgardiUserType.DRIVER) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
 
                 receivedMessage.postValue(
                         Message.Builder(senderType).message(msgResponse.imageUrl!!)
-                                .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                                .time(msgResponse.messageDate.toTimeOnly()).chatType(ChatTypes.ORDER_CHAT)
                                 .senderType(msgResponse.senderType!!).senderName(msgResponse.senderName!!)
-                                .isMe(msgResponse.isMe!!)
                                 .senderImage(msgResponse.senderImageUrl).build()
                 )
 
             }
             MessageResponse.LOCATION -> {
                 val senderType =
-                        if (msgResponse.isMe!!) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
+                        if (msgResponse.senderType == ShgardiUserType.DRIVER) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
 
                 receivedMessage.postValue(
                         Message.Builder(senderType).message(msgResponse.location!!)
-                                .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                                .time(msgResponse.messageDate.toTimeOnly()).chatType(ChatTypes.ORDER_CHAT)
                                 .senderType(msgResponse.senderType!!).senderName(msgResponse.senderName!!)
-                                .isMe(msgResponse.isMe!!)
                                 .senderImage(msgResponse.senderImageUrl).build()
                 )
             }
 
             MessageResponse.VOICE -> {
                 val senderType =
-                        if (msgResponse.isMe!!) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
+                        if (msgResponse.senderType == ShgardiUserType.DRIVER) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
 
                 receivedMessage.postValue(
                         Message.Builder(senderType).message(msgResponse.voiceNoteUrl!!)
-                                .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.ORDER_CHAT)
+                                .time(msgResponse.messageDate.toTimeOnly()).chatType(ChatTypes.ORDER_CHAT)
                                 .senderType(msgResponse.senderType!!).senderName(msgResponse.senderName!!)
-                                .isMe(msgResponse.isMe!!)
                                 .senderImage(msgResponse.senderImageUrl).build()
                 )
             }
@@ -183,7 +174,6 @@ class ChatViewModel : ViewModel() {
     fun sendCancelReason(request: CancelOrderModel) {
         SignalRService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
-
 
 
     override fun onCleared() {

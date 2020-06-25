@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.data.ShgardiUserType
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_TEXT_SENT
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_VOICE_SEND
+import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
 import de.hdodenhof.circleimageview.CircleImageView
@@ -79,8 +80,7 @@ class MessageAdapter(
 
             ShgardiUserType.DRIVER -> {
 
-                viewHolder.mSenderName?.text =
-                        if (message.isMe!!) context.getString(R.string.you) else message.senderName.toString()
+                viewHolder.mSenderName?.text = context.getString(R.string.you)
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.saintpatrickblue))
                 viewHolder.mMessageView?.background =
                         context.getDrawable(R.drawable.chat_text_bg_driver)
@@ -89,8 +89,7 @@ class MessageAdapter(
             }
 
             ShgardiUserType.STORE -> {
-                viewHolder.mSenderName?.text =
-                        if (message.isMe!!) context.getString(R.string.you) else message.senderName.toString()
+                viewHolder.mSenderName?.text = message.senderName.toString()
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.white))
                 viewHolder.mMessageView?.background =
                         context.getDrawable(R.drawable.chat_text_bg_merchant)
@@ -98,8 +97,7 @@ class MessageAdapter(
             }
 
             ShgardiUserType.USER -> {
-                viewHolder.mSenderName?.text =
-                        if (message.isMe!!) context.getString(R.string.you) else message.senderName.toString()
+                viewHolder.mSenderName?.text = message.senderName.toString()
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.white))
                 viewHolder.mMessageView?.background =
                         context.getDrawable(R.drawable.chat_text_bg_user)
@@ -116,11 +114,9 @@ class MessageAdapter(
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
                 viewHolder.ivMessageChatPP?.background =
                         context.getDrawable(R.drawable.bg_border_user)
-                if (message.isMe!!) viewHolder.ivMessageChatLogo?.visibility = View.GONE
-                else {
+
                     viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
                     viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_user)
-                }
             }
 
             ShgardiUserType.DRIVER -> {
@@ -129,12 +125,7 @@ class MessageAdapter(
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
                 viewHolder.ivMessageChatPP?.background =
                         context.getDrawable(R.drawable.bg_border_courier)
-                if (message.isMe!!) viewHolder.ivMessageChatLogo?.visibility = View.GONE
-                else {
-                    viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
-                    viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_courier)
-
-                }
+                viewHolder.ivMessageChatLogo?.visibility = View.GONE
             }
 
             ShgardiUserType.STORE -> {
@@ -143,11 +134,9 @@ class MessageAdapter(
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
                 viewHolder.ivMessageChatPP?.background =
                         context.getDrawable(R.drawable.bg_border_merchant)
-                if (message.isMe!!) viewHolder.ivMessageChatLogo?.visibility = View.GONE
-                else {
                     viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
                     viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_merchant)
-                }
+
             }
         }
 
