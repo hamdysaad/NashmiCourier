@@ -215,8 +215,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 orderState.order?.pickupLocation?.latitude,
                 orderState.order?.pickupLocation?.longitude
         )
-        tvPlaceDistance.text = round(distanceToPickup, 1).toString()
-        tvDistanceFromCourierToClient.text = round(distanceToPickup, 1).toString()
+        try{
+            tvPlaceDistance.text = round(distanceToPickup, 1).toString()
+            tvDistanceFromCourierToClient.text = round(distanceToPickup, 1).toString()
+        }catch (e: Exception){
+            
+        }
 
 
 
