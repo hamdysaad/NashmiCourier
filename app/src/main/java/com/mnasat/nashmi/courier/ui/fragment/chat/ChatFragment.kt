@@ -166,8 +166,8 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
 
         ib_voice_chat.setOnTouchListener { v, event ->
-            if (!hasRecordPermission(activity!!)) {
-                requestRecordPermission(activity!!)
+            if (!PermissionsUtils.hasRecordPermission(requireActivity())) {
+                PermissionsUtils.requestRecordPermission(requireActivity())
                 return@setOnTouchListener false
             }
 
