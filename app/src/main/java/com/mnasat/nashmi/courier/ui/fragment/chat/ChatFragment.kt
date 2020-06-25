@@ -417,9 +417,11 @@ class ChatFragment : androidx.fragment.app.Fragment(),
                 shareLocation()
             }
 
+
             ib_image_chat_horizontal -> {
-                selectImage()
+                openPickupImageDialog(this, requireActivity())
             }
+
         }
     }
 
