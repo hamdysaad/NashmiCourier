@@ -348,7 +348,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun observeUserPaymentMethod() {
         model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
-            isCash = false
+            try {
+                if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, ""))
+                    isCash = false
+            } catch (e: Exception) {
+
+            }
+
         })
     }
 

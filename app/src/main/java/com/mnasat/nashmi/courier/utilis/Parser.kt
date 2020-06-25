@@ -253,6 +253,10 @@ object Parser {
         return jsonObject.get("status").asInt
 
     }
+    fun getOrderId(jsonObject: JsonObject): String {
+        return jsonObject.get("orderId").asString
+
+    }
 
     fun getCompensationQuestions(response: GetCompensationQuestionsResponse?): ArrayList<Question>? {
         val questions = arrayListOf<Question>()
