@@ -17,7 +17,7 @@ object MultipleOrderPrefs {
 
     fun getInvoicesFromSharedPrefs(): java.util.HashMap<String, Boolean> {
         if (!sharedPreference.getString("multipleInvoices", "").isNullOrEmpty()) {
-            val type: Type = object : TypeToken<HashMap<String?, Pair<String, Boolean>?>?>() {}.type
+            val type: Type = object : TypeToken<HashMap<String?, Boolean?>?>(){}.type
             return Gson().fromJson(sharedPreference.getString("multipleInvoices", ""), type)
         }
         return hashMapOf()

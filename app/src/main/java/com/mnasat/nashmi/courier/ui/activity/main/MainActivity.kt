@@ -404,7 +404,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         instance = this
-        multipleInvoices = MultipleOrderPrefs.getInvoicesFromSharedPrefs()
+
+        try {
+            multipleInvoices = MultipleOrderPrefs.getInvoicesFromSharedPrefs()
+
+        } catch (e: Exception) {
+
+        }
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
@@ -468,10 +474,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         //     launchServiceThroughBroadcast()
 
     }
-    private fun observeIsDriverActive(){
+
+    private fun observeIsDriverActive() {
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
-            if(it == null) return@Observer
-            if(it.response == null) return@Observer
+            if (it == null) return@Observer
+            if (it.response == null) return@Observer
             IdentityDialog().showDialog(this, it.response.isActive)
 
 
@@ -1222,7 +1229,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onDestroy() {
         super.onDestroy()
 
-        MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
+        try {
+            MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
+
+        } catch (e: Exception) {
+
+        }
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()
