@@ -11,8 +11,8 @@
 
     <include
         android:id="@+id/appToolbar"
-        layout="@layout/custom_toolbar"
-        />
+        layout="@layout/custom_toolbar" />
+
 
     <FrameLayout
         android:layout_width="match_parent"

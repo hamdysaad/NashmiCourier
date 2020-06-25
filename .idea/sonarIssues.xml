@@ -88,6 +88,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/faq/FaqFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/hegazy/dialogs/kotlin/SelectCurrencyDialog.kt">
           <value>
             <set />
@@ -193,6 +198,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/custom_toolbar.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/driver_new_order_cell.xml">
           <value>
             <set />
@@ -203,12 +213,22 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/fragment_faq.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/fragment_home.xml">
           <value>
             <set />
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/fragment_main.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/fragment_order_process.xml">
           <value>
             <set />
           </value>
@@ -229,6 +249,11 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/my_orders_list_item.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/order_details_item.xml">
           <value>
             <set />
           </value>
@@ -343,7 +368,17 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/hr portal/HR-PORTAL - v4-SOAP_2/HR-PORTAL - v4-redesign/app/src/main/java/com/softexsw/hr_portal/LoginActivity.java">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/../../SOftex/hr portal/HR-PORTAL - v4-SOAP_2/HR-PORTAL - v4-redesign/app/src/main/java/com/softexsw/hr_portal/Notes">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/hr portal/HR-PORTAL - v4-SOAP_2/HR-PORTAL - v4-redesign/app/src/main/java/com/softexsw/hr_portal/constants/Constants.java">
           <value>
             <set />
           </value>
