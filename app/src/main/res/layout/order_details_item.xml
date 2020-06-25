@@ -6,7 +6,10 @@
     android:layout_height="wrap_content"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="@dimen/_8sdp">
+    android:paddingStart="@dimen/_8sdp"
+    android:paddingEnd="@dimen/_8sdp"
+    android:paddingTop="@dimen/_5sdp"
+    >
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -32,7 +35,7 @@
             android:padding="@dimen/_5sdp"
             android:text="Hey Hey"
             android:textColor="@color/liver"
-            android:textSize="@dimen/_15ssp"
+            android:textSize="@dimen/_14ssp"
             app:layout_constraintBottom_toTopOf="parent"
             app:layout_constraintEnd_toStartOf="@id/tvQuantity"
             app:layout_constraintStart_toEndOf="@id/ivOrderImage"

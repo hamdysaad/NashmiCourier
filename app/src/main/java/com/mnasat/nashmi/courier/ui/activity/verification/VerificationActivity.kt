@@ -1,7 +1,5 @@
 package com.mnasat.nashmi.courier.ui.activity.verification
 
-/*import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.identity.Registration*/
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Intent
