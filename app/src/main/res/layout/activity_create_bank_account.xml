@@ -2,8 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
     android:id="@+id/mainContainerBank"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
 
@@ -42,7 +42,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintVertical_bias="1.0">
 
-                <ImageView
+                <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/imageView20"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
                     tools:ignore="ContentDescription" />
 
 
-                <TextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/textView37"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -87,15 +87,15 @@
             app:layout_constraintTop_toBottomOf="@+id/ivBack" />
 
         <LinearLayout
-            android:textDirection="locale"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
             android:layout_marginEnd="@dimen/_20sdp"
             android:gravity="center_vertical"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:textDirection="locale">
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvFullName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -108,7 +108,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/view8" />
 
 
-            <EditText
+            <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/etFullName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -142,7 +142,7 @@
             android:gravity="center_vertical"
             android:orientation="vertical">
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvBankNameDummy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -164,17 +164,18 @@
                 android:orientation="horizontal"
                 android:padding="@dimen/_2sdp">
 
-                <ImageView
+                <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="@dimen/_25sdp"
                     android:layout_height="@dimen/_25sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:padding="@dimen/_5sdp"
+                    app:srcCompat="@drawable/menu_white"
                     android:scaleType="centerCrop"
                     android:src="@drawable/menu_white" />
 
 
-                <EditText
+                <androidx.appcompat.widget.AppCompatEditText
                     android:id="@+id/etBankName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -206,7 +207,7 @@
             android:gravity="center_vertical"
             android:orientation="vertical">
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvAccountNo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -218,7 +219,7 @@
                 app:layout_constraintStart_toStartOf="@+id/etBankName"
                 app:layout_constraintTop_toBottomOf="@+id/etBankName" />
 
-            <EditText
+            <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/etAccountNumber"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -252,7 +253,7 @@
             android:orientation="vertical">
 
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvIBAN"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -264,7 +265,7 @@
                 app:layout_constraintStart_toStartOf="@+id/etAccountNumber"
                 app:layout_constraintTop_toBottomOf="@+id/etAccountNumber" />
 
-            <EditText
+            <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/etIBAN"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -295,7 +296,7 @@
             android:gravity="center_vertical"
             android:orientation="vertical">
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvBankCurrency"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -317,17 +318,19 @@
                 android:orientation="horizontal"
                 android:padding="@dimen/_2sdp">
 
-                <ImageView
+                <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="@dimen/_25sdp"
                     android:layout_height="@dimen/_25sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:padding="@dimen/_5sdp"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/menu_white" />
+                    android:src="@drawable/menu_white"
+                    app:srcCompat="@drawable/menu_white"
+                    />
 
 
-                <EditText
+                <androidx.appcompat.widget.AppCompatEditText
                     android:id="@+id/etBanCurrency"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -351,15 +354,15 @@
             </LinearLayout>
         </LinearLayout>
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnSave"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
             android:layout_marginTop="60dp"
             android:layout_marginBottom="25dp"
             android:background="@drawable/yellow_cornered_btn"
             android:text="@string/save"
-            android:layout_gravity="center_horizontal"
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:layout_constraintEnd_toEndOf="@+id/etIBAN"

@@ -545,5 +545,6 @@
   <string name="client_confirm_order">The customer confirmed the order, you can end the order now</string>
   <string name="support">support</string>
   <string name="string_ok">Ok</string>
+    <string name="i_ban_must_be_letters_or_numbers">IBAN must contains letters or numbers.</string>
 </resources>
 

@@ -523,6 +523,7 @@
     <string name="client_confirm_order">العميل أكد استيلام الطلب يمكنك انهاء الطلب الان</string>
     <string name="support">الدعم</string>
     <string name="string_ok">تم</string>
+    <string name="i_ban_must_be_letters_or_numbers">الاي بان لابد ان يحتوي علي ارقام و حروف فقط.</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

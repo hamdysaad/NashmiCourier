@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.activity.bank
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
 import android.text.InputType
 import android.util.Log
 import android.view.View
@@ -77,20 +78,20 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
                     this@CreateBankAccount,
                     currencies,
                     object : SelectCurrencyDialog.SelectCurrencyListener {
-                        override fun onSelectCurrency(currency: CurrenciesResponse, pos : Int) {
-                            if (!currency.isActive){
+                        override fun onSelectCurrency(currency: CurrenciesResponse, pos: Int) {
+                            if (!currency.isActive) {
                                 doToast(this@CreateBankAccount, getString(R.string.currency_is_not_supported))
                                 return
                             }
                             selectedItemInAdapter = currency.id
                             etBanCurrency.setText(currency.name)
                             selectedCurrencyItem = currency.id
-                            Log.d("SelectedPosition ", "in activity "+pos.toString())
-                            Log.d("SelectedPosition ", "in activity "+selectedItemInAdapter.toString())
+                            Log.d("SelectedPosition ", "in activity " + pos.toString())
+                            Log.d("SelectedPosition ", "in activity " + selectedItemInAdapter.toString())
 
                         }
                     },
-            selectedItemInAdapter)
+                    selectedItemInAdapter)
 
         })
     }
@@ -159,6 +160,8 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
     }
 
     private fun validate(): Boolean {
+
+
         if (!isInternetConnected(this)) {
             showErrorToast(this, getString(R.string.no_internet_connection))
             return false
@@ -182,6 +185,15 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             return false
         }
 
+
+        if (!checkIsLetterOrDigit(etIBAN.text)) {
+            etIBAN.error = getString(R.string.i_ban_must_be_letters_or_numbers)
+            return false
+        }
+//        Log.e(TAG, "validate: " + checkIsLetterOrDigit(etIBAN.text))
+
+
+
         if (etAccountNumber.text.toString().trim().length < 10) {
             etAccountNumber.error = getString(R.string.min_10)
             return false
@@ -191,6 +203,7 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
             etAccountNumber.error = getString(R.string.max_60)
             return false
         }
+
         if (selectedCurrencyItem.isEmpty()) {
             Log.d("TestingCurrency", "currency validation" + selectedCurrencyItem.toString())
             doToast(this@CreateBankAccount, getString(R.string.please_select_currency))
@@ -201,5 +214,20 @@ class CreateBankAccount : BaseActivity(), View.OnClickListener, BanksListDialog.
 
         return true
     }
+
+    private fun checkIsLetterOrDigit(text: Editable?): Boolean {
+        if (text.toString() == null) // checks if the String is null {
+            return false;
+        val len = text!!.length
+        for (i in 0 until len step 1) {
+            // checks whether the character is neither a letter nor a digit
+            // if it is neither a letter nor a digit then it will return false
+            if ((!Character.isLetterOrDigit(text.toString().toCharArray()[i]))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 
 }

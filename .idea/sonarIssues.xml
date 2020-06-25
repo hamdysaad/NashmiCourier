@@ -28,6 +28,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/activity/bank/CreateBankAccount.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/activity/base/NashmiApplication.kt">
           <value>
             <set />
@@ -133,6 +138,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/activity_create_bank_account.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/driver_new_order_cell.xml">
           <value>
             <set />
@@ -164,6 +174,11 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/my_orders_list_item.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/values-ar/strings.xml">
           <value>
             <set />
           </value>
@@ -269,6 +284,16 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/../../SOftex/cotton_and_more/app/src/main/res/layout/dialog_selected_item.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/hr portal/HR-PORTAL - v4-SOAP_2/HR-PORTAL - v4-redesign/app/src/main/java/com/softexsw/hr_portal/Notes">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/hr portal/HR-PORTAL - v4-redesign/app/src/main/java/com/softexsw/hr_portal/Rest/ApiClient.java">
           <value>
             <set />
           </value>

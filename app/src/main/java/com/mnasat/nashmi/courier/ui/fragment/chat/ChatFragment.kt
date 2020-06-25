@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
 
-//import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.fileConverter
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
@@ -69,11 +68,8 @@ import kotlin.collections.ArrayList
 
 const val NORMAL_ORDER = "1"
 
-class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener, MessageAdapter.ChatImageClickListener {
-
-    override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
-        mListener?.onChatFragmentInteract(PHOTO_VIEW, imgPath)
-    }
+class ChatFragment : androidx.fragment.app.Fragment(),
+        ChatActionsDialog.ChatActionsListener, View.OnClickListener, MessageAdapter.ChatImageClickListener {
 
     interface OnChatFragmentInteract {
         fun onChatFragmentInteract()
@@ -81,76 +77,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         fun onChatFragmentInteract(type: Int, imgPath: String)
         fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int)
     }
-
-    override fun onChatActionsInteraction(type: Int) {
-
-        when (type) {
-            SELECT_IMAGE -> {
-                selectImage()
-            }
-            ISSUING_INVOICE -> {
-                when {
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (stepNumber == 2 || stepNumber == 3)
-
-                    -> {
-                        (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
-                    }
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
-                        Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
-
-                    else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
-                }
-            }
-            SHARE_LOCATION -> {
-
-                shareLocation()
-
-            }
-            CANCEL_ORDER -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    val cancelOrderDialog = CancelOrderDialog()
-                    cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.ConfirmOrderCanclationListener {
-                        override fun onConfirm(reason: OrderCancelReason, extra: String?) {
-                            val cancelOrder = CancelOrderModel()
-                            cancelOrder.orderId = user?.order?.id
-                            cancelOrder.cancellationReasonId = "" + reason.id
-                            if (!extra.isNullOrEmpty()) {
-                                cancelOrder.CancellationReasonDesc = extra
-                            }
-                            model.sendCancelReason(cancelOrder)
-                            FastSave.getInstance().deleteValue(ORDER_ID)
-                            mListener?.onChatFragmentInteract(CANCEL_ORDER)
-                        }
-                    }, orderType.toInt(), stepNumber)
-                } else
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-            MAKE_COMPLAINT -> {
-                mListener?.onChatFragmentInteract(orderNumber, orderId, orderType.toInt())
-            }
-            CURRENT_ORDER_DETAILS -> {
-                val orderDetailsDialog = OrderDetailsDialog()
-                if (user?.items != null) {
-                    orderDetailsDialog.showDialog(activity!!, user?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
-
-                        override fun onOrderDetailsInteraction(reasonId: Int) {
-
-                        }
-
-                    })
-                } else {
-                    orderDetailsDialog.showDialog(activity!!, user?.order?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
-
-                        override fun onOrderDetailsInteraction(reasonId: Int) {
-
-                        }
-
-                    })
-                }
-            }
-        }
-    }
-
 
     private var mAdapter: RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
@@ -304,7 +230,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         ib_location_chat_horizontal.setOnClickListener(this)
     }
 
-
     private fun setUserData() {
         if (userData != null) {
             tvOwnerName.text = userData!!.fullName
@@ -324,7 +249,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         }
     }
-
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
@@ -542,7 +466,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         // if (!RecordHelper.permissionToRecordAccepted) activity!!.finish()
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
         if (resultCode != Activity.RESULT_OK) {
             return
@@ -601,7 +524,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             })
         }
     }
-
 
     override fun onResume() {
         super.onResume()
@@ -665,6 +587,78 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         }
     }
 
+    override fun onChatActionsInteraction(type: Int) {
+
+        when (type) {
+            SELECT_IMAGE -> {
+                selectImage()
+            }
+            ISSUING_INVOICE -> {
+                when {
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (stepNumber == 2 || stepNumber == 3)
+
+                    -> {
+                        (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
+                    }
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
+                        Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
+
+                    else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+                }
+            }
+            SHARE_LOCATION -> {
+
+                shareLocation()
+
+            }
+            CANCEL_ORDER -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    val cancelOrderDialog = CancelOrderDialog()
+                    cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.ConfirmOrderCanclationListener {
+                        override fun onConfirm(reason: OrderCancelReason, extra: String?) {
+                            val cancelOrder = CancelOrderModel()
+                            cancelOrder.orderId = user?.order?.id
+                            cancelOrder.cancellationReasonId = "" + reason.id
+                            if (!extra.isNullOrEmpty()) {
+                                cancelOrder.CancellationReasonDesc = extra
+                            }
+                            model.sendCancelReason(cancelOrder)
+                            FastSave.getInstance().deleteValue(ORDER_ID)
+                            mListener?.onChatFragmentInteract(CANCEL_ORDER)
+                        }
+                    }, orderType.toInt(), stepNumber)
+                } else
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            }
+            MAKE_COMPLAINT -> {
+                mListener?.onChatFragmentInteract(orderNumber, orderId, orderType.toInt())
+            }
+            CURRENT_ORDER_DETAILS -> {
+                val orderDetailsDialog = OrderDetailsDialog()
+                if (user?.items != null) {
+                    orderDetailsDialog.showDialog(activity!!, user?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
+
+                        override fun onOrderDetailsInteraction(reasonId: Int) {
+
+                        }
+
+                    })
+                } else {
+                    orderDetailsDialog.showDialog(activity!!, user?.order?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
+
+                        override fun onOrderDetailsInteraction(reasonId: Int) {
+
+                        }
+
+                    })
+                }
+            }
+        }
+    }
+
+    override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
+        mListener?.onChatFragmentInteract(PHOTO_VIEW, imgPath)
+    }
 
     fun reListenOnReceiveMessage() {
         //listen on internet connectivity
