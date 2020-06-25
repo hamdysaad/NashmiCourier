@@ -201,7 +201,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
                     //ignore record less than 2 second
                     if (voiceDuration < 2) {
-                        doToast(context!!, getString(R.string.hold_to_record))
+                        doToast(requireContext(), getString(R.string.hold_to_record))
                         voiceDuration = 0
                         return@setOnTouchListener false
                     }

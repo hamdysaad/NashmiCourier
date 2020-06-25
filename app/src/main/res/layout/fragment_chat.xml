@@ -382,17 +382,16 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <!--voice footer-->
-        <include
-            android:id="@+id/include_order_chat_voice_record"
-            layout="@layout/layout_chat_voice_record"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
+    <!--voice footer-->
+    <include
+        android:id="@+id/include_order_chat_voice_record"
+        layout="@layout/layout_chat_voice_record"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/cl_footer_frame_chat"
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
