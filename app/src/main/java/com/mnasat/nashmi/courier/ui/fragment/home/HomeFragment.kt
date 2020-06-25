@@ -219,7 +219,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             tvPlaceDistance.text = round(distanceToPickup, 1).toString()
             tvDistanceFromCourierToClient.text = round(distanceToPickup, 1).toString()
         }catch (e: Exception){
-            
+
         }
 
 

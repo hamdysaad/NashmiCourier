@@ -13,24 +13,23 @@ class Message private constructor() {
         private set
     var time: String? = null
         private set
-    var senderName: String? = null
+    var senderName: Any? = null
         private set
-    var senderImageUrl: String? = null
-        private set
-    var imageUrl: String? = null
+    var senderImageUrl: Any? = null
         private set
     var senderType: Int? = null
         private set
-
+    var isMe: Boolean? = null
+        private set
 
     class Builder(private val mType: Int) {
         private var mMessage: Any? = null
-        private var mChatType: Int = ChatTypes.ORDER_CHAT
+        private var mChatType: Int? = null
         private var mTime: String? = null
         private var senderImageUrl: String? = null
         private var senderName: String? = null
-        private var imageUrl: String? = null
         private var mSenderType: Int? = null
+        private var mIsMe: Boolean? = null
 
 
         fun message(message: Any): Builder {
@@ -60,6 +59,10 @@ class Message private constructor() {
             mSenderType = senderType
             return this
         }
+        fun isMe(isMe: Boolean): Builder{
+            mIsMe = isMe
+            return this
+        }
 
         fun build(): Message {
             val message = Message()
@@ -69,8 +72,8 @@ class Message private constructor() {
             message.time = mTime
             message.senderType = mSenderType
             message.senderName = senderName
-            message.imageUrl = imageUrl
             message.senderImageUrl = senderImageUrl
+            message.isMe = mIsMe
             return message
         }
     }

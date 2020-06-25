@@ -3,9 +3,6 @@ package com.mnasat.nashmi.courier.ui.fragment.chat
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.ColorStateList
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Matrix
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Build
@@ -19,20 +16,15 @@ import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
 import com.bumptech.glide.Glide
-import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.data.ShgardiUserType
-import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
-import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_TEXT_SENT
+import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_VOICE_SEND
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
-import com.squareup.picasso.Picasso
 import de.hdodenhof.circleimageview.CircleImageView
-import kotlinx.coroutines.*
 import java.io.IOException
-import java.lang.Runnable
-import java.net.URL
 import java.util.*
 
 
@@ -86,6 +78,9 @@ class MessageAdapter(
         when (message.senderType) {
 
             ShgardiUserType.DRIVER -> {
+
+                viewHolder.mSenderName?.text =
+                        if (message.isMe!!) context.getString(R.string.you) else message.senderName.toString()
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.saintpatrickblue))
                 viewHolder.mMessageView?.background =
                         context.getDrawable(R.drawable.chat_text_bg_driver)
@@ -94,7 +89,8 @@ class MessageAdapter(
             }
 
             ShgardiUserType.STORE -> {
-                viewHolder.mSenderName?.text = message.senderName.toString()
+                viewHolder.mSenderName?.text =
+                        if (message.isMe!!) context.getString(R.string.you) else message.senderName.toString()
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.white))
                 viewHolder.mMessageView?.background =
                         context.getDrawable(R.drawable.chat_text_bg_merchant)
@@ -102,14 +98,13 @@ class MessageAdapter(
             }
 
             ShgardiUserType.USER -> {
-                viewHolder.mSenderName?.text = message.senderName.toString()
+                viewHolder.mSenderName?.text =
+                        if (message.isMe!!) context.getString(R.string.you) else message.senderName.toString()
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.white))
                 viewHolder.mMessageView?.background =
                         context.getDrawable(R.drawable.chat_text_bg_user)
 
             }
-
-
 
         }
 
@@ -121,7 +116,11 @@ class MessageAdapter(
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
                 viewHolder.ivMessageChatPP?.background =
                         context.getDrawable(R.drawable.bg_border_user)
-                viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_user)
+                if (message.isMe!!) viewHolder.ivMessageChatLogo?.visibility = View.GONE
+                else {
+                    viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
+                    viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_user)
+                }
             }
 
             ShgardiUserType.DRIVER -> {
@@ -130,8 +129,12 @@ class MessageAdapter(
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
                 viewHolder.ivMessageChatPP?.background =
                         context.getDrawable(R.drawable.bg_border_courier)
-                viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_courier)
+                if (message.isMe!!) viewHolder.ivMessageChatLogo?.visibility = View.GONE
+                else {
+                    viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
+                    viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_courier)
 
+                }
             }
 
             ShgardiUserType.STORE -> {
@@ -140,7 +143,11 @@ class MessageAdapter(
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
                 viewHolder.ivMessageChatPP?.background =
                         context.getDrawable(R.drawable.bg_border_merchant)
-                viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_merchant)
+                if (message.isMe!!) viewHolder.ivMessageChatLogo?.visibility = View.GONE
+                else {
+                    viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
+                    viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_merchant)
+                }
             }
         }
 
@@ -148,9 +155,7 @@ class MessageAdapter(
 
         when (message.type) {
             Message.TYPE_IMAGE_SEND, Message.TYPE_IMAGE_RECEIVED -> {
-
-                val imageUrl = if (message.imageUrl!=null) message.imageUrl else message.message
-                viewHolder.setImageMessage(imageUrl!!, message.chatType!!)
+                viewHolder.setImageMessage(message.message!!, message.chatType!!)
                 viewHolder.itemView.setOnClickListener {
                     listener.onImageItemClick(position, message.message as String, viewHolder)
                 }
@@ -189,20 +194,23 @@ class MessageAdapter(
                 }
             }
 
+
         }
 
         //support chat
         if (message.chatType == ChatTypes.SUPPORT_CHAT) {
             viewHolder.ivMessageChatLogo?.visibility = View.GONE
-            if (message.type in Message.TYPE_TEXT_SENT..Message.TYPE_VOICE_SEND) {
-                val profilePicURL = PrefsUtils.getUserInfo(context).profilePictureUrl
+            if (message.type in TYPE_TEXT_SENT..TYPE_VOICE_SEND) {
+                val profilePicURL = PrefsUtils.getUserInfo(context).profilePicturePath
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
             } else {
                 viewHolder.ivMessageChatPP?.setBackgroundResource(R.drawable.ic_chat_session)
                 viewHolder.mSenderName?.text = context.getString(R.string.support)
 
             }
+
         }
+
     }
 
 
@@ -365,7 +373,6 @@ class MessageAdapter(
 
     }
 
-    @SuppressLint("ResourceAsColor")
     private fun adjustVoicePlayerBasedOnType(viewHolder: ViewHolder, message: Message) {
         when (message.senderType) {
             ShgardiUserType.STORE -> {

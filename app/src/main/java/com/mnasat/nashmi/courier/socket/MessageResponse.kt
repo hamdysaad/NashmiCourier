@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.data.ShgardiUserType
 import java.io.Serializable
 
-class MessageResponse() : Serializable {
+class MessageResponse : Serializable {
 
     @SerializedName("orderId")
     @Expose
@@ -27,25 +27,21 @@ class MessageResponse() : Serializable {
     @Expose
     var isDriver: Boolean = false
 
-    @SerializedName("imageBase64")
-    @Expose
-    var imageBase64: String? = null
-
     @SerializedName("imageUrl")
     @Expose
     var imageUrl: String? = null
 
-    @SerializedName("location")
+    @SerializedName("messageDate")
     @Expose
-    var location: Location? = Location()
+    var messageDate: String = ""
 
     @SerializedName("voiceNoteUrl")
     @Expose
     var voiceNoteUrl: String? = null
 
-    @SerializedName("messageDate")
+    @SerializedName("location")
     @Expose
-    var messageDate: String = ""
+    var location: Location? = Location()
 
     @SerializedName("isMe")
     @Expose
@@ -57,13 +53,14 @@ class MessageResponse() : Serializable {
 
     @SerializedName("senderType")
     @Expose
-    var senderType: Int? = ShgardiUserType.DRIVER
+    var senderType: Int? = ShgardiUserType.STORE
 
     @SerializedName("senderImageUrl")
     @Expose
     var senderImageUrl: String? = null
 
-    inner class Location() {
+
+    inner class Location {
         @SerializedName("latitude")
         @Expose
         var latitude: Double = 0.0
