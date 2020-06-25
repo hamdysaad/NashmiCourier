@@ -41,6 +41,7 @@ import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
@@ -69,6 +70,7 @@ import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
+import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -253,6 +255,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private var userName: String = ""
     private var extraStoreFee: Double = 0.0
 
+    var orderPaymentType = -1
     var isCash = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -350,8 +353,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             try {
-                if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, ""))
-                    isCash = false
+                if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
+                    orderPaymentType = Parser.getPaymentType(it)
+                    isCash = when (orderPaymentType) {
+                        PaymentType.Cash -> true
+                        else -> false
+                    }
+                }
             } catch (e: Exception) {
 
             }
@@ -647,7 +655,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun setIssueInvoice() {
-        if(orderType == OrderType.MERCHANT.toString())
+        if (orderType == OrderType.MERCHANT.toString())
             return
         when {
             /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE*/
@@ -869,6 +877,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     tvClientConfirmOrder.visibility = View.VISIBLE
                     cv_info_process_order.visibility = View.GONE
                 } else if (response.order.isPaid) {
+                    when (orderPaymentType) {
+                        PaymentType.NWallet -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
+                        else -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
+                    }
+
                     includeOrderPayWalletStatus.visibility = View.VISIBLE
                     cv_info_process_order.visibility = View.GONE
 

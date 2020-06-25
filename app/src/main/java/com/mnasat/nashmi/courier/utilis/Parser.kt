@@ -258,6 +258,11 @@ object Parser {
 
     }
 
+    fun getPaymentType(jsonObject: JsonObject): Int {
+        return jsonObject.get("paymentType").asInt
+
+    }
+
     fun getCompensationQuestions(response: GetCompensationQuestionsResponse?): ArrayList<Question>? {
         val questions = arrayListOf<Question>()
         response!!.response.forEach {
