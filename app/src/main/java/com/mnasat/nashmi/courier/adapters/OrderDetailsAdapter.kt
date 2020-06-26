@@ -41,8 +41,8 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.tvQuantity.text = items[position].quantity.toString()
 
-        //holder.tvDetails.text = items[position].name
-        holder.tvDetails.text = "العربيه جروب"
+        holder.tvDetails.text = items[position].name
+//        holder.tvDetails.text = "العربيه جروب"
 
 
         if (items[position].imageUrl != null && items[position].imageUrl.isNotEmpty()) {
