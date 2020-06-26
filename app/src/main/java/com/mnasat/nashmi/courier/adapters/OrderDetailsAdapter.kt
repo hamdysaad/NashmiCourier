@@ -42,7 +42,6 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         holder.tvQuantity.text = items[position].quantity.toString()
 
         holder.tvDetails.text = items[position].name
-//        holder.tvDetails.text = "العربيه جروب"
 
 
         if (items[position].imageUrl != null && items[position].imageUrl.isNotEmpty()) {
