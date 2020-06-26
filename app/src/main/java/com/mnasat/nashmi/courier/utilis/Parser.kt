@@ -42,7 +42,7 @@ object Parser {
             store.phoneNumber = storeInfo.getString("phoneNumber").toString()
             store.profilePictureUrl = storeInfo.getString("profilePictureUrl")
             store.rate = storeInfo.getDouble("rate")
-            response.store = store
+            order.store = store
         }
 
         //parse user info
@@ -58,7 +58,7 @@ object Parser {
 
         //parse Items
         val userItems = jsonObject?.getJSONArray("items") as JSONArray
-        for (i in 0 until userItems!!.length()) {
+        for (i in 0 until userItems.length()) {
 
             val item = userItems.getJSONObject(i)
             val orderId = item.getString("orderId")
@@ -79,7 +79,7 @@ object Parser {
         order.items = items
 
         var pickupLocation: JSONObject? = null
-        if (jsonObject?.get("pickupLocation") != null)
+        if (jsonObject.get("pickupLocation") != null)
             pickupLocation = jsonObject.get("pickupLocation") as JSONObject
         val pickUpLong = pickupLocation?.get("longitude")
         val pickUpLat = pickupLocation?.get("latitude")
@@ -87,27 +87,27 @@ object Parser {
         pickupLocationObj.latitude = pickUpLat?.toString()?.toDouble()
         pickupLocationObj.longitude = pickUpLong?.toString()?.toDouble()
 
-        val dropOffLocation = jsonObject?.get("dropOffLocation") as JSONObject
-        val dropOffLat = dropOffLocation?.get("latitude")
-        val dropOffLong = dropOffLocation?.get("longitude")
-        dropOffLocationObj.latitude = dropOffLat?.toString()?.toDouble()
-        dropOffLocationObj.longitude = dropOffLong?.toString()?.toDouble()
+        val dropOffLocation = jsonObject.get("dropOffLocation") as JSONObject
+        val dropOffLat = dropOffLocation.get("latitude")
+        val dropOffLong = dropOffLocation.get("longitude")
+        dropOffLocationObj.latitude = dropOffLat.toString()?.toDouble()
+        dropOffLocationObj.longitude = dropOffLong.toString()?.toDouble()
 
 
-        val pickupLocationDetails = jsonObject?.get("pickupLocationDetails")
-        val pickupGeoLocation = jsonObject?.get("pickupGeoLocation")
-        val dropOffGeoLocation = jsonObject?.get("dropOffGeoLocation")
-        val dropOffLocationDetails = jsonObject?.get("dropOffLocationDetails")
-        val orderType = jsonObject?.get("orderType").toString()
-        val extraFee = jsonObject?.get("extraFee").toString()
-        val extraStoreFee = jsonObject?.get("extraStoreFee").toString()
-        val orderId = jsonObject?.get("id").toString()
+        val pickupLocationDetails = jsonObject.get("pickupLocationDetails")
+        val pickupGeoLocation = jsonObject.get("pickupGeoLocation")
+        val dropOffGeoLocation = jsonObject.get("dropOffGeoLocation")
+        val dropOffLocationDetails = jsonObject.get("dropOffLocationDetails")
+        val orderType = jsonObject.get("orderType").toString()
+        val extraFee = jsonObject.get("extraFee").toString()
+        val extraStoreFee = jsonObject.get("extraStoreFee").toString()
+        val orderId = jsonObject.get("id").toString()
 
         order.pickupLocation = pickupLocationObj
         order.dropOffLocation = dropOffLocationObj
         order.id = orderId
 
-        order.extraFee = extraFee
+        order.extraFee = extraFee.toDouble()
         order.extraStoreFee = extraStoreFee.toDouble()
         order.orderType = orderType
         order.pickupGeoLocation = pickupGeoLocation.toString()
@@ -126,12 +126,11 @@ object Parser {
             response.distance = distance
             response.order.distance = distance
         }
-        val orderNumber = jsonObject?.get("orderNumber").toString()
+        val orderNumber = jsonObject.get("orderNumber").toString()
         response.orderNumber = orderNumber
         FastSave.getInstance().saveString(ORDER_NUMBER, orderNumber)
         return response
     }
-
 
     fun getSupportChatMessageFromJson(jsonObject: JsonObject): ReceiveMessageResponse {
         val messageResponse = ReceiveMessageResponse()
@@ -163,7 +162,6 @@ object Parser {
 
         return messageResponse
     }
-
 
     fun getOrdersListQueueFromJson(jsonString: String): ArrayList<Response> {
         val jsonArray: JSONArray = JSONArray(jsonString)
@@ -205,13 +203,19 @@ object Parser {
         return courier
     }
 
-
     fun getChatMessageFromJson(jsonObject: JsonObject): MessageResponse {
         val messageResponse = MessageResponse()
         messageResponse.orderId = jsonObject.get("orderId").asString
         messageResponse.connectionId = jsonObject.get("connectionId").asString
         messageResponse.type = jsonObject.get("type").asInt
+        messageResponse.isDriver = jsonObject.get("isDriver").asBoolean
         messageResponse.messageDate = jsonObject.get("messageDate").asString
+        messageResponse.senderName = jsonObject.get("senderName").asString
+        messageResponse.senderType = jsonObject.get("senderType").asInt
+        if (!jsonObject.get("senderImageUrl").isJsonNull)
+        messageResponse.senderImageUrl = jsonObject.get("senderImageUrl").asString
+
+
 
         when (messageResponse.type) {
             MessageResponse.TEXT -> {
@@ -248,6 +252,15 @@ object Parser {
         return jsonObject.get("status").asInt
 
     }
+    fun getOrderId(jsonObject: JsonObject): String {
+        return jsonObject.get("orderId").asString
+
+    }
+
+    fun getPaymentType(jsonObject: JsonObject): Int {
+        return jsonObject.get("paymentType").asInt
+
+    }
 
     fun getCompensationQuestions(response: GetCompensationQuestionsResponse?): ArrayList<Question>? {
         val questions = arrayListOf<Question>()
@@ -270,6 +283,9 @@ object Parser {
         }
         return orders
     }
+
+
+
 
     fun getCompensationsList(response: CompensationListResponse?): java.util.ArrayList<CompensationItem> {
         val compensations = arrayListOf<CompensationItem>()

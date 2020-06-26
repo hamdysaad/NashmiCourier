@@ -45,6 +45,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasCallPermission
 import java.io.ByteArrayOutputStream
 import kotlin.system.exitProcess
 
@@ -59,13 +60,18 @@ fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
 
 }
 
+
 fun restartToActivity(context: Context) {
-    val mStartActivity = Intent(context, LoginActivity::class.java)
-    val mPendingIntentId = 123456
-    val mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId, mStartActivity, PendingIntent.FLAG_CANCEL_CURRENT)
-    val mgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-    mgr[AlarmManager.RTC, System.currentTimeMillis() + 100] = mPendingIntent
-    exitProcess(0)
+//    val mStartActivity = Intent(context, LoginActivity::class.java)
+//    val mPendingIntentId = 123456
+//    val mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId, mStartActivity, PendingIntent.FLAG_CANCEL_CURRENT)
+//    val mgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+//    mgr[AlarmManager.RTC, System.currentTimeMillis() + 100] = mPendingIntent
+//    exitProcess(0)
+
+    val intent = Intent(context, LoginActivity::class.java)
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    context?.startActivity(intent)
 }
 
 fun disableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
@@ -375,4 +381,21 @@ fun startSettingsInstalledAppDetails(activity: Activity) {
     intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
     intent.addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
     activity.startActivity(intent)
+}
+
+fun hideBankAccountNumber(number: String): String {
+    if (number.isNullOrBlank())
+        return ""
+
+    var finalText = ""
+    try {
+        var hidden = ""
+        for (i in 0 until (number.length - 4)) {
+            hidden += "*"
+        }
+        finalText = hidden + number.takeLast(4)
+    } catch (e: Exception) {
+        finalText = ""
+    }
+    return finalText
 }

@@ -15,6 +15,9 @@ object NotificationType {
     const val PAYMENT = "10"
     const val CHAT_SUPPORT_MESSAGE = "13"
     const val COMPENSATION_REQUEST = "14"
+    const val USER_ORDER_DELIVERED_CONFIRMATION = "18"
+    const val USER_ORDER__PAID_CONFIRMATION = "19"
+    const val ORDER_PAYMENT_METHOD = "20"
     const val INTERCOM_NOTIFICATION = "intercomNotification"
 
 }

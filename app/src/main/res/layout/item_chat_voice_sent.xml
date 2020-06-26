@@ -4,60 +4,33 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="3dp">
-
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_chat_voice_sent"
+    <include
+        android:id="@+id/include_image_sender"
+        layout="@layout/layout_profile_picture_chat"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/platinum_cornered_bg"
-        android:padding="8dp"
+        android:layout_marginEnd="5dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.100000024" />
 
-        <ImageView
-            android:id="@+id/iv_chat_voice"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:contentDescription="@null"
-            android:paddingStart="8dp"
-            android:paddingTop="2dp"
-            android:paddingEnd="5dp"
-            android:paddingBottom="2dp"
-            android:src="@drawable/icon_awesome_play_circle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <SeekBar
-            android:id="@+id/seekBar_chat_voice"
-            android:layout_width="200dp"
-            android:layout_height="0dp"
-            android:max="100"
-            android:progress="0"
-            app:layout_constraintBottom_toBottomOf="@id/iv_chat_voice"
-            app:layout_constraintStart_toEndOf="@id/iv_chat_voice"
-            app:layout_constraintTop_toTopOf="@id/iv_chat_voice" />
-
-        <TextView
-            android:id="@+id/tv_timer_chat_voice"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:layout_marginEnd="15dp"
-            android:textColor="@color/taupe_grey_2"
-            android:textSize="10sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/seekBar_chat_voice"
-            tools:ignore="SmallSp" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    <include
+        android:id="@+id/include_chat_voice_player_sent"
+        layout="@layout/layout_chat_voice_player"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="5dp"
+        android:visibility="visible"
+        app:layout_constraintEnd_toStartOf="@+id/include_image_sender"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <include
         android:id="@+id/include_message_time"
         layout="@layout/layout_chat_time_sent"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="visible"
-        app:layout_constraintEnd_toEndOf="@id/cl_chat_voice_sent"
-        app:layout_constraintStart_toStartOf="@id/cl_chat_voice_sent"
-        app:layout_constraintTop_toBottomOf="@id/cl_chat_voice_sent" />
+        app:layout_constraintEnd_toEndOf="@id/include_chat_voice_player_sent"
+        app:layout_constraintTop_toBottomOf="@id/include_chat_voice_player_sent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

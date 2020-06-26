@@ -20,11 +20,20 @@ fun convertDateToDay(currentDate: String): String {
 fun Int.getMonthName(): String {
     return DateFormatSymbols().months[this - 1]
 }
-
+fun String.toTimeOnly(): String {
+    val splitDateArr = this.split("+")
+//    val dateDay = extractDate(splitDateArr[0])
+    return convertDateToHour(splitDateArr[0])
+//    + ", " + dateDay
+}
 fun String.toTimeDate(): String {
     val splitDateArr = this.split("+")
     val dateDay = extractDate(splitDateArr[0])
     return convertDateToHour(splitDateArr[0]) + ", " + dateDay
+}
+fun String.toTime(): String {
+    val splitDateArr = this.split("+")
+    return convertDateToHour(splitDateArr[0])
 }
 
 fun convertDateToHour(currentDate: String): String {

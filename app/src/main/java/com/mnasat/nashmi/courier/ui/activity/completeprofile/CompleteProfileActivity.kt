@@ -17,6 +17,7 @@ import pl.tajchert.nammu.Nammu
 import android.graphics.Bitmap
 import android.util.Log
 import android.view.View
+import android.widget.ImageView
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
@@ -30,6 +31,7 @@ import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePassword
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
+import kotlinx.android.synthetic.main.toolbar_signup.*
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
@@ -58,6 +60,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     var type: Int = 0
 
     var isPhotoIdSelected = false
+    var isPhotoLicenseSelected = false
     var isProfilePhotoSelected = false
 
     private var bitmap: Bitmap? = null
@@ -90,7 +93,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
         userDetails = PrefsUtils.getUserInfo(this)
 
-         model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
+        model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
@@ -117,7 +120,6 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         })
 
 
-        emptyView.visibility = View.GONE
         model.state.observe(this, Observer<String> {
             if (it == STATUS_SUCCESS) {
                 if (NetworkingUtils.isNetworkConnected) {
@@ -139,7 +141,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                 Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
         })
 
-
+        ivBack.setOnClickListener { finish() }
         btn_finish_profile.setOnClickListener {
             //check Validation
             if (!validate()) {
@@ -155,8 +157,13 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             openPickupImageDialog(this)
         }
 
-        idPhotoContainer.setOnClickListener {
+        ivIdPhoto.setOnClickListener {
             type = 2
+            openPickupImageDialog(this)
+        }
+
+        ivLicencePhoto.setOnClickListener {
+            type = 3
             openPickupImageDialog(this)
         }
 
@@ -239,7 +246,6 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                     if (mimeType != null) {
                         if (mimeType.contains("image")) {
                             try {
-
                                 bitmap = getImageFromGallery(this, data)
                                 if (bitmap != null) {
                                     base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
@@ -248,15 +254,21 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                                 when (type) {
                                     1 -> {
                                         isProfilePhotoSelected = true
-                                        userImageContainer.setBackgroundResource(android.R.color.transparent)
                                         iv_profile_picture.setImageBitmap(bitmap)
                                         user.profilePicture = base64Image
 
                                     }
                                     2 -> {
                                         isPhotoIdSelected = true
+                                        ivIdPhoto.scaleType = ImageView.ScaleType.FIT_XY
                                         ivIdPhoto.setImageBitmap(bitmap)
                                         user.nationalIdPicture = base64Image
+                                    }
+                                    3 -> {
+                                        isPhotoLicenseSelected = true
+                                        ivLicencePhoto.scaleType = ImageView.ScaleType.FIT_XY
+                                        ivLicencePhoto.setImageBitmap(bitmap)
+                                        user.licenseNumberPicture = base64Image
                                     }
                                 }
                             } catch (e: ArrayIndexOutOfBoundsException) {
@@ -296,7 +308,6 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                                 if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
                                     isProfilePhotoSelected = true
                                     user.profilePicture = base64ImageId
-                                    userImageContainer.setBackgroundResource(android.R.color.transparent)
                                     iv_profile_picture.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
                             }
@@ -306,6 +317,14 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
                                     isPhotoIdSelected = true
                                     user.nationalIdPicture = base64ImageId
                                     ivIdPhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
+                                }
+                            }
+                            3 -> {
+
+                                if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
+                                    isPhotoLicenseSelected = true
+                                    user.nationalIdPicture = base64ImageId
+                                    ivLicencePhoto.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath))
                                 }
                             }
                         }
@@ -348,13 +367,15 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             return false
         }
 
+        if (et_email.text.toString().trim().isEmpty()) {
+            et_email.error = getString(R.string.mail_address_required)
+            return false
+        }
+
         // check email is entered but not valid
         if (!Patterns.EMAIL_ADDRESS.matcher(et_email.text.toString()).matches()) {
             et_email.error = getString(R.string.enter_valid_mail)
             return false
-        }
-        if (et_email.text.toString().trim().isEmpty()) {
-            et_email.error = getString(R.string.mail_address_required)
         }
 
         if (et_idNumber.text.toString().trim() == "") {
@@ -368,8 +389,10 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         }
 
 
+
         iv_profile_picture.isDrawingCacheEnabled = true
         ivIdPhoto.isDrawingCacheEnabled = true
+        ivLicencePhoto.isDrawingCacheEnabled = true
 
 
 
@@ -381,7 +404,12 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         }
 
         if (!this.isPhotoIdSelected) {
-            YoYo.with(Techniques.Shake).duration(500).playOn(idPhotoContainer)
+            YoYo.with(Techniques.Shake).duration(500).playOn(ivIdPhoto)
+            Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
+            return false
+        }
+        if (!this.isPhotoLicenseSelected) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(ivIdPhoto)
             Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
             return false
         }

@@ -9,12 +9,10 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
@@ -22,10 +20,7 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE
-import com.mnasat.nashmi.courier.utilis.checkInternet
-import com.mnasat.nashmi.courier.utilis.showErrorToast
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 
 
@@ -57,27 +52,17 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
 
     private fun listenSocketMethods() {
-        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                mainModel.listenSocketMethods()
-            }
-        })
+        mainModel.listenSocketMethods()
     }
 
     private fun initUI() {
-        if (!MainActivity.instance!!.isConnected) {
-            rvListQueue.visibility = View.GONE
-            emptyViewContainer.visibility = View.VISIBLE
-            return
-        }
+        checkOnlineStatus(MainActivity.instance!!.isConnected)
     }
 
     private fun fetchListQueue() {
         if (!NetworkingUtils.isNetworkConnected)
             return
 
-        if (!MainActivity.instance?.isConnected!!)
-            return
 
         val latLng = MainFragment.instance?.currentLatLng
 
@@ -100,17 +85,17 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
-            if (!MainActivity.instance?.isConnected!!) {
-                hideOrdersList()
-                return@Observer
-            }
 
             if (queue.contains(addedItem))
                 return@Observer
 
-            queue.add(addedItem)
-            mAdapter.notifyItemInserted(queue.size - 1)
-            visibleOrderList()
+            // to make filter to check if item is in adapter or not
+            val filter = mAdapter.listQueueOrders.filter { it.id == addedItem.id }
+            if (filter.isEmpty()) {
+                queue.add(addedItem)
+                mAdapter.notifyItemInserted(queue.size - 1)
+                visibleOrderList()
+            }
         })
 
         mainModel.removedFromQueueLiveData.observe(this, Observer { orderId ->
@@ -129,17 +114,21 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
         mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
             displayQueueOrders(queueList)
+            // Hide swipe to refresh icon animation
+//            swipeRefresh.isRefreshing = false
         })
 
         MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
             displayQueueOrders(queueList)
+            // Hide swipe to refresh icon animation
+//            swipeRefresh.isRefreshing = false
         })
 
     }
 
     private fun displayQueueOrders(queueList: List<QueueItem>?) {
         if (!MainActivity.instance?.isConnected!!) {
-            hideOrdersList()
+            showNotConnected()
             return
         }
 
@@ -159,20 +148,32 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
-        if (isOnline!! && queue.isNotEmpty())
-            visibleOrderList()
-        else
-            hideOrdersList()
+
+        when {
+            !isOnline!! -> showNotConnected()
+            queue.isNotEmpty() -> visibleOrderList()
+            else -> hideOrdersList()
+        }
+
     }
 
     private fun visibleOrderList() {
         rvListQueue?.visibility = View.VISIBLE
+        swiperefreshOrderPanel?.visibility = View.VISIBLE
         emptyViewContainer?.visibility = View.GONE
+        clNotConnect.visibility = View.GONE
     }
 
     private fun hideOrdersList() {
-        rvListQueue?.visibility = View.GONE
+        swiperefreshOrderPanel?.visibility = View.VISIBLE
         emptyViewContainer?.visibility = View.VISIBLE
+        rvListQueue?.visibility = View.GONE
+        clNotConnect.visibility = View.GONE
+    }
+
+    private fun showNotConnected() {
+        swiperefreshOrderPanel.visibility = View.GONE
+        clNotConnect.visibility = View.VISIBLE
     }
 
 
@@ -180,6 +181,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             activity!!.moveTaskToBack(true)
         })
+
+        swiperefreshOrderPanel.setOnRefreshListener {
+            fetchListQueue()
+            swiperefreshOrderPanel.isRefreshing = false
+        }
 
         tvNearby.setOnClickListener {
             if (filterType != NEARBY) {
@@ -196,6 +202,8 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
                 fetchListQueue()
             }
         }
+
+//        swipeRefresh.setOnRefreshListener { fetchListQueue() }
     }
 
     override fun onListQueueOrdersItemClick(position: Int) {
@@ -203,28 +211,19 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             return
         }
 
-        val model = MainActivityViewModel()
-        model.getDriverStates()
-        model.mLDDriverStateResponse.observe(this, Observer {
-            if (queue.isEmpty())
-                return@Observer
+        // to accept one order only
+//        if (FastSave.getInstance().getString(ORDER_ID, "").isNotEmpty()) {
+//            showErrorToast(activity!!, getString(R.string.you_have_running_order))
+//            return
+//        }
 
-            if (position == queue.size)
-                return@Observer
+        if (queue.isEmpty())
+            return
 
-            if (it.response == null) {
-                navigateToHome(queue[position].id)
-                return@Observer
-            }
+        if (position >= queue.size)
+            return
 
-            if (it.response.order.orderStatus == OrderStatus.ASSIGNING_DRIVER) {
-                navigateToHome(queue[position].id)
-                return@Observer
-            }
-
-
-            showErrorToast(activity!!, getString(R.string.you_have_running_order))
-        })
+        navigateToHome(queue[position].id)
 
 
     }

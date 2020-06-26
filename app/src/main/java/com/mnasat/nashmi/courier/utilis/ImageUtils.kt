@@ -90,6 +90,8 @@ fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bit
 
     } catch (e: FileNotFoundException) {
         return null
+    } catch( e: OutOfMemoryError){
+        return null
     }
 }
 

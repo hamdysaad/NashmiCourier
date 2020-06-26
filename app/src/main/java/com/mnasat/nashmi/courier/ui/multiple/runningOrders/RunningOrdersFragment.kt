@@ -7,20 +7,19 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import com.appizona.yehiahd.fastsave.FastSave
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.model.runningOrders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.ARG_COURIER
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 
 
@@ -60,43 +59,34 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         })
 
 
-        MainFragment.instance?.model?.getDriverStateLiveData?.observe(this, Observer {
-
+        mainFragmentModel.runningOrdersLiveData.observe(this, Observer {
             orders.clear()
 
-            if (it.response == null) {
+            if (it.response.isEmpty()) {
                 displayNoRunningOrders()
                 return@Observer
             }
-
-            if (it.response.order.orderStatus == OrderStatus.ASSIGNING_DRIVER) {
-                displayNoRunningOrders()
-                return@Observer
-            }
-
 
             layoutNoRunningOrders.visibility = View.GONE
             rvRunningOrders.visibility = View.VISIBLE
-            orders.add(it.response)
+            orders.addAll(it.response.toMutableList())
             adapter.notifyDataSetChanged()
         })
+
     }
 
     private fun listenSocketMethods() {
-        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                mainFragmentModel.listenSocketMethods()
-            }
-        })
+        mainFragmentModel.listenSocketMethods()
     }
 
     private fun getRunningOrders() {
-        mainFragmentModel.getDriverState()
+        mainFragmentModel.getRunningOrders()
     }
 
     private fun displayNoRunningOrders() {
         layoutNoRunningOrders.visibility = View.VISIBLE
         rvRunningOrders.visibility = View.GONE
+        FastSave.getInstance().saveString(ORDER_ID, "")
     }
 
     private fun initAdapter() {
@@ -114,30 +104,40 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         if (!isAdded)
             return
 
+
+    }
+
+    override fun onResume() {
+        super.onResume()
         getRunningOrders()
     }
 
     override fun onClick(pos: Int) {
+        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
         (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+        (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment, Bundle().apply {
+            putString(ORDER_ID, orders[pos].id)
+        })
     }
 
     override fun onClickCall(pos: Int) {
-        val phone = orders[pos].user?.phoneNumber
-
-        if (phone.isNullOrEmpty())
-            return
-
-        makeCall(activity!!, phone)
+//        val phone = orders[pos].user?.phoneNumber
+//
+//        if (phone.isNullOrEmpty())
+//            return
+//
+//        makeCall(activity!!, phone)
     }
 
     override fun onClickBill(pos: Int) {
+        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
         startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                .putExtra(ORDER_ID, orders[pos].order.id))
+                .putExtra(ORDER_ID, orders[pos].id))
 
     }
 
     override fun onClickChat(pos: Int) {
+        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
         (activity as MainActivity).navController!!.popBackStack()
         (activity as MainActivity).navController!!.navigate(R.id.chatFragment, Bundle().apply {
             putSerializable(ARG_COURIER, orders[pos])

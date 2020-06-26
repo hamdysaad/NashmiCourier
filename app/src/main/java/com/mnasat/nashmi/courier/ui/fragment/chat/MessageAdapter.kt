@@ -2,9 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.chat
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Matrix
+import android.content.res.ColorStateList
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Build
@@ -18,30 +16,30 @@ import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
 import com.bumptech.glide.Glide
-import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.ChatTypes
-import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
-import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.data.ShgardiUserType
+import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_TEXT_SENT
+import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_VOICE_SEND
+import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
-import com.squareup.picasso.Picasso
-import kotlinx.coroutines.*
+import de.hdodenhof.circleimageview.CircleImageView
 import java.io.IOException
-import java.net.URL
+import java.util.*
 
 
-class MessageAdapter(private val listener: ChatImageClickListener, private val context: Context, private val mMessages: List<Message>) : androidx.recyclerview.widget.RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
+class MessageAdapter(
+        private val listener: ChatImageClickListener,
+        private val context: Context,
+        private val mMessages: List<Message>
 
-    interface ChatImageClickListener {
-        fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder)
-    }
-
+) : androidx.recyclerview.widget.RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
     var messageType: Int = 0
-    var chatImageURL =  NetworkConstants.getBaseUrl() + "ordering/"
     var player: MediaPlayer? = null
     var hasPlayingVoice: Boolean = false
     var voiceCurrentPosition: Int = 0
+
 
     override
     fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -58,16 +56,16 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
             Message.TYPE_VOICE_SEND -> layout = R.layout.item_chat_voice_sent
             Message.TYPE_VOICE_RECEIVED -> layout = R.layout.item_chat_voice_received
         }
-        val v = LayoutInflater
-                .from(parent.context)
-                .inflate(layout, parent, false)
-        return ViewHolder(v)
+
+
+        return ViewHolder(LayoutInflater.from(parent.context).inflate(layout, parent, false))
     }
 
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
         val message = mMessages[position]
 
 
+        Log.d("TestingChat ", "onBindViewHolder")
         //message time
         if (message.time.isNullOrEmpty()) {
             viewHolder.mTimeView!!.visibility = View.GONE
@@ -76,60 +74,161 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
             viewHolder.mTimeView!!.text = message.time
         }
 
-        when (message.type) {
-            Message.TYPE_IMAGE_SEND -> {
-                viewHolder.setImageMessage(message.message!!)
-                viewHolder.itemView.setOnClickListener {
-                    listener.onImageItemClick(position, message.message as String, viewHolder)
-                }
+
+        //message sender Name & text background
+        when (message.senderType) {
+
+            ShgardiUserType.DRIVER -> {
+
+                viewHolder.mSenderName?.text = context.getString(R.string.you)
+                viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.saintpatrickblue))
+                viewHolder.mMessageView?.background =
+                        context.getDrawable(R.drawable.chat_text_bg_driver)
+
 
             }
-            Message.TYPE_IMAGE_RECEIVED -> {
-                viewHolder.setImageMessage(message.message!!)
+
+            ShgardiUserType.STORE -> {
+                viewHolder.mSenderName?.text = message.senderName.toString()
+                viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.white))
+                viewHolder.mMessageView?.background =
+                        context.getDrawable(R.drawable.chat_text_bg_merchant)
+
+            }
+
+            ShgardiUserType.USER -> {
+                viewHolder.mSenderName?.text = message.senderName.toString()
+                viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.white))
+                viewHolder.mMessageView?.background =
+                        context.getDrawable(R.drawable.chat_text_bg_user)
+
+            }
+
+        }
+
+        // sender profile picture & logo
+        when (message.senderType) {
+            ShgardiUserType.USER -> {
+                val profilePicURL =
+                        identityURL.plus(message.senderImageUrl)
+                Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
+                viewHolder.ivMessageChatPP?.background =
+                        context.getDrawable(R.drawable.bg_border_user)
+
+                    viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
+                    viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_user)
+            }
+
+            ShgardiUserType.DRIVER -> {
+                val profilePicURL =
+                        identityURL.plus(message.senderImageUrl)
+                Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
+                viewHolder.ivMessageChatPP?.background =
+                        context.getDrawable(R.drawable.bg_border_courier)
+                viewHolder.ivMessageChatLogo?.visibility = View.GONE
+            }
+
+            ShgardiUserType.STORE -> {
+                val profilePicURL =
+                        identityURL.plus(message.senderImageUrl)
+                Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
+                viewHolder.ivMessageChatPP?.background =
+                        context.getDrawable(R.drawable.bg_border_merchant)
+                    viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
+                    viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_merchant)
+
+            }
+        }
+
+
+
+        when (message.type) {
+            Message.TYPE_IMAGE_SEND, Message.TYPE_IMAGE_RECEIVED -> {
+                viewHolder.setImageMessage(message.message!!, message.chatType!!)
                 viewHolder.itemView.setOnClickListener {
                     listener.onImageItemClick(position, message.message as String, viewHolder)
                 }
             }
-            Message.TYPE_TEXT_SENT -> viewHolder.setTextMessage((message.message as String?)!!)
-            Message.TYPE_TEXT_RECEIVED -> viewHolder.setTextMessage((message.message as String?)!!)
+
+            Message.TYPE_TEXT_SENT, Message.TYPE_TEXT_RECEIVED -> {
+                viewHolder.setTextMessage((message.message as String?)!!)
+                viewHolder.mMessageBg?.setBackgroundResource(getCellColor(message.senderType))
+            }
+
             Message.TYPE_LOCATION_SEND, Message.TYPE_LOCATION_RECEIVED -> {
                 viewHolder.itemView.setOnClickListener {
-                    try {
-                        val location = message.message as MessageResponse.Location
-                        openGoogleMap(context, location.latitude, location.longitude!!)
-                    } catch (e: Exception) {
-
-                    }
+                    MapUtils.openGoogleMap(context, message.message!!)
                 }
             }
 
             Message.TYPE_VOICE_RECEIVED, Message.TYPE_VOICE_SEND -> {
+                adjustVoicePlayerBasedOnType(viewHolder, message)
+                if (Locale.getDefault().language == "ar")
+                    viewHolder.ivVoicePause!!.rotationY = 180f
+
                 disableSeekbarTouch(viewHolder)
-                viewHolder.ivVoicePause?.setOnClickListener {
+                viewHolder.ivVoicePause!!.setOnClickListener {
                     if (!hasPlayingVoice) {
                         initPlayer(message)
-                        initClockHandler(viewHolder)
+                        initClockHandler(viewHolder, message)
                         initSeekBar(viewHolder)
                         hasPlayingVoice = true
                     }
 
                     when {
-                        player!!.isPlaying -> pauseVoice(viewHolder)
-                        else -> startVoice(viewHolder)
+                        player!!.isPlaying -> pauseVoice(viewHolder, message)
+                        else -> startVoice(viewHolder, message)
                     }
 
                 }
             }
+
+
         }
+
+        //support chat
+        if (message.chatType == ChatTypes.SUPPORT_CHAT) {
+            viewHolder.ivMessageChatLogo?.visibility = View.GONE
+            if (message.type in TYPE_TEXT_SENT..TYPE_VOICE_SEND) {
+                val profilePicURL = PrefsUtils.getUserInfo(context).profilePicturePath
+                Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
+            } else {
+                viewHolder.ivMessageChatPP?.setBackgroundResource(R.drawable.ic_chat_session)
+                viewHolder.mSenderName?.text = context.getString(R.string.support)
+
+            }
+
+        }
+
     }
 
-    override fun getItemCount(): Int {
-        return mMessages.size
+
+    private fun getCellColor(senderType: Int?): Int {
+        return when (senderType) {
+            ShgardiUserType.USER -> {
+                R.drawable.chat_text_bg_user
+            }
+
+            ShgardiUserType.DRIVER -> {
+                R.drawable.chat_text_bg_driver
+            }
+
+            ShgardiUserType.STORE -> {
+                R.drawable.chat_text_bg_merchant
+
+            }
+
+            else -> {
+                R.drawable.chat_text_bg_user
+
+            }
+        }
     }
 
     private fun initSeekBar(viewHolder: ViewHolder) {
         viewHolder.seekBarVoice!!.max = player!!.duration / 1000
-        viewHolder.seekBarVoice!!.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+        viewHolder.seekBarVoice!!.setOnSeekBarChangeListener(object :
+                SeekBar.OnSeekBarChangeListener {
 
             override fun onStopTrackingTouch(seekBar: SeekBar) {
             }
@@ -154,7 +253,8 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
         player = MediaPlayer().apply {
             try {
                 setAudioStreamType(AudioManager.STREAM_MUSIC)
-                val url = if (message.chatType == ChatTypes.SUPPORT_CHAT) complaintURL else orderingURL
+                val url =
+                        if (message.chatType == ChatTypes.SUPPORT_CHAT) complaintURL else orderingURL
                 setDataSource(url + message.message as String)
                 prepare()
                 hasPlayingVoice = true
@@ -168,19 +268,46 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
 
     }
 
-    private fun startVoice(viewHolder: ViewHolder) {
-        viewHolder.ivVoicePause!!.setImageResource(R.drawable.icon_awesome_pause_circle)
+    private fun startVoice(viewHolder: ViewHolder, message: Message) {
+        when (message.senderType) {
+            ShgardiUserType.STORE -> {
+                viewHolder.ivVoicePause?.setImageDrawable(context.getDrawable(R.drawable.ic_pause_voice_merchant))
+                viewHolder.seekBarVoice!!.thumb =
+                        context.getDrawable(R.drawable.thumb_merchant)
+            }
+
+            ShgardiUserType.USER -> {
+                viewHolder.ivVoicePause?.setImageDrawable(
+                        context.getDrawable(
+                                R.drawable.ic_pause_voice_user
+                        )
+                )
+                viewHolder.seekBarVoice!!.thumb =
+                        context.getDrawable(R.drawable.thumb_user)
+            }
+
+            ShgardiUserType.DRIVER -> {
+                viewHolder.ivVoicePause?.setImageDrawable(
+                        context.getDrawable(
+                                R.drawable.ic_pause_voice_courier
+                        )
+                )
+                viewHolder.seekBarVoice!!.thumb =
+                        context.getDrawable(R.drawable.thumb_courier)
+            }
+
+        }
         player!!.start()
     }
 
-    private fun initClockHandler(viewHolder: ViewHolder) {
+    private fun initClockHandler(viewHolder: ViewHolder, message: Message) {
         viewHolder.tvVoiceTimer!!.text = (player!!.duration / 1000).toString().toTimer()
         val mainHandler = Handler(Looper.getMainLooper())
         mainHandler.post(object : Runnable {
             override fun run() {
                 try {
                     if (voiceCurrentPosition == (player!!.duration / 1000)) {
-                        stopVoice(viewHolder)
+                        stopVoice(viewHolder, message)
                         return
                     }
 
@@ -206,52 +333,123 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
         })
     }
 
-    private fun pauseVoice(viewHolder: ViewHolder) {
-        viewHolder.ivVoicePause!!.setImageResource(R.drawable.icon_awesome_play_circle)
+    private fun pauseVoice(viewHolder: ViewHolder, message: Message) {
+        adjustVoicePlayerBasedOnType(viewHolder, message)
         player!!.pause()
     }
 
-    private fun stopVoice(viewHolder: ViewHolder) {
+    private fun stopVoice(viewHolder: ViewHolder, message: Message) {
+        adjustVoicePlayerBasedOnType(viewHolder, message)
         voiceCurrentPosition = 0
-        viewHolder.ivVoicePause!!.setImageResource(R.drawable.icon_awesome_play_circle)
         viewHolder.tvVoiceTimer!!.text = (player!!.duration / 1000).toString().toTimer()
         viewHolder.seekBarVoice!!.progress = voiceCurrentPosition
         player!!.stop()
         hasPlayingVoice = false
     }
 
+    private fun adjustSeekbarThumbOnly(viewHolder: ViewHolder, message: Message) {
+        when (message.senderType) {
+            ShgardiUserType.STORE -> viewHolder.seekBarVoice!!.thumb =
+                    context.getDrawable(R.drawable.thumb_merchant)
+            ShgardiUserType.USER -> viewHolder.seekBarVoice!!.thumb =
+                    context.getDrawable(R.drawable.thumb_user)
+            ShgardiUserType.DRIVER ->
+                viewHolder.seekBarVoice!!.thumb =
+                        context.getDrawable(R.drawable.thumb_courier)
+
+
+        }
+
+    }
+
+    private fun adjustVoicePlayerBasedOnType(viewHolder: ViewHolder, message: Message) {
+        when (message.senderType) {
+            ShgardiUserType.STORE -> {
+                viewHolder.ivVoicePause?.setImageDrawable(context.getDrawable(R.drawable.ic_play_voice_merchant))
+                viewHolder.seekBarVoice!!.thumb =
+                        context.getDrawable(R.drawable.thumb_merchant)
+                viewHolder.seekBarVoice!!.progressTintList =
+                        ColorStateList.valueOf(R.color.brightmaroon)
+            }
+
+            ShgardiUserType.USER -> {
+                viewHolder.ivVoicePause?.setImageDrawable(
+                        context.getDrawable(
+                                R.drawable.ic_play_voice_user
+                        )
+                )
+                viewHolder.seekBarVoice!!.thumb =
+                        context.getDrawable(R.drawable.thumb_user)
+
+                viewHolder.seekBarVoice!!.progressTintList =
+                        ColorStateList.valueOf(R.color.yellow_orange)
+
+            }
+
+            ShgardiUserType.DRIVER -> {
+                viewHolder.ivVoicePause?.setImageDrawable(
+                        context.getDrawable(
+                                R.drawable.ic_play_voice_courier
+                        )
+                )
+                viewHolder.seekBarVoice!!.thumb =
+                        context.getDrawable(R.drawable.thumb_courier)
+                viewHolder.seekBarVoice!!.progressTintList =
+                        ColorStateList.valueOf(R.color.saintpatrickblue)
+
+            }
+
+        }
+
+    }
+
+    override fun getItemCount(): Int {
+        return mMessages.size
+    }
 
     override fun getItemViewType(position: Int): Int {
         messageType = mMessages[position].type
         return mMessages[position].type
     }
 
-    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
-        private var mMessageView: TextView? = null
-        private var mImageView: RoundedImageView? = null
-        private var mLocationView: ImageView? = null
+    inner class ViewHolder(itemView: View) :
+            androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+        var mMessageView: TextView? = null
+        var mMessageBg: ImageView? = null
+        var mImageView: ImageView? = null
         var ivVoicePause: ImageView? = null
         var seekBarVoice: SeekBar? = null
         var tvVoiceTimer: TextView? = null
+        var mLocationView: ImageView? = null
         var mTimeView: TextView? = null
+        var mSenderName: TextView? = null
+        var ivMessageChatPP: CircleImageView? = null
+        var ivMessageChatLogo: CircleImageView? = null
+
 
         init {
             mTimeView = itemView.findViewById(R.id.tv_time_item_chat) as TextView
+            mSenderName = itemView.findViewById(R.id.tv_sender_name) as TextView
+            ivMessageChatPP = itemView.findViewById(R.id.ivMessageChatPP) as CircleImageView
+            ivMessageChatLogo = itemView.findViewById(R.id.ivMessageIcon) as CircleImageView
 
             when (messageType) {
                 Message.TYPE_TEXT_SENT -> {
                     mMessageView = itemView.findViewById(R.id.tv_chat_message_sent) as TextView
-//                    itemView.findViewById<ConstraintLayout>(R.id.include_message_time).visibility = View.GONE
+                    mMessageBg = itemView.findViewById(R.id.ivChatTextBgSent) as ImageView
                 }
                 Message.TYPE_TEXT_RECEIVED -> {
                     mMessageView = itemView.findViewById(R.id.tv_chat_message_received) as TextView
-//                    itemView.findViewById<ConstraintLayout>(R.id.include_message_time).visibility = View.GONE
+                    mMessageBg = itemView.findViewById(R.id.ivChatTextBgReceived) as ImageView
                 }
-                Message.TYPE_IMAGE_SEND -> mImageView = itemView.findViewById(R.id.iv_chat_image_sent) as RoundedImageView
-                Message.TYPE_IMAGE_RECEIVED -> mImageView = itemView.findViewById(R.id.iv_chat_image_received) as RoundedImageView
-                Message.TYPE_LOCATION_SEND -> mLocationView = itemView.findViewById(R.id.iv_chat_location_sent) as ImageView
-                Message.TYPE_LOCATION_RECEIVED -> mLocationView = itemView.findViewById(R.id.iv_chat_location_received) as ImageView
-
+                Message.TYPE_IMAGE_SEND -> mImageView =
+                        itemView.findViewById(R.id.iv_chat_image_sent)
+                Message.TYPE_IMAGE_RECEIVED -> mImageView =
+                        itemView.findViewById(R.id.iv_chat_image_received)
+                Message.TYPE_LOCATION_SEND -> mLocationView =
+                        itemView.findViewById(R.id.iv_chat_location_sent) as ImageView
+                Message.TYPE_LOCATION_RECEIVED -> mLocationView =
+                        itemView.findViewById(R.id.iv_chat_location_received) as ImageView
                 Message.TYPE_VOICE_SEND, Message.TYPE_VOICE_RECEIVED -> {
                     ivVoicePause = itemView.findViewById(R.id.iv_chat_voice)
                     seekBarVoice = itemView.findViewById(R.id.seekBar_chat_voice)
@@ -267,50 +465,16 @@ class MessageAdapter(private val listener: ChatImageClickListener, private val c
             mMessageView!!.text = message
         }
 
-        fun setImageMessage(imgPath: Any) {
+        fun setImageMessage(imgPath: Any, chatType: Int) {
             if (null == mImageView) return
-            val imgURL = chatImageURL + imgPath as String
+            val url = if (chatType == ChatTypes.SUPPORT_CHAT) complaintURL else orderingURL
+            val imgURL = url + imgPath as String
             Glide.with(context).load(imgURL).into(mImageView!!)
-
         }
-
-        fun setImage(imgURL: String) = runBlocking {
-            try {
-                launch(Dispatchers.Main) {
-                    val rotatedImage = async(Dispatchers.IO) {
-                        rotateImage(imgURL)
-                    }
-                    val getRotatedImage = rotatedImage.await()
-                    withContext(Dispatchers.Main) {
-                        Picasso.get().load(getImageUri(context, getRotatedImage))
-                                .resize(100, 100).onlyScaleDown().into(mImageView!!)
-                    }
-                }
-
-            } catch (e: IOException) {
-                System.out.println(e)
-            }
-        }
-
-        fun rotateImage(imgURL: String): Bitmap {
-            val url = URL(imgURL)
-            val image = BitmapFactory.decodeStream(url.openConnection().getInputStream())
-            val width = image.width;
-            val height = image.height;
-
-            return rotate(image, -90)
-        }
-
-        private fun rotate(bm: Bitmap, rotation: Int): Bitmap {
-            if (rotation != 0) {
-                val matrix = Matrix()
-                matrix.postRotate(rotation.toFloat())
-                return Bitmap.createBitmap(bm, 0, 0, bm.width, bm.height, matrix, true)
-            }
-            return bm
-        }
-
     }
 
+    interface ChatImageClickListener {
+        fun onImageItemClick(position: Int, imgPath: String, viewHolder: ViewHolder)
+    }
 
 }

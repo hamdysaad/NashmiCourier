@@ -22,16 +22,22 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.CURRENT_LOCATION_MARKER
 import java.io.IOException
 import java.util.*
 
 object MapUtils {
 
-    fun openGoogleMap(context: Context, latitude: Double, longitude: Double) {
-        val uri = String.format(Locale.ENGLISH, "geo:%f,%f", latitude, longitude)
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-        context.startActivity(intent)
+
+    fun openGoogleMap(context: Context, locationURL: Any) {
+        try {
+            val location = locationURL as MessageResponse.Location
+            val uri = String.format(Locale.ENGLISH, "geo:%f,%f", location.latitude, location.longitude)
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
+            context.startActivity(intent)
+        } catch (e: java.lang.Exception) {
+        }
     }
 
 

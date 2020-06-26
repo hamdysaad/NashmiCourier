@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.multiple.other
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.view.View
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
@@ -32,7 +33,7 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
             tvUserName.text = mContext.getString(R.string.client)
             tvDeliveryFee.text = (item.deliveryFee + item.extraFee.toDouble()).toString()
             tvDistanceFromStoreToClient.text = round(item.distance.toFloat(), 1).toString()
-
+            tvDistanceFromCourierToClient.text = round(item.distance.toFloat(), 1).toString()
             //distance from courier to store
             val distanceToPickup = calcDistanceBetweenTwoLocations(
                     currentLatLng?.latitude,
@@ -42,6 +43,14 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
             )
             tvDistanceFromCourierToStore.text = round(distanceToPickup, 1).toString()
 
+            if (item.orderType == OrderType.GROCERY || item.orderType == OrderType.PHARMACY) {
+                llDistanceFromTo.visibility = View.GONE
+                llDistanceTo.visibility = View.VISIBLE
+            } else {
+
+                llDistanceFromTo.visibility = View.VISIBLE
+                llDistanceTo.visibility = View.VISIBLE
+            }
 
             //customize color
             when (item.orderType) {
@@ -57,6 +66,16 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
                 OrderType.MERCHANT -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_merchant_view)
                 }
+                OrderType.PHARMACY -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pharmacy_view)
+                    tvOrderNearest.text=context.getString(R.string.order_from_nearest_pharmacy)
+                    tvOrderNearest.setTextColor(context.resources.getColor(R.color.mountain_meadow))
+                }
+                OrderType.GROCERY -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
+                    tvOrderNearest.text=context.getString(R.string.order_from_nearest_gorcery)
+                    tvOrderNearest.setTextColor(context.resources.getColor(R.color.dark_slate_blue))
+                }
             }
 
 
@@ -65,7 +84,9 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
         viewHolder.itemView.setOnClickListener {
             mListener.onListQueueOrdersItemClick(position)
         }
+
     }
+
 
     override fun getLayout(): Int = R.layout.item_queue_order
 

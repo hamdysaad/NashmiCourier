@@ -22,7 +22,7 @@ import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
 import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicyDialog
 import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_images.*

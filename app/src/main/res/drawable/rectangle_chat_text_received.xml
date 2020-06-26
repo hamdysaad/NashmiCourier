@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="215dp"
+    android:height="55dp"
+    android:autoMirrored="true"
+    android:viewportWidth="215"
+    android:viewportHeight="55"
+    tools:ignore="VectorRaster">
+    <path
+        android:fillColor="#e9ebf4"
+
+        android:pathData="M16.227,0H215v38.773C215,47.735 207.735,55 198.773,55H16.227C7.265,55 0,47.735 0,38.773V16.227C0,7.265 7.265,0 16.227,0z" />
+</vector>
+

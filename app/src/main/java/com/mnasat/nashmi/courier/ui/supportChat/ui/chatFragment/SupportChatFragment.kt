@@ -28,14 +28,14 @@ import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.data.OrderState
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message
+import com.mnasat.nashmi.courier.ui.fragment.chat.MessageAdapter
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
 import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
 import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
-import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportChatActivity
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
@@ -44,6 +44,8 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.permission
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.player
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.recorder
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasRecordPermission
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.requestRecordPermission
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.*
@@ -98,7 +100,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         rootView = inflater.inflate(R.layout.fragment_support_chat, container, false)
         recyclerView = rootView.findViewById(R.id.recyclerSupportChat) as RecyclerView
         recyclerView.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
-        mAdapter = MessageAdapter(this, context!!, mMessages)
+        mAdapter = MessageAdapter(this, requireContext(), mMessages)
         recyclerView.adapter = mAdapter
 
         return rootView
@@ -121,16 +123,13 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
         model.getChat(sessionInfo)
         initVoiceFooter()
-        RecordHelper.init(activity!!)
+        RecordHelper.init(requireActivity())
 
         SupportChatPrefs.setOpenedSessionId(sessionInfo.id)
 
-        SupportChatSocketService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                socketViewModel.listenReceiveMessage()
-                socketViewModel.listenCloseSession()
-            }
-        })
+        socketViewModel.listenReceiveMessage()
+        socketViewModel.listenCloseSession()
+
 
         listenReceiveMessage()
         listenCloseSession()
@@ -157,7 +156,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         }
 
         iv_back_headr_support_chat.setOnClickListener {
-            activity!!.onBackPressed()
+            requireActivity().onBackPressed()
         }
 
         btnChatActions.setOnClickListener {
@@ -172,8 +171,8 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         }
 
         ib_voice_support_chat_horizontal.setOnTouchListener { v, event ->
-            if (!hasRecordPermission(activity!!)) {
-                requestRecordPermission(activity!!)
+            if (!hasRecordPermission(requireActivity())) {
+                requestRecordPermission(requireActivity())
                 return@setOnTouchListener false
             }
 
@@ -206,7 +205,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
                     //ignore record less than 2 second
                     if (voiceDuration < 2) {
-                        doToast(context!!, getString(R.string.hold_to_record))
+                        doToast(requireContext(), getString(R.string.hold_to_record))
                         voiceDuration = 0
                         return@setOnTouchListener false
                     }
@@ -227,7 +226,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
         ib_image_support_chat_horizontal.setOnClickListener {
-            openPickupImageDialog(this, activity!!)
+            openPickupImageDialog(this, requireActivity())
         }
 
         ib_location_support_chat_horizontal.setOnClickListener {
@@ -235,7 +234,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         }
 
         ib_image_support_chat_vertical.setOnClickListener {
-            openPickupImageDialog(this, activity!!)
+            openPickupImageDialog(this, requireActivity())
         }
 
         ib_location_support_chat_vertical.setOnClickListener {
@@ -302,10 +301,10 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
         model.errorMessage.observe(this, androidx.lifecycle.Observer {
-            doToast(context!!, it!!)
+            doToast(requireContext(), it!!)
         })
 
-        if (!isInternetConnected(context!!)) {
+        if (!isInternetConnected(requireContext())) {
             include_no_internet_support_chat_fragment?.visibility = View.VISIBLE
             recyclerChat?.visibility = View.GONE
             return
@@ -326,7 +325,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         } else {
             false
         }
-        if (!permissionToRecordAccepted) activity!!.finish()
+        if (!permissionToRecordAccepted) requireActivity().finish()
     }
 
 
@@ -369,7 +368,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     private fun sendCurrentLocation() {
 
         launch {
-            val lastLocationStr = getLastLocation(activity!!) ?: return@launch
+            val lastLocationStr = getLastLocation(requireActivity()) ?: return@launch
             try {
                 val lastLat = lastLocationStr.split(",")[0].toDouble()
                 val lastLng = lastLocationStr.split(",")[1].toDouble()
@@ -428,7 +427,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     private fun listenCloseSession() {
         socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
             if (sessionId == sessionInfo.id) {
-                doToast(context!!, "session closed")
+                doToast(requireContext(), "session closed")
                 closeSession()
             }
         })
@@ -443,26 +442,27 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 mMessages.add(Message
                         .Builder(senderType)
                         .message(msgResponse.message)
-                        .time(msgResponse.messageDate.toTimeDate())
+                        .time(msgResponse.messageDate.toTime())
                         .build())
             }
 
             MessageResponse.IMAGE -> {
                 val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
                 mMessages.add(Message.Builder(senderType).message(msgResponse.imageUrl)
-                        .time(msgResponse.messageDate.toTimeDate()).chatType(ChatTypes.SUPPORT_CHAT).build())
+                        .time(msgResponse.messageDate.toTime()).chatType(ChatTypes.SUPPORT_CHAT).build())
 
             }
             MessageResponse.LOCATION -> {
                 val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
                 mMessages.add(Message.Builder(senderType).message(msgResponse.locationUrl!!)
-                        .time(msgResponse.messageDate.toTimeDate()).build())
+                        .chatType(ChatTypes.SUPPORT_CHAT)
+                        .time(msgResponse.messageDate.toTime()).build())
             }
 
             MessageResponse.VOICE -> {
                 val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
                 mMessages.add(Message.Builder(senderType).message(msgResponse.voiceNoteUrl).chatType(ChatTypes.SUPPORT_CHAT)
-                        .time(msgResponse.messageDate.toTimeDate()).build())
+                        .time(msgResponse.messageDate.toTime()).build())
             }
 
         }
@@ -478,7 +478,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
         when (requestCode) {
             RC_OPEN_GALLERY -> {
-                val bitmap: Bitmap? = getImageFromGallery(this.activity!!, intent)
+                val bitmap: Bitmap? = getImageFromGallery(requireActivity(), intent)
                 if (bitmap == null) {
                     Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
                     return
@@ -526,7 +526,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         super.onDestroy()
         try {
             mJob.cancel()
-            hideKeyboardFromFragment(context!!, rootView)
+            hideKeyboardFromFragment(requireContext(), rootView)
             //model.markAsRead(sessionInfo.id)
         } catch (e: java.lang.Exception) {
         }
@@ -534,14 +534,14 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
     override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
-        startActivity(Intent(context!!, PhotoViewActivity::class.java)
-                .putExtra("photoURL", complaintURL.plus(imgPath)))
+        startActivity(Intent(requireContext(), PhotoViewActivity::class.java)
+                .putExtra(PHOTO_URL, complaintURL.plus(imgPath)))
     }
 
 
     private fun getSessionInfo(): Response {
         return try {
-            arguments!!.getSerializable(CHAT_SESSION_DATA) as Response
+            requireArguments().getSerializable(CHAT_SESSION_DATA) as Response
         } catch (e: Exception) {
             Response()
         }

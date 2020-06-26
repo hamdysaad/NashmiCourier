@@ -15,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tv_order_number_order_process"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -207,8 +207,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
                     android:gravity="center"
-                    android:padding="5dp"
                     android:maxLines="1"
+                    android:padding="5dp"
                     android:textColor="@color/white"
                     android:textSize="13sp"
                     android:textStyle="normal"
@@ -228,7 +228,7 @@
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvDetails"
                     android:layout_width="match_parent"
-                    android:layout_height="150dp"
+                    android:layout_height="@dimen/_250sdp"
                     android:layout_marginBottom="-25dp"
                     android:background="@drawable/details_list_top_cornered_white"
                     android:paddingStart="5dp"
@@ -236,7 +236,10 @@
                     android:paddingEnd="5dp"
                     android:paddingBottom="25dp"
                     android:visibility="gone"
-                    tools:listitem="@layout/order_list_item">
+                    tools:listitem="@layout/order_details_item"
+                    tools:visibility="visible"
+
+                    >
 
                 </androidx.recyclerview.widget.RecyclerView>
 
@@ -456,12 +459,13 @@
         android:id="@+id/linearStoreGoogleMap"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="10dp"
+
         android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@+id/tvGoogleMap"
         app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
-        app:layout_constraintStart_toStartOf="@+id/btn_detect_location">
+        app:layout_constraintTop_toBottomOf="@+id/linearClientGoogleMap">
 
         <ImageView
             android:layout_width="wrap_content"
@@ -489,14 +493,16 @@
         android:id="@+id/linearClientGoogleMap"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="15dp"
         android:layout_marginBottom="10dp"
         android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@+id/linearStoreGoogleMap"
         app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
-        app:layout_constraintStart_toStartOf="@+id/btn_detect_location">
+        app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton">
 
         <ImageView
+
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@android:color/transparent"
@@ -538,13 +544,15 @@
         android:id="@+id/btn_detect_location"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="25dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
         android:background="@color/fui_transparent"
         android:src="@drawable/detect_location"
         android:visibility="visible"
-        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
-        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/linearStoreGoogleMap"
         tools:ignore="ContentDescription" />
+
 
     <include
         android:id="@+id/includeOrderReady"
@@ -557,7 +565,67 @@
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
         app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
+        app:layout_constraintStart_toStartOf="@id/constraintLayout9"
+        tools:visability="visible" />
+
+    <include
+        android:id="@+id/includeOrderPayWalletStatus"
+        layout="@layout/layout_order_paid_wallet_process_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layout_marginEnd="25dp"
+        android:layout_marginBottom="10dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
+        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
+        app:layout_constraintStart_toStartOf="@id/constraintLayout9"
+        tools:visibility="visible" />
+
+    <TextView
+
+        android:id="@+id/tvClientConfirmOrder"
+        android:layout_width="0dp"
+
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/curved_olive_bg"
+        android:drawablePadding="10dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="4dp"
+        android:text="@string/client_confirm_order"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
+        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
         app:layout_constraintStart_toStartOf="@id/constraintLayout9" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_info_process_order"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:visibility="gone"
+        app:cardCornerRadius="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/includeOrderReady"
+        app:layout_constraintEnd_toStartOf="@+id/btn_detect_location"
+        app:layout_constraintStart_toStartOf="@id/constraintLayout9">
+
+        <TextView
+            android:id="@+id/tv_info_process_order"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="10dp"
+            android:textColor="@color/outerspace"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toStartOf="@+id/ib_call_driver_order_process"
+            app:layout_constraintStart_toEndOf="@id/cardview_driver_image_process_order"
+            app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order"
+            tools:text="@string/order_from_nearest_pharmacy" />
+    </androidx.cardview.widget.CardView>
 
     <ImageView
         android:id="@+id/ivFloatingButton"

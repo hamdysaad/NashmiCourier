@@ -2,50 +2,38 @@ package com.mnasat.nashmi.courier.ui.supportChat.socket
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.IntentFilter
-import android.net.ConnectivityManager
 import android.os.IBinder
 import android.util.Log
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
+import com.microsoft.signalr.Action1
+import com.microsoft.signalr.HubConnectionBuilder
+
 import com.mnasat.nashmi.courier.recievers.SocketConnectivityReceiver
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SUPPORT_SOCKET_URL
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.FailedMessage
-import com.mnasat.nashmi.courier.service.refreshAccessToken
-import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
+import com.mnasat.nashmi.courier.ui.supportChat.socket.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
-import com.mnasat.nashmi.courier.utilis.CONNECTION_INFO
-import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 import com.mnasat.nashmi.courier.utilis.SoundUtils
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import com.smartarmenia.dotnetcoresignalrclientjava.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
+import io.reactivex.Single
+import io.reactivex.subjects.PublishSubject
 
 @SuppressLint("Registered")
-class SupportChatSocketService : LifecycleService(), HubConnectionListener {
+class SupportChatSocketService : LifecycleService() {
 
 
-    private lateinit var connectivityReceiver: SocketConnectivityReceiver
-    private lateinit var connection: HubConnection
-    var isConnected: Boolean = false
-
+    private lateinit var connection: com.microsoft.signalr.HubConnection
+    val supportReceiveMessage by lazy { PublishSubject.create<JsonObject>() }
+    val closedMessage by lazy { PublishSubject.create<JsonObject>() }
 
     companion object {
         var instance: SupportChatSocketService? = null
         val connected = MutableLiveData<Boolean>()
         var connectionId: String = ""
-    }
-
-    override fun onCreate() {
-        super.onCreate()
-        connectivityReceiver = SocketConnectivityReceiver()
-
     }
 
 
@@ -57,33 +45,19 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
     override fun onDestroy() {
         super.onDestroy()
         try {
-            connection.disconnect()
+            connection.stop()
         } catch (e: Exception) {
         }
-
-
         Log.e(SOCKET_TAG, "service destroyed")
 
-        unregisterReceiver(connectivityReceiver)
+        //
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
 
         instance = this
-
-        doConnectSocket()
-
-
-        //listen on internet connectivity
-        val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
-        registerReceiver(connectivityReceiver, filter)
-        connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
-            if (!isConnect!!) {
-                doConnectSocket()
-            }
-        })
-
+        openSocket()
         return START_NOT_STICKY
     }
 
@@ -106,85 +80,41 @@ class SupportChatSocketService : LifecycleService(), HubConnectionListener {
         restartService()
     }
 
-    private fun subscribeSocketError() {
-        connection.subscribeToEvent(SOCKET_ERROR) {
-            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
-            val errorType = infoObject!!.get("errorType").asInt
-            if (errorType == INVALID_TOKEN) {
-                GlobalScope.launch(Dispatchers.Main) {
-                    refreshAccessToken()
-                    restartService()
-                }
-            }
 
-        }
+
+
+    fun subscribe(event: String, eventListener: Action1<JsonObject>) {
+        connection.on(event, eventListener, JsonObject::class.java)
     }
 
-    override fun onConnected() {
-        isConnected = true
+
+    @Synchronized
+    private fun openSocket() {
+        connection = HubConnectionBuilder.create(ApiUrls.SUPPORT_SOCKET_URL)
+                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                .build()
+
+
+        connection.keepAliveInterval = 10000000  // 1000 seconds
+        connection.serverTimeout = 10000000      // 1000 seconds
+
+        try {
+            connection.start().blockingAwait()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        connection.onClosed {
+            Log.e(SOCKET_TAG, "connection closed")
+            openSocket()
+            connected.postValue(false)
+        }
         connected.postValue(true)
-        sendFailedMessageIfFound()
+        initialListener()
         Log.e(SOCKET_TAG, "socket connected")
-    }
-
-    private fun sendFailedMessageIfFound() {
-        if (FailedMessage.event.isEmpty()) {
-            return
-        }
-
-        connection.invoke(FailedMessage.event, FailedMessage.parameters)
-        FailedMessage.clear()
 
     }
 
-    override fun onMessage(message: HubMessage?) {
-        message!!.arguments
-    }
-
-    override fun onDisconnected() {
-        isConnected = false
-        Log.e(SOCKET_TAG, "socket disConnected")
-
-    }
-
-    override fun onError(exception: java.lang.Exception?) {
-    }
-
-
-    internal inner class SocketConnection : Runnable {
-        override fun run() {
-            connection.connect()
-        }
-    }
-
-
-    fun subscribe(event: String, eventListener: HubEventListener) {
-        connection.subscribeToEvent(event, eventListener)
-    }
-
-    private fun doConnectSocket() {
-        if (!isConnected) {
-            isConnected = true
-            val accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
-            connection = WebSocketHubConnectionP2(SUPPORT_SOCKET_URL, "Bearer $accessToken")
-            val connect = SocketConnection()
-            Thread(connect).start()
-            connection.addListener(this)
-            subscribeConnectionInfo()
-            subscribeSocketError()
-        }
-    }
-
-    private fun subscribeConnectionInfo() {
-        val eventListener = HubEventListener {
-            val infoObject: JsonObject? = it!!.arguments[0].asJsonObject
-            connectionId = infoObject!!.get("connectionId").asString
-            Log.e(SOCKET_TAG, "connectionId=$connectionId")
-
-
-        }
-        connection.subscribeToEvent(CONNECTION_INFO, eventListener)
-    }
 
     fun restartService() {
         stopSelf()

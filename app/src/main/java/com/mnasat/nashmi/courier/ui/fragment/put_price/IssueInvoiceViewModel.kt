@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
-import com.mnasat.nashmi.courier.service.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 
 class IssueInvoiceViewModel : ViewModel() {
     val TAG = IssueInvoiceViewModel::class.java.simpleName

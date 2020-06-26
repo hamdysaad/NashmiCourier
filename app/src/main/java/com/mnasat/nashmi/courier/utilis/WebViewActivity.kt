@@ -11,6 +11,9 @@ import android.view.MenuItem
 import android.view.View
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import kotlinx.android.synthetic.main.custom_toolbar.*
+import kotlinx.android.synthetic.main.fragment_chat.*
+import kotlinx.android.synthetic.main.layout_chat_voice_record.*
+import java.util.*
 
 /**
  * Desc : Activity represent custom WebView Open in the app
@@ -41,6 +44,11 @@ class WebViewActivity : BaseActivity(),View.OnClickListener {
 
         ibNotification.visibility = View.GONE
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this,R.drawable.ic_back))
+
+        if (Locale.getDefault().language == "ar") {
+            ib_menu_main_fragment.rotationY = 180f
+        }
+
         ib_menu_main_fragment.setOnClickListener(this)
 
         wv_policy.settings.javaScriptEnabled = true

@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.model.runningOrders
 
-data class Response(
+import java.io.Serializable
+
+data class Response (
     val createdAt: String,
     val dropOffLocation: DropOffLocation,
     val dropOff_Details: String,
@@ -14,4 +16,4 @@ data class Response(
     val pickupLocation: PickupLocation,
     val pickup_Details: String,
     val profileImageURL: String
-)
+): Serializable

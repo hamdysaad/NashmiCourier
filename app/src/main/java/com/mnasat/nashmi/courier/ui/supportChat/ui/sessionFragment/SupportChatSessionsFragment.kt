@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.supportChat.ui.sessionFragment
 
 
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,7 +13,7 @@ import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.ChatMessageType
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
 import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
@@ -100,12 +101,12 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         listenReceivedMessage()
         listenCloseSession()
 
-        SupportChatSocketService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                socketViewModel.listenReceiveMessage()
-                socketViewModel.listenCloseSession()
-            }
-        })
+
+        Handler().postDelayed({
+            socketViewModel.listenReceiveMessage()
+            socketViewModel.listenCloseSession()
+        }, 400)
+
 
         initChatSessionList()
         if (NetworkingUtils.isNetworkConnected)

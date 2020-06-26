@@ -64,7 +64,7 @@
 
             <com.hbb20.CountryCodePicker
                 android:id="@+id/tvCountryCode"
-                android:layout_width="80dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/edit_txt_rounded_bg"
                 android:gravity="center"
@@ -72,9 +72,8 @@
                 app:ccp_contentColor="@color/paynegrey"
                 app:ccp_defaultPhoneCode="966"
                 app:ccp_showArrow="false"
-                app:ccp_showFlag="false"
+                android:layoutDirection="ltr"
                 app:ccp_showNameCode="false"
-                app:ccp_textGravity="CENTER"
                 app:ccp_textSize="12.42sp"
                 app:ccp_customMasterCountries="SA,EG"
                 app:layout_constraintBottom_toBottomOf="parent"

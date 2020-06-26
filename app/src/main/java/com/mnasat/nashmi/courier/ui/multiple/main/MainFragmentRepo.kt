@@ -11,12 +11,12 @@ class MainFragmentRepo : BaseRepository() {
             ApiManager().networkInterface.getDriverStatusAsync().await()
         })
     }
-
-    suspend fun getDriverState(): Any {
+    suspend fun isDriverActive(): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getDriverStateAsync().await()
+            ApiManager().networkInterface.isDriverActive().await()
         })
     }
+
 
     suspend fun getRunningOrders(): Any {
         return callApi(call = {

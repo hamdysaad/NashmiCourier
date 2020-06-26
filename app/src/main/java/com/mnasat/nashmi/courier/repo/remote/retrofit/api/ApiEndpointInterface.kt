@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
 import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
+import com.mnasat.nashmi.courier.model.currency.AvailableCurrenciesResponse
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -56,12 +57,16 @@ import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
+import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
+import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
+import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
+import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
@@ -92,6 +97,9 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.DRIVER_STATUS)
     fun getDriverStatusAsync(): Deferred<Response<DriverStatusResponse>>
+
+    @GET(ApiUrls.IS_DRIVER_ACTIVE)
+    fun isDriverActive(): Deferred<Response<IsActiveResponse>>
 
     @POST(ApiUrls.DRIVER_STATUS)
     fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Observable<Response<DriverStatusResponse>>
@@ -168,7 +176,8 @@ interface ApiEndpointInterface {
     fun getProfile(): Call<ProfileResponse>
 
     @GET(ApiUrls.CANCELLATION_REASONS)
-    fun getCancellationReason(@Query("orderType") orderType: Int): Deferred<Response<CancellationReasonResponse>>
+    fun getCancellationReason(@Query("orderType") orderType: Int = 1,
+                              @Query("orderStatus") orderStatus: Int): Deferred<Response<CancellationReasonResponse>>
 
     @POST(ApiUrls.RATE)
     fun rateUser(@Body rateUserModel: RateUserModel): Deferred<Response<RateUserResponse>>
@@ -190,7 +199,8 @@ interface ApiEndpointInterface {
     fun getOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): Deferred<Response<OrderDetailsResponse>>
 
     @GET(ApiUrls.DRIVER_STATE)
-    fun getDriverStateAsync(): Deferred<Response<GetDriverOrderStatesResponse>>
+    fun getDriverStateAsync(@Query("orderId") orderId:String): Deferred<Response<GetDriverOrderStatesResponse>>
+
 
     @GET("/notifications/api/1/Notification/Driver/Notifications")
     fun getNotifications(@Query("PageIndex") PageIndex: Int,
@@ -220,6 +230,8 @@ interface ApiEndpointInterface {
             @Query("PageSize") PageSize: Int = 100000
     ): Deferred<Response<TransactionHistoryResponse>>
 
+    @POST("payments/api/1/BalanceClaim/UserClaimRequest")
+    fun claimMoney(@Body request: UserClaimRequest): Deferred<Response<UserClaimResponse>>
 
     @POST(ApiUrls.BANK_ACCOUNT)
     fun createBankAccount(@Body request: BankAccountModel): Observable<Response<CreateBankAccountResponse>>
@@ -299,6 +311,14 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.GET_MY_ORDERS_TODAY)
     fun getMyOrdersTodayAsync(): Deferred<Response<MyOrdersTodayResponse>>
+
+    @GET(ApiUrls.GET_AVAILABLE_CURRENCIES)
+    fun getAvailableCurrenciesAsync():
+            Deferred<Response<AvailableCurrenciesResponse>>
+
+    @GET(ApiUrls.CLAIM_REQUEST_TYPE)
+    fun getAvailableClaimsAsync():
+            Deferred<Response<AvailableClaimsResponse>>
 
     @GET(ApiUrls.GET_COMPENSATION_POLICIES)
     fun getCompensationsPoliciesAsync(): Deferred<Response<CompensationPoliciesResponse>>

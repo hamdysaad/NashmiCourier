@@ -3,9 +3,9 @@
     android:id="@+id/sliding_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="bottom"
-
     android:background="@color/transparent"
+
+    android:gravity="bottom"
     sothree:umanoPanelHeight="@dimen/wallet_transcation_history_panel_height"
     sothree:umanoShadowHeight="0dp">
 
@@ -20,4 +20,6 @@
         layout="@layout/layout_wallet_transaction_history"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
+
+
 </com.sothree.slidinguppanel.SlidingUpPanelLayout>

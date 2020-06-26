@@ -2,9 +2,10 @@ package com.mnasat.nashmi.courier.socket
 
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.data.ShgardiUserType
 import java.io.Serializable
 
-class MessageResponse() : Serializable {
+class MessageResponse : Serializable {
 
     @SerializedName("orderId")
     @Expose
@@ -26,27 +27,40 @@ class MessageResponse() : Serializable {
     @Expose
     var isDriver: Boolean = false
 
-    @SerializedName("imageBase64")
-    @Expose
-    var imageBase64: String? = null
-
     @SerializedName("imageUrl")
     @Expose
     var imageUrl: String? = null
-
-    @SerializedName("location")
-    @Expose
-    var location: Location? = Location()
-
-    @SerializedName("voiceNoteUrl")
-    @Expose
-    var voiceNoteUrl: String? = null
 
     @SerializedName("messageDate")
     @Expose
     var messageDate: String = ""
 
-    inner class Location() {
+    @SerializedName("voiceNoteUrl")
+    @Expose
+    var voiceNoteUrl: String? = null
+
+    @SerializedName("location")
+    @Expose
+    var location: Location? = Location()
+
+//    @SerializedName("isMe")
+//    @Expose
+//    var isMe: Boolean? = false
+
+    @SerializedName("senderName")
+    @Expose
+    var senderName: String? = null
+
+    @SerializedName("senderType")
+    @Expose
+    var senderType: Int? = ShgardiUserType.STORE
+
+    @SerializedName("senderImageUrl")
+    @Expose
+    var senderImageUrl: String? = null
+
+
+    inner class Location {
         @SerializedName("latitude")
         @Expose
         var latitude: Double = 0.0

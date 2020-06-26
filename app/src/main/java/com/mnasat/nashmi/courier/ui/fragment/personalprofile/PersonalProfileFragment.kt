@@ -23,6 +23,7 @@ import java.io.File
 import androidx.lifecycle.Observer
 import android.graphics.BitmapFactory
 import android.util.Log
+import android.widget.ImageView
 import androidx.activity.addCallback
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
@@ -37,8 +38,13 @@ import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhon
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
-import com.mnasat.nashmi.courier.ui.fragment.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import kotlinx.android.synthetic.main.activity_complete_profile.*
 import kotlinx.android.synthetic.main.fragment_personal_profile.*
+import kotlinx.android.synthetic.main.fragment_personal_profile.et_idNumber
+import kotlinx.android.synthetic.main.fragment_personal_profile.ivIdPhoto
+import kotlinx.android.synthetic.main.fragment_personal_profile.ivLicencePhoto
+import kotlinx.android.synthetic.main.fragment_personal_profile.iv_profile
 import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
 import pl.tajchert.nammu.Nammu
 
@@ -47,11 +53,11 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             phoneNumberContainer -> {
-                startActivity(Intent(activity!!, ChangePhoneNumberActivity::class.java))
+                startActivity(Intent(requireActivity(), ChangePhoneNumberActivity::class.java))
             }
 
             passwordContainer -> {
-                dialog.showDialog(activity!!, object : ChangePasswordCustomDialog.ChangePasswordListener {
+                dialog.showDialog(requireActivity(), object : ChangePasswordCustomDialog.ChangePasswordListener {
                     override fun onChangePasswordDialogListener(changePasswordModel: ChangeUserPasswordModel) {
                         authViewModel.changePassword(changePasswordModel)
                     }
@@ -62,6 +68,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
 
+    private var type: Int=0
     var user: User = User()
     lateinit var rootView: View
     val dialog = ChangePasswordCustomDialog()
@@ -72,8 +79,6 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     private var mListener: OnPersonalProfileInteractionListener? = null
     private lateinit var authViewModel: AuthViewModel
     private val profileInfo: ProfileResponse.ProfileInfo = ProfileResponse().ProfileInfo()
-
-
     private var bitmap: Bitmap? = null
     var base64Image: String = ""
 
@@ -82,7 +87,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         rootView = inflater.inflate(R.layout.fragment_personal_profile, container, false)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
-        askForWriteToExternalStoragePermission(activity!!)
+        askForWriteToExternalStoragePermission(requireActivity())
         val model: PersonalProfileViewModel = ViewModelProviders.of(this).get(PersonalProfileViewModel::class.java)
 
 
@@ -91,7 +96,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                 return@setOnClickListener
 
             if (!MainActivity.isOrderFinished) {
-                showErrorToast(activity!!, getString(R.string.you_have_running_order))
+                showErrorToast(requireActivity(), getString(R.string.you_have_running_order))
                 return@setOnClickListener
             }
 
@@ -99,31 +104,39 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
                 profileInfo.fullName = rootView.et_full_name_personal_profile.text.toString().trim()
                 profileInfo.email = rootView.et_email_personal_profile.text.toString()
-                profileInfo.gender = if (rootView.radioMale_personal_profile.isChecked) GENDER_MALE else GENDER_FEMALE
-                if (rootView.iv_profile_picture_personal_profile.drawable != null) {
-                    val bitmap = (rootView.iv_profile_picture_personal_profile.drawable as BitmapDrawable).bitmap
+                profileInfo.gender = if (rootView.radioMale.isChecked) GENDER_MALE else GENDER_FEMALE
+
+                if (rootView.iv_profile.drawable != null) {
+                    val bitmap = (rootView.iv_profile.drawable as BitmapDrawable).bitmap
                     profileInfo.profilePicture = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 50, "")!!
                 }
+                if (rootView.ivIdPhoto.drawable != null) {
+                    val bitmap = (rootView.ivIdPhoto.drawable as BitmapDrawable).bitmap
+                    profileInfo.nationalIdPicture = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 50, "")!!
+                }
+                if (rootView.ivLicencePhoto.drawable != null) {
+                    val bitmap = (rootView.ivLicencePhoto.drawable as BitmapDrawable).bitmap
+                    profileInfo.licenseNumberPicture = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 50, "")!!
+                }
 
-                profileInfo.nationalIdPicture = FastSave.getInstance().getString(USER_IMAGE, "")
-                if(rootView.etNationalId_personal_profile.text!!.isNotEmpty())
-                    profileInfo.nationalId = etNationalId_personal_profile.text.toString()
+                if(rootView.et_idNumber.text!!.isNotEmpty())
+                    profileInfo.nationalId = et_idNumber.text.toString()
                 //save in backend
                 model.updateUser(profileInfo)
 
-                doToast(this.context!!, getString(R.string.updating_your_info))
+                doToast(this.requireContext(), getString(R.string.updating_your_info))
 
 
                 disableConfirmButton()
 
 
-                hideKeyboardFromFragment(context!!, rootView)
+                hideKeyboardFromFragment(requireContext(), rootView)
             }
         }
 
         model.completeProfileResponse.observe(this, Observer {
 
-            doToast(this.context!!, getString(R.string.save_user_info_successfully))
+            doToast(this.requireContext(), getString(R.string.save_user_info_successfully))
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.personalProfileFragment)
 
@@ -180,7 +193,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         val userAccessToken = it.response!!.accessToken
         val refreshToken = it.response!!.refreshToken
 
-        AuthCustomDialog().showDialog(activity!!, CHANGE_PASSWORD)
+        AuthCustomDialog().showDialog(requireActivity(), CHANGE_PASSWORD)
 
         FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
         FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
@@ -225,7 +238,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun saveLocal(it: ProfileResponse.ProfileInfo?) {
-        user = PrefsUtils.getUserInfo(context!!)
+        user = PrefsUtils.getUserInfo(requireContext())
         user.name = it!!.fullName
         user.email = it.email
         if (it.gender != null)
@@ -233,7 +246,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         user.profilePictureUrl = it.profilePictureUrl
         user.nationalId = it.nationalId
         mListener?.onPersonalProfileFragmentInteraction(user)
-        PrefsUtils.setUserInfo(user, context!!)
+        PrefsUtils.setUserInfo(user, requireContext())
         FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
 
     }
@@ -243,20 +256,22 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         rootView.et_email_personal_profile.setText(it.email)
         rootView.etPhoneNumber.setText(it.phoneNumber)
         if (it.gender == GENDER_MALE)
-            rootView.radioMale_personal_profile.isChecked = true
+            rootView.radioMale.isChecked = true
         else
-            rootView.radioFemale_personal_profile.isChecked = true
-        setImage(it.profilePictureUrl, rootView.iv_profile_picture_personal_profile, context = this.context!!)
+            rootView.radioFemale.isChecked = true
+        setImage(it.profilePictureUrl, rootView.iv_profile, context = this.requireContext())
+        setImage(identityURL.plus(it.nationalIdImageUrl), rootView.ivIdPhoto, context = this.requireContext())
+        setImage(it.licenseNumberPicture, rootView.ivLicencePhoto, context = this.requireContext())
 
         if( it.nationalId.isEmpty() || it.nationalId.length > 10){
-            doToast(activity!!, activity!!.getString(R.string.update_national_id))
-            rootView.etNationalId_personal_profile.setText("")
+            doToast(requireActivity(), requireActivity().getString(R.string.update_national_id))
+            rootView.et_idNumber.setText("")
 
         }else{
-            rootView.etNationalId_personal_profile.setText(it.nationalId.toString())
+            rootView.et_idNumber.setText(it.nationalId.toString())
         }
 //        if(it.nationalId.isNotEmpty()){
-//            doToast(activity!!, it.nationalId.toString())
+//            doToast(requireActivity(), it.nationalId.toString())
 //            rootView.etNationalId_personal_profile.visibility = View.GONE
 //            rootView.textView512.visibility = View.GONE
 //        }else {
@@ -270,13 +285,13 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         rootView.et_full_name_personal_profile.setText(user.name)
         rootView.et_email_personal_profile.setText(user.email)
         if (user.gender == GENDER_MALE)
-            rootView.radioMale_personal_profile.isChecked = true
+            rootView.radioMale.isChecked = true
         else
-            rootView.radioFemale_personal_profile.isChecked = true
-        setImage(user.profilePictureUrl, rootView.iv_profile_picture_personal_profile, context = this.context!!)
+            rootView.radioFemale.isChecked = true
+        setImage(user.profilePictureUrl, rootView.iv_profile, context = this.requireContext())
 
 //        if(it.nationalId.isNotEmpty()){
-//            doToast(activity!!, it.nationalId.toString())
+//            doToast(requireActivity(), it.nationalId.toString())
 //            rootView.etNationalId_personal_profile.visibility = View.GONE
 //            rootView.textView512.visibility = View.GONE
 //        }else {
@@ -291,7 +306,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         super.onResume()
         etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER, "")
         (activity as MainActivity).setToolbarTitle(getString(R.string.personal_profile))
-        user = PrefsUtils.getUserInfo(context!!)
+        user = PrefsUtils.getUserInfo(requireContext())
         rootView.etPhoneNumber.setText(user.phoneNumber)
     }
 
@@ -310,24 +325,40 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
             if (requestCode == RC_OPEN_GALLERY) {
 
-                val mimeType = getMimeType(activity!!.baseContext, intent)
+                val mimeType = getMimeType(requireActivity().baseContext, intent)
                 if (mimeType!!.contains("image")) {
                     try {
-                        bitmap = getSelectedImageFromGallery(activity!!, intent)
+                        bitmap = getSelectedImageFromGallery(requireActivity(), intent)
                         if (bitmap != null) {
                             base64Image = encodeToBase64(bitmap!!, Bitmap.CompressFormat.JPEG, 10)
                         }
-                        iv_profile_picture_personal_profile.setImageBitmap(bitmap)
-                        user.profilePicture = base64Image
+                        when (type) {
+                            1 -> {
+                                iv_profile.setImageBitmap(bitmap)
+                                user.profilePicture = base64Image
+
+                            }
+                            2 -> {
+                                ivIdPhoto.scaleType = ImageView.ScaleType.FIT_XY
+                                ivIdPhoto.setImageBitmap(bitmap)
+                                user.nationalIdPicture = base64Image
+                            }
+                            3 -> {
+                                ivLicencePhoto.scaleType = ImageView.ScaleType.FIT_XY
+                                ivLicencePhoto.setImageBitmap(bitmap)
+                                user.licenseNumberPicture = base64Image
+                            }
+                        }
+
                     } catch (e: RuntimeException) {
                         Toast.makeText(activity, "Can't load image", Toast.LENGTH_SHORT).show()
                     }
 
                 } else {
-                    Toast.makeText(activity!!, "Invalid format", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireActivity(), "Invalid format", Toast.LENGTH_SHORT).show()
                 }
             } else {
-                EasyImage.handleActivityResult(requestCode, resultCode, intent, activity!!, object : DefaultCallback() {
+                EasyImage.handleActivityResult(requestCode, resultCode, intent, requireActivity(), object : DefaultCallback() {
                     override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
                         //Some error handling
                         e!!.printStackTrace()
@@ -340,16 +371,32 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                             base64Image = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 10)
                         }
 
-                        if (imageFiles[0].absoluteFile != null && imageFiles[0].absoluteFile.length() > 0) {
-                            user.profilePicture = base64Image
-                            iv_profile_picture_personal_profile.setImageBitmap(BitmapFactory.decodeFile(imageFiles[0].absolutePath.toString()))
+                        if (imageFiles[0].absoluteFile.length() > 0) {
+                            when (type) {
+                                1 -> {
+                                    iv_profile.setImageBitmap(bitmap)
+                                    user.profilePicture = base64Image
+
+                                }
+                                2 -> {
+                                    ivIdPhoto.scaleType = ImageView.ScaleType.FIT_XY
+                                    ivIdPhoto.setImageBitmap(bitmap)
+                                    user.nationalIdPicture = base64Image
+                                }
+                                3 -> {
+                                    ivLicencePhoto.scaleType = ImageView.ScaleType.FIT_XY
+                                    ivLicencePhoto.setImageBitmap(bitmap)
+                                    user.licenseNumberPicture = base64Image
+                                }
+                            }
+
                         }
                     }
 
                     override fun onCanceled(source: EasyImage.ImageSource?, type: Int) {
                         //Cancel handling, you might wanna remove taken photo if it was canceled
                         if (source == EasyImage.ImageSource.CAMERA_IMAGE) {
-                            val photoFile = EasyImage.lastlyTakenButCanceledPhoto(activity!!)
+                            val photoFile = EasyImage.lastlyTakenButCanceledPhoto(requireActivity())
                             photoFile?.delete()
                         }
                     }
@@ -368,7 +415,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
         //check InternetConnection
         if (!NetworkingUtils.isNetworkConnected) {
-            activity!!.startActivity(Intent(activity, NoInternetConnection::class.java))
+            requireActivity().startActivity(Intent(activity, NoInternetConnection::class.java))
             return false
         }
 
@@ -391,8 +438,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
 
         //check is national ID is less than minimum
-        if (rootView.etNationalId_personal_profile.text!!.trim().length < 10) {
-            rootView.etNationalId_personal_profile.error = getString(R.string.enter_minimum_10_letters)
+        if (rootView.et_idNumber.text!!.trim().length < 10) {
+            rootView.et_idNumber.error = getString(R.string.enter_minimum_10_letters)
             return false
         }
 
@@ -417,9 +464,22 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
 
     private fun actions() {
-        rootView.iv_profile_picture_personal_profile.setOnClickListener {
-            openPickupImageDialog(this, activity!!)
+        rootView.iv_select_view.setOnClickListener {
+            type = 1
+            openPickupImageDialog(this, requireActivity())
         }
+
+
+        rootView.ivIdPhoto.setOnClickListener {
+            type = 2
+            openPickupImageDialog(this, requireActivity())
+        }
+
+       rootView.ivLicencePhoto.setOnClickListener {
+            type = 3
+            openPickupImageDialog(this, requireActivity())
+        }
+
 
         rootView.et_full_name_personal_profile.addTextChangedListener(object : TextWatcher {
 
@@ -457,14 +517,14 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
         rootView.radiogroup_gender_personal_profile.setOnCheckedChangeListener { group, checkedId ->
 
-            if (user.gender == if (rootView.radioMale_personal_profile.isChecked) GENDER_MALE else GENDER_FEMALE)
+            if (user.gender == if (rootView.radioMale.isChecked) GENDER_MALE else GENDER_FEMALE)
                 disableConfirmButton()
             else
                 enableConfirmButton()
 
         }
 
-        rootView.etNationalId_personal_profile.addTextChangedListener(object : TextWatcher {
+        rootView.et_idNumber.addTextChangedListener(object : TextWatcher {
 
             override fun afterTextChanged(s: Editable) {}
 

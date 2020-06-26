@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.bank
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -19,6 +20,7 @@ class BankAccountViewModel : ViewModel() {
     val state = MutableLiveData<String>().default(OBSERVALABL_INITIAL_VALUE)
     val message = MutableLiveData<String>()
     var bankAccountLiveData = MutableLiveData<com.mnasat.nashmi.courier.model.bank_account.create_bank_account.Response>()
+    var bankAccountError = MutableLiveData<String>()
     var getBankAccountsLiveData = MutableLiveData<GetBankAccountsResponse>()
 
     init {
@@ -37,6 +39,7 @@ class BankAccountViewModel : ViewModel() {
             }
 
             override fun onFailure(response: Response<*>) {
+                bankAccountError.postValue(response.message())
 
             }
         })
@@ -59,6 +62,8 @@ class BankAccountViewModel : ViewModel() {
     }
 
     fun getBankAccounts(): MutableLiveData<GetBankAccountsResponse> {
+        Log.d("TestingBank ", "getting bank accounts")
+
         repository!!.getBankAccounts(object : ResponseListener {
             override fun onFailure() {
 

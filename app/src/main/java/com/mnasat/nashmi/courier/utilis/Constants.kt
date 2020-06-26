@@ -3,10 +3,23 @@ package com.mnasat.nashmi.courier.utilis
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 
 
+const val TRANSFER_STATUS = "TRANSFER_STATUS"
+const val TRANSFER_DONE = "TRANSFER_DONE"
+const val TRANSFER_FAILED = "TRANSFER_FAILED"
+
+val BANK_ALAHLI_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
+    0, 1 -> "00612720-ca7f-4f25-974e-c4e86a27de95" // dev && stage
+    else -> "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
+}
+//const val BANK_ALAHLI_ID = "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
+//const val BANK_ALAHLI_ID = "00612720-ca7f-4f25-974e-c4e86a27de95" // dev && stage
+
 //request code send from login Activity to firebase Activity
 const val RC_FIREBASE_SIGN_IN: Int = 123
 const val RC_OPEN_CAMERA: Int = 101
 const val EASY_IMAGE_OPEN_CAMERA: Int = 9068
+const val REQUEST_CAMERA_PERMISSION: Int = 150
+const val REQUEST_EXTERNAL_STORE: Int = 151
 const val RC_OPEN_GALLERY: Int = 1
 const val TERMS_AND_CONDITIONS_URL: String = "https://www.mnasat.com/"
 const val PRVACY_POLICY_URL: String = "https://www.mnasat.com/"
@@ -18,6 +31,8 @@ const val ENGLISH_US = "en-US"
 
 var orderingURL = NetworkConstants.getBaseUrl().plus("ordering/")
 var identityURL = NetworkConstants.getBaseUrl().plus("identity/")
+var complaintURL = NetworkConstants.getBaseUrl().plus("complaint/")
+var catalogURL = NetworkConstants.getBaseUrl().plus("catalog/")
 
 //country codes
 const val COUNTRY_CODE_EGYPT = "+20"
@@ -101,7 +116,7 @@ const val CURRENT_LAT = "current_lat"
 const val CURRENT_LNG = "current_lng"
 const val ORDER_NUMBER = "order_number"
 const val STOP_FOREGROUND_ACTION = "stop_foreground_action"
-var complaintURL = NetworkConstants.getBaseUrl().plus("complaint/")
+
 
 var FCM_NOTIFICATION_TYPE: String = "notificationType"
 
@@ -155,6 +170,7 @@ const val PUSH_NOTIFICATION_BACK = 45468
 const val CURRENT_ORDER_DETAILS = 670
 const val ORDER_CANCELLED = 12519
 const val IS_ISSUE_INVOICED = "is_issue_invoiced"
+const val INVOICE_MULTIPLE = "invoice_multiple"
 const val DRIVER_HAS_ORDER_ASSIGNED = "driver_has_order_assigned"
 const val DRIVER_DOESNT_HAVE_ORDER = "driver_doesnt_have_order"
 

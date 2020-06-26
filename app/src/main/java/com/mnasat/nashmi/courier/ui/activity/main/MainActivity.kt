@@ -17,6 +17,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.content.ContextCompat
@@ -24,6 +25,7 @@ import androidx.core.view.GravityCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
@@ -34,7 +36,9 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
+import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -47,8 +51,7 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.service.SignalRService
-import com.mnasat.nashmi.courier.service.startSignalRService
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
@@ -80,6 +83,7 @@ import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFrag
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
+import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
@@ -87,6 +91,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -112,7 +117,11 @@ const val COMPENSATION = 9
 const val SHGRADI_SERVICE = 10
 const val MENU_SETTINGS = 11
 const val MENU_VIDEO_TUTORIAL = 12
+const val APPLY_TAWAKKALNA = 13
+const val PERMESSION_TAWAKKALNA = 14
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
+const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
+const val PERMESSION_TAWAKKALNA_URL = "https://permit.shgardi.app/home/GetDriverStatus"
 
 
 open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
@@ -241,7 +250,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-
     override fun onOrderProcessFragmentInteract() {
         sharedViewModel.orderCancelledBySystemLiveData.value = false
         restartOrderCycle()
@@ -259,6 +267,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     override fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
+        // to check if has running order or not after finish order
+        MainFragment.instance?.model?.getRunningOrders()
         if (NetworkingUtils.isNetworkConnected) {
             this.orderId = orderId
             this.userId = userId
@@ -326,7 +336,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         when (type) {
             PHOTO_VIEW -> {
                 startActivity(Intent(this@MainActivity, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, imgPath))
+                        .putExtra(PHOTO_URL, orderingURL.plus(imgPath)))
             }
         }
     }
@@ -384,6 +394,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var authViewModel: AuthViewModel
+    val mainFragmentModel by viewModels<MainFragmentViewModel>()
 
     private lateinit var batteryReceiver: BatteryReceiver
 
@@ -393,6 +404,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         instance = this
+
+        try {
+            multipleInvoices = MultipleOrderPrefs.getInvoicesFromSharedPrefs()
+
+        } catch (e: Exception) {
+
+        }
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
@@ -425,14 +443,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
         }
-
+        observeIsDriverActive()
         getDriverBalance()
         checkNotification()
         registerBroadcastReceiver()
         observeSupportNotifications()
         addSideMenuListeners()
         loadInitialAPI()
-        startSignalRService()
+        SignalRService.createInstance()
 
         //TODO()register broadcast here
 //        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -457,6 +475,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
+    private fun observeIsDriverActive() {
+        mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
+            if (it == null) return@Observer
+            if (it.response == null) return@Observer
+            IdentityDialog().showDialog(this, it.response.isActive)
+
+
+        })
+        mainFragmentModel.isDriveActiveError.observe(this@MainActivity, Observer {
+            doToast(this@MainActivity, getString(it))
+        })
+    }
+
     private fun loadInitialAPI() {
 
         //general config
@@ -474,7 +505,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         })
 
         //driverStatus
-        val mainFragmentModel = MainFragmentViewModel()
         mainFragmentModel.getDriverStatus()
         mainFragmentModel.getDriverStatusLiveData.observe(this, Observer {
             if (it.response == null)
@@ -556,17 +586,29 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onResume() {
         super.onResume()
         isAppInForeground = true
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
-                mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
-                mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
+        try {
+            LocalBroadcastManager
+                    .getInstance(this)
+                    .registerReceiver(
+                            mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
-                mFCMWalletUpdated, IntentFilter(PAYMENT))
+            LocalBroadcastManager
+                    .getInstance(this)
+                    .registerReceiver(
+                            mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
+
+
+            LocalBroadcastManager.getInstance(this)
+                    .registerReceiver(
+                            mFCMWalletUpdated, IntentFilter(PAYMENT))
+
 //        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
 //                BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
 
+        } catch (ex: Exception) {
+            Sentry.captureException(ex)
+        }
 
         if (isOrderFinished) {
             setFloatingButtonVisibility(false)
@@ -711,10 +753,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             checkFloatingButtonOverlayPermission()
 
             rateDialog = null
-            unregisterReceiver(mSocketOrderReceived)
-            unregisterReceiver(mSocketLocationUpdated)
-            unregisterReceiver(mFCMWalletUpdated)
-            unregisterReceiver(BatteryUtils.mBatInfoReceiver)
+            if (mSocketOrderReceived.isOrderedBroadcast)
+                unregisterReceiver(mSocketOrderReceived)
+            if (mSocketLocationUpdated.isOrderedBroadcast)
+                unregisterReceiver(mSocketLocationUpdated)
+            if (mFCMWalletUpdated.isOrderedBroadcast)
+                unregisterReceiver(mFCMWalletUpdated)
+            if (BatteryUtils.mBatInfoReceiver.isOrderedBroadcast)
+                unregisterReceiver(BatteryUtils.mBatInfoReceiver)
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
@@ -829,6 +875,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.shgardi_service), R.drawable.ic_shgardi_service_vector, ""))
         menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
         menuList.add(MenuModel(getString(R.string.video_tutorial), R.drawable.ic_video, ""))
+        menuList.add(MenuModel(getString(R.string.apply_tawakkalna), R.drawable.icon_ionic_ios_document, ""))
+        menuList.add(MenuModel(getString(R.string.permission_tawakkalna), R.drawable.icon_feather_help_circle, ""))
 
 
         val layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
@@ -893,7 +941,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             MENU_MY_WALLET -> {
 
                 val bundle = Bundle()
-                bundle.putDouble(ARG_WALLET_VALUE, walletValue)
                 setFragmentDestination(R.id.walletFragment, bundle)
 
 
@@ -951,6 +998,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
 
+            APPLY_TAWAKKALNA -> {
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(APPLY_TAWAKKALNA_URL, getString(R.string.apply_tawakkalna), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            PERMESSION_TAWAKKALNA -> {
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(PERMESSION_TAWAKKALNA_URL, getString(R.string.permission_tawakkalna), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
+            }
+
         }
         selectedItemPos = position
         menuList[oldPosition].isSelected = false
@@ -973,8 +1034,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         btnOpenIdentity = findViewById(R.id.btnOpenIdentity)
 
         btnOpenIdentity!!.setOnClickListener {
-            IdentityDialog().showDialog(this)
-
+            mainFragmentModel.isDriverActive()
         }
 
         val user = PrefsUtils.getUserInfo(context = baseContext)
@@ -1168,8 +1228,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onDestroy() {
         super.onDestroy()
-        SignalRService.instance?.stopSelf()
 
+        try {
+            MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
+
+        } catch (e: Exception) {
+
+        }
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()
@@ -1179,9 +1244,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
 
         try {
-            unregisterReceiver(connectivityReceiver)
-            unregisterReceiver(mFCMOrderCancelledBySystem)
-            unregisterReceiver(batteryReceiver)
+            if (connectivityReceiver.isOrderedBroadcast)
+                unregisterReceiver(connectivityReceiver)
+            if (mFCMOrderCancelledBySystem.isOrderedBroadcast)
+                unregisterReceiver(mFCMOrderCancelledBySystem)
+            if (batteryReceiver.isOrderedBroadcast)
+                unregisterReceiver(batteryReceiver)
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }

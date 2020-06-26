@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
 
-//import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.fileConverter
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
@@ -32,14 +31,13 @@ import com.daimajia.androidanimations.library.YoYo
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
-import com.mnasat.nashmi.courier.service.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -53,6 +51,7 @@ import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkCallPermission
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
@@ -70,11 +69,8 @@ import kotlin.collections.ArrayList
 
 const val NORMAL_ORDER = "1"
 
-class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatActionsListener, View.OnClickListener, MessageAdapter.ChatImageClickListener {
-
-    override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
-        mListener?.onChatFragmentInteract(PHOTO_VIEW, imgPath)
-    }
+class ChatFragment : androidx.fragment.app.Fragment(),
+        ChatActionsDialog.ChatActionsListener, View.OnClickListener, MessageAdapter.ChatImageClickListener {
 
     interface OnChatFragmentInteract {
         fun onChatFragmentInteract()
@@ -82,73 +78,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         fun onChatFragmentInteract(type: Int, imgPath: String)
         fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int)
     }
-
-    override fun onChatActionsInteraction(type: Int) {
-
-        when (type) {
-            SELECT_IMAGE -> {
-                selectImage()
-            }
-            ISSUING_INVOICE -> {
-                when {
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (stepNumber == 2 || stepNumber == 3)
-
-                    -> {
-                        (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
-                    }
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
-                        Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
-
-                    else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
-                }
-            }
-            SHARE_LOCATION -> {
-
-                shareLocation()
-
-            }
-            CANCEL_ORDER -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    val cancelOrderDialog = CancelOrderDialog()
-                    cancelOrderDialog.showDialog(activity!!, orderType.toInt(), object : CancelOrderDialog.CancelOrderListener {
-                        override fun cancelOrder(reasonId: Int) {
-                            val cancelOrder = CancelOrderModel()
-                            cancelOrder.orderId = user?.order?.id
-                            cancelOrder.cancellationReasonId = "" + reasonId
-                            model.sendCancelReason(cancelOrder)
-                            FastSave.getInstance().deleteValue(ORDER_ID)
-                            mListener?.onChatFragmentInteract(CANCEL_ORDER)
-                        }
-                    })
-                } else
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-            MAKE_COMPLAINT -> {
-                mListener?.onChatFragmentInteract(orderNumber, orderId, orderType.toInt())
-            }
-            CURRENT_ORDER_DETAILS -> {
-                val orderDetailsDialog = OrderDetailsDialog()
-                if (user?.items != null) {
-                    orderDetailsDialog.showDialog(activity!!, user?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
-
-                        override fun onOrderDetailsInteraction(reasonId: Int) {
-
-                        }
-
-                    })
-                } else {
-                    orderDetailsDialog.showDialog(activity!!, user?.order?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
-
-                        override fun onOrderDetailsInteraction(reasonId: Int) {
-
-                        }
-
-                    })
-                }
-            }
-        }
-    }
-
 
     private var mAdapter: RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
@@ -161,7 +90,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
     private val TAG = ChatFragment::class.java.simpleName
     private var mListener: OnChatFragmentInteract? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
-    val imageBaseUrl =  NetworkConstants.getBaseUrl() + "identity/"
+    val imageBaseUrl = NetworkConstants.getBaseUrl() + "identity/"
     private lateinit var orderProcessViewModel: OrderProcessViewModel
     private var mainActivityViewModel: MainActivityViewModel? = null
     private var stepNumber = 0
@@ -209,9 +138,10 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
             linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
         }
 
+
         if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
             if (NetworkingUtils.isNetworkConnected) {
-                mainActivityViewModel?.getDriverStates()
+                mainActivityViewModel?.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
                 FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
                 MainActivity.isNotificationChat = false
             } else
@@ -237,8 +167,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
 
         ib_voice_chat.setOnTouchListener { v, event ->
-            if (!hasRecordPermission(activity!!)) {
-                requestRecordPermission(activity!!)
+            if (!PermissionsUtils.hasRecordPermission(requireActivity())) {
+                PermissionsUtils.requestRecordPermission(requireActivity())
                 return@setOnTouchListener false
             }
 
@@ -271,7 +201,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
                     //ignore record less than 2 second
                     if (voiceDuration < 2) {
-                        doToast(context!!, getString(R.string.hold_to_record))
+                        doToast(requireContext(), getString(R.string.hold_to_record))
                         voiceDuration = 0
                         return@setOnTouchListener false
                     }
@@ -301,7 +231,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         ib_location_chat_horizontal.setOnClickListener(this)
     }
 
-
     private fun setUserData() {
         if (userData != null) {
             tvOwnerName.text = userData!!.fullName
@@ -322,20 +251,15 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         }
     }
 
-
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         if (NetworkingUtils.isNetworkConnected) {
             orderProcessViewModel.listenToOrderCanceled()
-            mainActivityViewModel?.getDriverStates()
+            mainActivityViewModel?.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
         }
 
-        SignalRService.connected.observe(this, androidx.lifecycle.Observer { connected ->
-            if (connected) {
-                model.listenReceiveMessage()
-            }
-        })
+        model.listenReceiveMessage()
 
         if (NetworkingUtils.isNetworkConnected) {
             try {
@@ -433,7 +357,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                         makeCall(this.activity!!, userData!!.phoneNumber)
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-
                 }
             }
             btnChatActions -> {
@@ -441,7 +364,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                     if (NetworkingUtils.isNetworkConnected) {
                         val openChatActions = ChatActionsDialog()
                         if (user != null)
-                            openChatActions.showDialog(activity!!, this, user!!.isDisableCancelOrder, stepNumber)
+                            openChatActions.showDialog(activity!!, this,
+                                    user!!.isDisableCancelOrder, stepNumber)
                     } else {
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
@@ -493,9 +417,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 shareLocation()
             }
 
+
             ib_image_chat_horizontal -> {
-                selectImage()
+                openPickupImageDialog(this, requireActivity())
             }
+
         }
     }
 
@@ -543,7 +469,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         // if (!RecordHelper.permissionToRecordAccepted) activity!!.finish()
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
         if (resultCode != Activity.RESULT_OK) {
             return
@@ -557,7 +482,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
                 if (mimeType!!.contains("image")) {
 
                     var bitmap: Bitmap? = null
-                    bitmap = getImageFromGallery(this.activity!!, intent)
+                    bitmap = getImageFromGallery(activity!!, intent)
+
                     if (bitmap == null) {
                         Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
                         return
@@ -602,7 +528,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         }
     }
 
-
     override fun onResume() {
         super.onResume()
         keyboardAdjustResize(activity!!)
@@ -620,7 +545,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
 
         if (activity != null) {
             try {
-                activity!!.unregisterReceiver(connectivityReceiver)
+                if (connectivityReceiver.isOrderedBroadcast)
+                    activity!!.unregisterReceiver(connectivityReceiver)
                 hideKeyboardFromFragment(activity!!, rootView)
             } catch (e: IllegalArgumentException) {
                 e.printStackTrace()
@@ -664,6 +590,78 @@ class ChatFragment : androidx.fragment.app.Fragment(), ChatActionsDialog.ChatAct
         }
     }
 
+    override fun onChatActionsInteraction(type: Int) {
+
+        when (type) {
+            SELECT_IMAGE -> {
+                selectImage()
+            }
+            ISSUING_INVOICE -> {
+                when {
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE && (stepNumber == 2 || stepNumber == 3)
+
+                    -> {
+                        (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
+                    }
+                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
+                        Toast.makeText(activity, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
+
+                    else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
+                }
+            }
+            SHARE_LOCATION -> {
+
+                shareLocation()
+
+            }
+            CANCEL_ORDER -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    val cancelOrderDialog = CancelOrderDialog()
+                    cancelOrderDialog.showDialog(activity!!, object : CancelOrderDialog.ConfirmOrderCanclationListener {
+                        override fun onConfirm(reason: OrderCancelReason, extra: String?) {
+                            val cancelOrder = CancelOrderModel()
+                            cancelOrder.orderId = user?.order?.id
+                            cancelOrder.cancellationReasonId = "" + reason.id
+                            if (!extra.isNullOrEmpty()) {
+                                cancelOrder.CancellationReasonDesc = extra
+                            }
+                            model.sendCancelReason(cancelOrder)
+                            FastSave.getInstance().deleteValue(ORDER_ID)
+                            mListener?.onChatFragmentInteract(CANCEL_ORDER)
+                        }
+                    }, orderType.toInt(), stepNumber)
+                } else
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            }
+            MAKE_COMPLAINT -> {
+                mListener?.onChatFragmentInteract(orderNumber, orderId, orderType.toInt())
+            }
+            CURRENT_ORDER_DETAILS -> {
+                val orderDetailsDialog = OrderDetailsDialog()
+                if (user?.items != null) {
+                    orderDetailsDialog.showDialog(activity!!, user?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
+
+                        override fun onOrderDetailsInteraction(reasonId: Int) {
+
+                        }
+
+                    })
+                } else {
+                    orderDetailsDialog.showDialog(activity!!, user?.order?.items as ArrayList<Item>, object : OrderDetailsDialog.OrderDetailsListener {
+
+                        override fun onOrderDetailsInteraction(reasonId: Int) {
+
+                        }
+
+                    })
+                }
+            }
+        }
+    }
+
+    override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
+        mListener?.onChatFragmentInteract(PHOTO_VIEW, imgPath)
+    }
 
     fun reListenOnReceiveMessage() {
         //listen on internet connectivity

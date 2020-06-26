@@ -183,6 +183,7 @@
                     app:srcCompat="@drawable/ic_chat" />
 
                 <ImageButton
+                    android:visibility="gone"
                     android:id="@+id/ibCallRunningOrder"
                     android:layout_width="45dp"
                     android:layout_height="45dp"

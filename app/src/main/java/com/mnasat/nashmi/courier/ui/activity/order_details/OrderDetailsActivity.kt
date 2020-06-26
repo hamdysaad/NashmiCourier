@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkNetworkPermission
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
@@ -95,7 +96,7 @@ class OrderDetailsActivity : BaseActivity(),
             ivOrderPrice -> {
                 if (isImageInvoiced) {
                     startActivity(Intent(this, PhotoViewActivity::class.java)
-                            .putExtra(PHOTO_URL, issueInvoiceImage))
+                            .putExtra(PHOTO_URL, orderingURL.plus(issueInvoiceImage)))
                 }
             }
         }
@@ -217,7 +218,8 @@ class OrderDetailsActivity : BaseActivity(),
 
     private fun initListItems(items: ArrayList<Item>) {
         itemsList?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
-        orderDetailsAdapter = OrderDetailsAdapter(items, this, this)
+        orderDetailsAdapter = OrderDetailsAdapter(items, this, this,
+                user!!.order.orderType.toInt())
         itemsList?.adapter = orderDetailsAdapter
     }
 
@@ -253,7 +255,7 @@ class OrderDetailsActivity : BaseActivity(),
                 }
             }
 
-            if (user!!.order != null && user!!.order.extraFee != null && user!!.order.extraFee.toDouble() > 0.0) {
+            if (user!!.order != null && user!!.order.extraFee > 0.0) {
                 extraFeesContainer.visibility = View.VISIBLE
                 tvExtraFees.text = user!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
             }
@@ -265,7 +267,7 @@ class OrderDetailsActivity : BaseActivity(),
             if (user!!.order != null && user!!.order.storeReceivables != null
                     && user!!.order.orderType == OrderType.MERCHANT.toString()) {
                 storeReceivablesContainer.visibility = View.VISIBLE
-                tvStoreReceivablesValue.text = user!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar))
+                tvStoreReceivablesValue.text = if (user!!.order.storeReceivables > 0) user!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar)) else " 0 ".plus(getString(R.string.sar))
             }
 
 
@@ -320,8 +322,12 @@ class OrderDetailsActivity : BaseActivity(),
             }
 
 
-            if (user?.order!!.price.toDouble() != INVOICE_NOT_ISSUED.toDouble()) {
-                totalPrice = user?.order!!.deliveryFee + user?.order!!.price + user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
+            if (user?.order!!.price != null && user?.order!!.price.toDouble() !=
+                    INVOICE_NOT_ISSUED.toDouble()) {
+                totalPrice = user?.order!!.deliveryFee +
+                        user?.order!!.price +
+                        user?.order!!.extraFee.toFloat() +
+                        user!!.order.extraStoreFee
             } else {
                 totalPrice = user?.order!!.deliveryFee + user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
             }

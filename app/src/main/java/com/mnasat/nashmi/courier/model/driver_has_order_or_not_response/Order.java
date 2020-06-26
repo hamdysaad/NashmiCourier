@@ -70,6 +70,14 @@ public class Order implements Serializable {
     @Expose
     private Double deliveryFee;
 
+    @SerializedName("buyerInfo")
+    @Expose
+    private User buyerInfo;
+
+    @SerializedName("storeInfo")
+    @Expose
+    private Store store;
+
     @SerializedName("deliveryFeeAfterDiscount")
     @Expose
     private Double deliveryFeeAfterDiscount;
@@ -84,7 +92,7 @@ public class Order implements Serializable {
 
     @SerializedName("extraFee")
     @Expose
-    private String extraFee;
+    private Double extraFee = 0d;
 
     @SerializedName("storeDiscount")
     @Expose
@@ -96,7 +104,7 @@ public class Order implements Serializable {
 
     @SerializedName("storeReceivables")
     @Expose
-    public Double storeReceivables;
+    public Double storeReceivables = 0d;
 
     @SerializedName("extraStoreFee")
     @Expose
@@ -104,6 +112,18 @@ public class Order implements Serializable {
     @SerializedName("items")
     @Expose
     private List<Item> items = null;
+
+    @SerializedName("isDelivered")
+    @Expose
+    boolean isDelivered;
+
+    @SerializedName("isPaid")
+    @Expose
+    boolean isPaid;
+
+    @SerializedName("paymentType")
+    @Expose
+    int paymentType;
 
     private List<Item> extraStoreItems = null;
 
@@ -225,11 +245,11 @@ public class Order implements Serializable {
         this.orderType = orderType;
     }
 
-    public String getExtraFee() {
+    public double getExtraFee() {
         return extraFee;
     }
 
-    public void setExtraFee(String extraFee) {
+    public void setExtraFee(double extraFee) {
         this.extraFee = extraFee;
     }
 
@@ -309,4 +329,22 @@ public class Order implements Serializable {
         this.orderStatus = orderStatus;
     }
 
+    public boolean isPaid() {
+        return isPaid;
+    }
+
+    public boolean isDelivered() {
+        return isDelivered;
+    }
+    public User getBuyerInfo() {
+        return buyerInfo;
+    }
+
+    public Store getStore() {
+        return store;
+    }
+
+    public void setStore(Store store) {
+        this.store = store;
+    }
 }

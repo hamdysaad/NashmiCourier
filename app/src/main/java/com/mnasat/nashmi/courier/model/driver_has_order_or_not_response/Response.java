@@ -7,8 +7,7 @@ import java.util.List;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class Response implements Serializable
-{
+public class Response implements Serializable {
 
     @SerializedName("order")
     @Expose
@@ -18,7 +17,8 @@ public class Response implements Serializable
     @Expose
     private User user;
 
-    @SerializedName("store")
+
+    @SerializedName("storeInfo")
     @Expose
     private Store store;
 
@@ -43,8 +43,9 @@ public class Response implements Serializable
     @Expose
     private String notes;
 
-    private int stepNumber;
 
+
+    private int stepNumber;
 
 
     private boolean disableCancelOrder;
@@ -131,4 +132,6 @@ public class Response implements Serializable
     public void setPrice(Double price) {
         this.price = price;
     }
+
+
 }
