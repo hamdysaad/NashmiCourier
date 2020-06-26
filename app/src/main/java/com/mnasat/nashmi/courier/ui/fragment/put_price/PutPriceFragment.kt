@@ -164,6 +164,10 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     private fun sendIssueInvoice() {
         try {
+            if(etPrice.text.toString().toFloat() <= 0.0){
+                doToast(requireContext(),getString(R.string.invoice_greater_than_zero))
+                return
+            }
             issueInvoiceModel.invoicePrice = if(etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
             Log.e(TAG, "sendIssueInvoice: " + etPrice.text)
             issueInvoiceModel.invoicePicture = base64Image
