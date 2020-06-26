@@ -35,7 +35,7 @@
             android:padding="@dimen/_5sdp"
             android:text="Hey Hey"
             android:textColor="@color/liver"
-            android:textSize="@dimen/_15ssp"
+            android:textSize="@dimen/_14ssp"
             app:layout_constraintBottom_toTopOf="parent"
             app:layout_constraintEnd_toStartOf="@id/tvQuantity"
             app:layout_constraintStart_toEndOf="@id/ivOrderImage"
