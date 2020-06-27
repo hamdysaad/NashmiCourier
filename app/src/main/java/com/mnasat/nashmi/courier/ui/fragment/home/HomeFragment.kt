@@ -626,8 +626,12 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             return
         }
 
-        if (this::currentLatLng.isInitialized)
-        //courier markerr
+        if (!this::currentLatLng.isInitialized)
+            return
+        
+        if(currentLatLng.latitude == 0.0 || currentLatLng.longitude == 0.0)
+            return
+
             map.addMarker(MarkerOptions().apply {
                 position(currentLatLng)
                 icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
