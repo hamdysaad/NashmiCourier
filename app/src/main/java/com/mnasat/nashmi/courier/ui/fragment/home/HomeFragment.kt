@@ -226,7 +226,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         if (this::orderState.isInitialized) {
 
-            if(orderState?.order == null) return
+            if (orderState?.order == null) return
             if (orderState?.order?.items == null)
                 return
 
