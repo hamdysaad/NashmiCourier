@@ -25,6 +25,7 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
+import io.reactivex.plugins.RxJavaPlugins
 
 
 class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks {
@@ -79,10 +80,10 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
         FCMManager.prepareFCMToken(baseContext)
         subscribeMainTopic()
         scheduleNetworkAlarmJob()
+        addGeneralizedRxErrorHandler()
 
 
 //        initAudioConverter()
-
 
 
         /**
@@ -103,6 +104,11 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
 //        }
 
 
+    }
+
+    private fun addGeneralizedRxErrorHandler() {
+        RxJavaPlugins.setErrorHandler {
+        }
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
