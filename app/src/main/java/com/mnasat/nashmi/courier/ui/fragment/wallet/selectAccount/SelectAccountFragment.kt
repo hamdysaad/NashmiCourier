@@ -119,7 +119,7 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
             val bundle = bundleOf("chosenBank" to bankAccountsList[position])
             (activity as MainActivity).navController!!.navigate(R.id.confirmTransactionFragment, bundle)
         } catch (e: Exception) {
-           
+
         }
 
     }
