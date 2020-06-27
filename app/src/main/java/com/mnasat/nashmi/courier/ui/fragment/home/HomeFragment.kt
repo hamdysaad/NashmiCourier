@@ -226,7 +226,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         if (this::orderState.isInitialized) {
 
-            if (orderState.order.items == null)
+            if(orderState?.order == null) return
+            if (orderState?.order?.items == null)
                 return
 
             val orderItems = orderState.order.items.filterNot { it.extra } as? ArrayList
