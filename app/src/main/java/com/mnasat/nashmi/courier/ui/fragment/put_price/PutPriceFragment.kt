@@ -164,8 +164,8 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     private fun sendIssueInvoice() {
         try {
-            if(etPrice.text.toString().toFloat() <= 0.0){
-                doToast(requireContext(),getString(R.string.invoice_greater_than_zero))
+            if(etPrice.text.toString().toFloat() < 0.0){
+                doToast(requireContext(),getString(R.string.wrong_invoice_value))
                 return
             }
             issueInvoiceModel.invoicePrice = if(etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
