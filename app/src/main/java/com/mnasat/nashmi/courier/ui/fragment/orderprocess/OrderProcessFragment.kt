@@ -127,6 +127,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
+    var isPaid = false
     private var extraFee = 0.0
     private var orderType = NORMAL_ORDER
     private var isExpanded: Boolean = false
@@ -343,6 +344,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun observeUserOrderPaidConfirmation() {
         model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             Log.d(TAG, "Socket: userOrderPaidConfirmation")
+            if(it)
+                isPaid = true
 //            includeOrderPayWalletStatus.visibility = View.VISIBLE
             // load data again from server
             mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
@@ -1000,7 +1003,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         if (isWithRestrictions && step == 4) {
             if (!response.order.isDelivered) {
-                if (!isCash) {
+                if (!isCash || isPaid) {
                     step--
                     OrderAlertConfirmOrderDialog(requireContext()).showDialog()
                     return;
