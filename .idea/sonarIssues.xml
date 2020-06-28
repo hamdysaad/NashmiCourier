@@ -123,6 +123,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/wallet/transaction/TransactionDetailsActivity.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/wallet/walletHistory/WalletFragment.kt">
           <value>
             <set />
@@ -149,6 +154,11 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/utilis/CameraUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/utilis/DateUtils.kt">
           <value>
             <set />
           </value>
@@ -199,6 +209,11 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/activity_create_bank_account.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/activity_transaction_details.xml">
           <value>
             <set />
           </value>
@@ -354,6 +369,16 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/AndroidManifest.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/java/com/softexsw/fileuploads/fileslist/UploadedFiles.java">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/java/com/softexsw/fileuploads/update_checker/GetVersionCode.java">
           <value>
             <set />
           </value>
