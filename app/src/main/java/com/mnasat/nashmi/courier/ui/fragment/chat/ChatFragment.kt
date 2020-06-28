@@ -419,11 +419,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
             ib_image_chat_horizontal -> {
 //                openPickupImageDialog(this, requireActivity())
-                try {
-                    finalOpenPickupImageDialog(this@ChatFragment, activity!!)
-                } catch (e: SecurityException) {
-                    Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
-                }
+                selectImage()
             }
 
         }
@@ -447,7 +443,11 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
     private fun selectImage() {
         if (NetworkingUtils.isNetworkConnected)
-            openPickupImageDialog(this, activity!!)
+            try {
+                finalOpenPickupImageDialog(this@ChatFragment, activity!!)
+            } catch (e: SecurityException) {
+                Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
+            }
         else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
     }
@@ -467,7 +467,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
         when (requestCode) {
             REQUEST_CALL_PERMISSIONS -> makeCallInFragment(this.activity!!, userData!!.phoneNumber, this@ChatFragment)
             REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
-            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(activity, 0)
+            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
             REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED
         }
 //        RecordHelper.permissionToRecordAccepted = if (requestCode == REQUEST_RECORD_AUDIO_PERMISSION) {
@@ -516,11 +516,16 @@ class ChatFragment : androidx.fragment.app.Fragment(),
             }
             else -> EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
+                    Log.d("TestingImage ", "failed "+e!!.localizedMessage)
                     e!!.printStackTrace()
                 }
 
                 override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
+                    Log.d("TestingImage ", "image Picked ")
+
                     val imagePath = imageFiles[0].absoluteFile.toString()
+                    Log.d("TestingImage ", "encodingtobase64")
+
                     val base64Image = encodeToBase64(imagePath)
 
                     if (NetworkingUtils.isNetworkConnected) {
@@ -528,6 +533,8 @@ class ChatFragment : androidx.fragment.app.Fragment(),
                         req.orderId = user?.order?.id
                         req.imageBase64 = base64Image!!
                         req.type = MessageResponse.IMAGE
+                        Log.d("TestingImage ", "sendingMessage")
+
                         model.sendMessage(req)
                     } else {
                         Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
