@@ -33,8 +33,12 @@ class NetworkSchedulerService : JobService(), ConnectivityReceiverListener {
     }
 
     override fun onStopJob(params: JobParameters): Boolean {
-        Log.i(TAG, "onStopJob")
-        unregisterReceiver(mConnectivityReceiver)
+        try {
+            Log.i(TAG, "onStopJob")
+            unregisterReceiver(mConnectivityReceiver)
+        }catch (e:Exception){
+
+        }
         return true
     }
 
