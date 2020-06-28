@@ -43,7 +43,6 @@ class FaqFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
         return inflater.inflate(R.layout.fragment_faq, container, false)
     }
 
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
