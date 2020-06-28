@@ -346,6 +346,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             Log.d(TAG, "Socket: userOrderPaidConfirmation")
             if(it)
                 isPaid = true
+
+            ClientWalletInfoDialog(requireContext()).showDialog()
+
 //            includeOrderPayWalletStatus.visibility = View.VISIBLE
             // load data again from server
             mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
@@ -872,9 +875,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 orderStep.postValue(step)
                 observeOrderDetails.postValue(response)
 
-                if (response.order.isPaid && step == 3) {
-                    ClientWalletInfoDialog(requireContext()).showDialog()
-                }
+//                if (response.order.isPaid && step == 3) {
+//                    ClientWalletInfoDialog(requireContext()).showDialog()
+//                }
 
                 if (response.order.isDelivered) {
                     includeOrderPayWalletStatus.visibility = View.GONE
