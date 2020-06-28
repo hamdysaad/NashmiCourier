@@ -1029,8 +1029,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             if (isAdded && !isRemoving) {
                 try {
                     map?.clear()
-                    mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                    mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_shgardi_current_location, CURRENT_LOCATION_MARKER)
+                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_user, DROP_OFF_LOCATION_MARKER)
                 } catch (e: KotlinNullPointerException) {
                     e.printStackTrace()
                 }
@@ -1131,8 +1131,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                 when {
                     step > 2 -> if (isAdded && !isRemoving && currentLatLng != null && dropOffItemLocation != null && map != null) {
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_shgardi_current_location, CURRENT_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_user, DROP_OFF_LOCATION_MARKER)
 
                         Log.d(TAG, "Current location is updated,Lat: "
                                 + currentLatLng!!.latitude
@@ -1143,8 +1143,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                     }
                     else -> if (isAdded && !isRemoving && currentLatLng != null && pickupItemLocation != null && map != null) {
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
-                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, requireActivity(), R.drawable.ic_store, DROP_OFF_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_shgardi_current_location, CURRENT_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_store_new, DROP_OFF_LOCATION_MARKER)
 
                         Log.d(TAG, "Current location is updated,Lat: "
                                 + currentLatLng!!.latitude
@@ -1280,7 +1280,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                     map?.clear()
                                     addMapMarker()
                                     //   getDirections(pickupItemLocation!!, dropOffItemLocation!!,requireActivity(), map)
-                                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                                    mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_user, DROP_OFF_LOCATION_MARKER)
                                 } catch (e: KotlinNullPointerException) {
                                     e.printStackTrace()
                                 }
@@ -1291,7 +1291,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                                 map?.clear()
                                 addMapMarker()
                                 //  getDirections(currentLocation, pickupItemLocation!!,requireActivity(), map)
-                                mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, requireActivity(), R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                                mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_store_new, PICKUP_LOCATION_MARKER)
                             }
                         }
                     }
@@ -1306,7 +1306,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun addMapMarker() {
         //add marker
         currentLatLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
-        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_my_location, CURRENT_LOCATION_MARKER)
+        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_shgardi_current_location, CURRENT_LOCATION_MARKER)
         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
     }
 
@@ -1421,7 +1421,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     try {
                         map?.clear()
                         addMapMarker()
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_user, DROP_OFF_LOCATION_MARKER)
                     } catch (e: KotlinNullPointerException) {
                         e.printStackTrace()
                     }
@@ -1430,7 +1430,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null) {
                     map?.clear()
                     addMapMarker()
-                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, requireActivity(), R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_store_new, PICKUP_LOCATION_MARKER)
                 }
             }
         }
