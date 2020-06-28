@@ -1,12 +1,12 @@
 package com.mnasat.nashmi.courier.ui.fragment.wallet.transaction
 
 import android.os.Bundle
+import android.util.Log
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.utilis.ARG_TRANASCTION_DETAILS
-import com.mnasat.nashmi.courier.utilis.toLocalTime
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.TransactionItem
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.TransactionType
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_transaction_details.*
 
 class TransactionDetailsActivity : BaseActivity() {
@@ -24,7 +24,9 @@ class TransactionDetailsActivity : BaseActivity() {
 
         iv_transaction_type_transaction_details.text = transaction.transactionType
         tv_transaction_desc_transaction_details.text = transaction.description
-        iv_time_transaction_details.text = transaction.createdAt.toLocalTime()
+
+        iv_time_transaction_details.text = transaction.createdAt.formattingDateAndTime()
+
         tv_wallet_label_transaction_details.text = transaction.transactionType
         tv_transaction_value_transaction_details.text = transaction.amount.toString()
                 .plus(" ").plus(getString(R.string.currency_unit))
@@ -43,6 +45,8 @@ class TransactionDetailsActivity : BaseActivity() {
         ib_back_header_transaction_details.setOnClickListener {
             onBackPressed()
         }
+
+
 
     }
 }

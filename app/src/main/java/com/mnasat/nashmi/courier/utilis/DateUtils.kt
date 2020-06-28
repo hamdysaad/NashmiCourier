@@ -20,17 +20,20 @@ fun convertDateToDay(currentDate: String): String {
 fun Int.getMonthName(): String {
     return DateFormatSymbols().months[this - 1]
 }
+
 fun String.toTimeOnly(): String {
     val splitDateArr = this.split("+")
 //    val dateDay = extractDate(splitDateArr[0])
     return convertDateToHour(splitDateArr[0])
 //    + ", " + dateDay
 }
+
 fun String.toTimeDate(): String {
     val splitDateArr = this.split("+")
     val dateDay = extractDate(splitDateArr[0])
     return convertDateToHour(splitDateArr[0]) + ", " + dateDay
 }
+
 fun String.toTime(): String {
     val splitDateArr = this.split("+")
     return convertDateToHour(splitDateArr[0])
@@ -125,4 +128,37 @@ fun String.toLocalTime(): String {
 
 fun String.toTimer(): String {
     return "00:$this"
+}
+
+fun String.formattingDateAndTime(): String? {
+    var output: String? = null
+    val date: Date? = null
+    val params = split("T".toRegex()).toTypedArray()
+    var paramDate = params[0]
+
+    val sdfDate = SimpleDateFormat("E dd MMM yyyy")
+//    val formatter2 = SimpleDateFormat("dd-MM-yyyy")
+    val formatter2 = SimpleDateFormat("yyyy-MM-dd")
+    val date1: Date = formatter2.parse(paramDate)
+    paramDate = sdfDate.format(date1)
+
+
+    val paramTime = params[1]
+    val params2 = paramTime.split("\\.".toRegex()).toTypedArray()
+    var finalTime = ""
+    if (params2.size > 0) {
+        finalTime = params2[0]
+        val sdf = SimpleDateFormat("hh:mm:ss")
+        try {
+            val date3 = sdf.parse(finalTime)
+            //new format
+            val sdf2 = SimpleDateFormat("hh:mm aa")
+            //formatting the given time to new format with AM/PM
+            println("Given time in AM/PM: " + sdf2.format(date3))
+            output = sdf2.format(date3)
+        } catch (e: ParseException) {
+            e.printStackTrace()
+        }
+    }
+    return "$output   $paramDate"
 }
