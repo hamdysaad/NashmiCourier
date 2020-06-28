@@ -211,7 +211,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 //        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
             REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(activity!!, this@PutPriceFragment)
-            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(activity, 0)
+            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@PutPriceFragment, 0)
         }
     }
 
