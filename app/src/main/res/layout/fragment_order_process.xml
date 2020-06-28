@@ -228,7 +228,7 @@
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvDetails"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_250sdp"
+                    android:layout_height="@dimen/_100sdp"
                     android:layout_marginBottom="-25dp"
                     android:background="@drawable/details_list_top_cornered_white"
                     android:paddingStart="5dp"
@@ -288,7 +288,7 @@
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvExtraStoreItems"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/_100sdp"
                     android:layout_marginBottom="-25dp"
                     android:background="@color/white"
                     android:padding="15dp"
