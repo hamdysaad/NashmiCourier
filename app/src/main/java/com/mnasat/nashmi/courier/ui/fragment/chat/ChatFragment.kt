@@ -50,13 +50,12 @@ import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
+import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
 import com.mnasat.nashmi.courier.utilis.*
-import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkCallPermission
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
-import pl.tajchert.nammu.Nammu
 import rx.android.schedulers.AndroidSchedulers
 import java.io.File
 import java.net.ConnectException
@@ -107,14 +106,14 @@ class ChatFragment : androidx.fragment.app.Fragment(),
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
-        Nammu.init(activity)
-        askForWriteToExternalStoragePermission(activity!!)
+//        Nammu.init(activity)
+//        askForWriteToExternalStoragePermission(activity!!)
 
         mListener?.onChatFragmentInteract()
         model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
-        checkCallPermission(activity!!)
+
         connectivityReceiver = ConnectivityReceiver()
 
 
@@ -354,7 +353,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
             btn_call_driver_chat_screen -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     if (userData != null)
-                        makeCall(this.activity!!, userData!!.phoneNumber)
+                        makeCallInFragment(this.activity!!, userData!!.phoneNumber, this@ChatFragment)
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -419,7 +418,12 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
 
             ib_image_chat_horizontal -> {
-                openPickupImageDialog(this, requireActivity())
+//                openPickupImageDialog(this, requireActivity())
+                try {
+                    finalOpenPickupImageDialog(this@ChatFragment, activity!!)
+                } catch (e: SecurityException) {
+                    Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
+                }
             }
 
         }
@@ -459,13 +463,18 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
-        RecordHelper.permissionToRecordAccepted = if (requestCode == RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION) {
-            grantResults[0] == PackageManager.PERMISSION_GRANTED
-        } else {
-            false
+//        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            REQUEST_CALL_PERMISSIONS -> makeCallInFragment(this.activity!!, userData!!.phoneNumber, this@ChatFragment)
+            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
+            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(activity, 0)
+            REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED
         }
+//        RecordHelper.permissionToRecordAccepted = if (requestCode == REQUEST_RECORD_AUDIO_PERMISSION) {
+//            grantResults[0] == PackageManager.PERMISSION_GRANTED
+//        } else {
+//            false
+//        }
         // if (!RecordHelper.permissionToRecordAccepted) activity!!.finish()
     }
 
