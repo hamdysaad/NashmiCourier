@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -41,6 +42,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.tvQuantity.text = items[position].quantity.toString()
 
+        Log.d("TestingExtra ", "name "+items[position].name)
         holder.tvDetails.text = items[position].name
 
 
