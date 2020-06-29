@@ -123,6 +123,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/wallet/transaction/TransactionDetailsActivity.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/wallet/walletHistory/WalletFragment.kt">
           <value>
             <set />
@@ -149,6 +154,11 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/utilis/CameraUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/utilis/DateUtils.kt">
           <value>
             <set />
           </value>
@@ -203,6 +213,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/activity_transaction_details.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/custom_toolbar.xml">
           <value>
             <set />
@@ -219,6 +234,11 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/fragment_faq.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/fragment_help.xml">
           <value>
             <set />
           </value>
@@ -253,6 +273,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/main.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/my_orders_list_item.xml">
           <value>
             <set />
@@ -263,12 +288,242 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/res/layout/suggest_complain_toolbar.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/layout/verification_layout.xml">
           <value>
             <set />
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/res/values-ar/strings.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/adapters/viewHolders/SuccessHistoryViewHolder.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/model/Order.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/model/order/chat/MessageAdapter.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/network/model/BaseRepository.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/service/FetchAddressIntentService.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/service/fcm/FCMManager.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/service/fcm/FCMService.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/service/socket/SocketService.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/service/socket/SocketServiceOld.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/activity/auth/changePhoneNumber/ChangePhoneNumberActivity.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/activity/auth/verification/VerificationActivity.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/activity/chatActivity/SupportChatActivity.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/activity/legal/LegalActivity.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/activity/main/MainActivity.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/activity/main/MainViewModel.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/activity/splash/SplashActivity.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/activity/splash/SplashViewModel.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/activity/tutorial/TutorialFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/addLocation/AddLocationFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/home/callCourier/CallCourierFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/home/submitOrder/SubmitOrderFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/home/submitOrder/SubmitOrderViewModel.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/orders/ListenOrders/OrderProccessViewModel.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/orders/ordersInProgress/OrdersInProgressFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/settings/appearance/AppearanceFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/settings/settings/SettingsFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/supportChat/SupportChatFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/supportChat/SupportChatFragmentViewModel.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/ui/fragment/supportChat/socket/SupportChatSocketService.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/BitmapUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/CameraUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/CrashlyticsUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/DateUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/FirebaseUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/GpsUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/ImageUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/LocationUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/MapUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/OrderStatePrefs.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/PackageUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/Parser.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/PolygonUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/RecordHelper.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/SnackbarUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../shgardi-merchant/app/src/main/java/com/shgardi/partner/util/dialogs/CancelOrderDialog.kt">
           <value>
             <set />
           </value>
@@ -353,7 +608,32 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/build.gradle">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/AndroidManifest.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/java/com/softexsw/fileuploads/fileslist/UploadedFiles.java">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/java/com/softexsw/fileuploads/login/Login.java">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/java/com/softexsw/fileuploads/update_checker/GetVersionCode.java">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/java/com/softexsw/fileuploads/uploadfile/UploadFileActivity.java">
           <value>
             <set />
           </value>

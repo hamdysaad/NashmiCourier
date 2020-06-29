@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
 import java.lang.Exception
 
 object PermissionsUtils {
@@ -33,6 +34,42 @@ object PermissionsUtils {
             ActivityCompat.requestPermissions(activity,
                     arrayOf(Manifest.permission.CALL_PHONE),
                     REQUEST_CALL_PERMISSIONS)
+            return false
+        }
+        return true
+    }
+
+
+
+
+    fun checkCallPermissionInFragment(activity: Activity, fragment:Fragment):Boolean{
+        if (ContextCompat.checkSelfPermission(
+                        activity,
+                        Manifest.permission.CALL_PHONE
+                )
+                != PackageManager.PERMISSION_GRANTED
+        ) {
+            val requestCode = REQUEST_CALL_PERMISSIONS
+            fragment.requestPermissions(
+                    arrayOf(Manifest.permission.CALL_PHONE),
+                    requestCode
+            )
+            return false
+        }
+        return true
+    }
+    fun checkRecordPermissionInFragment(activity: Activity, fragment:Fragment):Boolean{
+        if (ContextCompat.checkSelfPermission(
+                        activity,
+                        Manifest.permission.CALL_PHONE
+                )
+                != PackageManager.PERMISSION_GRANTED
+        ) {
+            val requestCode = REQUEST_CALL_PERMISSIONS
+            fragment.requestPermissions(
+                    arrayOf(Manifest.permission.CALL_PHONE),
+                    requestCode
+            )
             return false
         }
         return true
