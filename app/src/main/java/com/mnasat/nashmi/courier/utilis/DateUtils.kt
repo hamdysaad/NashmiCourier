@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
+import android.util.Log
+import java.text.DateFormat
 import java.text.DateFormatSymbols
 import java.text.ParseException
 import java.text.SimpleDateFormat
@@ -100,7 +102,6 @@ fun convertDateToDayOfWeek(date: String): String {
     return day
 }
 
-
 /** Converting from String to Date **/
 fun String.getDateWithServerTimeStamp(): Date? {
     val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS",
@@ -121,7 +122,6 @@ fun Date.getStringTimeStampWithDate(): String {
     return dateFormat.format(this)
 }
 
-
 fun String.toLocalTime(): String {
     return this.getDateWithServerTimeStamp()!!.getStringTimeStampWithDate()
 }
@@ -132,34 +132,25 @@ fun String.toTimer(): String {
 
 fun String.formattingDateAndTime(): String? {
     var output: String? = null
-    val date: Date? = null
     val params = split("T".toRegex()).toTypedArray()
     var paramDate = params[0]
-
     val sdfDate = SimpleDateFormat("E dd MMM yyyy")
-//    val formatter2 = SimpleDateFormat("dd-MM-yyyy")
     val formatter2 = SimpleDateFormat("yyyy-MM-dd")
     val date1: Date = formatter2.parse(paramDate)
     paramDate = sdfDate.format(date1)
-    val  millisToAdd = 7_200_000; //two hours
-
-
     val paramTime = params[1]
     val params2 = paramTime.split("\\.".toRegex()).toTypedArray()
     var finalTime = ""
-    if (params2.size > 0) {
+    if (params2.isNotEmpty()) {
         finalTime = params2[0]
-        val sdf = SimpleDateFormat("h:mm:ss")
-//        val sdf = SimpleDateFormat("hh:mm aa")
         try {
-            val date3 = sdf.parse(finalTime)
-            date3.time = date3.time + millisToAdd;
+            val utcFormat: DateFormat = SimpleDateFormat("hh:mm")
+            utcFormat.timeZone = TimeZone.getTimeZone("GMT")
+            val date = utcFormat.parse(finalTime)
+            val deviceFormat: DateFormat = SimpleDateFormat("hh:mm")
+            deviceFormat.timeZone = TimeZone.getDefault() //Device timezone
+            output = deviceFormat.format(date)
 
-            //new format
-            val sdf2 = SimpleDateFormat("hh:mm aa")
-            //formatting the given time to new format with AM/PM
-            println("Given time in AM/PM: " + sdf2.format(date3))
-            output = sdf2.format(date3)
         } catch (e: ParseException) {
             e.printStackTrace()
         }
