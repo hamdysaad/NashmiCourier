@@ -1,0 +1,13 @@
+
+pkotlin:S3776–"RRefactor this method to reduce its Cognitive Complexity from 18 to the 15 allowed.(‚®ë ÿÿÿÿÿ
+xkotlin:S1186Ù"ZAdd a nested comment explaining why this function is empty or complete the implementation.(¼”šâüÿÿÿÿ
+skotlin:S1186Ý"ZAdd a nested comment explaining why this function is empty or complete the implementation.(Íš¨Ä
+xkotlin:S1186è"ZAdd a nested comment explaining why this function is empty or complete the implementation.(¼”šâüÿÿÿÿ
+skotlin:S1186ý"ZAdd a nested comment explaining why this function is empty or complete the implementation.(Íš¨Ä
+xkotlin:S1186ú"ZAdd a nested comment explaining why this function is empty or complete the implementation.(¼”šâüÿÿÿÿ
+<kotlin:S125á"Remove this commented out code.(˜™ÌÎùÿÿÿÿ
+jkotlin:S3776”"RRefactor this method to reduce its Cognitive Complexity from 20 to the 15 allowed.(²”îw
+skotlin:S1186ì"ZAdd a nested comment explaining why this function is empty or complete the implementation.(Íš¨Ä
+]kotlin:S1144ø"?Remove this unused private "editTextWatcherPerfomClick" method.(±ìþªÿÿÿÿÿ
+jkotlin:S1192d"RDefine a constant instead of duplicating this literal "TestingFirebase " 10 times.(É¦ë›
+qkotlin:S1192µ"SDefine a constant instead of duplicating this literal "TestingValidation " 3 times.(ðÎ°ùúÿÿÿÿ

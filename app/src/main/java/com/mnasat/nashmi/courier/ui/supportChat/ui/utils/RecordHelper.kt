@@ -35,7 +35,7 @@ object RecordHelper {
                 setDataSource(url)
                 prepare()
                 start()
-            } catch (e: IOException) {
+            } catch (e:  Exception) {
                 Log.e(LOG_TAG, "prepare() failed")
             }
         }
@@ -60,7 +60,7 @@ object RecordHelper {
             try {
                 prepare()
                 start()
-            } catch (e: IOException) {
+            } catch (e: Exception) {
                 Log.e(LOG_TAG, "prepare() failed")
             }
 

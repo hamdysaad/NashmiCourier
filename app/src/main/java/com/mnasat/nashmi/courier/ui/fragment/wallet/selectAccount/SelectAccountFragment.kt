@@ -45,14 +45,14 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         observeGetBankAccountsLiveData()
         observeSetPrimaryBankAccount()
         btnAddAccount.setOnClickListener {
-            activity!!.startActivity(Intent(activity!!, CreateBankAccount::class.java))
+            requireActivity().startActivity(Intent(requireContext(), CreateBankAccount::class.java))
         }
 
     }
 
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = BankAccountsAdapter(false, bankAccountsList, activity!!, this)
+        bankAccountsAdapter = BankAccountsAdapter(false, bankAccountsList, requireActivity(), this)
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
@@ -72,9 +72,12 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
                 if (oldPrimaryAccountPosition != -1) {
                     bankAccountsList[oldPrimaryAccountPosition].isPrimary = false
                     bankAccountsAdapter!!.notifyItemChanged(oldPrimaryAccountPosition)
+                    bankAccountsAdapter!!.notifyDataSetChanged()
                 }
                 bankAccountsList[newPrimaryAccountPosition].isPrimary = true
                 bankAccountsAdapter!!.notifyItemChanged(newPrimaryAccountPosition)
+                bankAccountsAdapter!!.notifyDataSetChanged()
+
             }
         })
     }
@@ -108,12 +111,16 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
 
 
     override fun onClick(position: Int) {
-        if (bankAccountsList[position].bankId != BANK_ALAHLI_ID) {
-            doToast(context!!, getString(R.string.only_alahli_supported))
-            return
+        try {
+            if (bankAccountsList[position].bankId != BANK_ALAHLI_ID) {
+                doToast(requireContext(), getString(R.string.only_alahli_supported))
+                return
+            }
+            val bundle = bundleOf("chosenBank" to bankAccountsList[position])
+            (activity as MainActivity).navController!!.navigate(R.id.confirmTransactionFragment, bundle)
+        } catch (e: Exception) {
+
         }
-        val bundle = bundleOf("chosenBank" to bankAccountsList[position])
-        (activity as MainActivity).navController!!.navigate(R.id.confirmTransactionFragment, bundle)
 
     }
 

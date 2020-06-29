@@ -164,8 +164,8 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     private fun sendIssueInvoice() {
         try {
-            if(etPrice.text.toString().toFloat() <= 0.0){
-                doToast(requireContext(),getString(R.string.invoice_greater_than_zero))
+            if(etPrice.text.toString().toFloat() < 0.0){
+                doToast(requireContext(),getString(R.string.wrong_invoice_value))
                 return
             }
             issueInvoiceModel.invoicePrice = if(etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
@@ -211,7 +211,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 //        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
             REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(activity!!, this@PutPriceFragment)
-            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(activity, 0)
+            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@PutPriceFragment, 0)
         }
     }
 

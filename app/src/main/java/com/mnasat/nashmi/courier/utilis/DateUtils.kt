@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
+import android.util.Log
+import java.text.DateFormat
 import java.text.DateFormatSymbols
 import java.text.ParseException
 import java.text.SimpleDateFormat
@@ -20,17 +22,20 @@ fun convertDateToDay(currentDate: String): String {
 fun Int.getMonthName(): String {
     return DateFormatSymbols().months[this - 1]
 }
+
 fun String.toTimeOnly(): String {
     val splitDateArr = this.split("+")
 //    val dateDay = extractDate(splitDateArr[0])
     return convertDateToHour(splitDateArr[0])
 //    + ", " + dateDay
 }
+
 fun String.toTimeDate(): String {
     val splitDateArr = this.split("+")
     val dateDay = extractDate(splitDateArr[0])
     return convertDateToHour(splitDateArr[0]) + ", " + dateDay
 }
+
 fun String.toTime(): String {
     val splitDateArr = this.split("+")
     return convertDateToHour(splitDateArr[0])
@@ -97,7 +102,6 @@ fun convertDateToDayOfWeek(date: String): String {
     return day
 }
 
-
 /** Converting from String to Date **/
 fun String.getDateWithServerTimeStamp(): Date? {
     val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS",
@@ -118,11 +122,38 @@ fun Date.getStringTimeStampWithDate(): String {
     return dateFormat.format(this)
 }
 
-
 fun String.toLocalTime(): String {
     return this.getDateWithServerTimeStamp()!!.getStringTimeStampWithDate()
 }
 
 fun String.toTimer(): String {
     return "00:$this"
+}
+
+fun String.formattingDateAndTime(): String? {
+    var output: String? = null
+    val params = split("T".toRegex()).toTypedArray()
+    var paramDate = params[0]
+    val sdfDate = SimpleDateFormat("E dd MMM yyyy")
+    val formatter2 = SimpleDateFormat("yyyy-MM-dd")
+    val date1: Date = formatter2.parse(paramDate)
+    paramDate = sdfDate.format(date1)
+    val paramTime = params[1]
+    val params2 = paramTime.split("\\.".toRegex()).toTypedArray()
+    var finalTime = ""
+    if (params2.isNotEmpty()) {
+        finalTime = params2[0]
+        try {
+            val utcFormat: DateFormat = SimpleDateFormat("hh:mm")
+            utcFormat.timeZone = TimeZone.getTimeZone("GMT")
+            val date = utcFormat.parse(finalTime)
+            val deviceFormat: DateFormat = SimpleDateFormat("hh:mm")
+            deviceFormat.timeZone = TimeZone.getDefault() //Device timezone
+            output = deviceFormat.format(date)
+
+        } catch (e: ParseException) {
+            e.printStackTrace()
+        }
+    }
+    return "$output   $paramDate"
 }

@@ -51,21 +51,21 @@
         tools:ignore="ContentDescription" />
 
     <LinearLayout
-        android:layout_marginTop="56dp"
         android:id="@+id/orderItemsContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="56dp"
         android:background="@drawable/order_process_orange_header"
         android:elevation="5dp"
         android:orientation="vertical"
         android:visibility="gone"
-        app:layout_constraintTop_toTopOf="parent"
-
         app:layout_constraintBottom_toTopOf="@+id/driver_new_order_footer"
+
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintVertical_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0"
         tools:visibility="visible">
 
         <View
@@ -82,11 +82,11 @@
             android:layout_marginTop="2dp"
             android:background="@drawable/top_cornered_yellow_view"
             android:gravity="center"
+            android:maxLines="1"
             android:padding="5dp"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:maxLines="1"
             app:layout_constraintBottom_toTopOf="@+id/rvOrderItems"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -97,33 +97,30 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@drawable/driver_new_order_bg"
-            android:orientation="vertical"
-           >
+            android:orientation="vertical">
 
             <TextView
-                tools:visibility="visible"
                 android:id="@+id/tvProductsDummy"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:background="@drawable/cornered_pickup_location_products_bg"
                 android:gravity="center"
                 android:text="@string/products"
-                android:visibility="gone" />
+                android:visibility="gone"
+                tools:visibility="visible" />
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvOrderItems"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="15dp"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvOrderItems"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="15dp"
 
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvLocationName">
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvLocationName">
 
-                </androidx.recyclerview.widget.RecyclerView>
-
-
+            </androidx.recyclerview.widget.RecyclerView>
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -172,7 +169,6 @@
             </androidx.recyclerview.widget.RecyclerView>
 
 
-
         </LinearLayout>
 
 
@@ -183,6 +179,7 @@
         android:name="com.google.android.gms.maps.SupportMapFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
+
     <include
 
         android:id="@+id/driver_new_order_footer"
@@ -190,11 +187,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        tools:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="visible" />
 
     <TextView
         android:id="@+id/tvEnableGps"
@@ -216,9 +213,9 @@
     <ProgressBar
         android:id="@+id/progressBarHome"
         style="?android:attr/progressBarStyle"
-        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"

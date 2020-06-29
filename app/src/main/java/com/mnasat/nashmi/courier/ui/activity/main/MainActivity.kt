@@ -618,6 +618,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onStop() {
         super.onStop()
         isAppInForeground = false
+        try {
+            MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
+
+        } catch (e: Exception) {
+
+        }
     }
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {

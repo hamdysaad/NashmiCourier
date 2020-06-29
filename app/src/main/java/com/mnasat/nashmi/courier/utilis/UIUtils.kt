@@ -36,6 +36,7 @@ import android.util.Log
 import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
+import androidx.fragment.app.Fragment
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -45,6 +46,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
+import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkCallPermissionInFragment
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasCallPermission
 import java.io.ByteArrayOutputStream
 import kotlin.system.exitProcess
@@ -341,7 +343,16 @@ fun makeCall(activity: Activity, phoneNumber: String) {
         return
     }
 }
+fun makeCallInFragment(activity: Activity, phoneNumber: String, fragment: Fragment) {
 
+    if (checkCallPermissionInFragment(activity, fragment)) {
+        val intent = Intent(Intent.ACTION_CALL)
+        intent.data = Uri.parse("tel:$phoneNumber")
+        activity.startActivity(intent)
+    } else {
+        return
+    }
+}
 fun setAppViewDirection(): Int {
     var layoutDirection = 0
     if (Locale.getDefault().language == "en") {

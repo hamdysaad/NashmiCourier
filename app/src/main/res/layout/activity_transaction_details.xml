@@ -138,8 +138,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
             tools:text="Monday 25 July 2019"
-            android:textColor="@color/dimgray_1"
-            android:textSize="13sp"
+            android:textColor="@color/ashgrey"
+            android:textSize="11sp"
+            android:visibility="gone"
             app:layout_constraintStart_toEndOf="@id/iv_time_transaction_details"
             app:layout_constraintTop_toBottomOf="@id/tv_transaction_desc_transaction_details" />
 
