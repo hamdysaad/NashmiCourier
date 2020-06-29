@@ -639,14 +639,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         //store marker
         map.addMarker(MarkerOptions().apply {
             position(LatLng(orderState.order.pickupLocation.latitude, orderState.order.pickupLocation.longitude))
-            icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_store))
+            icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
         })
 
 
         //client marker
         map.addMarker(MarkerOptions().apply {
             position(LatLng(orderState.order.dropOffLocation.latitude, orderState.order.dropOffLocation.longitude))
-            icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_client))
+            icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
         })
     }
 
