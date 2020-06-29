@@ -344,7 +344,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun observeUserOrderPaidConfirmation() {
         model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             Log.d(TAG, "Socket: userOrderPaidConfirmation")
-            if(it)
+            if (it)
                 isPaid = true
 
             ClientWalletInfoDialog(requireContext()).showDialog()
@@ -401,7 +401,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
         orderProcessViewModel.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
-            if(orderId.isNullOrEmpty() || it.isNullOrEmpty()) return@Observer
+            if (orderId.isNullOrEmpty() || it.isNullOrEmpty()) return@Observer
             if (orderId!! == it) {
                 tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
                 val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
@@ -1456,8 +1456,19 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     fun getInvoiceOfCurrentOrder(): Boolean {
-        if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
+        if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, ""))) {
+            Log.d("TestingInvoice ", "contains " + multipleInvoices.getValue(FastSave.getInstance().getString(ORDER_ID, "")) + " size " + multipleInvoices.size.toString()
+            )
             return multipleInvoices.getValue(FastSave.getInstance().getString(ORDER_ID, ""))
+
+        }
+
+        multipleInvoices.keys.forEach{
+            Log.d("TestingInvoice ", " keys name "+it)
+
+        }
+        Log.d("TestingInvoice ", "current order id "+ FastSave.getInstance().getString(ORDER_ID, ""))
+
 
         return false
     }
