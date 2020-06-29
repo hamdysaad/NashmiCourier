@@ -27,6 +27,7 @@ class TransactionDetailsActivity : BaseActivity() {
 
         iv_time_transaction_details.text = transaction.createdAt.formattingDateAndTime()
 
+
         tv_wallet_label_transaction_details.text = transaction.transactionType
         tv_transaction_value_transaction_details.text = transaction.amount.toString()
                 .plus(" ").plus(getString(R.string.currency_unit))
