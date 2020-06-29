@@ -730,11 +730,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (it.response.order != null && it.response.order.items != null) {
                     for (i in 0 until it.response.order.items.size) {
                         if (it.response.order.items[i].extra) {
-                            Log.d("TestingExtra ", "extra name in loop "+it.response.order.items[i].name)
 
                             extraStoresItems.add(it.response.order.items[i])
                         } else {
-                            Log.d("TestingExtra ", "main name in loop "+it.response.order.items[i].name)
 
                             orderItems.add(it.response.order.items[i])
                         }
@@ -1201,8 +1199,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun initExtraStoreOrderDetailsList(orderItems: ArrayList<Item>) {
         rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
         rvExtraStoreItems?.setHasFixedSize(false)
-//        Log.d("TestingExtra ", "first item in fragment "+extraStoresItems[0].name)
-//        Log.d("TestingExtra ", "size in fragment "+extraStoresItems.size)
+
 
         extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraStoresItems, requireContext(), this)
         rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter

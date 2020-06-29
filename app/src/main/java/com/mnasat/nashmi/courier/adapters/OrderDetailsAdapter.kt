@@ -42,7 +42,6 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.tvQuantity.text = items[position].quantity.toString()
 
-        Log.d("TestingExtra ", "name "+items[position].name)
         holder.tvDetails.text = items[position].name
 
 
