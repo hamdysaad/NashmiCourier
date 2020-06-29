@@ -1457,19 +1457,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     fun getInvoiceOfCurrentOrder(): Boolean {
         if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, ""))) {
-            Log.d("TestingInvoice ", "contains " + multipleInvoices.getValue(FastSave.getInstance().getString(ORDER_ID, "")) + " size " + multipleInvoices.size.toString()
-            )
             return multipleInvoices.getValue(FastSave.getInstance().getString(ORDER_ID, ""))
-
         }
-
-        multipleInvoices.keys.forEach{
-            Log.d("TestingInvoice ", " keys name "+it)
-
-        }
-        Log.d("TestingInvoice ", "current order id "+ FastSave.getInstance().getString(ORDER_ID, ""))
-
-
         return false
     }
 
