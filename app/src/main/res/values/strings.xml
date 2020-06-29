@@ -548,5 +548,6 @@
   <string name="string_ok">Ok</string>
     <string name="i_ban_must_be_letters_or_numbers">IBAN must contains letters or numbers.</string>
   <string name="invoice_greater_than_zero">Invoice Value must be Greater Than zero</string>
+    <string name="wrong_invoice_value">Wrong Invoice Value</string>
 </resources>
 
