@@ -141,6 +141,7 @@ fun String.formattingDateAndTime(): String? {
     val formatter2 = SimpleDateFormat("yyyy-MM-dd")
     val date1: Date = formatter2.parse(paramDate)
     paramDate = sdfDate.format(date1)
+    val  millisToAdd = 7_200_000; //two hours
 
 
     val paramTime = params[1]
@@ -148,9 +149,12 @@ fun String.formattingDateAndTime(): String? {
     var finalTime = ""
     if (params2.size > 0) {
         finalTime = params2[0]
-        val sdf = SimpleDateFormat("hh:mm:ss")
+        val sdf = SimpleDateFormat("h:mm:ss")
+//        val sdf = SimpleDateFormat("hh:mm aa")
         try {
             val date3 = sdf.parse(finalTime)
+            date3.time = date3.time + millisToAdd;
+
             //new format
             val sdf2 = SimpleDateFormat("hh:mm aa")
             //formatting the given time to new format with AM/PM
