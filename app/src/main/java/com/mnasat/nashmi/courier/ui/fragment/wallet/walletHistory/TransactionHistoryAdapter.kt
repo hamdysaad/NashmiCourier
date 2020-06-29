@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.utilis.formattingDateAndTime
 import com.mnasat.nashmi.courier.utilis.toLocalTime
 import kotlinx.android.synthetic.main.item_transaction_history.view.*
 
@@ -19,14 +21,24 @@ class TransactionHistoryAdapter(
 
     private var transactionType: Int = 0
 
+    companion object {}
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 
         var layout = -1
         when (viewType) {
-            TransactionItemType.ITEM -> layout = R.layout.item_transaction_history
-            TransactionItemType.DAY -> layout = R.layout.item_transaction_history_day
-            TransactionItemType.MONTH -> layout = R.layout.item_transaction_history_month
+            TransactionItemType.ITEM -> {
+                layout = R.layout.item_transaction_history
+                Log.e("TransactionItemType", "onCreateViewHolder: ITEM")
+            }
+            TransactionItemType.DAY -> {
+                layout = R.layout.item_transaction_history_day
+                Log.e("TransactionItemType", "onCreateViewHolder: DAY")
+            }
+            TransactionItemType.MONTH -> {
+                layout = R.layout.item_transaction_history_month
+                Log.e("TransactionItemType", "onCreateViewHolder: MONTH")
+            }
         }
 
         val v = LayoutInflater
@@ -111,7 +123,11 @@ class TransactionHistoryAdapter(
 
         fun setItem(transaction: TransactionItem) {
             tvDesc.text = transaction.description
-            tvTime.text = transaction.createdAt.toLocalTime()
+
+//            tvTime.text = transaction.createdAt.toLocalTime()
+            tvTime.text = transaction.createdAt.formattingDateAndTime()
+
+
             tvType.text = transaction.transactionType
             tvValue.text = transaction.amount.toString().plus(" ").plus(context.getString(R.string.currency_unit))
             when (transaction.transactionTypeId) {
@@ -133,6 +149,7 @@ class TransactionHistoryAdapter(
             tvMonthName.text = transaction.monthName
             tvYearName.text = transaction.yearName
         }
+
 
 
     }

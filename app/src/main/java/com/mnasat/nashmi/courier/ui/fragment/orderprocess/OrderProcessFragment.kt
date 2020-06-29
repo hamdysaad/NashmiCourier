@@ -1201,8 +1201,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun initExtraStoreOrderDetailsList(orderItems: ArrayList<Item>) {
         rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
         rvExtraStoreItems?.setHasFixedSize(false)
-        Log.d("TestingExtra ", "first item in fragment "+extraStoresItems[0].name)
-        Log.d("TestingExtra ", "size in fragment "+extraStoresItems.size)
+//        Log.d("TestingExtra ", "first item in fragment "+extraStoresItems[0].name)
+//        Log.d("TestingExtra ", "size in fragment "+extraStoresItems.size)
 
         extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraStoresItems, requireContext(), this)
         rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter

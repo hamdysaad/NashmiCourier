@@ -26,6 +26,8 @@ class TransactionDetailsActivity : BaseActivity() {
         tv_transaction_desc_transaction_details.text = transaction.description
 
         iv_time_transaction_details.text = transaction.createdAt.formattingDateAndTime()
+        Log.e("createdAt", "onCreate: " + transaction.createdAt)
+
 
         tv_wallet_label_transaction_details.text = transaction.transactionType
         tv_transaction_value_transaction_details.text = transaction.amount.toString()
