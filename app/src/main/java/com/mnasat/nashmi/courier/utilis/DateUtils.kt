@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
-import android.util.Log
 import java.text.DateFormat
 import java.text.DateFormatSymbols
 import java.text.ParseException
@@ -131,28 +130,28 @@ fun String.toTimer(): String {
 }
 
 fun String.formattingDateAndTime(): String? {
-    var output: String? = null
-    val params = split("T".toRegex()).toTypedArray()
-    var paramDate = params[0]
-    val sdfDate = SimpleDateFormat("E dd MMM yyyy")
-    val formatter2 = SimpleDateFormat("yyyy-MM-dd")
-    val date1: Date = formatter2.parse(paramDate)
-    paramDate = sdfDate.format(date1)
-    val paramTime = params[1]
-    val params2 = paramTime.split("\\.".toRegex()).toTypedArray()
+    var timeSection: String? = null
+    val paramsDateAndTime = split("T".toRegex()).toTypedArray()
+    var paramDate = paramsDateAndTime[0]
+    val sdfDateExpected = SimpleDateFormat("E dd MMM yyyy")
+    val sdfDateSource = SimpleDateFormat("yyyy-MM-dd")
+    val parsedDate: Date = sdfDateSource.parse(paramDate)
+    paramDate = sdfDateExpected.format(parsedDate)
+    val paramTime = paramsDateAndTime[1]
+    val paramTimeSplitted = paramTime.split("\\.".toRegex()).toTypedArray()
     var finalTime = ""
-    if (params2.isNotEmpty()) {
-        finalTime = params2[0]
+    if (paramTimeSplitted.isNotEmpty()) {
+        finalTime = paramTimeSplitted[0]
         try {
             val utcFormat: DateFormat = SimpleDateFormat("hh:mm")
             utcFormat.timeZone = TimeZone.getTimeZone("GMT")
             val date = utcFormat.parse(finalTime)
             val deviceFormat: DateFormat = SimpleDateFormat("hh:mm")
             deviceFormat.timeZone = TimeZone.getDefault() //Device timezone
-            output = deviceFormat.format(date)
+            timeSection = deviceFormat.format(date)
         } catch (e: ParseException) {
             e.printStackTrace()
         }
     }
-    return "$output   $paramDate"
+    return "$timeSection   $paramDate"
 }

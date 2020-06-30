@@ -1187,14 +1187,12 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         })
     }
 
-
     private fun initOrderDetailsList(orderItems: ArrayList<Item>) {
         rvDetails?.layoutManager = LinearLayoutManager(context)
         orderDetailsAdapter = OrderDetailsAdapter(orderItems, requireActivity(), this,
                 orderType = response.order.orderType.toInt())
         rvDetails?.adapter = orderDetailsAdapter
     }
-
 
     private fun initExtraStoreOrderDetailsList(orderItems: ArrayList<Item>) {
         rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
