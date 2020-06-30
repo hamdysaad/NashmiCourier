@@ -150,7 +150,6 @@ fun String.formattingDateAndTime(): String? {
             val deviceFormat: DateFormat = SimpleDateFormat("hh:mm")
             deviceFormat.timeZone = TimeZone.getDefault() //Device timezone
             output = deviceFormat.format(date)
-
         } catch (e: ParseException) {
             e.printStackTrace()
         }
