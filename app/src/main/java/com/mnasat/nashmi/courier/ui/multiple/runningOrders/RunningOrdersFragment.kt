@@ -126,7 +126,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
             Sentry.captureException(ex)
         }
     }
-    
+
     override fun onClickCall(pos: Int) {
 //        val phone = orders[pos].user?.phoneNumber
 //
