@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
 import com.mnasat.nashmi.courier.utilis.BANK_ALAHLI_ID
 import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
 import com.mnasat.nashmi.courier.utilis.doToast
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
 
@@ -112,14 +113,18 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
 
     override fun onClick(position: Int) {
         try {
-            if (bankAccountsList[position].bankId != BANK_ALAHLI_ID) {
-                doToast(requireContext(), getString(R.string.only_alahli_supported))
-                return
+            if (bankAccountsList.isNotEmpty()) {
+                if (bankAccountsList[position].bankId != BANK_ALAHLI_ID) {
+                    doToast(requireContext(), getString(R.string.only_alahli_supported))
+                    return
+                }
+                val bundle = bundleOf("chosenBank" to bankAccountsList[position])
+                (activity as MainActivity).navController!!.navigate(R.id.confirmTransactionFragment, bundle)
             }
-            val bundle = bundleOf("chosenBank" to bankAccountsList[position])
-            (activity as MainActivity).navController!!.navigate(R.id.confirmTransactionFragment, bundle)
         } catch (e: Exception) {
-
+            Sentry.captureException(e)
+        }catch (e: IndexOutOfBoundsException){
+            Sentry.captureException(e)
         }
 
     }

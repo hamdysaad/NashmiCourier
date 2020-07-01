@@ -101,6 +101,8 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
         holder.bankDetailsContainer.setOnClickListener {
             try {
                 mListener.onClick(position)
+
+
             } catch (e: Exception) {
             }
         }
