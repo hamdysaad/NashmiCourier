@@ -178,6 +178,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/multiple/runningOrders/RunningOrdersFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/supportChat/ui/chatFragment/SupportChatFragment.kt">
           <value>
             <set />

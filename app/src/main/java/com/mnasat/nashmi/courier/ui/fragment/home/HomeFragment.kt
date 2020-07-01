@@ -168,7 +168,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             return
         }
 
-        
+
         if (orderState.order.extraFee != 0.0) {
 //            extraStoreContainerHome.visibility = View.VISIBLE
 //            tvExtraFees.text = orderState.order.extraFee

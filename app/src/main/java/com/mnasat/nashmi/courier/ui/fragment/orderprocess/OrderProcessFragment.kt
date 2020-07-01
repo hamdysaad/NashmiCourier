@@ -658,7 +658,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             rvExtraStoreItems.visibility = View.GONE
             tvProductsDummy.visibility = View.GONE
         }
-
     }
 
     private fun setIssueInvoice() {
