@@ -164,6 +164,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo() {
+        if (!this::orderState.isInitialized) {
+            return
+        }
+
+        
         if (orderState.order.extraFee != 0.0) {
 //            extraStoreContainerHome.visibility = View.VISIBLE
 //            tvExtraFees.text = orderState.order.extraFee
