@@ -24,6 +24,7 @@ import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.CURRENT_LOCATION_MARKER
+import io.sentry.core.Sentry
 import java.io.IOException
 import java.util.*
 
@@ -33,10 +34,21 @@ object MapUtils {
     fun openGoogleMap(context: Context, locationURL: Any) {
         try {
             val location = locationURL as MessageResponse.Location
-            val uri = String.format(Locale.ENGLISH, "geo:%f,%f", location.latitude, location.longitude)
+            Log.e("location", "${location.latitude}")
+            Log.e("location", "${location.longitude}")
+//            val uri = String.format(Locale.ENGLISH, "geo:%f,%f",
+//                    location.latitude.toFloat(),
+//                    location.longitude!!.toFloat())
+            val uri = "http://maps.google.com/maps?q=" + location.latitude.toFloat() + "," + location.longitude!!.toFloat() + "(" + "" + ")&iwloc=A&hl=es"
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
+//            intent.flags = FLAG_ACTIVITY_NEW_TASK
             context.startActivity(intent)
+
+
         } catch (e: java.lang.Exception) {
+            e.printStackTrace()
+            Log.e(TAG, "Exception: " + e.message)
+            Sentry.captureException(e)
         }
     }
 

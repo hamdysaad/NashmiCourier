@@ -8,6 +8,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/../Nashmi-android/app/src/main/java/com/mnasat/nashmi/ui/activity/auth/loginWithPassword/LoginWithPasswordActivity.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/../Nashmi-android/app/src/main/java/com/mnasat/nashmi/ui/fragment/home/main/MainFragment.kt">
           <value>
             <set />
@@ -19,6 +24,16 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/../Nashmi-android/app/src/main/java/com/mnasat/nashmi/ui/fragment/order/issueInvoice/IssueInvoiceFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../Nashmi-android/app/src/main/java/com/mnasat/nashmi/utilis/MapUtils.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../Nashmi-android/app/src/main/res/layout/activity_login_with_password.xml">
           <value>
             <set />
           </value>
@@ -94,6 +109,11 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/chat/ChatFragment.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/ui/fragment/chat/MessageAdapter.kt">
           <value>
             <set />
           </value>
@@ -179,6 +199,11 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/utilis/LocationUtil.kt">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/mnasat/nashmi/courier/utilis/MapUtils.kt">
           <value>
             <set />
           </value>
@@ -628,6 +653,11 @@
             <set />
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/java/com/softexsw/fileuploads/fileslist/FilesAdapter.java">
+          <value>
+            <set />
+          </value>
+        </entry>
         <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/java/com/softexsw/fileuploads/fileslist/UploadedFiles.java">
           <value>
             <set />
@@ -644,6 +674,21 @@
           </value>
         </entry>
         <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/java/com/softexsw/fileuploads/uploadfile/UploadFileActivity.java">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/res/layout-ar/files_list_item.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/res/layout/activity_uploaded_files.xml">
+          <value>
+            <set />
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../../SOftex/UploadFilesapp/app/src/main/res/layout/files_list_item.xml">
           <value>
             <set />
           </value>
