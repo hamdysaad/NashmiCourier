@@ -150,7 +150,10 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         if (!NetworkingUtils.isNetworkConnected)
             return
 
-        Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment)
+        try {
+            Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment)
+        } catch (e: Exception) {
+        }
     }
 
     override fun onClick(v: View?) {
