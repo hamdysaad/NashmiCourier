@@ -6,7 +6,7 @@ data class Response (
     val createdAt: String,
     val dropOffLocation: DropOffLocation,
     val dropOff_Details: String,
-    val finalTotal: Int,
+    val finalTotal: Double,
     val id: String,
     val name: String,
     val orderNumber: String,
