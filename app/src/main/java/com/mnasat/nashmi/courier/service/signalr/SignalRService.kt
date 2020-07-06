@@ -119,6 +119,7 @@ class SignalRService {
 
         hubConnection = HubConnectionBuilder.create(SOCKET_URL)
                 .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                .shouldSkipNegotiate(true)
                 .build()
 
 
