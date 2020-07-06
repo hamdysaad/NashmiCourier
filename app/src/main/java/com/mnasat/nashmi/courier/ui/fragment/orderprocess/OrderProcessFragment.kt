@@ -67,6 +67,7 @@ import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
@@ -444,7 +445,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (isAdded)
                     if (isExpanded) {
                         rvDetails.visibility = View.GONE
-
                         if (extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
                             setOrderDetailsVisibility(false)
                         }
@@ -535,12 +535,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
                 try {
+                    if (response.order != null)
                     loadNavigationView("" + response.order.pickupLocation.latitude,
                             "" + response.order.pickupLocation.longitude,
                             "" + response.order.dropOffLocation.latitude,
                             "" + response.order.dropOffLocation.longitude
                             , requireActivity())
                 } catch (e: Exception) {
+                    Sentry.captureException(e)
                 }
 
 
@@ -553,12 +555,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 }
 
                 try {
+                    if (response.order != null)
                     loadNavigationView("" + oldLocationLat,
                             "" + oldLocationLong,
                             "" + response.order.pickupLocation.latitude,
                             "" + response.order.pickupLocation.longitude
                             , requireActivity())
                 } catch (e: Exception) {
+                    Sentry.captureException(e)
                 }
 
 
