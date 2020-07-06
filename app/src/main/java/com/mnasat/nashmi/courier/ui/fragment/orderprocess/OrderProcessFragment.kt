@@ -613,7 +613,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
             iv_search_driver_loading -> {
-                if (response.user != null)
+                if (response.user != null && response.order != null)
                     showDialogCall(response.user)
                 else
                     showDialogCall(response.order.buyerInfo)
