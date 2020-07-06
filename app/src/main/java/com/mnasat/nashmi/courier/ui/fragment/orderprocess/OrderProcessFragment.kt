@@ -731,12 +731,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 response = it.response
                 userData = it.response
 
-                isDeliveredToCustomer = it.response.order.isDelivered
-                isPaid = it.response.order.isPaid
-                orderPaymentType = it.response.order.paymentType
-                isCash = when (orderPaymentType) {
-                    PaymentType.Cash -> true
-                    else -> false
+                if(it.response.order != null){
+                    isDeliveredToCustomer = it.response.order.isDelivered
+                    isPaid = it.response.order.isPaid
+                    orderPaymentType = it.response.order.paymentType
+                    isCash = when (orderPaymentType) {
+                        PaymentType.Cash -> true
+                        else -> false
+                    }
                 }
                 orderItems.clear()
                 if (it.response.order != null && it.response.order.items != null) {
