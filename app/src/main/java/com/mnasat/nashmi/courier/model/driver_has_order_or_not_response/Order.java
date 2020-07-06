@@ -125,6 +125,14 @@ public class Order implements Serializable {
     @Expose
     int paymentType;
 
+    public int getPaymentType() {
+        return paymentType;
+    }
+
+    public void setPaymentType(int paymentType) {
+        this.paymentType = paymentType;
+    }
+
     private List<Item> extraStoreItems = null;
 
     public List<Item> getExtraStoreItems() {

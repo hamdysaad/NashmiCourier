@@ -129,6 +129,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
     var isPaid = false
+    var isDeliveredToCustomer = false
     private var extraFee = 0.0
     private var orderType = NORMAL_ORDER
     private var isExpanded: Boolean = false
@@ -380,6 +381,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 //            includeOrderPayWalletStatus.visibility = View.GONE
 //            tvClientConfirmOrder.visibility = View.GONE
             // load data again from server
+            isDeliveredToCustomer = true
             mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
         })
     }
@@ -729,6 +731,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 response = it.response
                 userData = it.response
 
+                isDeliveredToCustomer = it.response.order.isDelivered
+                isPaid = it.response.order.isPaid
+                orderPaymentType = it.response.order.paymentType
+                isCash = when (orderPaymentType) {
+                    PaymentType.Cash -> true
+                    else -> false
+                }
                 orderItems.clear()
                 if (it.response.order != null && it.response.order.items != null) {
                     for (i in 0 until it.response.order.items.size) {
@@ -879,11 +888,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 //                    ClientWalletInfoDialog(requireContext()).showDialog()
 //                }
 
-                    if (response.order.isDelivered) {
+                    if (isDeliveredToCustomer) {
                         includeOrderPayWalletStatus.visibility = View.GONE
                         tvClientConfirmOrder.visibility = View.VISIBLE
                         cv_info_process_order.visibility = View.GONE
-                    } else if (response.order.isPaid) {
+                    } else if (isPaid) {
                         when (orderPaymentType) {
                             PaymentType.NWallet -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
                             else -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
@@ -1008,7 +1017,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
 
         if (isWithRestrictions && step == 4) {
-            if (!response.order.isDelivered) {
+            if (!isDeliveredToCustomer) {
                 if (!isCash || isPaid) {
                     step--
                     OrderAlertConfirmOrderDialog(requireContext()).showDialog()
