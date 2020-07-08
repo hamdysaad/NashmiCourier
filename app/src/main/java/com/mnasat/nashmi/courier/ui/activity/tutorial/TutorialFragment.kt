@@ -112,6 +112,10 @@ class TutorialFragment : BaseFragment() {
         btn_star_tutorial.setOnClickListener {
             finishTutorial()
         }
+
+        btn_skip_tutorial.setOnClickListener {
+            finishTutorial()
+        }
     }
 
     private fun finishTutorial() {
