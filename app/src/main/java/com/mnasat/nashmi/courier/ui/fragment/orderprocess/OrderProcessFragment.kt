@@ -1181,7 +1181,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     private fun observeIssueInvoiceUpdate() {
         sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
             if (isAdded && it != null) {
-                tvOrderPrice!!.text = (it.toDouble() + totalPrice - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+               try {
+                   tvOrderPrice!!.text = (it.toDouble() + totalPrice - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+               }catch (e:Exception){
+
+               }
             }
         })
     }

@@ -23,6 +23,7 @@ import rx.android.schedulers.AndroidSchedulers
 import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent
 import android.widget.Toast
+import androidx.core.text.isDigitsOnly
 import androidx.fragment.app.Fragment
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 
@@ -164,12 +165,16 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     private fun sendIssueInvoice() {
         try {
+            if(etPrice.text.toString().isDigitsOnly()){
+                doToast(requireContext(),getString(R.string.wrong_invoice_value))
+                return
+            }
             if(etPrice.text.toString().toFloat() < 0.0){
                 doToast(requireContext(),getString(R.string.wrong_invoice_value))
                 return
             }
             issueInvoiceModel.invoicePrice = if(etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
-            Log.e(TAG, "sendIssueInvoice: " + etPrice.text)
+//            Log.e(TAG, "sendIssueInvoice: " + etPrice.text)
             issueInvoiceModel.invoicePicture = base64Image
             issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
             FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
