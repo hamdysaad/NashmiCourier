@@ -15,7 +15,6 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.appizona.yehiahd.fastsave.FastSave
-import com.bumptech.glide.Glide
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -164,38 +163,45 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo() {
-        if (orderState.order.extraFee != 0.0) {
+        if (!this::orderState.isInitialized) {
+            return
+        }
+
+        if (orderState != null && orderState.order != null) {
+
+            if (orderState.order.extraFee != 0.0) {
 //            extraStoreContainerHome.visibility = View.VISIBLE
 //            tvExtraFees.text = orderState.order.extraFee
-        }
+            }
 
 //        val params = guideline.layoutParams as ConstraintLayout.LayoutParams
 //        params.guidePercent = 0.5f
 //        guideline.layoutParams = params
-        var clientProfilePic: String = ""
-        if (orderState.order.buyerInfo != null) {
-            tvUserName.text = orderState.order.buyerInfo?.fullName
-            clientProfilePic = identityURL + orderState.order.buyerInfo?.profilePictureUrl
-        } else if (orderState.user != null) {
-            tvUserName.text = orderState.user?.fullName
-            clientProfilePic = identityURL + orderState.user?.profilePictureUrl
-        }
+            var clientProfilePic: String = ""
+            if (orderState.order.buyerInfo != null) {
+                tvUserName.text = orderState.order.buyerInfo?.fullName
+                clientProfilePic = identityURL + orderState.order.buyerInfo?.profilePictureUrl
+            } else if (orderState.user != null) {
+                tvUserName.text = orderState.user?.fullName
+                clientProfilePic = identityURL + orderState.user?.profilePictureUrl
+            }
 
-        tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee + orderState.order.extraFee.toInt()).toString()
+            tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee + orderState.order.extraFee.toInt()).toString()
 
-        if (orderState.order?.distance != null) {
-            val calculatedPlaceDistance = round(orderState.order.distance.toFloat(), 1)
+            if (orderState.order?.distance != null) {
+                val calculatedPlaceDistance = round(orderState.order.distance.toFloat(), 1)
 //            tvTotalDistance.text = calculatedPlaceDistance.toString() + getString(R.string.km)
 //            tvAddressDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
-            tvAddressDistance?.text = calculatedPlaceDistance.toString()
+                tvAddressDistance?.text = calculatedPlaceDistance.toString()
+            }
+
+            //user info
+            setImage(clientProfilePic,iv_user as ImageView, context!! )
+//            Glide.with(this).load(clientProfilePic).into(iv_user as ImageView)
+            val pickupGeoLocation = orderState.order?.pickupLocationDetails
+            tvLocationName.text = pickupGeoLocation
+
         }
-
-        //user info
-
-        Glide.with(this).load(clientProfilePic).into(iv_user as ImageView)
-        val pickupGeoLocation = orderState.order?.pickupLocationDetails
-        tvLocationName.text = pickupGeoLocation
-
     }
 
     @SuppressLint("SetTextI18n")
@@ -307,7 +313,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //                StoreInfo.visibility = View.VISIBLE
 
                 val storeProfilePic = identityURL + orderState.order.store?.profilePictureUrl
-                Glide.with(this).load(storeProfilePic).into(civStoreImage as ImageView)
+                setImage(storeProfilePic,civStoreImage as ImageView, context!! )
+//                Glide.with(this).load(storeProfilePic).into(civStoreImage as ImageView)
                 tvStoreName.text = orderState.order.store?.fullName
                 tvLocationName.text = orderState.order.store?.fullName
 

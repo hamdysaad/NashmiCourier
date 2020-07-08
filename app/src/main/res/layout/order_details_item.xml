@@ -34,8 +34,8 @@
             android:id="@+id/tvDetails"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:padding="5dp"
             android:text="Hey Hey"
+            android:gravity="center_vertical"
             android:textAlignment="center"
             android:textColor="@color/liver"
             android:textSize="14sp"
@@ -47,8 +47,8 @@
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/ivOrderImage"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"

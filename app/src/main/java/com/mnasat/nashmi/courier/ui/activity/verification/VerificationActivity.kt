@@ -165,7 +165,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                             etSixthNumberFromLeft.text.toString()
 
                     try {
-                        if (!this::mCredential.isInitialized)
+//                        if (!this::mCredential.isInitialized)
                             mCredential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
                         signInWithPhoneAuthCredential(mCredential, this, auth)
                     } catch (e: Exception) {
@@ -216,7 +216,8 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
         callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
 //                btnVerify.isEnabled = true
-                mCredential = credential
+//                mCredential = credential
+                signInWithPhoneAuthCredential(credential, this@VerificationActivity, auth)
 
                 dialog?.dismiss()
                 Log.d("TestingFirebase ", " onVerificationCompleted " + credential.smsCode.toString() + " +  " + credential.provider.toString())

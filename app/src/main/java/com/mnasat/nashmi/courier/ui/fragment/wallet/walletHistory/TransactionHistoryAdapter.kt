@@ -10,7 +10,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.formattingDateAndTime
-import com.mnasat.nashmi.courier.utilis.toLocalTime
 import kotlinx.android.synthetic.main.item_transaction_history.view.*
 
 class TransactionHistoryAdapter(
@@ -126,6 +125,7 @@ class TransactionHistoryAdapter(
 
 //            tvTime.text = transaction.createdAt.toLocalTime()
             tvTime.text = transaction.createdAt.formattingDateAndTime()
+            Log.e("createdAt", "onCreate: " + transaction.createdAt)
 
 
             tvType.text = transaction.transactionType
@@ -140,6 +140,7 @@ class TransactionHistoryAdapter(
             }
         }
 
+
         fun setDayItem(transaction: TransactionDayItem) {
             tvDayName.text = transaction.dayName
             tvDayDate.text = transaction.dayDate
@@ -149,7 +150,6 @@ class TransactionHistoryAdapter(
             tvMonthName.text = transaction.monthName
             tvYearName.text = transaction.yearName
         }
-
 
 
     }

@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.ARG_COURIER
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 
 
@@ -113,11 +114,17 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClick(pos: Int) {
-        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
-        (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment, Bundle().apply {
-            putString(ORDER_ID, orders[pos].id)
-        })
+        try {
+            if (orders.isNotEmpty()) {
+                FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
+                (activity as MainActivity).navController!!.popBackStack()
+                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment, Bundle().apply {
+                    putString(ORDER_ID, orders[pos].id)
+                })
+            }
+        } catch (ex: IndexOutOfBoundsException) {
+            Sentry.captureException(ex)
+        }
     }
 
     override fun onClickCall(pos: Int) {

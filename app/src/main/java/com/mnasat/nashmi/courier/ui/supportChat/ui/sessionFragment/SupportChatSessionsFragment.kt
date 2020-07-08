@@ -24,6 +24,7 @@ import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_support_chat_sessions.*
 import java.util.*
 import kotlin.collections.ArrayList
@@ -150,7 +151,11 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         if (!NetworkingUtils.isNetworkConnected)
             return
 
-        Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment)
+        try {
+            Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment)
+        } catch (ex: IllegalStateException) {
+            Sentry.captureException(ex)
+        }
     }
 
     override fun onClick(v: View?) {

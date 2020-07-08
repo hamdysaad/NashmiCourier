@@ -62,7 +62,7 @@ class MainFragment : BaseFragment() {
     }
 
     private fun listenSocketMethods() {
-                model.listenSocketMethods()
+        model.listenSocketMethods()
     }
 
     private fun getCurrentLocation() {
@@ -110,18 +110,18 @@ class MainFragment : BaseFragment() {
     }
 
     private fun addListeners() {
-        toggleSwitch.setOnToggledListener { _, isOn ->
+        toggleSwitch?.setOnToggledListener { _, isOn ->
             if (!checkInternet(context!!)) {
                 return@setOnToggledListener
             }
 
             if (!isOn && hasOrder) {
                 doToast(requireContext(), getString(R.string.you_have_running_order))
-                Handler(Looper.getMainLooper()).postDelayed({toggleSwitch.isOn=true},400)
-            if (currentLatLng == null) {
-                doToast(context!!, getString(R.string.open_gps))
-                return@setOnToggledListener
-            }
+                Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = true }, 400)
+                if (currentLatLng == null) {
+                    doToast(context!!, getString(R.string.open_gps))
+                    return@setOnToggledListener
+                }
 
 
             } else {
