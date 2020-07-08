@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="0dp">
+    android:layout_marginTop="10dp">
 
     <include
         android:id="@+id/include_image_sender"
@@ -23,36 +23,46 @@
         android:layout_marginTop="3dp"
         android:layout_marginBottom="3dp"
         android:background="@drawable/rounded_button_orange_basket"
-        android:contentDescription="@null"
         app:layout_constraintBottom_toBottomOf="@id/tv_chat_message_sent"
         app:layout_constraintEnd_toEndOf="@id/tv_chat_message_sent"
         app:layout_constraintStart_toStartOf="@id/tv_chat_message_sent"
-        app:layout_constraintTop_toTopOf="@id/tv_chat_message_sent" />
+        app:layout_constraintTop_toTopOf="@id/tv_chat_message_sent"
+        android:contentDescription="@null" />
 
     <TextView
         android:id="@+id/tv_chat_message_sent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
         android:layout_marginEnd="5dp"
         android:background="@color/transparent"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:paddingBottom="5dp"
+        android:ellipsize="none"
+        android:gravity="start"
+        android:maxWidth="250dp"
+        android:scrollHorizontally="false"
+        android:maxLines="15"
+        android:padding="10dp"
         android:textColor="@color/white"
         android:textSize="16sp"
+        app:layout_constraintBottom_toTopOf="@+id/include_message_time"
         app:layout_constraintEnd_toStartOf="@+id/include_image_sender"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
+        app:layout_constraintVertical_bias="0.0" />
 
     <include
         android:id="@+id/include_message_time"
         layout="@layout/layout_chat_time_sent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="25dp"
+        android:layout_marginBottom="5dp"
         android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@id/tv_chat_message_sent"
-        app:layout_constraintTop_toTopOf="@id/tv_chat_message_sent" />
+        app:layout_constraintTop_toBottomOf="@+id/tv_chat_message_sent" />
+
+
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
