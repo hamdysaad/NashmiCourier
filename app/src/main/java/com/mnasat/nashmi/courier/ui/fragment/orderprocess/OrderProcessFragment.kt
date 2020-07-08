@@ -1367,14 +1367,16 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
             if (response.order.buyerInfo != null && response.order.buyerInfo.profilePictureUrl != null && response.order.buyerInfo.profilePictureUrl.isNotEmpty()) {
 
-                val options = RequestOptions()
-                        .override(100, 100)
-                        .placeholder(R.drawable.profile_default_image)
-                Glide
-                        .with(requireActivity())
-                        .load(imageBaseUrl + response.order.buyerInfo.profilePictureUrl)
-                        .apply(options)
-                        .into(iv_search_driver_loading)
+//                val options = RequestOptions()
+//                        .override(100, 100)
+//                        .placeholder(R.drawable.profile_default_image)
+
+                setImage(imageBaseUrl + response.order.buyerInfo.profilePictureUrl,iv_search_driver_loading, context!! )
+//                Glide
+//                        .with(requireActivity())
+//                        .load(imageBaseUrl + response.order.buyerInfo.profilePictureUrl)
+//                        .apply(options)
+//                        .into(iv_search_driver_loading)
             }
         }
 
