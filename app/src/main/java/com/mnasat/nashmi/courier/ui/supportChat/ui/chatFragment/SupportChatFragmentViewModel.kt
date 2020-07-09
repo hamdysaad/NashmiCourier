@@ -7,12 +7,11 @@ import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message
 import com.mnasat.nashmi.courier.utilis.SUCCESS
-import com.mnasat.nashmi.courier.utilis.toTimeDate
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 
 import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
+import com.mnasat.nashmi.courier.utilis.DateUtils.toTime
 import com.mnasat.nashmi.courier.utilis.TIMEOUT
-import com.mnasat.nashmi.courier.utilis.toTime
 import kotlinx.coroutines.*
 
 import java.lang.RuntimeException

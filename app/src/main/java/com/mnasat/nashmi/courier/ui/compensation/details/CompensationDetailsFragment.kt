@@ -19,9 +19,9 @@ import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationStatus
 import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationType
 import com.mnasat.nashmi.courier.ui.compensation.bean.ImageType
 import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
+import com.mnasat.nashmi.courier.utilis.DateUtils.toTimeDate
 import com.mnasat.nashmi.courier.utilis.complaintURL
 import com.mnasat.nashmi.courier.utilis.setImage
-import com.mnasat.nashmi.courier.utilis.toTimeDate
 import kotlinx.android.synthetic.main.fragment_compensation_details.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_notes.*

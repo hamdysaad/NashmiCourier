@@ -15,8 +15,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.model.my_orders.Response
-import com.mnasat.nashmi.courier.utilis.convertDateToDay
-import com.mnasat.nashmi.courier.utilis.convertDateToMonth
+import com.mnasat.nashmi.courier.utilis.DateUtils.convertDateToDay
+import com.mnasat.nashmi.courier.utilis.DateUtils.convertDateToMonth
 import kotlinx.android.synthetic.main.my_orders_list_item.view.*
 import kotlinx.android.synthetic.main.my_wallet_list_item.view.tvPrice
 import java.util.ArrayList

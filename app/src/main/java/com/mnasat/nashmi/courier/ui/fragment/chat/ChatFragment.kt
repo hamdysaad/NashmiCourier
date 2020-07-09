@@ -52,6 +52,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrR
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.DateUtils.toTimer
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import pl.aprilapps.easyphotopicker.DefaultCallback

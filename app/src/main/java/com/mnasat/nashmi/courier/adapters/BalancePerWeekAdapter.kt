@@ -8,9 +8,9 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.orders_per_year.Response
-import com.mnasat.nashmi.courier.utilis.convertDateToDay
-import com.mnasat.nashmi.courier.utilis.convertDateToDayOfWeek
-import com.mnasat.nashmi.courier.utilis.extractDate
+import com.mnasat.nashmi.courier.utilis.DateUtils.convertDateToDay
+import com.mnasat.nashmi.courier.utilis.DateUtils.convertDateToDayOfWeek
+import com.mnasat.nashmi.courier.utilis.DateUtils.extractDate
 
 import java.util.ArrayList
 

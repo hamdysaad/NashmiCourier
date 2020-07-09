@@ -135,6 +135,8 @@
     <color name="dimmed_green">#A6006C32</color>
     <color name="red_new_dimmed">#ADD90000</color>
     <color name="orange_dimmed">#A3FBB200</color>
+    <color name="uclagold">#ffb300</color>
+
 
 </resources>
 

@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.TransactionItem
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.TransactionType
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.DateUtils.formattingDateAndTime
 import kotlinx.android.synthetic.main.activity_transaction_details.*
 
 class TransactionDetailsActivity : BaseActivity() {
