@@ -165,7 +165,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     private fun sendIssueInvoice() {
         try {
-            if(etPrice.text.toString().isDigitsOnly()){
+            if(!etPrice.text.toString().isDigitsOnly()){
                 doToast(requireContext(),getString(R.string.wrong_invoice_value))
                 return
             }
