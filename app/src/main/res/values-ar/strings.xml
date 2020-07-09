@@ -571,4 +571,7 @@
         <item>اكتمل التسليم</item>
     </string-array>
 
+    <string name="title_today">اليوم</string>
+
+
 </resources>
