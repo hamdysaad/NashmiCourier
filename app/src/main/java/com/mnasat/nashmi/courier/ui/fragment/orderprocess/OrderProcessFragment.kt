@@ -536,11 +536,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                 try {
                     if (response.order != null)
-                    loadNavigationView("" + response.order.pickupLocation.latitude,
-                            "" + response.order.pickupLocation.longitude,
-                            "" + response.order.dropOffLocation.latitude,
-                            "" + response.order.dropOffLocation.longitude
-                            , requireActivity())
+                        loadNavigationView("" + response.order.pickupLocation.latitude,
+                                "" + response.order.pickupLocation.longitude,
+                                "" + response.order.dropOffLocation.latitude,
+                                "" + response.order.dropOffLocation.longitude
+                                , requireActivity())
                 } catch (e: Exception) {
                     Sentry.captureException(e)
                 }
@@ -556,11 +556,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                 try {
                     if (response.order != null)
-                    loadNavigationView("" + oldLocationLat,
-                            "" + oldLocationLong,
-                            "" + response.order.pickupLocation.latitude,
-                            "" + response.order.pickupLocation.longitude
-                            , requireActivity())
+                        loadNavigationView("" + oldLocationLat,
+                                "" + oldLocationLong,
+                                "" + response.order.pickupLocation.latitude,
+                                "" + response.order.pickupLocation.longitude
+                                , requireActivity())
                 } catch (e: Exception) {
                     Sentry.captureException(e)
                 }
@@ -1445,8 +1445,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
         }
     }
-
-
+    
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             LOCATION_SETTING_REQUEST_CODE ->
