@@ -20,11 +20,11 @@ import android.provider.MediaStore.Images
 import java.lang.RuntimeException
 
 
-fun setImage(imgPath: String, imageView: ImageView, context: Context) {
+fun setImage(imgPath: String?, imageView: ImageView, context: Context) {
 
-    if (imgPath == "") {
+    if(imgPath.isNullOrEmpty())
         return
-    }
+
 
     if (URLUtil.isValidUrl(imgPath)) {
         Glide.with(context).load(imgPath).into(imageView)

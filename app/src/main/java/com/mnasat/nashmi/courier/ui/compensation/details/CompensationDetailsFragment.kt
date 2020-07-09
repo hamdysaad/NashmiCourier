@@ -10,14 +10,17 @@ import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.compensation.add.CompensationQuestionAdapter
-import com.mnasat.nashmi.courier.ui.compensation.bean.*
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
+import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationStatus
+import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationType
+import com.mnasat.nashmi.courier.ui.compensation.bean.ImageType
 import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.utilis.complaintURL
+import com.mnasat.nashmi.courier.utilis.setImage
 import com.mnasat.nashmi.courier.utilis.toTimeDate
 import kotlinx.android.synthetic.main.fragment_compensation_details.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
@@ -146,13 +149,18 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
 
         compensation.images.forEachIndexed { index, compensationImage ->
             if (index == 0) {
-                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage1)
+                setImage(complaintURL + compensationImage.imageUrl,uploadOtherImage1, context!! )
+//                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage1)
             }
             if (index == 1) {
-                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage2)
+//                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage2)
+                setImage(complaintURL + compensationImage.imageUrl,uploadOtherImage2, context!! )
+
             }
             if (index == 2) {
-                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage3)
+//                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage3)
+                setImage(complaintURL + compensationImage.imageUrl,uploadOtherImage3, context!! )
+
             }
         }
     }
@@ -164,8 +172,9 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
 
         includeSelectedImagesDetails.visibility = View.VISIBLE
         compensation.images.forEach { image ->
-            Glide.with(this).load(complaintURL + image.imageUrl)
-                    .into(getImageViewFromImageType(image.id))
+            setImage(complaintURL + image.imageUrl,getImageViewFromImageType(image.id), context!! )
+//            Glide.with(this).load(complaintURL + image.imageUrl)
+//                    .into(getImageViewFromImageType(image.id))
         }
     }
 

@@ -15,7 +15,6 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.appizona.yehiahd.fastsave.FastSave
-import com.bumptech.glide.Glide
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -197,7 +196,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             }
 
             //user info
-            Glide.with(this).load(clientProfilePic).into(iv_user as ImageView)
+            setImage(clientProfilePic,iv_user as ImageView, context!! )
+//            Glide.with(this).load(clientProfilePic).into(iv_user as ImageView)
             val pickupGeoLocation = orderState.order?.pickupLocationDetails
             tvLocationName.text = pickupGeoLocation
 
@@ -313,7 +313,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //                StoreInfo.visibility = View.VISIBLE
 
                 val storeProfilePic = identityURL + orderState.order.store?.profilePictureUrl
-                Glide.with(this).load(storeProfilePic).into(civStoreImage as ImageView)
+                setImage(storeProfilePic,civStoreImage as ImageView, context!! )
+//                Glide.with(this).load(storeProfilePic).into(civStoreImage as ImageView)
                 tvStoreName.text = orderState.order.store?.fullName
                 tvLocationName.text = orderState.order.store?.fullName
 

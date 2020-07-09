@@ -39,6 +39,7 @@
   <string name="female">Female</string>
   <string name="finish_profile">Finish</string>
   <string name="skip_now">Skip now</string>
+  <string name="skip">Skip</string>
   <string name="gallery">Gallery</string>
   <string name="camera">Camera</string>
   <string name="need_open_location">need open your location to can see the nearst places from you</string>

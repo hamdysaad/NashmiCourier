@@ -32,6 +32,7 @@
     <string name="female">انثي</string>
     <string name="finish_profile">انهاء</string>
     <string name="skip_now">تخطي الان</string>
+    <string name="skip">تخطي</string>
     <string name="gallery">معرض الصور</string>
     <string name="camera">الكاميرا</string>
     <string name="need_open_location">نحتاج لتفعيل مكانك لكي تتمكن من مشاهدة المتاجر القريبة منك</string>
