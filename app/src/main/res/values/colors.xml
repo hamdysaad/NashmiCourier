@@ -128,6 +128,8 @@
     <color name="saintpatrickblue">#2a2a91</color>
     <color name="brightmaroon">#cc234b</color>
     <color name="davygrey">#5a5a5a</color>
+    <color name="normalBackground">#FAFAFA</color>
+    <color name="orange_new">#fbb200</color>
 
 
 </resources>
