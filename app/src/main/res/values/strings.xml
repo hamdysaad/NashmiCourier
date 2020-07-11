@@ -551,6 +551,7 @@
     <string name="invoice_greater_than_zero">Invoice Value must be Greater Than zero</string>
     <string name="wrong_invoice_value">Wrong Invoice Value</string>
     <string name="title_today">Today</string>
+    <string name="anErrorOccured">An erro occured</string>
 
 
 </resources>

@@ -1,8 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.base
 
-//import io.intercom.android.sdk.Intercom
-/*import cafe.adriel.androidaudioconverter.AndroidAudioConverter
-import cafe.adriel.androidaudioconverter.callback.ILoadCallback*/
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
@@ -23,12 +21,13 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.revamp.base_integration.AppBase
 import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import io.reactivex.plugins.RxJavaPlugins
 
 
-class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks {
+class NashmiApplication : AppBase(), Application.ActivityLifecycleCallbacks {
 
     override fun onActivityPaused(activity: Activity?) {
 

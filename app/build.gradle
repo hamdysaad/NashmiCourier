@@ -18,7 +18,7 @@ android {
     compileSdkVersion 29
     defaultConfig {
         applicationId "com.mnasat.nashmi.courier"
-        minSdkVersion 22
+        minSdkVersion 21
         targetSdkVersion 29
         versionCode 66
         versionName "3.22"
@@ -91,6 +91,11 @@ android {
 
     }
 
+    buildFeatures{
+        dataBinding = true
+
+        viewBinding = true
+    }
 
 }
 
@@ -301,6 +306,20 @@ dependencies {
 
     // https://github.com/getsentry/sentry-android/releases
     implementation "io.sentry:sentry-android:2.1.6"
+
+    //Koin
+    def koin_version = "2.0.1"
+    implementation "org.koin:koin-android:$koin_version"
+    implementation "org.koin:koin-androidx-viewmodel:$koin_version"
+
+    //timber
+    implementation 'com.jakewharton.timber:timber:4.7.1'
+
+    //base
+    implementation 'com.github.Shgardi:ShgardiBase:v1.1.1'
+
+    //multidex
+    implementation 'androidx.multidex:multidex:2.0.1'
 
 
 }

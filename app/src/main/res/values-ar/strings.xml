@@ -572,6 +572,7 @@
     </string-array>
 
     <string name="title_today">اليوم</string>
+    <string name="anErrorOccured">An erro occured</string>
 
 
 </resources>

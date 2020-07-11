@@ -1,0 +1,32 @@
+package com.mnasat.nashmi.courier.revamp.base_integration.data
+
+
+interface ApiService {
+
+//    @POST("npay/api/1/Checkout/ProviderCheckout")
+//    fun fetchCheckoutId(@Body map: HashMap<String, Any>): LiveData<ApiResponse<CheckoutIdRes?>>
+//
+//    @GET("npay/api/1/Checkout/PaymentNotify")
+//    fun checkPaymentResult(@QueryMap map: HashMap<String, Any>): LiveData<ApiResponse<CheckPaymentResultRes?>>
+//
+//
+//    @GET("/nwallet/api/1/NWallet")
+//    fun getWalletValue(): LiveData<ApiResponse<WalletValueRes?>>
+//
+//    @POST("ordering/api/1/orders/order/UserPaymentMethod")
+//    fun postPaymentMethod(@Body map: HashMap<String, Any?>): LiveData<ApiResponse<PaymentMethodRes?>>
+//
+//    @POST("ordering/api/1/orders/order/UserPaid")
+//    fun userPaid(@Body map: HashMap<String, Any?>): LiveData<ApiResponse<UserPaidRes?>>
+//
+//    @GET("payments/api/1/PaymentSetting/PaymentType")
+//    fun getAvailableMethod(): LiveData<ApiResponse<AvailableMethodRes?>>
+//
+//    fun createOrderRequest(@Body request: CreateOrderRequest): LiveData<ApiResponse<CreateOrderResponse?>>
+//
+//    @GET("/ordering/api/1/Orders/User/State")
+//    fun getOrderStateAsync(@Query("orderId") orderId: String = ""):  LiveData<ApiResponse<OrderStateResponse?>>
+//
+//    @GET("ordering/api/1/Orders/DriverLocations")
+//    fun getNearestDriversAsync(@Query("orderId") orderId: String): LiveData<ApiResponse<NearstDriversResponse?>>
+}
