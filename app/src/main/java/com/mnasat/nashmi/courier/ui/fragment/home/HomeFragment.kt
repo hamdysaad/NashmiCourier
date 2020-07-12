@@ -105,7 +105,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         viewModel.observedOrderDetailsResponse.observe(viewLifecycleOwner, Observer {
             orderState = it.response
             isFromQueue = true
-            displayReceivedOrder()
+
+            if(it?.response?.order != null)
+                displayReceivedOrder()
+            else{
+                //show message error
+                activity?.let { it1 -> showErrorToast(it1, getString(R.string.orderNotFound)) }
+            }
+
             addMarkers()
         })
 
@@ -183,12 +190,13 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             clientProfilePic = identityURL + orderState?.user?.profilePictureUrl
         }
 
-        tvTotalCost.text = (orderState?.order?.deliveryFee!! +
-                orderState?.order.extraStoreFee +
-                orderState?.order?.extraFee!!.toInt()).toString()
+        tvTotalCost.text = (orderState?.order?.deliveryFee?: "" +
+                orderState?.order?.extraStoreFee?: "" +
+                orderState?.order?.extraFee?.toInt()).toString()
 
         if (orderState.order?.distance != null) {
-            val calculatedPlaceDistance = round(orderState.order.distance.toFloat(), 1)
+
+            val calculatedPlaceDistance = orderState.order?.distance?.toFloat()?.let { round(it, 1) }
 //            tvTotalDistance.text = calculatedPlaceDistance.toString() + getString(R.string.km)
 //            tvAddressDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
             tvAddressDistance?.text = calculatedPlaceDistance.toString()
@@ -235,8 +243,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             if (orderState?.order?.items == null)
                 return
 
-            val orderItems = orderState?.order.items.filterNot { it.extra } as? ArrayList
-            val extraOrderItems = orderState?.order.items.filter { it.extra } as? ArrayList
+            val orderItems = orderState?.order?.items?.filterNot { it.extra } as? ArrayList
+            val extraOrderItems = orderState?.order?.items?.filter { it.extra } as? ArrayList
 
             if (!orderItems.isNullOrEmpty()) {
                 rvOrderItems?.layoutManager = LinearLayoutManager(context)
@@ -257,7 +265,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun customizeColors() {
-        when (orderState?.order?.orderType!!.toInt()) {
+        when (orderState?.order?.orderType?.toInt()) {
             OrderType.NORMAL -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
@@ -456,7 +464,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             moveViewUpVertically(orderItemsContainer)
             tvProductsDummy?.visibility = View.VISIBLE
 
-            if (orderState?.order?.extraStoreFee.toString() != "0.0") {
+            if (orderState.order?.extraStoreFee?.toString() != "0.0") {
                 extraStoreContainerHome.visibility = View.VISIBLE
                 rvExtraStoreItems.visibility = View.VISIBLE
             }
@@ -472,7 +480,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
         SignalRService.instance?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
-            orderId = orderState?.order?.id
+            orderId = orderState.order?.id
         })
 
         dismissOrderView()
@@ -506,7 +514,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         }
 
         val acceptModel = AcceptOrderModel().apply {
-            orderId = orderState?.order?.id
+            orderId = orderState.order?.id
         }
 
 
@@ -636,14 +644,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         //store marker
         map.addMarker(MarkerOptions().apply {
-            position(LatLng(orderState?.order?.pickupLocation!!.latitude, orderState.order.pickupLocation.longitude))
+            position(LatLng(orderState.order?.pickupLocation?.latitude ?: 0.0, orderState.order?.pickupLocation?.longitude ?: 0.0))
             icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
         })
 
 
         //client marker
         map.addMarker(MarkerOptions().apply {
-            position(LatLng(orderState?.order?.dropOffLocation!!.latitude, orderState?.order.dropOffLocation.longitude))
+            position(LatLng(orderState.order?.dropOffLocation?.latitude ?: 0.0, orderState.order?.dropOffLocation?.longitude ?: 0.0))
             icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
         })
     }

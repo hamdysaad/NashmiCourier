@@ -1354,8 +1354,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         dropOffItemLocation = LatLng(response?.order.dropOffLocation.latitude, response?.order?.dropOffLocation!!.longitude)
 
 
+<<<<<<< HEAD
         if (response.order.buyerInfo != null) {
             clientName = response?.order.buyerInfo.fullName
+=======
+        if (response?.order?.buyerInfo != null) {
+            clientName = response.order.buyerInfo.fullName
+>>>>>>> c0604467832f10421ae3a88d34c30a3898a0422e
             clientPhoneNumber = response.order.buyerInfo.phoneNumber
 //            Log.d(TAG, clientPhoneNumber)
 
