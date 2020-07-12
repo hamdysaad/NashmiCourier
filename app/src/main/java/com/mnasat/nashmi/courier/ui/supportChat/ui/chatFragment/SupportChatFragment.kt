@@ -44,6 +44,8 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.permission
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.player
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.recorder
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.DateUtils.toTime
+import com.mnasat.nashmi.courier.utilis.DateUtils.toTimer
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasRecordPermission
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.requestRecordPermission
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response

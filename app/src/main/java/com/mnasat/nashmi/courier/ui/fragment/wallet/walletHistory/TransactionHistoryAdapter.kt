@@ -9,7 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.utilis.formattingDateAndTime
+import com.mnasat.nashmi.courier.utilis.DateUtils.formattingDateAndTime
 import kotlinx.android.synthetic.main.item_transaction_history.view.*
 
 class TransactionHistoryAdapter(

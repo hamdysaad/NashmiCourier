@@ -3,10 +3,8 @@ package com.mnasat.nashmi.courier.utilis
 object NotificationType {
 
     const val CHAT_MESSAGE = "0"
-    const val ORDER_ACCEPTED = "1"
     const val INVOICE_ISSUED = "2"
     const val NEW_ORDER = "3"
-    const val ORDER_CANCELED = "4"
     const val ORDER_ARRIVED_TO_DROP = "5"
     const val order_status_updated = "6"
     const val USER_SUSPENDED = "8"
@@ -19,5 +17,15 @@ object NotificationType {
     const val USER_ORDER__PAID_CONFIRMATION = "19"
     const val ORDER_PAYMENT_METHOD = "20"
     const val INTERCOM_NOTIFICATION = "intercomNotification"
+    const val AMOUNT_ADDED_TO_WALLET = "10"
+    const val CLOSED_BY_SUPPORT = "11"
+
+
+    // store
+    const val ORDER_CANCELED = "4"
+    const val ORDER_Completed = "6"
+    const val ORDER_Confirmed = "17"
+    const val Store_Submit_Order = "16"
+    const val ORDER_ACCEPTED = "1"
 
 }
