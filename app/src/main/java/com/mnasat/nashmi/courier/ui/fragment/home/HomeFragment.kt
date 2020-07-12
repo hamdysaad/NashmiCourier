@@ -116,6 +116,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun displayReceivedOrder() {
 
+
 //        header_order_cell?.slideDown()
         showViewWithSlideUp(driver_new_order_footer)
         orderItemsContainer.visibility = View.VISIBLE
