@@ -28,7 +28,6 @@ class ClientWalletInfoDialog (var context: Context){
     var btnConfirm: Button? = null
 
 
-    @RequiresApi(Build.VERSION_CODES.M)
     fun showDialog() {
         dialog = Dialog(context)
         dialog?.window?.setGravity(Gravity.CENTER)
