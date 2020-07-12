@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.mnasat.nashmi.courier">
+
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
@@ -44,14 +45,13 @@
         <!--DSN or Data Source Name-->
         <meta-data
             android:name="io.sentry.dsn"
-            android:value="https://5eb4e5c6e8dd49b0a221d1d64a92ecc2@o403440.ingest.sentry.io/5270858"/>
+            android:value="https://5eb4e5c6e8dd49b0a221d1d64a92ecc2@o403440.ingest.sentry.io/5270858" />
 
 
         <!--     To initialize the SDK manually, disable the auto initialization.   -->
         <!--        <meta-data-->
         <!--            android:name="io.sentry.auto-init"-->
         <!--            android:value="false" />-->
-
 
 
         <activity android:name=".ui.compensation.activity.CompensationActivity" />
@@ -188,7 +188,7 @@
         <service
             android:name=".service.signalr.connectivity.NetworkSchedulerService"
             android:exported="true"
-            android:permission="android.permission.BIND_JOB_SERVICE"/>
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
     </application>
 

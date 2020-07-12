@@ -62,6 +62,12 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         enableFullScreen(this)
         setContentView(R.layout.activity_splash)
 
+    }
+
+
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+
         user = PrefsUtils.getUserInfo(this)
         val myTrace = FirebasePerformance.getInstance().newTrace("test_trace")
         myTrace.start()
