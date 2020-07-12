@@ -73,7 +73,4 @@ class NotificationGroupAdapter(
         val rvNotify = itemView.findViewById<RecyclerView>(R.id.rv_notify)
     }
 
-
-
-
 }

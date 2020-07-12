@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat.getColor
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
@@ -20,13 +21,14 @@ class NotificationItemAdapter(
 ) : androidx.recyclerview.widget.RecyclerView.Adapter<NotificationItemAdapter.ViewHolder>() {
 
     val todaysDate = getTodayDate()
+
     override
     fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val layout = R.layout.item_notifications2
 
         val v = LayoutInflater
-            .from(parent.context)
-            .inflate(layout, parent, false)
+                .from(parent.context)
+                .inflate(layout, parent, false)
         return ViewHolder(v)
     }
 
@@ -38,21 +40,17 @@ class NotificationItemAdapter(
         }
     }
 
-
     interface NotificationsItemClickListener {
         fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem)
     }
-
 
     override fun getItemCount(): Int {
         return notifications.size
     }
 
-
     inner class ViewHolder(itemView: View) :
-        androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+            androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
 
-        @RequiresApi(Build.VERSION_CODES.M)
         fun setNotificationsItem(notification: NotificationsItem) {
 
             when {
@@ -63,13 +61,13 @@ class NotificationItemAdapter(
             }
 
             when (notification.pushNotificationType.toString()) {
-                NotificationType.ORDER_ACCEPTED,  NotificationType.AMOUNT_ADDED_TO_WALLET ->
+                NotificationType.ORDER_ACCEPTED, NotificationType.AMOUNT_ADDED_TO_WALLET ->
                     setGreen(notification)
 
                 NotificationType.ORDER_CANCELED, NotificationType.INVOICE_ISSUED, NotificationType.CLOSED_BY_SUPPORT -> setRed(
-                    notification
+                        notification
                 )
-                NotificationType.ORDER_ARRIVED_TO_DROP,NotificationType.ORDER_Confirmed -> setOrange(notification)
+                NotificationType.ORDER_ARRIVED_TO_DROP, NotificationType.ORDER_Confirmed -> setOrange(notification)
 
                 NotificationType.ORDER_Completed -> {
                     if (notification.text == "Order status is جار التوصيل")
@@ -84,66 +82,57 @@ class NotificationItemAdapter(
             itemView.tv_title_notifications_item.text = notification.title
             itemView.tv_text_notifications_item.text = notification.text
             itemView.tv_date_notifications_item.text = notification.createdAt
-                .split("T")[0]
+                    .split("T")[0]
         }
 
-        @RequiresApi(Build.VERSION_CODES.M)
         fun setRed(notification: NotificationsItem) {
             if (extractDateToNewFormat(notification.createdAt) == todaysDate) {
                 itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_cancel)
                 itemView.tv_title_notifications_item.setTextColor(
-                    context.getColor(
-                        R.color.red_new
-                    )
+                        getColor(context, R.color.red_new)
+
                 )
                 itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_re)
             } else {
                 itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_cancel)
                 itemView.tv_title_notifications_item.setTextColor(
-                    context.getColor(
-                        R.color.red_new
-                    )
+                        getColor(context, R.color.red_new)
+
                 )
                 itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_re_dimmed)
             }
         }
 
-        @RequiresApi(Build.VERSION_CODES.M)
         fun setOrange(notification: NotificationsItem) {
             if (extractDateToNewFormat(notification.createdAt) == todaysDate) {
                 itemView.tv_title_notifications_item.setTextColor(
-                    context.getColor(
-                        R.color.orange_new
-                    )
+                        getColor(context, R.color.orange_new)
+
                 )
                 itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_orange)
                 itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_orange)
             } else {
                 itemView.tv_title_notifications_item.setTextColor(
-                    context.getColor(
-                        R.color.orange_new
-                    )
+                        getColor(context, R.color.orange_new)
+
                 )
                 itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_orange)
                 itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_orange_dimmed)
             }
         }
 
-        @RequiresApi(Build.VERSION_CODES.M)
         fun setGreen(notification: NotificationsItem) {
             if (extractDateToNewFormat(notification.createdAt) == todaysDate) {
                 itemView.tv_title_notifications_item.setTextColor(
-                    context.getColor(
-                        R.color.new_green
-                    )
+                        getColor(context, R.color.new_green)
+
                 )
                 itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept)
                 itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_new_green)
             } else {
                 itemView.tv_title_notifications_item.setTextColor(
-                    context.getColor(
-                        R.color.new_green
-                    )
+                        getColor(context, R.color.new_green)
+
                 )
                 itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept)
                 itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_dimmed_green)
