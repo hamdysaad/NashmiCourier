@@ -105,7 +105,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         viewModel.observedOrderDetailsResponse.observe(viewLifecycleOwner, Observer {
             orderState = it.response
             isFromQueue = true
-            displayReceivedOrder()
+
+            if(it?.response?.order != null)
+                displayReceivedOrder()
+            else{
+                //show message error
+                activity?.let { it1 -> showErrorToast(it1, getString(R.string.orderNotFound)) }
+            }
+
             addMarkers()
         })
 
@@ -183,12 +190,13 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             clientProfilePic = identityURL + orderState?.user?.profilePictureUrl
         }
 
-        tvTotalCost.text = (orderState?.order?.deliveryFee!! +
-                orderState?.order.extraStoreFee +
-                orderState?.order?.extraFee!!.toInt()).toString()
+        tvTotalCost.text = (orderState?.order?.deliveryFee?: "" +
+                orderState?.order?.extraStoreFee?: "" +
+                orderState?.order?.extraFee?.toInt()).toString()
 
         if (orderState.order?.distance != null) {
-            val calculatedPlaceDistance = round(orderState.order.distance.toFloat(), 1)
+
+            val calculatedPlaceDistance = orderState.order?.distance?.toFloat()?.let { round(it, 1) }
 //            tvTotalDistance.text = calculatedPlaceDistance.toString() + getString(R.string.km)
 //            tvAddressDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
             tvAddressDistance?.text = calculatedPlaceDistance.toString()

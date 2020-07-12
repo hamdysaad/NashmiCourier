@@ -1363,7 +1363,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
         }
 
-        if (response.order.buyerInfo != null) {
+        if (response?.order?.buyerInfo != null) {
             clientName = response.order.buyerInfo.fullName
             clientPhoneNumber = response.order.buyerInfo.phoneNumber
             Log.d(TAG, clientPhoneNumber)
