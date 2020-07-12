@@ -1135,9 +1135,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             drawerLayout.closeDrawer(GravityCompat.START)
             return
         }
-
         super.onBackPressed()
-
     }
 
 
