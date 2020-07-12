@@ -44,6 +44,7 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkLocationPermissions
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
@@ -85,7 +86,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         initMap()
 
         addListeners()
+
         moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
+
         addObservers()
 
         listenSocketMethods()
@@ -96,9 +99,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         if (arguments?.getSerializable(ORDER_ID_LIST_QUEUE) == null) {
             return
         }
-
         val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)!!
-
         val viewModel = OrderDetailsViewModel()
         viewModel.getOrdersDetails(orderId)
         viewModel.observedOrderDetailsResponse.observe(viewLifecycleOwner, Observer {
@@ -115,13 +116,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun displayReceivedOrder() {
-
 //        header_order_cell?.slideDown()
         showViewWithSlideUp(driver_new_order_footer)
         orderItemsContainer.visibility = View.VISIBLE
         showViewWithSlideUp(orderItemsContainer)
         btn_detect_location?.visibility = View.GONE
-
         setUIData()
     }
 
@@ -167,41 +166,41 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             return
         }
 
-        if (orderState != null && orderState.order != null) {
-
-            if (orderState.order.extraFee != 0.0) {
+        if (orderState?.order?.extraFee != 0.0) {
 //            extraStoreContainerHome.visibility = View.VISIBLE
 //            tvExtraFees.text = orderState.order.extraFee
-            }
+        }
 
 //        val params = guideline.layoutParams as ConstraintLayout.LayoutParams
 //        params.guidePercent = 0.5f
 //        guideline.layoutParams = params
-            var clientProfilePic: String = ""
-            if (orderState.order.buyerInfo != null) {
-                tvUserName.text = orderState.order.buyerInfo?.fullName
-                clientProfilePic = identityURL + orderState.order.buyerInfo?.profilePictureUrl
-            } else if (orderState.user != null) {
-                tvUserName.text = orderState.user?.fullName
-                clientProfilePic = identityURL + orderState.user?.profilePictureUrl
-            }
+        var clientProfilePic: String = ""
+        if (orderState?.order?.buyerInfo != null) {
+            tvUserName.text = orderState?.order?.buyerInfo?.fullName
+            clientProfilePic = identityURL + orderState?.order?.buyerInfo?.profilePictureUrl
+        } else if (orderState?.user != null) {
+            tvUserName.text = orderState?.user?.fullName
+            clientProfilePic = identityURL + orderState?.user?.profilePictureUrl
+        }
 
-            tvTotalCost.text = (orderState.order.deliveryFee + orderState.order.extraStoreFee + orderState.order.extraFee.toInt()).toString()
+        tvTotalCost.text = (orderState?.order?.deliveryFee!! +
+                orderState?.order.extraStoreFee +
+                orderState?.order?.extraFee!!.toInt()).toString()
 
-            if (orderState.order?.distance != null) {
-                val calculatedPlaceDistance = round(orderState.order.distance.toFloat(), 1)
+        if (orderState.order?.distance != null) {
+            val calculatedPlaceDistance = round(orderState.order.distance.toFloat(), 1)
 //            tvTotalDistance.text = calculatedPlaceDistance.toString() + getString(R.string.km)
 //            tvAddressDistance?.text = calculatedPlaceDistance.toString() + getString(R.string.km)
-                tvAddressDistance?.text = calculatedPlaceDistance.toString()
-            }
-
-            //user info
-            setImage(clientProfilePic,iv_user as ImageView, context!! )
-//            Glide.with(this).load(clientProfilePic).into(iv_user as ImageView)
-            val pickupGeoLocation = orderState.order?.pickupLocationDetails
-            tvLocationName.text = pickupGeoLocation
-
+            tvAddressDistance?.text = calculatedPlaceDistance.toString()
         }
+
+        //user info
+        setImage(clientProfilePic, iv_user as ImageView, context!!)
+//            Glide.with(this).load(clientProfilePic).into(iv_user as ImageView)
+        val pickupGeoLocation = orderState?.order?.pickupLocationDetails
+        tvLocationName.text = pickupGeoLocation
+
+
     }
 
     @SuppressLint("SetTextI18n")
@@ -221,8 +220,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         try {
             tvPlaceDistance.text = round(distanceToPickup, 1).toString()
             tvDistanceFromCourierToClient.text = round(distanceToPickup, 1).toString()
-        } catch (e: Exception) {
-
+        } catch (ex: Exception) {
+            Sentry.captureException(ex)
         }
 
 
@@ -236,20 +235,20 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             if (orderState?.order?.items == null)
                 return
 
-            val orderItems = orderState.order.items.filterNot { it.extra } as? ArrayList
-            val extraOrderItems = orderState.order.items.filter { it.extra } as? ArrayList
+            val orderItems = orderState?.order?.items?.filterNot { it.extra } as? ArrayList
+            val extraOrderItems = orderState?.order?.items?.filter { it.extra } as? ArrayList
 
             if (!orderItems.isNullOrEmpty()) {
                 rvOrderItems?.layoutManager = LinearLayoutManager(context)
                 val orderDetailsAdapter = OrderDetailsAdapter(orderItems, requireContext(),
-                        orderType = orderState.order.orderType.toInt())
+                        orderType = orderState?.order?.orderType!!.toInt())
                 rvOrderItems?.adapter = orderDetailsAdapter
             }
 
             if (!extraOrderItems.isNullOrEmpty()) {
                 rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
                 val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, requireContext(),
-                        orderType = orderState.order.orderType.toInt())
+                        orderType = orderState?.order?.orderType!!.toInt())
                 rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
             }
         }
@@ -262,7 +261,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             OrderType.NORMAL -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
-
 
                 customizeStuffColors(R.color.yellow_orange)
 
@@ -312,11 +310,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 btnAccept.background = ContextCompat.getDrawable(requireActivity(), R.drawable.accept_button_merchangt_bg)
 //                StoreInfo.visibility = View.VISIBLE
 
-                val storeProfilePic = identityURL + orderState.order.store?.profilePictureUrl
-                setImage(storeProfilePic,civStoreImage as ImageView, context!! )
+                val storeProfilePic = identityURL + orderState?.order.store?.profilePictureUrl
+                setImage(storeProfilePic, civStoreImage as ImageView, context!!)
 //                Glide.with(this).load(storeProfilePic).into(civStoreImage as ImageView)
-                tvStoreName.text = orderState.order.store?.fullName
-                tvLocationName.text = orderState.order.store?.fullName
+                tvStoreName.text = orderState?.order?.store?.fullName
+                tvLocationName.text = orderState?.order?.store?.fullName
 
                 customizeStuffColors(R.color.merchantColor)
 
@@ -330,13 +328,10 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_grocery_view)
                 //here will hiding
 
-
                 llDistanceFromTo.visibility = View.GONE
                 llDistanceTo.visibility = View.VISIBLE
 
-
                 customizeStuffColors(R.color.dark_slate_blue)
-
 
             }
 
@@ -348,8 +343,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
                 llDistanceFromTo.visibility = View.GONE
                 llDistanceTo.visibility = View.VISIBLE
-
-
 
                 customizeStuffColors(R.color.mountain_meadow)
 
@@ -395,8 +388,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 mOverlay = map.addTileOverlay(TileOverlayOptions()
                         .tileProvider(mProvider))
             }
-        } catch (e: Exception) {
-
+        } catch (ex: Exception) {
+            Sentry.captureException(ex)
         }
 
     }
@@ -477,6 +470,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             return
         }
 
+
         SignalRService.instance?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
             orderId = orderState.order?.id
         })
@@ -534,7 +528,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             if (it.response == null) return@Observer
             orderState = it.response
 
-            if (orderState.order?.orderStatus == ASSIGNING_DRIVER) {
+
+            if (orderState?.order?.orderStatus == ASSIGNING_DRIVER) {
                 displayReceivedOrder()
                 return@Observer
             }
@@ -560,8 +555,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             ordersPoints = nearstHeatPoints
             drawHeatMap()
         })
-
-
 
         mainModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
             ordersPoints.putAll(newHeatPoint)
@@ -610,7 +603,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
         if (!::orderState.isInitialized)
             return
-
         if (!isOnline!!)
             dismissOrderView()
     }
@@ -639,7 +631,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
         })
 
-
         if (!::orderState.isInitialized)
             return
 
@@ -658,20 +649,21 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun detectCurrentLocation() {
-        checkLocationPermissions(activity = requireActivity())
+        if (checkLocationPermissions(activity  = requireActivity())) {
+            fusedLocationClient.lastLocation.addOnSuccessListener(requireActivity()) { location ->
+                if (location == null) return@addOnSuccessListener
+                if (location.latitude == 0.0 || location.longitude == 0.0)
+                    return@addOnSuccessListener
 
-        fusedLocationClient.lastLocation.addOnSuccessListener(requireActivity()) { location ->
-            if (location == null) return@addOnSuccessListener
-            if (location.latitude == 0.0 || location.longitude == 0.0)
-                return@addOnSuccessListener
-
-            location?.let {
-                currentLatLng = LatLng(it.latitude, it.longitude)
-                map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
-                addMarkers()
-                updateDistances()
+                location?.let {
+                    currentLatLng = LatLng(it.latitude, it.longitude)
+                    map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
+                    addMarkers()
+                    updateDistances()
+                }
             }
         }
+
     }
 
     private fun getHeatMapAPI() {
