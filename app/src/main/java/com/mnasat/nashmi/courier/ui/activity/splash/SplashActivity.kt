@@ -76,7 +76,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this)
         logEvent(mFirebaseAnalytics!!, this, "Analytic events", Bundle())
         logView(mFirebaseAnalytics!!, this)
-
+        
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         lastAppVersionLiveData.observe(this, Observer {
             if (it == null) return@Observer

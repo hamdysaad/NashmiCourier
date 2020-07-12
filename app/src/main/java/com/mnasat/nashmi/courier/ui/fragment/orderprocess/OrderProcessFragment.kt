@@ -1383,7 +1383,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         (activity as MainActivity).showOrHideNotificationButton(true)
 
         if (orderNumber != null) {
-            (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
+            (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response?.order?.orderNumber)
         } else {
             (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
         }

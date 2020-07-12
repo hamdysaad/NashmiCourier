@@ -49,6 +49,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
             doToast(context!!, getString(R.string.cannot_delete_primary_account))
             return
         }
+
         DeleteBankAccountDialog().showDialog(activity!!, object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
             override fun onDialogConfirmed() {
                 dialog?.show()
