@@ -38,7 +38,6 @@ class WebViewActivity : BaseActivity(),View.OnClickListener {
         val url:String = intent.getStringExtra("URL")
         val title:String = intent.getStringExtra("TITLE")
 
-
         //set title
         tvCustomToolbarText.text = title
 
@@ -56,6 +55,7 @@ class WebViewActivity : BaseActivity(),View.OnClickListener {
         wv_policy.settings.setAppCacheEnabled(false)
         //load url
         wv_policy!!.loadUrl(url)
+
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
