@@ -575,7 +575,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 if (NetworkingUtils.isNetworkConnected) {
                     when {
                         step < 2 -> {
-
                             if (response.order != null)
                                 loadNavigationView("" + oldLocationLat,
                                         "" + oldLocationLong,
