@@ -17,6 +17,8 @@ import android.os.Bundle
 import androidx.annotation.RequiresApi
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
+import com.instabug.library.Instabug
+import com.instabug.library.invocation.InstabugInvocationEvent
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.fcm.FCMManager
@@ -25,6 +27,7 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
+import com.mnasat.nashmi.courier.utilis.INSTABUG_ID
 import io.reactivex.plugins.RxJavaPlugins
 
 
@@ -81,7 +84,7 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
         subscribeMainTopic()
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
-
+        initInstaBug()
 
 //        initAudioConverter()
 
@@ -111,6 +114,12 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
         }
     }
 
+    private fun initInstaBug() {
+        Instabug.Builder(this, INSTABUG_ID)
+                .setInvocationEvents(
+                        InstabugInvocationEvent.SHAKE)
+                .build()
+    }
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private fun scheduleNetworkAlarmJob() {
         val myJob = JobInfo.Builder(0, ComponentName(this, NetworkSchedulerService::class.java))
