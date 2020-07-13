@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.ColorRes
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
@@ -14,14 +16,22 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.multipleInvoices
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.DELIVERY_FEE
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_order_details.*
+import kotlinx.android.synthetic.main.fragment_order_details.btnChangeStatus
+import kotlinx.android.synthetic.main.fragment_order_details.step_view_order_process
+import kotlinx.android.synthetic.main.fragment_order_details.tvLocationName
+import kotlinx.android.synthetic.main.fragment_order_process.*
+import kotlinx.android.synthetic.main.layout_order_is_ready.*
 
 class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
@@ -29,8 +39,15 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     lateinit var rootView: View
     private lateinit var mMap: GoogleMap
 
+    private var response = Response()
 
+    private var orderStatus = response.order.orderStatus
+
+
+    //viewModels
     val model by viewModels<OrderProcessViewModel>()
+    val mainActivityViewModel by viewModels<MainActivityViewModel>()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,6 +56,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_order_details, null)
+        getPassedArgs()
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
         return rootView
@@ -46,7 +64,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initUiBasedOnOrderType()
         observeSocketResponses()
+        observeOrderStatus()
     }
 
 
@@ -56,6 +76,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
         mMap.uiSettings?.isRotateGesturesEnabled = false
     }
 
+    private fun observeOrderStatus() {
+        mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+        mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
+            response = it.response
+        })
+
+    }
 
     private fun observeSocketResponses() {
         model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
@@ -94,8 +121,38 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
         })
     }
 
-    fun setUi(orderStatus: Int) {
-        when (orderStatus) {
+    private fun setUi(Status: Int = orderStatus) {
+        when (Status) {
+            1 -> {
+            }
+            2 -> {
+            }
+            3 -> {
+            }
+            4 -> {
+            }
+            5 -> {
+            }
+            6 -> {
+            }
+            7 -> {
+            }
+            8 -> {
+            }
+            9 -> {
+            }
+
+
+        }
+        tvLocationName.text = response.order.pickupLocationDetails
+        tv_order_number_order_process.text = getString(R.string.order_number) + " " + response.orderNumber
+        tv_driver_name_process_order.text = response.order.buyerInfo.fullName
+
+        moveToNextStep(Status)
+    }
+
+    private fun invokeSocket(Status: Int = orderStatus) {
+        when (Status) {
             1 -> {
             }
             2 -> {
@@ -115,7 +172,93 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
             9 -> {
             }
         }
-        moveToNextStep(orderStatus)
+    }
+
+    private fun initUiBasedOnOrderType() {
+        when (response.order.orderType) {
+            OrderType.SERVE.toString() -> {
+                setStepsColors(R.color.dark_pink)
+                selectColorsBasedOnOrderType(R.drawable.order_process_dark_pink_header, R.drawable.cornered_darkpink)
+            }
+            OrderType.PACKAGE.toString() -> {
+                selectColorsBasedOnOrderType(R.drawable.order_process_international_orange_header, R.drawable.cornered__international_yellow)
+                setStepsColors(R.color.international_orange)
+            }
+            OrderType.SEARCH.toString() -> {
+                selectColorsBasedOnOrderType(R.drawable.order_process_selective_yellow_header, R.drawable.cornered_selective_yellow)
+                setSpecialOrderStepsColors(R.color.selective_yellow)
+                setIssueInvoiceVisibility(OrderType.SEARCH.toString())
+            }
+            OrderType.GROCERY.toString() -> {
+                setOrderReadyVisibility(OrderType.GROCERY.toString())
+                selectColorsBasedOnOrderType(R.drawable.order_process_grocery_header, R.drawable.cornered_gorcery)
+                setStepsColors(R.color.dark_slate_blue)
+            }
+            OrderType.PHARMACY.toString() -> {
+                setOrderReadyVisibility(OrderType.GROCERY.toString())
+                selectColorsBasedOnOrderType(R.drawable.order_process_pharmacy_header, R.drawable.cornered_pharmacy)
+                setStepsColors(R.color.mountain_meadow)
+            }
+            OrderType.MERCHANT.toString() -> {
+                setOrderReadyVisibility(OrderType.MERCHANT.toString())
+                setStepsColors(R.color.brightMaroon)
+                selectColorsBasedOnOrderType(R.drawable.order_process_merchant_header, R.drawable.cornered_merchant)
+                tvStoreReceivableOrderReady.text = if (response?.order.storeReceivables > 0) response.order.storeReceivables.toString() else "0"
+                FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
+            }
+        }
+    }
+
+    private fun setOrderReadyVisibility(orderType: String) {
+        when (orderType) {
+            OrderType.GROCERY.toString() -> {
+                cv_info_process_order.visibility = View.VISIBLE
+                tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
+            }
+            OrderType.PHARMACY.toString() -> {
+                cv_info_process_order.visibility = View.VISIBLE
+                tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
+            }
+            OrderType.MERCHANT.toString() -> includeOrderReady.visibility = View.VISIBLE
+
+        }
+
+    }
+
+    fun setIssueInvoiceVisibility(orderType: String) {
+        when (orderType) {
+            OrderType.SEARCH.toString() -> ibIssueInvoice.visibility = View.INVISIBLE
+        }
+    }
+
+    fun selectColorsBasedOnOrderType(containerBgColor: Int, btnBgColor: Int) {
+        orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), containerBgColor)
+        btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), btnBgColor)
+    }
+
+    private fun setStepsColors(@ColorRes colorId: Int) {
+        step_view_order_process.state
+                .selectedStepNumberColor(ContextCompat.getColor(requireActivity(), R.color.white))
+                .selectedCircleColor(ContextCompat.getColor(requireActivity(), colorId))
+                .selectedTextColor(ContextCompat.getColor(requireActivity(), R.color.white))
+                .nextStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
+                .nextTextColor(ContextCompat.getColor(requireActivity(), R.color.darkgray))
+                .doneStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
+                .doneCircleColor(ContextCompat.getColor(requireActivity(), colorId))
+                .commit()
+    }
+
+    private fun setSpecialOrderStepsColors(@ColorRes colorId: Int) {
+        step_view_order_process.state
+                .stepsNumber(2)
+                .selectedStepNumberColor(ContextCompat.getColor(requireActivity(), R.color.white))
+                .selectedCircleColor(ContextCompat.getColor(requireActivity(), colorId))
+                .selectedTextColor(ContextCompat.getColor(requireActivity(), R.color.white))
+                .nextStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
+                .nextTextColor(ContextCompat.getColor(requireActivity(), R.color.darkgray))
+                .doneStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
+                .doneCircleColor(ContextCompat.getColor(requireActivity(), colorId))
+                .commit()
     }
 
     private fun moveToNextStep(status: Int) {
@@ -182,4 +325,15 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
             putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
         })
     }
+
+    private fun getPassedArgs() {
+        if (arguments?.getSerializable(LOCATION) != null) {
+            response = arguments?.getSerializable(LOCATION) as Response
+        }
+
+    }
+
+
+    
+
 }
