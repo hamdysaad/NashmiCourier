@@ -575,6 +575,7 @@
     <string name="orderNotFound">عفو الطلب غير موجود</string>
     <string name="telegramSupport">دعم التلقرام</string>
     <string name="cantOpenTelegram">Can\'t open Telegram</string>
+    <string name="NCIB">NCIB</string>
 
 
 </resources>
