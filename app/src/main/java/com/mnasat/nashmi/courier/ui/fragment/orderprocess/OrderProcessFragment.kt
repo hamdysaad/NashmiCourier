@@ -664,8 +664,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             return
         when {
             /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE*/
-            !getInvoiceOfCurrentOrder() && (step == 2 || step == 3)
-            ->
+            !getInvoiceOfCurrentOrder() && (step == 2 || step == 3) ->
                 (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
             /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE*/
