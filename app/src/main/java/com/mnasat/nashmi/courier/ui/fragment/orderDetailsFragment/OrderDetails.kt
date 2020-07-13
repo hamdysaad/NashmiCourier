@@ -1,14 +1,18 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment
 
+import android.Manifest
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.ColorRes
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
+import com.example.easywaylocation.EasyWayLocation
+import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
@@ -19,13 +23,19 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.send_driver_location.Location
+import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.DELIVERY_FEE
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
+import com.mnasat.nashmi.courier.ui.fragment.orderprocess.REQUEST_CODE_LOCATION_PERMISSON
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
+import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_details.*
 import kotlinx.android.synthetic.main.fragment_order_details.btnChangeStatus
 import kotlinx.android.synthetic.main.fragment_order_details.step_view_order_process
@@ -44,6 +54,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     private var orderStatus = response.order.orderStatus
 
 
+    //location vars
+    lateinit var easyWayLocation: EasyWayLocation
+    var oldLocationLat: Double? = null
+    var oldLocationLong: Double? = null
+
     //viewModels
     val model by viewModels<OrderProcessViewModel>()
     val mainActivityViewModel by viewModels<MainActivityViewModel>()
@@ -57,9 +72,40 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_order_details, null)
         getPassedArgs()
+        initEasyWay()
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
         return rootView
+    }
+
+    private fun initEasyWay() {
+        easyWayLocation = EasyWayLocation(activity)
+        easyWayLocation.setListener(object : Listener {
+            override fun locationCancelled() {
+            }
+
+            override fun locationOn() {
+                if (isAdded) {
+                    if (PermissionsUtils.hasLocationPermissions(requireActivity())) {
+                        ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_CODE_LOCATION_PERMISSON)
+                    } else {
+                        try {
+                            easyWayLocation.beginUpdates()
+                            oldLocationLat = easyWayLocation.latitude
+                            oldLocationLong = easyWayLocation.longitude
+                        } catch (ex: SecurityException) {
+                            Sentry.captureException(ex)
+                        }
+                    }
+                }
+            }
+
+            override fun onPositionChanged() {
+                oldLocationLat = easyWayLocation.latitude
+                oldLocationLong = easyWayLocation.longitude
+            }
+
+        })
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -333,7 +379,23 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
     }
 
+   
 
-    
+
+    private fun updateDriverLocation() {
+        SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
+                SendDriverLocationModel().apply {
+                    location = Location().apply {
+                        latitude = easyWayLocation?.latitude
+                        longitude = easyWayLocation?.longitude
+                    }
+                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                })
+    }
+
+    override fun onPause() {
+        easyWayLocation.endUpdates()
+        super.onPause()
+    }
 
 }
