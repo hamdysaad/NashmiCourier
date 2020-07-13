@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
 import android.net.ConnectivityManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -112,13 +113,14 @@ const val MENU_MY_BALANCE = 4
 const val MENU_MY_WALLET = 5
 const val MENU_BANK_ACCOUNT = 6
 const val MENU_LIVE_SUPPORT = 7
-const val MENU_CALL_US = 8
-const val COMPENSATION = 9
-const val SHGRADI_SERVICE = 10
-const val MENU_SETTINGS = 11
-const val MENU_VIDEO_TUTORIAL = 12
-const val APPLY_TAWAKKALNA = 13
-const val PERMESSION_TAWAKKALNA = 14
+const val MENU_TELEGRAM_SUPPORT = 8
+const val MENU_CALL_US = 9
+const val COMPENSATION = 10
+const val SHGRADI_SERVICE = 11
+const val MENU_SETTINGS = 12
+const val MENU_VIDEO_TUTORIAL = 13
+const val APPLY_TAWAKKALNA = 14
+const val PERMESSION_TAWAKKALNA = 15
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 const val PERMESSION_TAWAKKALNA_URL = "https://permit.shgardi.app/home/GetDriverStatus"
@@ -876,6 +878,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuList.add(MenuModel(getString(R.string.my_wallet).plus("      ").plus(driverBalance), R.drawable.ic_menu_5, ""))
         menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
         menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
+        menuList.add(MenuModel(getString(R.string.telegramSupport), R.drawable.group_3149, ""))
+
         menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
         menuList.add(MenuModel(getString(R.string.request_compensation), R.drawable.ic_compensation_menu, ""))
         menuList.add(MenuModel(getString(R.string.shgardi_service), R.drawable.ic_shgardi_service_vector, ""))
@@ -967,6 +971,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
+            MENU_TELEGRAM_SUPPORT -> {
+                startSupportTelegram()
+            }
 
             COMPENSATION -> {
                 if (!NetworkingUtils.isNetworkConnected) {
@@ -1026,6 +1033,18 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         menuRv.adapter?.notifyItemChanged(position)
         oldPosition = position
         drawer_layout.closeDrawer(GravityCompat.START)
+    }
+
+    private fun startSupportTelegram() {
+
+        try {
+            val telegramIntent = Intent(Intent.ACTION_VIEW)
+            telegramIntent.data = Uri.parse("http://telegram.me/shgardibot")
+            startActivity(telegramIntent)
+        } catch (e: java.lang.Exception) {
+            // show error message
+            showErrorToast(this , getString(R.string.cantOpenTelegram))
+        }
     }
 
     fun clearSelectedMenuItem() {

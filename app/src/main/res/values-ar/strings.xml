@@ -573,6 +573,8 @@
 
     <string name="title_today">اليوم</string>
     <string name="orderNotFound">عفو الطلب غير موجود</string>
+    <string name="telegramSupport">دعم التلقرام</string>
+    <string name="cantOpenTelegram">Can\'t open Telegram</string>
 
 
 </resources>
