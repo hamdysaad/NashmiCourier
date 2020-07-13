@@ -237,6 +237,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun setOrderItemsAdapters() {
 
+        rvExtraStoreItems.visibility = View.VISIBLE
+
         if (this::orderState.isInitialized) {
 
             if (orderState?.order == null) return
