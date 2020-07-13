@@ -257,6 +257,8 @@ fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: Str
 
 }
 
+
+
 /* @SuppressLint("LogNotTimber")
      fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
          model.getDirectionLiveData(pickupLocation.latitude.toString()
