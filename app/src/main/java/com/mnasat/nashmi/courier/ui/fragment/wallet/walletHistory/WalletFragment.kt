@@ -175,7 +175,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             }
 
             it.response.forEach { service ->
-                if (service.name == getString(R.string.NCIB)) {
+                if (service.name == getString(R.string.NCB)) {
                     if (!service.isAvailable) {
                         showNotAvailableDialog()
                         return@Observer
