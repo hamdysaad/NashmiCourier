@@ -322,11 +322,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
         })
 
-        observeOrderDetails.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                setUiData()
-            }
-        })
+//        observeOrderDetails.observe(viewLifecycleOwner, Observer {
+//            if (it != null) {
+//                setUiData()
+//            }
+//        })
     }
 
     private fun observeMethods() {
@@ -336,64 +336,64 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         observeSocketOrderClosedBySystem()
         observeFCMOrderCancelledBySystem()
 //        observeSocketUpdateOrderStatus()
-        observeUserOrderDeliveredConfirmation()
-        observeUserOrderPaidConfirmation()
-        observeUserPaymentMethod()
+//        observeUserOrderDeliveredConfirmation()
+//        observeUserOrderPaidConfirmation()
+//        observeUserPaymentMethod()
     }
 
-    private fun observeUserOrderPaidConfirmation() {
-        model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
-            Log.d(TAG, "Socket: userOrderPaidConfirmation")
-            if (it)
-                isPaid = true
+//    private fun observeUserOrderPaidConfirmation() {
+//        model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
+//            Log.d(TAG, "Socket: userOrderPaidConfirmation")
+//            if (it)
+//                isPaid = true
+//
+//            ClientWalletInfoDialog(requireContext()).showDialog()
+//
+////            includeOrderPayWalletStatus.visibility = View.VISIBLE
+//            // load data again from server
+//            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+//        })
+//    }
 
-            ClientWalletInfoDialog(requireContext()).showDialog()
+//    private fun observeUserPaymentMethod() {
+//        model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
+//            if (it == null) return@Observer
+//            try {
+//                if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
+//                    orderPaymentType = Parser.getPaymentType(it)
+//                    isCash = when (orderPaymentType) {
+//                        PaymentType.Cash -> true
+//                        else -> false
+//                    }
+//                }
+//            } catch (ex: Exception) {
+//                Sentry.captureException(ex)
+//            }
+//
+//        })
+//    }
 
-//            includeOrderPayWalletStatus.visibility = View.VISIBLE
-            // load data again from server
-            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
-        })
-    }
-
-    private fun observeUserPaymentMethod() {
-        model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
-            try {
-                if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
-                    orderPaymentType = Parser.getPaymentType(it)
-                    isCash = when (orderPaymentType) {
-                        PaymentType.Cash -> true
-                        else -> false
-                    }
-                }
-            } catch (ex: Exception) {
-                Sentry.captureException(ex)
-            }
-
-        })
-    }
-
-    private fun observeUserOrderDeliveredConfirmation() {
-        model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
-            Log.d(TAG, "Socket: userOrderDeliveredConfirmation")
-//            includeOrderPayWalletStatus.visibility = View.GONE
-//            tvClientConfirmOrder.visibility = View.GONE
-            // load data again from server
-            isDeliveredToCustomer = true
-            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
-        })
-    }
+//    private fun observeUserOrderDeliveredConfirmation() {
+//        model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
+//            Log.d(TAG, "Socket: userOrderDeliveredConfirmation")
+////            includeOrderPayWalletStatus.visibility = View.GONE
+////            tvClientConfirmOrder.visibility = View.GONE
+//            // load data again from server
+//            isDeliveredToCustomer = true
+//            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+//        })
+//    }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment, Bundle().apply {
-                putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
-            })
-        })
+//        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+//            (activity as MainActivity).navController!!.popBackStack()
+//            (activity as MainActivity).navController!!.navigate(R.id.mainFragment, Bundle().apply {
+//                putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
+//            })
+//        })
 
         FastSave.getInstance().saveObject(CLIENT_DATA, response)
         if (orderType != SPECIAL_ORDER)
@@ -771,50 +771,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 userId = response?.order.buyerId
                 orderType = response?.order.orderType
 
-//                when {
-//                    response?.order?.orderType == EXTRA_FEES -> {
-//                        orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_dark_pink_header)
-//                        btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_darkpink)
-//                        setStepsColors(R.color.dark_pink)
-//                    }
-//                    response?.order?.orderType == ORDER_PACKAGE -> {
-//                        orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_international_orange_header)
-//                        btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered__international_yellow)
-//                        setStepsColors(R.color.international_orange)
-//                    }
-//                    response?.order?.orderType == SPECIAL_ORDER -> {
-//                        orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_selective_yellow_header)
-//                        btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_selective_yellow)
-//                        setSpecialOrderStepsColors(R.color.selective_yellow)
-//                        ibIssueInvoice.visibility = View.INVISIBLE
-//                    }
-//                    response?.order?.orderType == OrderType.MERCHANT.toString() -> {
-//                        orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_merchant_header)
-//                        btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_merchant)
-//                        setStepsColors(R.color.brightMaroon)
-//                        includeOrderReady.visibility = View.VISIBLE
-//                        tvStoreReceivableOrderReady.text = if (response?.order.storeReceivables > 0) response.order.storeReceivables.toString() else "0"
-//                        FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
-//                    }
-//
-//                    response?.order?.orderType == OrderType.GROCERY.toString() -> {
-//                        cv_info_process_order.visibility = View.VISIBLE
-//                        tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
-//                        orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_grocery_header)
-//                        btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_gorcery)
-//                        setStepsColors(R.color.dark_slate_blue)
-//                    }
-//                    response?.order?.orderType == OrderType.PHARMACY.toString() -> {
-//                        cv_info_process_order.visibility = View.VISIBLE
-//                        tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
-//                        orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_pharmacy_header)
-//                        btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_pharmacy)
-//                        setStepsColors(R.color.mountain_meadow)
-//                    }
-//
-//                }
-
-
                 status = response?.order.orderStatus
                 if (status <= 2) {
                     finishOrder()
@@ -897,32 +853,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
 
         })
-    }
-
-
-    private fun setStepsColors(@ColorRes colorId: Int) {
-        step_view_order_process.state
-                .selectedStepNumberColor(ContextCompat.getColor(requireActivity(), R.color.white))
-                .selectedCircleColor(ContextCompat.getColor(requireActivity(), colorId))
-                .selectedTextColor(ContextCompat.getColor(requireActivity(), R.color.white))
-                .nextStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
-                .nextTextColor(ContextCompat.getColor(requireActivity(), R.color.darkgray))
-                .doneStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
-                .doneCircleColor(ContextCompat.getColor(requireActivity(), colorId))
-                .commit()
-    }
-
-    private fun setSpecialOrderStepsColors(@ColorRes colorId: Int) {
-        step_view_order_process.state
-                .stepsNumber(2)
-                .selectedStepNumberColor(ContextCompat.getColor(requireActivity(), R.color.white))
-                .selectedCircleColor(ContextCompat.getColor(requireActivity(), colorId))
-                .selectedTextColor(ContextCompat.getColor(requireActivity(), R.color.white))
-                .nextStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
-                .nextTextColor(ContextCompat.getColor(requireActivity(), R.color.darkgray))
-                .doneStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
-                .doneCircleColor(ContextCompat.getColor(requireActivity(), colorId))
-                .commit()
     }
 
     private fun observeOrderStatusLiveData() {
@@ -1336,46 +1266,46 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
-    private fun setUiData() {
-        updateOrderStatusModel.orderId = response?.order?.id
-
-        locationName = response?.order.pickupLocationDetails
-
-        orderPrice = if (response.price == null)
-            response?.order?.price.toString()
-        else
-            response?.price.toString()
-
-        if (response.order.deliveryFee != null)
-            deliveryFee = response.order.deliveryFee.toString()
-
-        pickupItemLocation = LatLng(response?.order.pickupLocation.latitude, response?.order?.pickupLocation!!.longitude)
-        dropOffItemLocation = LatLng(response?.order.dropOffLocation.latitude, response?.order?.dropOffLocation!!.longitude)
-
-
-        if (response?.order?.buyerInfo != null) {
-            clientName = response.order?.buyerInfo?.fullName
-
-            clientPhoneNumber = response.order.buyerInfo.phoneNumber
-//            Log.d(TAG, clientPhoneNumber)
-
-            if (response.order.buyerInfo != null && response.order.buyerInfo.profilePictureUrl != null && response.order.buyerInfo.profilePictureUrl.isNotEmpty()) {
-
-//                val options = RequestOptions()
-//                        .override(100, 100)
-//                        .placeholder(R.drawable.profile_default_image)
-
-                setImage(imageBaseUrl + response.order.buyerInfo.profilePictureUrl, iv_search_driver_loading, context!!)
-//                Glide
-//                        .with(requireActivity())
-//                        .load(imageBaseUrl + response.order.buyerInfo.profilePictureUrl)
-//                        .apply(options)
-//                        .into(iv_search_driver_loading)
-            }
-        }
-
-//        setUi()
-    }
+//    private fun setUiData() {
+//        updateOrderStatusModel.orderId = response?.order?.id
+//
+//        locationName = response?.order.pickupLocationDetails
+//
+//        orderPrice = if (response.price == null)
+//            response?.order?.price.toString()
+//        else
+//            response?.price.toString()
+//
+//        if (response.order.deliveryFee != null)
+//            deliveryFee = response.order.deliveryFee.toString()
+//
+//        pickupItemLocation = LatLng(response?.order.pickupLocation.latitude, response?.order?.pickupLocation!!.longitude)
+//        dropOffItemLocation = LatLng(response?.order.dropOffLocation.latitude, response?.order?.dropOffLocation!!.longitude)
+//
+//
+//        if (response?.order?.buyerInfo != null) {
+//            clientName = response.order?.buyerInfo?.fullName
+//
+//            clientPhoneNumber = response.order.buyerInfo.phoneNumber
+////            Log.d(TAG, clientPhoneNumber)
+//
+//            if (response.order.buyerInfo != null && response.order.buyerInfo.profilePictureUrl != null && response.order.buyerInfo.profilePictureUrl.isNotEmpty()) {
+//
+////                val options = RequestOptions()
+////                        .override(100, 100)
+////                        .placeholder(R.drawable.profile_default_image)
+//
+//                setImage(imageBaseUrl + response.order.buyerInfo.profilePictureUrl, iv_search_driver_loading, context!!)
+////                Glide
+////                        .with(requireActivity())
+////                        .load(imageBaseUrl + response.order.buyerInfo.profilePictureUrl)
+////                        .apply(options)
+////                        .into(iv_search_driver_loading)
+//            }
+//        }
+//
+////        setUi()
+//    }
 
     override fun onResume() {
         super.onResume()

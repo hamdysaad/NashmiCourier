@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.addCallback
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -21,18 +22,25 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.data.multipleInvoices
+import com.mnasat.nashmi.courier.model.OrderCancelReason
+import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
+import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
+import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.DELIVERY_FEE
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.REQUEST_CODE_LOCATION_PERMISSON
+import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import io.sentry.core.Sentry
@@ -52,6 +60,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     private var response = Response()
 
     private var orderStatus = response.order.orderStatus
+
+    //payment vars
+    var isDeliveredToCustomer = false
+    var orderPaymentType = -1
+    var isCash = true
+    var isPaid = false
 
 
     //location vars
@@ -110,6 +124,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            goBack()
+        })
+
         initUiBasedOnOrderType()
         observeSocketResponses()
         observeOrderStatus()
@@ -126,6 +146,15 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
         mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
         mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
             response = it.response
+            isPaid = it.response.order.isPaid
+            isDeliveredToCustomer = it.response?.order!!.isDelivered
+            orderPaymentType = it.response.order.paymentType
+            isCash = when (orderPaymentType) {
+                PaymentType.Cash -> true
+                else -> false
+            }
+
+
         })
 
     }
@@ -157,12 +186,32 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
         })
         model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
+            if (it) {
+                isDeliveredToCustomer = true
+                mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+            }
 
         })
         model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
+            if (it == null) return@Observer
+            try {
+                if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
+                    orderPaymentType = Parser.getPaymentType(it)
+                    isCash = when (orderPaymentType) {
+                        PaymentType.Cash -> true
+                        else -> false
+                    }
+                }
+            } catch (ex: Exception) {
+                Sentry.captureException(ex)
+            }
 
         })
         model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
+            if (it) {
+                isPaid = true
+                ClientWalletInfoDialog(requireContext()).showDialog()
+            }
 
         })
     }
@@ -200,22 +249,39 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     private fun invokeSocket(Status: Int = orderStatus) {
         when (Status) {
             1 -> {
+                updateOrderStateSocket()
             }
             2 -> {
+                updateOrderStateSocket()
+
             }
             3 -> {
+                updateOrderStateSocket()
+
             }
             4 -> {
+                updateOrderStateSocket()
+
             }
             5 -> {
+                updateOrderStateSocket()
+
             }
             6 -> {
+                updateOrderStateSocket()
+
             }
             7 -> {
+                updateOrderStateSocket()
+
             }
             8 -> {
+                updateOrderStateSocket()
+
             }
             9 -> {
+                updateOrderStateSocket()
+
             }
         }
     }
@@ -253,6 +319,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
                 FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
             }
         }
+
+
     }
 
     private fun setOrderReadyVisibility(orderType: String) {
@@ -379,7 +447,29 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
     }
 
-   
+    private fun updateOrderStateSocket() {
+        // todo listen to location updated in MainActivity
+        if (needInvoice(response.order.orderType)) {
+            (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+            return
+        }
+        val updateOrderStatusModel = UpdateOrderStatusModel()
+        updateOrderStatusModel.orderId = response.order?.id
+        updateOrderStatusModel.status = response.order.orderStatus
+        model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+    }
+
+    private fun needInvoice(orderType: String): Boolean {
+        if (orderStatus < 3) return false
+        return when (orderType) {
+            OrderType.NORMAL.toString(), OrderType.GROCERY.toString(), OrderType.PHARMACY.toString(), OrderType.PACKAGE.toString() -> {
+                // todo check if invoice is needed and already issued or not and do toast
+                true
+            }
+            else -> false
+        }
+
+    }
 
 
     private fun updateDriverLocation() {
@@ -391,6 +481,30 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
                     }
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 })
+    }
+
+    private fun cancelOrder() {
+        CancelOrderDialog().showDialog(requireActivity(), object : CancelOrderDialog.ConfirmOrderCanclationListener {
+
+            override fun onConfirm(reason: OrderCancelReason, extra: String?) {
+
+                if (isAdded) {
+                    val cancelOrder = CancelOrderModel()
+                    if (response.order.id != null)
+                        cancelOrder.orderId = response.order.id
+                    else
+                        cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                    if (!extra.isNullOrEmpty()) {
+                        cancelOrder.CancellationReasonDesc = extra
+                    }
+                    cancelOrder.cancellationReasonId = "" + reason.id
+
+                    model.sendCancelReason(cancelOrder)
+                    finishOrder()
+                }
+            }
+        }, response.order.orderType.toInt(), response.order.orderStatus)
+
     }
 
     override fun onPause() {
