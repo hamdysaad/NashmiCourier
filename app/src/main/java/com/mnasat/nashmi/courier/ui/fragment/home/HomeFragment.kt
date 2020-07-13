@@ -127,7 +127,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         showViewWithSlideUp(driver_new_order_footer)
         orderItemsContainer.visibility = View.VISIBLE
         showViewWithSlideUp(orderItemsContainer)
-        btn_detect_location?.visibility = View.GONE
         setUIData()
     }
 
@@ -462,7 +461,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             tvProductsDummy.visibility = View.GONE
             extraStoreContainerHome.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE
+
+            btn_detect_location?.visibility = View.VISIBLE
+
+
         } else {
+
+            btn_detect_location?.visibility = View.GONE
+
             moveViewUpVertically(orderItemsContainer)
             tvProductsDummy?.visibility = View.VISIBLE
 
@@ -470,6 +476,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 extraStoreContainerHome.visibility = View.VISIBLE
                 rvExtraStoreItems.visibility = View.VISIBLE
             }
+
         }
 
 
@@ -496,7 +503,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun dismissOrderView() {
-        btn_detect_location.visibility = View.VISIBLE
+//        btn_detect_location.visibility = View.VISIBLE
 //        header_order_cell.slideUp()
         hideViewWithSlideDown(driver_new_order_footer)
         hideViewWithSlideDown(orderItemsContainer)

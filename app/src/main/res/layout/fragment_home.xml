@@ -37,18 +37,12 @@
     </ProgressBar>
 
 
-    <ImageButton
-        android:id="@+id/btn_detect_location"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginBottom="5dp"
-        android:background="@color/fui_transparent"
-        android:src="@drawable/detect_location"
-        android:visibility="visible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:ignore="ContentDescription" />
+    <fragment
+        android:id="@+id/fragmentMapHomeFragment"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
 
     <LinearLayout
         android:id="@+id/orderItemsContainer"
@@ -60,7 +54,6 @@
         android:orientation="vertical"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/driver_new_order_footer"
-
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
@@ -97,6 +90,8 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true"
+            android:clickable="true"
+            android:focusable="true"
             android:background="@drawable/driver_new_order_bg">
 
             <LinearLayout
@@ -177,16 +172,7 @@
 
         </androidx.core.widget.NestedScrollView>
 
-
-
-
     </LinearLayout>
-
-    <fragment
-        android:id="@+id/fragmentMapHomeFragment"
-        android:name="com.google.android.gms.maps.SupportMapFragment"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
 
     <include
 
@@ -195,11 +181,27 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         tools:visibility="visible" />
+
+    <ImageButton
+        android:id="@+id/btn_detect_location"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginBottom="5dp"
+        android:background="@color/fui_transparent"
+        android:src="@drawable/detect_location"
+        android:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@+id/orderItemsContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="20dp"
+        tools:ignore="ContentDescription" />
 
     <TextView
         android:id="@+id/tvEnableGps"
