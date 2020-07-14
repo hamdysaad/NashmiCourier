@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -79,21 +80,19 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     private var isExpanded: Boolean = false
 
     //payment vars
-    var isDeliveredToCustomer = false
-    var orderPaymentType = -1
-    var isCash = true
-    var isPaid = false
+    private var isDeliveredToCustomer = false
+    private var orderPaymentType = -1
+    private var isCash = true
+    private var isPaid = false
 
     // order items vars
-    var orderItems: ArrayList<Item> = ArrayList()
-    var extraStoresItems: ArrayList<Item> = ArrayList()
+    private var orderItems: ArrayList<Item> = ArrayList()
+    private var extraStoresItems: ArrayList<Item> = ArrayList()
 
     private var mListener: OnOrderDetailsFragmentInteract? = null
 
 
     //location vars
-    var oldLocationLat: Double? = null
-    var oldLocationLong: Double? = null
     private var myLatLng: LatLng? = null
 
 
@@ -110,6 +109,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         // todo subscribe socket error
     }
 
+    @SuppressLint("InflateParams")
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_order_details, null)
         getPassedArgs()
@@ -373,7 +373,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         tv_number_of_messages_chat_order_process_final.text = numberOfMessages.toString()
     }
 
-    fun resetChatBadgeMessages() {
+    private fun resetChatBadgeMessages() {
         tv_number_of_messages_chat_order_process_final.visibility = View.GONE
         tv_number_of_messages_chat_order_process_final.text = "0"
     }
@@ -429,6 +429,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         moveToNextStep()
     }
 
+    @SuppressLint("SetTextI18n")
     private fun assignViews() {
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
@@ -493,8 +494,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
             OrderType.SEARCH.toString() -> {
                 selectColorsBasedOnOrderType(R.drawable.order_process_selective_yellow_header, R.drawable.cornered_selective_yellow)
-                setSpecialOrderStepsColors(R.color.selective_yellow)
-                setIssueInvoiceVisibility(OrderType.SEARCH.toString())
+                setStepsColors(R.color.selective_yellow)
+                step_view_order_process_final.state.stepsNumber(2).commit()
+                ibIssueInvoice_final.visibility = View.INVISIBLE
             }
             OrderType.GROCERY.toString() -> {
                 cv_info_process_order_final.visibility = View.VISIBLE
@@ -520,13 +522,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     }
 
-    fun setIssueInvoiceVisibility(orderType: String) {
-        when (orderType) {
-            OrderType.SEARCH.toString() -> ibIssueInvoice_final.visibility = View.INVISIBLE
-        }
-    }
 
-    fun selectColorsBasedOnOrderType(containerBgColor: Int, btnBgColor: Int) {
+    private fun selectColorsBasedOnOrderType(containerBgColor: Int, btnBgColor: Int) {
         orderItemsContainer_final.background = ContextCompat.getDrawable(requireActivity(), containerBgColor)
         btnOrderDetails_final.background = ContextCompat.getDrawable(requireActivity(), btnBgColor)
     }
@@ -543,21 +540,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 .commit()
     }
 
-    private fun setSpecialOrderStepsColors(@ColorRes colorId: Int) {
-        step_view_order_process_final.state
-                .stepsNumber(2)
-                .selectedStepNumberColor(ContextCompat.getColor(requireActivity(), R.color.white))
-                .selectedCircleColor(ContextCompat.getColor(requireActivity(), colorId))
-                .selectedTextColor(ContextCompat.getColor(requireActivity(), R.color.white))
-                .nextStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
-                .nextTextColor(ContextCompat.getColor(requireActivity(), R.color.darkgray))
-                .doneStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
-                .doneCircleColor(ContextCompat.getColor(requireActivity(), colorId))
-                .commit()
-    }
-
     private fun moveToNextStep() {
-
         if (orderStatus in 2..4)
             step_view_order_process_final.go(orderStatus - 2, true)
         if (orderStatus == 5) {
@@ -602,7 +585,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     }
 
-    fun addMarkersOnMapAndAnimate() {
+    private fun addMarkersOnMapAndAnimate() {
         if (response.order == null)
             return
         when (orderStatus) {
@@ -636,7 +619,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     }
 
-    fun updateDriverMarker() {
+    private fun updateDriverMarker() {
         nashmiMarker.isVisible = true
         nashmiMarker.position = myLatLng
     }
@@ -812,10 +795,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     , response.order?.dropOffLocation!!.latitude, response.order.dropOffLocation.longitude)
 
             linearStoreGoogleMap_final ->
-                loadNavigation(oldLocationLat, oldLocationLong, response.order?.pickupLocation!!.latitude, response.order.pickupLocation.longitude)
+                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response.order?.pickupLocation!!.latitude, response.order.pickupLocation.longitude)
             tvGoogleMap_final -> {
                 when (orderStatus) {
-                    1 -> loadNavigation(oldLocationLat, oldLocationLong, response.order?.pickupLocation!!.latitude, response.order?.pickupLocation!!.longitude)
+                    1 -> loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response.order?.pickupLocation!!.latitude, response.order?.pickupLocation!!.longitude)
                     else -> loadNavigation(response.order?.pickupLocation!!.latitude, response.order?.pickupLocation!!.longitude
                             , response.order?.dropOffLocation!!.latitude, response.order.dropOffLocation.longitude)
                 }
@@ -947,10 +930,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     override fun onInfoWindowClick(marker: Marker?) {
         when (marker?.tag) {
             PICKUP_LOCATION_MARKER ->
-                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.pickupLocation!!.latitude, response?.order.pickupLocation.longitude)
+                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response.order?.pickupLocation!!.latitude, response.order.pickupLocation.longitude)
 
             DROP_OFF_LOCATION_MARKER ->
-                loadNavigation(oldLocationLat, oldLocationLong, response?.order?.dropOffLocation!!.latitude, response?.order.dropOffLocation.longitude)
+                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response.order?.dropOffLocation!!.latitude, response.order.dropOffLocation.longitude)
 
 
         }
