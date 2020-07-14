@@ -27,7 +27,11 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.ARG_TRANASCTION_DETAILS
+import com.mnasat.nashmi.courier.utilis.AnimationsUtils
+import com.mnasat.nashmi.courier.utilis.DateUtils.getMonthName
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.doToast
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import kotlinx.android.synthetic.main.fragment_wallet.*
 import kotlinx.android.synthetic.main.layout_accounts.view.*
@@ -163,15 +167,20 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         model.banksResponse.observe(viewLifecycleOwner, Observer {
             btnWithdraw.isEnabled = true
 
-            Log.e(TAG, "observeBanksResponse: " )
+            Log.e(TAG, "observeBanksResponse: ")
 
             if (it?.response == null) {
                 showNotAvailableDialog()
                 return@Observer
             }
-            if (!it.response[0].isAvailable) {
-                showNotAvailableDialog()
-                return@Observer
+
+            it.response.forEach { service ->
+                if (service.name == getString(R.string.NCB)) {
+                    if (!service.isAvailable) {
+                        showNotAvailableDialog()
+                        return@Observer
+                    }
+                }
             }
             if (walletValue == 0.0) {
                 doToast(requireContext(), requireContext().getString(R.string.not_enough_balance))

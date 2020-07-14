@@ -16,6 +16,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.notifications.NotificationGroupAdapter
+import com.mnasat.nashmi.notifications.NotificationItemAdapter
 import kotlinx.android.synthetic.main.fragment_notifications.*
 import kotlinx.android.synthetic.main.layout_no_orders.*
 import kotlinx.coroutines.Dispatchers
@@ -23,11 +25,16 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
 
-class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItemClickListener {
-
+class NotificationsFragment : Fragment(),
+//        NotificationsAdapter.NotificationsItemClickListener
+        NotificationItemAdapter.NotificationsItemClickListener
+{
     lateinit var rootView: View
     private var layoutManager: LinearLayoutManager? = null
-    private var mAdapter: RecyclerView.Adapter<*>? = null
+
+    //    private var mAdapter: RecyclerView.Adapter<*>? = null
+    private lateinit var mAdapter: NotificationGroupAdapter
+
     private lateinit var notifications: MutableList<NotificationsItem>
     private var mListener: OnNotificationsFragmentInteractionListener? = null
     val model by viewModels<NotificationsViewModel>()
@@ -91,9 +98,14 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
                 notifications.add(notificationItem)
             }
 
+
             hasPreviousPage = true
             hasNextPage = it.response.hasNextPage
+
+            mAdapter.setTotalNotifications(notifications)
             mAdapter!!.notifyDataSetChanged()
+
+
             include_no_notifications_fragment.visibility = View.GONE
             rvNotifications.visibility = View.VISIBLE
             include_no_internet_notifications_fragment.visibility = View.GONE
@@ -143,7 +155,11 @@ class NotificationsFragment : Fragment(), NotificationsAdapter.NotificationsItem
         layoutManager = LinearLayoutManager(activity)
         rvNotifications.layoutManager = layoutManager
         notifications = mutableListOf()
-        mAdapter = NotificationsAdapter(this, notifications)
+
+//        mAdapter = NotificationsAdapter(this, notifications)
+        mAdapter = NotificationGroupAdapter(this,
+                context!!)
+
         rvNotifications.adapter = mAdapter
     }
 

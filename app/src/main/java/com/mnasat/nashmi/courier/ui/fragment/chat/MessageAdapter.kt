@@ -24,6 +24,7 @@ import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_VOICE_S
 import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.DateUtils.toTimer
 import de.hdodenhof.circleimageview.CircleImageView
 import java.io.IOException
 import java.util.*

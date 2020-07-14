@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
+import com.mnasat.nashmi.courier.utilis.DateUtils.toTimeDate
 import org.json.JSONArray
 import org.json.JSONObject
 

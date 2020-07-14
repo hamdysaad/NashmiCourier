@@ -49,6 +49,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
             doToast(context!!, getString(R.string.cannot_delete_primary_account))
             return
         }
+
         DeleteBankAccountDialog().showDialog(activity!!, object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
             override fun onDialogConfirmed() {
                 dialog?.show()
@@ -161,7 +162,8 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = BankAccountsAdapter(true, bankAccountsList, activity!!, this)
+        bankAccountsAdapter = BankAccountsAdapter(true,
+                bankAccountsList, activity!!, this)
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
@@ -172,7 +174,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
             Log.d("TestingBank ", "observe")
             if(it == null) return@Observer
             if(it.response == null) return@Observer
-
                 if (it.response.items.isEmpty()) {
                     emptyViewContainer.visibility = View.VISIBLE
                     rvBankAccounts.visibility = View.GONE
@@ -180,7 +181,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
                 } else {
                     Log.d("TestingBank ", "items not empty ")
-
                     bankAccountsList.clear()
                     bankAccountsList.addAll(it.response.items)
                     bankAccountsAdapter?.notifyDataSetChanged()
