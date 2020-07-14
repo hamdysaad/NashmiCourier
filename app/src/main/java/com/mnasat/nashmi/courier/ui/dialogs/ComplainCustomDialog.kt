@@ -60,7 +60,7 @@ class ComplainCustomDialog : View.OnClickListener {
             btnSubmit -> {
                 try {
                     dialog?.dismiss()
-                    (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+                    (activity as MainActivity).navController!!.navigate(R.id.orderDetails)
                 } catch (e: Exception) {
                 }
 

@@ -78,7 +78,7 @@ import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
 import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
+import com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment.OrderDetails
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
@@ -130,7 +130,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         SettingsFragment.OnSettingsFragmentInteract,
         FaqFragment.OnFaqFragmentInteract,
         ChatFragment.OnChatFragmentInteract,
-        OrderProcessFragment.OnOrderProcessFragmentInteract,
+        OrderDetails.OnOrderDetailsFragmentInteract,
         BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
         BalanceFragment.OnBalanceInteractionListener,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
@@ -156,7 +156,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
         when (type) {
             DRIVER_HAS_ORDER_ASSIGNED ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderDetails, null, navOptions)
 
             DRIVER_DOESNT_HAVE_ORDER ->
                 startActivity(Intent(this, OrderDetailsActivity::class.java)
@@ -252,23 +252,23 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun onOrderProcessFragmentInteract() {
+    override fun onOrderDetailsFragmentInteract() {
         sharedViewModel.orderCancelledBySystemLiveData.value = false
         restartOrderCycle()
     }
 
-    override fun onOrderProcessFragmentInteract(userData: Response) {
+    override fun onOrderDetailsFragmentInteract(userData: Response) {
         val args = Bundle()
         args.putSerializable(ARG_COURIER, userData)
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args/*, navOptions*/)
     }
 
-    override fun onOrderProcessFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
+    override fun onOrderDetailsFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
         navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
     }
 
 
-    override fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
+    override fun onOrderDetailsFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
         // to check if has running order or not after finish order
         MainFragment.instance?.model?.getRunningOrders()
         if (NetworkingUtils.isNetworkConnected) {
@@ -307,7 +307,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.orderProcessFragment)
+                        .navigate(R.id.orderDetails)
             }
 
             CANCEL_ORDER -> {
@@ -317,7 +317,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             PUSH_NOTIFICATION_BACK -> {
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.orderProcessFragment)
+                        .navigate(R.id.orderDetails)
             }
 
             ORDER_CANCELLED -> {
@@ -1043,7 +1043,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             startActivity(telegramIntent)
         } catch (e: java.lang.Exception) {
             // show error message
-            showErrorToast(this , getString(R.string.cantOpenTelegram))
+            showErrorToast(this, getString(R.string.cantOpenTelegram))
         }
     }
 

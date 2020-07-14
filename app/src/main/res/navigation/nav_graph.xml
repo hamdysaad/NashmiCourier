@@ -28,8 +28,8 @@
     </fragment>
 
     <fragment
-        android:id="@+id/orderProcessFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment"
+        android:id="@+id/orderDetails"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment.OrderDetails"
         android:label="@string/app_name"
         tools:layout="@layout/fragment_order_process">
         <action

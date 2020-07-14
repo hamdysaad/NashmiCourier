@@ -3,7 +3,9 @@ package com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment
 import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,8 +14,10 @@ import androidx.activity.addCallback
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.appizona.yehiahd.fastsave.FastSave
@@ -23,10 +27,7 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.LatLngBounds
-import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
@@ -47,27 +48,29 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.order_details.DROP_OFF_LOCATION_MARKER
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
+import com.mnasat.nashmi.courier.ui.activity.order_details.PICKUP_LOCATION_MARKER
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.DELIVERY_FEE
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.REQUEST_CODE_LOCATION_PERMISSON
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_details.*
-import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 
-class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
+const val CURRENT_LOCATION_MARKER = 1
+const val PICKUP_LOCATION_MARKER = 2
+const val DROP_OFF_LOCATION_MARKER = 3
+
+class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, GoogleMap.OnInfoWindowClickListener {
 
     //views
     lateinit var rootView: View
@@ -75,7 +78,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
 
     private var response = Response()
 
-    private var orderStatus = response.order.orderStatus
+    private var orderStatus = 0
+
+    private var isExpanded: Boolean = false
 
     //payment vars
     var isDeliveredToCustomer = false
@@ -87,7 +92,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
     var orderItems: ArrayList<Item> = ArrayList()
     var extraStoresItems: ArrayList<Item> = ArrayList()
 
-    private var mListener: OrderProcessFragment.OnOrderProcessFragmentInteract? = null
+    private var mListener: OnOrderDetailsFragmentInteract? = null
 
 
     //location vars
@@ -155,11 +160,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             goBack()
         })
-
-        initUiBasedOnOrderType()
-        observeSocketResponses()
         getOrderDetails()
         observeOrderDetails()
+        observeSocketResponses()
+        observeFCMOrderCancelledBySystem()
+        observeIssueInvoiceUpdate()
         observeLocationUpdates()
         assignOnClicks()
     }
@@ -171,12 +176,27 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
 
     private fun observeLocationUpdates() {
         sharedViewModel.updatedLocationLiveData.observe(requireActivity(), Observer {
+            Log.d("TEstingUpdateLocation ", "triggered")
+
             if (isAdded && it != null) {
+                Log.d("TEstingUpdateLocation ", "lat "+it.latitude + " lng "+it.longitude)
                 currentLatLng = LatLng(it.latitude, it.longitude)
                 addMarkersOnMapAndAnimate()
             }
         })
 
+    }
+
+    private fun observeIssueInvoiceUpdate() {
+        sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
+            if (isAdded && it != null) {
+                try {
+                    tv_order_cost_driver_process_final!!.text = (it.toDouble() + response.order.finalTotal - response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                } catch (ex: Exception) {
+                    Sentry.captureException(ex)
+                }
+            }
+        })
     }
 
     private fun assignOnClicks() {
@@ -207,7 +227,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
         mMap = map!!
         mMap.uiSettings?.isCompassEnabled = false
         mMap.uiSettings?.isRotateGesturesEnabled = false
-        addMarkersOnMapAndAnimate()
+        setMapStyle(map, requireActivity(), TAG)
+
+        updateDriverLocation()
+        if (response.order != null)
+            addMarkersOnMapAndAnimate()
     }
 
     private fun observeOrderDetails() {
@@ -221,6 +245,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
                 initOrderItems(it)
 
             FastSave.getInstance().saveString(ORDER_ID, response.order?.id)
+            FastSave.getInstance().saveObject(CLIENT_DATA, response)
             orderStatus = it.response.order.orderStatus
             response = it.response
             isPaid = it.response.order.isPaid
@@ -230,6 +255,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
                 PaymentType.Cash -> true
                 else -> false
             }
+
+            initUiBasedOnOrderType()
 
             setUi()
 
@@ -255,38 +282,39 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
     }
 
     private fun initOrderDetailsList() {
-        rvDetails?.layoutManager = LinearLayoutManager(context)
+        rvDetails_final?.layoutManager = LinearLayoutManager(context)
         val orderDetailsAdapter: OrderDetailsAdapter? = OrderDetailsAdapter(orderItems, requireActivity(), object : OrderDetailsAdapter.OnItemClickListener {
             override fun onOrderDetailsItemClick(pos: Int) {
             }
         },
                 orderType = response.order?.orderType!!.toInt())
-        rvDetails?.adapter = orderDetailsAdapter
+        rvDetails_final?.adapter = orderDetailsAdapter
     }
 
     private fun initExtraStoreOrderDetailsList() {
-        rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
-        rvExtraStoreItems?.setHasFixedSize(false)
+        rvExtraStoreItems_final?.layoutManager = LinearLayoutManager(context)
+        rvExtraStoreItems_final?.setHasFixedSize(false)
 
         val extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = OrderDetailsAdapter(extraStoresItems, requireContext(), object : OrderDetailsAdapter.OnItemClickListener {
             override fun onOrderDetailsItemClick(pos: Int) {
             }
         })
-        rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+        rvExtraStoreItems_final?.adapter = extraStoreOrderDetailsAdapter
     }
 
     private fun orderReassignedToAnotherDriver() {
         doToast(requireActivity(), getString(R.string.order_assigned_to_another_driver))
         FastSave.getInstance().deleteValue(ORDER_ID)
-        mListener?.onOrderProcessFragmentInteract()
+        mListener?.onOrderDetailsFragmentInteract()
     }
 
     private fun observeSocketResponses() {
         model.socketErrorType.observe(viewLifecycleOwner, Observer {
             if (it != null && it == DISALLOWED_OPERATION) {
-                Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
+                doToast(requireActivity(), getString(R.string.operation_not_allowed))
                 finishOrder()
-                mListener?.onOrderProcessFragmentInteract()
+                mListener?.onOrderDetailsFragmentInteract()
+                goBack()
             }
         })
         model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
@@ -302,7 +330,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
             }
         })
         model.orderStatusResponse.observe(viewLifecycleOwner, Observer {
-            if(it == null)return@Observer
+            if (it == null) return@Observer
             try {
                 if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
                     orderStatus = Parser.getOrderStatusFromJson(it)
@@ -312,12 +340,18 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
             }
         })
         model.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
+            if (response.order.id.isNullOrEmpty() || it.isNullOrEmpty()) return@Observer
+            if (response.order.id!! == it) {
+                incrementChatBadge()
+            }
 
         })
         model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
             if (it) {
                 finishOrder()
+                mListener?.onOrderDetailsFragmentInteract()
                 goBack()
+
             }
 
         })
@@ -352,38 +386,61 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
         })
     }
 
+    private fun incrementChatBadge() {
+        tv_number_of_messages_chat_order_process_final.visibility = View.VISIBLE
+        val numberOfMessages = tv_number_of_messages_chat_order_process_final.text.toString().toInt() + 1
+        tv_number_of_messages_chat_order_process_final.text = numberOfMessages.toString()
+    }
+
+    fun resetChatBadgeMessages() {
+        tv_number_of_messages_chat_order_process_final.visibility = View.GONE
+        tv_number_of_messages_chat_order_process_final.text = "0"
+    }
+
     private fun setUi(Status: Int = orderStatus) {
         when (Status) {
             1 -> {
+
             }
             2 -> {
                 showIssueInvoiceBtn()
             }
             3 -> {
-                showIssueInvoiceBtn()
+
             }
             4 -> {
                 showIssueInvoiceBtn()
                 if (isDeliveredToCustomer) {
-                    includeOrderPayWalletStatus.visibility = View.GONE
-                    tvClientConfirmOrder.visibility = View.VISIBLE
-                    cv_info_process_order.visibility = View.GONE
+                    includeOrderPayWalletStatus_final.visibility = View.GONE
+                    tvClientConfirmOrder_final.visibility = View.VISIBLE
+                    cv_info_process_order_final.visibility = View.GONE
                 } else if (isPaid) {
                     when (orderPaymentType) {
-                        PaymentType.NWallet -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
-                        else -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
+                        PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
+                        else -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
                     }
 
-                    includeOrderPayWalletStatus.visibility = View.VISIBLE
-                    cv_info_process_order.visibility = View.GONE
+                    includeOrderPayWalletStatus_final.visibility = View.VISIBLE
+                    cv_info_process_order_final.visibility = View.GONE
                 }
+
+
+
+            }
+
+            5,6 -> {
+                finishOrder()
+                mListener?.onOrderDetailsFragmentInteractRate(response.order.id, response.order.buyerInfo.id, response.order.buyerInfo.fullName, response.order.buyerInfo.profilePictureUrl)
+                mListener?.onOrderDetailsFragmentInteract()
+
+
             }
 
         }
         if (response.order?.deliveryFeeAfterDiscount != response.order?.deliveryFee)
-            tv_order_cost_driver_process.text = (response.order?.deliveryFee).toString().plus(" ").plus(getString(R.string.sar))
+            tv_order_cost_driver_process_final.text = (response.order?.deliveryFee).toString().plus(" ").plus(getString(R.string.sar))
         else
-            tv_order_cost_driver_process.text = response.order?.deliveryFeeAfterDiscount.toString().plus(" ").plus(getString(R.string.sar))
+            tv_order_cost_driver_process_final.text = response.order?.deliveryFeeAfterDiscount.toString().plus(" ").plus(getString(R.string.sar))
 
         (response.order.price.toDouble()
                 ?: 0.0) + response.order.deliveryFee.toDouble() + response.order.extraFee + response.order.extraStoreFee
@@ -410,7 +467,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
                 if (!isDeliveredToCustomer) {
                     if (!isCash || isPaid) {
                         OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-                        return;
+                        return
                     }
                 }
                 if (!isDriverInRange(currentLatLng!!.latitude,
@@ -426,6 +483,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
     }
 
     private fun initUiBasedOnOrderType() {
+//        btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()
+
         when (response.order.orderType) {
             OrderType.SERVE.toString() -> {
                 setStepsColors(R.color.dark_pink)
@@ -516,7 +575,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
 
     private fun moveToNextStep(status: Int) {
         if (status in 2..4)
-            step_view_order_process_final.go(status - 1, true)
+            step_view_order_process_final.go(status - 2, true)
         if (status == 5) {
             step_view_order_process_final.go(4, true)
             step_view_order_process_final.done(true)
@@ -525,18 +584,18 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
         if (status == 5) return
         when (response.order.orderType) {
             OrderType.SERVE.toString() -> {
-                tv_on_way_to_client.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[status].toString()
-                btnChangeStatus.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[status].toString()
+                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[status].toString()
+                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[status].toString()
 
             }
             OrderType.SEARCH.toString() -> {
-                tv_on_way_to_client.text = requireContext().resources.getStringArray(R.array.special_order_arr_order_steps)[status - 1].toString()
-                btnChangeStatus.text = requireContext().resources.getStringArray(R.array.special_btn_arr_order_steps)[status - 1].toString()
+                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.special_order_arr_order_steps)[status - 2].toString()
+                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.special_btn_arr_order_steps)[status - 2].toString()
 
             }
             else -> {
-                tv_on_way_to_client.text = requireContext().resources.getStringArray(R.array.arr_order_steps)[status - 1].toString()
-                btnChangeStatus.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[status - 1].toString()
+                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_steps)[status - 3].toString()
+                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[status - 3].toString()
             }
         }
 
@@ -648,12 +707,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
 
         val updateOrderStatusModel = UpdateOrderStatusModel()
         updateOrderStatusModel.orderId = response.order?.id
-        updateOrderStatusModel.status = response.order.orderStatus
+        updateOrderStatusModel.status = response.order.orderStatus +1
+        Log.d("TestInvoke", "id " + response.order?.id + " status " + response.order.orderStatus)
         model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
     }
 
     private fun needInvoice(orderType: String = response.order.orderType): Boolean {
-        if (orderStatus < 3) return false
+        if (orderStatus < 4) return false
         when (orderType) {
             OrderType.NORMAL.toString(), OrderType.GROCERY.toString(), OrderType.PHARMACY.toString(), OrderType.PACKAGE.toString() -> {
                 // todo check if invoice is needed and already issued or not and do toast
@@ -706,6 +766,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
 
     override fun onPause() {
         easyWayLocation.endUpdates()
+        resetChatBadgeMessages()
         super.onPause()
     }
 
@@ -716,16 +777,18 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
                 val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
                 changeDriverStatusCustomDialog.showDialog(requireActivity(), object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
                     override fun changeStatus(id: Int) {
+                        invokeSocket()
 
                     }
 
                     override fun onUpdateOrderCanceled() {
-                        invokeSocket()
                     }
 
                 })
 
             }
+            tvLocationName_final, btnOrderDetails_final -> handleVisibilityRelatedToSlider()
+            ivFloatingButton_final -> handleSlider()
             tvCancelOrder_final -> {
                 if (ivIssueInvoice_final.visibility == View.GONE) {
                     cancelOrder()
@@ -744,7 +807,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
             btn_detect_location_final -> detectLocation()
             tvComplain_final, btn_complain_final -> {
                 try {
-                    mListener?.onOrderProcessFragmentInteract(response.orderNumber, response.order.id, response.order.orderType.toInt())
+                    mListener?.onOrderDetailsFragmentInteract(response.order.orderNumber, response.order.id, response.order.orderType.toInt())
                 } catch (ex: KotlinNullPointerException) {
                     Sentry.captureException(ex)
                 }
@@ -755,23 +818,58 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
                             .putExtra(ORDER_ID, response.order.id))
             }
             iv_search_driver_loading_final -> {
-                if (response.user != null && response.order != null)
-                    showDialogCall(response.user)
-                else
+                if (response.order.buyerInfo != null && response.order != null)
                     showDialogCall(response.order.buyerInfo)
 
             }
 
             ib_chat_driver_order_process_final -> navigateToChat()
+            ib_call_driver_order_process_final -> makeCall(this.requireActivity(), "" + response.order.buyerInfo.phoneNumber)
+            linearClientGoogleMap_final -> loadNavigation(response?.order?.pickupLocation!!.latitude, response?.order?.pickupLocation!!.longitude
+                    , response?.order?.dropOffLocation!!.latitude, response?.order.dropOffLocation.longitude)
 
+            linearStoreGoogleMap_final ->
+                loadNavigation(oldLocationLat, oldLocationLong, response?.order?.pickupLocation!!.latitude, response?.order.pickupLocation.longitude)
+            tvGoogleMap_final -> {
+                when (orderStatus) {
+                    1 -> loadNavigation(oldLocationLat, oldLocationLong, response?.order?.pickupLocation!!.latitude, response?.order?.pickupLocation!!.longitude)
+                    else -> loadNavigation(response?.order?.pickupLocation!!.latitude, response?.order?.pickupLocation!!.longitude
+                            , response?.order?.dropOffLocation!!.latitude, response?.order.dropOffLocation.longitude)
+                }
+            }
 
         }
     }
 
+    private fun handleSlider() {
+        when (cancelOrderContainer_final.visibility) {
+            View.GONE -> slideViewDownWithAlpha(cancelOrderContainer_final)
+            else -> slideViewUpWithAlpha(cancelOrderContainer_final)
+        }
+    }
+
+    private fun loadNavigation(pickupLat: Double?, pickupLong: Double?, dropOffLat: Double?, dropOffLng: Double?) {
+        if (!NetworkingUtils.isNetworkConnected) {
+            Toast.makeText(activity, requireActivity().getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        try {
+            loadNavigationView("" + pickupLat,
+                    "" + pickupLong,
+                    "" + dropOffLat,
+                    "" + dropOffLng
+                    , requireActivity())
+        } catch (e: Exception) {
+            Sentry.captureException(e)
+        }
+
+    }
+
     private fun navigateToChat() {
         if (NetworkingUtils.isNetworkConnected) {
-            val bundle = Bundle().putSerializable(ARG_COURIER, response)
-            Navigation.findNavController(rootView).navigate(R.id.chatFragment, bundle)
+            val bundle: Bundle? = bundleOf(ARG_COURIER to response)
+            Navigation.findNavController(rootView).navigate(R.id.chatFragment, bundle, NavOptions.Builder().build())
         } else {
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
@@ -780,10 +878,23 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
     override fun onAttach(context: Context) {
         super.onAttach(context)
         try {
-            mListener = activity as OrderProcessFragment.OnOrderProcessFragmentInteract?
+            mListener = activity as OnOrderDetailsFragmentInteract
         } catch (ex: java.lang.Exception) {
             Sentry.captureException(ex)
         }
+    }
+
+    private fun observeFCMOrderCancelledBySystem() {
+        sharedViewModel.orderCancelledBySystemLiveData.value = false
+        sharedViewModel.orderCancelledBySystemLiveData.observe(requireActivity(), Observer {
+            if (isAdded && !isRemoving && it != null && it) {
+                Log.d(TAG, "FCM order cancelled by system")
+                doToast(requireContext(), getString(R.string.order_canceled_by_support))
+                sharedViewModel.orderCancelledBySystemLiveData.removeObservers(requireActivity())
+                finishOrder()
+                mListener?.onOrderDetailsFragmentInteract()
+            }
+        })
     }
 
     private fun detectLocation() {
@@ -812,13 +923,89 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
+        (activity as MainActivity).setFloatingButtonVisibility(false)
+        (activity as MainActivity).showOrHideNotificationButton(true)
+        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response?.order?.orderNumber)
         getOrderDetails()
-        easyWayLocation.beginUpdates()
+        checkLocationAndBeginUpdates()
 
     }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            REQUEST_CODE_LOCATION_PERMISSON ->
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+                    easyWayLocation.beginUpdates()
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        when (requestCode) {
+            EasyWayLocation.LOCATION_SETTING_REQUEST_CODE ->
+                easyWayLocation.onActivityResult(resultCode);
+        }
+    }
+
+    private fun checkLocationAndBeginUpdates() {
+        if (!PermissionsUtils.hasLocationPermissions(requireActivity())) {
+            ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_CODE_LOCATION_PERMISSON)
+        } else
+            easyWayLocation.beginUpdates()
+    }
+
     private fun showIssueInvoiceBtn() {
-        ivIssueInvoice.visibility = View.VISIBLE
-        btn_cancel_order_order_process.setOnClickListener(null)
-        tvCancelOrder.text = getString(R.string.issuing_an_invoice)
+        ivIssueInvoice_final.visibility = View.VISIBLE
+        btn_cancel_order_order_process_final.setOnClickListener(null)
+        tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
+    }
+
+    private fun handleVisibilityRelatedToSlider() {
+        if (isExpanded) {
+            rvDetails_final.visibility = View.GONE
+            if (response.order.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                setOrderDetailsVisibility(false)
+            }
+            isExpanded = false
+        } else {
+            rvDetails_final.visibility = View.VISIBLE
+            if (response.order.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                setOrderDetailsVisibility(true)
+            }
+            isExpanded = true
+        }
+    }
+
+    private fun setOrderDetailsVisibility(isVisible: Boolean) {
+        rvDetails_final.background = ContextCompat.getDrawable(requireActivity(), R.drawable.solid_white_bg)
+        if (isVisible) {
+            extraStoreContainer_final.visibility = View.VISIBLE
+            rvExtraStoreItems_final.visibility = View.VISIBLE
+            tvProductsDummy_final.visibility = View.VISIBLE
+        } else {
+            extraStoreContainer_final.visibility = View.GONE
+            rvExtraStoreItems_final.visibility = View.GONE
+            tvProductsDummy_final.visibility = View.GONE
+        }
+    }
+
+    override fun onInfoWindowClick(marker: Marker?) {
+        when (marker?.tag) {
+            PICKUP_LOCATION_MARKER ->
+                loadNavigation(currentLatLng?.latitude, currentLatLng?.longitude, response?.order?.pickupLocation!!.latitude, response?.order.pickupLocation.longitude)
+
+            DROP_OFF_LOCATION_MARKER ->
+                loadNavigation(oldLocationLat, oldLocationLong, response?.order?.dropOffLocation!!.latitude, response?.order.dropOffLocation.longitude)
+
+
+        }
+    }
+
+    interface OnOrderDetailsFragmentInteract {
+        fun onOrderDetailsFragmentInteract()
+        fun onOrderDetailsFragmentInteract(userData: Response)
+        fun onOrderDetailsFragmentInteract(orderNumber: String, orderId: String, orderType: Int)
+        fun onOrderDetailsFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String)
     }
 }

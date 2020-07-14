@@ -134,7 +134,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
             if (orders.isNotEmpty()) {
                 FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
                 (activity as MainActivity).navController!!.popBackStack()
-                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment, Bundle().apply {
+                (activity as MainActivity).navController!!.navigate(R.id.orderDetails, Bundle().apply {
                     putString(ORDER_ID, orders[pos].id)
                 })
             }

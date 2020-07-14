@@ -586,7 +586,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         mainModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
             MainFragment.instance?.hasOrder = true
             (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
+            (activity as MainActivity).navController!!.navigate(R.id.orderDetails)
             progressBarHome?.visibility = View.GONE
         })
 
