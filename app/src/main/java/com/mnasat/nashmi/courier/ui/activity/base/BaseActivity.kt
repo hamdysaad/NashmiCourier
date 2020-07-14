@@ -7,8 +7,10 @@ import android.os.Bundle
 import android.os.Handler
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
+import androidx.databinding.ViewDataBinding
 import com.google.android.gms.maps.MapView
 import com.google.firebase.perf.FirebasePerformance
+import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.utilis.CrashlyticsUtils
 import com.mnasat.nashmi.courier.utilis.LocaleUtils
@@ -18,7 +20,11 @@ import rx.android.schedulers.AndroidSchedulers
 import rx.schedulers.Schedulers
 
 
-open class BaseActivity : AppCompatActivity() {
+open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
+
+
+
+
     private val TAG = BaseActivity::class.java.simpleName
     private val DEEP_LINK_DELAY = 3500
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,6 +62,15 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(LocaleUtils.onAttach(base))
+    }
+
+    override val layoutRes: Int
+        get() = 0
+
+    override fun setActivityContentView(activity: AppCompatActivity) {}
+
+    override fun initUI(savedInstanceState: Bundle?) {
+
     }
 
 
