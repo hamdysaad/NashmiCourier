@@ -28,7 +28,7 @@ class WebViewActivity : BaseActivity(),View.OnClickListener {
             R.id.ib_menu_main_fragment -> finish()
         }
     }
-
+    
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

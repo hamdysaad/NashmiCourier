@@ -552,6 +552,9 @@
     <string name="wrong_invoice_value">Wrong Invoice Value</string>
     <string name="title_today">Today</string>
     <string name="orderNotFound">Order not found</string>
+    <string name="telegramSupport">Telegram Support</string>
+    <string name="cantOpenTelegram">Can\'t open Telegram</string>
+    <string name="NCB">NCB</string>
 
 
 </resources>

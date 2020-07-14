@@ -78,15 +78,11 @@ class TutorialFragment : BaseFragment() {
             onBoardingFragment.setOnChangeListener { x, index ->
 
 
-                if (index == 0)
-                    btn_star_no_tutorial.visibility = View.VISIBLE
-
-                if (index > 0) {
-                    YoYo.with(Techniques.ZoomInUp).onStart {
-                        //                     btn_star_no_tutorial.visibility = View.GONE
-                        btn_star_no_tutorial.visibility = View.GONE
-                    }.duration(0).playOn(btn_star_no_tutorial)
-                }
+//                if (index > 0) {
+//                    YoYo.with(Techniques.ZoomInUp).onStart {
+//                        //                     btn_star_no_tutorial.visibility = View.GONE
+//                    }.duration(0).playOn(btn_star_no_tutorial)
+//                }
 
                 if (index == 4) {
                     YoYo.with(Techniques.ZoomInUp).onStart {
@@ -104,8 +100,6 @@ class TutorialFragment : BaseFragment() {
             e.printStackTrace()
         }
 
-        btn_star_no_tutorial.bringToFront()
-        btn_star_no_tutorial.visibility = View.VISIBLE
         btn_star_tutorial.text = if (tutorialType == ARG_SETTING_TUTORIAL) getString(R.string.exit) else getString(R.string.start_now)
 
 
@@ -141,8 +135,11 @@ class TutorialFragment : BaseFragment() {
 
         // prepare data
         val scr1 = PaperOnboardingPage(
-                getString(R.string.tutorial_header_1), getString(R.string.tutorial_body_1),
-                Color.parseColor("#faaf3b"), R.drawable.s_11, R.drawable.s_12
+                getString(R.string.tutorial_header_1),
+                getString(R.string.tutorial_body_1),
+                Color.parseColor("#faaf3b"),
+                R.drawable.s_11,
+                R.drawable.s_12
         )
 
         val scr2 = PaperOnboardingPage(
