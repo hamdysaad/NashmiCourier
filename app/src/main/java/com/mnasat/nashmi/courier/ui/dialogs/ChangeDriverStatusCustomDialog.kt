@@ -25,7 +25,6 @@ class ChangeDriverStatusCustomDialog {
 
     interface ChangeStatusListener {
         fun changeStatus(id: Int)
-        fun onUpdateOrderCanceled()
     }
 
     var dialog: Dialog? = null
@@ -60,7 +59,6 @@ class ChangeDriverStatusCustomDialog {
 
         btnNo?.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
-                changeStatusListener.onUpdateOrderCanceled()
                 dialog!!.dismiss()
             }else{
                 Toast.makeText(activity,activity.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
