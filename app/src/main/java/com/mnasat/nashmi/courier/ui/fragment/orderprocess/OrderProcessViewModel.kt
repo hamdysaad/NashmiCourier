@@ -277,6 +277,7 @@ class OrderProcessViewModel : ViewModel() {
         listenUserOrderPaymentTypeUpdated()
         listenUserOrderPaidConfirmation()
         subscribeSocketError()
+        listenInvoiceIssued()
     }
 
     override fun onCleared() {

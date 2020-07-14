@@ -27,6 +27,8 @@ class SharedViewModel : ViewModel() {
     }
 
     fun locationUpdated(locationLat: String,locationLng: String){
+        Log.d("TEstingUpdateLocation ", "location updated in viewModel")
+
         val driverUpdatedLocation = Location("")
         driverUpdatedLocation.latitude = locationLat.toDouble()
         driverUpdatedLocation.longitude = locationLng.toDouble()

@@ -1,9 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment
 
-import android.Manifest
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -12,7 +10,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.annotation.ColorRes
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
@@ -21,8 +18,6 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.appizona.yehiahd.fastsave.FastSave
-import com.example.easywaylocation.EasyWayLocation
-import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -96,10 +91,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
 
     //location vars
-    lateinit var easyWayLocation: EasyWayLocation
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
-    private var currentLatLng: LatLng? = null
+    private var myLatLng: LatLng? = null
 
 
     //viewModels
@@ -111,55 +105,23 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         model.listenSocketMethods()
+        getCurrentLatLng(activity!!)
         // todo subscribe socket error
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_order_details, null)
         getPassedArgs()
-        initEasyWay()
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
         return rootView
     }
 
-    private fun initEasyWay() {
-        easyWayLocation = EasyWayLocation(activity)
-        easyWayLocation.setListener(object : Listener {
-            override fun locationCancelled() {
-            }
-
-            override fun locationOn() {
-                if (isAdded) {
-                    if (PermissionsUtils.hasLocationPermissions(requireActivity())) {
-                        ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_CODE_LOCATION_PERMISSON)
-                    } else {
-                        try {
-                            easyWayLocation.beginUpdates()
-                            oldLocationLat = easyWayLocation.latitude
-                            oldLocationLong = easyWayLocation.longitude
-                        } catch (ex: SecurityException) {
-                            Sentry.captureException(ex)
-                        }
-                    }
-                }
-            }
-
-            override fun onPositionChanged() {
-                oldLocationLat = easyWayLocation.latitude
-                oldLocationLong = easyWayLocation.longitude
-            }
-
-        })
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            goBack()
-        })
+        backPressedDispatcher()
         getOrderDetails()
         observeOrderDetails()
         observeSocketResponses()
@@ -169,21 +131,34 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         assignOnClicks()
     }
 
+    private fun backPressedDispatcher() {
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            goBack()
+        })
+    }
+
     private fun getOrderDetails() {
         mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
     }
 
-
     private fun observeLocationUpdates() {
-        sharedViewModel.updatedLocationLiveData.observe(requireActivity(), Observer {
-            Log.d("TEstingUpdateLocation ", "triggered")
-
+        currentLatLng.observe(viewLifecycleOwner, Observer {
             if (isAdded && it != null) {
-                Log.d("TEstingUpdateLocation ", "lat "+it.latitude + " lng "+it.longitude)
-                currentLatLng = LatLng(it.latitude, it.longitude)
-                addMarkersOnMapAndAnimate()
+                Log.d("TEstingUpdateLocation ", "lat " + it.latitude + " lng " + it.longitude)
+                myLatLng = LatLng(it.latitude, it.longitude)
+
+                addCourierMarker()
             }
         })
+//        sharedViewModel.updatedLocationLiveData.observe(requireActivity(), Observer {
+//            Log.d("TEstingUpdateLocation ", "triggered")
+//
+//            if (isAdded && it != null) {
+//                Log.d("TEstingUpdateLocation ", "lat " + it.latitude + " lng " + it.longitude)
+//                currentLatLng = LatLng(it.latitude, it.longitude)
+//                addMarkersOnMapAndAnimate()
+//            }
+//        })
 
     }
 
@@ -192,6 +167,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             if (isAdded && it != null) {
                 try {
                     tv_order_cost_driver_process_final!!.text = (it.toDouble() + response.order.finalTotal - response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+
+                    moveToNextStep(orderStatus)
+
                 } catch (ex: Exception) {
                     Sentry.captureException(ex)
                 }
@@ -334,6 +312,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             try {
                 if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
                     orderStatus = Parser.getOrderStatusFromJson(it)
+                    if (orderStatus == 6) {
+                        finishOrder()
+                        mListener?.onOrderDetailsFragmentInteractRate(response.order.id, response.order.buyerInfo.id, response.order.buyerInfo.fullName, response.order.buyerInfo.profilePictureUrl)
+                        mListener?.onOrderDetailsFragmentInteract()
+                        return@Observer
+                    }
+                    getOrderDetails()
                 }
             } catch (ex: Exception) {
                 Sentry.captureException(ex)
@@ -425,10 +410,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 }
 
 
-
             }
 
-            5,6 -> {
+            5 -> {
+            }
+            6 -> {
+                //todo order grocery finishes at 5
                 finishOrder()
                 mListener?.onOrderDetailsFragmentInteractRate(response.order.id, response.order.buyerInfo.id, response.order.buyerInfo.fullName, response.order.buyerInfo.profilePictureUrl)
                 mListener?.onOrderDetailsFragmentInteract()
@@ -460,22 +447,27 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
             }
             3 -> {
+
+            }
+            4 -> {
                 if (needInvoice())
                     return
             }
-            4 -> {
+            5 -> {
                 if (!isDeliveredToCustomer) {
                     if (!isCash || isPaid) {
                         OrderAlertConfirmOrderDialog(requireContext()).showDialog()
                         return
                     }
                 }
-                if (!isDriverInRange(currentLatLng!!.latitude,
-                                currentLatLng!!.longitude, response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)) {
+                if (!isDriverInRange(myLatLng!!.latitude,
+                                myLatLng!!.longitude, response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)) {
                     doToast(requireActivity(), getString(R.string.change_status_customer))
                     return
                 }
             }
+
+
         }
 
         updateOrderStateSocket()
@@ -574,14 +566,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun moveToNextStep(status: Int) {
+
         if (status in 2..4)
             step_view_order_process_final.go(status - 2, true)
         if (status == 5) {
-            step_view_order_process_final.go(4, true)
-            step_view_order_process_final.done(true)
-
+            step_view_order_process_final.go(3, true)
         }
-        if (status == 5) return
         when (response.order.orderType) {
             OrderType.SERVE.toString() -> {
                 tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[status].toString()
@@ -623,16 +613,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     fun addMarkersOnMapAndAnimate() {
         when (orderStatus) {
-            1, 2 -> {
-                addCourierMarker()
+            1, 2 ->
                 addStoreMarker()
-            }
-            else -> {
-                addCourierMarker()
+            else ->
                 addUserMarker()
-            }
-        }
 
+        }
         animateToAvailableMarkers()
     }
 
@@ -640,14 +626,14 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         val builder = LatLngBounds.Builder()
         when (orderStatus) {
             1, 2 -> {
-                if (!isLatLngEmptyOrNull(currentLatLng))
-                    builder.include(currentLatLng)
+                if (!isLatLngEmptyOrNull(myLatLng))
+                    builder.include(myLatLng)
                 if (!isLatLngEmptyOrNull(LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)))
                     builder.include(LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude))
             }
             else -> {
-                if (!isLatLngEmptyOrNull(currentLatLng))
-                    builder.include(currentLatLng)
+                if (!isLatLngEmptyOrNull(myLatLng))
+                    builder.include(myLatLng)
                 if (!isLatLngEmptyOrNull(LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)))
                     builder.include(LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude))
             }
@@ -658,16 +644,23 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun addCourierMarker() {
-        if (!isLatLngEmptyOrNull(currentLatLng))
+        if (!this::mMap.isInitialized)
+            return
+        if (!isLatLngEmptyOrNull(myLatLng)) {
+            mMap.clear()
             mMap.addMarker(
                     MarkerOptions()
-                            .position(currentLatLng!!)
+                            .position(myLatLng!!)
                             .icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
 
             )
+        }
     }
 
     private fun addUserMarker(userLatLng: LatLng? = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)) {
+        if (response.order == null)
+            return
+
         if (!isLatLngEmptyOrNull(userLatLng))
             mMap.addMarker(
                     MarkerOptions()
@@ -707,7 +700,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
         val updateOrderStatusModel = UpdateOrderStatusModel()
         updateOrderStatusModel.orderId = response.order?.id
-        updateOrderStatusModel.status = response.order.orderStatus +1
+        updateOrderStatusModel.status = response.order.orderStatus + 1
         Log.d("TestInvoke", "id " + response.order?.id + " status " + response.order.orderStatus)
         model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
     }
@@ -733,8 +726,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
-                        latitude = easyWayLocation.latitude
-                        longitude = easyWayLocation.longitude
+                        latitude = myLatLng?.latitude
+                        longitude = myLatLng?.longitude
                     }
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 })
@@ -765,7 +758,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     override fun onPause() {
-        easyWayLocation.endUpdates()
         resetChatBadgeMessages()
         super.onPause()
     }
@@ -927,32 +919,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         (activity as MainActivity).showOrHideNotificationButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response?.order?.orderNumber)
         getOrderDetails()
-        checkLocationAndBeginUpdates()
 
-    }
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        when (requestCode) {
-            REQUEST_CODE_LOCATION_PERMISSON ->
-                // If request is cancelled, the result arrays are empty.
-                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED)
-                    easyWayLocation.beginUpdates()
-        }
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        when (requestCode) {
-            EasyWayLocation.LOCATION_SETTING_REQUEST_CODE ->
-                easyWayLocation.onActivityResult(resultCode);
-        }
-    }
-
-    private fun checkLocationAndBeginUpdates() {
-        if (!PermissionsUtils.hasLocationPermissions(requireActivity())) {
-            ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_CODE_LOCATION_PERMISSON)
-        } else
-            easyWayLocation.beginUpdates()
     }
 
     private fun showIssueInvoiceBtn() {
@@ -993,7 +960,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     override fun onInfoWindowClick(marker: Marker?) {
         when (marker?.tag) {
             PICKUP_LOCATION_MARKER ->
-                loadNavigation(currentLatLng?.latitude, currentLatLng?.longitude, response?.order?.pickupLocation!!.latitude, response?.order.pickupLocation.longitude)
+                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.pickupLocation!!.latitude, response?.order.pickupLocation.longitude)
 
             DROP_OFF_LOCATION_MARKER ->
                 loadNavigation(oldLocationLat, oldLocationLong, response?.order?.dropOffLocation!!.latitude, response?.order.dropOffLocation.longitude)
