@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/root"
+    android:id="@+id/root_final"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layoutDirection="locale"
@@ -16,7 +16,7 @@
         android:layout_height="match_parent" />
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tv_order_number_order_process"
+        android:id="@+id/tv_order_number_order_process_final"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/colorAccent"
@@ -28,7 +28,7 @@
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/constraintLayout9"
+        android:id="@+id/constraintLayout9_final"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="21dp"
@@ -42,16 +42,16 @@
 
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardview_driver_image_process_order"
+            android:id="@+id/cardview_driver_image_process_order_final"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_centerHorizontal="true"
             app:cardCornerRadius="25dp"
-            app:layout_constraintStart_toStartOf="@+id/btnChangeStatus"
-            app:layout_constraintTop_toTopOf="@+id/ib_call_driver_order_process">
+            app:layout_constraintStart_toStartOf="@+id/btnChangeStatus_final"
+            app:layout_constraintTop_toTopOf="@+id/ib_call_driver_order_process_final">
 
             <ImageView
-                android:id="@+id/iv_search_driver_loading"
+                android:id="@+id/iv_search_driver_loading_final"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="@null"
@@ -60,52 +60,52 @@
 
 
         <TextView
-            android:id="@+id/tv_driver_name_process_order"
+            android:id="@+id/tv_driver_name_process_order_final"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="3dp"
             android:textColor="@color/outerspace"
             android:textSize="15sp"
-            app:layout_constraintEnd_toStartOf="@+id/ib_call_driver_order_process"
-            app:layout_constraintStart_toEndOf="@id/cardview_driver_image_process_order"
-            app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order"
+            app:layout_constraintEnd_toStartOf="@+id/ib_call_driver_order_process_final"
+            app:layout_constraintStart_toEndOf="@id/cardview_driver_image_process_order_final"
+            app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order_final"
             tools:text="@string/aziz_mohamed" />
 
         <TextView
-            android:id="@+id/tv_order_cost_driver_process"
+            android:id="@+id/tv_order_cost_driver_process_final"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/darkgray"
             android:textSize="13sp"
-            app:layout_constraintStart_toStartOf="@id/tv_driver_name_process_order"
-            app:layout_constraintTop_toBottomOf="@+id/tv_driver_name_process_order"
+            app:layout_constraintStart_toStartOf="@id/tv_driver_name_process_order_final"
+            app:layout_constraintTop_toBottomOf="@+id/tv_driver_name_process_order_final"
             tools:text="@string/_23_sar" />
 
         <ImageButton
-            android:id="@+id/ib_call_driver_order_process"
+            android:id="@+id/ib_call_driver_order_process_final"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:background="@android:color/transparent"
             android:paddingBottom="7dp"
             android:src="@drawable/ic_phone_call"
-            app:layout_constraintEnd_toStartOf="@+id/ib_chat_driver_order_process"
-            app:layout_constraintTop_toTopOf="@+id/ib_chat_driver_order_process" />
+            app:layout_constraintEnd_toStartOf="@+id/ib_chat_driver_order_process_final"
+            app:layout_constraintTop_toTopOf="@+id/ib_chat_driver_order_process_final" />
 
         <ImageButton
-            android:id="@+id/ib_chat_driver_order_process"
+            android:id="@+id/ib_chat_driver_order_process_final"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:background="@android:color/transparent"
             android:paddingBottom="5dp"
             android:src="@drawable/ic_chat_msg"
-            app:layout_constraintBottom_toBottomOf="@+id/ibIssueInvoice"
-            app:layout_constraintEnd_toStartOf="@id/ibIssueInvoice"
-            app:layout_constraintTop_toTopOf="@+id/ibIssueInvoice" />
+            app:layout_constraintBottom_toBottomOf="@+id/ibIssueInvoice_final"
+            app:layout_constraintEnd_toStartOf="@id/ibIssueInvoice_final"
+            app:layout_constraintTop_toTopOf="@+id/ibIssueInvoice_final" />
 
 
         <TextView
-            android:id="@+id/tv_number_of_messages_chat_order_process"
+            android:id="@+id/tv_number_of_messages_chat_order_process_final"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="4dp"
@@ -117,13 +117,13 @@
             android:textSize="8sp"
             android:textStyle="bold"
             android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@+id/ib_chat_driver_order_process"
-            app:layout_constraintEnd_toStartOf="@+id/ibIssueInvoice"
-            app:layout_constraintTop_toBottomOf="@+id/ib_chat_driver_order_process"
+            app:layout_constraintBottom_toTopOf="@+id/ib_chat_driver_order_process_final"
+            app:layout_constraintEnd_toStartOf="@+id/ibIssueInvoice_final"
+            app:layout_constraintTop_toBottomOf="@+id/ib_chat_driver_order_process_final"
             app:layout_constraintVertical_bias="0.71000004" />
 
         <ImageButton
-            android:id="@+id/ibIssueInvoice"
+            android:id="@+id/ibIssueInvoice_final"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_marginTop="15dp"
@@ -131,29 +131,29 @@
             android:background="@android:color/transparent"
             android:paddingBottom="5dp"
             android:src="@drawable/issue_invoice_icon"
-            app:layout_constraintBottom_toTopOf="@+id/btnOrderDetails"
-            app:layout_constraintEnd_toEndOf="@+id/btnOrderDetails"
-            app:layout_constraintTop_toBottomOf="@+id/constraintLayout10" />
+            app:layout_constraintBottom_toTopOf="@+id/btnOrderDetails_final"
+            app:layout_constraintEnd_toEndOf="@+id/btnOrderDetails_final"
+            app:layout_constraintTop_toBottomOf="@+id/constraintLayout10_final" />
 
 
         <!--place holder-->
 
 
         <ImageButton
-            android:id="@+id/btnOrderDetails"
+            android:id="@+id/btnOrderDetails_final"
             android:layout_width="wrap_content"
             android:layout_height="0dp"
             android:layout_marginEnd="8dp"
             android:background="@drawable/cornered_yellow"
             android:padding="10dp"
             android:src="@drawable/details"
-            app:layout_constraintBottom_toBottomOf="@+id/btnChangeStatus"
+            app:layout_constraintBottom_toBottomOf="@+id/btnChangeStatus_final"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintTop_toTopOf="@+id/btnChangeStatus" />
+            app:layout_constraintTop_toTopOf="@+id/btnChangeStatus_final" />
 
         <Button
-            android:id="@+id/btnChangeStatus"
+            android:id="@+id/btnChangeStatus_final"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
@@ -165,13 +165,13 @@
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/btnOrderDetails"
+            app:layout_constraintEnd_toStartOf="@+id/btnOrderDetails_final"
             app:layout_constraintHorizontal_weight="2"
             app:layout_constraintStart_toStartOf="parent" />
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/constraintLayout10"
+            android:id="@+id/constraintLayout10_final"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:animateLayoutChanges="true"
@@ -183,7 +183,7 @@
 
 
             <LinearLayout
-                android:id="@+id/orderItemsContainer"
+                android:id="@+id/orderItemsContainer_final"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/order_process_orange_header"
@@ -202,7 +202,7 @@
                     android:background="@drawable/gray_cornered_bg" />
 
                 <TextView
-                    android:id="@+id/tvLocationName"
+                    android:id="@+id/tvLocationName_final"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
@@ -216,7 +216,7 @@
 
 
                 <TextView
-                    android:id="@+id/tvProductsDummy"
+                    android:id="@+id/tvProductsDummy_final"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
                     android:background="@drawable/cornered_pickup_location_products_bg"
@@ -226,7 +226,7 @@
 
 
                 <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvDetails"
+                    android:id="@+id/rvDetails_final"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_100sdp"
                     android:layout_marginBottom="-25dp"
@@ -245,7 +245,7 @@
 
 
                 <FrameLayout
-                    android:id="@+id/extraStoreContainer"
+                    android:id="@+id/extraStoreContainer_final"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@color/white"
@@ -260,7 +260,7 @@
                         android:visibility="visible">
 
                         <TextView
-                            android:id="@+id/textView12"
+                            android:id="@+id/textView12_final"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="5dp"
@@ -277,16 +277,16 @@
                             android:layout_height="30dp"
                             android:layout_marginEnd="15dp"
                             android:src="@drawable/ic_extra_store"
-                            app:layout_constraintBottom_toBottomOf="@+id/textView12"
-                            app:layout_constraintEnd_toStartOf="@+id/textView12"
-                            app:layout_constraintTop_toTopOf="@+id/textView12" />
+                            app:layout_constraintBottom_toBottomOf="@+id/textView12_final"
+                            app:layout_constraintEnd_toStartOf="@+id/textView12_final"
+                            app:layout_constraintTop_toTopOf="@+id/textView12_final" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                 </FrameLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvExtraStoreItems"
+                    android:id="@+id/rvExtraStoreItems_final"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_100sdp"
                     android:layout_marginBottom="-25dp"
@@ -299,7 +299,7 @@
                 </androidx.recyclerview.widget.RecyclerView>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/card_search_driver"
+                    android:id="@+id/card_search_driver_final"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/view_rounded_corner">
@@ -307,7 +307,7 @@
                     <!-- -->
 
                     <TextView
-                        android:id="@+id/tv_on_way_to_client"
+                        android:id="@+id/tv_on_way_to_client_final"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/order_accepted"
@@ -317,7 +317,7 @@
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <com.shuhart.stepview.StepView
-                        android:id="@+id/step_view_order_process"
+                        android:id="@+id/step_view_order_process_final"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="30dp"
@@ -325,7 +325,7 @@
                         android:layoutDirection="locale"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_on_way_to_client"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_on_way_to_client_final"
                         app:sv_animationDuration="1000"
                         app:sv_animationType="All"
                         app:sv_doneCircleColor="@color/colorAccent"
@@ -358,19 +358,19 @@
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cancelOrderContainer"
+        android:id="@+id/cancelOrderContainer_final"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"
         android:elevation="1dp"
         android:visibility="gone"
-        app:layout_constraintStart_toStartOf="@+id/ivFloatingButton"
-        app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton">
+        app:layout_constraintStart_toStartOf="@+id/ivFloatingButton_final"
+        app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton_final">
         <!--android:id="@+id/btn_cancel_order_order_process"-->
 
 
         <TextView
-            android:id="@+id/tvCancelOrder"
+            android:id="@+id/tvCancelOrder_final"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
@@ -383,13 +383,13 @@
             android:text="@string/cancel_order"
             android:textColor="@color/outer_space"
             android:textSize="13.5sp"
-            app:layout_constraintBottom_toBottomOf="@+id/btn_cancel_order_order_process"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_cancel_order_order_process_final"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/ivIssueInvoice"
-            app:layout_constraintTop_toTopOf="@id/btn_cancel_order_order_process" />
+            app:layout_constraintStart_toStartOf="@+id/ivIssueInvoice_final"
+            app:layout_constraintTop_toTopOf="@id/btn_cancel_order_order_process_final" />
 
         <ImageView
-            android:id="@+id/btn_cancel_order_order_process"
+            android:id="@+id/btn_cancel_order_order_process_final"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@null"
@@ -399,7 +399,7 @@
 
 
         <TextView
-            android:id="@+id/tvComplain"
+            android:id="@+id/tvComplain_final"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
@@ -412,34 +412,34 @@
             android:text="@string/complaint"
             android:textColor="@color/outer_space"
             android:textSize="13.5sp"
-            app:layout_constraintBottom_toBottomOf="@+id/btn_complain"
-            app:layout_constraintEnd_toEndOf="@+id/tvCancelOrder"
-            app:layout_constraintStart_toStartOf="@id/btn_complain"
-            app:layout_constraintTop_toTopOf="@id/btn_complain" />
+            app:layout_constraintBottom_toBottomOf="@+id/btn_complain_final"
+            app:layout_constraintEnd_toEndOf="@+id/tvCancelOrder_final"
+            app:layout_constraintStart_toStartOf="@id/btn_complain_final"
+            app:layout_constraintTop_toTopOf="@id/btn_complain_final" />
 
         <ImageView
-            android:id="@+id/btn_complain"
+            android:id="@+id/btn_complain_final"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@null"
             android:src="@drawable/ic_complain"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btn_cancel_order_order_process" />
+            app:layout_constraintTop_toBottomOf="@+id/btn_cancel_order_order_process_final" />
 
         <ImageView
-            android:id="@+id/ivIssueInvoice"
+            android:id="@+id/ivIssueInvoice_final"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@+id/btn_complain"
-            app:layout_constraintStart_toStartOf="@+id/btn_cancel_order_order_process"
+            app:layout_constraintBottom_toTopOf="@+id/btn_complain_final"
+            app:layout_constraintStart_toStartOf="@+id/btn_cancel_order_order_process_final"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_issue_invoice" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
     <de.hdodenhof.circleimageview.CircleImageView
-        android:id="@+id/tvMapbox"
+        android:id="@+id/tvMapbox_final"
         android:layout_width="60dp"
         android:layout_height="60dp"
         android:layout_marginBottom="5dp"
@@ -449,14 +449,14 @@
         android:textColor="@color/yellow_orange"
         android:textSize="20sp"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/btn_detect_location"
-        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
-        app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
+        app:layout_constraintBottom_toTopOf="@+id/btn_detect_location_final"
+        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location_final"
+        app:layout_constraintStart_toStartOf="@+id/btn_detect_location_final"
         tools:text="@string/mapbox_" />
 
 
     <LinearLayout
-        android:id="@+id/linearStoreGoogleMap"
+        android:id="@+id/linearStoreGoogleMap_final"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="21dp"
@@ -464,8 +464,8 @@
 
         android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
-        app:layout_constraintTop_toBottomOf="@+id/linearClientGoogleMap">
+        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location_final"
+        app:layout_constraintTop_toBottomOf="@+id/linearClientGoogleMap_final">
 
         <ImageView
             android:layout_width="wrap_content"
@@ -490,7 +490,7 @@
 
 
     <LinearLayout
-        android:id="@+id/linearClientGoogleMap"
+        android:id="@+id/linearClientGoogleMap_final"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="21dp"
@@ -498,8 +498,8 @@
         android:layout_marginBottom="10dp"
         android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
-        app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton">
+        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location_final"
+        app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton_final">
 
         <ImageView
 
@@ -525,7 +525,7 @@
 
 
     <de.hdodenhof.circleimageview.CircleImageView
-        android:id="@+id/tvGoogleMap"
+        android:id="@+id/tvGoogleMap_final"
         android:layout_width="60dp"
         android:layout_height="60dp"
         android:layout_marginBottom="5dp"
@@ -534,14 +534,14 @@
         android:src="@drawable/ic_google"
         android:textColor="@color/yellow_orange"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/tvMapbox"
-        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
-        app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
+        app:layout_constraintBottom_toTopOf="@+id/tvMapbox_final"
+        app:layout_constraintEnd_toEndOf="@+id/btn_detect_location_final"
+        app:layout_constraintStart_toStartOf="@+id/btn_detect_location_final"
         tools:text="@string/google_map"
         tools:textSize="20sp" />
 
     <ImageButton
-        android:id="@+id/btn_detect_location"
+        android:id="@+id/btn_detect_location_final"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
@@ -550,12 +550,12 @@
         android:src="@drawable/detect_location"
         android:visibility="visible"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/linearStoreGoogleMap"
+        app:layout_constraintTop_toBottomOf="@+id/linearStoreGoogleMap_final"
         tools:ignore="ContentDescription" />
 
 
     <include
-        android:id="@+id/includeOrderReady"
+        android:id="@+id/includeOrderReady_final"
         layout="@layout/layout_order_is_ready"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -563,13 +563,13 @@
         android:layout_marginEnd="25dp"
         android:layout_marginBottom="10dp"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
-        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
-        app:layout_constraintStart_toStartOf="@id/constraintLayout9"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9_final"
+        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9_final"
+        app:layout_constraintStart_toStartOf="@id/constraintLayout9_final"
         tools:visability="visible" />
 
     <include
-        android:id="@+id/includeOrderPayWalletStatus"
+        android:id="@+id/includeOrderPayWalletStatus_final"
         layout="@layout/layout_order_paid_wallet_process_status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -577,14 +577,14 @@
         android:layout_marginEnd="25dp"
         android:layout_marginBottom="10dp"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
-        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
-        app:layout_constraintStart_toStartOf="@id/constraintLayout9"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9_final"
+        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9_final"
+        app:layout_constraintStart_toStartOf="@id/constraintLayout9_final"
         tools:visibility="visible" />
 
     <TextView
 
-        android:id="@+id/tvClientConfirmOrder"
+        android:id="@+id/tvClientConfirmOrder_final"
         android:layout_width="0dp"
 
         android:layout_height="wrap_content"
@@ -598,37 +598,37 @@
         android:textColor="@color/white"
         android:textSize="14sp"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
-        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
-        app:layout_constraintStart_toStartOf="@id/constraintLayout9" />
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout9_final"
+        app:layout_constraintEnd_toEndOf="@+id/constraintLayout9_final"
+        app:layout_constraintStart_toStartOf="@id/constraintLayout9_final" />
 
     <androidx.cardview.widget.CardView
-        android:id="@+id/cv_info_process_order"
+        android:id="@+id/cv_info_process_order_final"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="10dp"
         android:visibility="gone"
         app:cardCornerRadius="16dp"
-        app:layout_constraintBottom_toTopOf="@+id/includeOrderReady"
-        app:layout_constraintEnd_toStartOf="@+id/btn_detect_location"
-        app:layout_constraintStart_toStartOf="@id/constraintLayout9">
+        app:layout_constraintBottom_toTopOf="@+id/includeOrderReady_final"
+        app:layout_constraintEnd_toStartOf="@+id/btn_detect_location_final"
+        app:layout_constraintStart_toStartOf="@id/constraintLayout9_final">
 
         <TextView
-            android:id="@+id/tv_info_process_order"
+            android:id="@+id/tv_info_process_order_final"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:padding="10dp"
             android:textColor="@color/outerspace"
             android:textSize="15sp"
-            app:layout_constraintEnd_toStartOf="@+id/ib_call_driver_order_process"
-            app:layout_constraintStart_toEndOf="@id/cardview_driver_image_process_order"
-            app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order"
+            app:layout_constraintEnd_toStartOf="@+id/ib_call_driver_order_process_final"
+            app:layout_constraintStart_toEndOf="@id/cardview_driver_image_process_order_final"
+            app:layout_constraintTop_toTopOf="@id/cardview_driver_image_process_order_final"
             tools:text="@string/order_from_nearest_pharmacy" />
     </androidx.cardview.widget.CardView>
 
     <ImageView
-        android:id="@+id/ivFloatingButton"
+        android:id="@+id/ivFloatingButton_final"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="66dp"

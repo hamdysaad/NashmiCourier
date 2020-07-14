@@ -142,29 +142,29 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
-    override fun changeStatus(id: Int) {
-        try {
-            if (id == 1) {
-                Log.d(TAG, "step " + step)
-
-                when (orderType) {
-                    NORMAL_ORDER, OrderType.GROCERY.toString(), OrderType.PHARMACY.toString(), ORDER_PACKAGE -> updateOrderState(true, false)
-                    else -> updateOrderState(false, false)
-                }
-
-            }
-
-        } catch (e: java.lang.Exception) {
-
-        } catch (e: IllegalStateException) {
-
-        }
-
-    }
-
-    override fun onUpdateOrderCanceled() {
-        step--
-    }
+//    override fun changeStatus(id: Int) {
+//        try {
+//            if (id == 1) {
+//                Log.d(TAG, "step " + step)
+//
+//                when (orderType) {
+//                    NORMAL_ORDER, OrderType.GROCERY.toString(), OrderType.PHARMACY.toString(), ORDER_PACKAGE -> updateOrderState(true, false)
+//                    else -> updateOrderState(false, false)
+//                }
+//
+//            }
+//
+//        } catch (e: java.lang.Exception) {
+//
+//        } catch (e: IllegalStateException) {
+//
+//        }
+//
+//    }
+//
+//    override fun onUpdateOrderCanceled() {
+//        step--
+//    }
 
     private fun finishOrder() {
         try {
@@ -335,65 +335,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         observeOrderStatusLiveData()
         observeSocketOrderClosedBySystem()
         observeFCMOrderCancelledBySystem()
-//        observeSocketUpdateOrderStatus()
-//        observeUserOrderDeliveredConfirmation()
-//        observeUserOrderPaidConfirmation()
-//        observeUserPaymentMethod()
+
     }
 
-//    private fun observeUserOrderPaidConfirmation() {
-//        model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
-//            Log.d(TAG, "Socket: userOrderPaidConfirmation")
-//            if (it)
-//                isPaid = true
-//
-//            ClientWalletInfoDialog(requireContext()).showDialog()
-//
-////            includeOrderPayWalletStatus.visibility = View.VISIBLE
-//            // load data again from server
-//            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
-//        })
-//    }
-
-//    private fun observeUserPaymentMethod() {
-//        model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
-//            if (it == null) return@Observer
-//            try {
-//                if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
-//                    orderPaymentType = Parser.getPaymentType(it)
-//                    isCash = when (orderPaymentType) {
-//                        PaymentType.Cash -> true
-//                        else -> false
-//                    }
-//                }
-//            } catch (ex: Exception) {
-//                Sentry.captureException(ex)
-//            }
-//
-//        })
-//    }
-
-//    private fun observeUserOrderDeliveredConfirmation() {
-//        model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
-//            Log.d(TAG, "Socket: userOrderDeliveredConfirmation")
-////            includeOrderPayWalletStatus.visibility = View.GONE
-////            tvClientConfirmOrder.visibility = View.GONE
-//            // load data again from server
-//            isDeliveredToCustomer = true
-//            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
-//        })
-//    }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-//        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-//            (activity as MainActivity).navController!!.popBackStack()
-//            (activity as MainActivity).navController!!.navigate(R.id.mainFragment, Bundle().apply {
-//                putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
-//            })
-//        })
 
         FastSave.getInstance().saveObject(CLIENT_DATA, response)
         if (orderType != SPECIAL_ORDER)
@@ -474,13 +423,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 }
             }
 
-            ibIssueInvoice -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setIssueInvoice()
-                } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
-            }
 
 
             ib_chat_driver_order_process -> {
@@ -498,34 +440,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 }
             }
 
-            ivIssueInvoice -> {
-                setIssueInvoice()
-            }
-            tvComplain -> {
-                if (orderNumber != null && orderId != null)
-                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
-            }
-            btn_complain -> {
-                try {
-                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
-                } catch (ex: KotlinNullPointerException) {
-                    Sentry.captureException(ex)
-                }
-            }
-
-            tvCancelOrder -> {
-                if (ivIssueInvoice.visibility == View.GONE) {
-                    cancelOrder()
-                } else {
-                    setIssueInvoice()
-                }
-            }
-
-            btn_cancel_order_order_process -> {
-                if (ivIssueInvoice.visibility == View.GONE) {
-                    cancelOrder()
-                }
-            }
 
             linearClientGoogleMap -> {
                 if (!NetworkingUtils.isNetworkConnected) {
@@ -591,33 +505,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             }
 
 
-            btn_detect_location -> {
-                if (NetworkingUtils.isNetworkConnected)
-                    detectLocation()
-                else
-                    Toast.makeText(activity, requireActivity().getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-
-
-            btnChangeStatus -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    step++
-                    val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
-                    changeDriverStatusCustomDialog.showDialog(requireActivity(), this)
-                    model.subscribeSocketError()
-                } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
-            }
-
-
-            iv_search_driver_loading -> {
-                if (response?.user != null && response?.order != null)
-                    showDialogCall(response.user)
-                else
-                    showDialogCall(response?.order.buyerInfo)
-
-            }
 
             ivFloatingButton -> {
                 when {
@@ -626,23 +513,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                 }
             }
 
-            ivInfo -> {
-                ClientWalletInfoDialog(requireContext()).showDialog()
-            }
+
         }
-    }
-
-    private fun showDialogCall(user: User) {
-        val callDialog = InfoDialog(this)
-        callDialog.user = user
-        callDialog.showDialog(requireContext(), object : InfoDialog.UserDialogListener {
-            override fun onDialogDismissed() {
-            }
-
-            override fun onDialogConfirmed(phoneNumber: String) {
-                makeCall(requireActivity(), phoneNumber)
-            }
-        })
     }
 
 
@@ -656,52 +528,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             extraStoreContainer.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE
             tvProductsDummy.visibility = View.GONE
-        }
-    }
-
-    private fun setIssueInvoice() {
-        if (orderType == OrderType.MERCHANT.toString())
-            return
-        when {
-            /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE*/
-            !getInvoiceOfCurrentOrder() && (step == 2 || step == 3) ->
-                (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
-
-            /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE*/
-            getInvoiceOfCurrentOrder() ->
-                startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                        .putExtra(ORDER_ID, orderId))
-
-            else -> Toast.makeText(activity, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun cancelOrder() {
-        if (NetworkingUtils.isNetworkConnected) {
-            val cancelOrderDialog = CancelOrderDialog()
-            cancelOrderDialog.showDialog(requireActivity(), object : CancelOrderDialog.ConfirmOrderCanclationListener {
-
-                override fun onConfirm(reason: OrderCancelReason, extra: String?) {
-
-                    if (isAdded) {
-                        val cancelOrder = CancelOrderModel()
-                        if (orderId != null)
-                            cancelOrder.orderId = orderId
-                        else
-                            cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                        if (!extra.isNullOrEmpty()) {
-                            cancelOrder.CancellationReasonDesc = extra
-                        }
-                        cancelOrder.cancellationReasonId = "" + reason.id
-
-                        model.sendCancelReason(cancelOrder)
-                        finishOrder()
-                        mListener?.onOrderProcessFragmentInteract()
-                    }
-                }
-            }, orderType.toInt(), status)
-        } else {
-            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -923,43 +749,43 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     private fun updateOrderState(isWithRestrictions: Boolean, isFromDashBoard: Boolean) {
 //        val isIssuedInvoiced = FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0)
-        val isIssuedInvoiced = getInvoiceOfCurrentOrder()
+//        val isIssuedInvoiced = getInvoiceOfCurrentOrder()
+//
+//        if (isWithRestrictions && step == 3) {
+//            if (!isIssuedInvoiced && orderPrice == ORDER_PRICE) {
+//                step--
+//                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+//                return
+//            }
+//        }
 
-        if (isWithRestrictions && step == 3) {
-            if (!isIssuedInvoiced && orderPrice == ORDER_PRICE) {
-                step--
-                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
-                return
-            }
-        }
 
-
-        if (isWithRestrictions && step == 4) {
-            if (!isDeliveredToCustomer) {
-                if (!isCash || isPaid) {
-                    step--
-                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-                    return;
-                }
-
-            }
-
-            val isDriverInLocationRange = isDriverInRange(currentLatLng!!.latitude,
-                    currentLatLng!!.longitude, dropOffItemLocation?.latitude, dropOffItemLocation?.longitude)
-
-            if (!isDriverInLocationRange) {
-                step--
-                Log.d(TAG, "Step: " + step)
-                Toast.makeText(activity, getString(R.string.change_status_customer), Toast.LENGTH_SHORT).show()
-                return;
-            }
-
-            if (!isIssuedInvoiced && orderPrice == ORDER_PRICE) {
-                step--
-                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
-                return
-            }
-        }
+//        if (isWithRestrictions && step == 4) {
+////            if (!isDeliveredToCustomer) {
+////                if (!isCash || isPaid) {
+////                    step--
+////                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+////                    return;
+////                }
+////
+////            }
+//
+////            val isDriverInLocationRange = isDriverInRange(currentLatLng!!.latitude,
+////                    currentLatLng!!.longitude, dropOffItemLocation?.latitude, dropOffItemLocation?.longitude)
+////
+////            if (!isDriverInLocationRange) {
+////                step--
+////                Log.d(TAG, "Step: " + step)
+////                Toast.makeText(activity, getString(R.string.change_status_customer), Toast.LENGTH_SHORT).show()
+////                return;
+////            }
+//
+//            if (!isIssuedInvoiced && orderPrice == ORDER_PRICE) {
+//                step--
+//                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+//                return
+//            }
+//        }
 
         if (!isDirectionDrawn && step > 2) {
             if (isAdded && !isRemoving) {
@@ -1029,14 +855,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         orderStatus.postValue(step)
     }
 
-//    private fun observeSocketUpdateOrderStatus() {
-//        model.orderStatusResponse.observe(viewLifecycleOwner, Observer {
-//            return@Observer
-//            Log.d(TAG, "Socket: Order updated")
-//            step++
-//            updateOrderState(false, true)
-//        })
-//    }
 
     private fun observeSocketOrderClosedBySystem() {
         model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
@@ -1146,26 +964,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         tv_number_of_messages_chat_order_process.text = "0"
     }
 
-
-//    fun setUi() {
-//        tvLocationName.text = locationName
-//        val orderNumber = tv_order_number_order_process.text.toString() + " " + orderId
-//        tv_order_number_order_process.text = orderNumber
-//        if (clientName != null)
-//            tv_driver_name_process_order.text = clientName
-//    }
-
-    override fun onAttach(activity: Context) {
-        super.onAttach(activity)
-        try {
-            mListener = activity as OrderProcessFragment.OnOrderProcessFragmentInteract?
-        } catch (ex: ClassCastException) {
-//            throw ClassCastException(activity.toString() + " must implement OnOrderProcessFragmentInteract")
-            Sentry.captureException(ex)
-        }
-    }
-
-
     private fun moveToNextStep(status: Int) {
         try {
             val orderStaus = status
@@ -1266,47 +1064,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
 
-//    private fun setUiData() {
-//        updateOrderStatusModel.orderId = response?.order?.id
-//
-//        locationName = response?.order.pickupLocationDetails
-//
-//        orderPrice = if (response.price == null)
-//            response?.order?.price.toString()
-//        else
-//            response?.price.toString()
-//
-//        if (response.order.deliveryFee != null)
-//            deliveryFee = response.order.deliveryFee.toString()
-//
-//        pickupItemLocation = LatLng(response?.order.pickupLocation.latitude, response?.order?.pickupLocation!!.longitude)
-//        dropOffItemLocation = LatLng(response?.order.dropOffLocation.latitude, response?.order?.dropOffLocation!!.longitude)
-//
-//
-//        if (response?.order?.buyerInfo != null) {
-//            clientName = response.order?.buyerInfo?.fullName
-//
-//            clientPhoneNumber = response.order.buyerInfo.phoneNumber
-////            Log.d(TAG, clientPhoneNumber)
-//
-//            if (response.order.buyerInfo != null && response.order.buyerInfo.profilePictureUrl != null && response.order.buyerInfo.profilePictureUrl.isNotEmpty()) {
-//
-////                val options = RequestOptions()
-////                        .override(100, 100)
-////                        .placeholder(R.drawable.profile_default_image)
-//
-//                setImage(imageBaseUrl + response.order.buyerInfo.profilePictureUrl, iv_search_driver_loading, context!!)
-////                Glide
-////                        .with(requireActivity())
-////                        .load(imageBaseUrl + response.order.buyerInfo.profilePictureUrl)
-////                        .apply(options)
-////                        .into(iv_search_driver_loading)
-//            }
-//        }
-//
-////        setUi()
-//    }
-
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setFloatingButtonVisibility(false)
@@ -1357,28 +1114,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         }
     }
 
-    @SuppressLint("MissingPermission")
-    private fun detectLocation() {
-        if (activity != null) {
-            if (step >= 3) {
-                if (isAdded) {
-                    try {
-                        map?.clear()
-                        addMapMarker()
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_user, DROP_OFF_LOCATION_MARKER)
-                    } catch (e: KotlinNullPointerException) {
-                        e.printStackTrace()
-                    }
-                }
-            } else {
-                if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null) {
-                    map?.clear()
-                    addMapMarker()
-                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_store_new, PICKUP_LOCATION_MARKER)
-                }
-            }
-        }
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {

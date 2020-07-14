@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment
 
 import android.Manifest
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -27,6 +29,7 @@ import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
@@ -35,9 +38,15 @@ import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
+import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
+import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
+import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.DELIVERY_FEE
+import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.REQUEST_CODE_LOCATION_PERMISSON
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
@@ -45,13 +54,10 @@ import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_details.*
-import kotlinx.android.synthetic.main.fragment_order_details.btnChangeStatus
-import kotlinx.android.synthetic.main.fragment_order_details.step_view_order_process
-import kotlinx.android.synthetic.main.fragment_order_details.tvLocationName
-import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
+import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 
-class OrderDetails : BaseFragment(), OnMapReadyCallback {
+class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
 
     //views
     lateinit var rootView: View
@@ -67,20 +73,26 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     var isCash = true
     var isPaid = false
 
+    private var mListener: OrderProcessFragment.OnOrderProcessFragmentInteract? = null
+
 
     //location vars
     lateinit var easyWayLocation: EasyWayLocation
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
+    private var currentLatLng: LatLng? = null
+
 
     //viewModels
     val model by viewModels<OrderProcessViewModel>()
     val mainActivityViewModel by viewModels<MainActivityViewModel>()
+    val sharedViewModel by viewModels<SharedViewModel>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         model.listenSocketMethods()
+        // todo subscribe socket error
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -133,6 +145,39 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
         initUiBasedOnOrderType()
         observeSocketResponses()
         observeOrderStatus()
+        observeLocationUpdates()
+        assignOnClicks()
+    }
+
+    private fun observeLocationUpdates() {
+        sharedViewModel.updatedLocationLiveData.observe(requireActivity(), Observer {
+            if (isAdded && it != null)
+                currentLatLng = LatLng(it.latitude, it.longitude)
+        })
+
+    }
+
+    private fun assignOnClicks() {
+        ib_call_driver_order_process_final.setOnClickListener(this)
+        btnOrderDetails_final.setOnClickListener(this)
+        ibIssueInvoice_final.setOnClickListener(this)
+        ib_chat_driver_order_process_final.setOnClickListener(this)
+        cancelOrderContainer_final.setOnClickListener(this)
+        tvGoogleMap_final.setOnClickListener(this)
+        btnChangeStatus_final.setOnClickListener(this)
+        iv_search_driver_loading_final.setOnClickListener(this)
+        btn_detect_location_final.setOnClickListener(this)
+        tvLocationName_final.setOnClickListener(this)
+        ivFloatingButton_final.setOnClickListener(this)
+        btn_cancel_order_order_process_final.setOnClickListener(this)
+        linearStoreGoogleMap_final.setOnClickListener(this)
+        linearClientGoogleMap_final.setOnClickListener(this)
+        tvCancelOrder_final.setOnClickListener(this)
+        ivIssueInvoice_final.setOnClickListener(this)
+        tvComplain_final.setOnClickListener(this)
+        btn_complain_final.setOnClickListener(this)
+        ivInfo.setOnClickListener(this)
+
     }
 
 
@@ -239,9 +284,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
 
         }
-        tvLocationName.text = response.order.pickupLocationDetails
-        tv_order_number_order_process.text = getString(R.string.order_number) + " " + response.orderNumber
-        tv_driver_name_process_order.text = response.order.buyerInfo.fullName
+        tvLocationName_final.text = response.order.pickupLocationDetails
+        tv_order_number_order_process_final.text = getString(R.string.order_number) + " " + response.orderNumber
+        tv_driver_name_process_order_final.text = response.order.buyerInfo.fullName
 
         moveToNextStep(Status)
     }
@@ -249,41 +294,46 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     private fun invokeSocket(Status: Int = orderStatus) {
         when (Status) {
             1 -> {
-                updateOrderStateSocket()
             }
             2 -> {
-                updateOrderStateSocket()
 
             }
             3 -> {
-                updateOrderStateSocket()
-
+                if (needInvoice())
+                    return
             }
             4 -> {
-                updateOrderStateSocket()
-
+                if (!isDeliveredToCustomer) {
+                    if (!isCash || isPaid) {
+                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+                        return;
+                    }
+                }
+                if (!isDriverInRange(currentLatLng!!.latitude,
+                                currentLatLng!!.longitude, response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)) {
+                    doToast(activity!!, getString(R.string.change_status_customer))
+                    return
+                }
             }
             5 -> {
-                updateOrderStateSocket()
 
             }
             6 -> {
-                updateOrderStateSocket()
 
             }
             7 -> {
-                updateOrderStateSocket()
 
             }
             8 -> {
-                updateOrderStateSocket()
-
             }
             9 -> {
-                updateOrderStateSocket()
 
             }
+
         }
+
+        updateOrderStateSocket()
+
     }
 
     private fun initUiBasedOnOrderType() {
@@ -315,7 +365,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
                 setOrderReadyVisibility(OrderType.MERCHANT.toString())
                 setStepsColors(R.color.brightMaroon)
                 selectColorsBasedOnOrderType(R.drawable.order_process_merchant_header, R.drawable.cornered_merchant)
-                tvStoreReceivableOrderReady.text = if (response?.order.storeReceivables > 0) response.order.storeReceivables.toString() else "0"
+                tvStoreReceivableOrderReady.text = if (response.order.storeReceivables > 0) response.order.storeReceivables.toString() else "0"
                 FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
             }
         }
@@ -326,14 +376,14 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     private fun setOrderReadyVisibility(orderType: String) {
         when (orderType) {
             OrderType.GROCERY.toString() -> {
-                cv_info_process_order.visibility = View.VISIBLE
-                tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
+                cv_info_process_order_final.visibility = View.VISIBLE
+                tv_info_process_order_final.text = getString(R.string.order_from_nearest_gorcery)
             }
             OrderType.PHARMACY.toString() -> {
-                cv_info_process_order.visibility = View.VISIBLE
-                tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
+                cv_info_process_order_final.visibility = View.VISIBLE
+                tv_info_process_order_final.text = getString(R.string.order_from_nearest_pharmacy)
             }
-            OrderType.MERCHANT.toString() -> includeOrderReady.visibility = View.VISIBLE
+            OrderType.MERCHANT.toString() -> includeOrderReady_final.visibility = View.VISIBLE
 
         }
 
@@ -341,17 +391,17 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
     fun setIssueInvoiceVisibility(orderType: String) {
         when (orderType) {
-            OrderType.SEARCH.toString() -> ibIssueInvoice.visibility = View.INVISIBLE
+            OrderType.SEARCH.toString() -> ibIssueInvoice_final.visibility = View.INVISIBLE
         }
     }
 
     fun selectColorsBasedOnOrderType(containerBgColor: Int, btnBgColor: Int) {
-        orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), containerBgColor)
-        btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), btnBgColor)
+        orderItemsContainer_final.background = ContextCompat.getDrawable(requireActivity(), containerBgColor)
+        btnOrderDetails_final.background = ContextCompat.getDrawable(requireActivity(), btnBgColor)
     }
 
     private fun setStepsColors(@ColorRes colorId: Int) {
-        step_view_order_process.state
+        step_view_order_process_final.state
                 .selectedStepNumberColor(ContextCompat.getColor(requireActivity(), R.color.white))
                 .selectedCircleColor(ContextCompat.getColor(requireActivity(), colorId))
                 .selectedTextColor(ContextCompat.getColor(requireActivity(), R.color.white))
@@ -363,7 +413,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     }
 
     private fun setSpecialOrderStepsColors(@ColorRes colorId: Int) {
-        step_view_order_process.state
+        step_view_order_process_final.state
                 .stepsNumber(2)
                 .selectedStepNumberColor(ContextCompat.getColor(requireActivity(), R.color.white))
                 .selectedCircleColor(ContextCompat.getColor(requireActivity(), colorId))
@@ -378,10 +428,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
     private fun moveToNextStep(status: Int) {
 
         if (status in 2..4)
-            step_view_order_process.go(status - 1, true)
+            step_view_order_process_final.go(status - 1, true)
         if (status == 5) {
-            step_view_order_process.go(3, true)
-            step_view_order_process.done(true)
+            step_view_order_process_final.go(3, true)
+            step_view_order_process_final.done(true)
 
         }
     }
@@ -392,7 +442,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
             if (activity != null)
                 (activity as MainActivity).setFloatingButtonVisibility(false)
             MainActivity.isOrderFinished = true
-            btnChangeStatus.isEnabled = false
+            btnChangeStatus_final.isEnabled = false
             FastSave.getInstance().deleteValue(ORDER_ID)
             FastSave.getInstance().deleteValue(CLIENT_DATA)
             FastSave.getInstance().deleteValue(DELIVERY_FEE)
@@ -449,24 +499,26 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
 
     private fun updateOrderStateSocket() {
         // todo listen to location updated in MainActivity
-        if (needInvoice(response.order.orderType)) {
-            (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
-            return
-        }
+
+
         val updateOrderStatusModel = UpdateOrderStatusModel()
         updateOrderStatusModel.orderId = response.order?.id
         updateOrderStatusModel.status = response.order.orderStatus
         model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
     }
 
-    private fun needInvoice(orderType: String): Boolean {
+    private fun needInvoice(orderType: String = response.order.orderType): Boolean {
         if (orderStatus < 3) return false
-        return when (orderType) {
+        when (orderType) {
             OrderType.NORMAL.toString(), OrderType.GROCERY.toString(), OrderType.PHARMACY.toString(), OrderType.PACKAGE.toString() -> {
                 // todo check if invoice is needed and already issued or not and do toast
-                true
+                if (getInvoiceOfCurrentOrder())
+                    return false
+
+                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+                return true
             }
-            else -> false
+            else -> return false
         }
 
     }
@@ -476,8 +528,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
         SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
-                        latitude = easyWayLocation?.latitude
-                        longitude = easyWayLocation?.longitude
+                        latitude = easyWayLocation.latitude
+                        longitude = easyWayLocation.longitude
                     }
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 })
@@ -512,4 +564,93 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback {
         super.onPause()
     }
 
+    override fun onClick(v: View?) {
+        when (v) {
+            ivInfo -> ClientWalletInfoDialog(requireContext()).showDialog()
+            btnChangeStatus_final -> {
+                val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
+                changeDriverStatusCustomDialog.showDialog(requireActivity(), object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
+                    override fun changeStatus(id: Int) {
+
+                    }
+
+                    override fun onUpdateOrderCanceled() {
+                        invokeSocket()
+                    }
+
+                })
+
+            }
+            tvCancelOrder_final -> {
+                if (ivIssueInvoice_final.visibility == View.GONE) {
+                    cancelOrder()
+                } else {
+                    if (!needInvoice())
+                        startActivity(Intent(activity, OrderDetailsActivity::class.java)
+                                .putExtra(ORDER_ID, response.order.id))
+                }
+            }
+            btn_cancel_order_order_process_final -> {
+                if (ivIssueInvoice_final.visibility == View.GONE) {
+                    cancelOrder()
+                }
+            }
+
+            btn_detect_location_final -> detectLocation()
+            tvComplain_final, btn_complain_final -> {
+                try {
+                    mListener?.onOrderProcessFragmentInteract(response.orderNumber, response.order.id, response.order.orderType.toInt())
+                } catch (ex: KotlinNullPointerException) {
+                    Sentry.captureException(ex)
+                }
+            }
+            ivIssueInvoice_final, ibIssueInvoice_final -> {
+                if (!needInvoice())
+                    startActivity(Intent(activity, OrderDetailsActivity::class.java)
+                            .putExtra(ORDER_ID, response.order.id))
+            }
+            iv_search_driver_loading_final -> {
+                if (response.user != null && response.order != null)
+                    showDialogCall(response.user)
+                else
+                    showDialogCall(response.order.buyerInfo)
+
+            }
+
+
+        }
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        try {
+            mListener = activity as OrderProcessFragment.OnOrderProcessFragmentInteract?
+        } catch (ex: java.lang.Exception) {
+            Sentry.captureException(ex)
+        }
+    }
+
+    private fun detectLocation() {
+        // TODO implement detect location from merchant and add markers if not added -> test
+    }
+
+    private fun showDialogCall(user: User) {
+        val callDialog = InfoDialog(this)
+        callDialog.user = user
+        callDialog.showDialog(requireContext(), object : InfoDialog.UserDialogListener {
+            override fun onDialogDismissed() {
+            }
+
+            override fun onDialogConfirmed(phoneNumber: String) {
+                makeCall(requireActivity(), phoneNumber)
+            }
+        })
+    }
+
+    private fun getInvoiceOfCurrentOrder(): Boolean {
+        if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, ""))) {
+            return multipleInvoices.getValue(FastSave.getInstance().getString(ORDER_ID, ""))
+        }
+        return false
+    }
 }
