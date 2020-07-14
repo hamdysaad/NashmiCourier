@@ -66,6 +66,7 @@ const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
 
 class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, GoogleMap.OnInfoWindowClickListener {
+    private lateinit var nashmiMarker: Marker
 
     //views
     lateinit var rootView: View
@@ -147,18 +148,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 Log.d("TEstingUpdateLocation ", "lat " + it.latitude + " lng " + it.longitude)
                 myLatLng = LatLng(it.latitude, it.longitude)
 
+                if(!this::nashmiMarker.isInitialized)
                 addCourierMarker()
+                else
+                updateDriverMarker()
             }
         })
-//        sharedViewModel.updatedLocationLiveData.observe(requireActivity(), Observer {
-//            Log.d("TEstingUpdateLocation ", "triggered")
-//
-//            if (isAdded && it != null) {
-//                Log.d("TEstingUpdateLocation ", "lat " + it.latitude + " lng " + it.longitude)
-//                currentLatLng = LatLng(it.latitude, it.longitude)
-//                addMarkersOnMapAndAnimate()
-//            }
-//        })
 
     }
 
@@ -391,7 +386,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 showIssueInvoiceBtn()
             }
             3 -> {
-
+                showIssueInvoiceBtn()
             }
             4 -> {
                 showIssueInvoiceBtn()
@@ -574,8 +569,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         }
         when (response.order.orderType) {
             OrderType.SERVE.toString() -> {
-                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[status].toString()
-                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[status].toString()
+                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[status-2].toString()
+                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[status-2].toString()
 
             }
             OrderType.SEARCH.toString() -> {
@@ -643,17 +638,22 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     }
 
+    fun updateDriverMarker(){
+        nashmiMarker.isVisible = true
+        nashmiMarker.position = myLatLng
+    }
     private fun addCourierMarker() {
         if (!this::mMap.isInitialized)
             return
         if (!isLatLngEmptyOrNull(myLatLng)) {
-            mMap.clear()
-            mMap.addMarker(
-                    MarkerOptions()
-                            .position(myLatLng!!)
-                            .icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
 
-            )
+            val latLng = LatLng(myLatLng?.latitude!!, myLatLng?.longitude!!)
+            val markerOptions = MarkerOptions().position(latLng)
+            markerOptions.title(getString(R.string.you))
+            markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+            nashmiMarker = mMap.addMarker(markerOptions)
+            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+            nashmiMarker.isVisible = false
         }
     }
 
@@ -705,10 +705,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
     }
 
-    private fun needInvoice(orderType: String = response.order.orderType): Boolean {
-        if (orderStatus < 4) return false
-        when (orderType) {
-            OrderType.NORMAL.toString(), OrderType.GROCERY.toString(), OrderType.PHARMACY.toString(), OrderType.PACKAGE.toString() -> {
+    private fun needInvoice(): Boolean {
+        when (response.order.orderType) {
+            OrderType.NORMAL.toString(), OrderType.GROCERY.toString(), OrderType.PHARMACY.toString() -> {
                 // todo check if invoice is needed and already issued or not and do toast
                 if (getInvoiceOfCurrentOrder())
                     return false
