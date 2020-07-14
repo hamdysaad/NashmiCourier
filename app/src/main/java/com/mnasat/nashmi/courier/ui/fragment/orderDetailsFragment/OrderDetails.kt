@@ -30,7 +30,6 @@ import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
@@ -148,10 +147,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 Log.d("TEstingUpdateLocation ", "lat " + it.latitude + " lng " + it.longitude)
                 myLatLng = LatLng(it.latitude, it.longitude)
 
-                if(!this::nashmiMarker.isInitialized)
-                addCourierMarker()
+                if (!this::nashmiMarker.isInitialized)
+                    addCourierMarker()
                 else
-                updateDriverMarker()
+                    updateDriverMarker()
             }
         })
 
@@ -162,8 +161,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             if (isAdded && it != null) {
                 try {
                     tv_order_cost_driver_process_final!!.text = (it.toDouble() + response.order.finalTotal - response.order.deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-
-                    moveToNextStep(orderStatus)
 
                 } catch (ex: Exception) {
                     Sentry.captureException(ex)
@@ -214,9 +211,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 return@Observer
             }
 
-            if (!it.response.items.isNullOrEmpty())
-                initOrderItems(it)
-
             FastSave.getInstance().saveString(ORDER_ID, response.order?.id)
             FastSave.getInstance().saveObject(CLIENT_DATA, response)
             orderStatus = it.response.order.orderStatus
@@ -229,6 +223,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 else -> false
             }
 
+            if (!it.response.order.items.isNullOrEmpty())
+                initOrderItems()
             initUiBasedOnOrderType()
 
             setUi()
@@ -240,14 +236,14 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     }
 
-    private fun initOrderItems(it: GetDriverOrderStatesResponse) {
+    private fun initOrderItems() {
         orderItems.clear()
         extraStoresItems.clear()
-        for (i in 0 until it.response.order.items.size) {
-            if (it.response.order.items[i].extra)
-                extraStoresItems.add(it.response.order.items[i])
+        for (i in 0 until response.order.items.size) {
+            if (response.order.items[i].extra)
+                extraStoresItems.add(response.order.items[i])
             else
-                orderItems.add(it.response.order.items[i])
+                orderItems.add(response.order.items[i])
         }
         initOrderDetailsList()
         initExtraStoreOrderDetailsList()
@@ -255,23 +251,26 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun initOrderDetailsList() {
+
         rvDetails_final?.layoutManager = LinearLayoutManager(context)
+        rvDetails_final?.setHasFixedSize(false)
+
         val orderDetailsAdapter: OrderDetailsAdapter? = OrderDetailsAdapter(orderItems, requireActivity(), object : OrderDetailsAdapter.OnItemClickListener {
             override fun onOrderDetailsItemClick(pos: Int) {
             }
-        },
-                orderType = response.order?.orderType!!.toInt())
+        }, orderType = response.order?.orderType!!.toInt())
         rvDetails_final?.adapter = orderDetailsAdapter
     }
 
     private fun initExtraStoreOrderDetailsList() {
+
         rvExtraStoreItems_final?.layoutManager = LinearLayoutManager(context)
         rvExtraStoreItems_final?.setHasFixedSize(false)
 
         val extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = OrderDetailsAdapter(extraStoresItems, requireContext(), object : OrderDetailsAdapter.OnItemClickListener {
             override fun onOrderDetailsItemClick(pos: Int) {
             }
-        })
+        }, orderType = response.order?.orderType!!.toInt())
         rvExtraStoreItems_final?.adapter = extraStoreOrderDetailsAdapter
     }
 
@@ -419,6 +418,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
 
         }
+
+        (activity as MainActivity).setFloatingButtonVisibility(false)
+        (activity as MainActivity).showOrHideNotificationButton(true)
+        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response?.order?.orderNumber)
         if (response.order?.deliveryFeeAfterDiscount != response.order?.deliveryFee)
             tv_order_cost_driver_process_final.text = (response.order?.deliveryFee).toString().plus(" ").plus(getString(R.string.sar))
         else
@@ -569,8 +572,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         }
         when (response.order.orderType) {
             OrderType.SERVE.toString() -> {
-                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[status-2].toString()
-                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[status-2].toString()
+                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[status - 2].toString()
+                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[status - 2].toString()
 
             }
             OrderType.SEARCH.toString() -> {
@@ -638,10 +641,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     }
 
-    fun updateDriverMarker(){
+    fun updateDriverMarker() {
         nashmiMarker.isVisible = true
         nashmiMarker.position = myLatLng
     }
+
     private fun addCourierMarker() {
         if (!this::mMap.isInitialized)
             return
@@ -914,11 +918,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onResume() {
         super.onResume()
-        (activity as MainActivity).setFloatingButtonVisibility(false)
-        (activity as MainActivity).showOrHideNotificationButton(true)
-        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response?.order?.orderNumber)
         getOrderDetails()
-
     }
 
     private fun showIssueInvoiceBtn() {
