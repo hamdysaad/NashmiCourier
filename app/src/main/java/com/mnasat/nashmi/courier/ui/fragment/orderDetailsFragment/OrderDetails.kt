@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
@@ -16,11 +17,13 @@ import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.Listener
+import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.maps.model.MarkerOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
@@ -149,10 +152,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
         assignOnClicks()
     }
 
+
     private fun observeLocationUpdates() {
         sharedViewModel.updatedLocationLiveData.observe(requireActivity(), Observer {
-            if (isAdded && it != null)
+            if (isAdded && it != null) {
                 currentLatLng = LatLng(it.latitude, it.longitude)
+                addMarkersOnMapAndAnimate()
+            }
         })
 
     }
@@ -198,6 +204,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
                 PaymentType.Cash -> true
                 else -> false
             }
+            addMarkersOnMapAndAnimate()
 
 
         })
@@ -205,6 +212,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
     }
 
     private fun observeSocketResponses() {
+        model.socketErrorType.observe(viewLifecycleOwner, Observer {
+            if (it != null && it == DISALLOWED_OPERATION) {
+                Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
+                finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
+            }
+        })
         model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             if (it) {
                 finishOrder()
@@ -311,7 +325,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
                 }
                 if (!isDriverInRange(currentLatLng!!.latitude,
                                 currentLatLng!!.longitude, response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)) {
-                    doToast(activity!!, getString(R.string.change_status_customer))
+                    doToast(requireActivity(), getString(R.string.change_status_customer))
                     return
                 }
             }
@@ -456,31 +470,58 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener {
 
     }
 
-    private fun addCourierMarker(courierLatLng: LatLng) {
-        mMap.addMarker(
-                MarkerOptions()
-                        .position(courierLatLng)
-                        .icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
-
-        )
+    fun addMarkersOnMapAndAnimate() {
+        addStoreMarker()
+        addUserMarker()
+        addCourierMarker()
+        animateToAvailableMarkers()
     }
 
-    private fun addUserMarker(userLatLng: LatLng) {
-        mMap.addMarker(
-                MarkerOptions()
-                        .position(userLatLng)
-                        .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
+    private fun animateToAvailableMarkers() {
+        val builder = LatLngBounds.Builder()
+        if (!isLatLngEmptyOrNull(currentLatLng))
+            builder.include(currentLatLng)
 
-        )
+
+        if (!isLatLngEmptyOrNull(LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)))
+            builder.include(LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude))
+
+        if (!isLatLngEmptyOrNull(LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)))
+            builder.include(LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude))
+
+
+        mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
+
     }
 
-    private fun addStoreMarker(storeLatLng: LatLng) {
-        mMap.addMarker(
-                MarkerOptions()
-                        .position(storeLatLng)
-                        .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
+    private fun addCourierMarker() {
+        if (!isLatLngEmptyOrNull(currentLatLng))
+            mMap.addMarker(
+                    MarkerOptions()
+                            .position(currentLatLng!!)
+                            .icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
 
-        )
+            )
+    }
+
+    private fun addUserMarker(userLatLng: LatLng? = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)) {
+        if (!isLatLngEmptyOrNull(userLatLng))
+            mMap.addMarker(
+                    MarkerOptions()
+                            .position(userLatLng!!)
+                            .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
+
+            )
+    }
+
+    private fun addStoreMarker(storeLatLng: LatLng? = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)) {
+        if (!isLatLngEmptyOrNull(storeLatLng))
+            mMap.addMarker(
+                    MarkerOptions()
+                            .position(storeLatLng!!)
+                            .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
+
+            )
     }
 
     private fun goBack() {

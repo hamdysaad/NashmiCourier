@@ -301,7 +301,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         if (activity != null) {
             try {
                 observeIssueInvoiceUpdate()
-                observeDriverCurrentLocationUpdate()
             } catch (e: KotlinNullPointerException) {
 
             }
@@ -877,40 +876,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         })
     }
 
-    private fun observeDriverCurrentLocationUpdate() {
-        sharedViewModel.updatedLocationLiveData.observe(requireActivity(), Observer {
-            if (isAdded && it != null) {
-                currentLatLng = LatLng(it.latitude, it.longitude)
-                map?.clear()
-
-                when {
-                    step > 2 -> if (isAdded && !isRemoving && currentLatLng != null && dropOffItemLocation != null && map != null) {
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_shgardi_current_location, CURRENT_LOCATION_MARKER)
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_user, DROP_OFF_LOCATION_MARKER)
-
-                        Log.d(TAG, "Current location is updated,Lat: "
-                                + currentLatLng!!.latitude
-                                + " Lng: "
-                                + currentLatLng!!.longitude
-                                + ","
-                                + " Step: " + step)
-
-                    }
-                    else -> if (isAdded && !isRemoving && currentLatLng != null && pickupItemLocation != null && map != null) {
-                        mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_shgardi_current_location, CURRENT_LOCATION_MARKER)
-                        mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_store_new, DROP_OFF_LOCATION_MARKER)
-
-                        Log.d(TAG, "Current location is updated,Lat: "
-                                + currentLatLng!!.latitude
-                                + " Lng: "
-                                + currentLatLng!!.longitude
-                                + ","
-                                + " Step: " + step)
-                    }
-                }
-            }
-        })
-    }
 
     private fun observeIssueInvoiceUpdate() {
         sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
@@ -953,10 +918,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
     }
 
-    override fun onStop() {
-        super.onStop()
-        isDirectionDrawn = false
-    }
+
 
     fun resetChatBadgeMessages() {
         numberOfMessages = 0

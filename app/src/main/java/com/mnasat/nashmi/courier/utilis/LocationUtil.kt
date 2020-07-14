@@ -11,6 +11,7 @@ import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkLocationPermissions
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
@@ -83,4 +84,20 @@ fun removeTestProvider(lm: LocationManager) {
 
 fun isMockLocation(location: Location):Boolean{
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2 && location != null && location.isFromMockProvider()
+}
+
+fun isLocationEmpty(location: Location): Boolean {
+    return location.latitude == 0.0 && location.longitude == 0.0
+}
+
+fun isLocationEmptyOrNull(location: Location?): Boolean {
+    return location == null || location.latitude == 0.0 || location.longitude == 0.0
+}
+
+fun isLatLngEmpty(latLng: LatLng): Boolean {
+    return latLng.latitude == 0.0 && latLng.longitude == 0.0
+}
+
+fun isLatLngEmptyOrNull(latLng: LatLng?): Boolean {
+    return latLng == null || latLng.latitude == 0.0 || latLng.longitude == 0.0
 }
