@@ -113,12 +113,16 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
+            if(queueList.isNullOrEmpty())
+                return@Observer
             displayQueueOrders(queueList)
             // Hide swipe to refresh icon animation
 //            swipeRefresh.isRefreshing = false
         })
 
         MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
+            if(queueList.isNullOrEmpty())
+                return@Observer
             displayQueueOrders(queueList)
             // Hide swipe to refresh icon animation
 //            swipeRefresh.isRefreshing = false
