@@ -1,20 +1,14 @@
 package com.mnasat.nashmi.courier.ui.activity.order_details
 
 import android.annotation.SuppressLint
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.location.*
-import android.os.Bundle
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.LatLng
+import android.location.Criteria
+import android.location.Location
 import android.location.LocationListener
-import androidx.recyclerview.widget.LinearLayoutManager
+import android.location.LocationManager
+import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
@@ -22,15 +16,22 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
@@ -40,7 +41,6 @@ import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkNetworkPermission
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
-import java.lang.Exception
 import java.math.BigDecimal
 
 const val USER_CURRENT_LOCATION_TYPE = 1
@@ -231,147 +231,151 @@ class OrderDetailsActivity : BaseActivity(),
 
     @SuppressLint("SetTextI18n")
     private fun setUserData() {
-        if (user != null) {
+        try {
+            if (user != null) {
 
-            if (user!!.order != null && user!!.order.orderType != null) {
-                when {
-                    user!!.order.orderType == EXTRA_FEES -> {
-                        setServiceColor(R.color.dark_pink, R.drawable.close_order_pink_bg)
-                        hideViews()
+                if (user!!.order != null && user!!.order.orderType != null) {
+                    when {
+                        user!!.order.orderType == EXTRA_FEES -> {
+                            setServiceColor(R.color.dark_pink, R.drawable.close_order_pink_bg)
+                            hideViews()
+                        }
+                        user!!.order.orderType == ORDER_PACKAGE -> {
+                            setServiceColor(R.color.international_orange, R.drawable.close_order_orange_bg)
+                        }
+
+                        user!!.order.orderType == SPECIAL_ORDER -> {
+                            setServiceColor(R.color.selective_yellow, R.drawable.close_order_selective_yellow_bg)
+                            hideViews()
+                        }
+
+                        user!!.order.orderType == OrderType.MERCHANT.toString() -> {
+                            setServiceColor(R.color.brightMaroon, R.drawable.close_order_bright_marron_bg)
+                            setContainersBackground(subTotalContainer, R.drawable.sum_bg_blush)
+                        }
                     }
-                    user!!.order.orderType == ORDER_PACKAGE -> {
-                        setServiceColor(R.color.international_orange, R.drawable.close_order_orange_bg)
+                }
+
+                if (user!!.order != null && user!!.order.extraFee > 0.0) {
+                    extraFeesContainer.visibility = View.VISIBLE
+                    tvExtraFees.text = user!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
+                }
+
+                if (user!!.order != null && user!!.order.storeDiscount != null) {
+                    tvStoreDiscountValue.text = user!!.order.storeDiscount.toString().plus(" ").plus(getString(R.string.sar))
+                }
+
+                if (user!!.order != null && user!!.order.storeReceivables != null
+                        && user!!.order.orderType == OrderType.MERCHANT.toString()) {
+                    storeReceivablesContainer.visibility = View.VISIBLE
+                    tvStoreReceivablesValue.text = if (user!!.order.storeReceivables > 0) user!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar)) else " 0 ".plus(getString(R.string.sar))
+                }
+
+
+                if (user!!.user != null) {
+                    if (user!!.user.fullName != null) {
+                        tvName.text = user!!.user.fullName
+                        tvRating.text = round(user!!.user.rate.toFloat(), 1).toString()
+
                     }
 
-                    user!!.order.orderType == SPECIAL_ORDER -> {
-                        setServiceColor(R.color.selective_yellow, R.drawable.close_order_selective_yellow_bg)
-                        hideViews()
-                    }
-
-                    user!!.order.orderType == OrderType.MERCHANT.toString() -> {
-                        setServiceColor(R.color.brightMaroon, R.drawable.close_order_bright_marron_bg)
-                        setContainersBackground(subTotalContainer, R.drawable.sum_bg_blush)
+                    if (user!!.user.profilePictureUrl != null && user!!.user.profilePictureUrl.isNotEmpty()) {
+                        Picasso.get().load(imageBaseUrl + user!!.user.profilePictureUrl).into(ivUserPhoto)
                     }
                 }
-            }
-
-            if (user!!.order != null && user!!.order.extraFee > 0.0) {
-                extraFeesContainer.visibility = View.VISIBLE
-                tvExtraFees.text = user!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
-            }
-
-            if (user!!.order != null && user!!.order.storeDiscount != null) {
-                tvStoreDiscountValue.text = user!!.order.storeDiscount.toString().plus(" ").plus(getString(R.string.sar))
-            }
-
-            if (user!!.order != null && user!!.order.storeReceivables != null
-                    && user!!.order.orderType == OrderType.MERCHANT.toString()) {
-                storeReceivablesContainer.visibility = View.VISIBLE
-                tvStoreReceivablesValue.text = if (user!!.order.storeReceivables > 0) user!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar)) else " 0 ".plus(getString(R.string.sar))
-            }
+                tvPickUp.text = user!!.order.pickupGeoLocation
+                tvDestination.text = user!!.order.dropOffGeoLocation
+                var calculatedPlaceDistance: BigDecimal? = null
 
 
-            if (user!!.user != null) {
-                if (user!!.user.fullName != null) {
-                    tvName.text = user!!.user.fullName
-                    tvRating.text = round(user!!.user.rate.toFloat(), 1).toString()
+                if (user?.order?.price == null || user?.order?.price!! == INVOICE_NOT_ISSUED.toDouble()) {
+                    tvOrderPrice.isEnabled = true
+                    tvOrderPrice.text = getString(R.string.set_a_price)
+                    tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
+                } else {
+                    tvOrderPrice.isEnabled = false
+                    tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
+                    tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
+                }
+                if (user!!.distance != null)
+                    calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
+                else
+                    calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
 
+                if (user!!.order != null) {
+                    tvDeliveryFees.text = user!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+
+                    if (user!!.order.orderStatus == 2 || user!!.order.orderStatus == 3 || user!!.order.orderStatus == 4 || user!!.order.orderStatus == 5) {
+                        ibCall.visibility = View.VISIBLE
+                    }
+
+                    storeLatLng = LatLng(user!!.order.pickupLocation!!.latitude, user!!.order.pickupLocation!!.longitude)
+                    clientLatLng = LatLng(user!!.order.dropOffLocation!!.latitude, user!!.order.dropOffLocation!!.longitude)
+
+                    if (user?.order?.extraStoreFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD) {
+                        tvExtraStoresDummy.visibility = View.VISIBLE
+                        rvExtraStoreItems.visibility = View.VISIBLE
+                        extraStoresContainer.visibility = View.VISIBLE
+                        tvExtraStoreFees.text = user?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
+                    }
+                    storeLocationLiveData.postValue(storeLatLng)
+                    clientLocationLiveData.postValue(clientLatLng)
                 }
 
-                if (user!!.user.profilePictureUrl != null && user!!.user.profilePictureUrl.isNotEmpty()) {
-                    Picasso.get().load(imageBaseUrl + user!!.user.profilePictureUrl).into(ivUserPhoto)
-                }
-            }
-            tvPickUp.text = user!!.order.pickupGeoLocation
-            tvDestination.text = user!!.order.dropOffGeoLocation
-            var calculatedPlaceDistance: BigDecimal? = null
 
-
-            if (user?.order?.price == null || user?.order?.price!! == INVOICE_NOT_ISSUED.toDouble()) {
-                tvOrderPrice.isEnabled = true
-                tvOrderPrice.text = getString(R.string.set_a_price)
-                tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
-            } else {
-                tvOrderPrice.isEnabled = false
-                tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
-                tvOrderPrice.text = user?.order?.price.toString().plus(" ").plus(getString(R.string.sar))
-            }
-            if (user!!.distance != null)
-                calculatedPlaceDistance = round(user!!.distance.toFloat(), 2)
-            else
-                calculatedPlaceDistance = round(user!!.order.distance.toFloat(), 2)
-
-            if (user!!.order != null) {
-                tvDeliveryFees.text = user!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
-
-                if (user!!.order.orderStatus == 2 || user!!.order.orderStatus == 3 || user!!.order.orderStatus == 4 || user!!.order.orderStatus == 5) {
-                    ibCall.visibility = View.VISIBLE
+                if (user?.order!!.price != null && user?.order!!.price.toDouble() !=
+                        INVOICE_NOT_ISSUED.toDouble()) {
+                    totalPrice = user?.order!!.deliveryFee +
+                            user?.order!!.price +
+                            user?.order!!.extraFee.toFloat() +
+                            user!!.order.extraStoreFee
+                } else {
+                    totalPrice = user?.order!!.deliveryFee + user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
                 }
 
-                storeLatLng = LatLng(user!!.order.pickupLocation!!.latitude, user!!.order.pickupLocation!!.longitude)
-                clientLatLng = LatLng(user!!.order.dropOffLocation!!.latitude, user!!.order.dropOffLocation!!.longitude)
-
-                if (user?.order?.extraStoreFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD) {
-                    tvExtraStoresDummy.visibility = View.VISIBLE
-                    rvExtraStoreItems.visibility = View.VISIBLE
-                    extraStoresContainer.visibility = View.VISIBLE
-                    tvExtraStoreFees.text = user?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
+                //there is a discount
+                if (user!!.order.deliveryFeeAfterDiscount != user!!.order.deliveryFee
+                        && user!!.order.orderType != OrderType.MERCHANT.toString()) {
+                    tvCashRequirment.visibility = View.VISIBLE
+                    dummyPromoCost.visibility = View.VISIBLE
+                    textView9.visibility = View.VISIBLE
+                    tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                    val discount = user?.order!!.deliveryFee - user!!.order.deliveryFeeAfterDiscount
+                    tvPromoCost.text = (discount).toString().plus(" ").plus(getString(R.string.sar))
                 }
-                storeLocationLiveData.postValue(storeLatLng)
-                clientLocationLiveData.postValue(clientLatLng)
-            }
 
-
-            if (user?.order!!.price != null && user?.order!!.price.toDouble() !=
-                    INVOICE_NOT_ISSUED.toDouble()) {
-                totalPrice = user?.order!!.deliveryFee +
-                        user?.order!!.price +
-                        user?.order!!.extraFee.toFloat() +
-                        user!!.order.extraStoreFee
-            } else {
-                totalPrice = user?.order!!.deliveryFee + user?.order!!.extraFee.toFloat() + user!!.order.extraStoreFee
-            }
-
-            //there is a discount
-            if (user!!.order.deliveryFeeAfterDiscount != user!!.order.deliveryFee
-                    && user!!.order.orderType != OrderType.MERCHANT.toString()) {
-                tvCashRequirment.visibility = View.VISIBLE
-                dummyPromoCost.visibility = View.VISIBLE
-                textView9.visibility = View.VISIBLE
+                //sub total , final total
+                tvOrderSum.text = user!!.order.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
                 tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-                val discount = user?.order!!.deliveryFee - user!!.order.deliveryFeeAfterDiscount
-                tvPromoCost.text = (discount).toString().plus(" ").plus(getString(R.string.sar))
-            }
-
-            //sub total , final total
-            tvOrderSum.text = user!!.order.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
-            tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
 
 
-            if (user?.order?.notes != null && user!!.order?.notes!!.isNotEmpty()) {
-                tvNotes.visibility = View.VISIBLE
-                tvNotesDummy.visibility = View.VISIBLE
-                tvNotes.text = user?.order?.notes
-            }
-
-
-            tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
-
-            extraStoresItems.clear()
-            orderItems.clear()
-
-            if (user!!.order.items != null) {
-                for (i in 0 until user!!.order.items.size) {
-                    if (user!!.order.items[i].extra) {
-                        extraStoresItems.add(user!!.order.items[i])
-                    } else {
-                        orderItems.add(user!!.order.items[i])
-                    }
+                if (user?.order?.notes != null && user!!.order?.notes!!.isNotEmpty()) {
+                    tvNotes.visibility = View.VISIBLE
+                    tvNotesDummy.visibility = View.VISIBLE
+                    tvNotes.text = user?.order?.notes
                 }
-                initListItems(orderItems)
-                initExtraStoreOrderDetailsList(extraStoresItems)
-            }
 
+
+                tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
+
+                extraStoresItems.clear()
+                orderItems.clear()
+
+                if (user!!.order.items != null) {
+                    for (i in 0 until user!!.order.items.size) {
+                        if (user!!.order.items[i].extra) {
+                            extraStoresItems.add(user!!.order.items[i])
+                        } else {
+                            orderItems.add(user!!.order.items[i])
+                        }
+                    }
+                    initListItems(orderItems)
+                    initExtraStoreOrderDetailsList(extraStoresItems)
+                }
+
+            }
+        } catch (e: Exception) {
+           
         }
     }
 
