@@ -18,6 +18,7 @@ import androidx.activity.addCallback
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyOrdersRecyclerAdapter
+import com.mnasat.nashmi.courier.data.Order
 import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -95,7 +96,8 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
             progressBar.visibility = View.GONE
             when {
                 it.response.items.size > 0 -> {
-                    myOrdersList.addAll(it.response.items)
+                    val oldOrders = it.response.items.filterNot { it.orderStatus in Order.ASSIGNING_DRIVER..Order.Delivering }
+                    myOrdersList.addAll(oldOrders)
                     myOrdersAdapter?.notifyDataSetChanged()
                     if (it.response.hasNextPage) {
                         isHasNextPage = true
