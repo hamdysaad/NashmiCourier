@@ -1,0 +1,11 @@
+package com.mnasat.nashmi.courier.revamp.order
+
+object OrderType {
+    const val NORMAL = 1
+    const val PACKAGE = 2
+    const val SERVE = 3
+    const val SEARCH = 4
+    const val MERCHANT = 5
+    const val GROCERY = 6
+    const val PHARMACY = 7
+}

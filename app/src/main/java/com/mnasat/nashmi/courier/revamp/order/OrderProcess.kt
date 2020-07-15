@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.order
 
-class OrderProcess() {
+class OrderProcess(val orderRepo: OrderRepo) {
 
     private var currentStep : AbstractOrderStep? = null
 

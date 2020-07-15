@@ -51,6 +51,7 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
+import com.mnasat.nashmi.courier.revamp.order.OrderContants
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
@@ -100,6 +101,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import org.json.JSONObject
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 import kotlin.coroutines.CoroutineContext
 
@@ -139,6 +141,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener {
+
+    val model by viewModel<HomeViewModel> ()
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
@@ -491,7 +495,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun loadInitialAPI() {
 
         //general config
-        val model = HomeViewModel()
+
         model.getGeneralConfiguration()
         model.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response!!
@@ -1272,6 +1276,21 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         user.nationalId = it.nationalId
         PrefsUtils.setUserInfo(user, this!!)
 
+    }
+
+    fun navigateToOrderProcessFragment(orderId: String?) {
+        navController?.navigate(R.id.orderProcessFragment , Bundle().apply {
+
+            putString(OrderContants.EXTRA_ORDER_ID , orderId)
+
+        })
+    }
+
+    fun navigateToMapOrderDetailsFragment(orderId: String) {
+        navController?.popBackStack()
+        navController?.navigate(R.id.homeFragment, Bundle().apply {
+            putString(ORDER_ID_LIST_QUEUE, orderId)
+        })
     }
 }
 

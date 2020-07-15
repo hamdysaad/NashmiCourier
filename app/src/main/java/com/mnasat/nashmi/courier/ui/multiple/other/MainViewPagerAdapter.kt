@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment
 
 
 class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private val context: Context) : FragmentStatePagerAdapter(fm) {
+    
     private var orderPanel = OrderPanelFragment()
     private var runningOrder = RunningOrdersFragment()
     private var map = HomeFragment()

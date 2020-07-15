@@ -1,9 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.order.order_process
 
 
-/*import com.oguzdev.circularfloatingactionmenu.library.FloatingActionButton
-import com.oguzdev.circularfloatingactionmenu.library.FloatingActionMenu
-import com.oguzdev.circularfloatingactionmenu.library.SubActionButton*/
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -26,6 +24,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
@@ -43,6 +42,7 @@ import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.data.multipleInvoices
+import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
@@ -52,8 +52,13 @@ import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.revamp.order.OrderContants
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
@@ -75,6 +80,8 @@ import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.vi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 const val ORDER_PRICE = "-1.0"
@@ -91,7 +98,7 @@ const val SPECIAL_ORDER = "4"
 const val COMPLETE_ORDER = 6
 const val FINISH = 4
 
-class OrderProcessFragment : androidx.fragment.app.Fragment()
+class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding>()
         , OnMapReadyCallback
         , Listener
         , ChangeDriverStatusCustomDialog.ChangeStatusListener
@@ -100,6 +107,153 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         , GoogleMap.OnInfoWindowClickListener
         , OrderDetailsAdapter.OnItemClickListener {
 
+
+
+    private val TAG = OrderProcessFragment::class.java.simpleName
+
+    private var job: Job? = null
+    private var map: GoogleMap? = null
+    val model by viewModel<OrderDetailsViewModel>()
+    private lateinit var sharedViewModel: SharedViewModel
+    private lateinit var mainActivityViewModel: MainActivityViewModel
+    lateinit var easyWayLocation: EasyWayLocation
+    private var lati: Double? = null
+    private var longi: Double? = null
+    var orderId: String? = null
+    var step = 1
+    private var orderStep = MutableLiveData<Int>()
+    var status = 0
+    private var orderStatus = MutableLiveData<Int>()
+    private var mListener: OnOrderProcessFragmentInteract? = null
+    var isDirectionDrawn = false
+    var oldLocationLat: Double? = null
+    var oldLocationLong: Double? = null
+    var clientPhoneNumber: String? = null
+    var updateOrderStatusModel = UpdateOrderStatusModel()
+    var tvOrderPrice: TextView? = null
+    var pickupItemLocation: LatLng? = null
+    var dropOffItemLocation: LatLng? = null
+    private var mapMarker: Marker? = null
+    private var observeOrderDetails = MutableLiveData<Response>()
+    private var response = Response()
+    var clientName: String? = null
+    var orderPrice: String = ORDER_PRICE
+    var deliveryFee: String = DELIVERY_FEE
+    var userData: Response? = null
+    var args: Bundle? = null
+    lateinit var rootView: View
+    val imageBaseUrl = NetworkConstants.getBaseUrl() + "identity/"
+    var locationName = ""
+    var orderItems: ArrayList<Item> = ArrayList()
+    var extraStoresItems: ArrayList<Item> = ArrayList()
+
+    private var numberOfMessages = 0
+    val orderProcessViewModel by viewModels<OrderProcessViewModel>()
+    private var orderNumber: String? = null
+    private var userId: String = ""
+    private var userName: String = ""
+    private var extraStoreFee: Double = 0.0
+
+    var orderPaymentType = -1
+    var isCash = true
+
+    var isPaid = false
+    var isDeliveredToCustomer = false
+    private var extraFee = 0.0
+    private var orderType = NORMAL_ORDER
+    private var isExpanded: Boolean = false
+    private var deliveryFeeAfterDiscount = 0.0
+    private var isThereDiscount: Boolean = false
+    private var currentLatLng: LatLng? = null
+    private var orderDetailsAdapter: OrderDetailsAdapter? = null
+    private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
+    private var userImage = ""
+    var totalPrice = 0.0
+
+
+
+    override val layoutRes: Int
+        get() = R.layout.fragment_order_process
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        //Ger Order ID
+        arguments ?: showErrorMsgDialog("order not found") //TODO() will be replaced with string res
+
+        val orderId =  arguments?.getString(OrderContants.EXTRA_ORDER_ID)
+
+        if(orderId != null){
+            model.fetchOrder(orderId)
+        }else
+            arguments ?: showErrorMsgDialog("order not found") //TODO() will be replaced with string res
+
+    }
+
+    override fun initUI(savedInstanceState: Bundle?) {
+
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
+        mapFragment!!.getMapAsync(this)
+        job = Job()
+
+        tvOrderPrice = rootView.findViewById(R.id.tv_order_cost_driver_process)
+
+        if (arguments?.getSerializable(LOCATION) != null) {
+            response = arguments?.getSerializable(LOCATION) as Response
+            observeOrderDetails.postValue(response)
+        }
+
+        easyWayLocation = EasyWayLocation(activity)
+        easyWayLocation.setListener(this)
+    }
+
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+
+        sharedViewModel = ViewModelProviders.of(requireActivity()).get(SharedViewModel::class.java)
+        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+
+//        model.listenSocketMethods()
+
+        if (NetworkingUtils.isNetworkConnected)
+            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+        else
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
+        observeMethods()
+
+
+        if (activity != null) {
+            try {
+                observeIssueInvoiceUpdate()
+                observeDriverCurrentLocationUpdate()
+            } catch (e: KotlinNullPointerException) {
+
+            }
+        }
+
+       /* model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+            if (it != null) {
+                finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
+            }
+        })
+
+        model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+            if (it != null) {
+                finishOrder()
+                doToast(requireContext(), getString(R.string.order_canceled_from_store))
+                mListener?.onOrderProcessFragmentInteract()
+            }
+        })
+
+        observeOrderDetails.observe(viewLifecycleOwner, Observer {
+            if (it != null) {
+                setUiData()
+            }
+        })*/
+    }
 
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
@@ -127,19 +281,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         }
     }
 
-
-    var isPaid = false
-    var isDeliveredToCustomer = false
-    private var extraFee = 0.0
-    private var orderType = NORMAL_ORDER
-    private var isExpanded: Boolean = false
-    private var deliveryFeeAfterDiscount = 0.0
-    private var isThereDiscount: Boolean = false
-    private var currentLatLng: LatLng? = null
-    private var orderDetailsAdapter: OrderDetailsAdapter? = null
-    private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
-    private var userImage = ""
-    var totalPrice = 0.0
 
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
@@ -213,124 +354,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         oldLocationLong = easyWayLocation.longitude
     }
 
-    private val TAG = OrderProcessFragment::class.java.simpleName
-
-    private var job: Job? = null
-    private var map: GoogleMap? = null
-    private lateinit var model: OrderProcessViewModel
-    private lateinit var sharedViewModel: SharedViewModel
-    private lateinit var mainActivityViewModel: MainActivityViewModel
-    lateinit var easyWayLocation: EasyWayLocation
-    private var lati: Double? = null
-    private var longi: Double? = null
-    var orderId: String? = null
-    var step = 1
-    private var orderStep = MutableLiveData<Int>()
-    var status = 0
-    private var orderStatus = MutableLiveData<Int>()
-    private var mListener: OnOrderProcessFragmentInteract? = null
-    var isDirectionDrawn = false
-    var oldLocationLat: Double? = null
-    var oldLocationLong: Double? = null
-    var clientPhoneNumber: String? = null
-    var updateOrderStatusModel = UpdateOrderStatusModel()
-    var tvOrderPrice: TextView? = null
-    var pickupItemLocation: LatLng? = null
-    var dropOffItemLocation: LatLng? = null
-    private var mapMarker: Marker? = null
-    private var observeOrderDetails = MutableLiveData<Response>()
-    private var response = Response()
-    var clientName: String? = null
-    var orderPrice: String = ORDER_PRICE
-    var deliveryFee: String = DELIVERY_FEE
-    var userData: Response? = null
-    var args: Bundle? = null
-    lateinit var rootView: View
-    val imageBaseUrl = NetworkConstants.getBaseUrl() + "identity/"
-    var locationName = ""
-    var orderItems: ArrayList<Item> = ArrayList()
-    var extraStoresItems: ArrayList<Item> = ArrayList()
-
-    private var numberOfMessages = 0
-    val orderProcessViewModel by viewModels<OrderProcessViewModel>()
-    private var orderNumber: String? = null
-    private var userId: String = ""
-    private var userName: String = ""
-    private var extraStoreFee: Double = 0.0
-
-    var orderPaymentType = -1
-    var isCash = true
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        //       (activity as MainActivity).launchServiceThroughBroadcast()
-    }
-
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        rootView = inflater.inflate(R.layout.fragment_order_process, null)
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
-        mapFragment!!.getMapAsync(this)
-        job = Job()
-
-        tvOrderPrice = rootView.findViewById(R.id.tv_order_cost_driver_process)
-
-        if (arguments?.getSerializable(LOCATION) != null) {
-            response = arguments?.getSerializable(LOCATION) as Response
-            observeOrderDetails.postValue(response)
-        }
-
-        easyWayLocation = EasyWayLocation(activity)
-        easyWayLocation.setListener(this)
-
-        return rootView
-    }
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-        model = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
-        sharedViewModel = ViewModelProviders.of(requireActivity()).get(SharedViewModel::class.java)
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
-        model.listenSocketMethods()
-
-        if (NetworkingUtils.isNetworkConnected)
-            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
-        else
-            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-
-        observeMethods()
-
-
-        if (activity != null) {
-            try {
-                observeIssueInvoiceUpdate()
-                observeDriverCurrentLocationUpdate()
-            } catch (e: KotlinNullPointerException) {
-
-            }
-        }
-
-        model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                finishOrder()
-                mListener?.onOrderProcessFragmentInteract()
-            }
-        })
-
-        model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                finishOrder()
-                doToast(requireContext(), getString(R.string.order_canceled_from_store))
-                mListener?.onOrderProcessFragmentInteract()
-            }
-        })
-
-        observeOrderDetails.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                setUiData()
-            }
-        })
-    }
-
     private fun observeMethods() {
         observeDriverStateLiveData()
         observeSocketError()
@@ -344,7 +367,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun observeUserOrderPaidConfirmation() {
-        model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
+        /*model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             Log.d(TAG, "Socket: userOrderPaidConfirmation")
             if (it)
                 isPaid = true
@@ -354,11 +377,11 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 //            includeOrderPayWalletStatus.visibility = View.VISIBLE
             // load data again from server
             mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
-        })
+        })*/
     }
 
     private fun observeUserPaymentMethod() {
-        model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
+       /* model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             try {
                 if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
@@ -372,18 +395,18 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
             }
 
-        })
+        })*/
     }
 
     private fun observeUserOrderDeliveredConfirmation() {
-        model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
+       /* model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
             Log.d(TAG, "Socket: userOrderDeliveredConfirmation")
 //            includeOrderPayWalletStatus.visibility = View.GONE
 //            tvClientConfirmOrder.visibility = View.GONE
             // load data again from server
             isDeliveredToCustomer = true
             mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
-        })
+        })*/
     }
 
 
@@ -400,6 +423,8 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         FastSave.getInstance().saveObject(CLIENT_DATA, response)
         if (orderType != SPECIAL_ORDER)
             step_view_order_process.go(step, true)
+
+
         btnChangeStatus.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[0].toString()
 
 
@@ -611,7 +636,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                     step++
                     val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
                     changeDriverStatusCustomDialog.showDialog(requireActivity(), this)
-                    model.subscribeSocketError()
+//                    model.subscribeSocketError()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -702,7 +727,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
                         }
                         cancelOrder.cancellationReasonId = "" + reason.id
 
-                        model.sendCancelReason(cancelOrder)
+//                        model.sendCancelReason(cancelOrder)
                         finishOrder()
                         mListener?.onOrderProcessFragmentInteract()
                     }
@@ -714,7 +739,27 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun observeDriverStateLiveData() {
-        mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
+
+        model.orderDetailsRes.observe(viewLifecycleOwner , Observer {
+            model.orderDetailsRes.observe(viewLifecycleOwner, Observer {
+
+                hideDialogLoading()
+
+                when(it.status){
+                    Status.LOADING -> showDialogLoading()
+                    Status.SUCCESS -> {
+                        bindOrderDetailsView(it.data)
+                    }
+
+                    Status.ERROR -> showErrorMsgDialog(it.message)
+                }
+            })
+        })
+
+
+
+
+       /* model.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
 
             if (it == null) {
                 return@Observer
@@ -908,7 +953,13 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
             }
 
-        })
+        })*/
+    }
+
+    private fun bindOrderDetailsView(data: OrderModel?) {
+
+        Timber.e(data?.buyerId)
+        //TODO("Not yet implemented")
     }
 
 
@@ -972,7 +1023,9 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
                     }
 
-                } else {
+                }
+
+                else {
                     if (it == COMPLETE_ORDER) {
                         if (NetworkingUtils.isNetworkConnected) {
                             if (orderId.isNullOrEmpty())
@@ -1071,7 +1124,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             updateOrderStatusModel.orderId = response?.order?.id
             Log.d(TAG, "Status " + updateOrderStatusModel.status)
             Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+//            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
         }
 
         if (orderType == SPECIAL_ORDER && !isWithRestrictions && !isFromDashBoard) {
@@ -1080,7 +1133,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
             updateOrderStatusModel.orderId = response?.order?.id
             Log.d(TAG, "Status " + updateOrderStatusModel.status)
             Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
-            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+//            model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
         }
 
         updateOrderStatusOnUI()
@@ -1114,33 +1167,33 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun observeSocketUpdateOrderStatus() {
-        model.orderStatusResponse.observe(viewLifecycleOwner, Observer {
+     /*   model.orderStatusResponse.observe(viewLifecycleOwner, Observer {
             return@Observer
             Log.d(TAG, "Socket: Order updated")
             step++
             updateOrderState(false, true)
-        })
+        })*/
     }
 
     private fun observeSocketOrderClosedBySystem() {
-        model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
+      /*  model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
             if (it) {
                 sharedViewModel.orderCancelledBySystemLiveData.value = false
                 doToast(requireContext(), getString(R.string.order_canceled_by_support))
                 finishOrder()
                 mListener?.onOrderProcessFragmentInteract()
             }
-        })
+        })*/
     }
 
     private fun observeSocketError() {
-        model.socketErrorType.observe(viewLifecycleOwner, Observer {
+       /* model.socketErrorType.observe(viewLifecycleOwner, Observer {
             if (it != null && it == DISALLOWED_OPERATION) {
                 Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
                 finishOrder()
                 mListener?.onOrderProcessFragmentInteract()
             }
-        })
+        })*/
     }
 
     private fun observeDriverCurrentLocationUpdate() {
@@ -1476,5 +1529,6 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
         }
         return false
     }
+
 
 }

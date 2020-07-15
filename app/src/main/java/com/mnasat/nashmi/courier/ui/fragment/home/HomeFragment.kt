@@ -573,7 +573,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             updateHeatMap()
         })
 
-        mainModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
+        mainModel.driverAcceptedOrderLiveData?.observe(viewLifecycleOwner, Observer {
             MainFragment.instance?.hasOrder = true
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)

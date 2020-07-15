@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
+import timber.log.Timber
 import javax.inject.Singleton
 
 
@@ -40,7 +41,7 @@ class SignalRService {
     val itemAddedToListQueue by lazy { PublishSubject.create<JsonObject>() }
     val addToOrderQueue by lazy { PublishSubject.create<JsonObject>() }
     val addToHitMap by lazy { PublishSubject.create<JsonObject>() }
-    val driverAcceptedOrder by lazy { PublishSubject.create<Boolean>() }
+    val driverAcceptedOrder by lazy {MutableLiveData<String?>()}
     val userOrderDeliveredConfirmation by lazy { PublishSubject.create<JsonObject>() }
     val userOrderPaymentTypeUpdated by lazy { PublishSubject.create<JsonObject>() }
     val userOrderPaidConfirmation by lazy { PublishSubject.create<JsonObject>() }
@@ -107,9 +108,9 @@ class SignalRService {
     }
 
 
-    internal fun subscribeAction1Object(event: String, callback: Action1<Object>) {
-        hubConnection.on(event, callback, Object::class.java)
-        Log.e(SOCKET_TAG, "subscribe=$event")
+    internal fun subscribeAction1Object(event: String, callback: Action1<Any>) {
+        hubConnection.on(event, callback, Any::class.java)
+        Timber.e( "subscribe=$event")
     }
 
 

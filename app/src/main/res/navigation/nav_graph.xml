@@ -29,7 +29,7 @@
 
     <fragment
         android:id="@+id/orderProcessFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment"
+        android:name="com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment"
         android:label="@string/app_name"
         tools:layout="@layout/fragment_order_process">
         <action
@@ -136,7 +136,7 @@
         tools:layout="@layout/fragment_nearby_orders" />
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment"
+        android:name="com.mnasat.nashmi.courier.revamp.order.home.MapOrderDetailsFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" />
     <fragment

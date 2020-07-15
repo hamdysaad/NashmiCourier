@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.service.signalr.extenstions
 
+import android.annotation.SuppressLint
 import android.util.Log
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
@@ -11,6 +12,7 @@ import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 fun SignalRService.initialListener() {
     subscribeConnectionInfo()
@@ -53,9 +55,15 @@ private fun SignalRService.receiveMessage() {
 }
 
 private fun SignalRService.driverAcceptedOrder() {
+
     subscribeAction1Object(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method, Action1 {
-        Log.e(SOCKET_TAG, "DRIVER_ACCEPTED_ORDER listener=$it")
-        driverAcceptedOrder.onNext(true)
+
+        Timber.e( "DRIVER_ACCEPTED_ORDER listener=$it")
+
+        if(it is JsonObject){
+            driverAcceptedOrder.value = it.get("orderId")?.asString
+        }
+
     })
 }
 

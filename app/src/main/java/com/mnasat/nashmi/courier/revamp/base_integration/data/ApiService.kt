@@ -1,7 +1,18 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.data
 
+import androidx.lifecycle.LiveData
+import base.shgardi.basestructure.data_layer.ApiResponse
+import com.mnasat.nashmi.courier.revamp.order.OrderDetailsRes
+import retrofit2.http.GET
+import java.util.HashMap
+
 
 interface ApiService {
+
+
+
+    @GET("ordering/api/1/Orders/Driver/State")
+    fun getOrderDetails(map: HashMap<String, Any>): LiveData<ApiResponse<OrderDetailsRes?>>
 
 //    @POST("npay/api/1/Checkout/ProviderCheckout")
 //    fun fetchCheckoutId(@Body map: HashMap<String, Any>): LiveData<ApiResponse<CheckoutIdRes?>>

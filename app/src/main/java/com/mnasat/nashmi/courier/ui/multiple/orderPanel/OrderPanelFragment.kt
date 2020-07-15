@@ -229,10 +229,10 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun navigateToHome(orderId: String) {
-        (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.homeFragment, Bundle().apply {
-            putString(ORDER_ID_LIST_QUEUE, orderId)
-        })
+
+        if(activity is MainActivity){
+            (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId)
+        }
     }
 
     override fun onPauseFragment() {

@@ -552,6 +552,7 @@
     <string name="wrong_invoice_value">Wrong Invoice Value</string>
     <string name="title_today">Today</string>
     <string name="anErrorOccured">An erro occured</string>
+    <string name="orderNoFound">Order not found</string>
 
 
 </resources>

@@ -52,7 +52,13 @@ class MainFragmentViewModel : ViewModel() {
     val addedToHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val socketErrorLiveData = MutableLiveData<String>()
     val removedFromQueueLiveData = MutableLiveData<String>()
-    val driverAcceptedOrderLiveData = MutableLiveData<Boolean>()
+
+
+    //On driver accept Order
+    val driverAcceptedOrderLiveData =  SignalRService.instance?.driverAcceptedOrder
+
+
+
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
     val orderDismissLiveData = MutableLiveData<String>()
     val orderReceivedLiveData = MutableLiveData<Response>()
@@ -69,11 +75,8 @@ class MainFragmentViewModel : ViewModel() {
         listenAddToQueue()
         listenRemoveFromQueue()
         listenOrderDeclined()
-        listenOrderManualAssigned()
         listenDismissOrder()
-        listenOrderManualAssigned()
         listenOrderReceived()
-
         listenQueueList()
         listenToStoreCanceled()
         listenReceiveMessage()
@@ -98,9 +101,9 @@ class MainFragmentViewModel : ViewModel() {
     private fun listenToOrderCanceled() {
         SignalRService.instance?.orderedCanceled!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
+                .subscribe {
                     isOrderCanceled.postValue(true)
-                })
+                }
 
     }
 
@@ -188,15 +191,6 @@ class MainFragmentViewModel : ViewModel() {
                 .subscribe({
                     orderDeclinedLiveData.postValue(it)
                 })
-    }
-
-    private fun listenOrderManualAssigned() {
-        SignalRService.instance?.driverAcceptedOrder!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    driverAcceptedOrderLiveData.postValue(it)
-                })
-
     }
 
     private fun listenAddToQueue() {

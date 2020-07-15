@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.revamp.order.order_process
 import android.annotation.SuppressLint
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
@@ -13,6 +14,7 @@ import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.revamp.order.OrderRepo
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 
 import com.mnasat.nashmi.courier.socket.*
@@ -30,7 +32,8 @@ import kotlinx.coroutines.launch
 import retrofit2.Response
 
 
-class OrderProcessViewModel : ViewModel() {
+class OrderProcessViewModel(val orderRepo : OrderRepo) : ViewModel() {
+
     val TAG = OrderProcessViewModel::class.java.simpleName
 
     var isOrderCanceled = MutableLiveData<Boolean>()
@@ -265,6 +268,8 @@ class OrderProcessViewModel : ViewModel() {
             }
         })
     }
+
+
     fun listenSocketMethods() {
         listenReceiveMessage()
         listenOrderStatus()
@@ -282,6 +287,5 @@ class OrderProcessViewModel : ViewModel() {
         super.onCleared()
         myJob?.cancel()
     }
-
 
 }

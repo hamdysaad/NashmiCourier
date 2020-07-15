@@ -2,8 +2,22 @@ package com.mnasat.nashmi.courier.revamp.base_integration
 
 import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.App_base.AppBaseActivity
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.utilis.checkInternet
+import com.mnasat.nashmi.courier.utilis.showErrorToast
 
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseActivity<T>() {
 
     override fun initTheme() {}
+
+
+    fun checkInternetConnection(action: (() -> Unit)?) {
+        if (!checkInternet(this)) {
+            showErrorToast(this, getString(R.string.no_internet_connection))
+            return
+        }
+
+        action?.invoke()
+    }
+
 }
