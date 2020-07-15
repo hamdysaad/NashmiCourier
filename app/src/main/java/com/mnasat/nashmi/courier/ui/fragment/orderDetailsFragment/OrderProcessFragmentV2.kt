@@ -95,7 +95,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     //location vars
     private var myLatLng: LatLng? = null
 
-
     //viewModels
     val model by viewModels<OrderProcessViewModel>()
     val mainActivityViewModel by viewModels<MainActivityViewModel>()
@@ -106,13 +105,15 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         super.onCreate(savedInstanceState)
         model.listenSocketMethods()
         getCurrentLatLng(requireActivity())
+        getOrderDetails()
+
         // todo subscribe socket error
     }
 
     @SuppressLint("InflateParams")
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_order_details, null)
-        getPassedArgs()
+        observeOrderDetails()
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment!!.getMapAsync(this)
         return rootView
@@ -121,10 +122,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         backPressedDispatcher()
-        getOrderDetails()
-        observeOrderDetails()
         observeSocketResponses()
         observeFCMOrderCancelledBySystem()
         observeIssueInvoiceUpdate()
@@ -212,7 +210,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
 
             assignOrderVars(it)
-
 
             setUi()
 
@@ -669,11 +666,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         })
     }
 
-    private fun getPassedArgs() {
-        if (arguments?.getSerializable(LOCATION) != null) {
-            response = arguments?.getSerializable(LOCATION) as Response
-        }
-    }
+//    private fun getPassedArgs() {
+//        if (arguments?.getSerializable(LOCATION) != null) {
+//            response = arguments?.getSerializable(LOCATION) as Response
+//        }
+//    }
 
     private fun updateOrderStateSocket() {
         // todo listen to location updated in MainActivity
