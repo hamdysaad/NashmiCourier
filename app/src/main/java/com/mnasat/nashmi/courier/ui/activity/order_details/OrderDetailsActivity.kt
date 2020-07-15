@@ -9,7 +9,6 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
@@ -141,8 +140,8 @@ class OrderDetailsActivity : BaseActivity(),
     private var storeLocationLiveData = MutableLiveData<LatLng>()
     private var clientLocationLiveData = MutableLiveData<LatLng>()
     private var imageBaseUrl = NetworkConstants.getBaseUrl() + "identity/"
-    var extraStoresItems: ArrayList<Item> = ArrayList()
-    var orderItems: ArrayList<Item> = ArrayList()
+    var extraStoresItems: ArrayList<com.mnasat.nashmi.courier.model.old_order_details.Item> = ArrayList()
+    var orderItems: ArrayList<com.mnasat.nashmi.courier.model.old_order_details.Item> = ArrayList()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -159,10 +158,8 @@ class OrderDetailsActivity : BaseActivity(),
 
         viewModel.oldOrderDetailsLiveData.observe(this, Observer {
             if (it != null) {
-                Log.d("TestingOld ", "not null")
                 orderResponse = it.response
                 if (it != null && it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
-                    Log.d("TestingOld ", "others not null")
 
                     issueInvoiceImage = it.response.order.invoiceImageUrl
                     ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
@@ -172,8 +169,7 @@ class OrderDetailsActivity : BaseActivity(),
             }
         })
         viewModel.oldOrderDetailsError.observe(this, Observer {
-            Log.d("TestingOld ", "error " + it)
-
+            doToast(this@OrderDetailsActivity, it)
         })
 
         headerContainer.requestFocus()
@@ -241,11 +237,9 @@ class OrderDetailsActivity : BaseActivity(),
 
     @SuppressLint("SetTextI18n")
     private fun setUserData() {
-        Log.d("TestingOld ", "setUserData")
 
         try {
             if (orderResponse != null) {
-                Log.d("TestingOld ", "setUserData orderResponse not null ")
 
                 if (orderResponse!!.order != null && orderResponse!!.order.orderType != null) {
                     when {
@@ -303,12 +297,12 @@ class OrderDetailsActivity : BaseActivity(),
 
                 if (orderResponse?.order?.price == null || orderResponse?.order?.price!! == INVOICE_NOT_ISSUED.toDouble()) {
                     if (orderResponse?.order?.orderStatus in Order.ASSIGNING_DRIVER..Order.Delivering)
-                      showAddInvoice()
+                        showAddInvoice()
                     else
                         showPrice(0.0)
 
                 } else {
-                   showPrice(orderResponse?.order?.price!!)
+                    showPrice(orderResponse?.order?.price!!)
                 }
                 if (orderResponse!!.order.distance != null)
                     calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
@@ -377,19 +371,35 @@ class OrderDetailsActivity : BaseActivity(),
                 if (orderResponse!!.order.items != null) {
                     for (i in 0 until orderResponse!!.order.items.size) {
                         if (orderResponse!!.order.items[i].isExtra) {
-                            extraStoresItems.add(orderResponse!!.order.items[i] as Item)
+                            extraStoresItems.add(orderResponse!!.order.items[i])
                         } else {
-                            orderItems.add(orderResponse!!.order.items[i] as Item)
+                            orderItems.add(orderResponse!!.order.items[i])
                         }
                     }
-                    initListItems(orderItems)
-                    initExtraStoreOrderDetailsList(extraStoresItems)
+
+                    initListItems(mapItems(orderItems) as ArrayList<Item>)
+                    initExtraStoreOrderDetailsList(mapItems(extraStoresItems) as ArrayList<Item>)
                 }
 
             }
         } catch (e: Exception) {
 
         }
+    }
+
+    fun mapItems(oldItems: MutableList<com.mnasat.nashmi.courier.model.old_order_details.Item>): MutableList<Item> {
+        val newItems: MutableList<Item> = mutableListOf()
+        oldItems.forEach {
+            val item = Item()
+            item.quantity = it.quantity
+            item.name = it.name
+            item.extra = it.isExtra
+            item.fromCatalog = it.isFromCatalog
+            item.imageUrl = it.imageUrl
+            newItems.add(item)
+        }
+
+        return newItems
     }
 
     private fun showPrice(number: Double) {
