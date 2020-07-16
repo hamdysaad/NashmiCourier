@@ -318,7 +318,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
                 }
 
                 user = it.response
-                userData = it.response.user
+                userData = it.response.order.buyerInfo
 
                 if (userData != null) {
                     setUserData()
@@ -354,7 +354,9 @@ class ChatFragment : androidx.fragment.app.Fragment(),
             btn_call_driver_chat_screen -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     if (userData != null)
-                        makeCallInFragment(this.activity!!, userData!!.phoneNumber, this@ChatFragment)
+                        makeCallInFragment(requireActivity(), userData!!.phoneNumber, this@ChatFragment)
+                    else
+                        Log.d("TEstingCall ", "userData null")
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }

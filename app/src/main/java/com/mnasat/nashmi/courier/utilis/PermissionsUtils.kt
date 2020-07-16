@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
+import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -42,6 +43,8 @@ object PermissionsUtils {
 
 
     fun checkCallPermissionInFragment(activity: Activity, fragment: Fragment): Boolean {
+        Log.d("TEstingCall ", "checkCallPermissionInFragment triggered ")
+
         if (ContextCompat.checkSelfPermission(
                         activity,
                         Manifest.permission.CALL_PHONE
@@ -53,8 +56,12 @@ object PermissionsUtils {
                     arrayOf(Manifest.permission.CALL_PHONE),
                     requestCode
             )
+            Log.d("TEstingCall ", "checkCallPermissionInFragment false ")
+
             return false
         }
+        Log.d("TEstingCall ", "checkCallPermissionInFragment true ")
+
         return true
     }
 
