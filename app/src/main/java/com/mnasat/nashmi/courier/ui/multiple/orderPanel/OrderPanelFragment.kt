@@ -27,7 +27,6 @@ import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE
 import com.mnasat.nashmi.courier.utilis.checkInternet
-import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 
 
@@ -80,7 +79,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
 
     private fun initQueueAdapter() {
-        mAdapter = OrderPanelAdapter(queue, context!!, this)
+        mAdapter = OrderPanelAdapter(queue, requireContext(), this)
         rvListQueue.apply {
             layoutManager = LinearLayoutManager(activity)
             adapter = mAdapter
@@ -101,16 +100,16 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
         sharedViewModel.fcmNewOrder.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
-            Log.d("TestingNewOrder ", "fcmNewOrder liveData id"+it)
+            Log.d("TestingNewOrder ", "fcmNewOrder liveData id" + it)
             orderDetailsViewModel.getOldOrdersDetails(it)
 
 
         })
-        MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
+        MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
             checkOnlineStatus(isOnline)
         })
 
-        mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
+        mainModel.addToOrderQueueLiveData.observe(viewLifecycleOwner, Observer { addedItem ->
             if (queue.contains(addedItem))
                 return@Observer
 
@@ -123,7 +122,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             }
         })
 
-        mainModel.removedFromQueueLiveData.observe(this, Observer { orderId ->
+        mainModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { orderId ->
 
             val removedIndex = queue.indexOfFirst { it.id == orderId }
 
@@ -137,7 +136,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
                 hideOrdersList()
         })
 
-        mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
+        mainModel.orderQueueLiveData.observe(viewLifecycleOwner, Observer { queueList ->
             if (queueList.isNullOrEmpty())
                 return@Observer
             displayQueueOrders(queueList)
@@ -145,7 +144,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 //            swipeRefresh.isRefreshing = false
         })
 
-        MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
+        MainFragment.instance?.model?.orderQueueLiveData?.observe(viewLifecycleOwner, Observer { queueList ->
             if (queueList.isNullOrEmpty())
                 return@Observer
             displayQueueOrders(queueList)
@@ -187,39 +186,55 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun visibleOrderList() {
-        rvListQueue?.visibility = View.VISIBLE
-        swiperefreshOrderPanel?.visibility = View.VISIBLE
-        emptyViewContainer?.visibility = View.GONE
-        clNotConnect.visibility = View.GONE
+        try {
+            rvListQueue?.visibility = View.VISIBLE
+            swiperefreshOrderPanel?.visibility = View.VISIBLE
+            emptyViewContainer?.visibility = View.GONE
+            clNotConnect.visibility = View.GONE
+        } catch (e: Exception) {
+
+        }
     }
 
     private fun hideOrdersList() {
-        swiperefreshOrderPanel?.visibility = View.VISIBLE
-        emptyViewContainer?.visibility = View.VISIBLE
-        rvListQueue?.visibility = View.GONE
-        clNotConnect.visibility = View.GONE
+        try {
+            swiperefreshOrderPanel?.visibility = View.VISIBLE
+            emptyViewContainer?.visibility = View.VISIBLE
+            rvListQueue?.visibility = View.GONE
+            clNotConnect.visibility = View.GONE
+        } catch (e: Exception) {
+
+        }
     }
 
     private fun showNotConnected() {
-        swiperefreshOrderPanel.visibility = View.GONE
-        clNotConnect.visibility = View.VISIBLE
+        try {
+            swiperefreshOrderPanel.visibility = View.GONE
+            clNotConnect.visibility = View.VISIBLE
+        } catch (e: Exception) {
+
+        }
     }
 
 
     private fun addListeners() {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            activity!!.moveTaskToBack(true)
+            requireActivity().moveTaskToBack(true)
         })
 
-        swiperefreshOrderPanel.setOnRefreshListener {
-            fetchListQueue()
-            swiperefreshOrderPanel.isRefreshing = false
+        try {
+            swiperefreshOrderPanel.setOnRefreshListener {
+                fetchListQueue()
+                swiperefreshOrderPanel.isRefreshing = false
+            }
+        } catch (e: Exception) {
+
         }
 
         tvNearby.setOnClickListener {
             if (filterType != NEARBY) {
                 filterType = NEARBY
-                setTapsBackground(tvNearby, tvHighestPrice, NEARBY, activity!!)
+                setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
                 fetchListQueue()
             }
         }
@@ -227,7 +242,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         tvHighestPrice.setOnClickListener {
             if (filterType != HIGHEST_PRICE) {
                 filterType = HIGHEST_PRICE
-                setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, activity!!)
+                setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, requireActivity())
                 fetchListQueue()
             }
         }
@@ -236,7 +251,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     override fun onListQueueOrdersItemClick(position: Int) {
-        if (!checkInternet(context!!)) {
+        if (!checkInternet(requireContext())) {
             return
         }
 
