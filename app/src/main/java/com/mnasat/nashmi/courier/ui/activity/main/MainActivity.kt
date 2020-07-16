@@ -399,6 +399,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var authViewModel: AuthViewModel
     val mainFragmentModel by viewModels<MainFragmentViewModel>()
 
+    var runningOrders = 0
     private lateinit var batteryReceiver: BatteryReceiver
 
     var btnOpenIdentity: Button? = null
