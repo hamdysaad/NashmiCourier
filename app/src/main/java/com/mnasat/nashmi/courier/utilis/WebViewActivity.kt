@@ -28,7 +28,7 @@ class WebViewActivity : BaseActivity(),View.OnClickListener {
             R.id.ib_menu_main_fragment -> finish()
         }
     }
-
+    
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,7 +37,6 @@ class WebViewActivity : BaseActivity(),View.OnClickListener {
         //get data from previous activity url and title
         val url:String = intent.getStringExtra("URL")
         val title:String = intent.getStringExtra("TITLE")
-
 
         //set title
         tvCustomToolbarText.text = title
@@ -56,6 +55,7 @@ class WebViewActivity : BaseActivity(),View.OnClickListener {
         wv_policy.settings.setAppCacheEnabled(false)
         //load url
         wv_policy!!.loadUrl(url)
+
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

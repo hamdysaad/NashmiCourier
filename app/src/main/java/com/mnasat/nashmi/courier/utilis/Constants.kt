@@ -7,10 +7,23 @@ const val TRANSFER_STATUS = "TRANSFER_STATUS"
 const val TRANSFER_DONE = "TRANSFER_DONE"
 const val TRANSFER_FAILED = "TRANSFER_FAILED"
 
-val BANK_ALAHLI_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
-    0, 1 -> "00612720-ca7f-4f25-974e-c4e86a27de95" // dev && stage
-    else -> "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
+const val BANK_ALAHLI_BETA = "00612720-ca7f-4f25-974e-c4e86a27de95"
+const val BANK_ALAHLI_ALPHA = "047a9707-8bd5-40ad-be8d-0ca5263609d1"
+
+const val INSTABUG_BETA = "e981dfa1e4d1aaa2289f63a690d958af"
+const val INSTABUG_ALPHA = "52b02c9a7b8b36e7cb375dc9f63d70d5"
+
+val INSTABUG_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
+    0, 1 ->  INSTABUG_BETA // dev && stage
+    else ->  INSTABUG_ALPHA // live
 }
+
+val BANK_ALAHLI_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
+    0, 1 -> BANK_ALAHLI_BETA // dev && stage
+    else ->  BANK_ALAHLI_ALPHA // live
+}
+
+
 //const val BANK_ALAHLI_ID = "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
 //const val BANK_ALAHLI_ID = "00612720-ca7f-4f25-974e-c4e86a27de95" // dev && stage
 

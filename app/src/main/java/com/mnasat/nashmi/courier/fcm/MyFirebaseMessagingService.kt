@@ -2,34 +2,38 @@ package com.mnasat.nashmi.courier.fcm
 
 
 import android.annotation.SuppressLint
-import android.app.*
+import android.app.Notification
 import android.app.Notification.DEFAULT_SOUND
 import android.app.Notification.DEFAULT_VIBRATE
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.media.AudioAttributes
 import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Build
-import androidx.core.app.NotificationCompat
 import android.util.Log
+import androidx.core.app.NotificationCompat
+import androidx.navigation.NavDeepLinkBuilder
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import android.net.Uri
-import androidx.navigation.NavDeepLinkBuilder
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.CHAT_SUPPORT_MESSAGE
+import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 
 //import io.intercom.android.sdk.push.IntercomPushClient
 
@@ -95,8 +99,19 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         //order canceled by system
         if (remoteMessage.data["notificationType"] == ORDER_CANCELED_BY_SYSTEM) {
             try {
-                doHandlerToast(this,this.getString(R.string.order_canceled_by_support) )
+                doHandlerToast(this, this.getString(R.string.order_canceled_by_support))
                 orderCancelledBySystem()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
+
+        if (remoteMessage.data["notificationType"] == NEW_ORDER) {
+            try {
+
+                NewOrder(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -161,6 +176,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     private fun orderCancelledBySystem() {
         val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM)
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+    }
+
+    private fun NewOrder(remoteMessage: RemoteMessage) {
+        val mainActivityIntent = Intent(NEW_ORDER).putExtra("fcmOrderId", remoteMessage.data["orderId"])
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 

@@ -43,30 +43,48 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         addObservers()
 
+        initSwipeToRefresh()
+
+    }
+
+    private fun initSwipeToRefresh() {
+        swipeRefreshLayout.setOnRefreshListener {
+
+            refresh()
+
+        }
+    }
+
+    private fun refresh() {
+        getRunningOrders()
     }
 
     private fun addObservers() {
 
-        mainFragmentModel.orderStatusResponse.observe(this, Observer {
+        mainFragmentModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
-        mainFragmentModel.isOrderCanceled.observe(this, Observer {
+        mainFragmentModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
-        mainFragmentModel.closeOrderBySystemResponse.observe(this, Observer {
+        mainFragmentModel.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
 
-        mainFragmentModel.runningOrdersLiveData.observe(this, Observer {
+        mainFragmentModel.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
             orders.clear()
+
+            swipeRefreshLayout.isRefreshing  = false
 
             if (it.response.isEmpty()) {
                 displayNoRunningOrders()
                 return@Observer
             }
+
+            MainActivity.instance?.runningOrders = it.response.size
 
             layoutNoRunningOrders.visibility = View.GONE
             rvRunningOrders.visibility = View.VISIBLE

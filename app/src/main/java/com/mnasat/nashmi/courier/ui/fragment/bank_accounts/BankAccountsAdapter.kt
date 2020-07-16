@@ -26,6 +26,7 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
         fun onItemRemoved(position: Int, bankId: String?, isPrimary: Boolean?)
         fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?)
         fun onClick(position: Int)
+
     }
 
     var primaryAccountPosition = -1
@@ -33,7 +34,6 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
                 .inflate(R.layout.item_bank_accounts, parent, false)
-
         return ViewHolder(v)
     }
 

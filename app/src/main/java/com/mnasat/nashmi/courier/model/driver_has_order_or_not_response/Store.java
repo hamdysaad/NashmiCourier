@@ -1,6 +1,8 @@
 
 package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
 
+import androidx.annotation.Nullable;
+
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
@@ -11,18 +13,23 @@ public class Store implements Serializable
 
     @SerializedName("id")
     @Expose
+    @Nullable
     private String id;
     @SerializedName("fullName")
     @Expose
+    @Nullable
     private String fullName;
     @SerializedName("phoneNumber")
     @Expose
+    @Nullable
     private String phoneNumber;
     @SerializedName("profilePictureUrl")
     @Expose
+    @Nullable
     private String profilePictureUrl;
     @SerializedName("rate")
     @Expose
+    @Nullable
     private Double rate;
     private final static long serialVersionUID = 8912477373123327983L;
 

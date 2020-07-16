@@ -40,7 +40,7 @@ object ApiUrls {
     const val ORDER_ID = "orderId"
 
     //    const val ORDER_DETAILS = "ordering/api/1/Orders/GetOrder"
-//    const val ORDER_DETAILS = "commonquery/api/1/CommonQuery/Order/GetOrder"
+    const val OLD_ORDER_DETAILS = "commonquery/api/1/CommonQuery/Order/GetOrder"
     const val ORDER_DETAILS = DRIVER_STATE
 
     const val BANK_ACCOUNT = "payments/api/1/BankAccount"

@@ -453,7 +453,7 @@
     <string name="nationalId">رقم الهوية</string>
     <string name="update_national_id">برجاء تجديد رقم الهوية من الملف الشخصي</string>
     <string name="invalid_national_id">عفوا, رقم الهوية خطأ, برجاء تغييره!!</string>
-    <string name="order_in_rest_is_ready_receive_it">الطلب جاهز في المتجر خبره عن اسمك واستلمه</string>
+    <string name="order_in_rest_is_ready_receive_it">الطلب مؤكد وتم تجهيزه من قبل المتجر توجه للمتجر لاستلام الطلب</string>
     <string name="this_order_farther_than">لا يمكنك قبول طلب ابعد منك بمسافة</string>
     <string name="map">الخريطة</string>
     <string name="running_order">الطلبات الجارية</string>
@@ -572,8 +572,11 @@
     </string-array>
 
     <string name="title_today">اليوم</string>
+    <string name="orderNotFound">عفو الطلب غير موجود</string>
+    <string name="telegramSupport">دعم التلقرام</string>
+    <string name="cantOpenTelegram">Can\'t open Telegram</string>
+    <string name="NCB">NCB</string>
     <string name="anErrorOccured">An erro occured</string>
-    <string name="orderNoFound">Order not found</string>
 
 
 </resources>

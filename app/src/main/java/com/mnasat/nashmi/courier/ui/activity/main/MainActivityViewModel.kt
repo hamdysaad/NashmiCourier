@@ -20,7 +20,7 @@ class MainActivityViewModel : ViewModel() {
     var mainActivityRepo = MainActivityRepo()
     var driverStateResponse = GetDriverOrderStatesResponse()
     var balanceResponse = BalanceResponse()
-    var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse>()
+    var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
@@ -36,7 +36,7 @@ class MainActivityViewModel : ViewModel() {
             mainActivityRepo?.getDriverStates(orderId,object : ResponseListener {
                 override fun onSuccess(response: retrofit2.Response<*>) {
                     driverStateResponse = response.body() as GetDriverOrderStatesResponse
-                    mLDDriverStateResponse.postValue(driverStateResponse)
+                    mLDDriverStateResponse.postValue(response.body() as GetDriverOrderStatesResponse?)
                 }
 
                 override fun onFailure(response: retrofit2.Response<*>) {
