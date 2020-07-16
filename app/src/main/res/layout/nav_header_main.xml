@@ -2,77 +2,151 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/sideMenuHeader"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@drawable/top_curved_right_header">
+    android:id="@+id/sideMenuHeader"
+    android:layoutDirection="ltr"
+    android:elevation="5dp"
+    android:layout_height="wrap_content">
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardview_profile_picture"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_centerHorizontal="true"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_change_language_menu_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:elevation="12dp"
-        app:cardCornerRadius="50dp"
-        app:layout_constraintBottom_toTopOf="@+id/tvName"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
+        android:background="@drawable/ic_side_menu_right_bg"
+        android:padding="12dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/iv_profile_picture_menu"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/colorPrimary"
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iv_ic_translate_menu_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="3dp"
+            android:background="@drawable/bg_border_change_lang"
             android:contentDescription="@null"
-            android:scaleType="fitXY"
-            android:src="@drawable/ic_avatar" />
-    </androidx.cardview.widget.CardView>
+            android:elevation="4dp"
+            android:padding="5dp"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_langauge_menu_header"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tv_langauge_menu_header"
+            app:srcCompat="@drawable/ic_change_lang_new" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tv_langauge_menu_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@color/transparent"
+            android:paddingBottom="3dp"
+            android:text="@string/change_langauge"
+            android:textAllCaps="false"
+            android:textColor="@color/darkjunglegreen_3"
+            android:textSize="16sp"
+            app:layout_constraintStart_toEndOf="@id/iv_ic_translate_menu_header"
+            app:layout_constraintTop_toTopOf="parent" />
 
 
-    <TextView
-        android:id="@+id/tvName"
-        android:layout_width="wrap_content"
+        <View
+            android:id="@+id/view_language_hear_menu"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/dimgray_opcity"
+            app:layout_constraintEnd_toEndOf="@id/tv_langauge_menu_header"
+            app:layout_constraintStart_toStartOf="@id/tv_langauge_menu_header"
+            app:layout_constraintTop_toBottomOf="@+id/tv_langauge_menu_header" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="10dp"
+            android:background="@color/whitesmoke"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/view_language_hear_menu" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/iv_profile_picture_menu"
+        android:layout_width="75dp"
+        android:layout_height="75dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:contentDescription="@null"
+        android:elevation="15dp"
+        android:maxWidth="50dp"
+        android:maxHeight="50dp"
+        android:padding="3dp"
+        android:src="@drawable/ic_avatar_person"
+        app:civ_circle_background_color="@color/yellow_orange"
+        app:layout_constraintEnd_toStartOf="@+id/clNameHeader"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cl_change_language_menu_header" />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clNameHeader"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textColor="@color/dimgray"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="@+id/cardview_profile_picture"
-        app:layout_constraintStart_toStartOf="@+id/cardview_profile_picture"
-        app:layout_constraintTop_toBottomOf="@id/cardview_profile_picture"
-        tools:text="Shehab Elsarky" />
+        android:layout_marginEnd="5dp"
+        app:layout_constraintBottom_toTopOf="@+id/btnOpenIdentity"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/iv_profile_picture_menu"
+        app:layout_constraintTop_toTopOf="@+id/iv_profile_picture_menu">
 
+        <TextView
+            android:id="@+id/tv_menu_header_user_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="15dp"
+            android:drawableStart="@drawable/tv_name_badge"
+            android:drawablePadding="10dp"
+            android:text="Mohamed taha"
+            android:textAlignment="viewStart"
+            android:textColor="@color/outer_space"
+            android:textSize="18sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="HardcodedText" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <Button
         android:id="@+id/btnOpenIdentity"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textAllCaps="false"
-        android:layout_marginTop="10dp"
-        android:elevation="5dp"
-        android:background="@drawable/extra_rounded_yellow_orange"
+        android:layout_height="35dp"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/stroke_grey"
         android:drawableStart="@drawable/ic_badge"
         android:drawablePadding="10dp"
+        android:elevation="5dp"
         android:paddingStart="25dp"
         android:paddingEnd="25dp"
         android:text="@string/digital_identity"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvName" />
+        android:textAllCaps="false"
+        android:textColor="@color/liver"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_profile_picture_menu"
+        app:layout_constraintEnd_toEndOf="@+id/clNameHeader"
+        app:layout_constraintHorizontal_bias="0.26"
+        app:layout_constraintStart_toStartOf="@+id/clNameHeader"
+        app:layout_constraintTop_toBottomOf="@+id/clNameHeader" />
 
     <View
-        android:id="@+id/view15"
+        android:id="@+id/view9"
         android:layout_width="0dp"
         android:layout_height="1dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="30dp"
+        android:layout_marginTop="25dp"
         android:background="@color/lightgray"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnOpenIdentity" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
