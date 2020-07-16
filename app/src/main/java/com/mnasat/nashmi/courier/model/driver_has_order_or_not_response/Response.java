@@ -1,6 +1,8 @@
 
 package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
 
+import androidx.annotation.Nullable;
+
 import java.io.Serializable;
 import java.util.List;
 
@@ -11,40 +13,49 @@ public class Response implements Serializable {
 
     @SerializedName("order")
     @Expose
+    @Nullable
     private Order order;
 
     @SerializedName("user")
     @Expose
+    @Nullable
     private User user;
 
 
     @SerializedName("storeInfo")
     @Expose
+    @Nullable
     private Store store;
 
     @SerializedName("items")
     @Expose
+    @Nullable
     private List<Item> items = null;
 
     @SerializedName("distance")
     @Expose
+    @Nullable
     private Double distance;
     @SerializedName("price")
     @Expose
+    @Nullable
     private Double price;
 
     @SerializedName("deliveryFee")
     @Expose
+    @Nullable
     private Double deliveryFee;
     @SerializedName("orderNumber")
     @Expose
+    @Nullable
     private String orderNumber;
     @SerializedName("notes")
     @Expose
+    @Nullable
     private String notes;
 
 
-
+    @Nullable
     private int stepNumber;
 
 

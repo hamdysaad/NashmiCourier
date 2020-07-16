@@ -1,6 +1,8 @@
 
 package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
 
+import androidx.annotation.Nullable;
+
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
@@ -11,118 +13,150 @@ public class Order implements Serializable {
 
     @SerializedName("id")
     @Expose
+    @Nullable
     private String id;
     @SerializedName("details")
     @Expose
+    @Nullable
     private String details;
 
     @SerializedName("orderNumber")
     @Expose
+    @Nullable
     private String orderNumber;
 
     @SerializedName("pickupLocation")
     @Expose
+    @Nullable
     private PickupLocation pickupLocation;
     @SerializedName("pickupLocationDetails")
     @Expose
+    @Nullable
     private String pickupLocationDetails;
     @SerializedName("pickupGeoLocation")
     @Expose
+    @Nullable
     private String pickupGeoLocation;
     @SerializedName("dropOffLocation")
     @Expose
+    @Nullable
     private DropOffLocation dropOffLocation;
     @SerializedName("dropOffLocationDetails")
     @Expose
+    @Nullable
     private String dropOffLocationDetails;
     @SerializedName("dropOffGeoLocation")
     @Expose
+    @Nullable
     private String dropOffGeoLocation;
     @SerializedName("imageBase64String")
     @Expose
+    @Nullable
     private String imageBase64String;
     @SerializedName("imageUrl")
     @Expose
+    @Nullable
     private String imageUrl;
 
     @SerializedName("buyerId")
     @Expose
+    @Nullable
     private String buyerId;
 
     @SerializedName("invoiceImageUrl")
     @Expose
+    @Nullable
     private String invoiceImageUrl;
     @SerializedName("promoCode")
     @Expose
-    private Object promoCode;
+    @Nullable
+    private String promoCode;
     @SerializedName("orderStatus")
     @Expose
+    @Nullable
     private Integer orderStatus;
 
     @SerializedName("distance")
     @Expose
+    @Nullable
     private Double distance;
     @SerializedName("price")
     @Expose
+    @Nullable
     private Double price;
 
     @SerializedName("deliveryFee")
     @Expose
+    @Nullable
     private Double deliveryFee;
 
     @SerializedName("buyerInfo")
     @Expose
+    @Nullable
     private User buyerInfo;
 
     @SerializedName("storeInfo")
     @Expose
+    @Nullable
     private Store store;
 
     @SerializedName("deliveryFeeAfterDiscount")
     @Expose
+    @Nullable
     private Double deliveryFeeAfterDiscount;
 
     @SerializedName("notes")
     @Expose
+    @Nullable
     private String notes;
 
     @SerializedName("orderType")
     @Expose
+    @Nullable
     private String orderType;
 
     @SerializedName("extraFee")
     @Expose
+    @Nullable
     private Double extraFee = 0d;
 
     @SerializedName("storeDiscount")
     @Expose
+    @Nullable
     public Double storeDiscount;
 
     @SerializedName("finalTotal")
     @Expose
+    @Nullable
     public Double finalTotal;
 
     @SerializedName("storeReceivables")
     @Expose
+    @Nullable
     public Double storeReceivables = 0d;
 
     @SerializedName("extraStoreFee")
     @Expose
+    @Nullable
     private double extraStoreFee;
     @SerializedName("items")
     @Expose
+    @Nullable
     private List<Item> items = null;
 
     @SerializedName("isDelivered")
     @Expose
+    @Nullable
     boolean isDelivered;
 
     @SerializedName("isPaid")
     @Expose
+    @Nullable
     boolean isPaid;
 
     @SerializedName("paymentType")
     @Expose
+    @Nullable
     int paymentType;
 
     public int getPaymentType() {
@@ -325,7 +359,7 @@ public class Order implements Serializable {
         return promoCode;
     }
 
-    public void setPromoCode(Object promoCode) {
+    public void setPromoCode(String promoCode) {
         this.promoCode = promoCode;
     }
 
