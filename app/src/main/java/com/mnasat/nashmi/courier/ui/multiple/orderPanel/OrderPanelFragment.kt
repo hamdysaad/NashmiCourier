@@ -1,18 +1,22 @@
 package com.mnasat.nashmi.courier.ui.multiple.orderPanel
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.addCallback
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.queue.PickupLocation
 import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
@@ -20,7 +24,10 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.utilis.checkInternet
+import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 
 
@@ -29,6 +36,8 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     private var queue = ArrayList<QueueItem>()
     private var filterType = NEARBY
     private val mainModel by viewModels<MainFragmentViewModel>()
+    private val sharedViewModel by activityViewModels<SharedViewModel>()
+    private val orderDetailsViewModel by viewModels<OrderDetailsViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -80,12 +89,28 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
     private fun addObservers() {
 
+        orderDetailsViewModel.oldOrderDetailsLiveData.observe(viewLifecycleOwner, Observer { orderDetails ->
+            if (orderDetails == null) return@Observer
+            val filter = mAdapter.listQueueOrders.filter { it.id == orderDetails.response.order.id }
+            if (filter.isEmpty()) {
+                queue.add(convertOrderDetailsToOrderQueue(orderDetails.response.order))
+                mAdapter.notifyItemInserted(queue.size - 1)
+                visibleOrderList()
+            }
+
+        })
+        sharedViewModel.fcmNewOrder.observe(viewLifecycleOwner, Observer {
+            if (it == null) return@Observer
+            Log.d("TestingNewOrder ", "fcmNewOrder liveData id"+it)
+            orderDetailsViewModel.getOldOrdersDetails(it)
+
+
+        })
         MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
             checkOnlineStatus(isOnline)
         })
 
         mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
-
             if (queue.contains(addedItem))
                 return@Observer
 
@@ -113,7 +138,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
-            if(queueList.isNullOrEmpty())
+            if (queueList.isNullOrEmpty())
                 return@Observer
             displayQueueOrders(queueList)
             // Hide swipe to refresh icon animation
@@ -121,7 +146,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         })
 
         MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
-            if(queueList.isNullOrEmpty())
+            if (queueList.isNullOrEmpty())
                 return@Observer
             displayQueueOrders(queueList)
             // Hide swipe to refresh icon animation
@@ -250,5 +275,24 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         fetchListQueue()
         checkOnlineStatus()
     }
+
+    fun convertOrderDetailsToOrderQueue(item: com.mnasat.nashmi.courier.model.old_order_details.Order): QueueItem {
+
+        val queueItem = QueueItem()
+        val pickupLocation = PickupLocation()
+        queueItem.deliveryFee = item.deliveryFee
+        queueItem.distance = item.distance
+        queueItem.extraFee = item.extraFee
+        queueItem.extraStoreFee = item.extraStoreFee
+        queueItem.id = item.id
+        queueItem.orderType = item.orderType
+        queueItem.pickupLocationDetails = item.pickupLocationDetails
+        pickupLocation.latitude = item.pickupLocation.latitude
+        pickupLocation.longitude = item.pickupLocation.longitude
+        queueItem.pickupLocation = pickupLocation
+
+        return queueItem
+    }
+
 
 }

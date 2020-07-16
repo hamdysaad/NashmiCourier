@@ -90,6 +90,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import io.sentry.core.Sentry
@@ -468,7 +469,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mFCMOrderCancelledBySystem, IntentFilter(ORDER_CANCELED_BY_SYSTEM))
-
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
+                mfcmNewOrder, IntentFilter(NEW_ORDER))
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
@@ -654,6 +656,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (NetworkingUtils.isNetworkConnected) {
                 sharedViewModel.orderCancelledBySystem(true)
                 Log.d(TAG, "Order Cancelled by system")
+            }
+        }
+    }
+
+    private val mfcmNewOrder = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (NetworkingUtils.isNetworkConnected) {
+                if (intent != null)
+                {
+                    Log.d("TestingNewOrder ", "NewOrder id "+intent.extras?.getString("fcmOrderId")!!)
+                    sharedViewModel.newOrder(intent.extras?.getString("fcmOrderId")!!)
+
+                }
+
             }
         }
     }
@@ -1043,7 +1059,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             startActivity(telegramIntent)
         } catch (e: java.lang.Exception) {
             // show error message
-            showErrorToast(this , getString(R.string.cantOpenTelegram))
+            showErrorToast(this, getString(R.string.cantOpenTelegram))
         }
     }
 
@@ -1273,6 +1289,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 unregisterReceiver(mFCMOrderCancelledBySystem)
             if (batteryReceiver.isOrderedBroadcast)
                 unregisterReceiver(batteryReceiver)
+            if (mfcmNewOrder.isOrderedBroadcast)
+                unregisterReceiver(mfcmNewOrder)
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }
