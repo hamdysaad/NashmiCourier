@@ -646,6 +646,10 @@ class MapOrderDetailsFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), 
 
     private fun onOrderCanceled(it: String?) {
         dismissOrderView()
+        map.clear()
+        getCurrentLocation {
+            it?.let { it1 -> addCurrenLocationMarker(it1) }
+        }
         if (isFromQueue)
             activity?.onBackPressed()
     }
