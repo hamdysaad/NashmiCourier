@@ -13,6 +13,7 @@ import androidx.activity.addCallback
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
@@ -97,7 +98,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     //viewModels
     val model by viewModels<OrderProcessViewModel>()
     val mainActivityViewModel by viewModels<MainActivityViewModel>()
-    val sharedViewModel by viewModels<SharedViewModel>()
+    val sharedViewModel by activityViewModels<SharedViewModel>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -165,10 +166,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     private fun observeIssueInvoiceUpdate() {
         sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
             if (isAdded && it != null) {
+
                 try {
-                    tv_order_cost_driver_process_final!!.text = (it.toDouble() + response?.order?.finalTotal!! - response?.order?.deliveryFeeAfterDiscount!!).toString().plus(" ").plus(getString(R.string.sar))
+
+                    tv_order_cost_driver_process_final!!.text = (it.toDouble() + response?.order?.finalTotal!!).toString().plus(" ").plus(getString(R.string.sar))
 
                 } catch (ex: Exception) {
+
                     Sentry.captureException(ex)
                 }
             }
@@ -441,10 +445,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response?.order?.orderNumber)
-        if (response?.order?.deliveryFeeAfterDiscount != response?.order?.deliveryFee)
-            tv_order_cost_driver_process_final.text = (response?.order?.deliveryFee).toString().plus(" ").plus(getString(R.string.sar))
-        else
-            tv_order_cost_driver_process_final.text = response?.order?.deliveryFeeAfterDiscount.toString().plus(" ").plus(getString(R.string.sar))
+        tv_order_cost_driver_process_final.text = response?.order?.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
 
         (response?.order?.price
                 ?: 0.0) + (response?.order?.deliveryFee ?: 0.0) + (response?.order?.extraFee
@@ -595,7 +596,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun addMarkersOnMapAndAnimate() {
-        if(!this::mMap.isInitialized)
+        if (!this::mMap.isInitialized)
             return
         if (response?.order == null)
             return
