@@ -13,6 +13,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.core.text.isDigitsOnly
 import androidx.fragment.app.Fragment
@@ -83,7 +84,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        backPressedDispatcher()
         if (isAdded) {
 
             keyboardAdjustResize(activity!!)
@@ -104,7 +105,11 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         }
     }
 
-
+    private fun backPressedDispatcher() {
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            goBack()
+        })
+    }
     private fun observeOrderState() {
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
             if (orderStateResponse != null && orderStateResponse.response != null) {
@@ -132,12 +137,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
                 if (NetworkingUtils.isNetworkConnected) {
                     sendIssueInvoice()
-                    when (activity) {
-                        is MainActivity -> {
-                            (activity as MainActivity).removeFragment(this)
-                        }
-                        else -> (activity as OrderDetailsActivity).removeFragment(this)
-                    }
+                    goBack()
                     isFragmentIsPopped = true
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
@@ -152,11 +152,15 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
             }
             ivClose -> {
-                when (activity) {
-                    is MainActivity -> (activity as MainActivity).removeFragment(this)
-                    else -> (activity as OrderDetailsActivity).removeFragment(this)
-                }
+               goBack()
             }
+        }
+    }
+
+    private fun goBack() {
+        when (activity) {
+            is MainActivity -> (activity as MainActivity).removeFragment(this)
+            else -> (activity as OrderDetailsActivity).removeFragment(this)
         }
     }
 
@@ -270,10 +274,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
                 val backStackEntryCount = activity!!.supportFragmentManager.backStackEntryCount
                 if (backStackEntryCount > 0) {
-                    when (activity) {
-                        is MainActivity -> (activity as MainActivity).removeFragment(this)
-                        else -> (activity as OrderDetailsActivity).removeFragment(this)
-                    }
+                    goBack()
                 }
                 true
             } else false
