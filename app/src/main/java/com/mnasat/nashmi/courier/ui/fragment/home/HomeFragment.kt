@@ -533,6 +533,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             SignalRService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
 
         // save open selected order after accepted
+        //todo navigate with orderId in bundle
+
         FastSave.getInstance().saveString(ORDER_ID, acceptModel.orderId)
 
         progressBarHome?.visibility = View.VISIBLE
@@ -585,8 +587,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         mainModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
             MainFragment.instance?.hasOrder = true
+
             (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.orderDetails)
+            val bundle =Bundle()
+            bundle.putString(ORDER_ID, orderState.order?.id)
+            (activity as MainActivity).navController!!.navigate(R.id.orderDetails, bundle)
             progressBarHome?.visibility = View.GONE
         })
 

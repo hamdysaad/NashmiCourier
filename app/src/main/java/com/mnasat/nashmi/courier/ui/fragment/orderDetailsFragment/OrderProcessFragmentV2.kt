@@ -104,9 +104,17 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         super.onCreate(savedInstanceState)
         model.listenSocketMethods()
         getCurrentLatLng(requireActivity())
+        getPassedArgs()
         getOrderDetails()
-
         // todo subscribe socket error
+    }
+
+    private fun getPassedArgs() {
+        response?.order?.id = try {
+            arguments?.getString(ORDER_ID)!!
+        } catch (e: Exception) {
+            ""
+        }
     }
 
     @SuppressLint("InflateParams")
@@ -136,7 +144,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun getOrderDetails() {
-        mainActivityViewModel.getNewDriverState(FastSave.getInstance().getString(ORDER_ID, ""))
+        mainActivityViewModel.getNewDriverState(response?.order?.id ?: "")
     }
 
     private fun observeLocationUpdates() {
@@ -197,8 +205,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         mMap.uiSettings?.isRotateGesturesEnabled = false
         setMapStyle(map, requireActivity(), TAG)
 
-        updateDriverLocation()
-        addMarkersOnMapAndAnimate()
+        mMap.setOnMapLoadedCallback {
+            updateDriverLocation()
+            addMarkersOnMapAndAnimate()
+        }
+
     }
 
     private fun observeOrderDetails() {
@@ -207,7 +218,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 orderReassignedToAnotherDriver()
                 return@Observer
             }
-
 
             assignOrderVars(it)
 
@@ -220,7 +230,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun assignOrderVars(it: Response?) {
-        FastSave.getInstance().saveString(ORDER_ID, response?.order?.id)
+//        FastSave.getInstance().saveString(ORDER_ID, response?.order?.id)
         FastSave.getInstance().saveObject(CLIENT_DATA, response)
         orderStatus = it?.order?.orderStatus
         response = it
@@ -343,7 +353,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             try {
-                if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
+                if (Parser.getOrderId(it) == response?.order?.id) {
                     orderPaymentType = Parser.getPaymentType(it)
                     isCash = when (orderPaymentType) {
                         PaymentType.Cash -> true
@@ -558,7 +568,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
             else -> {
                 tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_steps)[orderStatus!! - 3].toString()
-                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[orderStatus!!- 3].toString()
+                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[orderStatus!! - 3].toString()
             }
         }
 
@@ -585,6 +595,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun addMarkersOnMapAndAnimate() {
+        if(!this::mMap.isInitialized)
+            return
         if (response?.order == null)
             return
         when (orderStatus) {
@@ -642,7 +654,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             markerOptions.title(getString(R.string.you))
             markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
             nashmiMarker = mMap.addMarker(markerOptions)
-            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+//            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
             nashmiMarker.isVisible = false
         }
     }
@@ -679,12 +691,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         })
     }
 
-//    private fun getPassedArgs() {
-//        if (arguments?.getSerializable(LOCATION) != null) {
-//            response = arguments?.getSerializable(LOCATION) as Response
-//        }
-//    }
-
     private fun updateOrderStateSocket() {
         // todo listen to location updated in MainActivity
 
@@ -718,7 +724,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                         latitude = myLatLng?.latitude
                         longitude = myLatLng?.longitude
                     }
-                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                    orderId = response?.order?.id
                 })
     }
 
@@ -731,8 +737,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     val cancelOrder = CancelOrderModel()
                     if (response?.order?.id != null)
                         cancelOrder.orderId = response?.order?.id
-                    else
-                        cancelOrder.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+
                     if (!extra.isNullOrEmpty()) {
                         cancelOrder.CancellationReasonDesc = extra
                     }
