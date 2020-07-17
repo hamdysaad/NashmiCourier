@@ -200,9 +200,9 @@ class OrderProcessViewModel : ViewModel() {
         SignalRService.instance?.orderedCanceled!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
-                    if (it != null) {
+//                    if (it != null) {
                         isOrderCanceled.postValue(true)
-                    }
+//                    }
                 })
 
     }
