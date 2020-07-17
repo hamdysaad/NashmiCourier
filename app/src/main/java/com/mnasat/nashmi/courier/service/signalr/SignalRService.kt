@@ -29,7 +29,7 @@ class SignalRService {
     val orderHitMap by lazy { PublishSubject.create<JsonObject>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject>() }
     val orderDismissed by lazy { PublishSubject.create<String>() }
-    val orderedCanceled by lazy { PublishSubject.create<JsonObject>() }
+    val orderedCanceled by lazy { PublishSubject.create<Any>() }
     val storeOrderCanceled by lazy { PublishSubject.create<JsonObject>() }
     val invoiceIssued by lazy { PublishSubject.create<JsonObject>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject>() }

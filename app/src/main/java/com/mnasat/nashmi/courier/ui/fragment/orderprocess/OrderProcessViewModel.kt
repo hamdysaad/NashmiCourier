@@ -33,7 +33,7 @@ import retrofit2.Response
 class OrderProcessViewModel : ViewModel() {
     val TAG = OrderProcessViewModel::class.java.simpleName
 
-    var isOrderCanceled = MutableLiveData<Boolean>()
+    var isOrderCanceled = MutableLiveData<String>()
     var isStoreCanceled = MutableLiveData<Boolean>()
     var MLDOrderStatusResponse = MutableLiveData<GetOrderStatusResponse>()
     var getOrderStatusResponse: GetOrderStatusResponse? = null
@@ -201,7 +201,7 @@ class OrderProcessViewModel : ViewModel() {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
 //                    if (it != null) {
-                        isOrderCanceled.postValue(true)
+                        isOrderCanceled.postValue(it.toString())
 //                    }
                 })
 

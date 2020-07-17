@@ -328,7 +328,8 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
 
         orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
-            if (it != null && it) {
+            if (!it.isNullOrEmpty()) {
+                if (it == orderId)
                 mListener?.onChatFragmentInteract(ORDER_CANCELLED)
             }
         })
@@ -519,7 +520,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
             }
             else -> EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
                 override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
-                    Log.d("TestingImage ", "failed "+e!!.localizedMessage)
+                    Log.d("TestingImage ", "failed " + e!!.localizedMessage)
                     e!!.printStackTrace()
                 }
 

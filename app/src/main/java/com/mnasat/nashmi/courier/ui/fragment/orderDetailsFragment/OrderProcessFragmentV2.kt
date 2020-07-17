@@ -163,7 +163,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
 
-
     private fun assignOnClicks() {
         ib_call_driver_order_process_final.setOnClickListener(this)
         btnOrderDetails_final.setOnClickListener(this)
@@ -288,11 +287,14 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
         })
         model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
-            if (it) {
+            if (it.isNullOrEmpty())
+                return@Observer
+            if (response?.order?.id == it) {
                 finishOrder()
                 goBack()
             }
         })
+
         model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
             if (it) {
                 finishOrder()
