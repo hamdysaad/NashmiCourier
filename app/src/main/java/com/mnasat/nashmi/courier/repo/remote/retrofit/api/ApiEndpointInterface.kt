@@ -67,6 +67,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
 import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
+import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
@@ -197,6 +198,9 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.ORDER_DETAILS)
     fun getOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): Deferred<Response<OrderDetailsResponse>>
+
+    @GET(ApiUrls.OLD_ORDER_DETAILS)
+    fun getOldOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): Deferred<Response<OldOrderDetails>>
 
     @GET(ApiUrls.DRIVER_STATE)
     fun getDriverStateAsync(@Query("orderId") orderId:String): Deferred<Response<GetDriverOrderStatesResponse>>

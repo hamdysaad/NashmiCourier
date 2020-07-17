@@ -1,18 +1,22 @@
 package com.mnasat.nashmi.courier.ui.multiple.orderPanel
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.addCallback
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.queue.PickupLocation
 import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
@@ -20,7 +24,9 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.utilis.checkInternet
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 
 
@@ -29,6 +35,8 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     private var queue = ArrayList<QueueItem>()
     private var filterType = NEARBY
     private val mainModel by viewModels<MainFragmentViewModel>()
+    private val sharedViewModel by activityViewModels<SharedViewModel>()
+    private val orderDetailsViewModel by viewModels<OrderDetailsViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -71,7 +79,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
 
     private fun initQueueAdapter() {
-        mAdapter = OrderPanelAdapter(queue, context!!, this)
+        mAdapter = OrderPanelAdapter(queue, requireContext(), this)
         rvListQueue.apply {
             layoutManager = LinearLayoutManager(activity)
             adapter = mAdapter
@@ -80,12 +88,28 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
     private fun addObservers() {
 
-        MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
+        orderDetailsViewModel.oldOrderDetailsLiveData.observe(viewLifecycleOwner, Observer { orderDetails ->
+            if (orderDetails == null) return@Observer
+            val filter = mAdapter.listQueueOrders.filter { it.id == orderDetails.response.order.id }
+            if (filter.isEmpty()) {
+                queue.add(convertOrderDetailsToOrderQueue(orderDetails.response.order))
+                mAdapter.notifyItemInserted(queue.size - 1)
+                visibleOrderList()
+            }
+
+        })
+        sharedViewModel.fcmNewOrder.observe(viewLifecycleOwner, Observer {
+            if (it == null) return@Observer
+            Log.d("TestingNewOrder ", "fcmNewOrder liveData id" + it)
+            orderDetailsViewModel.getOldOrdersDetails(it)
+
+
+        })
+        MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
             checkOnlineStatus(isOnline)
         })
 
-        mainModel.addToOrderQueueLiveData.observe(this, Observer { addedItem ->
-
+        mainModel.addToOrderQueueLiveData.observe(viewLifecycleOwner, Observer { addedItem ->
             if (queue.contains(addedItem))
                 return@Observer
 
@@ -98,7 +122,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             }
         })
 
-        mainModel.removedFromQueueLiveData.observe(this, Observer { orderId ->
+        mainModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { orderId ->
 
             val removedIndex = queue.indexOfFirst { it.id == orderId }
 
@@ -112,13 +136,17 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
                 hideOrdersList()
         })
 
-        mainModel.orderQueueLiveData.observe(this, Observer { queueList ->
+        mainModel.orderQueueLiveData.observe(viewLifecycleOwner, Observer { queueList ->
+            if (queueList.isNullOrEmpty())
+                return@Observer
             displayQueueOrders(queueList)
             // Hide swipe to refresh icon animation
 //            swipeRefresh.isRefreshing = false
         })
 
-        MainFragment.instance?.model?.orderQueueLiveData?.observe(this, Observer { queueList ->
+        MainFragment.instance?.model?.orderQueueLiveData?.observe(viewLifecycleOwner, Observer { queueList ->
+            if (queueList.isNullOrEmpty())
+                return@Observer
             displayQueueOrders(queueList)
             // Hide swipe to refresh icon animation
 //            swipeRefresh.isRefreshing = false
@@ -158,39 +186,55 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     private fun visibleOrderList() {
-        rvListQueue?.visibility = View.VISIBLE
-        swiperefreshOrderPanel?.visibility = View.VISIBLE
-        emptyViewContainer?.visibility = View.GONE
-        clNotConnect.visibility = View.GONE
+        try {
+            rvListQueue?.visibility = View.VISIBLE
+            swiperefreshOrderPanel?.visibility = View.VISIBLE
+            emptyViewContainer?.visibility = View.GONE
+            clNotConnect.visibility = View.GONE
+        } catch (e: Exception) {
+
+        }
     }
 
     private fun hideOrdersList() {
-        swiperefreshOrderPanel?.visibility = View.VISIBLE
-        emptyViewContainer?.visibility = View.VISIBLE
-        rvListQueue?.visibility = View.GONE
-        clNotConnect.visibility = View.GONE
+        try {
+            swiperefreshOrderPanel?.visibility = View.VISIBLE
+            emptyViewContainer?.visibility = View.VISIBLE
+            rvListQueue?.visibility = View.GONE
+            clNotConnect.visibility = View.GONE
+        } catch (e: Exception) {
+
+        }
     }
 
     private fun showNotConnected() {
-        swiperefreshOrderPanel.visibility = View.GONE
-        clNotConnect.visibility = View.VISIBLE
+        try {
+            swiperefreshOrderPanel.visibility = View.GONE
+            clNotConnect.visibility = View.VISIBLE
+        } catch (e: Exception) {
+
+        }
     }
 
 
     private fun addListeners() {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            activity!!.moveTaskToBack(true)
+            requireActivity().moveTaskToBack(true)
         })
 
-        swiperefreshOrderPanel.setOnRefreshListener {
-            fetchListQueue()
-            swiperefreshOrderPanel.isRefreshing = false
+        try {
+            swiperefreshOrderPanel.setOnRefreshListener {
+                fetchListQueue()
+                swiperefreshOrderPanel.isRefreshing = false
+            }
+        } catch (e: Exception) {
+
         }
 
         tvNearby.setOnClickListener {
             if (filterType != NEARBY) {
                 filterType = NEARBY
-                setTapsBackground(tvNearby, tvHighestPrice, NEARBY, activity!!)
+                setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
                 fetchListQueue()
             }
         }
@@ -198,7 +242,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         tvHighestPrice.setOnClickListener {
             if (filterType != HIGHEST_PRICE) {
                 filterType = HIGHEST_PRICE
-                setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, activity!!)
+                setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, requireActivity())
                 fetchListQueue()
             }
         }
@@ -207,7 +251,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     override fun onListQueueOrdersItemClick(position: Int) {
-        if (!checkInternet(context!!)) {
+        if (!checkInternet(requireContext())) {
             return
         }
 
@@ -246,5 +290,24 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         fetchListQueue()
         checkOnlineStatus()
     }
+
+    fun convertOrderDetailsToOrderQueue(item: com.mnasat.nashmi.courier.model.old_order_details.Order): QueueItem {
+
+        val queueItem = QueueItem()
+        val pickupLocation = PickupLocation()
+        queueItem.deliveryFee = item.deliveryFee
+        queueItem.distance = item.distance
+        queueItem.extraFee = item.extraFee
+        queueItem.extraStoreFee = item.extraStoreFee
+        queueItem.id = item.id
+        queueItem.orderType = item.orderType
+        queueItem.pickupLocationDetails = item.pickupLocationDetails
+        pickupLocation.latitude = item.pickupLocation.latitude
+        pickupLocation.longitude = item.pickupLocation.longitude
+        queueItem.pickupLocation = pickupLocation
+
+        return queueItem
+    }
+
 
 }

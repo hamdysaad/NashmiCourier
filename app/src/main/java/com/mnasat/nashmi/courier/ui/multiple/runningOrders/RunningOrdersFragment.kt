@@ -84,6 +84,8 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
                 return@Observer
             }
 
+            MainActivity.instance?.runningOrders = it.response.size
+
             layoutNoRunningOrders.visibility = View.GONE
             rvRunningOrders.visibility = View.VISIBLE
             orders.addAll(it.response.toMutableList())

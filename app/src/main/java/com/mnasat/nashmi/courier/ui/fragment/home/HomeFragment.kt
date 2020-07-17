@@ -106,9 +106,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             orderState = it.response
             isFromQueue = true
 
-            if(it?.response?.order != null)
+            if (it?.response?.order != null)
                 displayReceivedOrder()
-            else{
+            else {
                 //show message error
                 activity?.let { it1 -> showErrorToast(it1, getString(R.string.orderNotFound)) }
             }
@@ -189,9 +189,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             clientProfilePic = identityURL + orderState?.user?.profilePictureUrl
         }
 
-        tvTotalCost.text = (orderState?.order?.deliveryFee?: "" +
-                orderState?.order?.extraStoreFee?: "" +
-                orderState?.order?.extraFee?.toInt()).toString()
+        tvTotalCost.text = (orderState?.order?.deliveryFee ?: "" +
+        orderState?.order?.extraStoreFee ?: "" +
+        orderState?.order?.extraFee?.toInt()).toString()
 
         if (orderState.order?.distance != null) {
 
@@ -202,7 +202,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         }
 
         //user info
-        setImage(clientProfilePic, iv_user as ImageView, context!!)
+        setImage(clientProfilePic, iv_user as ImageView, requireContext())
 //            Glide.with(this).load(clientProfilePic).into(iv_user as ImageView)
         val pickupGeoLocation = orderState?.order?.pickupLocationDetails
         tvLocationName.text = pickupGeoLocation
@@ -320,7 +320,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 //                StoreInfo.visibility = View.VISIBLE
 
                 val storeProfilePic = identityURL + orderState?.order.store?.profilePictureUrl
-                setImage(storeProfilePic, civStoreImage as ImageView, context!!)
+                setImage(storeProfilePic, civStoreImage as ImageView, requireContext())
 //                Glide.with(this).load(storeProfilePic).into(civStoreImage as ImageView)
                 tvStoreName.text = orderState?.order?.store?.fullName
                 tvLocationName.text = orderState?.order?.store?.fullName
@@ -542,8 +542,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private fun addObservers() {
 
         mainActivityModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
-            if (it.response == null) return@Observer
-            orderState = it.response
+            if (it?.response == null) return@Observer
+            orderState = it?.response!!
 
 
             if (orderState?.order?.orderStatus == ASSIGNING_DRIVER) {
@@ -653,20 +653,22 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         //store marker
         map.addMarker(MarkerOptions().apply {
-            position(LatLng(orderState.order?.pickupLocation?.latitude ?: 0.0, orderState.order?.pickupLocation?.longitude ?: 0.0))
+            position(LatLng(orderState.order?.pickupLocation?.latitude
+                    ?: 0.0, orderState.order?.pickupLocation?.longitude ?: 0.0))
             icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
         })
 
 
         //client marker
         map.addMarker(MarkerOptions().apply {
-            position(LatLng(orderState.order?.dropOffLocation?.latitude ?: 0.0, orderState.order?.dropOffLocation?.longitude ?: 0.0))
+            position(LatLng(orderState.order?.dropOffLocation?.latitude
+                    ?: 0.0, orderState.order?.dropOffLocation?.longitude ?: 0.0))
             icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
         })
     }
 
     private fun detectCurrentLocation() {
-        if (checkLocationPermissions(activity  = requireActivity())) {
+        if (checkLocationPermissions(activity = requireActivity())) {
             fusedLocationClient.lastLocation.addOnSuccessListener(requireActivity()) { location ->
                 if (location == null) return@addOnSuccessListener
                 if (location.latitude == 0.0 || location.longitude == 0.0)

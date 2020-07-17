@@ -145,7 +145,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
                 return@subscribe
             }
 
-            if (FastSave.getInstance().getString(ORDER_ID,"").isNotEmpty()) {
+            if (MainActivity.instance?.runningOrders != 0) {
                 Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
                 return@subscribe
             }

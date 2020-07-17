@@ -132,84 +132,14 @@
         android:layout_width="250dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        app:itemHorizontalPadding="50dp"
+        app:itemIconPadding="25dp"
+        android:theme="@style/AppTheme.Drawer"
         android:background="@drawable/ic_side_menu_right_bg"
-        android:elevation="30dp"
         android:fitsSystemWindows="true"
-        android:visibility="visible"
-        app:itemIconTint="@color/colorAccent">
+        app:headerLayout="@layout/nav_header_main"
+        app:menu="@menu/activity_main_drawer">
 
-        <LinearLayout
-            android:id="@+id/sideMenuContainer"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/cl_change_language_menu_header"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="12dp">
-
-
-                <ImageView
-                    android:id="@+id/iv_ic_translate_menu_header"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="3dp"
-                    android:layout_marginTop="5dp"
-                    android:background="@drawable/bg_border_change_lang"
-                    android:contentDescription="@null"
-                    android:elevation="4dp"
-                    android:padding="5dp"
-                    android:src="@drawable/translate"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tv_langauge_menu_header"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:background="@color/transparent"
-                    android:paddingBottom="3dp"
-                    android:text="@string/change_langauge"
-                    android:textAllCaps="false"
-                    android:textColor="@color/darkjunglegreen_3"
-                    android:textSize="16sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_ic_translate_menu_header"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-
-                <View
-                    android:id="@+id/view_language_hear_menu"
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:background="@color/dimgray_opcity"
-                    app:layout_constraintEnd_toEndOf="@id/tv_langauge_menu_header"
-                    app:layout_constraintStart_toStartOf="@id/tv_langauge_menu_header"
-                    app:layout_constraintTop_toBottomOf="@+id/tv_langauge_menu_header" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="10dp"
-                    android:background="@color/whitesmoke"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/view_language_hear_menu" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-            <include layout="@layout/nav_header_main" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/menuRv"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                tools:listitem="@layout/menu_list_item" />
-
-        </LinearLayout>
 
 
     </com.google.android.material.navigation.NavigationView>

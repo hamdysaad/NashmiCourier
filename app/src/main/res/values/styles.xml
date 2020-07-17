@@ -13,6 +13,10 @@
 
     </style>
 
+    <style name="AppTheme.Drawer">
+        <item name="textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 
     <style name="AppTheme.NoActionBar">
         <item name="windowActionBar">false</item>

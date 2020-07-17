@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.activity.order_details
 
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
@@ -12,7 +13,7 @@ import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 
 
-class OrderDetailsRepo {
+class OrderDetailsRepo: BaseRepository() {
 
     private var repository: OrderDetailsRepo? = null
 
@@ -52,6 +53,11 @@ class OrderDetailsRepo {
         }
 
     }
+    suspend fun getOldOrdersDetails(orderId: String): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getOldOrdersDetails(orderId).await()
+        })
 
+    }
 
 }

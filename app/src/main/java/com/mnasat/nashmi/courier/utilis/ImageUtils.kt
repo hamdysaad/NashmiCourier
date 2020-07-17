@@ -17,35 +17,40 @@ import android.provider.MediaStore
 import androidx.exifinterface.media.ExifInterface
 import java.net.URL
 import android.provider.MediaStore.Images
+import java.lang.Exception
 import java.lang.RuntimeException
 
 
 fun setImage(imgPath: String?, imageView: ImageView, context: Context) {
 
-    if(imgPath.isNullOrEmpty())
-        return
+    try {
+        if(imgPath.isNullOrEmpty())
+            return
 
 
-    if (URLUtil.isValidUrl(imgPath)) {
-        Glide.with(context).load(imgPath).into(imageView)
-        return
+        if (URLUtil.isValidUrl(imgPath)) {
+            Glide.with(context).load(imgPath).into(imageView)
+            return
+        }
+
+        val imgFile = File(imgPath)
+        if (!imgFile.isFile) {
+            return
+        }
+
+        if (!imgFile.exists()) {
+            return
+        }
+
+        if (!imgFile.isImageFile()) {
+            return
+        }
+
+        Glide.with(context).load(imgFile).into(imageView)
+
+    }catch (e: Exception){
+
     }
-
-    val imgFile = File(imgPath)
-    if (!imgFile.isFile) {
-        return
-    }
-
-    if (!imgFile.exists()) {
-        return
-    }
-
-    if (!imgFile.isImageFile()) {
-        return
-    }
-
-    Picasso.get().load(imgFile).into(imageView)
-
 }
 
 fun encodeToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 50,dummyValue : String): String? {
