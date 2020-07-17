@@ -17,7 +17,7 @@ class SharedViewModel : ViewModel() {
     val issueInvoicePriceLiveData = MutableLiveData<String>()
     val walletValueLiveData = MutableLiveData<Double>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
-    val mSocketService = SignalRService.instance
+    val mSocketService = SignalRService.getInstance()
     val updatedLocationLiveData = MutableLiveData<Location>()
     val orderCancelledBySystemLiveData = MutableLiveData<Boolean>()
     val fcmNewOrder = MutableLiveData<String>()
@@ -57,7 +57,7 @@ class SharedViewModel : ViewModel() {
 
     fun listenReceiveMessage() {
 
-        SignalRService.instance?.receiveMessage!!.
+        SignalRService.getInstance()?.receiveMessage!!.
         subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({

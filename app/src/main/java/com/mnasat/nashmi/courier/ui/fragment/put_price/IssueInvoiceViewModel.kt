@@ -10,7 +10,7 @@ class IssueInvoiceViewModel : ViewModel() {
     val TAG = IssueInvoiceViewModel::class.java.simpleName
 
     @SuppressLint("StaticFieldLeak")
-    val mSocketService = SignalRService.instance
+    val mSocketService = SignalRService.getInstance()
 
     fun sendIssueInvoice(event: String, issueInvoiceModel: IssueInvoiceModel) {
             mSocketService?.sendMessage(event, issueInvoiceModel)

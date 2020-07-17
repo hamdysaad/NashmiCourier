@@ -136,7 +136,7 @@
         tools:layout="@layout/fragment_nearby_orders" />
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.mnasat.nashmi.courier.revamp.order.home.MapOrderDetailsFragment"
+        android:name="com.mnasat.nashmi.courier.revamp.home.map.MapOrderDetailsFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" />
     <fragment
@@ -146,7 +146,7 @@
         tools:layout="@layout/fragment_identity" />
     <fragment
         android:id="@+id/mainFragment"
-        android:name="com.mnasat.nashmi.courier.ui.multiple.main.MainFragment"
+        android:name="com.mnasat.nashmi.courier.revamp.home.main.MainFragment"
         android:label="fragment_main"
         tools:layout="@layout/fragment_main" />
     <fragment
@@ -156,7 +156,7 @@
         tools:layout="@layout/fragment_running_orders" />
     <fragment
         android:id="@+id/orderPanelFragment"
-        android:name="com.mnasat.nashmi.courier.ui.multiple.orderPanel.OrderPanelFragment"
+        android:name="com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment"
         android:label="fragment_order_panel"
         tools:layout="@layout/fragment_order_panel" />
     <fragment

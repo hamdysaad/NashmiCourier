@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.revamp.order.home
+package com.mnasat.nashmi.courier.revamp.home.map
 
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
@@ -15,6 +15,13 @@ class MapOrderDetailsViewModel(
         val signalRService: SignalRService) : ViewModel() {
 
 
+
+    //On Order Dissmiss
+    val orderDismissedSocket =  signalRService.orderDismissed
+
+    //on Receive Order
+    val receivedOrderSocket =  signalRService.receivedOrder
+
     //On driver accept Order
     val driverAcceptedOrderLiveData =  signalRService.driverAcceptedOrder
 
@@ -22,7 +29,7 @@ class MapOrderDetailsViewModel(
 
 
     /*ON DRIVER ACCEPT ORDER*/
-    fun onOrderAccepted(orderModel: OrderModel, isFromQueue: Boolean) {
+    fun onAcceptOrder(orderModel: OrderModel, isFromQueue: Boolean) {
 
 
         val acceptModel = AcceptOrderModel().apply {
@@ -31,9 +38,9 @@ class MapOrderDetailsViewModel(
 
 
         if (isFromQueue)
-            SignalRService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
+            SignalRService.getInstance()?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
         else
-            SignalRService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
+            SignalRService.getInstance()?.sendMessage(ACCEPT_ORDER, acceptModel)
 
 
         // save open selected order after accepted

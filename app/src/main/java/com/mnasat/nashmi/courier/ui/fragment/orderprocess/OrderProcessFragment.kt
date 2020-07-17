@@ -1346,7 +1346,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun updateDriverLocation() {
-        SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
+        SignalRService.getInstance()?.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
                         latitude = easyWayLocation?.latitude

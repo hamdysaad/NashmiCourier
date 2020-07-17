@@ -1389,7 +1389,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun updateDriverLocation() {
-        SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
+        SignalRService.getInstance()?.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
                         latitude = easyWayLocation.latitude
@@ -1477,7 +1477,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+
+   /* override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
         when (requestCode) {
@@ -1487,11 +1488,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     easyWayLocation.beginUpdates()
                     lati = easyWayLocation.latitude
                     longi = easyWayLocation.longitude
-
                 }
-
         }
-    }
+    }*/
 
     @SuppressLint("MissingPermission")
     private fun detectLocation() {

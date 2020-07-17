@@ -7,7 +7,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.utilis.round
 import com.xwray.groupie.Item

@@ -21,7 +21,8 @@ val appModule: Module = module {
     //OrderPref
     single { OrderPref(get()) }
 
-    single { SignalRService() }
+    //SignalRService
+    single { SignalRService.getInstance() }
 
 
     single { ApiServiceFactory.getService<ApiService>( AppAPIConfig(get () , get() , get() , get() , get() ,get())) }//ApiService

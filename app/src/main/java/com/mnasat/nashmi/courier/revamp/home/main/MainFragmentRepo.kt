@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.multiple.main
+package com.mnasat.nashmi.courier.revamp.home.main
 
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager

@@ -1,7 +1,26 @@
 package com.mnasat.nashmi.courier.revamp.order
 
+import com.mnasat.nashmi.courier.utilis.round
 
-class OrderModel {
+
+open class OrderModel {
+    fun calculateDeliveryFee(): CharSequence? {
+        return (deliveryFee ?: 0 + extraFee).toString()
+    }
+
+    fun getFromStoreToClientDistanceFormat(): CharSequence? {
+        return  round(distance?.toFloat() ?: 0f, 1).toString()
+    }
+
+    fun getFromCourierToStoreDistanceFormat(): CharSequence? {
+        return round(distanceToPickup, 1).toString()
+    }
+
+    fun getFromCourierToClientDistanceFormat(): CharSequence? {
+        return round(distanceToPickup, 1).toString()
+    }
+
+    var distanceToPickup: Float = 0f
 
     var buyerInfo : BuyerInfoModel ?= null
 
@@ -47,7 +66,7 @@ class OrderModel {
 
      val notes: String? = null
 
-     val orderType: String? = null
+     val orderType: Int? = null
 
      val extraFee = 0.0
 

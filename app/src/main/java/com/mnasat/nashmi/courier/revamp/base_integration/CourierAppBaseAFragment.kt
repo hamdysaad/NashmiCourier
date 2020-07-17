@@ -1,11 +1,18 @@
 package com.mnasat.nashmi.courier.revamp.base_integration
 
+import android.location.Location
 import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.App_base.AppBaseFragment
+import base.shgardi.basestructure.base.FusedLocation
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.utilis.showErrorToast
 
 abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>() {
 
-     fun checkInternetConnection(action :( () -> Unit)? = null ) {
+    private var fusedLocationModel: FusedLocation? = null
+
+    fun checkInternetConnection(action :( () -> Unit)? = null ) {
 
         activity?.let {
 
@@ -15,5 +22,32 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
                 }
             }
         }
+    }
+
+    fun showOrderNotFoundError(){
+        showErrorToast(requireActivity() , getString(R.string.orderNotFound))
+    }
+
+     fun getCurrentLocation(callback : (Location?) -> Unit){
+
+         fusedLocationModel =  FusedLocation(this)
+
+         fusedLocationModel?.getLocation {
+
+             if(it == null){
+                 doToast(requireContext() , getString(R.string.need_open_location))
+                 return@getLocation
+             }
+
+             callback.invoke(it)
+
+         }
+
+     }
+
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 }

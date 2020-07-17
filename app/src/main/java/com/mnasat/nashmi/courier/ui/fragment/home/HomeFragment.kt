@@ -39,8 +39,8 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkLocationPermissions
@@ -50,6 +50,7 @@ import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
 import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import java.util.*
 
 
@@ -65,9 +66,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private lateinit var currentLatLng: LatLng
     private lateinit var orderState: Response
     private var isFromQueue: Boolean = false
-    private val model by viewModels<HomeViewModel>()
-    private val mainModel by viewModels<MainFragmentViewModel>()
-    private val mainActivityModel by viewModels<MainActivityViewModel>()
+    private val model by sharedViewModel<HomeViewModel>()
+    private val mainModel by sharedViewModel<MainFragmentViewModel>()
+    private val mainActivityModel by sharedViewModel<MainActivityViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -78,8 +79,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        initUI()
 
         checkOrderFromQueue()
 
@@ -488,7 +487,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         }
 
 
-        SignalRService.instance?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
+        SignalRService.getInstance()?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
             orderId = orderState.order?.id
         })
 
@@ -528,9 +527,9 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
         if (isFromQueue)
-            SignalRService.instance?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
+            SignalRService.getInstance()?.sendMessage(ACCEPT_ORDER_FROM_LIST_QUEUE, acceptModel)
         else
-            SignalRService.instance?.sendMessage(ACCEPT_ORDER, acceptModel)
+            SignalRService.getInstance()?.sendMessage(ACCEPT_ORDER, acceptModel)
 
         // save open selected order after accepted
         FastSave.getInstance().saveString(ORDER_ID, acceptModel.orderId)
@@ -603,8 +602,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
 
         mainModel.orderDismissLiveData.observe(viewLifecycleOwner, Observer {
-            dismissOrderView()
-            navigateToOrderPanel()
+//            dismissOrderView()
+//            navigateToOrderPanel()
         })
 
         model.errorMessage.observe(viewLifecycleOwner, Observer {

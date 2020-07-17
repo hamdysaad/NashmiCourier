@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.data
 
 import base.shgardi.basestructure.data_layer.BaseResponseModel
+import timber.log.Timber
 
 
 abstract class AppBaseResponse : BaseResponseModel() {
@@ -10,7 +11,7 @@ abstract class AppBaseResponse : BaseResponseModel() {
     var message : String ? = null
 
     override fun getError(): String? {
-       return if(status?.equals("Success") == false) message else null
+       return if(status?.equals("Failure") == true) message  else null
     }
 
     override fun getSuccess(): Any? {

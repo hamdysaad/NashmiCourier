@@ -4,8 +4,9 @@ import android.content.Context
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentStatePagerAdapter
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.revamp.home.map.MapOrderDetailsFragment
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
-import com.mnasat.nashmi.courier.ui.multiple.orderPanel.OrderPanelFragment
+import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment
 
 
@@ -13,7 +14,7 @@ class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private va
     
     private var orderPanel = OrderPanelFragment()
     private var runningOrder = RunningOrdersFragment()
-    private var map = HomeFragment()
+    private var map = MapOrderDetailsFragment()
 
 
     override fun getItem(position: Int): Fragment {

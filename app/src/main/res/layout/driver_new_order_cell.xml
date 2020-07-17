@@ -1,542 +1,545 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@color/white"
-    android:elevation="5dp"
-    android:orientation="vertical"
-    android:padding="@dimen/_7sdp">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <androidx.cardview.widget.CardView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/_3sdp"
-        app:cardCornerRadius="@dimen/_10sdp">
+        android:background="@color/white"
+        android:elevation="5dp"
+        android:orientation="vertical"
+        android:padding="@dimen/_7sdp">
 
-        <LinearLayout
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-
-            >
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingBottom="@dimen/_10sdp"
-                android:weightSum="5"
-                tools:ignore="DisableBaselineAlignment">
-
-                <!--user info-->
-                <LinearLayout
-                    android:id="@+id/ll_user_info"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    app:layout_constraintEnd_toStartOf="@id/ll_center"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:ignore="UseCompoundDrawables">
-
-                    <de.hdodenhof.circleimageview.CircleImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minWidth="@dimen/_30sdp"
-                        android:minHeight="@dimen/_30sdp"
-                        android:src="@drawable/ic_shagardi_map_icon"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:id="@+id/tvClientName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:maxLines="2"
-                        android:text="@string/you"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        tools:ignore="HardcodedText" />
-
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/ll_center"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    app:layout_constraintEnd_toStartOf="@id/ll_courier_info"
-                    app:layout_constraintStart_toEndOf="@id/ll_user_info"
-                    app:layout_constraintTop_toTopOf="parent">
-
-
-                    <LinearLayout
-                        android:id="@+id/llDistanceFromTo"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="horizontal"
-                        android:visibility="visible"
-                        android:paddingBottom="@dimen/_10sdp"
-                        app:layout_constraintEnd_toStartOf="@id/ll_courier_info"
-                        app:layout_constraintStart_toEndOf="@id/ll_user_info"
-                        app:layout_constraintTop_toTopOf="parent">
-                        <!--distance user to store-->
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:layout_marginEnd="@dimen/_10sdp"
-                            android:orientation="vertical"
-                            tools:ignore="UseCompoundDrawables">
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/ic_rectangle_cost"
-                                android:gravity="center"
-                                android:orientation="vertical"
-                                android:paddingStart="16dp"
-                                android:paddingEnd="16dp">
-
-                                <TextView
-                                    android:id="@+id/tvAddressDistance"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="-6dp"
-                                    android:lines="1"
-                                    android:text="2.5"
-                                    android:textColor="@color/outer_space"
-                                    android:textSize="20sp"
-                                    tools:ignore="HardcodedText" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="-6dp"
-                                    android:layout_marginBottom="6dp"
-                                    android:text="@string/km"
-                                    android:textColor="@color/outer_space"
-                                    android:textSize="16sp"
-                                    tools:ignore="HardcodedText" />
-                            </LinearLayout>
-
-                            <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginBottom="3dp"
-                                android:src="@drawable/polygon_1"
-                                tools:ignore="ContentDescription" />
-
-                            <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:src="@drawable/ic_distance_queue_item"
-                                tools:ignore="ContentDescription" />
-
-
-                        </LinearLayout>
-
-                        <!--store info-->
-                        <LinearLayout
-                            android:layout_marginEnd="@dimen/_10sdp"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            tools:ignore="UseCompoundDrawables">
-
-                            <ImageView
-                                android:id="@+id/civStoreImage"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:minWidth="@dimen/_30sdp"
-                                android:minHeight="@dimen/_30sdp"
-                                android:src="@drawable/ic_store_location"
-                                tools:ignore="ContentDescription" />
-
-                            <TextView
-                                android:id="@+id/tvStoreName"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/store"
-                                android:textColor="@color/black"
-                                android:textSize="12sp"
-                                tools:ignore="HardcodedText" />
-
-
-                        </LinearLayout>
-
-                        <!--distance courier to store-->
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            tools:ignore="UseCompoundDrawables">
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-
-                                android:background="@drawable/ic_rectangle_cost"
-                                android:gravity="center"
-                                android:orientation="vertical"
-                                android:paddingStart="16dp"
-                                android:paddingEnd="16dp">
-
-                                <TextView
-                                    android:id="@+id/tvPlaceDistance"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="-6dp"
-                                    android:gravity="center"
-                                    android:maxLines="1"
-                                    android:text="2.5"
-                                    android:textColor="@color/outer_space"
-                                    android:textSize="20sp"
-                                    tools:ignore="HardcodedText" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="-6dp"
-                                    android:layout_marginBottom="6dp"
-                                    android:text="@string/km"
-                                    android:textColor="@color/outer_space"
-                                    android:textSize="16sp"
-                                    tools:ignore="HardcodedText" />
-                            </LinearLayout>
-
-                            <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginBottom="3dp"
-                                android:src="@drawable/polygon_1"
-                                tools:ignore="ContentDescription" />
-
-                            <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:src="@drawable/ic_distance_queue_item"
-                                tools:ignore="ContentDescription" />
-
-
-                        </LinearLayout>
-                    </LinearLayout>
-                    <!--all distance to goarcy or pharmacy -->
-
-                    <LinearLayout
-                        android:id="@+id/llDistanceTo"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:visibility="gone"
-                        app:layout_constraintEnd_toStartOf="@id/ll_courier_info"
-                        app:layout_constraintStart_toEndOf="@id/ll_user_info"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:ignore="UseCompoundDrawables">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-
-                            android:background="@drawable/ic_rectangle_cost"
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp">
-
-                            <TextView
-                                android:id="@+id/tvDistanceFromCourierToClient"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="-6dp"
-                                android:padding="0dp"
-
-                                android:text="2.5"
-                                android:textColor="@color/outer_space"
-                                android:textSize="24sp"
-                                tools:ignore="HardcodedText" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="-6dp"
-                                android:layout_marginBottom="6dp"
-                                android:text="@string/km"
-                                android:textColor="@color/outer_space"
-                                android:textSize="16sp"
-                                tools:ignore="HardcodedText" />
-                        </LinearLayout>
-
-                        <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="3dp"
-                            android:src="@drawable/polygon_1"
-                            tools:ignore="ContentDescription" />
-
-                        <ImageView
-                            android:id="@+id/ivOrderSeparator"
-                            android:layout_width="match_parent"
-                            android:layout_height="15dp"
-                            android:src="@drawable/ic_pharmacy_item"
-                            tools:ignore="ContentDescription" />
-
-                        <TextView
-                            android:id="@+id/tvOrderNearest"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="@string/order_from_nearest_pharmacy"
-                            android:textColor="@color/mountain_meadow"
-                            android:textSize="11sp" />
-
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-
-                <!--courier info-->
-                <LinearLayout
-                    android:id="@+id/ll_courier_info"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/ll_center"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:ignore="UseCompoundDrawables">
-
-                    <de.hdodenhof.circleimageview.CircleImageView
-                        android:id="@+id/iv_user"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minWidth="@dimen/_30sdp"
-                        android:minHeight="@dimen/_30sdp"
-                        android:src="@drawable/ic_shagardi_map_icon"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:id="@+id/tvUserName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:maxLines="2"
-                        android:text="@string/client"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        tools:ignore="HardcodedText" />
-
-
-                </LinearLayout>
-
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            android:layout_margin="@dimen/_3sdp"
+            app:cardCornerRadius="@dimen/_10sdp">
 
             <LinearLayout
-                android:id="@+id/constrainDliverVal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:layoutDirection="locale"
-                android:padding="@dimen/_8sdp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-
+                android:orientation="vertical"
 
                 >
 
-                <ImageView
-                    android:layout_width="wrap_content"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/ic_delivery_fee_value_queue"
-                    tools:ignore="ContentDescription" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="6dp"
-                    android:text="@string/delivery_value"
-                    android:textColor="@color/black"
-                    android:textSize="15sp" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/ic_rectangle_cost"
+                    android:layout_marginTop="@dimen/_10sdp"
                     android:gravity="center"
                     android:orientation="horizontal"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:weightSum="5"
+                    tools:ignore="DisableBaselineAlignment">
+
+                    <!--user info-->
+                    <LinearLayout
+                        android:id="@+id/ll_user_info"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toStartOf="@id/ll_center"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="UseCompoundDrawables">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="@dimen/_30sdp"
+                            android:minHeight="@dimen/_30sdp"
+                            android:src="@drawable/ic_shagardi_map_icon"
+                            tools:ignore="ContentDescription" />
+
+                        <TextView
+                            android:id="@+id/tvClientName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:maxLines="2"
+                            android:text="@string/you"
+                            android:textColor="@color/black"
+                            android:textSize="12sp"
+                            tools:ignore="HardcodedText" />
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/ll_center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toStartOf="@id/ll_courier_info"
+                        app:layout_constraintStart_toEndOf="@id/ll_user_info"
+                        app:layout_constraintTop_toTopOf="parent">
+
+
+                        <LinearLayout
+                            android:id="@+id/llDistanceFromTo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="visible"
+                            android:paddingBottom="@dimen/_10sdp"
+                            app:layout_constraintEnd_toStartOf="@id/ll_courier_info"
+                            app:layout_constraintStart_toEndOf="@id/ll_user_info"
+                            app:layout_constraintTop_toTopOf="parent">
+                            <!--distance user to store-->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:layout_marginEnd="@dimen/_10sdp"
+                                android:orientation="vertical"
+                                tools:ignore="UseCompoundDrawables">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/ic_rectangle_cost"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:paddingStart="16dp"
+                                    android:paddingEnd="16dp">
+
+                                    <TextView
+                                        android:id="@+id/tvAddressDistance"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="-6dp"
+                                        android:lines="1"
+                                        android:text="2.5"
+                                        android:textColor="@color/outer_space"
+                                        android:textSize="20sp"
+                                        tools:ignore="HardcodedText" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="-6dp"
+                                        android:layout_marginBottom="6dp"
+                                        android:text="@string/km"
+                                        android:textColor="@color/outer_space"
+                                        android:textSize="16sp"
+                                        tools:ignore="HardcodedText" />
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="3dp"
+                                    android:src="@drawable/polygon_1"
+                                    tools:ignore="ContentDescription" />
+
+                                <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:src="@drawable/ic_distance_queue_item"
+                                    tools:ignore="ContentDescription" />
+
+
+                            </LinearLayout>
+
+                            <!--store info-->
+                            <LinearLayout
+                                android:layout_marginEnd="@dimen/_10sdp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                tools:ignore="UseCompoundDrawables">
+
+                                <ImageView
+                                    android:id="@+id/civStoreImage"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:minWidth="@dimen/_30sdp"
+                                    android:minHeight="@dimen/_30sdp"
+                                    android:src="@drawable/ic_store_location"
+                                    tools:ignore="ContentDescription" />
+
+                                <TextView
+                                    android:id="@+id/tvStoreName"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/store"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp"
+                                    tools:ignore="HardcodedText" />
+
+
+                            </LinearLayout>
+
+                            <!--distance courier to store-->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                tools:ignore="UseCompoundDrawables">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+
+                                    android:background="@drawable/ic_rectangle_cost"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:paddingStart="16dp"
+                                    android:paddingEnd="16dp">
+
+                                    <TextView
+                                        android:id="@+id/tvPlaceDistance"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="-6dp"
+                                        android:gravity="center"
+                                        android:maxLines="1"
+                                        android:text="2.5"
+                                        android:textColor="@color/outer_space"
+                                        android:textSize="20sp"
+                                        tools:ignore="HardcodedText" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="-6dp"
+                                        android:layout_marginBottom="6dp"
+                                        android:text="@string/km"
+                                        android:textColor="@color/outer_space"
+                                        android:textSize="16sp"
+                                        tools:ignore="HardcodedText" />
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="3dp"
+                                    android:src="@drawable/polygon_1"
+                                    tools:ignore="ContentDescription" />
+
+                                <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:src="@drawable/ic_distance_queue_item"
+                                    tools:ignore="ContentDescription" />
+
+
+                            </LinearLayout>
+                        </LinearLayout>
+                        <!--all distance to goarcy or pharmacy -->
+
+                        <LinearLayout
+                            android:id="@+id/llDistanceTo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toStartOf="@id/ll_courier_info"
+                            app:layout_constraintStart_toEndOf="@id/ll_user_info"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="UseCompoundDrawables">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+
+                                android:background="@drawable/ic_rectangle_cost"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingStart="16dp"
+                                android:paddingEnd="16dp">
+
+                                <TextView
+                                    android:id="@+id/tvDistanceFromCourierToClient"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="-6dp"
+                                    android:padding="0dp"
+
+                                    android:text="2.5"
+                                    android:textColor="@color/outer_space"
+                                    android:textSize="24sp"
+                                    tools:ignore="HardcodedText" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="-6dp"
+                                    android:layout_marginBottom="6dp"
+                                    android:text="@string/km"
+                                    android:textColor="@color/outer_space"
+                                    android:textSize="16sp"
+                                    tools:ignore="HardcodedText" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="3dp"
+                                android:src="@drawable/polygon_1"
+                                tools:ignore="ContentDescription" />
+
+                            <ImageView
+                                android:id="@+id/ivOrderSeparator"
+                                android:layout_width="match_parent"
+                                android:layout_height="15dp"
+                                android:src="@drawable/ic_pharmacy_item"
+                                tools:ignore="ContentDescription" />
+
+                            <TextView
+                                android:id="@+id/tvOrderNearest"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="@string/order_from_nearest_pharmacy"
+                                android:textColor="@color/mountain_meadow"
+                                android:textSize="11sp" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+                    <!--courier info-->
+                    <LinearLayout
+                        android:id="@+id/ll_courier_info"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/ll_center"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="UseCompoundDrawables">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/iv_user"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="@dimen/_30sdp"
+                            android:minHeight="@dimen/_30sdp"
+                            android:src="@drawable/ic_shagardi_map_icon"
+                            tools:ignore="ContentDescription" />
+
+                        <TextView
+                            android:id="@+id/tvUserName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:maxLines="2"
+                            android:text="@string/client"
+                            android:textColor="@color/black"
+                            android:textSize="12sp"
+                            tools:ignore="HardcodedText" />
+
+
+                    </LinearLayout>
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <LinearLayout
+                    android:id="@+id/constrainDliverVal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:layoutDirection="locale"
+                    android:padding="@dimen/_8sdp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent">
+                    app:layout_constraintStart_toStartOf="parent"
+
+
+                    >
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/ic_delivery_fee_value_queue"
+                        tools:ignore="ContentDescription" />
 
                     <TextView
-                        android:id="@+id/tvTotalCost"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:layout_marginTop="-4dp"
-                        android:layout_marginEnd="5dp"
-                        android:gravity="center"
-                        android:paddingBottom="0dp"
-                        android:text="35.0"
-                        android:textColor="@color/davy_gray"
-                        android:textSize="26sp"
-                        tools:ignore="HardcodedText" />
+                        android:layout_marginEnd="6dp"
+                        android:text="@string/delivery_value"
+                        android:textColor="@color/black"
+                        android:textSize="15sp" />
 
-                    <View
-                        android:layout_width="1dp"
-                        android:layout_height="match_parent"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginBottom="8dp"
-                        android:background="@color/grey_200"
-                        android:visibility="visible" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/ic_rectangle_cost"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent">
+
+                        <TextView
+                            android:id="@+id/tvTotalCost"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginTop="-4dp"
+                            android:layout_marginEnd="5dp"
+                            android:gravity="center"
+                            android:paddingBottom="0dp"
+                            android:text="35.0"
+                            android:textColor="@color/davy_gray"
+                            android:textSize="26sp"
+                            tools:ignore="HardcodedText" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@color/grey_200"
+                            android:visibility="visible" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginEnd="5dp"
+                            android:text="@string/sar"
+                            android:textColor="@color/mango_tango"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
-                        android:layout_marginEnd="5dp"
-                        android:text="@string/sar"
+                        android:layout_marginStart="10dp"
+                        android:text="@string/all_delivery_values_is_yours"
                         android:textColor="@color/mango_tango"
-                        android:textSize="13sp" />
+                        android:textSize="10sp" />
 
+                    <View
+                        android:layout_width="2dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="10dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@color/grey_200"
+                        android:visibility="gone" />
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:text="@string/all_delivery_values_is_yours"
-                    android:textColor="@color/mango_tango"
-                    android:textSize="10sp" />
-
-                <View
-                    android:layout_width="2dp"
-                    android:layout_height="match_parent"
-                    android:layout_margin="10dp"
-                    android:layout_marginTop="5dp"
-                    android:background="@color/grey_200"
-                    android:visibility="gone" />
             </LinearLayout>
-        </LinearLayout>
 
-    </androidx.cardview.widget.CardView>
+        </androidx.cardview.widget.CardView>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/linearLayout4"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="15dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="15dp"
-        android:orientation="horizontal"
-        app:layout_constraintEnd_toEndOf="@+id/constrainDliverVal"
-        app:layout_constraintStart_toStartOf="@+id/constraintLayout4"
-        app:layout_constraintTop_toBottomOf="@+id/constrainDliverVal">
-
-
-        <Button
-            android:id="@+id/btnAccept"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_30sdp"
-            android:layout_margin="5dp"
-            android:background="@drawable/accept_button_bg_driver_cell"
-            android:text="@string/accept"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_14ssp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/btnReject"
-            app:layout_constraintStart_toStartOf="parent"
-
-            />
-
-        <Button
-            android:id="@+id/btnReject"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_30sdp"
-            android:layout_margin="5dp"
-            android:background="@drawable/reject_button_light_gray"
-            android:text="@string/reject"
-            android:textAllCaps="false"
-            android:textColor="@color/darkgray"
-            android:textSize="@dimen/_14ssp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/btnAccept"
-            tools:ignore="ButtonStyle" />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    <LinearLayout
-        android:id="@+id/ll_rights_reserved"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/linearLayout4">
-
-        <ImageView
-            android:id="@+id/ivAllRightsReserved"
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/linearLayout4"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_2sdp"
-            android:src="@drawable/all_rights_reserved"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:ignore="ContentDescription" />
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="15dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="@+id/constrainDliverVal"
+            app:layout_constraintStart_toStartOf="@+id/constraintLayout4"
+            app:layout_constraintTop_toBottomOf="@+id/constrainDliverVal">
 
-        <TextView
-            android:id="@+id/tv"
-            android:layout_width="wrap_content"
+
+            <Button
+                android:id="@+id/btnAccept"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_margin="5dp"
+                android:background="@drawable/accept_button_bg_driver_cell"
+                android:text="@string/accept"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_14ssp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/btnReject"
+                app:layout_constraintStart_toStartOf="parent"
+
+                />
+
+            <Button
+                android:id="@+id/btnReject"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_margin="5dp"
+                android:background="@drawable/reject_button_light_gray"
+                android:text="@string/reject"
+                android:textAllCaps="false"
+                android:textColor="@color/darkgray"
+                android:textSize="@dimen/_14ssp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/btnAccept"
+                tools:ignore="ButtonStyle" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <LinearLayout
+            android:id="@+id/ll_rights_reserved"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:paddingStart="@dimen/_5sdp"
-            android:text="حقك مضمون اذا سحب عليك العميل"
-            android:textColor="@color/outer_space"
-            android:textSize="@dimen/_8ssp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toEndOf="@id/ivAllRightsReserved"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/linearLayout4">
 
-            />
+            <ImageView
+                android:id="@+id/ivAllRightsReserved"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:src="@drawable/all_rights_reserved"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingStart="@dimen/_5sdp"
+                android:text="حقك مضمون اذا سحب عليك العميل"
+                android:textColor="@color/outer_space"
+                android:textSize="@dimen/_8ssp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@id/ivAllRightsReserved"
+
+                />
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:src="@drawable/rectangle_iphone_slider"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_rights_reserved"
+            tools:ignore="ContentDescription" />
+
 
     </LinearLayout>
-
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="@dimen/_6sdp"
-        android:src="@drawable/rectangle_iphone_slider"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ll_rights_reserved"
-        tools:ignore="ContentDescription" />
-
-
-</LinearLayout>
+</layout>

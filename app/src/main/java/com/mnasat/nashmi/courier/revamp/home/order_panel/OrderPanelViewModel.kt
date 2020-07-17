@@ -1,0 +1,99 @@
+package com.mnasat.nashmi.courier.revamp.home.order_panel
+
+import android.location.Location
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
+import androidx.lifecycle.Transformations
+import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.data_layer.Status
+import com.google.android.gms.maps.model.LatLng
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.revamp.order.OrderRepo
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
+import timber.log.Timber
+
+
+/*
+* 2020-07-16 23:50:57.604 15361-15702/com.mnasat.nashmi.courier E/testSocket: ORDERED_DISMISSED listener=9ffc7f25-78d6-47c3-8651-12aead382fda
+2020-07-16 23:50:57.614 15361-15702/com.mnasat.nashmi.courier E/testSocket: REMOVE_ORDER_FROM_LIST_QUEUE listener={"orderId":"9ffc7f25-78d6-47c3-8651-12aead382fda","cancelReason":null,"inQueue":false}*/
+
+class OrderPanelViewModel(val orderRepo: OrderRepo, signalRService: SignalRService) : ViewModel() {
+
+
+    var currentLocaton: Location? = null
+
+
+    val addOderToQueue = signalRService.addToOrderQueue
+
+    val removeOrderFromListQueueSocket = signalRService.removeOrderFromListQueue
+
+    val addOrderToQueueFromSocket = Transformations.map(addOderToQueue) {
+
+        try {
+
+            Timber.e("recievedOrder $it")
+
+            it?.let { orderModel ->
+
+                if (!isOrderExist(orderModel)) {
+                    return@map orderModel
+                }
+            }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+        null
+    }
+
+
+    val orderQueueReqLD = MutableLiveData<OrderQueueRequest>()
+
+    val orderQueueRes = Transformations.switchMap(orderQueueReqLD) {
+        orderRepo.getOrderQueue(it)
+    }
+
+    private fun isOrderExist(orderModel: OrderModel): Boolean {
+
+        orderQueueRes.value?.data?.let { list ->
+
+            list.forEach {
+
+                if (it?.id == orderModel.id)
+                    return true
+            }
+
+        }
+
+        return false
+    }
+
+
+    fun getOrderQueue(latLng: LatLng, filter: Int = OrdersFilter.NEARBY) {
+        orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
+    }
+
+    fun refresh() {
+        orderQueueReqLD.value = orderQueueReqLD.value
+    }
+
+    fun onNewOrderFromFCM(lifecycleOwner:  LifecycleOwner, orderId: String?) {
+
+        orderId?.let {
+            orderRepo.callGerOrderDetails(it).observe(lifecycleOwner , Observer {
+                if(it.status == Status.SUCCESS ){
+                    addOderToQueue.value = it.data
+                }
+            })
+        }
+    }
+
+    fun onCancelOrderFromFCM(orderId: String?) {
+        orderId?.let {
+            removeOrderFromListQueueSocket.value = orderId
+        }
+
+    }
+}

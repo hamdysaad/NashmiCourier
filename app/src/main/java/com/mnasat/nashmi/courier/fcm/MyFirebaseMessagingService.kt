@@ -18,6 +18,7 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.messaging.FirebaseMessagingService
@@ -34,6 +35,7 @@ import com.mnasat.nashmi.courier.utilis.NotificationType.CHAT_SUPPORT_MESSAGE
 import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import timber.log.Timber
 
 //import io.intercom.android.sdk.push.IntercomPushClient
 
@@ -59,6 +61,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
               return
           }*/
 
+        Timber.e("onMessageReceived $remoteMessage")
 
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
@@ -100,7 +103,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         if (remoteMessage.data["notificationType"] == ORDER_CANCELED_BY_SYSTEM) {
             try {
                 doHandlerToast(this, this.getString(R.string.order_canceled_by_support))
-                orderCancelledBySystem()
+                orderCancelledBySystem(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -171,17 +174,19 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     private fun onWalletUpdated() {
         val mainActivityIntent = Intent(PAYMENT)
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
-    private fun orderCancelledBySystem() {
-        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM)
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+    private fun orderCancelledBySystem(remoteMessage: RemoteMessage) {
+        Timber.e("orderCancelledBySystem $remoteMessage")
+        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM).putExtra("fcmOrderId", remoteMessage.data["orderId"])
+        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
     private fun NewOrder(remoteMessage: RemoteMessage) {
+        Timber.e("NewOrder $remoteMessage")
         val mainActivityIntent = Intent(NEW_ORDER).putExtra("fcmOrderId", remoteMessage.data["orderId"])
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
     @SuppressLint("WrongConstant")

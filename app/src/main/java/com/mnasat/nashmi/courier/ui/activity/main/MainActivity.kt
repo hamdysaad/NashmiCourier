@@ -85,8 +85,8 @@ import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFrag
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
@@ -146,6 +146,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         CoroutineScope, View.OnClickListener {
 
     val model by viewModel<HomeViewModel> ()
+
+    val mainFragmentModel by viewModel<MainFragmentViewModel>()
+
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
@@ -401,7 +404,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var authViewModel: AuthViewModel
-    val mainFragmentModel by viewModels<MainFragmentViewModel>()
+
 
     var runningOrders = 0
     private lateinit var batteryReceiver: BatteryReceiver
@@ -458,7 +461,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         observeSupportNotifications()
         addSideMenuListeners()
         loadInitialAPI()
-        SignalRService.createInstance()
+//        SignalRService.createInstance()
 
         //TODO()register broadcast here
 //        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -472,10 +475,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         })
 
 
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
-                mFCMOrderCancelledBySystem, IntentFilter(ORDER_CANCELED_BY_SYSTEM))
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
-                mfcmNewOrder, IntentFilter(NEW_ORDER))
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
@@ -655,29 +654,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-
-    private val mFCMOrderCancelledBySystem = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            if (NetworkingUtils.isNetworkConnected) {
-                sharedViewModel.orderCancelledBySystem(true)
-                Log.d(TAG, "Order Cancelled by system")
-            }
-        }
-    }
-
-    private val mfcmNewOrder = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            if (NetworkingUtils.isNetworkConnected) {
-                if (intent != null)
-                {
-                    Log.d("TestingNewOrder ", "NewOrder id "+intent.extras?.getString("fcmOrderId")!!)
-                    sharedViewModel.newOrder(intent.extras?.getString("fcmOrderId")!!)
-
-                }
-
-            }
-        }
-    }
 
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -1290,12 +1266,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
             if (connectivityReceiver.isOrderedBroadcast)
                 unregisterReceiver(connectivityReceiver)
-            if (mFCMOrderCancelledBySystem.isOrderedBroadcast)
-                unregisterReceiver(mFCMOrderCancelledBySystem)
+
             if (batteryReceiver.isOrderedBroadcast)
                 unregisterReceiver(batteryReceiver)
-            if (mfcmNewOrder.isOrderedBroadcast)
-                unregisterReceiver(mfcmNewOrder)
+
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }
@@ -1323,9 +1297,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     fun navigateToMapOrderDetailsFragment(orderId: String) {
-        navController?.popBackStack()
+//        navController?.popBackStack()
         navController?.navigate(R.id.homeFragment, Bundle().apply {
             putString(ORDER_ID_LIST_QUEUE, orderId)
+            putBoolean(ORDER_IS_FROM_QUEUE, true)
         })
     }
 }

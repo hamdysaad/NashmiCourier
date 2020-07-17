@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import base.shgardi.basestructure.App_base.AppBaseRVAdapter
 import base.shgardi.basestructure.data_layer.Resource
 
 class ListItemsUtils(val context: Context?,

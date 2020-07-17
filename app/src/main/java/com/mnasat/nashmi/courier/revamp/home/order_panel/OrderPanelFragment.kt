@@ -1,47 +1,65 @@
-package com.mnasat.nashmi.courier.ui.multiple.orderPanel
+package com.mnasat.nashmi.courier.revamp.home.order_panel
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.util.Log
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.activity.addCallback
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.model.queue.PickupLocation
 import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.revamp.base_integration.ListItemsUtils
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.NEARBY
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
-import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.utilis.NotificationType
 import com.mnasat.nashmi.courier.utilis.checkInternet
 import kotlinx.android.synthetic.main.fragment_order_panel.*
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import timber.log.Timber
 
 
-class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersItemClickListener, FragmentLifecycle {
-    private lateinit var mAdapter: OrderPanelAdapter
+class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(), ListQueueAdapter.OnListQueueOrdersItemClickListener {
+
+
+    private var orderQueuelistItemsUtils: ListItemsUtils? = null
+    override val layoutRes: Int
+        get() = R.layout.fragment_order_panel
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        fetchListQueue()
+    }
+
+
+    private lateinit var mAdapter: OrderPanelAdapterV1
     private var queue = ArrayList<QueueItem>()
     private var filterType = NEARBY
-    private val mainModel by viewModels<MainFragmentViewModel>()
+
+
+    private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
+
+
     private val sharedViewModel by activityViewModels<SharedViewModel>()
+
+
     private val orderDetailsViewModel by viewModels<OrderDetailsViewModel>()
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.fragment_order_panel, container, false)
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -60,7 +78,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
 
     private fun listenSocketMethods() {
-        mainModel.listenSocketMethods()
+//        mainModel.listenSocketMethods()
     }
 
     private fun initUI() {
@@ -72,23 +90,50 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             return
 
 
-        val latLng = MainFragment.instance?.currentLatLng
+        getCurrentLocation{
 
-        mainModel.getOrderQueue(latLng?.latitude, latLng?.longitude, filterType)
+            it?: return@getCurrentLocation
+
+            orderPanelVM.currentLocaton = it
+
+            val latLng = it.let { LatLng(it.latitude , it.longitude) }
+            orderPanelVM.getOrderQueue(latLng , filterType)
+
+//            mainModel.getOrderQueue(latLng?.latitude, latLng?.longitude, filterType)
+
+        }
+
+
     }
 
 
     private fun initQueueAdapter() {
-        mAdapter = OrderPanelAdapter(queue, requireContext(), this)
-        rvListQueue.apply {
+
+         orderQueuelistItemsUtils = ListItemsUtils(context , binding.rvListQueue , binding.swiperefreshOrderPanel)
+
+        mAdapter = OrderPanelAdapterV1(
+                mContext = requireContext(),
+                currentLatLng = orderPanelVM.currentLocaton,
+                refresh = {refresh()},
+                 mListener = this)
+
+        binding.rvListQueue.apply {
             layoutManager = LinearLayoutManager(activity)
-            adapter = mAdapter
         }
+
+        orderQueuelistItemsUtils?.listAdapter = mAdapter
+
+        orderQueuelistItemsUtils?.refresh = {refresh()}
+
+    }
+
+    private fun refresh() {
+        orderPanelVM.refresh()
     }
 
     private fun addObservers() {
 
-        orderDetailsViewModel.oldOrderDetailsLiveData.observe(viewLifecycleOwner, Observer { orderDetails ->
+        /*orderDetailsViewModel.oldOrderDetailsLiveData.observe(viewLifecycleOwner, Observer { orderDetails ->
             if (orderDetails == null) return@Observer
             val filter = mAdapter.listQueueOrders.filter { it.id == orderDetails.response.order.id }
             if (filter.isEmpty()) {
@@ -97,65 +142,45 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
                 visibleOrderList()
             }
 
-        })
-        sharedViewModel.fcmNewOrder.observe(viewLifecycleOwner, Observer {
+        })*/
+
+        /*sharedViewModel.fcmNewOrder.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             Log.d("TestingNewOrder ", "fcmNewOrder liveData id" + it)
             orderDetailsViewModel.getOldOrdersDetails(it)
 
-
         })
+*/
+
         MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
             checkOnlineStatus(isOnline)
         })
 
-        mainModel.addToOrderQueueLiveData.observe(viewLifecycleOwner, Observer { addedItem ->
-            if (queue.contains(addedItem))
-                return@Observer
 
-            // to make filter to check if item is in adapter or not
-            val filter = mAdapter.listQueueOrders.filter { it.id == addedItem.id }
-            if (filter.isEmpty()) {
-                queue.add(addedItem)
-                mAdapter.notifyItemInserted(queue.size - 1)
-                visibleOrderList()
-            }
-        })
-
-        mainModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { orderId ->
-
-            val removedIndex = queue.indexOfFirst { it.id == orderId }
-
-            if (removedIndex == -1)
-                return@Observer
-
-            queue.removeAt(removedIndex)
-            mAdapter.notifyItemRemoved(removedIndex)
-
-            if (queue.isEmpty())
-                hideOrdersList()
-        })
-
-        mainModel.orderQueueLiveData.observe(viewLifecycleOwner, Observer { queueList ->
+        /*mainModel.orderQueueLiveData.observe(viewLifecycleOwner, Observer { queueList ->
             if (queueList.isNullOrEmpty())
                 return@Observer
             displayQueueOrders(queueList)
             // Hide swipe to refresh icon animation
 //            swipeRefresh.isRefreshing = false
+        })*/
+
+        orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
+            orderQueuelistItemsUtils?.updateData(it)
         })
 
-        MainFragment.instance?.model?.orderQueueLiveData?.observe(viewLifecycleOwner, Observer { queueList ->
-            if (queueList.isNullOrEmpty())
-                return@Observer
-            displayQueueOrders(queueList)
-            // Hide swipe to refresh icon animation
-//            swipeRefresh.isRefreshing = false
+        orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
+            mAdapter.addItem(it)
+        })
+
+        orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
+            mAdapter.removeItem(it)
         })
 
     }
 
     private fun displayQueueOrders(queueList: List<QueueItem>?) {
-        if (!MainActivity.instance?.isConnected!!) {
+        /*if (!MainActivity.instance?.isConnected!!) {
             showNotConnected()
             return
         }
@@ -172,7 +197,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
         queue.clear()
         queue.addAll(queueList)
-        mAdapter.notifyDataSetChanged()
+        mAdapter.notifyDataSetChanged()*/
     }
 
     private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
@@ -180,28 +205,18 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         when {
             !isOnline!! -> showNotConnected()
             queue.isNotEmpty() -> visibleOrderList()
-            else -> hideOrdersList()
+            else -> visibleOrderList()
         }
 
     }
 
     private fun visibleOrderList() {
         try {
-            rvListQueue?.visibility = View.VISIBLE
-            swiperefreshOrderPanel?.visibility = View.VISIBLE
-            emptyViewContainer?.visibility = View.GONE
-            clNotConnect.visibility = View.GONE
-        } catch (e: Exception) {
 
-        }
-    }
-
-    private fun hideOrdersList() {
-        try {
-            swiperefreshOrderPanel?.visibility = View.VISIBLE
-            emptyViewContainer?.visibility = View.VISIBLE
-            rvListQueue?.visibility = View.GONE
-            clNotConnect.visibility = View.GONE
+            binding.orderPanelCotainer.let {
+                it.removeAllViews()
+                it.addView(binding.orderPanelContent)
+            }
         } catch (e: Exception) {
 
         }
@@ -209,8 +224,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
     private fun showNotConnected() {
         try {
-            swiperefreshOrderPanel.visibility = View.GONE
-            clNotConnect.visibility = View.VISIBLE
+
+            binding.orderPanelCotainer.let {
+                it.removeAllViews()
+                it.addView(inflateLayout(R.layout.layout_not_connected))
+            }
         } catch (e: Exception) {
 
         }
@@ -222,16 +240,8 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             requireActivity().moveTaskToBack(true)
         })
 
-        try {
-            swiperefreshOrderPanel.setOnRefreshListener {
-                fetchListQueue()
-                swiperefreshOrderPanel.isRefreshing = false
-            }
-        } catch (e: Exception) {
 
-        }
-
-        tvNearby.setOnClickListener {
+        binding.tvNearby.setOnClickListener {
             if (filterType != NEARBY) {
                 filterType = NEARBY
                 setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
@@ -239,7 +249,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             }
         }
 
-        tvHighestPrice.setOnClickListener {
+        binding.tvHighestPrice.setOnClickListener {
             if (filterType != HIGHEST_PRICE) {
                 filterType = HIGHEST_PRICE
                 setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, requireActivity())
@@ -247,7 +257,6 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             }
         }
 
-//        swipeRefresh.setOnRefreshListener { fetchListQueue() }
     }
 
     override fun onListQueueOrdersItemClick(position: Int) {
@@ -279,17 +288,17 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         }
     }
 
-    override fun onPauseFragment() {
-
-    }
-
-    override fun onResumeFragment() {
-        if (!isAdded)
-            return
-
-        fetchListQueue()
-        checkOnlineStatus()
-    }
+//    override fun onPauseFragment() {
+//
+//    }
+//
+//    override fun onResumeFragment() {
+//        if (!isAdded)
+//            return
+//
+////        fetchListQueue()
+////        checkOnlineStatus()
+//    }
 
     fun convertOrderDetailsToOrderQueue(item: com.mnasat.nashmi.courier.model.old_order_details.Order): QueueItem {
 
@@ -307,6 +316,74 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         queueItem.pickupLocation = pickupLocation
 
         return queueItem
+    }
+
+
+    override fun onResume() {
+        super.onResume()
+        registerFCMNewOrder(true)
+        registerFCMCancelOrder(true)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        registerFCMNewOrder(false)
+        registerFCMCancelOrder(false)
+    }
+
+    fun registerFCMNewOrder(register : Boolean){
+
+
+        try {
+            if(register){
+                LocalBroadcastManager.getInstance(requireContext()).registerReceiver(
+                        mfcmNewOrder, IntentFilter(NotificationType.NEW_ORDER))
+            }else
+                LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(mfcmNewOrder)
+
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
+
+
+    }
+
+    fun registerFCMCancelOrder(register : Boolean){
+
+
+        try {
+            if(register) {
+                LocalBroadcastManager.getInstance(requireContext()).registerReceiver(
+                        mFCMOrderCancelledBySystem, IntentFilter(NotificationType.ORDER_CANCELED_BY_SYSTEM))
+            }else
+                LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(mFCMOrderCancelledBySystem)
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
+
+
+    }
+
+
+
+    private val mfcmNewOrder = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            checkInternetConnection{
+                Timber.e( "NewOrder id %s", intent.extras?.getString("fcmOrderId"))
+
+                orderPanelVM.onNewOrderFromFCM(viewLifecycleOwner , intent.extras?.getString("fcmOrderId"))
+
+            }
+        }
+    }
+
+    private val mFCMOrderCancelledBySystem = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (NetworkingUtils.isNetworkConnected) {
+                Timber.e("Order Cancelled by system")
+                orderPanelVM.onCancelOrderFromFCM(intent.extras?.getString("fcmOrderId"))
+            }
+        }
     }
 
 

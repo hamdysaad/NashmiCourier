@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.multiple.main
+package com.mnasat.nashmi.courier.revamp.home.main
 
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
@@ -26,16 +26,21 @@ import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
-import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class MainFragmentViewModel : ViewModel() {
+class MainFragmentViewModel(val signalRService: SignalRService , val repo : MainFragmentRepo ) : ViewModel() {
 
-    private var repo = MainFragmentRepo()
+    val selectedTab = MutableLiveData<Int>()
+
+    fun setSelectedTab(pos : Int){
+        selectedTab.value = pos
+    }
+
+
 
     val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val isDriverActiveLiveData = MutableLiveData<IsActiveResponse>()
@@ -55,7 +60,7 @@ class MainFragmentViewModel : ViewModel() {
 
 
     //On driver accept Order
-    val driverAcceptedOrderLiveData =  SignalRService.instance?.driverAcceptedOrder
+    val driverAcceptedOrderLiveData = signalRService.driverAcceptedOrder
 
 
 
@@ -76,7 +81,7 @@ class MainFragmentViewModel : ViewModel() {
         listenRemoveFromQueue()
         listenOrderDeclined()
         listenDismissOrder()
-        listenOrderReceived()
+//        listenOrderReceived()
         listenQueueList()
         listenToStoreCanceled()
         listenReceiveMessage()
@@ -86,12 +91,10 @@ class MainFragmentViewModel : ViewModel() {
         listenAddToOrderQueue()
         listenAddToHitMap()
         listenSocketError()
-
-
     }
 
     private fun listenSocketError() {
-        SignalRService.instance?.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
+       signalRService.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
 
             val errorMessage = it.get("message").asString
             socketErrorLiveData.postValue(errorMessage)
@@ -99,16 +102,16 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenToOrderCanceled() {
-        SignalRService.instance?.orderedCanceled!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe {
-                    isOrderCanceled.postValue(true)
-                }
+//        signalRService.orderedCanceled?.subscribeOn(Schedulers.io())
+//                ?.observeOn(AndroidSchedulers.mainThread())
+//                ?.subscribe {
+//                    isOrderCanceled.postValue(true)
+//                }
 
     }
 
     private fun listenCloseOrderBySystem() {
-        SignalRService.instance?.closeOrderBySystem!!.subscribeOn(Schedulers.io())
+       signalRService.closeOrderBySystem!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     closeOrderBySystemResponse.postValue(true)
@@ -118,7 +121,7 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenOrderStatus() {
-        SignalRService.instance?.orderStatusUpdated!!.subscribeOn(Schedulers.io())
+       signalRService.orderStatusUpdated!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     orderStatusResponse.postValue(it)
@@ -128,7 +131,7 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenToStoreCanceled() {
-        SignalRService.instance?.storeOrderCanceled!!.subscribeOn(Schedulers.io())
+       signalRService.storeOrderCanceled!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     isStoreCanceled.postValue(true)
@@ -139,7 +142,7 @@ class MainFragmentViewModel : ViewModel() {
 
     private fun listenReceiveMessage() {
 
-        SignalRService.instance?.receiveMessage!!.subscribeOn(Schedulers.io())
+       signalRService.receiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     receiveMessageResponse.postValue(true)
@@ -148,7 +151,7 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenQueueList() {
-        SignalRService.instance?.receiveListQueue!!.subscribeOn(Schedulers.io())
+       signalRService.receiveListQueue!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     val queueList = Parser.getOrdersListQueueFromJson(it.toString())
@@ -161,32 +164,32 @@ class MainFragmentViewModel : ViewModel() {
     fun requestQueueList(filterType: Int = OrdersFilter.NEARBY) {
         val requestListQueueModel = RequestListQueueModel()
         requestListQueueModel.setIsHighestPrice(filterType == OrdersFilter.HIGHEST_PRICE)
-        SignalRService.instance?.sendMessage(ORDER_LIST_QUEUE, requestListQueueModel)
+       signalRService.sendMessage(ORDER_LIST_QUEUE, requestListQueueModel)
     }
 
-    private fun listenOrderReceived() {
-        SignalRService.instance?.receivedOrder!!
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    val orderState = Parser.getClientDataFromJson(it.toString())
-                    orderReceivedLiveData.postValue(orderState)
-                })
-
-    }
+//    private fun listenOrderReceived() {
+//       signalRService.receivedOrder!!
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//                    val orderState = Parser.getClientDataFromJson(it.toString())
+//                    orderReceivedLiveData.postValue(orderState)
+//                })
+//
+//    }
 
     private fun listenDismissOrder() {
-        SignalRService.instance?.orderDismissed!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    if (it != null) {
-                        orderDismissLiveData.postValue(it)
-                    }
-                })
+//       signalRService.orderDismissed!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//                    if (it != null) {
+//                        orderDismissLiveData.postValue(it)
+//                    }
+//                })
     }
 
     private fun listenOrderDeclined() {
-        SignalRService.instance?.orderDecline!!.subscribeOn(Schedulers.io())
+       signalRService.orderDecline!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     orderDeclinedLiveData.postValue(it)
@@ -195,7 +198,7 @@ class MainFragmentViewModel : ViewModel() {
 
     private fun listenAddToQueue() {
 
-        SignalRService.instance?.itemAddedToListQueue!!.subscribeOn(Schedulers.io())
+       signalRService.itemAddedToListQueue!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     val orderId = it.get("orderId").asString
@@ -207,18 +210,18 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenAddToOrderQueue() {
-        SignalRService.instance?.addToOrderQueue!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    Log.v("orderQueueTest", "ADD_TO_ORDER_QUEUE")
-                    val queueItem = Parser.getQueueItemFromJson(it!!)
-                    addToOrderQueueLiveData.postValue(queueItem)
-                })
+//       signalRService.addToOrderQueue!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//                    Log.v("orderQueueTest", "ADD_TO_ORDER_QUEUE")
+//                    val queueItem = Parser.getQueueItemFromJson(it!!)
+//                    addToOrderQueueLiveData.postValue(queueItem)
+//                })
 
     }
 
     private fun listenAddToHitMap() {
-        SignalRService.instance?.addToHitMap!!.subscribeOn(Schedulers.io())
+       signalRService.addToHitMap!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     val orderId = it.get("orderId").asString
@@ -230,13 +233,13 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenRemoveFromQueue() {
-        SignalRService.instance?.removeOrderFromListQueue!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    val orderId = it.get("orderId").asString
-                    removedFromQueueLiveData.postValue(orderId)
-
-                })
+//       signalRService.removeOrderFromListQueue!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//                    val orderId = it.get("orderId").asString
+//                    removedFromQueueLiveData.postValue(orderId)
+//
+//                })
 
     }
 
@@ -274,23 +277,6 @@ class MainFragmentViewModel : ViewModel() {
 
         }
     }
-
-//    fun getDriverState(orderId:Int) {
-//        viewModelScope.launch(Dispatchers.Main) {
-//
-//            when (val response = repo.getDriverState(orderId)) {
-//                is APICallResult.Success<*> -> {
-//                    val driverStateResponse = response.data as GetDriverOrderStatesResponse
-//                    getDriverStateLiveData.postValue(driverStateResponse)
-//                }
-//
-//                is APICallResult.Error<*> -> {
-//                    errorMessage.postValue(response.toErrorMessage().toString())
-//                }
-//            }
-//
-//        }
-//    }
 
     fun getRunningOrders() {
         viewModelScope.launch(Dispatchers.Main) {
@@ -369,5 +355,9 @@ class MainFragmentViewModel : ViewModel() {
             }
 
         }
+    }
+
+    fun refresh() {
+        selectedTab.value = selectedTab.value
     }
 }

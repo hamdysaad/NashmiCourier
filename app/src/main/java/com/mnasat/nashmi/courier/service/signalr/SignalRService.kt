@@ -8,6 +8,7 @@ import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
 import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.FailedMessage
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
@@ -19,27 +20,39 @@ import timber.log.Timber
 import javax.inject.Singleton
 
 
-class SignalRService {
+/*
+*
+2020-07-16 22:48:48.511 3868-4170/com.mnasat.nashmi.courier E/testSocket: ADD_TO_HIT_MAP listener={"orderId":"c41896b7-0820-40cc-bac6-c321aaa91c9b","latitude":29.971616744995117,"longitude":31.247035980224609}
+2020-07-16 22:48:48.525 3868-4170/com.mnasat.nashmi.courier E/testSocket: ITEM_ADDED_TO_LIST_QUEUE listener={"orderId":"c41896b7-0820-40cc-bac6-c321aaa91c9b","latitude":29.971616744995117,"longitude":31.247035980224609}
+2020-07-16 22:48:48.537 3868-4170/com.mnasat.nashmi.courier E/testSocket: ADD_TO_ORDER_QUEUE listener={"id":"c41896b7-0820-40cc-bac6-c321aaa91c9b","pickupLocationDetails":"Al Wahy","pickupLocation":{"latitude":29.971616744995117,"longitude":31.247035980224609},"distance":0.75599998235702515,"deliveryFee":14.0,"extraFee":0.0,"extraStoreFee":0.0,"orderType":1,"finalTotal":14.0}
+2020-07-16 22:48:48.546 3868-3868/com.mnasat.nashmi.courier V/orderQueueTest: ADD_TO_ORDER_QUEUE
+2020-07-16 22:48:48.556 3868-4170/com.mnasat.nashmi.courier E/testSocket: RECEIVED_ORDER listener={"id":"c41896b7-0820-40cc-bac6-c321aaa91c9b","pickupLocation":{"latitude":29.971616744995117,"longitude":31.247035980224609},"pickupLocationDetails":"Al Wahy","pickupGeoLocation":"Misr Helwan Agriculture Rd, Maadi, Cairo Governorate, Egypt","dropOffLocation":{"latitude":29.977958679199219,"longitude":31.244537353515625},"dropOffLocationDetails":"Masr - Helwan Agriculture Rd, Al Isaweyah, El Basatin, Cairo Governorate, Egypt","dropOffGeoLocation":"Masr - Helwan Agriculture Rd, Al Isaweyah, El Basatin, Cairo Governorate, Egypt","imageBase64String":null,"imageUrl":null,"promoCode":null,"buyerInfo":{"id":"8691a521-9102-4ced-b1f9-28150a8d3f0f","fullName":"Hamza","phoneNumber":"+201012341234","profilePictureUrl":"UsersProfileImages/5506c860-32ad-4f11-982c-512d9269e244.jpg","rate":0.0},"storeInfo":null,"items":[{"orderId":"c41896b7-0820-40cc-bac6-c321aaa91c9b","name":"jvjvj","quantity":1,"imageUrl":"","note":null,"isExtra":false,"extraPrice":0.0,"isFromCatalog":false}],"distance":0.75599998235702515,"orderNumber":"2007162348WCVU","deliveryFee":14.0,"deliveryFeeAfterDiscount":14.0,"notes":"","extraFee":0.0,"extraStoreFee":0.0,"orderType":1,"paymentType":1,"areaId":10,"areaOfWorkId":2,"buyerId":"8691a521-9102-4ced-b1f9-28150a8d3f0f","storeId":null,"orderStatus":2}
+2020-07-16 22:48:48.561 3868-3868/com.mnasat.nashmi.courier V/orderQueueTest: ADD_TO_ORDER_QUEUE
+2020-07-16 22:48:48.565 3868-3868/com.mnasat.nashmi.courier I/chatty: uid=10552(com.mnasat.nashmi.courier) identical 3 lines
+2020-07-16 22:48:48.566 3868-3868/com.mnasat.nashmi.courier V/orderQueueTest: ADD_TO_ORDER_QUEUE
+* */
+
+class SignalRService private constructor() {
 
 
     private lateinit var hubConnection: com.microsoft.signalr.HubConnection
 
-    val receivedOrder by lazy { PublishSubject.create<JsonObject>() }
+    val receivedOrder by lazy {MutableLiveData<OrderModel>()}
     val receiveMessage by lazy { PublishSubject.create<JsonObject>() }
     val orderStatusUpdated by lazy { PublishSubject.create<JsonObject>() }
     val orderHitMap by lazy { PublishSubject.create<JsonObject>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject>() }
-    val orderDismissed by lazy { PublishSubject.create<String>() }
-    val orderedCanceled by lazy { PublishSubject.create<JsonObject>() }
+    val orderDismissed by lazy {MutableLiveData<String?>() }
+    val orderedCanceled by lazy { MutableLiveData<String?>()}
     val storeOrderCanceled by lazy { PublishSubject.create<JsonObject>() }
     val invoiceIssued by lazy { PublishSubject.create<JsonObject>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject>() }
     val closeOrderBySystem by lazy { PublishSubject.create<JsonObject>() }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject>() }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject>() }
-    val removeOrderFromListQueue by lazy { PublishSubject.create<JsonObject>() }
+    val removeOrderFromListQueue by lazy { MutableLiveData<String>() }
     val itemAddedToListQueue by lazy { PublishSubject.create<JsonObject>() }
-    val addToOrderQueue by lazy { PublishSubject.create<JsonObject>() }
+    val addToOrderQueue by lazy { MutableLiveData<OrderModel>()}
     val addToHitMap by lazy { PublishSubject.create<JsonObject>() }
     val driverAcceptedOrder by lazy {MutableLiveData<String?>()}
     val userOrderDeliveredConfirmation by lazy { PublishSubject.create<JsonObject>() }
@@ -49,19 +62,18 @@ class SignalRService {
 
     companion object {
         val connected = MutableLiveData<Boolean>()
-        var instance: SignalRService? = null
+        private var instance: SignalRService? = null
         var connectionId: String = ""
 
         //start service from any activity
         @Synchronized
-        fun createInstance() {
+        fun getInstance(): SignalRService? {
             if (instance == null) {
                 instance = SignalRService()
                 instance?.openSocket()
             }
+            return instance
         }
-
-
     }
 
 

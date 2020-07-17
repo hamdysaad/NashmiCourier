@@ -1,5 +1,6 @@
-package com.mnasat.nashmi.courier.ui.multiple.main
+package com.mnasat.nashmi.courier.revamp.home.main
 
+import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -24,11 +25,13 @@ import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_main.*
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
 
 class MainFragment : BaseFragment() {
 
-    val model by viewModels<MainFragmentViewModel>()
+    val model by sharedViewModel<MainFragmentViewModel>()
+
     var currentLatLng: LatLng? = null
     var hasOrder: Boolean = false
     lateinit var viewPagerAdapter: MainViewPagerAdapter
@@ -99,7 +102,7 @@ class MainFragment : BaseFragment() {
     }
 
     private fun sendCurrentLocation() {
-        SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
+        SignalRService.getInstance()?.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
                         latitude = currentLatLng?.latitude
@@ -138,6 +141,8 @@ class MainFragment : BaseFragment() {
 
 
     private fun setSpecificTab() {
+
+
         if (arguments == null)
             return
 
@@ -162,10 +167,17 @@ class MainFragment : BaseFragment() {
     }
 
     private fun initViewPager() {
+
+        model.selectedTab.observe(viewLifecycleOwner, Observer {
+            segmented_control.setSelectedSegment(it)
+        })
+
+        viewPagerMain.offscreenPageLimit = 3
+
         if (getAppLanguage() == "en-US") {
-            segmented_control.setSelectedSegment(0)
+           model.setSelectedTab(0)
         } else {
-            segmented_control.setSelectedSegment(2)
+            model.setSelectedTab(2)
         }
         segmented_control.setOnSegmentSelectRequestListener {
             if (getAppLanguage() == "en-US") {
@@ -177,9 +189,8 @@ class MainFragment : BaseFragment() {
             true
         }
 
-        viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.context!!)
-        viewPagerMain!!.adapter = viewPagerAdapter
-        viewPagerMain.offscreenPageLimit = 1
+        viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.requireContext())
+        viewPagerMain?.adapter = viewPagerAdapter
         viewPagerMain?.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             var currentPosition = 0
 
@@ -191,18 +202,21 @@ class MainFragment : BaseFragment() {
             }
 
             override fun onPageSelected(position: Int) {
-                (viewPagerAdapter.getItem(position) as FragmentLifecycle).onResumeFragment()
-                (viewPagerAdapter.getItem(currentPosition) as FragmentLifecycle).onPauseFragment()
-                currentPosition = position
+//                (viewPagerAdapter.getItem(position) as FragmentLifecycle).onResumeFragment()
+//                (viewPagerAdapter.getItem(currentPosition) as FragmentLifecycle).onPauseFragment()
+
 
                 if (getAppLanguage() == "en-US") {
-                    segmented_control.setSelectedSegment(currentPosition)
+                    model.setSelectedTab(position)
+//                    segmented_control.setSelectedSegment(currentPosition)
                 } else {
-                    segmented_control.setSelectedSegment(2 - currentPosition)
+                    model.setSelectedTab(2 - position)
+//                    segmented_control.setSelectedSegment(2 - currentPosition)
                 }
 
             }
 
         })
     }
+
 }

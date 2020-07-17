@@ -2,8 +2,10 @@ package com.mnasat.nashmi.courier.service.signalr.extenstions
 
 import android.annotation.SuppressLint
 import android.util.Log
+import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.refreshAccessToken
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
@@ -13,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.lang.Exception
 
 fun SignalRService.initialListener() {
     subscribeConnectionInfo()
@@ -42,8 +45,17 @@ fun SignalRService.initialListener() {
 
 private fun SignalRService.orderReceived() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVED_ORDER.method, Action1 {
-        Log.e(SOCKET_TAG, "RECEIVED_ORDER listener=$it")
-        receivedOrder.onNext(it)
+        Timber.e("$SOCKET_TAG RECEIVED_ORDER listener=$it")
+        try {
+            Gson().fromJson<OrderModel>(it, OrderModel::class.java)?.let { orderModel ->
+                receivedOrder.postValue(orderModel)
+            }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+
+
     })
 }
 
@@ -61,7 +73,7 @@ private fun SignalRService.driverAcceptedOrder() {
         Timber.e( "DRIVER_ACCEPTED_ORDER listener=$it")
 
         if(it is JsonObject){
-            driverAcceptedOrder.value = it.get("orderId")?.asString
+            driverAcceptedOrder.postValue( it.get("orderId")?.asString)
         }
 
     })
@@ -90,15 +102,20 @@ private fun SignalRService.orderDecline() {
 
 private fun SignalRService.orderDismissed() {
     subscribe<String>(SocketMethodListener.ORDERED_DISMISSED.method, Action1 {
-        Log.e(SOCKET_TAG, "ORDERED_DISMISSED listener=$it")
-        orderDismissed.onNext(it)
+        Timber.e("$SOCKET_TAG ORDERED_DISMISSED listener=$it")
+        orderDismissed.postValue(it)
+
     })
 }
 
 private fun SignalRService.orderedCanceled() {
     subscribe<JsonObject>(SocketMethodListener.ORDERED_CANCELED.method, Action1 {
-        Log.e(SOCKET_TAG, "ORDERED_CANCELED listener=$it")
-        orderedCanceled.onNext(it)
+        Timber.e("$SOCKET_TAG ORDERED_CANCELED listener=$it")
+
+        if(it is JsonObject){
+            orderedCanceled.postValue(it.get("orderId")?.asString)
+        }
+
     })
 }
 
@@ -146,8 +163,12 @@ private fun SignalRService.receiveListQueue() {
 
 private fun SignalRService.removeOrderFromListQueue() {
     subscribe<JsonObject>(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method, Action1 {
-        Log.e(SOCKET_TAG, "REMOVE_ORDER_FROM_LIST_QUEUE listener=$it")
-        removeOrderFromListQueue.onNext(it)
+        Timber.e("$SOCKET_TAG REMOVE_ORDER_FROM_LIST_QUEUE listener=$it")
+        try {
+            removeOrderFromListQueue.postValue(it.get("orderId").asString)
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
     })
 }
 
@@ -160,8 +181,15 @@ private fun SignalRService.itemAddedToListQueue() {
 
 private fun SignalRService.addToOrderQueue() {
     subscribe<JsonObject>(SocketMethodListener.ADD_TO_ORDER_QUEUE.method, Action1 {
-        Log.e(SOCKET_TAG, "ADD_TO_ORDER_QUEUE listener=$it")
-        addToOrderQueue.onNext(it)
+
+        Timber.e("$SOCKET_TAG ADD_TO_ORDER_QUEUE listener=$it")
+        try {
+            Gson().fromJson<OrderModel>(it, OrderModel::class.java)?.let { orderModel ->
+                addToOrderQueue.postValue(orderModel)
+            }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
     })
 }
 

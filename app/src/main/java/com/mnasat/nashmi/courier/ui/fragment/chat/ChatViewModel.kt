@@ -38,11 +38,11 @@ class ChatViewModel : ViewModel() {
         request.connectionId = SignalRService.connectionId
         request.isDriver = true
         SoundUtils.playSendChatMessageSound()
-        SignalRService.instance!!.sendMessage(SEND_MESSAGE_GROUP, request)
+        SignalRService.getInstance()!!.sendMessage(SEND_MESSAGE_GROUP, request)
     }
 
     fun listenReceiveMessage() {
-        SignalRService.instance?.receiveMessage!!.subscribeOn(Schedulers.io())
+        SignalRService.getInstance()?.receiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     val msgResponse = Parser.getChatMessageFromJson(it)
@@ -173,7 +173,7 @@ class ChatViewModel : ViewModel() {
 
 
     fun sendCancelReason(request: CancelOrderModel) {
-        SignalRService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
+        SignalRService.getInstance()!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
 
 
