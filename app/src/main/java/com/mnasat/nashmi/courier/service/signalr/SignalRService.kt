@@ -11,18 +11,15 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.service.FailedMessage
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
-import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.IS_ISSUE_INVOICED
+import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import javax.inject.Singleton
 
 
 class SignalRService {
 
-    private var mListener: SocketInterface? =  null
+    private var mListener: SocketInterface? = null
 
     private lateinit var hubConnection: com.microsoft.signalr.HubConnection
 
@@ -66,7 +63,7 @@ class SignalRService {
 
     }
 
-    fun setListener(listener: SocketInterface){
+    fun setListener(listener: SocketInterface) {
         mListener = listener
     }
 
@@ -80,11 +77,11 @@ class SignalRService {
             if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
                 hubConnection.invoke(event, parameters)
                 Log.e(SOCKET_TAG, "invoke Successfully : $event")
-                if(mListener != null && event == IS_ISSUE_INVOICED)
-                mListener?.onSocketInvokeSuccess()
+                if (mListener != null && event == ISSUE_INVOICE)
+                    mListener?.onSocketInvokeSuccess()
             } else {
-                if(mListener != null)
-                mListener?.onSocketInvokeFailed()
+                if (mListener != null)
+                    mListener?.onSocketInvokeFailed()
                 openSocket()
             }
         } catch (e: RuntimeException) {
@@ -93,8 +90,8 @@ class SignalRService {
     }
 
     private fun onInvokeError(e: RuntimeException) {
-        if(mListener != null)
-        mListener?.onSocketInvokeFailed()
+        if (mListener != null)
+            mListener?.onSocketInvokeFailed()
         e.printStackTrace()
         Log.e(SOCKET_TAG, "invoke failed")
         openSocket()
@@ -158,6 +155,7 @@ class SignalRService {
     fun closeSocket() {
         hubConnection.stop()
     }
+
     interface SocketInterface {
         fun onSocketInvokeSuccess()
         fun onSocketInvokeFailed()
