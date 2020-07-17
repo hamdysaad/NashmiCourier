@@ -219,7 +219,12 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 //                mCredential = credential
                 signInWithPhoneAuthCredential(credential, this@VerificationActivity, auth)
 
-                dialog?.dismiss()
+                try {
+                    if(dialog?.isShowing!!)
+                        dialog?.dismiss()
+                }catch (e:Exception){
+
+                }
                 Log.d("TestingFirebase ", " onVerificationCompleted " + credential.smsCode.toString() + " +  " + credential.provider.toString())
 
 
@@ -235,7 +240,12 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
             override fun onVerificationFailed(e: FirebaseException) {
 //                btnVerify.isEnabled = true
-                dialog?.dismiss()
+                try {
+                    if(dialog?.isShowing!!)
+                        dialog?.dismiss()
+                }catch (e:Exception){
+
+                }
                 Log.w(TAG, "onVerificationFailed", e)
                 Log.d("TestingFirebase ", " 2 onVerificationFailed")
                 Log.d("TestingFirebase ", e.message!!)
@@ -265,7 +275,12 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 //                btnVerify.isEnabled = true
                 Log.d("TestingFirebase ", " onCodeSent " + verificationId.toString() + " + token " + token.toString())
 
-                dialog?.dismiss()
+              try {
+                  if(dialog?.isShowing!!)
+                      dialog?.dismiss()
+              }catch (e:Exception){
+
+              }
                 // Save verification ID and resending token so we can use them later
                 storedVerificationId = verificationId
                 resendToken = token
