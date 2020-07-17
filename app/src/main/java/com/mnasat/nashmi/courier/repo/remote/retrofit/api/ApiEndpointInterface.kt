@@ -67,6 +67,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
 import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
+import com.mnasat.nashmi.courier.model.newDriverStateResponse.NewDriverStateResponse
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
@@ -177,8 +178,8 @@ interface ApiEndpointInterface {
     fun getProfile(): Call<ProfileResponse>
 
     @GET(ApiUrls.CANCELLATION_REASONS)
-    fun getCancellationReason(@Query("orderType") orderType: Int = 1,
-                              @Query("orderStatus") orderStatus: Int): Deferred<Response<CancellationReasonResponse>>
+    fun getCancellationReason(@Query("orderType") orderType: Int? = 1,
+                              @Query("orderStatus") orderStatus: Int?): Deferred<Response<CancellationReasonResponse>>
 
     @POST(ApiUrls.RATE)
     fun rateUser(@Body rateUserModel: RateUserModel): Deferred<Response<RateUserResponse>>
@@ -205,7 +206,8 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.DRIVER_STATE)
     fun getDriverStateAsync(@Query("orderId") orderId:String): Deferred<Response<GetDriverOrderStatesResponse>>
 
-
+    @GET(ApiUrls.DRIVER_STATE)
+    fun getNewDriverStateAsync(@Query("orderId") orderId:String): Deferred<Response<NewDriverStateResponse>>
     @GET("/notifications/api/1/Notification/Driver/Notifications")
     fun getNotifications(@Query("PageIndex") PageIndex: Int,
                          @Query("PageSize") PageSize: Int
