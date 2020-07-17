@@ -1,44 +1,42 @@
 package com.mnasat.nashmi.courier.ui.fragment.put_price
 
 import android.app.Activity
-import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.util.Log
-import androidx.core.content.ContextCompat
+import android.view.KeyEvent
+import android.view.KeyEvent.KEYCODE_BACK
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.core.text.isDigitsOnly
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
+import com.esafirm.imagepicker.features.ImagePicker
+import com.esafirm.imagepicker.features.ReturnMode
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.layout_put_price.*
-import rx.android.schedulers.AndroidSchedulers
-import android.view.KeyEvent.KEYCODE_BACK
-import android.view.KeyEvent
-import android.widget.Toast
-import androidx.core.text.isDigitsOnly
-import androidx.fragment.app.Fragment
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-
-import androidx.lifecycle.Observer
-import com.esafirm.imagepicker.features.ImagePicker
-import com.esafirm.imagepicker.features.ReturnMode
-import com.mnasat.nashmi.courier.data.multipleInvoices
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
+import com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment.OrderDetails
+import com.mnasat.nashmi.courier.utilis.*
 import io.sentry.core.Sentry
+import kotlinx.android.synthetic.main.layout_put_price.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
+import rx.android.schedulers.AndroidSchedulers
 import java.io.File
-import java.lang.NumberFormatException
 
 
 private const val ARG_PARAM1 = "param1"
@@ -136,7 +134,6 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
                     sendIssueInvoice()
                     when (activity) {
                         is MainActivity -> {
-                            sharedViewModel.issueInvoicePrice(etPrice.text.toString())
                             (activity as MainActivity).removeFragment(this)
                         }
                         else -> (activity as OrderDetailsActivity).removeFragment(this)
@@ -165,22 +162,21 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     private fun sendIssueInvoice() {
         try {
-            if(!etPrice.text.toString().isDigitsOnly()){
-                doToast(requireContext(),getString(R.string.wrong_invoice_value))
+            if (!etPrice.text.toString().isDigitsOnly()) {
+                doToast(requireContext(), getString(R.string.wrong_invoice_value))
                 return
             }
-            if(etPrice.text.toString().toFloat() < 0.0){
-                doToast(requireContext(),getString(R.string.wrong_invoice_value))
+            if (etPrice.text.toString().toFloat() < 0.0) {
+                doToast(requireContext(), getString(R.string.wrong_invoice_value))
                 return
             }
-            issueInvoiceModel.invoicePrice = if(etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
+            issueInvoiceModel.invoicePrice = if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
 //            Log.e(TAG, "sendIssueInvoice: " + etPrice.text)
             issueInvoiceModel.invoicePicture = base64Image
             issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
             FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
             model.sendIssueInvoice(ISSUE_INVOICE, issueInvoiceModel)
             FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
-            multipleInvoices.put(FastSave.getInstance().getString(ORDER_ID, ""), true)
 
         } catch (ex: NumberFormatException) {
             Sentry.captureException(ex)

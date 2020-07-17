@@ -29,7 +29,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
-import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
@@ -66,7 +65,7 @@ const val CURRENT_LOCATION_MARKER = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
 
-class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, GoogleMap.OnInfoWindowClickListener {
+class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, GoogleMap.OnInfoWindowClickListener, SignalRService.SocketInterface {
     private lateinit var nashmiMarker: Marker
 
     //views
@@ -103,6 +102,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SignalRService.instance?.setListener(this)
         model.listenSocketMethods()
         getCurrentLatLng(requireActivity())
         getPassedArgs()
@@ -133,7 +133,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         backPressedDispatcher()
         observeSocketResponses()
         observeFCMOrderCancelledBySystem()
-        observeIssueInvoiceUpdate()
         observeLocationUpdates()
         assignOnClicks()
     }
@@ -163,21 +162,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     }
 
-    private fun observeIssueInvoiceUpdate() {
-        sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
-            if (isAdded && it != null) {
 
-                try {
-
-                    tv_order_cost_driver_process_final!!.text = (it.toDouble() + response?.order?.finalTotal!!).toString().plus(" ").plus(getString(R.string.sar))
-
-                } catch (ex: Exception) {
-
-                    Sentry.captureException(ex)
-                }
-            }
-        })
-    }
 
     private fun assignOnClicks() {
         ib_call_driver_order_process_final.setOnClickListener(this)
@@ -586,8 +571,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             FastSave.getInstance().deleteValue(CLIENT_DATA)
             FastSave.getInstance().deleteValue(DELIVERY_FEE)
             FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
-            if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
-                multipleInvoices.remove(FastSave.getInstance().getString(ORDER_ID, ""))
             FastSave.getInstance().deleteValue(ORDER_NUMBER)
         } catch (e: TypeCastException) {
             e.printStackTrace()
@@ -706,7 +689,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         when (response?.order?.orderType) {
             OrderType.NORMAL, OrderType.GROCERY, OrderType.PHARMACY -> {
                 // todo check if invoice is needed and already issued or not and do toast
-                if (getInvoiceOfCurrentOrder())
+                if (response?.order?.price != -1.0)
                     return false
 
                 (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
@@ -896,12 +879,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         })
     }
 
-    private fun getInvoiceOfCurrentOrder(): Boolean {
-        if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, ""))) {
-            return multipleInvoices.getValue(FastSave.getInstance().getString(ORDER_ID, ""))
-        }
-        return false
-    }
 
     override fun onResume() {
         super.onResume()
@@ -975,5 +952,14 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         fun onOrderDetailsFragmentInteract(userData: Response)
         fun onOrderDetailsFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?)
         fun onOrderDetailsFragmentInteractRate(orderId: String?, userId: String?, userName: String?, userProfileImage: String?)
+    }
+
+    override fun onSocketInvokeSuccess() {
+        Log.d("TestingInvoke", "Success")
+        mainActivityViewModel.getNewDriverState(response?.order?.id!!)
+    }
+
+    override fun onSocketInvokeFailed() {
+        Log.d("TestingInvoke", "Failed")
     }
 }

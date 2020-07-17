@@ -39,9 +39,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
-import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.User
-import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -411,12 +409,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         setContentView(R.layout.activity_main)
         instance = this
 
-        try {
-            multipleInvoices = MultipleOrderPrefs.getInvoicesFromSharedPrefs()
-
-        } catch (e: Exception) {
-
-        }
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
@@ -631,12 +623,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onStop() {
         super.onStop()
         isAppInForeground = false
-        try {
-            MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
-
-        } catch (e: Exception) {
-
-        }
     }
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {
@@ -1254,12 +1240,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onDestroy() {
         super.onDestroy()
 
-        try {
-            MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
-
-        } catch (e: Exception) {
-
-        }
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()
