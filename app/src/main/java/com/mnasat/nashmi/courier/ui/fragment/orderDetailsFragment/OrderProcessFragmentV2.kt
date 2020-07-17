@@ -85,8 +85,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     private var isPaid: Boolean? = false
 
     // order items vars
-    private var orderItems: java.util.ArrayList<Item>? = ArrayList()
-    private var extraStoresItems: java.util.ArrayList<Item>? = ArrayList()
+    private var orderItems: java.util.ArrayList<com.mnasat.nashmi.courier.model.newDriverStateResponse.Item?>? = ArrayList()
+    private var extraStoresItems: java.util.ArrayList<com.mnasat.nashmi.courier.model.newDriverStateResponse.Item?>? = ArrayList()
 
     private var mListener: OnOrderDetailsFragmentInteract? = null
 
@@ -203,10 +203,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     private fun observeOrderDetails() {
         mainActivityViewModel.newDriverStateLiveData.observe(viewLifecycleOwner, Observer {
-            if (it == null) {
+            if (it?.order == null) {
                 orderReassignedToAnotherDriver()
                 return@Observer
             }
+
 
             assignOrderVars(it)
 
@@ -224,7 +225,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         orderStatus = it?.order?.orderStatus
         response = it
         isPaid = it?.order?.isPaid
-        isDeliveredToCustomer = it?.order!!.isDelivered
+        isDeliveredToCustomer = it?.order?.isDelivered
         orderPaymentType = it?.order?.paymentType
         isCash = when (orderPaymentType) {
             PaymentType.Cash -> true
@@ -241,7 +242,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             if (response?.order?.items?.get(i)?.isExtra!!)
                 extraStoresItems?.add(response?.order?.items?.get(i))
             else
-                orderItems?.add(response?.order?.items?.get(i)?)
+                orderItems?.add(response?.order?.items?.get(i))
         }
         initOrderDetailsList()
         initExtraStoreOrderDetailsList()
@@ -253,10 +254,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         rvDetails_final?.layoutManager = LinearLayoutManager(context)
         rvDetails_final?.setHasFixedSize(false)
 
-        val orderDetailsAdapter: OrderDetailsAdapter? = OrderDetailsAdapter(orderItems!!, requireActivity(), object : OrderDetailsAdapter.OnItemClickListener {
+        val orderDetailsAdapter: OrderDetailsAdapter? = OrderDetailsAdapter(mapItems(orderItems) as java.util.ArrayList<Item>, requireActivity(), object : OrderDetailsAdapter.OnItemClickListener {
             override fun onOrderDetailsItemClick(pos: Int) {
             }
-        }, orderType = response?.order?.orderType!!.toInt())
+        }, orderType = response?.order?.orderType?.toInt()!!)
         rvDetails_final?.adapter = orderDetailsAdapter
     }
 
@@ -265,7 +266,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         rvExtraStoreItems_final?.layoutManager = LinearLayoutManager(context)
         rvExtraStoreItems_final?.setHasFixedSize(false)
 
-        val extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = OrderDetailsAdapter(extraStoresItems!!, requireContext(), object : OrderDetailsAdapter.OnItemClickListener {
+        val extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = OrderDetailsAdapter(mapItems(extraStoresItems!!) as java.util.ArrayList<Item>, requireContext(), object : OrderDetailsAdapter.OnItemClickListener {
             override fun onOrderDetailsItemClick(pos: Int) {
             }
         }, orderType = response?.order?.orderType!!.toInt())
@@ -387,11 +388,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
             4 -> {
                 showIssueInvoiceBtn()
-                if (isDeliveredToCustomer!!) {
+                if (isDeliveredToCustomer == true) {
                     includeOrderPayWalletStatus_final.visibility = View.GONE
                     tvClientConfirmOrder_final.visibility = View.VISIBLE
                     cv_info_process_order_final.visibility = View.GONE
-                } else if (isPaid!!) {
+                } else if (isPaid == true) {
                     when (orderPaymentType) {
                         PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
                         else -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
@@ -459,14 +460,14 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     return
             }
             5 -> {
-                if (!isDeliveredToCustomer!!) {
-                    if (!isCash!! || isPaid!!) {
+                if (isDeliveredToCustomer == false) {
+                    if (isCash == false || isPaid == true) {
                         OrderAlertConfirmOrderDialog(requireContext()).showDialog()
                         return
                     }
                 }
-                if (!isDriverInRange(myLatLng!!.latitude,
-                                myLatLng!!.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)) {
+                if (!isDriverInRange(myLatLng?.latitude,
+                                myLatLng?.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)) {
                     doToast(requireActivity(), getString(R.string.change_status_customer))
                     return
                 }
@@ -540,30 +541,24 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     private fun moveToNextStep() {
         if (orderStatus in 2..4)
-            step_view_order_process_final.go(orderStatus ?: 3 - 2, true)
+            step_view_order_process_final.go(orderStatus!! - 2, true)
         if (orderStatus == 5) {
             step_view_order_process_final.go(3, true)
         }
         when (response?.order?.orderType) {
             OrderType.SERVE -> {
-                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[orderStatus
-                        ?: 2 - 2].toString()
-                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[orderStatus
-                        ?: 2 - 2].toString()
+                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[orderStatus!! - 2].toString()
+                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[orderStatus!! - 2].toString()
 
             }
             OrderType.SEARCH -> {
-                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.special_order_arr_order_steps)[orderStatus
-                        ?: 2 - 2].toString()
-                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.special_btn_arr_order_steps)[orderStatus
-                        ?: 2 - 2].toString()
+                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.special_order_arr_order_steps)[orderStatus!! - 2].toString()
+                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.special_btn_arr_order_steps)[orderStatus!! - 2].toString()
 
             }
             else -> {
-                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_steps)[orderStatus
-                        ?: 3 - 3].toString()
-                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[orderStatus
-                        ?: 3 - 3].toString()
+                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_steps)[orderStatus!! - 3].toString()
+                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[orderStatus!!- 3].toString()
             }
         }
 
@@ -623,7 +618,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
         }
 
-        mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
+        if (!isLatLngEmptyOrNull(myLatLng)
+                || !isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
+                        ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
+                || !isLatLngEmptyOrNull(LatLng(response?.order?.pickupLocation?.latitude
+                        ?: 0.0, response?.order?.pickupLocation?.longitude ?: 0.0)))
+            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
 
     }
 
@@ -690,7 +690,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
         val updateOrderStatusModel = UpdateOrderStatusModel()
         updateOrderStatusModel.orderId = response?.order?.id
-        updateOrderStatusModel.status = response?.order?.orderStatus ?: 0 + 1
+        updateOrderStatusModel.status = response?.order?.orderStatus!! + 1
         Log.d("TestInvoke", "id " + response?.order?.id + " status " + response?.order?.orderStatus)
         model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
     }
@@ -947,6 +947,21 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
 
         }
+    }
+
+    fun mapItems(oldItems: java.util.ArrayList<com.mnasat.nashmi.courier.model.newDriverStateResponse.Item?>?): MutableList<Item> {
+        val newItems: MutableList<Item> = mutableListOf()
+        oldItems?.forEach {
+            val item = Item()
+            item.quantity = it?.quantity
+            item.name = it?.name
+            item.extra = it?.isExtra
+            item.fromCatalog = it?.isFromCatalog
+            item.imageUrl = it?.imageUrl
+            newItems.add(item)
+        }
+
+        return newItems
     }
 
     interface OnOrderDetailsFragmentInteract {

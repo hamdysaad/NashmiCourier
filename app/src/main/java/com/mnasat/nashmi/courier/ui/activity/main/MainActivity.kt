@@ -258,18 +258,18 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         restartOrderCycle()
     }
 
-    override fun onOrderDetailsFragmentInteract(userData: Response) {
+    override fun onOrderDetailsFragmentInteract(userData: com.mnasat.nashmi.courier.model.newDriverStateResponse.Response) {
         val args = Bundle()
         args.putSerializable(ARG_COURIER, userData)
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args/*, navOptions*/)
     }
 
-    override fun onOrderDetailsFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
+    override fun onOrderDetailsFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?) {
         navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
     }
 
 
-    override fun onOrderDetailsFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
+    override fun onOrderDetailsFragmentInteractRate(orderId: String?, userId: String?, userName: String?, userProfileImage: String?) {
         // to check if has running order or not after finish order
         MainFragment.instance?.model?.getRunningOrders()
         if (NetworkingUtils.isNetworkConnected) {
@@ -369,8 +369,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var user: User = User()
 
     private var counter = 0
-    private var orderId = ""
-    private var userId = ""
+    private var orderId: String? = ""
+    private var userId: String? = ""
     private var TAG = MainActivity::class.java.simpleName
     private var job: Job? = null
     lateinit var navOptions: NavOptions
@@ -883,7 +883,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navController?.popBackStack()
     }
 
-    private fun navigateToComplainCurrentOrder(orderNumber: String, orderId: String, orderType: Int) {
+    private fun navigateToComplainCurrentOrder(orderNumber: String?, orderId: String?, orderType: Int?) {
         val args = Bundle()
         args.putSerializable(ORDER_NUMBER, orderNumber)
         args.putSerializable(ORDER_ID, orderId)
