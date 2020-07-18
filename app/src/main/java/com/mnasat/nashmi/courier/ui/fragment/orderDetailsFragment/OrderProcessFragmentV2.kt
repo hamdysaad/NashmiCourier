@@ -133,7 +133,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         backPressedDispatcher()
         observeSocketResponses()
         observeFCMOrderCancelledBySystem()
-        observeLocationUpdates()
+        getCurrentLocation()
         assignOnClicks()
     }
 
@@ -147,20 +147,18 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         mainActivityViewModel.getNewDriverState(response?.order?.id ?: "")
     }
 
-    private fun observeLocationUpdates() {
-        currentLatLng.observe(viewLifecycleOwner, Observer {
-            if (isAdded && it != null) {
-                Log.d("TEstingUpdateLocation ", "lat " + it.latitude + " lng " + it.longitude)
-                myLatLng = LatLng(it.latitude, it.longitude)
+    private fun getCurrentLocation() {
+        FusedLocationUtils(requireActivity()).requestLocationUpdates()?.observe(viewLifecycleOwner, Observer {
+            Log.d("TEstingUpdateLocation ", "lat " + it.latitude + " lng " + it.longitude)
+            myLatLng = LatLng(it.latitude, it.longitude)
 
-                if (!this::nashmiMarker.isInitialized)
-                    addCourierMarker()
-                else
-                    updateDriverMarker()
-            }
+            if (!this::nashmiMarker.isInitialized)
+                addCourierMarker()
+            else
+                updateDriverMarker()
         })
-
     }
+
 
 
     private fun assignOnClicks() {
@@ -612,8 +610,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun updateDriverMarker() {
-        nashmiMarker.isVisible = true
+        nashmiMarker.isVisible = false
         nashmiMarker.position = myLatLng
+        nashmiMarker.isVisible = true
     }
 
     private fun addCourierMarker() {
@@ -627,7 +626,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
             nashmiMarker = mMap.addMarker(markerOptions)
 //            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
-            nashmiMarker.isVisible = false
+            nashmiMarker.isVisible = true
         }
     }
 
