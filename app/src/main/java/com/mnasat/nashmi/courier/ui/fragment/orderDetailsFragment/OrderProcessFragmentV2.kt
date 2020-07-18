@@ -612,7 +612,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 || !isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
                                 ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                 || !isLatLngEmptyOrNull(myLatLng))
-            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 100))
+            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 200))
 
     }
 
