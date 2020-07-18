@@ -112,7 +112,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     private fun getPassedArgs() {
         response?.order?.id = try {
-            arguments?.getString(ORDER_ID)!!
+            arguments?.getString(ORDER_ID)
         } catch (e: Exception) {
             ""
         }
