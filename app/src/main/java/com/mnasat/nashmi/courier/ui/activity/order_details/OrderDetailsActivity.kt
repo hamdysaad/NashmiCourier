@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -134,53 +135,30 @@ class OrderDetailsActivity : BaseActivity(),
     private var orderResponse: com.mnasat.nashmi.courier.model.old_order_details.Response? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
-    private lateinit var viewModel: OrderDetailsViewModel
+    private val viewModel by viewModels<OrderDetailsViewModel>()
     private var isImageInvoiced = false
     private var issueInvoiceImage = ""
-    private var storeLocationLiveData = MutableLiveData<LatLng>()
-    private var clientLocationLiveData = MutableLiveData<LatLng>()
     private var imageBaseUrl = NetworkConstants.getBaseUrl() + "identity/"
     var extraStoresItems: ArrayList<com.mnasat.nashmi.courier.model.old_order_details.Item> = ArrayList()
     var orderItems: ArrayList<com.mnasat.nashmi.courier.model.old_order_details.Item> = ArrayList()
 
+    lateinit var mapFragment: SupportMapFragment
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_close_order)
 
-        val mapFragment = this.supportFragmentManager
+        mapFragment = this.supportFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
 
-        viewModel = ViewModelProviders.of(this).get(OrderDetailsViewModel::class.java)
-        lastLocationLiveData.observe(this, Observer {
-            detectLocation(false)
-        })
+        observeResponses()
 
-        viewModel.oldOrderDetailsLiveData.observe(this, Observer {
-            if (it != null) {
-                orderResponse = it.response
-                if (it != null && it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
+        assignViews()
 
-                    issueInvoiceImage = it.response.order.invoiceImageUrl
-                    ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
-                    isImageInvoiced = true
-                }
-                setUserData()
-            }
-        })
-        viewModel.oldOrderDetailsError.observe(this, Observer {
-            doToast(this@OrderDetailsActivity, it)
-        })
+        getPassedArgsAndDoRequest()
+    }
 
-        headerContainer.requestFocus()
-        mapFragment.getMapAsync(this)
-        ibCall.setOnClickListener(this)
-        btnCloseOrder.setOnClickListener(this)
-        ivBack.setOnClickListener(this)
-        tvOrderPrice.setOnClickListener(this)
-        ivOrderPrice.setOnClickListener(this)
-
-
+    private fun getPassedArgsAndDoRequest() {
         val userDataIntent = intent
         if (userDataIntent != null) {
             if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
@@ -204,6 +182,38 @@ class OrderDetailsActivity : BaseActivity(),
                 }
             }
         }
+    }
+
+    private fun observeResponses() {
+        lastLocationLiveData.observe(this, Observer {
+            detectLocation(false)
+        })
+
+        viewModel.oldOrderDetailsLiveData.observe(this, Observer {
+            if (it != null) {
+                orderResponse = it.response
+                if (it != null && it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
+
+                    issueInvoiceImage = it.response.order.invoiceImageUrl
+                    ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
+                    isImageInvoiced = true
+                }
+                setUserData()
+            }
+        })
+        viewModel.oldOrderDetailsError.observe(this, Observer {
+            doToast(this@OrderDetailsActivity, it)
+        })
+    }
+
+    private fun assignViews() {
+        mapFragment.getMapAsync(this)
+        headerContainer.requestFocus()
+        ibCall.setOnClickListener(this)
+        btnCloseOrder.setOnClickListener(this)
+        ivBack.setOnClickListener(this)
+        tvOrderPrice.setOnClickListener(this)
+        ivOrderPrice.setOnClickListener(this)
     }
 
     override fun onMapReady(googleMap: GoogleMap?) {
@@ -295,7 +305,7 @@ class OrderDetailsActivity : BaseActivity(),
                 var calculatedPlaceDistance: BigDecimal? = null
 
 
-                if (orderResponse?.order?.price == null || orderResponse?.order?.price!! == INVOICE_NOT_ISSUED.toDouble()) {
+                if (orderResponse?.order?.price == null || orderResponse?.order?.price == -1.0) {
                     if (orderResponse?.order?.orderStatus in Order.ASSIGNING_DRIVER..Order.Delivering)
                         showAddInvoice()
                     else
@@ -306,15 +316,13 @@ class OrderDetailsActivity : BaseActivity(),
                 }
                 if (orderResponse!!.order.distance != null)
                     calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
-                else
-                    calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
 
                 if (orderResponse!!.order != null) {
                     tvDeliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
 
-                    if (orderResponse!!.order.orderStatus == 2 || orderResponse!!.order.orderStatus == 3 || orderResponse!!.order.orderStatus == 4 || orderResponse!!.order.orderStatus == 5) {
+                    if (orderResponse!!.order.orderStatus in 2..5)
                         ibCall.visibility = View.VISIBLE
-                    }
+
 
                     storeLatLng = LatLng(orderResponse!!.order.pickupLocation!!.latitude, orderResponse!!.order.pickupLocation!!.longitude)
                     clientLatLng = LatLng(orderResponse!!.order.dropOffLocation!!.latitude, orderResponse!!.order.dropOffLocation!!.longitude)
@@ -325,8 +333,18 @@ class OrderDetailsActivity : BaseActivity(),
                         extraStoresContainer.visibility = View.VISIBLE
                         tvExtraStoreFees.text = orderResponse?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
                     }
-                    storeLocationLiveData.postValue(storeLatLng)
-                    clientLocationLiveData.postValue(clientLatLng)
+
+                    if (storeLatLng != null) {
+                        placeCustomMarkerOnMap(storeLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+                        map?.animateCamera(CameraUpdateFactory.newLatLngZoom(storeLatLng, 15f))
+                    }
+
+                    if (clientLatLng != null) {
+                        placeCustomMarkerOnMap(clientLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+                        map?.animateCamera(CameraUpdateFactory.newLatLngZoom(clientLatLng, 15f))
+
+                    }
+
                 }
 
 
@@ -457,21 +475,6 @@ class OrderDetailsActivity : BaseActivity(),
         map?.uiSettings?.isScrollGesturesEnabled = false
         map?.uiSettings?.setAllGesturesEnabled(false)
         setMapStyle(map!!, this, TAG)
-
-        storeLocationLiveData.observe(this, Observer {
-            if (it != null) {
-                placeCustomMarkerOnMap(storeLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
-                map?.animateCamera(CameraUpdateFactory.newLatLngZoom(storeLatLng, 15f))
-            }
-        })
-
-        clientLocationLiveData.observe(this, Observer {
-            if (it != null) {
-                placeCustomMarkerOnMap(clientLatLng!!, USER_CURRENT_LOCATION_TYPE, map!!, this, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
-                map?.animateCamera(CameraUpdateFactory.newLatLngZoom(clientLatLng, 15f))
-
-            }
-        })
     }
 
     private fun detectLocation(animateCamera: Boolean) {
