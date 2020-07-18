@@ -585,43 +585,29 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             return
         if (response?.order == null)
             return
-        when (orderStatus) {
-            1, 2 ->
-                addStoreMarker()
-            else ->
-                addUserMarker()
 
-        }
+        addStoreMarker()
+        addUserMarker()
         animateToAvailableMarkers()
     }
 
     private fun animateToAvailableMarkers() {
         val builder = LatLngBounds.Builder()
-        when (orderStatus) {
-            1, 2 -> {
+
                 if (!isLatLngEmptyOrNull(myLatLng))
                     builder.include(myLatLng)
                 if (!isLatLngEmptyOrNull(LatLng(response?.order?.pickupLocation?.latitude
                                 ?: 0.0, response?.order?.pickupLocation?.longitude ?: 0.0)))
                     builder.include(LatLng(response?.order?.pickupLocation?.latitude
                             ?: 0.0, response?.order?.pickupLocation?.longitude ?: 0.0))
-            }
-            else -> {
-                if (!isLatLngEmptyOrNull(myLatLng))
-                    builder.include(myLatLng)
+
+
                 if (!isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
                                 ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0)))
                     builder.include(LatLng(response?.order?.dropOffLocation?.latitude
                             ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
-            }
-        }
 
-        if (!isLatLngEmptyOrNull(myLatLng)
-                || !isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
-                        ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
-                || !isLatLngEmptyOrNull(LatLng(response?.order?.pickupLocation?.latitude
-                        ?: 0.0, response?.order?.pickupLocation?.longitude ?: 0.0)))
-            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
+            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 100))
 
     }
 
@@ -653,6 +639,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         if (!isLatLngEmptyOrNull(userLatLng))
             mMap.addMarker(
                     MarkerOptions()
+                            .title(getString(R.string.drop_off))
                             .position(userLatLng!!)
                             .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
 
@@ -664,6 +651,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         if (!isLatLngEmptyOrNull(storeLatLng))
             mMap.addMarker(
                     MarkerOptions()
+                            .title(getString(R.string.pick_up))
                             .position(storeLatLng!!)
                             .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
 

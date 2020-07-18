@@ -555,6 +555,8 @@
     <string name="telegramSupport">Telegram Support</string>
     <string name="cantOpenTelegram">Can\'t open Telegram</string>
     <string name="NCB">NCB</string>
+    <string name="pick_up">Pickup Location</string>
+    <string name="drop_off">DropOff Location</string>
 
 
 </resources>

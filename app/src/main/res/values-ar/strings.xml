@@ -576,6 +576,8 @@
     <string name="telegramSupport">دعم التلقرام</string>
     <string name="cantOpenTelegram">Can\'t open Telegram</string>
     <string name="NCB">NCB</string>
+    <string name="pick_up">مكان الالتقاط</string>
+    <string name="drop_off">مكان التوصيل</string>
 
 
 </resources>
