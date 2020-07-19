@@ -76,7 +76,11 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, signalRService: SignalRServi
     }
 
     fun refresh() {
-        orderQueueReqLD.value = orderQueueReqLD.value
+
+        orderQueueReqLD.value?.let {
+            orderQueueReqLD.value = it
+        }
+
     }
 
     fun onNewOrderFromFCM(lifecycleOwner:  LifecycleOwner, orderId: String?) {
