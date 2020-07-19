@@ -81,6 +81,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
             if (it.response.isEmpty()) {
                 displayNoRunningOrders()
+                MainActivity.instance?.runningOrders = 0
                 return@Observer
             }
 
