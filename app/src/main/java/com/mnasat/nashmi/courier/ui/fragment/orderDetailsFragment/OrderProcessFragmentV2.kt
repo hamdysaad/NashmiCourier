@@ -460,7 +460,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                         return
                     }
                 }
-                if (!isDriverInRange(myLatLng?.latitude,
+                if (isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
+                                ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
+                        || isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
+                                ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
+                        || isLatLngEmptyOrNull(myLatLng))
+                    return
+                    if (!isDriverInRange(myLatLng?.latitude,
                                 myLatLng?.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)) {
                     doToast(requireActivity(), getString(R.string.change_status_customer))
                     return
