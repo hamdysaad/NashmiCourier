@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -321,7 +322,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         })
         model.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
             if (response?.order?.id.isNullOrEmpty() || it.isNullOrEmpty()) return@Observer
-            if (response?.order?.id!! == it) {
+            if (response?.order?.id == it) {
                 incrementChatBadge()
             }
 
@@ -995,7 +996,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onSocketInvokeSuccess() {
         Log.d("TestingInvoke", "Success")
-        mainActivityViewModel.getNewDriverState(response?.order?.id!!)
+       Handler().postDelayed({
+           mainActivityViewModel.getNewDriverState(response?.order?.id!!)
+       }, 1500)
     }
 
     override fun onSocketInvokeFailed() {
