@@ -1,5 +1,9 @@
 package com.mnasat.nashmi.courier.model.newDriverStateResponse
 
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
+
+@Parcelize
 class Order(
     var areaId: Int? = 0,
     var areaOfWorkId: Int? = 0,
@@ -36,4 +40,4 @@ class Order(
     var storeId: String? = "",
     var storeInfo: StoreInfo? = StoreInfo(),
     var storeReceivables: Double? = 0.0
-)
+): Parcelable

@@ -553,6 +553,8 @@ class ChatFragment : androidx.fragment.app.Fragment(),
         keyboardAdjustResize(activity!!)
         (activity as MainActivity).showOrHideToolbar(false)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+        mainActivityViewModel?.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+
     }
 
     override fun onStop() {
