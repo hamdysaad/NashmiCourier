@@ -20,6 +20,7 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.appizona.yehiahd.fastsave.FastSave
+import com.bumptech.glide.Glide
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -437,6 +438,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         tvLocationName_final.text = response?.order?.pickupLocationDetails
         tv_order_number_order_process_final.text = "${getString(R.string.order_number)} ${response?.order?.orderNumber}"
         tv_driver_name_process_order_final.text = response?.order?.buyerInfo?.fullName
+
+        if (!response?.order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
+            Glide.with(requireContext()).load(identityURL.plus(response?.order?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading_final)
+
     }
 
     private fun invokeSocket(Status: Int? = orderStatus) {
