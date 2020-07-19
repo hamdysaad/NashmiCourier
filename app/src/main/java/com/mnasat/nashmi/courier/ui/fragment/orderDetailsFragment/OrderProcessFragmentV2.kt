@@ -466,7 +466,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                                 ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                         || isLatLngEmptyOrNull(myLatLng))
                     return
-                    if (!isDriverInRange(myLatLng?.latitude,
+                if (!isDriverInRange(myLatLng?.latitude,
                                 myLatLng?.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)) {
                     doToast(requireActivity(), getString(R.string.change_status_customer))
                     return
@@ -545,23 +545,31 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         if (orderStatus == 5) {
             step_view_order_process_final.go(3, true)
         }
-        when (response?.order?.orderType) {
-            OrderType.SERVE -> {
-                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[orderStatus!! - 2].toString()
-                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[orderStatus!! - 2].toString()
+        setButtonAndContainerSteps()
+    }
 
-            }
-            OrderType.SEARCH -> {
-                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.special_order_arr_order_steps)[orderStatus!! - 2].toString()
-                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.special_btn_arr_order_steps)[orderStatus!! - 2].toString()
+    private fun setButtonAndContainerSteps() {
+        try {
+            when (response?.order?.orderType) {
+                OrderType.SERVE -> {
+                    tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[orderStatus!! - 2].toString()
+                    btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[orderStatus!! - 2].toString()
 
+                }
+                OrderType.SEARCH -> {
+                    tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.special_order_arr_order_steps)[orderStatus!! - 2].toString()
+                    btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.special_btn_arr_order_steps)[orderStatus!! - 2].toString()
+
+                }
+                else -> {
+                    tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_steps)[orderStatus!! - 3].toString()
+                    btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[orderStatus!! - 3].toString()
+                }
             }
-            else -> {
-                tv_on_way_to_client_final.text = requireContext().resources.getStringArray(R.array.arr_order_steps)[orderStatus!! - 3].toString()
-                btnChangeStatus_final.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[orderStatus!! - 3].toString()
-            }
+
+        } catch (e: Exception) {
+
         }
-
     }
 
 
