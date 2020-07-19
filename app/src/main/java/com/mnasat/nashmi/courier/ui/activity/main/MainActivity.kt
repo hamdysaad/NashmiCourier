@@ -1032,13 +1032,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader)
 
         btnOpenIdentity!!.setOnClickListener {
+            mainFragmentModel.isDriverActive()
+
+        }
+        ivProfilePicture!!.setOnClickListener {
             if (!checkInternet(this@MainActivity))
                 return@setOnClickListener
 
             setFragmentDestination(R.id.personalProfileFragment, null)
-        }
-        ivProfilePicture!!.setOnClickListener {
-            mainFragmentModel.isDriverActive()
         }
         clNameHeader!!.setOnClickListener {
             if (!checkInternet(this@MainActivity))
