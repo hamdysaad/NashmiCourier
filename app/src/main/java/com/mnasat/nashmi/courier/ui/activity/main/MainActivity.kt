@@ -571,7 +571,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
                 walletValue = it.response.balance
                 navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
-                        .plus("       ")
+                        .plus("   ")
                         .plus(walletValue)
                         .plus(" ")
                         .plus(getString(R.string.currency_unit))
