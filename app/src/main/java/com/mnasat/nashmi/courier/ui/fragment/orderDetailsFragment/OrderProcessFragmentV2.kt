@@ -699,6 +699,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun needInvoice(): Boolean {
+        if (response?.order?.orderStatus!! < 3) {
+            doToast(requireActivity(), getString(R.string.cant_issue_invoice))
+            return false
+        }
+
         when (response?.order?.orderType) {
             OrderType.NORMAL, OrderType.GROCERY, OrderType.PHARMACY -> {
                 // todo check if invoice is needed and already issued or not and do toast
@@ -792,6 +797,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 }
             }
             ivIssueInvoice_final, ibIssueInvoice_final -> {
+                if (response?.order?.orderStatus!! < 4) {
+                    doToast(requireActivity(), getString(R.string.cant_issue_invoice))
+                    return
+                }
                 if (!needInvoice())
                     startActivity(Intent(activity, OrderDetailsActivity::class.java)
                             .putExtra(ORDER_ID, response?.order?.id))
