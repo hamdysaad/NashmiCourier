@@ -396,8 +396,8 @@ class ChatFragment : androidx.fragment.app.Fragment(),
             iv_bill_headr_chat -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     try {
-                        startActivity(Intent(context, OrderDetailsActivity::class.java)
-                                .putExtra(ARG_COURIER, user))
+                        startActivity(Intent(activity, OrderDetailsActivity::class.java)
+                                .putExtra(ORDER_ID, user?.order?.id))
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
