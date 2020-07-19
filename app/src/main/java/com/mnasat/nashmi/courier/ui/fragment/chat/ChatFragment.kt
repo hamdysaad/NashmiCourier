@@ -19,6 +19,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -81,7 +82,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
     private var mAdapter: RecyclerView.Adapter<*>? = null
     private val mMessages = ArrayList<Message>()
-    private lateinit var model: ChatViewModel
+    private val model by viewModels<ChatViewModel>()
     private var user: Response? = null
     private var userData: User? = null
     lateinit var dialog: BottomSheetDialog
@@ -104,6 +105,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
     var y1Coordinate: Float = 0.0f
     var y2Coordinate: Float = 0.0f
 
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
@@ -111,7 +113,6 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 //        askForWriteToExternalStoragePermission(activity!!)
 
         mListener?.onChatFragmentInteract()
-        model = ViewModelProviders.of(this).get(ChatViewModel::class.java)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
 
@@ -124,6 +125,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        model.getChat()
 
         mAdapter = MessageAdapter(this, this.context!!, mMessages)
         recyclerChat.adapter = mAdapter
@@ -301,7 +303,6 @@ class ChatFragment : androidx.fragment.app.Fragment(),
 
 
         mainActivityViewModel?.mLDDriverStateResponse?.observe(this, Observer {
-            model.getChat()
             if (it == null || it.response == null) return@Observer
             if (it.response != null) {
                 if (it.response.order != null) {
@@ -330,7 +331,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
         orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             if (!it.isNullOrEmpty()) {
                 if (it == orderId)
-                mListener?.onChatFragmentInteract(ORDER_CANCELLED)
+                    mListener?.onChatFragmentInteract(ORDER_CANCELLED)
             }
         })
 
@@ -554,6 +555,8 @@ class ChatFragment : androidx.fragment.app.Fragment(),
         (activity as MainActivity).showOrHideToolbar(false)
         (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         mainActivityViewModel?.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+//        model.getChat()
+
 
     }
 
