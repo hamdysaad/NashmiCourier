@@ -380,10 +380,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
             }
             2 -> {
-                showIssueInvoiceBtn()
             }
             3 -> {
-                showIssueInvoiceBtn()
             }
             4 -> {
                 showIssueInvoiceBtn()
@@ -882,9 +880,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun showIssueInvoiceBtn() {
-        ivIssueInvoice_final.visibility = View.VISIBLE
-        btn_cancel_order_order_process_final.setOnClickListener(null)
-        tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
+        when (response?.order?.orderType) {
+            OrderType.NORMAL, OrderType.GROCERY, OrderType.PHARMACY -> {
+                ivIssueInvoice_final.visibility = View.VISIBLE
+                btn_cancel_order_order_process_final.setOnClickListener(null)
+                tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
+            }
+        }
     }
 
     private fun handleVisibilityRelatedToSlider() {
