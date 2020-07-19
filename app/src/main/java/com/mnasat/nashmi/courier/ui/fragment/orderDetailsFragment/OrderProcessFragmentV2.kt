@@ -92,6 +92,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     private var mListener: OnOrderDetailsFragmentInteract? = null
 
 
+    lateinit var changeDriverStatusCustomDialog: ChangeDriverStatusCustomDialog
+
     //location vars
     private var myLatLng: LatLng? = null
 
@@ -755,6 +757,16 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onPause() {
         resetChatBadgeMessages()
+        try {
+            if (changeDriverStatusCustomDialog.dialog != null) {
+                if (changeDriverStatusCustomDialog.dialog?.isShowing!!)
+                    changeDriverStatusCustomDialog.dialog?.dismiss()
+            }
+        } catch (e: Exception) {
+
+        }
+        changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
+
         super.onPause()
     }
 
@@ -762,7 +774,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         when (v) {
             ivInfo -> ClientWalletInfoDialog(requireContext()).showDialog()
             btnChangeStatus_final -> {
-                val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
+                if (!this::changeDriverStatusCustomDialog.isInitialized)
+                    changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
+
+
                 changeDriverStatusCustomDialog.showDialog(requireActivity(), object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
                     override fun changeStatus(id: Int) {
                         invokeSocket()
