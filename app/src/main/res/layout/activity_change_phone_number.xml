@@ -183,6 +183,7 @@
         android:layout_marginTop="30dp"
         android:background="@drawable/btn_confirm_inactive_bg"
         android:text="@string/next"
+        android:enabled="false"
         android:textAllCaps="false"
         android:textColor="@color/white"
         app:layout_constraintEnd_toEndOf="@+id/constraintLayout2"
