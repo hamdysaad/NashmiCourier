@@ -10,6 +10,6 @@ import org.koin.dsl.module
 val repoModule = module {
 
     single { MainFragmentRepo() }
-    single { OrderRepo(get() , get()  , get()) }
+    single { OrderRepo(get() , get()  , get() , get()) }
 
 }

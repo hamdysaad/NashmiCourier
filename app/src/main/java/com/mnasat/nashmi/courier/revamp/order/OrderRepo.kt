@@ -2,28 +2,34 @@ package com.mnasat.nashmi.courier.revamp.order
 
 
 import androidx.lifecycle.LiveData
-import base.shgardi.basestructure.data_layer.ApiResponse
-import base.shgardi.basestructure.data_layer.ContextProviders
-import base.shgardi.basestructure.data_layer.NetworkBoundResource
-import base.shgardi.basestructure.data_layer.Resource
+import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.data_layer.*
+import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
+import com.mnasat.nashmi.courier.revamp.home.order_details.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueRequest
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
-import com.mnasat.nashmi.courier.revamp.home.order_panel.QueueItem
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
 class OrderRepo(
         val apiService: ApiService,
         val contextProviders: ContextProviders,
+        val signalRService: SignalRService,
         val orderPref: OrderPref) {
 
     fun callGerOrderDetails(it: String): LiveData<Resource<OrderModel?>> {
 
-        val map = HashMap<String , Any>()
+        val map = HashMap<String, Any>()
 
         map["orderId"] = it
 
-        return object : NetworkBoundResource<OrderModel? , OrderDetailsRes?>(contextProviders){
+        return object : NetworkBoundResource<OrderModel?, OrderDetailsRes?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<OrderDetailsRes?>> {
                 return apiService.getOrderDetails(map)
             }
@@ -39,20 +45,21 @@ class OrderRepo(
     }
 
 
-    fun getOrderQueue(request  : OrderQueueRequest): LiveData<Resource<List<QueueItem?>?>> {
+    fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<List<OrderModel?>?>> {
 
-        val map = HashMap<String , Any>()
+
+        val map = LinkedHashMap<String, Any>()
 
         map["Location.Latitude"] = request.latLng.latitude
-        map["Location.Longitude"] = request.latLng.latitude
-        map["highestPrice"] =  (request.filter == OrdersFilter.HIGHEST_PRICE)
+        map["Location.Longitude"] = request.latLng.longitude
+        map["HighestPrice"] = (request.filter == OrdersFilter.HIGHEST_PRICE)
 
-        return object : NetworkBoundResource<List<QueueItem?>? , OrderQueueResponse?>(contextProviders){
+        return object : NetworkBoundResource<List<OrderModel?>?, OrderQueueResponse?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<OrderQueueResponse?>> {
                 return apiService.getOrderQueueAsync(map)
             }
 
-            override fun getResult(): List<QueueItem?>? = itemsData
+            override fun getResult(): List<OrderModel?>? = itemsData
 
             override fun saveCallResult(item: OrderQueueResponse?) {
                 itemsData = item?.response
@@ -61,8 +68,47 @@ class OrderRepo(
 
     }
 
+    fun acceptOrderSocket(req: AcceptOrderSocketReq): MutableLiveData<Resource<String?>> {
 
-    //This Repo is responsible for any operation for order related to api or caching
 
+
+        val liveData = MediatorLiveData<Resource<String?>>()
+
+        liveData.postValue(Resource.loading(null))
+
+
+        val acceptModel = AcceptOrderModel().apply {
+            orderId = req.orderModel.id
+        }
+
+        val vent = if (req.fromQueue) ACCEPT_ORDER_FROM_LIST_QUEUE else ACCEPT_ORDER
+
+        liveData.postValue(Resource.loading(null))
+
+
+        signalRService.invokeMethod(event = vent, parameters = acceptModel, onSuccess = {
+
+            liveData.removeSource(signalRService.driverAcceptedOrder)
+
+            liveData.addSource(signalRService.driverAcceptedOrder) {
+
+                liveData.removeSource(signalRService.driverAcceptedOrder)
+
+                if (it.status == Status.SUCCESS) {
+                    liveData.postValue(if(it.data == true) Resource.success(req.orderModel.id) else null)
+                } else
+                    liveData.postValue(Resource.error("Error "))
+
+            }
+
+
+        }, onError = {
+            liveData.postValue(Resource.error(it))
+        })
+
+
+        return liveData
+
+    }
 
 }

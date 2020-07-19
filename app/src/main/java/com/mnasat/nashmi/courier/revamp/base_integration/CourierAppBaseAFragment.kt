@@ -10,7 +10,7 @@ import com.mnasat.nashmi.courier.utilis.showErrorToast
 
 abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>() {
 
-    private var fusedLocationModel: FusedLocation? = null
+    var fusedLocationModel: FusedLocation? = null
 
     fun checkInternetConnection(action :( () -> Unit)? = null ) {
 
@@ -45,9 +45,4 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
 
      }
 
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    }
 }

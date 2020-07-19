@@ -2,11 +2,13 @@ package com.mnasat.nashmi.courier.service.signalr
 
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
 import com.microsoft.signalr.HubConnectionState
+import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.FailedMessage
@@ -15,7 +17,9 @@ import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import io.reactivex.Single
+import io.reactivex.functions.Action
 import io.reactivex.subjects.PublishSubject
+import kotlinx.android.synthetic.main.custom_dialog_change_password.view.*
 import timber.log.Timber
 import javax.inject.Singleton
 
@@ -33,6 +37,7 @@ import javax.inject.Singleton
 * */
 
 class SignalRService private constructor() {
+
 
 
     private lateinit var hubConnection: com.microsoft.signalr.HubConnection
@@ -54,7 +59,7 @@ class SignalRService private constructor() {
     val itemAddedToListQueue by lazy { PublishSubject.create<JsonObject>() }
     val addToOrderQueue by lazy { MutableLiveData<OrderModel>()}
     val addToHitMap by lazy { PublishSubject.create<JsonObject>() }
-    val driverAcceptedOrder by lazy {MutableLiveData<String?>()}
+    val driverAcceptedOrder by lazy {MutableLiveData<Resource<Boolean?>>()}
     val userOrderDeliveredConfirmation by lazy { PublishSubject.create<JsonObject>() }
     val userOrderPaymentTypeUpdated by lazy { PublishSubject.create<JsonObject>() }
     val userOrderPaidConfirmation by lazy { PublishSubject.create<JsonObject>() }
@@ -93,6 +98,7 @@ class SignalRService private constructor() {
             onInvokeError(e)
         }
     }
+
 
     private fun onInvokeError(e: RuntimeException) {
         e.printStackTrace()
@@ -155,8 +161,50 @@ class SignalRService private constructor() {
 
     }
 
+
     fun closeSocket() {
         hubConnection.stop()
+    }
+
+
+ fun closeSocket(onClose : () -> Unit) {
+        hubConnection.stop()
+     hubConnection.onClosed{
+         onClose.invoke()
+     }
+    }
+
+
+
+    fun invokeMethod(event: String, parameters: AcceptOrderModel, onSuccess: () -> Unit, onError: (String?) -> Unit , count : Int = 0) {
+
+
+        try {
+            if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
+                hubConnection.invoke(event, parameters)
+                Timber.e("$SOCKET_TAG invoke Successfully : $event")
+                onSuccess.invoke()
+                return
+            } else {
+                Timber.e("$SOCKET_TAG socket not connected : $event")
+
+                if(count > 5){
+                    onError.invoke(null)
+                    return
+                }
+
+                openSocket()
+                invokeMethod(event , parameters , onSuccess , onError ,  count + 1)
+
+            }
+        } catch (e: RuntimeException) {
+            e.printStackTrace()
+            onError.invoke(e.message)
+            openSocket()
+            invokeMethod(event , parameters , onSuccess , onError , count + 1)
+
+        }
+
     }
 
 }

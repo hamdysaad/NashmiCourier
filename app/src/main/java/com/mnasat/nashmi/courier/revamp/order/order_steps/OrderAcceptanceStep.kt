@@ -19,5 +19,9 @@ class OrderAcceptanceStep(private val order: OrderModel?, asJsonObject: JsonObje
         return OrderStateEnum.ACCEPTANCE
     }
 
+    override fun getNextStep(): AbstractOrderStep {
+        TODO("Not yet implemented")
+    }
+
 
 }

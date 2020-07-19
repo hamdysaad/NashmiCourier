@@ -17,4 +17,6 @@ abstract class AbstractOrderStep(val orderPref: OrderPref) {
 
 
     abstract fun getOrderStateEnum() : OrderStateEnum?
+
+    abstract fun getNextStep(): AbstractOrderStep
 }

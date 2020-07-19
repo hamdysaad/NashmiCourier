@@ -14,6 +14,8 @@ import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.revamp.order.OrderRepo
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 
@@ -32,7 +34,21 @@ import kotlinx.coroutines.launch
 import retrofit2.Response
 
 
-class OrderProcessViewModel(val orderRepo : OrderRepo) : ViewModel() {
+class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : OrderProcess) : ViewModel() {
+
+    var orderModel: OrderModel? = null
+
+
+
+    val orderProcessLivedata = MutableLiveData<OrderModel>()
+
+    val orderStateChanged = Transformations.switchMap(orderProcessLivedata){
+        orderProcess.changeOrderState(it)
+
+    }
+
+
+
 
     val TAG = OrderProcessViewModel::class.java.simpleName
 
@@ -287,5 +303,16 @@ class OrderProcessViewModel(val orderRepo : OrderRepo) : ViewModel() {
         super.onCleared()
         myJob?.cancel()
     }
+
+
+
+
+
+    fun changeState() {
+
+        orderProcessLivedata.value = orderModel
+
+    }
+
 
 }

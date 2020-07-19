@@ -35,6 +35,13 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         return inflater.inflate(R.layout.fragment_running_orders, container, false)
     }
 
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
+
+        if(savedInstanceState == null)
+            getRunningOrders()
+    }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -129,20 +136,27 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     override fun onResume() {
         super.onResume()
-        getRunningOrders()
+//        getRunningOrders()
     }
 
     override fun onClick(pos: Int) {
         try {
             if (orders.isNotEmpty()) {
-                FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
-                (activity as MainActivity).navController!!.popBackStack()
-                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment, Bundle().apply {
-                    putString(ORDER_ID, orders[pos].id)
-                })
+//                FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
+//                (activity as MainActivity).navController!!.popBackStack()
+
+                navigateToOrderProcess(orders[pos].id)
             }
         } catch (ex: IndexOutOfBoundsException) {
             Sentry.captureException(ex)
+        }
+    }
+
+    private fun navigateToOrderProcess(id: String) {
+        val activity = activity
+
+        if(activity is MainActivity){
+            activity.navigateToOrderProcessFragment(id)
         }
     }
 

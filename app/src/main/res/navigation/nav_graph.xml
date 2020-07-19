@@ -136,7 +136,7 @@
         tools:layout="@layout/fragment_nearby_orders" />
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.mnasat.nashmi.courier.revamp.home.map.MapOrderDetailsFragment"
+        android:name="com.mnasat.nashmi.courier.revamp.home.order_details.MapOrderDetailsFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" />
     <fragment

@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.model.queue.PickupLocation
 import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.base_integration.ListItemsUtils
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
@@ -30,6 +31,7 @@ import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.NotificationType
 import com.mnasat.nashmi.courier.utilis.checkInternet
+import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
@@ -43,7 +45,9 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         get() = R.layout.fragment_order_panel
 
     override fun initUI(savedInstanceState: Bundle?) {
-        fetchListQueue()
+
+        if(savedInstanceState == null)
+            fetchListQueue()
     }
 
 
@@ -86,22 +90,25 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     }
 
     private fun fetchListQueue() {
-        if (!NetworkingUtils.isNetworkConnected)
-            return
 
 
-        getCurrentLocation{
+        checkInternetConnection{
 
-            it?: return@getCurrentLocation
+            getCurrentLocation{
 
-            orderPanelVM.currentLocaton = it
+                it?: return@getCurrentLocation
 
-            val latLng = it.let { LatLng(it.latitude , it.longitude) }
-            orderPanelVM.getOrderQueue(latLng , filterType)
+                orderPanelVM.currentLocaton = it
+
+                val latLng = it.let { LatLng(it.latitude , it.longitude) }
+                orderPanelVM.getOrderQueue(latLng , filterType)
 
 //            mainModel.getOrderQueue(latLng?.latitude, latLng?.longitude, filterType)
 
+            }
+
         }
+
 
 
     }
@@ -114,8 +121,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         mAdapter = OrderPanelAdapterV1(
                 mContext = requireContext(),
                 currentLatLng = orderPanelVM.currentLocaton,
-                refresh = {refresh()},
-                 mListener = this)
+                refresh = {refresh()}){ onOrderItemClick(it) }
+
 
         binding.rvListQueue.apply {
             layoutManager = LinearLayoutManager(activity)
@@ -127,8 +134,20 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
     }
 
+    private fun onOrderItemClick(it: OrderModel?) {
+        Timber.e("order id ${it?.id}")
+
+
+        if(it == null) {
+            doToast(requireContext() , getString(R.string.orderNotFound))
+            return
+        }
+
+        it.id?.let { it1 -> navigateToHome(it1) }
+    }
+
     private fun refresh() {
-        orderPanelVM.refresh()
+        fetchListQueue()
     }
 
     private fun addObservers() {
@@ -260,6 +279,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     }
 
     override fun onListQueueOrdersItemClick(position: Int) {
+
+
+        checkInternetConnection{
+
+        }
+
         if (!checkInternet(requireContext())) {
             return
         }
@@ -284,7 +309,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     private fun navigateToHome(orderId: String) {
 
         if(activity is MainActivity){
-            (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId)
+            (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId )
         }
     }
 
@@ -386,5 +411,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         }
     }
 
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+    }
 
 }

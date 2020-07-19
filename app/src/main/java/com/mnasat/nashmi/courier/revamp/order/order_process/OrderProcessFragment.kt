@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.order.order_process
 
 
-
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -53,6 +52,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.revamp.order.AbstractOrderStep
 import com.mnasat.nashmi.courier.revamp.order.OrderContants
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
@@ -108,7 +108,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         , OrderDetailsAdapter.OnItemClickListener {
 
 
-
     private val TAG = OrderProcessFragment::class.java.simpleName
 
     private var job: Job? = null
@@ -148,7 +147,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     var extraStoresItems: ArrayList<Item> = ArrayList()
 
     private var numberOfMessages = 0
-    val orderProcessViewModel by viewModels<OrderProcessViewModel>()
+    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
     private var orderNumber: String? = null
     private var userId: String = ""
     private var userName: String = ""
@@ -171,7 +170,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     var totalPrice = 0.0
 
 
-
     override val layoutRes: Int
         get() = R.layout.fragment_order_process
 
@@ -181,31 +179,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         //Ger Order ID
         arguments ?: showErrorMsgDialog("order not found") //TODO() will be replaced with string res
 
-        val orderId =  arguments?.getString(OrderContants.EXTRA_ORDER_ID)
+        val orderId = arguments?.getString(OrderContants.EXTRA_ORDER_ID)
 
-        if(orderId != null){
+        if (orderId != null) {
             model.fetchOrder(orderId)
-        }else
-            arguments ?: showErrorMsgDialog("order not found") //TODO() will be replaced with string res
+        } else
+            arguments
+                    ?: showErrorMsgDialog("order not found") //TODO() will be replaced with string res
 
     }
 
-    override fun initUI(savedInstanceState: Bundle?) {
-
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
-        mapFragment!!.getMapAsync(this)
-        job = Job()
-
-        tvOrderPrice = rootView.findViewById(R.id.tv_order_cost_driver_process)
-
-        if (arguments?.getSerializable(LOCATION) != null) {
-            response = arguments?.getSerializable(LOCATION) as Response
-            observeOrderDetails.postValue(response)
-        }
-
-        easyWayLocation = EasyWayLocation(activity)
-        easyWayLocation.setListener(this)
-    }
+    override fun initUI(savedInstanceState: Bundle?) {}
 
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -233,26 +217,26 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         }
 
-       /* model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                finishOrder()
-                mListener?.onOrderProcessFragmentInteract()
-            }
-        })
+        /* model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+             if (it != null) {
+                 finishOrder()
+                 mListener?.onOrderProcessFragmentInteract()
+             }
+         })
 
-        model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                finishOrder()
-                doToast(requireContext(), getString(R.string.order_canceled_from_store))
-                mListener?.onOrderProcessFragmentInteract()
-            }
-        })
+         model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+             if (it != null) {
+                 finishOrder()
+                 doToast(requireContext(), getString(R.string.order_canceled_from_store))
+                 mListener?.onOrderProcessFragmentInteract()
+             }
+         })
 
-        observeOrderDetails.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                setUiData()
-            }
-        })*/
+         observeOrderDetails.observe(viewLifecycleOwner, Observer {
+             if (it != null) {
+                 setUiData()
+             }
+         })*/
     }
 
     interface OnOrderProcessFragmentInteract {
@@ -381,37 +365,51 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun observeUserPaymentMethod() {
-       /* model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
-            try {
-                if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
-                    orderPaymentType = Parser.getPaymentType(it)
-                    isCash = when (orderPaymentType) {
-                        PaymentType.Cash -> true
-                        else -> false
-                    }
-                }
-            } catch (e: Exception) {
+        /* model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
+             if (it == null) return@Observer
+             try {
+                 if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
+                     orderPaymentType = Parser.getPaymentType(it)
+                     isCash = when (orderPaymentType) {
+                         PaymentType.Cash -> true
+                         else -> false
+                     }
+                 }
+             } catch (e: Exception) {
 
-            }
+             }
 
-        })*/
+         })*/
     }
 
     private fun observeUserOrderDeliveredConfirmation() {
-       /* model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
-            Log.d(TAG, "Socket: userOrderDeliveredConfirmation")
-//            includeOrderPayWalletStatus.visibility = View.GONE
-//            tvClientConfirmOrder.visibility = View.GONE
-            // load data again from server
-            isDeliveredToCustomer = true
-            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
-        })*/
+        /* model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
+             Log.d(TAG, "Socket: userOrderDeliveredConfirmation")
+ //            includeOrderPayWalletStatus.visibility = View.GONE
+ //            tvClientConfirmOrder.visibility = View.GONE
+             // load data again from server
+             isDeliveredToCustomer = true
+             mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+         })*/
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
+        mapFragment!!.getMapAsync(this)
+        job = Job()
+
+        tvOrderPrice = view.findViewById(R.id.tv_order_cost_driver_process)
+
+        if (arguments?.getSerializable(LOCATION) != null) {
+            response = arguments?.getSerializable(LOCATION) as Response
+            observeOrderDetails.postValue(response)
+        }
+
+        easyWayLocation = EasyWayLocation(activity)
+        easyWayLocation.setListener(this)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
@@ -632,14 +630,19 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
             btnChangeStatus -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    step++
-                    val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
-                    changeDriverStatusCustomDialog.showDialog(requireActivity(), this)
-//                    model.subscribeSocketError()
-                } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+
+                checkInternetConnection {
+                    orderProcessViewModel.changeState()
                 }
+
+                /* if (NetworkingUtils.isNetworkConnected) {
+                     step++
+                     val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
+                     changeDriverStatusCustomDialog.showDialog(requireActivity(), this)
+ //                    model.subscribeSocketError()
+                 } else {
+                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                 }*/
             }
 
 
@@ -740,220 +743,229 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun observeDriverStateLiveData() {
 
-        model.orderDetailsRes.observe(viewLifecycleOwner , Observer {
-            model.orderDetailsRes.observe(viewLifecycleOwner, Observer {
 
-                hideDialogLoading()
+        model.orderDetailsRes.observe(viewLifecycleOwner, Observer {
 
-                when(it.status){
-                    Status.LOADING -> showDialogLoading()
-                    Status.SUCCESS -> {
-                        bindOrderDetailsView(it.data)
-                    }
+            hideDialogLoading()
 
-                    Status.ERROR -> showErrorMsgDialog(it.message)
+            when (it.status) {
+                Status.LOADING -> showDialogLoading()
+                Status.SUCCESS -> {
+                    bindOrderDetailsView(it.data)
+                    orderProcessViewModel.orderModel = it.data
                 }
-            })
+
+                Status.ERROR -> showErrorMsgDialog(it.message)
+            }
         })
 
 
 
+        orderProcessViewModel.orderStateChanged.observe(viewLifecycleOwner , Observer {
+            updateOrderStateView(it)
 
-       /* model.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
-
-            if (it == null) {
-                return@Observer
-            }
-
-            if (it.response == null) {
-                Toast.makeText(activity, getString(R.string.order_assigned_to_another_driver), Toast.LENGTH_SHORT).show()
-                FastSave.getInstance().deleteValue(ORDER_ID)
-                mListener?.onOrderProcessFragmentInteract()
-                return@Observer;
-            }
-            if (it.response != null) {
-
-                response = it.response
-                userData = it.response
-
-                if(it.response.order != null){
-                    isDeliveredToCustomer = it.response.order.isDelivered
-                    isPaid = it.response.order.isPaid
-                    orderPaymentType = it.response.order.paymentType
-                    isCash = when (orderPaymentType) {
-                        PaymentType.Cash -> true
-                        else -> false
-                    }
-                }
-                orderItems.clear()
-                if (it.response.order != null && it.response.order.items != null) {
-                    for (i in 0 until it.response.order.items.size) {
-                        if (it.response.order.items[i].extra) {
-
-                            extraStoresItems.add(it.response.order.items[i])
-                        } else {
-
-                            orderItems.add(it.response.order.items[i])
-                        }
-                    }
-                    initOrderDetailsList(orderItems)
-                    initExtraStoreOrderDetailsList(extraStoresItems)
+        })
 
 
-                    if (it.response.user != null) {
-                        if (it.response.user.fullName != null)
-                            userName = it.response.user.fullName
+        /* model.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
 
-                        if (it.response.user.profilePictureUrl != null)
-                            userImage = it.response.user.profilePictureUrl
+             if (it == null) {
+                 return@Observer
+             }
 
-                    } else {
-                        if (it.response.order.buyerInfo.fullName != null)
-                            userName = it.response.order.buyerInfo.fullName
+             if (it.response == null) {
+                 Toast.makeText(activity, getString(R.string.order_assigned_to_another_driver), Toast.LENGTH_SHORT).show()
+                 FastSave.getInstance().deleteValue(ORDER_ID)
+                 mListener?.onOrderProcessFragmentInteract()
+                 return@Observer;
+             }
+             if (it.response != null) {
 
-                        if (it.response.order.buyerInfo.profilePictureUrl != null)
-                            userImage = it.response.order.buyerInfo.profilePictureUrl
-                    }
+                 response = it.response
+                 userData = it.response
 
-                    if (response.order != null) {
-                        cv_info_process_order.visibility = View.GONE
-                        pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
-                        dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
-                        extraStoreFee = response.order.extraStoreFee
+                 if(it.response.order != null){
+                     isDeliveredToCustomer = it.response.order.isDelivered
+                     isPaid = it.response.order.isPaid
+                     orderPaymentType = it.response.order.paymentType
+                     isCash = when (orderPaymentType) {
+                         PaymentType.Cash -> true
+                         else -> false
+                     }
+                 }
+                 orderItems.clear()
+                 if (it.response.order != null && it.response.order.items != null) {
+                     for (i in 0 until it.response.order.items.size) {
+                         if (it.response.order.items[i].extra) {
 
+                             extraStoresItems.add(it.response.order.items[i])
+                         } else {
 
-                        if (response.order.buyerId != null)
-                            userId = it.response.order.buyerId
-
-                        if (response.order.orderType != null) {
-                            orderType = response.order.orderType
-                            when {
-                                response.order.orderType == EXTRA_FEES -> {
-                                    orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_dark_pink_header)
-                                    btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_darkpink)
-                                    setStepsColors(R.color.dark_pink)
-                                }
-                                response.order.orderType == ORDER_PACKAGE -> {
-                                    orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_international_orange_header)
-                                    btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered__international_yellow)
-                                    setStepsColors(R.color.international_orange)
-                                }
-                                response.order.orderType == SPECIAL_ORDER -> {
-                                    orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_selective_yellow_header)
-                                    btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_selective_yellow)
-                                    setSpecialOrderStepsColors(R.color.selective_yellow)
-                                    ibIssueInvoice.visibility = View.INVISIBLE
-                                }
-                                response.order.orderType == OrderType.MERCHANT.toString() -> {
-                                    orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_merchant_header)
-                                    btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_merchant)
-                                    setStepsColors(R.color.brightMaroon)
-                                    includeOrderReady.visibility = View.VISIBLE
-                                    tvStoreReceivableOrderReady.text = if (response.order.storeReceivables > 0) response.order.storeReceivables.toString() else "0"
-                                    FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
-                                }
-
-                                response.order.orderType == OrderType.GROCERY.toString() -> {
-                                    cv_info_process_order.visibility = View.VISIBLE
-                                    tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
-                                    orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_grocery_header)
-                                    btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_gorcery)
-                                    setStepsColors(R.color.dark_slate_blue)
-                                }
-                                response.order.orderType == OrderType.PHARMACY.toString() -> {
-                                    cv_info_process_order.visibility = View.VISIBLE
-                                    tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
-                                    orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_pharmacy_header)
-                                    btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_pharmacy)
-                                    setStepsColors(R.color.mountain_meadow)
-                                }
+                             orderItems.add(it.response.order.items[i])
+                         }
+                     }
+                     initOrderDetailsList(orderItems)
+                     initExtraStoreOrderDetailsList(extraStoresItems)
 
 
-                            }
-                        }
-                    }
-                    status = it.response.order.orderStatus
-                    if (status <= 2) {
-                        finishOrder()
-                        mListener?.onOrderProcessFragmentInteract()
-                        return@Observer
-                    }
+                     if (it.response.user != null) {
+                         if (it.response.user.fullName != null)
+                             userName = it.response.user.fullName
 
-                    orderId = it.response.order.id
-                    if (orderId == null) {
-                        orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                    }
+                         if (it.response.user.profilePictureUrl != null)
+                             userImage = it.response.user.profilePictureUrl
 
-                    orderPrice = ORDER_PRICE
-                    deliveryFee = DELIVERY_FEE
-                    if (it.response.order.extraFee != 0.0)
-                        extraFee = it.response.order.extraFee
-                    orderPrice = it.response.order.price.toString()
-                    deliveryFee = it.response.order.deliveryFee.toString()
+                     } else {
+                         if (it.response.order.buyerInfo.fullName != null)
+                             userName = it.response.order.buyerInfo.fullName
+
+                         if (it.response.order.buyerInfo.profilePictureUrl != null)
+                             userImage = it.response.order.buyerInfo.profilePictureUrl
+                     }
+
+                     if (response.order != null) {
+                         cv_info_process_order.visibility = View.GONE
+                         pickupItemLocation = LatLng(response.order.pickupLocation.latitude, response.order.pickupLocation.longitude)
+                         dropOffItemLocation = LatLng(response.order.dropOffLocation.latitude, response.order.dropOffLocation.longitude)
+                         extraStoreFee = response.order.extraStoreFee
 
 
-                    if (response.order.orderNumber != null) {
-                        orderNumber = response.order.orderNumber
-                        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
-                    }
+                         if (response.order.buyerId != null)
+                             userId = it.response.order.buyerId
 
-                    if (orderPrice != ORDER_PRICE) {
-                        totalPrice = orderPrice.toDouble() + deliveryFee.toDouble() + extraFee + extraStoreFee
-                    } else {
-                        totalPrice = deliveryFee.toDouble() + extraFee + extraStoreFee
-                    }
+                         if (response.order.orderType != null) {
+                             orderType = response.order.orderType
+                             when {
+                                 response.order.orderType == EXTRA_FEES -> {
+                                     orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_dark_pink_header)
+                                     btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_darkpink)
+                                     setStepsColors(R.color.dark_pink)
+                                 }
+                                 response.order.orderType == ORDER_PACKAGE -> {
+                                     orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_international_orange_header)
+                                     btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered__international_yellow)
+                                     setStepsColors(R.color.international_orange)
+                                 }
+                                 response.order.orderType == SPECIAL_ORDER -> {
+                                     orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_selective_yellow_header)
+                                     btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_selective_yellow)
+                                     setSpecialOrderStepsColors(R.color.selective_yellow)
+                                     ibIssueInvoice.visibility = View.INVISIBLE
+                                 }
+                                 response.order.orderType == OrderType.MERCHANT.toString() -> {
+                                     orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_merchant_header)
+                                     btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_merchant)
+                                     setStepsColors(R.color.brightMaroon)
+                                     includeOrderReady.visibility = View.VISIBLE
+                                     tvStoreReceivableOrderReady.text = if (response.order.storeReceivables > 0) response.order.storeReceivables.toString() else "0"
+                                     FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
+                                 }
 
-                    //there is a discount
-                    if (it.response.order.deliveryFeeAfterDiscount != it.response.order.deliveryFee) {
-                        isThereDiscount = true
-                        deliveryFeeAfterDiscount = it.response.order.deliveryFeeAfterDiscount
-                        tv_order_cost_driver_process.text = (it.response.order.deliveryFee).toString().plus(" ").plus(getString(R.string.sar))
-                    } else {
-                        tv_order_cost_driver_process.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-                        isThereDiscount = false
-                    }
+                                 response.order.orderType == OrderType.GROCERY.toString() -> {
+                                     cv_info_process_order.visibility = View.VISIBLE
+                                     tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
+                                     orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_grocery_header)
+                                     btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_gorcery)
+                                     setStepsColors(R.color.dark_slate_blue)
+                                 }
+                                 response.order.orderType == OrderType.PHARMACY.toString() -> {
+                                     cv_info_process_order.visibility = View.VISIBLE
+                                     tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
+                                     orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_pharmacy_header)
+                                     btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_pharmacy)
+                                     setStepsColors(R.color.mountain_meadow)
+                                 }
 
-                    updateOrderStatusModel.orderId = it.response.order.id
-                    FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
-                    step = status - 2
-                    updateOrderStatusModel.status = status
-                    Log.d(TAG, "Status " + updateOrderStatusModel.status)
-                    Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
 
-                    if (orderType != SPECIAL_ORDER) {
-                        if (step < 4)
-                            step_view_order_process.go(step, true)
-                        else
-                            step_view_order_process.done(true)
-                    }
+                             }
+                         }
+                     }
+                     status = it.response.order.orderStatus
+                     if (status <= 2) {
+                         finishOrder()
+                         mListener?.onOrderProcessFragmentInteract()
+                         return@Observer
+                     }
 
-                    orderStatus.postValue(step)
-                    orderStep.postValue(step)
-                    observeOrderDetails.postValue(response)
+                     orderId = it.response.order.id
+                     if (orderId == null) {
+                         orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                     }
 
-//                if (response.order.isPaid && step == 3) {
-//                    ClientWalletInfoDialog(requireContext()).showDialog()
-//                }
+                     orderPrice = ORDER_PRICE
+                     deliveryFee = DELIVERY_FEE
+                     if (it.response.order.extraFee != 0.0)
+                         extraFee = it.response.order.extraFee
+                     orderPrice = it.response.order.price.toString()
+                     deliveryFee = it.response.order.deliveryFee.toString()
 
-                    if (isDeliveredToCustomer) {
-                        includeOrderPayWalletStatus.visibility = View.GONE
-                        tvClientConfirmOrder.visibility = View.VISIBLE
-                        cv_info_process_order.visibility = View.GONE
-                    } else if (isPaid) {
-                        when (orderPaymentType) {
-                            PaymentType.NWallet -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
-                            else -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
-                        }
 
-                        includeOrderPayWalletStatus.visibility = View.VISIBLE
-                        cv_info_process_order.visibility = View.GONE
+                     if (response.order.orderNumber != null) {
+                         orderNumber = response.order.orderNumber
+                         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
+                     }
 
-                    }
-                }
+                     if (orderPrice != ORDER_PRICE) {
+                         totalPrice = orderPrice.toDouble() + deliveryFee.toDouble() + extraFee + extraStoreFee
+                     } else {
+                         totalPrice = deliveryFee.toDouble() + extraFee + extraStoreFee
+                     }
 
-            }
+                     //there is a discount
+                     if (it.response.order.deliveryFeeAfterDiscount != it.response.order.deliveryFee) {
+                         isThereDiscount = true
+                         deliveryFeeAfterDiscount = it.response.order.deliveryFeeAfterDiscount
+                         tv_order_cost_driver_process.text = (it.response.order.deliveryFee).toString().plus(" ").plus(getString(R.string.sar))
+                     } else {
+                         tv_order_cost_driver_process.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                         isThereDiscount = false
+                     }
 
-        })*/
+                     updateOrderStatusModel.orderId = it.response.order.id
+                     FastSave.getInstance().saveString(ORDER_ID, it.response.order.id)
+                     step = status - 2
+                     updateOrderStatusModel.status = status
+                     Log.d(TAG, "Status " + updateOrderStatusModel.status)
+                     Log.d(TAG, "orderId " + updateOrderStatusModel.orderId)
+
+                     if (orderType != SPECIAL_ORDER) {
+                         if (step < 4)
+                             step_view_order_process.go(step, true)
+                         else
+                             step_view_order_process.done(true)
+                     }
+
+                     orderStatus.postValue(step)
+                     orderStep.postValue(step)
+                     observeOrderDetails.postValue(response)
+
+ //                if (response.order.isPaid && step == 3) {
+ //                    ClientWalletInfoDialog(requireContext()).showDialog()
+ //                }
+
+                     if (isDeliveredToCustomer) {
+                         includeOrderPayWalletStatus.visibility = View.GONE
+                         tvClientConfirmOrder.visibility = View.VISIBLE
+                         cv_info_process_order.visibility = View.GONE
+                     } else if (isPaid) {
+                         when (orderPaymentType) {
+                             PaymentType.NWallet -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
+                             else -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
+                         }
+
+                         includeOrderPayWalletStatus.visibility = View.VISIBLE
+                         cv_info_process_order.visibility = View.GONE
+
+                     }
+                 }
+
+             }
+
+         })*/
+    }
+
+    private fun updateOrderStateView(it: AbstractOrderStep?) {
+        TODO("Not yet implemented")
     }
 
     private fun bindOrderDetailsView(data: OrderModel?) {
@@ -1023,9 +1035,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                     }
 
-                }
-
-                else {
+                } else {
                     if (it == COMPLETE_ORDER) {
                         if (NetworkingUtils.isNetworkConnected) {
                             if (orderId.isNullOrEmpty())
@@ -1167,33 +1177,34 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun observeSocketUpdateOrderStatus() {
-     /*   model.orderStatusResponse.observe(viewLifecycleOwner, Observer {
-            return@Observer
-            Log.d(TAG, "Socket: Order updated")
-            step++
-            updateOrderState(false, true)
-        })*/
+
+        /*   model.orderStatusResponse.observe(viewLifecycleOwner, Observer {
+               return@Observer
+               Log.d(TAG, "Socket: Order updated")
+               step++
+               updateOrderState(false, true)
+           })*/
     }
 
     private fun observeSocketOrderClosedBySystem() {
-      /*  model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
-            if (it) {
-                sharedViewModel.orderCancelledBySystemLiveData.value = false
-                doToast(requireContext(), getString(R.string.order_canceled_by_support))
-                finishOrder()
-                mListener?.onOrderProcessFragmentInteract()
-            }
-        })*/
+        /*  model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
+              if (it) {
+                  sharedViewModel.orderCancelledBySystemLiveData.value = false
+                  doToast(requireContext(), getString(R.string.order_canceled_by_support))
+                  finishOrder()
+                  mListener?.onOrderProcessFragmentInteract()
+              }
+          })*/
     }
 
     private fun observeSocketError() {
-       /* model.socketErrorType.observe(viewLifecycleOwner, Observer {
-            if (it != null && it == DISALLOWED_OPERATION) {
-                Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
-                finishOrder()
-                mListener?.onOrderProcessFragmentInteract()
-            }
-        })*/
+        /* model.socketErrorType.observe(viewLifecycleOwner, Observer {
+             if (it != null && it == DISALLOWED_OPERATION) {
+                 Toast.makeText(activity, getString(R.string.operation_not_allowed), Toast.LENGTH_SHORT).show()
+                 finishOrder()
+                 mListener?.onOrderProcessFragmentInteract()
+             }
+         })*/
     }
 
     private fun observeDriverCurrentLocationUpdate() {
@@ -1234,11 +1245,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun observeIssueInvoiceUpdate() {
         sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
             if (isAdded && it != null) {
-               try {
-                   tvOrderPrice!!.text = (it.toDouble() + totalPrice - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-               }catch (e:Exception){
+                try {
+                    tvOrderPrice!!.text = (it.toDouble() + totalPrice - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                } catch (e: Exception) {
 
-               }
+                }
             }
         })
     }
@@ -1298,7 +1309,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         try {
             mListener = activity as OnOrderProcessFragmentInteract?
         } catch (e: ClassCastException) {
-            throw ClassCastException(activity.toString() + " must implement OnOrderProcessFragmentInteract")
+//            throw ClassCastException(activity.toString() + " must implement OnOrderProcessFragmentInteract")
         }
     }
 
@@ -1428,7 +1439,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 //                        .override(100, 100)
 //                        .placeholder(R.drawable.profile_default_image)
 
-                setImage(imageBaseUrl + response.order.buyerInfo.profilePictureUrl,iv_search_driver_loading, context!! )
+                setImage(imageBaseUrl + response.order.buyerInfo.profilePictureUrl, iv_search_driver_loading, context!!)
 //                Glide
 //                        .with(requireActivity())
 //                        .load(imageBaseUrl + response.order.buyerInfo.profilePictureUrl)
@@ -1477,20 +1488,19 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
+    /* override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
-   /* override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
-        when (requestCode) {
-            1001 ->
-                // If request is cancelled, the result arrays are empty.
-                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    easyWayLocation.beginUpdates()
-                    lati = easyWayLocation.latitude
-                    longi = easyWayLocation.longitude
-                }
-        }
-    }*/
+         when (requestCode) {
+             1001 ->
+                 // If request is cancelled, the result arrays are empty.
+                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                     easyWayLocation.beginUpdates()
+                     lati = easyWayLocation.latitude
+                     longi = easyWayLocation.longitude
+                 }
+         }
+     }*/
 
     @SuppressLint("MissingPermission")
     private fun detectLocation() {
@@ -1514,7 +1524,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         }
     }
-    
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             LOCATION_SETTING_REQUEST_CODE ->

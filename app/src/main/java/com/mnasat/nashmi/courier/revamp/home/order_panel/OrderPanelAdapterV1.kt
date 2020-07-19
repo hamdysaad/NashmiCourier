@@ -19,7 +19,7 @@ class OrderPanelAdapterV1(
         val mContext: Context,
          val currentLatLng : Location?,
          val refresh : () -> Unit,
-        var mListener: ListQueueAdapter.OnListQueueOrdersItemClickListener ) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
+        val onItemClick : ((OrderModel?) -> Unit) ? = null) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
 
 
     override val emptylayout: Int
@@ -95,7 +95,7 @@ class OrderPanelAdapterV1(
             }
 
             setOnClickListener {
-                mListener.onListQueueOrdersItemClick(position)
+                onItemClick?.invoke(item)
             }
 
         }

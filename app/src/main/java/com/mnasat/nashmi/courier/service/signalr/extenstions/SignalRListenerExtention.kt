@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.service.signalr.extenstions
 
 import android.annotation.SuppressLint
 import android.util.Log
+import base.shgardi.basestructure.data_layer.Resource
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
@@ -68,14 +69,16 @@ private fun SignalRService.receiveMessage() {
 
 private fun SignalRService.driverAcceptedOrder() {
 
-    subscribeAction1Object(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method, Action1 {
+    subscribe<Boolean?>(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method, Action1 {
 
         Timber.e( "DRIVER_ACCEPTED_ORDER listener=$it")
 
-        if(it is JsonObject){
-            driverAcceptedOrder.postValue( it.get("orderId")?.asString)
+        try {
+            driverAcceptedOrder.postValue( Resource.success(it))
+        }catch (ex : Exception){
+            ex.printStackTrace()
+            driverAcceptedOrder.postValue(Resource.error(ex.message))
         }
-
     })
 }
 

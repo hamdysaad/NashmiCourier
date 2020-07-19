@@ -4,6 +4,7 @@ import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.App_base.AppBaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.checkInternet
+import com.mnasat.nashmi.courier.utilis.doToast
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseActivity<T>() {
@@ -13,7 +14,7 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseActivity<T>(
 
     fun checkInternetConnection(action: (() -> Unit)?) {
         if (!checkInternet(this)) {
-            showErrorToast(this, getString(R.string.no_internet_connection))
+            doToast(this, getString(R.string.no_internet_connection))
             return
         }
 
