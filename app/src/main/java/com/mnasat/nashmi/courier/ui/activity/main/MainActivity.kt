@@ -57,7 +57,6 @@ import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
@@ -387,7 +386,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
-    lateinit var mainActivityViewModel: MainActivityViewModel
+    val mainActivityViewModel by viewModels<MainActivityViewModel>()
     lateinit var orderProcessViewModel: OrderProcessViewModel
     var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
@@ -409,7 +408,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         setContentView(R.layout.activity_main)
         instance = this
 
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
@@ -473,7 +471,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         //     launchServiceThroughBroadcast()
 
     }
-
 
 
     private fun observeIsDriverActive() {
@@ -566,9 +563,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     fun setWalletValue() {
-        if (NashmiApplication.accessToken == "")
-            return
-
         if (!isInternetConnected(this@MainActivity))
             return
 
