@@ -1032,6 +1032,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader)
 
         btnOpenIdentity!!.setOnClickListener {
+            if (drawerLayout.isDrawerOpen(GravityCompat.START))
+                drawerLayout.closeDrawer(GravityCompat.START)
             mainFragmentModel.isDriverActive()
 
         }
