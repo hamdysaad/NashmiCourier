@@ -131,6 +131,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
             queue.removeAt(removedIndex)
             mAdapter.notifyItemRemoved(removedIndex)
+            mAdapter.notifyDataSetChanged()
 
             if (queue.isEmpty())
                 hideOrdersList()
