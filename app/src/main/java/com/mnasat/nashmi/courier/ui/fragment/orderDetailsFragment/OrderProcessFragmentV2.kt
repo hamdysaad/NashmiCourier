@@ -603,10 +603,16 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             return
         if (response?.order == null)
             return
+        if(this@OrderDetails.isDetached)
+            return
 
         addStoreMarker()
         addUserMarker()
         animateToAvailableMarkers()
+    }
+
+    override fun onDetach() {
+        super.onDetach()
     }
 
     private fun animateToAvailableMarkers() {
