@@ -144,7 +144,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun getOrderDetails() {
-        mainActivityViewModel.getNewDriverState(response?.order?.id ?:FastSave.getInstance().getString(ORDER_ID, ""))
+        mainActivityViewModel.getNewDriverState(response?.order?.id
+                ?: FastSave.getInstance().getString(ORDER_ID, ""))
     }
 
     private fun getCurrentLocation() {
@@ -158,7 +159,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 updateDriverMarker()
         })
     }
-
 
 
     private fun assignOnClicks() {
@@ -590,25 +590,25 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     private fun animateToAvailableMarkers() {
         val builder = LatLngBounds.Builder()
 
-                if (!isLatLngEmptyOrNull(myLatLng))
-                    builder.include(myLatLng)
-                if (!isLatLngEmptyOrNull(LatLng(response?.order?.pickupLocation?.latitude
-                                ?: 0.0, response?.order?.pickupLocation?.longitude ?: 0.0)))
-                    builder.include(LatLng(response?.order?.pickupLocation?.latitude
-                            ?: 0.0, response?.order?.pickupLocation?.longitude ?: 0.0))
+        if (!isLatLngEmptyOrNull(myLatLng))
+            builder.include(myLatLng)
+        if (!isLatLngEmptyOrNull(LatLng(response?.order?.pickupLocation?.latitude
+                        ?: 0.0, response?.order?.pickupLocation?.longitude ?: 0.0)))
+            builder.include(LatLng(response?.order?.pickupLocation?.latitude
+                    ?: 0.0, response?.order?.pickupLocation?.longitude ?: 0.0))
 
 
-                if (!isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
-                                ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0)))
-                    builder.include(LatLng(response?.order?.dropOffLocation?.latitude
-                            ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
+        if (!isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
+                        ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0)))
+            builder.include(LatLng(response?.order?.dropOffLocation?.latitude
+                    ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
 
 
 
         if (!isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
                         ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                 || !isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
-                                ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
+                        ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                 || !isLatLngEmptyOrNull(myLatLng))
             mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 300))
 
@@ -763,7 +763,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 }
             }
 
-            btn_detect_location_final -> detectLocation()
+            btn_detect_location_final -> animateToAvailableMarkers()
+
             tvComplain_final, btn_complain_final -> {
                 try {
                     mListener?.onOrderDetailsFragmentInteract(response?.order?.orderNumber, response?.order?.id, response?.order?.orderType?.toInt())
@@ -856,9 +857,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         })
     }
 
-    private fun detectLocation() {
-        // TODO implement detect location from merchant and add markers if not added -> test
-    }
 
     private fun showDialogCall(user: BuyerInfo?) {
         val callDialog = InfoDialog(this)
