@@ -307,7 +307,7 @@ class ChatFragment : androidx.fragment.app.Fragment(),
             if (it.response != null) {
                 if (it.response.order != null) {
                     if (it.response.order.deliveryFee != null)
-                        tvCost.text = it.response.order.deliveryFee.toString()
+                        tvCost.text = it.response.order.finalTotal.toString()
                     user?.stepNumber = it.response.order.orderStatus - 2
                     stepNumber = it.response.order.orderStatus - 2
 
