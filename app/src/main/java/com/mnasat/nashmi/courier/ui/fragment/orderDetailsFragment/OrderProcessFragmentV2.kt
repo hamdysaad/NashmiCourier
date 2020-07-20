@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -57,6 +58,7 @@ import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
+import dmax.dialog.SpotsDialog
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_details.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
@@ -79,6 +81,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     private var orderStatus: Int? = 0
 
     private var isExpanded: Boolean? = false
+    private var pleaseWaitDialog: AlertDialog? = null
 
     //payment vars
     private var isDeliveredToCustomer: Boolean? = false
@@ -139,6 +142,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         observeFCMOrderCancelledBySystem()
         getCurrentLocation()
         assignOnClicks()
+        initPleaseWaitDialog()
+    }
+
+    private fun initPleaseWaitDialog() {
+        if (pleaseWaitDialog == null)
+            pleaseWaitDialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(requireContext()).build()
     }
 
     private fun backPressedDispatcher() {
@@ -204,6 +213,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     private fun observeOrderDetails() {
         mainActivityViewModel.newDriverStateLiveData.observe(viewLifecycleOwner, Observer {
+            if (pleaseWaitDialog?.isShowing!!)
+                pleaseWaitDialog?.dismiss()
+
             if (it?.order == null) {
                 orderReassignedToAnotherDriver()
                 return@Observer
@@ -217,6 +229,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
         })
 
+        mainActivityViewModel.newDriverStateError.observe(viewLifecycleOwner, Observer {
+            if (pleaseWaitDialog?.isShowing!!)
+                pleaseWaitDialog?.dismiss()
+            doToast(requireContext(), it!!)
+        })
     }
 
     private fun assignOrderVars(it: Response?) {
@@ -1018,10 +1035,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onSocketInvokeSuccess() {
         Log.d("TestingInvoke", "Success")
+        pleaseWaitDialog?.show()
         Handler().postDelayed({
             mainActivityViewModel.getNewDriverState(response?.order?.id!!)
         }, 1500)
     }
+
 
     override fun onSocketInvokeFailed() {
         Log.d("TestingInvoke", "Failed")
