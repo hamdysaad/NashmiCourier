@@ -136,6 +136,7 @@
         android:theme="@style/AppTheme.Drawer"
         android:background="@drawable/ic_side_menu_right_bg"
         android:fitsSystemWindows="true"
+        app:itemTextColor="@color/liver"
         app:headerLayout="@layout/nav_header_main"
         app:menu="@menu/activity_main_drawer">
 
