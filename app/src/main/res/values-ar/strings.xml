@@ -103,7 +103,7 @@
     <string name="km">كم</string>
 
     <string name="menu_personal_profile">الملف الشخصي</string>
-    <string name="menu_my_orders">طلباتي</string>
+    <string name="menu_my_orders">الطلبات السابقة</string>
     <string name="menu_help">المساعدة</string>
     <string name="menu_my_balance">رصيدى</string>
     <string name="my_liver">المحفظة</string>
@@ -294,6 +294,7 @@
     <string name="currency_unit">ريال</string>
     <string name="wallet">المحفظة</string>
     <string name="tutorial">استخدام التطبيق</string>
+    <string name="menu_tutorial">طريقة استخدام التطبيق</string>
     <string name="no_account_found">لم يتم العثور على حساب</string>
     <string name="add_your_account">أضف حسابك</string>
     <string name="bank_account">حساب البنك</string>
@@ -523,7 +524,7 @@
     <string name="client_pay_online_with_wallet">دفع العميل من خلال المحفظة الالكترونية</string>
     <string name="client_pay_online_with_bank">دفع العميل من خلال البنك</string>
     <string name="client_confirm_order">العميل أكد استيلام الطلب يمكنك انهاء الطلب الان</string>
-    <string name="support">الدعم</string>
+    <string name="support">الدعم المباشر</string>
     <string name="string_ok">تم</string>
     <string name="i_ban_must_be_letters_or_numbers">الاي بان لابد ان يحتوي علي ارقام و حروف فقط.</string>
     <string name="invoice_greater_than_zero">قيمة الفاتورة يجب ان تكون اعلي من 0</string>

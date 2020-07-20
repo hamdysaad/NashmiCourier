@@ -281,6 +281,7 @@
     <string name="wallet">Wallet</string>
     <string name="currency_unit">SAR</string>
     <string name="tutorial">Tutorial</string>
+    <string name="menu_tutorial">Tutorial</string>
     <string name="no_account_found">No account found</string>
     <string name="add_your_account">Add your account</string>
     <string name="bank_account">Bank account</string>
