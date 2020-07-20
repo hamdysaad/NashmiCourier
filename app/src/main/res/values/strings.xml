@@ -558,6 +558,7 @@
     <string name="NCB">NCB</string>
     <string name="pick_up">Pickup Location</string>
     <string name="drop_off">DropOff Location</string>
+    <string name="female_fee">Female Courier Extra Fee</string>
 
 
 </resources>
