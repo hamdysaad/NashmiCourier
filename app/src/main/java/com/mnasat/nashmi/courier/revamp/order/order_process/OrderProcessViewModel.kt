@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
@@ -23,7 +24,6 @@ import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
@@ -44,7 +44,22 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
     val orderStateChanged = Transformations.switchMap(orderProcessLivedata){
         orderProcess.changeOrderState(it)
+    }
 
+
+    /*Initialize Order*/
+    private val initializwOrderLivedata = MutableLiveData<String>()
+
+    private val orderDetailsRes = Transformations.switchMap(initializwOrderLivedata){
+        orderRepo.callGerOrderDetails(it)
+    }
+
+    val initializeOrderRes = Transformations.map(orderDetailsRes){
+
+        if(it.status == Status.SUCCESS)
+            orderProcessLivedata.value = it.data
+
+        it
     }
 
 
@@ -312,6 +327,10 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
         orderProcessLivedata.value = orderModel
 
+    }
+
+    fun initializeOrder(orderId: String) {
+        initializwOrderLivedata.value = orderId
     }
 
 

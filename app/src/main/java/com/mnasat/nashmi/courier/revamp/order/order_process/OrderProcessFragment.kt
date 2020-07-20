@@ -173,23 +173,23 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override val layoutRes: Int
         get() = R.layout.fragment_order_process
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+
+    override fun initUI(savedInstanceState: Bundle?) {
 
         //Ger Order ID
-        arguments ?: showErrorMsgDialog("order not found") //TODO() will be replaced with string res
+        arguments ?: showOrderNotFoundError()
 
         val orderId = arguments?.getString(OrderContants.EXTRA_ORDER_ID)
 
         if (orderId != null) {
-            model.fetchOrder(orderId)
-        } else
-            arguments
-                    ?: showErrorMsgDialog("order not found") //TODO() will be replaced with string res
+            orderProcessViewModel.initializeOrder(orderId)
+        } else {
+            showOrderNotFoundError()
+            activity?.onBackPressed()
+        }
+
 
     }
-
-    override fun initUI(savedInstanceState: Bundle?) {}
 
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -411,12 +411,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         easyWayLocation = EasyWayLocation(activity)
         easyWayLocation.setListener(this)
 
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+        /*requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.mainFragment, Bundle().apply {
                 putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
             })
-        })
+        })*/
 
         FastSave.getInstance().saveObject(CLIENT_DATA, response)
         if (orderType != SPECIAL_ORDER)
@@ -744,17 +744,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun observeDriverStateLiveData() {
 
 
-        model.orderDetailsRes.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.initializeOrderRes.observe(viewLifecycleOwner, Observer {
 
             hideDialogLoading()
 
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
-                Status.SUCCESS -> {
-                    bindOrderDetailsView(it.data)
-                    orderProcessViewModel.orderModel = it.data
-                }
-
+                Status.SUCCESS -> { }
                 Status.ERROR -> showErrorMsgDialog(it.message)
             }
         })
