@@ -118,6 +118,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             if (filter.isEmpty()) {
                 queue.add(addedItem)
                 mAdapter.notifyItemInserted(queue.size - 1)
+                mAdapter.notifyDataSetChanged()
                 visibleOrderList()
             }
         })
@@ -161,6 +162,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             return
 
         if (queueList.isEmpty()) {
+            queue.clear()
             hideOrdersList()
             return
         }
