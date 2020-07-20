@@ -68,13 +68,13 @@ class OrderProcessViewModel : ViewModel() {
     }
 
     fun listenOrderStatus() {
-        SignalRService.getInstance()?.orderStatusUpdated!!
+       /* SignalRService.getInstance()?.orderStatusUpdated!!
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     orderStatusResponse.postValue(it)
 
-                })
+                })*/
 
 
     }

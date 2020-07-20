@@ -64,7 +64,7 @@ class AppAPIConfig(
                     response!!
                 }
                 .dispatcher(dispatcher)
-                .addInterceptor(loggingInterceptor)
+//                .addInterceptor(loggingInterceptor)
 
 
     }

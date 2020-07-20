@@ -5,7 +5,6 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
-import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
@@ -32,6 +31,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import timber.log.Timber
 
 
 class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : OrderProcess) : ViewModel() {
@@ -55,11 +55,9 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     }
 
     val initializeOrderRes = Transformations.map(orderDetailsRes){
-
-        if(it.status == Status.SUCCESS)
-            orderProcessLivedata.value = it.data
-
-        it
+        Timber.e("status ${it.status}")
+        orderModel = it.data
+        orderProcess.initializeOrderProcess(it)
     }
 
 
@@ -102,13 +100,13 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     }
 
     fun listenOrderStatus() {
-        SignalRService.getInstance()?.orderStatusUpdated!!
+       /* SignalRService.getInstance()?.orderStatusUpdated!!
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     orderStatusResponse.postValue(it)
 
-                })
+                })*/
 
 
     }
@@ -324,12 +322,11 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
 
     fun changeState() {
-
         orderProcessLivedata.value = orderModel
-
     }
 
     fun initializeOrder(orderId: String) {
+        Timber.e("orderid $orderId")
         initializwOrderLivedata.value = orderId
     }
 

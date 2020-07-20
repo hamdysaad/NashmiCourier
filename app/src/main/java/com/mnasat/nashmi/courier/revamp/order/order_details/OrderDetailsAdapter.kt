@@ -11,9 +11,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
-import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.catalogURL

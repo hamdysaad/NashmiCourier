@@ -5,28 +5,20 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.addCallback
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
-import com.bumptech.glide.Glide
-import com.bumptech.glide.request.RequestOptions
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
@@ -38,8 +30,6 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.data.OrderType
-import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.model.OrderCancelReason
@@ -52,16 +42,12 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.revamp.order.AbstractOrderStep
-import com.mnasat.nashmi.courier.revamp.order.OrderContants
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.revamp.order.*
+import com.mnasat.nashmi.courier.revamp.order.order_step_view.StepViewHandler
+import com.mnasat.nashmi.courier.revamp.order.order_type.IOrderTypeView
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
@@ -69,14 +55,11 @@ import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
-import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_process.*
-import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
-import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -108,13 +91,123 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         , OrderDetailsAdapter.OnItemClickListener {
 
 
+
+    /*------START ORDER STATE OBJECTS */
+
+    /*Order Acceptance*/
+    val orderAcceptanceViewHandler = object : StepViewHandler{
+        override fun update(order: OrderModel?) {
+            Timber.e("orderstatus ${order?.orderStatus}")
+        }
+    }
+
+
+    /*Order Pickup*/
+    val orderPickupViewHandler = object : StepViewHandler{
+        override fun update(order: OrderModel?) {
+            Timber.e("orderstatus ${order?.orderStatus}")
+        }
+    }
+
+    /*Order Delivering*/
+    val orderDeliveringViewHandler = object : StepViewHandler{
+        override fun update(order: OrderModel?) {
+            Timber.e("orderstatus ${order?.orderStatus}")
+        }
+    }
+
+    /*Order Delivering*/
+    val orderDeliveredViewHandler = object : StepViewHandler{
+        override fun update(order: OrderModel?) {
+            Timber.e("orderstatus ${order?.orderStatus}")
+        }
+    }
+
+    /*----------END ORDER STATE OBJECTS*/
+
+
+
+    /*ORDER TYPES */
+
+    /*NORMAL*/
+    val orderNormalViewHandler = object  : IOrderTypeView{
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+        }
+
+    }
+
+    /*PACKAGE*/
+    val orderPackageViewHandler = object  : IOrderTypeView{
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+        }
+
+    }
+
+    /*SERVE*/
+    val orderServeViewHandler = object  : IOrderTypeView{
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+        }
+
+    }
+
+    /*SEARCH*/
+    val orderSearchiewHandler = object  : IOrderTypeView{
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+        }
+
+    }
+
+
+    /*MERCHANT*/
+    val orderMerchantViewHandler = object  : IOrderTypeView{
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+        }
+
+    }
+
+
+    /*GROCERY*/
+    val orderGroceryViewHandler = object  : IOrderTypeView{
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+        }
+
+    }
+
+
+    /*PHARMACY*/
+    val orderPharamacyViewHandler = object  : IOrderTypeView{
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+        }
+
+    }
+
+
+    val orderStepsMap = HashMap<OrderStateEnum , StepViewHandler >().apply {
+        put(OrderStateEnum.DriverAssigned , orderAcceptanceViewHandler)
+        put(OrderStateEnum.DriverAssigned , orderPickupViewHandler)
+        put(OrderStateEnum.DELIVERING , orderDeliveringViewHandler)
+        put(OrderStateEnum.DELIVERED , orderDeliveredViewHandler)
+    }
+
+    val orderTypesMap = HashMap<OrderType, IOrderTypeView >().apply {
+        put(OrderType.NORMAL , orderNormalViewHandler)
+    }
+
+
     private val TAG = OrderProcessFragment::class.java.simpleName
 
     private var job: Job? = null
     private var map: GoogleMap? = null
-    val model by viewModel<OrderDetailsViewModel>()
-    private lateinit var sharedViewModel: SharedViewModel
-    private lateinit var mainActivityViewModel: MainActivityViewModel
+//    val model by viewModel<OrderDetailsViewModel>()
+//    private lateinit var sharedViewModel: SharedViewModel
+//    private lateinit var mainActivityViewModel: MainActivityViewModel
     lateinit var easyWayLocation: EasyWayLocation
     private var lati: Double? = null
     private var longi: Double? = null
@@ -195,15 +288,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
 
-        sharedViewModel = ViewModelProviders.of(requireActivity()).get(SharedViewModel::class.java)
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
+//        sharedViewModel = ViewModelProviders.of(requireActivity()).get(SharedViewModel::class.java)
+//        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
 //        model.listenSocketMethods()
 
-        if (NetworkingUtils.isNetworkConnected)
-            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
-        else
-            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+//        if (NetworkingUtils.isNetworkConnected)
+//            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+//        else
+//            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
         observeMethods()
 
@@ -294,7 +387,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun finishOrder() {
-        try {
+       /* try {
             mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
             if (activity != null)
                 (activity as MainActivity).setFloatingButtonVisibility(false)
@@ -309,7 +402,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             FastSave.getInstance().deleteValue(ORDER_NUMBER)
         } catch (e: TypeCastException) {
             e.printStackTrace()
-        }
+        }*/
 
     }
 
@@ -750,7 +843,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
-                Status.SUCCESS -> { }
+                Status.SUCCESS -> {
+                    updateOrderStateView(it.data)
+                }
                 Status.ERROR -> showErrorMsgDialog(it.message)
             }
         })
@@ -758,7 +853,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
         orderProcessViewModel.orderStateChanged.observe(viewLifecycleOwner , Observer {
-            updateOrderStateView(it)
+
+            hideDialogLoading()
+
+            when(it.status){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> updateOrderStateView(it.data)
+
+                else   ->  showErrorMsgDialog(getString(R.string.anErrorOccured))
+            }
 
         })
 
@@ -961,14 +1066,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun updateOrderStateView(it: AbstractOrderStep?) {
-        TODO("Not yet implemented")
+        Timber.e(it.toString())
+        it?.updateView(orderStepsMap.get(it.getOrderStateEnum()) , orderTypesMap[it.orderType])
     }
 
-    private fun bindOrderDetailsView(data: OrderModel?) {
-
-        Timber.e(data?.buyerId)
-        //TODO("Not yet implemented")
-    }
 
 
     private fun setStepsColors(@ColorRes colorId: Int) {
@@ -1204,7 +1305,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun observeDriverCurrentLocationUpdate() {
-        sharedViewModel.updatedLocationLiveData.observe(requireActivity(), Observer {
+        /*sharedViewModel.updatedLocationLiveData.observe(requireActivity(), Observer {
             if (isAdded && it != null) {
                 currentLatLng = LatLng(it.latitude, it.longitude)
                 map?.clear()
@@ -1235,11 +1336,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     }
                 }
             }
-        })
+        })*/
     }
 
     private fun observeIssueInvoiceUpdate() {
-        sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
+       /* sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
             if (isAdded && it != null) {
                 try {
                     tvOrderPrice!!.text = (it.toDouble() + totalPrice - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
@@ -1247,11 +1348,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 }
             }
-        })
+        })*/
     }
 
     private fun observeFCMOrderCancelledBySystem() {
-        sharedViewModel.orderCancelledBySystemLiveData.value = false
+        /*sharedViewModel.orderCancelledBySystemLiveData.value = false
         sharedViewModel.orderCancelledBySystemLiveData.observe(requireActivity(), Observer {
             if (isAdded && !isRemoving && it != null && it) {
                 Log.d(TAG, "FCM order cancelled by system")
@@ -1260,7 +1361,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 finishOrder()
                 mListener?.onOrderProcessFragmentInteract()
             }
-        })
+        })*/
     }
 
     private fun initOrderDetailsList(orderItems: ArrayList<Item>) {
@@ -1435,7 +1536,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 //                        .override(100, 100)
 //                        .placeholder(R.drawable.profile_default_image)
 
-                setImage(imageBaseUrl + response.order.buyerInfo.profilePictureUrl, iv_search_driver_loading, context!!)
+                setImage(imageBaseUrl + response.order.buyerInfo.profilePictureUrl, iv_search_driver_loading, requireContext())
 //                Glide
 //                        .with(requireActivity())
 //                        .load(imageBaseUrl + response.order.buyerInfo.profilePictureUrl)
@@ -1449,10 +1550,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onResume() {
         super.onResume()
+
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
 
-        if (orderNumber != null) {
+       /* if (orderNumber != null) {
             (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
         } else {
             (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
@@ -1464,7 +1566,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         if (step >= 2) {
             showIssuseInvoiceBtn()
-        }
+        }*/
 
 
     }

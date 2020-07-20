@@ -121,12 +121,12 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
     }
 
     private fun listenOrderStatus() {
-       signalRService.orderStatusUpdated!!.subscribeOn(Schedulers.io())
+       /*signalRService.orderStatusUpdated!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     orderStatusResponse.postValue(it)
 
-                })
+                })*/
 
     }
 

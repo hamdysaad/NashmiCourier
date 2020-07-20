@@ -13,6 +13,10 @@ const val ACCEPT_ORDER_FROM_LIST_QUEUE = "AcceptOrderFromQueue"
 const val DECLINE_ORDER = "DeclineOrder"
 const val ORDER_LIST_QUEUE = "OrderQueue"
 
+/*Invocation methods*/
+const val UPDATE_ORDER_STATE = "UpdateOrderStatus"
+
+
 //Tags
 const val SOCKET_TAG = "testSocket"
 

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.order
 
 
+import android.os.CountDownTimer
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
@@ -13,6 +14,7 @@ import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
+import com.mnasat.nashmi.courier.socket.UPDATE_ORDER_STATE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -101,6 +103,57 @@ class OrderRepo(
 
             }
 
+
+        }, onError = {
+            liveData.postValue(Resource.error(it))
+        })
+
+
+        return liveData
+
+    }
+
+    fun invokeOrderUpdateStatus(updateOrderStatusModel : UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
+
+
+        val liveData = MediatorLiveData<Resource<OrderModel?>>()
+
+        liveData.postValue(Resource.loading(null))
+
+
+
+        val counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
+            override fun onFinish() {
+                liveData.postValue(Resource.error<OrderModel?>(null , null ))
+            }
+
+            override fun onTick(millisUntilFinished: Long) {}
+        }
+
+
+        liveData.postValue(Resource.loading(null))
+
+
+        val orderStatusUpdated = signalRService.orderStatusUpdated
+
+        signalRService.invokeMethod(event = UPDATE_ORDER_STATE, parameters = updateOrderStatusModel, onSuccess = {
+
+            counter.cancel()
+            counter.start()
+
+            liveData.removeSource(orderStatusUpdated)
+
+            liveData.addSource(orderStatusUpdated) {
+
+                counter.cancel()
+
+                liveData.removeSource(orderStatusUpdated)
+
+                if (it.status == Status.SUCCESS) {
+                    liveData.postValue( Resource.success(it.data) )
+                } else
+                    liveData.postValue(Resource.error<OrderModel?>(null , null ))
+            }
 
         }, onError = {
             liveData.postValue(Resource.error(it))

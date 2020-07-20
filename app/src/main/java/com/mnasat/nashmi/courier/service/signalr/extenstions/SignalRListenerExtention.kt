@@ -84,8 +84,18 @@ private fun SignalRService.driverAcceptedOrder() {
 
 private fun SignalRService.orderStatusUpdated() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_STATUS_UPDATED.method, Action1 {
-        Log.e(SOCKET_TAG, "ORDER_STATUS_UPDATED listener=$it")
-        orderStatusUpdated.onNext(it)
+
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.ORDER_STATUS_UPDATED} listener=$it")
+
+        try {
+            Gson().fromJson<OrderModel>(it, OrderModel::class.java)?.let { orderModel ->
+                orderStatusUpdated.postValue( Resource.success(orderModel))
+            }
+
+        }catch (ex : Exception){
+            ex.printStackTrace()
+            orderStatusUpdated.postValue(Resource.error(ex.message))
+        }
     })
 }
 

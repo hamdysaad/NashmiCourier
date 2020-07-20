@@ -44,7 +44,7 @@ class SignalRService private constructor() {
 
     val receivedOrder by lazy {MutableLiveData<OrderModel>()}
     val receiveMessage by lazy { PublishSubject.create<JsonObject>() }
-    val orderStatusUpdated by lazy { PublishSubject.create<JsonObject>() }
+    val orderStatusUpdated by lazy { MutableLiveData<Resource<OrderModel?>>() }
     val orderHitMap by lazy { PublishSubject.create<JsonObject>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject>() }
     val orderDismissed by lazy {MutableLiveData<String?>() }
@@ -176,19 +176,20 @@ class SignalRService private constructor() {
 
 
 
-    fun invokeMethod(event: String, parameters: AcceptOrderModel, onSuccess: () -> Unit, onError: (String?) -> Unit , count : Int = 0) {
+    fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit , count : Int = 0) {
 
+
+        Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : $parameters" )
 
         try {
             if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
                 hubConnection.invoke(event, parameters)
-                Timber.e("$SOCKET_TAG invoke Successfully : $event")
                 onSuccess.invoke()
                 return
             } else {
                 Timber.e("$SOCKET_TAG socket not connected : $event")
 
-                if(count > 5){
+                if(count > 10){
                     onError.invoke(null)
                     return
                 }
