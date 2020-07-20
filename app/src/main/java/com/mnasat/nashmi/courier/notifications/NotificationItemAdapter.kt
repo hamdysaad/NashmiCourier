@@ -1,10 +1,8 @@
 package com.mnasat.nashmi.notifications
 
-import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat.getColor
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
@@ -15,6 +13,7 @@ import com.mnasat.nashmi.courier.utilis.NotificationType
 import kotlinx.android.synthetic.main.item_notifications.view.*
 import java.util.*
 
+
 class NotificationItemAdapter(
         private val listener: NotificationsItemClickListener,
         private val notifications: MutableList<NotificationsItem>
@@ -24,7 +23,7 @@ class NotificationItemAdapter(
 
     override
     fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val layout = R.layout.item_notifications2
+        val layout = R.layout.item_notifications
 
         val v = LayoutInflater
                 .from(parent.context)
@@ -40,13 +39,16 @@ class NotificationItemAdapter(
         }
     }
 
+
     interface NotificationsItemClickListener {
         fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem)
     }
 
+
     override fun getItemCount(): Int {
         return notifications.size
     }
+
 
     inner class ViewHolder(itemView: View) :
             androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
@@ -67,7 +69,9 @@ class NotificationItemAdapter(
                 NotificationType.ORDER_CANCELED, NotificationType.INVOICE_ISSUED, NotificationType.CLOSED_BY_SUPPORT -> setRed(
                         notification
                 )
-                NotificationType.ORDER_ARRIVED_TO_DROP, NotificationType.ORDER_Confirmed -> setOrange(notification)
+                NotificationType.ORDER_ARRIVED_TO_DROP, NotificationType.ORDER_Confirmed -> setOrange(
+                        notification
+                )
 
                 NotificationType.ORDER_Completed -> {
                     if (notification.text == "Order status is جار التوصيل")
@@ -132,7 +136,6 @@ class NotificationItemAdapter(
             } else {
                 itemView.tv_title_notifications_item.setTextColor(
                         getColor(context, R.color.new_green)
-
                 )
                 itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept)
                 itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_dimmed_green)

@@ -166,7 +166,7 @@ object DateUtils {
         Log.d("TestingDate ", "currentDate "+currentDate.toString())
 
         try {
-            var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", Locale.getDefault())
+            var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault())
             val newDate = spf.parse(date)
             spf = SimpleDateFormat("dd/MM/yyyy")
             date = spf.format(newDate)
