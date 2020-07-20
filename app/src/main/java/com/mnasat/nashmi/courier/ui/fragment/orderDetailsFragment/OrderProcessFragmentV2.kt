@@ -340,6 +340,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             if (it) {
                 isDeliveredToCustomer = true
                 getOrderDetails()
+                OrderAlertConfirmOrderDialog(requireContext()).showDialog()
             }
 
         })
@@ -390,17 +391,14 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             4 -> {
                 showIssueInvoiceBtn()
                 if (isDeliveredToCustomer == true) {
-                    includeOrderPayWalletStatus_final.visibility = View.GONE
-                    tvClientConfirmOrder_final.visibility = View.VISIBLE
-                    cv_info_process_order_final.visibility = View.GONE
+                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+
                 } else if (isPaid == true) {
                     when (orderPaymentType) {
                         PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
                         else -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
                     }
-
-                    includeOrderPayWalletStatus_final.visibility = View.VISIBLE
-                    cv_info_process_order_final.visibility = View.GONE
+                    ClientWalletInfoDialog(requireContext()).showDialog()
                 }
 
 
@@ -427,6 +425,20 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         moveToNextStep()
     }
 
+    private fun showClientPaid() {
+        if (cv_info_process_order_final.visibility == View.VISIBLE)
+            cv_info_process_order_final.visibility = View.GONE
+
+        includeOrderPayWalletStatus_final.visibility = View.VISIBLE
+        cv_info_process_order_final.visibility = View.GONE
+    }
+
+    private fun showClientConfirmed() {
+        includeOrderPayWalletStatus_final.visibility = View.GONE
+        tvClientConfirmOrder_final.visibility = View.VISIBLE
+        cv_info_process_order_final.visibility = View.GONE
+    }
+
     @SuppressLint("SetTextI18n")
     private fun assignViews() {
         (activity as MainActivity).setFloatingButtonVisibility(false)
@@ -445,6 +457,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         if (!response?.order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(response?.order?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading_final)
 
+        if (response?.order?.isDelivered == true)
+            showClientConfirmed()
+        if (response?.order?.isPaid == true)
+            showClientPaid()
     }
 
     private fun invokeSocket(Status: Int? = orderStatus) {
@@ -603,7 +619,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             return
         if (response?.order == null)
             return
-        if(this@OrderDetails.isDetached)
+        if (this@OrderDetails.isDetached)
             return
 
         addStoreMarker()
@@ -1002,9 +1018,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onSocketInvokeSuccess() {
         Log.d("TestingInvoke", "Success")
-       Handler().postDelayed({
-           mainActivityViewModel.getNewDriverState(response?.order?.id!!)
-       }, 1500)
+        Handler().postDelayed({
+            mainActivityViewModel.getNewDriverState(response?.order?.id!!)
+        }, 1500)
     }
 
     override fun onSocketInvokeFailed() {
