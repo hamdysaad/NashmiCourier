@@ -17,8 +17,8 @@ import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
@@ -82,6 +82,7 @@ class MainFragment : BaseFragment() {
             MainActivity.instance!!.isConnected = it.response.isOnline
             VibrationUtils.playVibrationTick(context!!, 75)
             MainActivity.instance?.statusLiveDate?.postValue(it.response.isOnline)
+
         })
 
         model.orderReceivedLiveData.observe(this, Observer {
@@ -150,8 +151,11 @@ class MainFragment : BaseFragment() {
     private fun initUI() {
         (activity as MainActivity).showOrHideToolbarButtonsButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-        MainActivity.instance?.statusLiveDate?.observe(this, Observer { isOnline ->
+        MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
             toggleSwitch?.isOn = isOnline
+            if(isOnline)
+                model.getOrderQueue(currentLatLng?.latitude, currentLatLng?.longitude)
+
         })
     }
 

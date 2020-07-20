@@ -33,7 +33,7 @@ class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListen
     private lateinit var selectedReason: OrderCancelReason
 
 
-    fun showDialog(context: Context, listener: ConfirmOrderCanclationListener?, orderType: Int, orderStatus: Int) {
+    fun showDialog(context: Context, listener: ConfirmOrderCanclationListener?, orderType: Int?, orderStatus: Int?) {
 
         if (!checkInternet(context))
             return
@@ -48,7 +48,7 @@ class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListen
 
         GlobalScope.launch(Dispatchers.Main) {
             var result: CancellationReasonResponse? = null
-            when (val response = CancellationReasonsRepo().getCancellationReason(orderType,orderStatus)) {
+            when (val response = CancellationReasonsRepo().getCancellationReason(orderType,orderStatus!!)) {
                 is APICallResult.Success<*> -> {
                     result = response.data as CancellationReasonResponse?
                 }

@@ -336,7 +336,7 @@ fun restartApp(activity: Application) {
 }
 
 
-fun makeCall(activity: Activity, phoneNumber: String) {
+fun makeCall(activity: Activity, phoneNumber: String?) {
 
     if (hasCallPermission(activity)) {
         val intent = Intent(Intent.ACTION_CALL)

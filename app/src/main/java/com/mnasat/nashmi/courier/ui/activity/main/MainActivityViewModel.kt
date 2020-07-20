@@ -3,10 +3,16 @@ package com.mnasat.nashmi.courier.ui.activity.main
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfigurationResponse
+import com.mnasat.nashmi.courier.model.newDriverStateResponse.NewDriverStateResponse
+import com.mnasat.nashmi.courier.model.newDriverStateResponse.Response
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
+import com.mnasat.nashmi.courier.repo.repo.APICallResult
+import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -20,23 +26,43 @@ class MainActivityViewModel : ViewModel() {
     var mainActivityRepo = MainActivityRepo()
     var driverStateResponse = GetDriverOrderStatesResponse()
     var balanceResponse = BalanceResponse()
-    var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse>()
+    var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
+
+    var newDriverStateLiveData = MutableLiveData<Response?>()
+
+    var newDriverStateError = MutableLiveData<String?>()
+
 
     /*  fun getDriverState() {
           mLDDriverStateResponse = mainActivityRepo.getDriverStates()
       }
   */
+    fun getNewDriverState(orderId: String) {
+        viewModelScope.launch(Dispatchers.Main) {
 
+            when (val response = mainActivityRepo.getNewDriverState(orderId)) {
+                is APICallResult.Success<*> -> {
+
+                    newDriverStateLiveData.postValue((response.data as NewDriverStateResponse).response)
+                }
+
+                is APICallResult.Error<*> -> {
+                    newDriverStateError.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
 
     fun getDriverStates(orderId:String) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
             mainActivityRepo?.getDriverStates(orderId,object : ResponseListener {
                 override fun onSuccess(response: retrofit2.Response<*>) {
                     driverStateResponse = response.body() as GetDriverOrderStatesResponse
-                    mLDDriverStateResponse.postValue(driverStateResponse)
+                    mLDDriverStateResponse.postValue(response.body() as GetDriverOrderStatesResponse?)
                 }
 
                 override fun onFailure(response: retrofit2.Response<*>) {

@@ -33,7 +33,7 @@ import retrofit2.Response
 class OrderProcessViewModel : ViewModel() {
     val TAG = OrderProcessViewModel::class.java.simpleName
 
-    var isOrderCanceled = MutableLiveData<Boolean>()
+    var isOrderCanceled = MutableLiveData<String>()
     var isStoreCanceled = MutableLiveData<Boolean>()
     var MLDOrderStatusResponse = MutableLiveData<GetOrderStatusResponse>()
     var getOrderStatusResponse: GetOrderStatusResponse? = null
@@ -200,9 +200,9 @@ class OrderProcessViewModel : ViewModel() {
         SignalRService.instance?.orderedCanceled!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
-                    if (it != null) {
-                        isOrderCanceled.postValue(true)
-                    }
+//                    if (it != null) {
+                        isOrderCanceled.postValue(it.toString())
+//                    }
                 })
 
     }
@@ -276,6 +276,8 @@ class OrderProcessViewModel : ViewModel() {
         listenUserOrderDeliveredConfirmation()
         listenUserOrderPaymentTypeUpdated()
         listenUserOrderPaidConfirmation()
+        subscribeSocketError()
+        listenInvoiceIssued()
     }
 
     override fun onCleared() {

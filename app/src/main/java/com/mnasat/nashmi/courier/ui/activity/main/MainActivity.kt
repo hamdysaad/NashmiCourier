@@ -14,14 +14,16 @@ import android.os.Bundle
 import android.os.Handler
 import android.provider.Settings
 import android.util.Log
+import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.core.content.ContextCompat
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
@@ -37,16 +39,13 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
-import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.User
-import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
-import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -78,7 +77,7 @@ import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
 import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
+import com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment.OrderDetails
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
@@ -90,6 +89,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import io.sentry.core.Sentry
@@ -97,11 +97,8 @@ import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.android.synthetic.main.nav_header_main.*
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.*
 import org.json.JSONObject
-import java.util.*
 import kotlin.coroutines.CoroutineContext
 
 
@@ -130,7 +127,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         SettingsFragment.OnSettingsFragmentInteract,
         FaqFragment.OnFaqFragmentInteract,
         ChatFragment.OnChatFragmentInteract,
-        OrderProcessFragment.OnOrderProcessFragmentInteract,
+        OrderDetails.OnOrderDetailsFragmentInteract,
         BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
         BalanceFragment.OnBalanceInteractionListener,
         BalancePerDayFragment.OnBalancePerDayInteractionListener,
@@ -140,11 +137,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
-        CoroutineScope, View.OnClickListener {
+        CoroutineScope, View.OnClickListener,
+        NavigationView.OnNavigationItemSelectedListener {
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
-        tvName.text = user.name
+        tv_menu_header_user_name.text = user.name
     }
 
 
@@ -156,7 +154,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
         when (type) {
             DRIVER_HAS_ORDER_ASSIGNED ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderDetails, null, navOptions)
 
             DRIVER_DOESNT_HAVE_ORDER ->
                 startActivity(Intent(this, OrderDetailsActivity::class.java)
@@ -252,23 +250,23 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun onOrderProcessFragmentInteract() {
+    override fun onOrderDetailsFragmentInteract() {
         sharedViewModel.orderCancelledBySystemLiveData.value = false
         restartOrderCycle()
     }
 
-    override fun onOrderProcessFragmentInteract(userData: Response) {
+    override fun onOrderDetailsFragmentInteract(userData: com.mnasat.nashmi.courier.model.newDriverStateResponse.Response) {
         val args = Bundle()
         args.putSerializable(ARG_COURIER, userData)
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args/*, navOptions*/)
     }
 
-    override fun onOrderProcessFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
+    override fun onOrderDetailsFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?) {
         navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
     }
 
 
-    override fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
+    override fun onOrderDetailsFragmentInteractRate(orderId: String?, userId: String?, userName: String?, userProfileImage: String?) {
         // to check if has running order or not after finish order
         MainFragment.instance?.model?.getRunningOrders()
         if (NetworkingUtils.isNetworkConnected) {
@@ -307,7 +305,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 popUpFragment()
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.orderProcessFragment)
+                        .navigate(R.id.orderDetails)
             }
 
             CANCEL_ORDER -> {
@@ -317,7 +315,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             PUSH_NOTIFICATION_BACK -> {
                 Navigation
                         .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.orderProcessFragment)
+                        .navigate(R.id.orderDetails)
             }
 
             ORDER_CANCELLED -> {
@@ -368,18 +366,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var user: User = User()
 
     private var counter = 0
-    private var orderId = ""
-    private var userId = ""
+    private var orderId: String? = ""
+    private var userId: String? = ""
     private var TAG = MainActivity::class.java.simpleName
     private var job: Job? = null
     lateinit var navOptions: NavOptions
     var navController: NavController? = null
     lateinit var drawerLayout: androidx.drawerlayout.widget.DrawerLayout
     lateinit var navigationView: NavigationView
-    internal var menuList = ArrayList<MenuModel>()
+    private lateinit var headerView: View
+
     lateinit var mDrawerToggle: ActionBarDrawerToggle
-    private var oldPosition: Int = 0
-    private var selectedItemPos: Int = 0
     var language = ""
     var socketServiceIntent: Intent? = null
     private var lastLocation: Location? = null
@@ -389,7 +386,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
-    lateinit var mainActivityViewModel: MainActivityViewModel
+    val mainActivityViewModel by viewModels<MainActivityViewModel>()
     lateinit var orderProcessViewModel: OrderProcessViewModel
     var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
@@ -398,22 +395,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var authViewModel: AuthViewModel
     val mainFragmentModel by viewModels<MainFragmentViewModel>()
 
+    var runningOrders = 0
     private lateinit var batteryReceiver: BatteryReceiver
 
     var btnOpenIdentity: Button? = null
+    var tvUserName: TextView? = null
+    var clChangeLang: ConstraintLayout? = null
+    var clNameHeader: ConstraintLayout? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         instance = this
 
-        try {
-            multipleInvoices = MultipleOrderPrefs.getInvoicesFromSharedPrefs()
-
-        } catch (e: Exception) {
-
-        }
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
@@ -424,7 +418,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         parseRemoteConfigStaticUrls()
 //        initIntercomUserData()
         initNavOptions()
-        customizeSideMenu()
         if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getUser()
             observeProfileInfo()
@@ -433,8 +426,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         runOnUiThread {
             initSideMenuDirectionAndBg()
             setupNavigation()
+            customizeSideMenu()
             initSideMenuAnimation()
-            prepareLoggedInMenuItems("")
+//            prepareLoggedInMenuItems("")
 
             val intent = intent
             if (intent != null) {
@@ -446,7 +440,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
         }
         observeIsDriverActive()
-        getDriverBalance()
+        setWalletValue()
         checkNotification()
         registerBroadcastReceiver()
         observeSupportNotifications()
@@ -468,7 +462,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
                 mFCMOrderCancelledBySystem, IntentFilter(ORDER_CANCELED_BY_SYSTEM))
-
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
+                mfcmNewOrder, IntentFilter(NEW_ORDER))
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
@@ -476,6 +471,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         //     launchServiceThroughBroadcast()
 
     }
+
 
     private fun observeIsDriverActive() {
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
@@ -519,7 +515,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun addSideMenuListeners() {
-        cl_change_language_menu_header.setOnClickListener {
+        clChangeLang?.setOnClickListener {
             changeAppLang(this)
 
             if (!isInternetConnected(this)) {
@@ -566,16 +562,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ibNotification.setImageResource(drawable)
     }
 
+    fun setWalletValue() {
+        if (!isInternetConnected(this@MainActivity))
+            return
 
-    fun getDriverBalance() {
-        if (NetworkingUtils.isNetworkConnected) {
+        GlobalScope.launch(Dispatchers.Main) {
             mainActivityViewModel.getBalance()
-            mainActivityViewModel.balanceResponseLiveData.observe(this, Observer {
-                if (it.response != null) {
-                    prepareLoggedInMenuItems(it.response.balance.toString().plus(" ").plus(getString(R.string.sar)))
-                    walletValue = it.response.balance
-                    sharedViewModel.updateWalletValue(walletValue = walletValue)
-                }
+            mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
+                walletValue = it.response.balance
+                navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
+                        .plus("   ")
+                        .plus(walletValue)
+                        .plus(" ")
+                        .plus(getString(R.string.currency_unit))
             })
         }
     }
@@ -620,12 +619,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onStop() {
         super.onStop()
         isAppInForeground = false
-        try {
-            MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
-
-        } catch (e: Exception) {
-
-        }
     }
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {
@@ -642,7 +635,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private val mFCMWalletUpdated = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (NetworkingUtils.isNetworkConnected) {
-                getDriverBalance()
+                setWalletValue()
                 Log.d(TAG, "Wallet updated")
             }
         }
@@ -654,6 +647,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (NetworkingUtils.isNetworkConnected) {
                 sharedViewModel.orderCancelledBySystem(true)
                 Log.d(TAG, "Order Cancelled by system")
+            }
+        }
+    }
+
+    private val mfcmNewOrder = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (NetworkingUtils.isNetworkConnected) {
+                if (intent != null) {
+                    Log.d("TestingNewOrder ", "NewOrder id " + intent.extras?.getString("fcmOrderId")!!)
+                    sharedViewModel.newOrder(intent.extras?.getString("fcmOrderId")!!)
+
+                }
+
             }
         }
     }
@@ -744,7 +750,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 language = "ar-SA"
                 ib_menu_main_fragment.rotationY = 180f
                 nav_view.setBackgroundResource(R.drawable.ic_side_menu_left_bg)
-                sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
+//                sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
             }
         }
     }
@@ -859,40 +865,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navController?.popBackStack()
     }
 
-    private fun navigateToComplainCurrentOrder(orderNumber: String, orderId: String, orderType: Int) {
+    private fun navigateToComplainCurrentOrder(orderNumber: String?, orderId: String?, orderType: Int?) {
         val args = Bundle()
         args.putSerializable(ORDER_NUMBER, orderNumber)
         args.putSerializable(ORDER_ID, orderId)
         args.putSerializable(ORDER_TYPE, orderType)
         args.putSerializable(PHONE_NUMBER, callUs)
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.complainRunningOrderFragment, args, navOptions)
-    }
-
-    private fun prepareLoggedInMenuItems(driverBalance: String) {
-        menuList.clear()
-        menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
-        menuList.add(MenuModel(getString(R.string.orders_panel), R.drawable.ic_orders_panel, ""))
-        menuList.add(MenuModel(getString(R.string.personal_profile), R.drawable.ic_menu_1, ""))
-        menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
-        menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
-        menuList.add(MenuModel(getString(R.string.my_wallet).plus("      ").plus(driverBalance), R.drawable.ic_menu_5, ""))
-        menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
-        menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
-        menuList.add(MenuModel(getString(R.string.telegramSupport), R.drawable.group_3149, ""))
-
-        menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
-        menuList.add(MenuModel(getString(R.string.request_compensation), R.drawable.ic_compensation_menu, ""))
-        menuList.add(MenuModel(getString(R.string.shgardi_service), R.drawable.ic_shgardi_service_vector, ""))
-        menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
-        menuList.add(MenuModel(getString(R.string.video_tutorial), R.drawable.ic_video, ""))
-        menuList.add(MenuModel(getString(R.string.apply_tawakkalna), R.drawable.icon_ionic_ios_document, ""))
-        menuList.add(MenuModel(getString(R.string.permission_tawakkalna), R.drawable.icon_feather_help_circle, ""))
-
-
-        val layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
-        menuRv.layoutManager = layoutManager
-        menuRv.setHasFixedSize(true)
-        menuRv.adapter = SideMenuAdapter(this, menuList, R.layout.menu_list_item, this@MainActivity)
     }
 
 
@@ -1026,12 +1005,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
 
         }
-        selectedItemPos = position
-        menuList[oldPosition].isSelected = false
-        menuRv.adapter?.notifyItemChanged(oldPosition)
-        menuList[position].isSelected = true
-        menuRv.adapter?.notifyItemChanged(position)
-        oldPosition = position
         drawer_layout.closeDrawer(GravityCompat.START)
     }
 
@@ -1043,23 +1016,34 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             startActivity(telegramIntent)
         } catch (e: java.lang.Exception) {
             // show error message
-            showErrorToast(this , getString(R.string.cantOpenTelegram))
+            showErrorToast(this, getString(R.string.cantOpenTelegram))
         }
     }
 
-    fun clearSelectedMenuItem() {
-        if (menuRv.adapter != null) {
-            val holder = menuRv.findViewHolderForAdapterPosition(selectedItemPos) as SideMenuAdapter.SideMenuViewHolder?
-            holder?.itemLayout?.setBackgroundColor(ContextCompat.getColor(this, R.color.white))
-        }
-    }
 
     private fun customizeSideMenu() {
-        ivProfilePicture = findViewById(R.id.iv_profile_picture_menu)
-        btnOpenIdentity = findViewById(R.id.btnOpenIdentity)
+        ivProfilePicture = headerView.findViewById<ImageView>(R.id.iv_profile_picture_menu)
+        btnOpenIdentity = headerView.findViewById<Button>(R.id.btnOpenIdentity)
+        clChangeLang = headerView.findViewById<ConstraintLayout>(R.id.cl_change_language_menu_header)
+        clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader)
 
         btnOpenIdentity!!.setOnClickListener {
+            if (drawerLayout.isDrawerOpen(GravityCompat.START))
+                drawerLayout.closeDrawer(GravityCompat.START)
             mainFragmentModel.isDriverActive()
+
+        }
+        ivProfilePicture!!.setOnClickListener {
+            if (!checkInternet(this@MainActivity))
+                return@setOnClickListener
+
+            setFragmentDestination(R.id.personalProfileFragment, null)
+        }
+        clNameHeader!!.setOnClickListener {
+            if (!checkInternet(this@MainActivity))
+                return@setOnClickListener
+
+            setFragmentDestination(R.id.personalProfileFragment, null)
         }
 
         val user = PrefsUtils.getUserInfo(context = baseContext)
@@ -1067,14 +1051,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
         })
         setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
-        tvName.text = FastSave.getInstance().getString(USER_NAME, "")
+        tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
+        tvUserName!!.text = FastSave.getInstance().getString(USER_NAME, "")
     }
 
     private fun setupNavigation() {
         drawerLayout = findViewById(R.id.drawer_layout)
         navigationView = findViewById(R.id.nav_view)
+        headerView = navigationView.getHeaderView(0)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         NavigationUI.setupWithNavController(navigationView, navController!!)
+        navigationView.setNavigationItemSelectedListener(this)
     }
 
     private fun parseRemoteConfigStaticUrls() {
@@ -1093,7 +1080,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
-                tvName.text = it.fullName
+                tvUserName?.text = it.fullName
 //                initIntercomUserData()
                 saveLocale(it)
                 checkPhoneNumberWithPassword(it.phoneNumber)
@@ -1252,12 +1239,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onDestroy() {
         super.onDestroy()
 
-        try {
-            MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
-
-        } catch (e: Exception) {
-
-        }
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()
@@ -1273,6 +1254,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 unregisterReceiver(mFCMOrderCancelledBySystem)
             if (batteryReceiver.isOrderedBroadcast)
                 unregisterReceiver(batteryReceiver)
+            if (mfcmNewOrder.isOrderedBroadcast)
+                unregisterReceiver(mfcmNewOrder)
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }
@@ -1289,6 +1272,126 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         user.nationalId = it.nationalId
         PrefsUtils.setUserInfo(user, this!!)
 
+    }
+
+    override fun onNavigationItemSelected(item: MenuItem): Boolean {
+
+        when (item.itemId) {
+
+            R.id.nav_home -> {
+                navController?.popBackStack()
+                navController?.navigate(R.id.mainFragment)
+            }
+//                    ORDERS_PANEL -> {
+//                        if (!checkInternet(this@MainActivity))
+//                            return false
+//
+//                        setToolbarTitle(getString(R.string.orders_panel))
+//                        setFragmentDestination(R.id.orderPanelFragment, null)
+//                    }
+//                    PERSONAL_PROFILE -> {
+//                        if (!checkInternet(this@MainActivity))
+//                            return false
+//
+//                        setFragmentDestination(R.id.personalProfileFragment, null)
+//                    }
+            R.id.nav_my_orders -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.myOrdersFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+
+            MENU_MY_BALANCE -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.blanceFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+
+            R.id.nav_wallet -> {
+
+                val bundle = Bundle()
+                setFragmentDestination(R.id.walletFragment, bundle)
+
+
+            }
+            R.id.nav_bank -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.bankAccountsFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+
+            }
+            R.id.nav_support -> {
+                if (NetworkingUtils.isNetworkConnected) {
+//                    Intercom.client().displayMessenger()
+                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+
+            }
+            R.id.nav_telegram -> {
+                startSupportTelegram()
+            }
+
+            R.id.nav_compensation -> {
+                if (!NetworkingUtils.isNetworkConnected) {
+                    return false
+                }
+
+                startActivity(Intent(this, CompensationActivity::class.java))
+
+            }
+//
+//                    SHGRADI_SERVICE -> {
+//                        askForSystemOverlayPermission(this)
+//                    }
+
+            R.id.nav_call_us -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    makeCall(this, callUs!!)
+                    remoteConfig.fetch(cacheExpiration!!)
+                    remoteConfig.activateFetched()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+            R.id.nav_settings -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.settingsFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+
+            R.id.nav_use_application -> {
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
+            }
+
+//                    APPLY_TAWAKKALNA -> {
+//                        when {
+//                            NetworkingUtils.isNetworkConnected -> openWebViewActivity(APPLY_TAWAKKALNA_URL, getString(R.string.apply_tawakkalna), this)
+//                            else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+//                        }
+//                    }
+//
+//                    PERMESSION_TAWAKKALNA -> {
+//                        when {
+//                            NetworkingUtils.isNetworkConnected -> openWebViewActivity(PERMESSION_TAWAKKALNA_URL, getString(R.string.permission_tawakkalna), this)
+//                            else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+//                        }
+//                    }
+
+
+        }
+        drawer_layout.closeDrawer(GravityCompat.START)
+        return true
     }
 }
 

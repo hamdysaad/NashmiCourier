@@ -30,12 +30,15 @@ fun checkTextValidity(editTextChanges: EditText, button: Button) {
     RxTextView.textChanges(editTextChanges).debounce(0, TimeUnit.SECONDS)
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe {
-                when {
-                    editTextChanges.text.toString().trim().length in 9..11 -> {
+                when (editTextChanges.text.toString().trim().length) {
+                    in 9..11 -> {
                         button.setBackgroundResource(R.drawable.active_btn_rounded_bg)
+                        button.isEnabled = true
                     }
                     else -> {
                         button.setBackgroundResource(R.drawable.btn_confirm_inactive_bg)
+                        button.isEnabled = false
+
                     }
                 }
             }

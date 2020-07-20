@@ -204,5 +204,7 @@ const val FROM_CHANGE_PHONE_NUMBER = "from_change_phone_number"
 const val FROM_MAIN_ACTIVITY = "from_main_activity"
 const val ARG_SPECIFIC_MAIN_TAB = "argMainTabs"
 
+const val REQUEST_CODE_LOCATION_PERMISSON = 1001
+const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
 
 

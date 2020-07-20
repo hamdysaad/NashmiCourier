@@ -20,6 +20,7 @@ class SharedViewModel : ViewModel() {
     val mSocketService = SignalRService.instance
     val updatedLocationLiveData = MutableLiveData<Location>()
     val orderCancelledBySystemLiveData = MutableLiveData<Boolean>()
+    val fcmNewOrder = MutableLiveData<String>()
     val acceptOrderAutomaticallyLiveData = MutableLiveData<Boolean>()
 
     fun issueInvoicePrice(price : String){
@@ -27,6 +28,8 @@ class SharedViewModel : ViewModel() {
     }
 
     fun locationUpdated(locationLat: String,locationLng: String){
+        Log.d("TEstingUpdateLocation ", "location updated in viewModel")
+
         val driverUpdatedLocation = Location("")
         driverUpdatedLocation.latitude = locationLat.toDouble()
         driverUpdatedLocation.longitude = locationLng.toDouble()
@@ -37,6 +40,11 @@ class SharedViewModel : ViewModel() {
     fun orderCancelledBySystem(isOrderCancelled : Boolean){
         Log.d(TAG,"FCM order closed by system")
         orderCancelledBySystemLiveData.postValue(isOrderCancelled)
+    }
+
+    fun newOrder(newOrder : String){
+        Log.d("TestingNewOrder ", "posting newOrder to liveData id"+newOrder)
+        fcmNewOrder.postValue(newOrder)
     }
 
     fun acceptOrderAutomatically(isAcceptOrder: Boolean){

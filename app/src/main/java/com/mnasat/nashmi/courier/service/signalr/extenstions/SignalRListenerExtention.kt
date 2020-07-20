@@ -88,7 +88,7 @@ private fun SignalRService.orderDismissed() {
 }
 
 private fun SignalRService.orderedCanceled() {
-    subscribe<JsonObject>(SocketMethodListener.ORDERED_CANCELED.method, Action1 {
+    subscribe<Any>(SocketMethodListener.ORDERED_CANCELED.method, Action1 {
         Log.e(SOCKET_TAG, "ORDERED_CANCELED listener=$it")
         orderedCanceled.onNext(it)
     })

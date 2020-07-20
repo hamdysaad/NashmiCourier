@@ -1,6 +1,8 @@
 
 package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
 
+import androidx.annotation.Nullable;
+
 import java.io.Serializable;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
@@ -10,9 +12,11 @@ public class DropOffLocation implements Serializable
 
     @SerializedName("latitude")
     @Expose
+    @Nullable
     private Double latitude;
     @SerializedName("longitude")
     @Expose
+    @Nullable
     private Double longitude;
     private final static long serialVersionUID = 4847744314063924890L;
 

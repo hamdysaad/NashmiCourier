@@ -23,7 +23,7 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.CURRENT_LOCATION_MARKER
+import com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment.CURRENT_LOCATION_MARKER
 import io.sentry.core.Sentry
 import java.io.IOException
 import java.util.*
@@ -234,8 +234,8 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
                     dropoffLocationLat: Double?, dropoffLocationLng: Double?): Boolean {
 
     val distance = FloatArray(2)
-    Location.distanceBetween(pickupLocationLat!!, pickupLocationLng!!,
-            dropoffLocationLat!!, dropoffLocationLng!!, distance)
+    Location.distanceBetween(pickupLocationLat ?: 0.0, pickupLocationLng?: 0.0,
+            dropoffLocationLat?: 0.0, dropoffLocationLng?: 0.0, distance)
 
     return distance[0] <= 1000 * 100
 }
@@ -256,6 +256,8 @@ fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: Str
     }
 
 }
+
+
 
 /* @SuppressLint("LogNotTimber")
      fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {

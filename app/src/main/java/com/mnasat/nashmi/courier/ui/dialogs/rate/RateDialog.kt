@@ -58,7 +58,7 @@ class RateDialog {
     }
 
 
-    fun showDialog(context: Activity,userName: String,userProfileImage: String, listener: RateDialogListener) {
+    fun showDialog(context: Activity,userName: String?,userProfileImage: String?, listener: RateDialogListener) {
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_rate)
