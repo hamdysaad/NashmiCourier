@@ -297,5 +297,8 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
         }
     }
 
+    fun finishOrder() {
+    }
+
 
 }

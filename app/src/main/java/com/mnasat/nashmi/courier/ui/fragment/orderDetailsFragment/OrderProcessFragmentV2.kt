@@ -566,8 +566,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
             }
         }
-
-
     }
 
 

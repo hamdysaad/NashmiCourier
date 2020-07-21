@@ -10,7 +10,6 @@ import android.util.Log
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.addCallback
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -20,6 +19,7 @@ import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
+import com.bumptech.glide.Glide
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
@@ -30,7 +30,7 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.model.OrderCancelReason
@@ -38,6 +38,8 @@ import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
+import com.mnasat.nashmi.courier.model.rate.RateInfo
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
@@ -55,12 +57,15 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
+import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_process.*
+import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
+import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -92,15 +97,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         , OrderDetailsAdapter.OnItemClickListener {
 
 
-
     /*------START ORDER STATE OBJECTS */
 
     /*Order Acceptance*/
-    val orderAcceptanceViewHandler = object : StepViewHandler{
+    val orderAcceptanceViewHandler = object : StepViewHandler {
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
+            doToast(requireContext(), "order accepted status")
 
-            changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir{
+            changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir {
                 override fun onClick() {
                     orderProcessViewModel.changeState()
                 }
@@ -110,13 +115,30 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     /*Order Pickup*/
-    val orderPickupViewHandler = object : StepViewHandler{
+    val orderPickupViewHandler = object : StepViewHandler {
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
+            doToast(requireContext(), "order picked up status")
 
-            changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir{
+            changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir {
                 override fun onClick() {
-                    showSuccessMsgDialog("start upload invoice"){
+
+                    showIssueInvoiceBtn(order)
+                    if (isDeliveredToCustomer == true) {
+                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+
+                    } else if (isPaid == true) {
+                        when (orderPaymentType) {
+                            PaymentType.NWallet -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
+                            else -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
+                        }
+                        ClientWalletInfoDialog(requireContext()).showDialog()
+                    }
+
+
+
+
+                    showSuccessMsgDialog("start upload invoice") {
                         orderProcessViewModel.changeState()
                     }
                 }
@@ -126,11 +148,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     /*Order Delivering*/
-    val orderDeliveringViewHandler = object : StepViewHandler{
+    val orderDeliveringViewHandler = object : StepViewHandler {
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
 
-            changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir{
+            doToast(requireContext(), "order on delivering status")
+
+            changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir {
                 override fun onClick() {
                     orderProcessViewModel.changeState()
                 }
@@ -139,38 +163,50 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     /*Order Delivering*/
-    val orderDeliveredViewHandler = object : StepViewHandler{
+    val orderDeliveredViewHandler = object : StepViewHandler {
         override fun update(order: OrderModel?) {
+
+
             Timber.e("orderstatus ${order?.orderStatus}")
 
-            showSuccessMsgDialog("Order Finished"){
-                activity?.onBackPressed()
+            doToast(requireContext(), "order finished status")
+
+            orderProcessViewModel.finishOrder()
+
+            showDialogRating(order)
+        }
+    }
+
+    private fun showDialogRating(order: OrderModel?) {
+        checkInternetConnection {
+
+            val rateDialog = RateDialog()
+
+            val username = order?.buyerInfo?.fullName
+
+            val userProfileImage = order?.buyerInfo?.profilePictureUrl
+
+            username?.let {
+                userProfileImage?.let { it1 ->
+                    rateDialog.showDialog(requireActivity(), it, it1, object : RateDialog.RateDialogListener {
+                        override fun onSendRate(rateInfo: RateInfo) {
+                            callRateUser(rateInfo)
+                        }
+                    })
+                }
             }
 
-            /*checkInternetConnection{
-
-//                if (orderId.isNullOrEmpty())
-//                    mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""), userId!!, userName!!, userImage!!)
-//                else
-
-                order ?: return@checkInternetConnection
-
-                mListener?.onOrderProcessFragmentInteractRate(order.id!!, order.buyerId ?: "" , order.buyerInfo?.fullName ?: "", order.buyerInfo?.profilePictureUrl ?: "")
-
-                finishOrder()
-                mListener?.onOrderProcessFragmentInteract()
-            }*/
         }
     }
 
     /*----------END ORDER STATE OBJECTS*/
 
-
-
     /*ORDER TYPES */
 
+
+
     /*NORMAL*/
-    val orderNormalViewHandler = object  : IOrderTypeView{
+    val orderNormalViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
         }
@@ -178,78 +214,103 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     /*PACKAGE*/
-    val orderPackageViewHandler = object  : IOrderTypeView{
+    val orderPackageViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
+            orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_international_orange_header)
+            btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered__international_yellow)
+            setStepsColors(R.color.international_orange)
         }
 
     }
 
     /*SERVE*/
-    val orderServeViewHandler = object  : IOrderTypeView{
+    val orderServeViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
+            orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_dark_pink_header)
+            btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_darkpink)
+            setStepsColors(R.color.dark_pink)
         }
 
     }
 
     /*SEARCH*/
-    val orderSearchiewHandler = object  : IOrderTypeView{
+    val orderSearchiewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
+            orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_selective_yellow_header)
+            btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_selective_yellow)
+            setSpecialOrderStepsColors(R.color.selective_yellow)
+            ibIssueInvoice.visibility = View.INVISIBLE
         }
 
     }
 
 
     /*MERCHANT*/
-    val orderMerchantViewHandler = object  : IOrderTypeView{
+    val orderMerchantViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
+            orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_merchant_header)
+            btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_merchant)
+            setStepsColors(R.color.brightMaroon)
+            includeOrderReady.visibility = View.VISIBLE
+            tvStoreReceivableOrderReady.text = if ((order?.storeReceivables?: 0.0) > 0) order?.storeReceivables?.toString() ?: "0" else "0"
+            FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
         }
 
     }
 
 
     /*GROCERY*/
-    val orderGroceryViewHandler = object  : IOrderTypeView{
+    val orderGroceryViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
+            cv_info_process_order.visibility = View.VISIBLE
+            tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
+            orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_grocery_header)
+            btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_gorcery)
+            setStepsColors(R.color.dark_slate_blue)
         }
 
     }
 
 
     /*PHARMACY*/
-    val orderPharamacyViewHandler = object  : IOrderTypeView{
+    val orderPharamacyViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
+            cv_info_process_order.visibility = View.VISIBLE
+            tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
+            orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_pharmacy_header)
+            btnOrderDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_pharmacy)
+            setStepsColors(R.color.mountain_meadow)
         }
 
     }
 
 
-    val orderStepsMap = HashMap<OrderStateEnum , StepViewHandler >().apply {
-        put(OrderStateEnum.DriverAssigned , orderAcceptanceViewHandler)
-        put(OrderStateEnum.PICKUP , orderPickupViewHandler)
-        put(OrderStateEnum.DELIVERING , orderDeliveringViewHandler)
-        put(OrderStateEnum.DELIVERED , orderDeliveredViewHandler)
+    val orderStepsMap = HashMap<OrderStateEnum, StepViewHandler>().apply {
+        put(OrderStateEnum.DriverAssigned, orderAcceptanceViewHandler)
+        put(OrderStateEnum.PICKUP, orderPickupViewHandler)
+        put(OrderStateEnum.DELIVERING, orderDeliveringViewHandler)
+        put(OrderStateEnum.DELIVERED, orderDeliveredViewHandler)
     }
 
-    val orderTypesMap = HashMap<OrderType, IOrderTypeView >().apply {
-        put(OrderType.NORMAL , orderNormalViewHandler)
-        put(OrderType.PACKAGE , orderPackageViewHandler)
-        put(OrderType.SERVE , orderServeViewHandler)
-        put(OrderType.SEARCH , orderSearchiewHandler)
-        put(OrderType.MERCHANT , orderMerchantViewHandler)
-        put(OrderType.GROCERY , orderGroceryViewHandler)
-        put(OrderType.PHARMACY , orderPharamacyViewHandler)
+    val orderTypesMap = HashMap<OrderType, IOrderTypeView>().apply {
+        put(OrderType.NORMAL, orderNormalViewHandler)
+        put(OrderType.PACKAGE, orderPackageViewHandler)
+        put(OrderType.SERVE, orderServeViewHandler)
+        put(OrderType.SEARCH, orderSearchiewHandler)
+        put(OrderType.MERCHANT, orderMerchantViewHandler)
+        put(OrderType.GROCERY, orderGroceryViewHandler)
+        put(OrderType.PHARMACY, orderPharamacyViewHandler)
     }
-
 
 
     /*Change status btn behavoir*/
-    var changeStatusBtnBahavoir : IChangeStatusBtnBahavoir ? = object  : IChangeStatusBtnBahavoir{
+    var changeStatusBtnBahavoir: IChangeStatusBtnBahavoir? = object : IChangeStatusBtnBahavoir {
 
         override fun onClick() {
             orderProcessViewModel.changeState()
@@ -257,11 +318,98 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
+    private fun callRateUser(rateInfo: RateInfo) {
+        val rateUserModel = RateUserModel()
+        rateUserModel.let {
+            it.value = rateInfo.rate
+            it.comment = rateInfo.notes
+            it.orderId = orderId
+            it.userId = userId
+
+        }.apply {
+            orderProcessViewModel.rateUser(rateUserModel)
+        }
+
+    }
+
+    private fun initializeOrderProcessView(data: AbstractOrderStep?) {
+
+        data?.orderModel?.let { initOrderItems(it) }
+
+        data?.orderModel?.let { assignViews(it) }
+
+        moveToNextStep(data)
+
+    }
+
+    private fun assignViews(orderModel: OrderModel) {
+        (activity as MainActivity).setFloatingButtonVisibility(false)
+        (activity as MainActivity).showOrHideNotificationButton(true)
+        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response?.order?.orderNumber)
+        binding.tvOrderCostDriverProcess.text = response?.order?.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
+
+        (orderModel.price
+                ?: 0.0) + (orderModel.deliveryFee ?: 0.0) + (response?.order?.extraFee
+                ?: 0.0) + (orderModel.extraStoreFee ?: 0.0)
+
+        binding.tvLocationName.text = orderModel.pickupLocationDetails
+        binding.tvOrderNumberOrderProcess.text = "${getString(R.string.order_number)} ${orderModel?.orderNumber}"
+        binding.tvDriverNameProcessOrder.text = orderModel.buyerInfo?.fullName
+
+        if (!orderModel.buyerInfo?.profilePictureUrl.isNullOrEmpty())
+            Glide.with(requireContext()).load(identityURL.plus(response?.order?.buyerInfo?.profilePictureUrl)).into(binding.ivSearchDriverLoading)
+
+        if (orderModel.isDelivered)
+            showClientConfirmed()
+        if (orderModel.isPaid == true)
+            showClientPaid()
+    }
+
+    private fun showClientConfirmed() {
+        includeOrderPayWalletStatus.visibility = View.GONE
+        tvClientConfirmOrder.visibility = View.VISIBLE
+        cv_info_process_order.visibility = View.GONE
+    }
+
+    private fun showClientPaid() {
+        if (cv_info_process_order.visibility == View.VISIBLE)
+            cv_info_process_order.visibility = View.GONE
+
+        includeOrderPayWalletStatus.visibility = View.VISIBLE
+        cv_info_process_order.visibility = View.GONE
+    }
+
+    private fun initOrderItems(orderModel: OrderModel) {
+        if (orderModel.items.isNullOrEmpty())
+            return
+
+        val orderItems: ArrayList<OrderItemModel> = ArrayList()
+        val extraStoresItems: ArrayList<OrderItemModel> = ArrayList()
+
+        for (i in 0 until (orderModel.items.size ?: 0)) {
+            if (orderModel.items[i].isExtra == true)
+                extraStoresItems.add(orderModel.items.get(i))
+            else
+                orderItems.add(orderModel.items[i])
+        }
+        initOrderDetailsList( orderItems , orderModel.orderType ?: OrderType.NORMAL.type)
+        initExtraStoreOrderDetailsList(extraStoresItems )
+
+    }
+
+    private fun updateOrderStateView(it: AbstractOrderStep?) {
+        Timber.e(it.toString())
+        it?.updateView(orderStepsMap.get(it.getOrderStateEnum()), orderTypesMap[it.orderType])
+    }
+
+
+
     private val TAG = OrderProcessFragment::class.java.simpleName
 
     private var job: Job? = null
     private var map: GoogleMap? = null
-//    val model by viewModel<OrderDetailsViewModel>()
+
+    //    val model by viewModel<OrderDetailsViewModel>()
 //    private lateinit var sharedViewModel: SharedViewModel
 //    private lateinit var mainActivityViewModel: MainActivityViewModel
     lateinit var easyWayLocation: EasyWayLocation
@@ -337,6 +485,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             activity?.onBackPressed()
         }
 
+    }
+
+    private fun showIssueInvoiceBtn(orderModel: OrderModel?) {
+
+        when (orderModel?.orderType) {
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
+                ivIssueInvoice.visibility = View.VISIBLE
+                binding.btnCancelOrderOrderProcess.setOnClickListener(null)
+                binding.tvCancelOrder.text = getString(R.string.issuing_an_invoice)
+            }
+        }
     }
 
     private fun navigateToOrderPanel() {
@@ -452,22 +611,22 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun finishOrder() {
-       /* try {
-            mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
-            if (activity != null)
-                (activity as MainActivity).setFloatingButtonVisibility(false)
-            MainActivity.isOrderFinished = true
-            btnChangeStatus.isEnabled = false
-            FastSave.getInstance().deleteValue(ORDER_ID)
-            FastSave.getInstance().deleteValue(CLIENT_DATA)
-            FastSave.getInstance().deleteValue(DELIVERY_FEE)
-            FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
-            if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
-                multipleInvoices.remove(FastSave.getInstance().getString(ORDER_ID, ""))
-            FastSave.getInstance().deleteValue(ORDER_NUMBER)
-        } catch (e: TypeCastException) {
-            e.printStackTrace()
-        }*/
+        /* try {
+             mainActivityViewModel.mLDDriverStateResponse.removeObservers(this)
+             if (activity != null)
+                 (activity as MainActivity).setFloatingButtonVisibility(false)
+             MainActivity.isOrderFinished = true
+             btnChangeStatus.isEnabled = false
+             FastSave.getInstance().deleteValue(ORDER_ID)
+             FastSave.getInstance().deleteValue(CLIENT_DATA)
+             FastSave.getInstance().deleteValue(DELIVERY_FEE)
+             FastSave.getInstance().deleteValue(IS_ISSUE_INVOICED)
+             if (multipleInvoices.containsKey(FastSave.getInstance().getString(ORDER_ID, "")))
+                 multipleInvoices.remove(FastSave.getInstance().getString(ORDER_ID, ""))
+             FastSave.getInstance().deleteValue(ORDER_NUMBER)
+         } catch (e: TypeCastException) {
+             e.printStackTrace()
+         }*/
 
     }
 
@@ -789,7 +948,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             btnChangeStatus -> {
 
-               onChangeBtnClick()
+                onChangeBtnClick()
 
                 /* if (NetworkingUtils.isNetworkConnected) {
                      step++
@@ -861,9 +1020,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             return
         when {
             /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE*/
-            !getInvoiceOfCurrentOrder() && (step == 2 || step == 3)
-            ->
-                (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
+            !getInvoiceOfCurrentOrder() && (step == 2 || step == 3) -> (activity as MainActivity).addFragment(PutPriceFragment.newInstance())
 
             /*FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE*/
             getInvoiceOfCurrentOrder() ->
@@ -922,17 +1079,18 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
 
-        orderProcessViewModel.orderStateChanged.observe(viewLifecycleOwner , Observer {
+        orderProcessViewModel.orderStateChanged.observe(viewLifecycleOwner, Observer {
 
             hideDialogLoading()
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> updateOrderStateView(it.data)
 
-                else   ->  showConfirmMessagDialog(it.message ?: getString(R.string.poorConnectionPleaseTryAgain)){
+                else -> showConfirmMessagDialog(it.message
+                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
                     orderProcessViewModel.resubmitChangeOrderStatus()
                 }
             }
@@ -1137,17 +1295,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
          })*/
     }
 
-    private fun initializeOrderProcessView(data: AbstractOrderStep?) {
-//        TODO("Not yet implemented")
-
-    }
-
-    private fun updateOrderStateView(it: AbstractOrderStep?) {
-        Timber.e(it.toString())
-        it?.updateView(orderStepsMap.get(it.getOrderStateEnum()) , orderTypesMap[it.orderType])
-    }
-
-
 
     private fun setStepsColors(@ColorRes colorId: Int) {
         step_view_order_process.state
@@ -1324,30 +1471,30 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun updateOrderStatusOnUI() {
-        updateDriverLocation()
-        when {
-            orderType == EXTRA_FEES -> {
-                if (step == 3) {
-                    moveToNextStep(step)
-                } else {
-                    step_view_order_process.done(true)
-                    step = FINISH
-                }
-            }
-            orderType != SPECIAL_ORDER -> moveToNextStep(step)
-
-            else -> {
-                step_view_order_process.done(true)
-                step = COMPLETE_ORDER
-            }
-        }
-
-
-        if (ivIssueInvoice != null) {
-            showIssuseInvoiceBtn()
-        }
-        userData?.isDisableCancelOrder = true
-        orderStatus.postValue(step)
+//        updateDriverLocation()
+//        when {
+//            orderType == EXTRA_FEES -> {
+//                if (step == 3) {
+//                    moveToNextStep(step)
+//                } else {
+//                    step_view_order_process.done(true)
+//                    step = FINISH
+//                }
+//            }
+//            orderType != SPECIAL_ORDER -> moveToNextStep(step)
+//
+//            else -> {
+//                step_view_order_process.done(true)
+//                step = COMPLETE_ORDER
+//            }
+//        }
+//
+//
+//        if (ivIssueInvoice != null) {
+//            showIssuseInvoiceBtn()
+//        }
+//        userData?.isDisableCancelOrder = true
+//        orderStatus.postValue(step)
     }
 
     private fun observeSocketUpdateOrderStatus() {
@@ -1417,15 +1564,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun observeIssueInvoiceUpdate() {
-       /* sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
-            if (isAdded && it != null) {
-                try {
-                    tvOrderPrice!!.text = (it.toDouble() + totalPrice - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
-                } catch (e: Exception) {
+        /* sharedViewModel.issueInvoicePriceLiveData.observe(requireActivity(), Observer {
+             if (isAdded && it != null) {
+                 try {
+                     tvOrderPrice!!.text = (it.toDouble() + totalPrice - deliveryFeeAfterDiscount).toString().plus(" ").plus(getString(R.string.sar))
+                 } catch (e: Exception) {
 
-                }
-            }
-        })*/
+                 }
+             }
+         })*/
     }
 
     private fun observeFCMOrderCancelledBySystem() {
@@ -1441,19 +1588,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })*/
     }
 
-    private fun initOrderDetailsList(orderItems: ArrayList<Item>) {
+    private fun initOrderDetailsList(orderItems: ArrayList<OrderItemModel>, orderType: Int) {
         rvDetails?.layoutManager = LinearLayoutManager(context)
         orderDetailsAdapter = OrderDetailsAdapter(orderItems, requireActivity(), this,
-                orderType = response.order.orderType.toInt())
+                orderType = orderType)
         rvDetails?.adapter = orderDetailsAdapter
     }
 
-    private fun initExtraStoreOrderDetailsList(orderItems: ArrayList<Item>) {
+    private fun initExtraStoreOrderDetailsList(orderItems: ArrayList<OrderItemModel>) {
         rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
         rvExtraStoreItems?.setHasFixedSize(false)
-
-
-        extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraStoresItems, requireContext(), this)
+        extraStoreOrderDetailsAdapter = OrderDetailsAdapter(orderItems, requireContext(), this)
         rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
     }
 
@@ -1488,25 +1633,31 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    private fun moveToNextStep(status: Int) {
+    private fun moveToNextStep(abstractOrderStep : AbstractOrderStep?) {
+
+        abstractOrderStep ?: return
+
         try {
-            val orderStaus = status
-            step_view_order_process.go(orderStaus, true)
+            val orderStaus = abstractOrderStep.getOrderStateEnum() ?: OrderStateEnum.DriverAssigned
+            val orderType= abstractOrderStep.orderType ?: OrderType.NORMAL
+
+            step_view_order_process.go(orderStaus.status, true)
 
             when {
-                orderType != SPECIAL_ORDER && orderType != EXTRA_FEES -> if (orderStaus < 5) {
-                    tv_on_way_to_client.text = requireContext().resources.getStringArray(R.array.arr_order_steps)[orderStaus - 1].toString()
-                    btnChangeStatus.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[orderStaus - 1].toString()
+                orderType != OrderType.SEARCH && orderType != OrderType.SERVE -> if (orderStaus.status < OrderStateEnum.DELIVERING.status) {
+                    tv_on_way_to_client.text = requireContext().resources.getStringArray(R.array.arr_order_steps)[orderStaus.status - 1].toString()
+                    btnChangeStatus.text = requireContext().resources.getStringArray(R.array.btn_arr_order_steps)[orderStaus.status - 1].toString()
                 }
-                orderType == EXTRA_FEES -> {
-                    if (orderStaus < 5) {
-                        tv_on_way_to_client.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[orderStaus].toString()
-                        btnChangeStatus.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[orderStaus].toString()
+
+                orderType == OrderType.SERVE  -> {
+                    if (orderStaus.status < OrderStateEnum.DELIVERING.status) {
+                        tv_on_way_to_client.text = requireContext().resources.getStringArray(R.array.arr_order_service_steps)[orderStaus.status].toString()
+                        btnChangeStatus.text = requireContext().resources.getStringArray(R.array.btn_arr_order_service_steps)[orderStaus.status].toString()
                     }
                 }
                 else -> if (status < 5) {
-                    tv_on_way_to_client.text = requireContext().resources.getStringArray(R.array.special_order_arr_order_steps)[orderStaus - 1].toString()
-                    btnChangeStatus.text = requireContext().resources.getStringArray(R.array.special_btn_arr_order_steps)[orderStaus - 1].toString()
+                    tv_on_way_to_client.text = requireContext().resources.getStringArray(R.array.special_order_arr_order_steps)[orderStaus.status - 1].toString()
+                    btnChangeStatus.text = requireContext().resources.getStringArray(R.array.special_btn_arr_order_steps)[orderStaus.status - 1].toString()
                 }
 
             }
@@ -1631,19 +1782,19 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
 
-       /* if (orderNumber != null) {
-            (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
-        } else {
-            (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-        }
-        if (!hasLocationPermissions(requireActivity())) {
-            ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
-        } else
-            easyWayLocation.beginUpdates()
+        /* if (orderNumber != null) {
+             (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + response.order.orderNumber)
+         } else {
+             (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
+         }
+         if (!hasLocationPermissions(requireActivity())) {
+             ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
+         } else
+             easyWayLocation.beginUpdates()
 
-        if (step >= 2) {
-            showIssuseInvoiceBtn()
-        }*/
+         if (step >= 2) {
+             showIssuseInvoiceBtn()
+         }*/
 
 
     }
