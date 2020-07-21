@@ -580,6 +580,7 @@
     <string name="pick_up">مكان الالتقاط</string>
     <string name="drop_off">مكان التوصيل</string>
     <string name="female_fee">رسوم اضافية للمندوب (امرأة)</string>
+    <string name="location">الموقع</string>
 
 
 </resources>

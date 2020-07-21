@@ -10,12 +10,10 @@ import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.OrderStatus
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.model.runningOrders.Response
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.ARG_COURIER
@@ -77,7 +75,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         mainFragmentModel.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
             orders.clear()
 
-            swipeRefreshLayout.isRefreshing  = false
+            swipeRefreshLayout.isRefreshing = false
 
             if (it.response.isEmpty()) {
                 displayNoRunningOrders()

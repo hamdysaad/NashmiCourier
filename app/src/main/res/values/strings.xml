@@ -559,6 +559,7 @@
     <string name="pick_up">Pickup Location</string>
     <string name="drop_off">DropOff Location</string>
     <string name="female_fee">Female Courier Extra Fee</string>
+    <string name="location">Location</string>
 
 
 </resources>

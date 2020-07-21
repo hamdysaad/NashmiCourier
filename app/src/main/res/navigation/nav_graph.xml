@@ -6,9 +6,9 @@
     app:startDestination="@id/mainFragment">
 
 
-
-    <argument android:name="chosenBank"
-        app:argType="com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item"/>
+    <argument
+        android:name="chosenBank"
+        app:argType="com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item" />
 
     <fragment
         android:id="@+id/faqFragment"
@@ -40,8 +40,7 @@
     <fragment
         android:id="@+id/pickupLocationFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment"
-        android:label="@string/app_name"
-        >
+        android:label="@string/app_name">
 
         <action
             android:id="@+id/action_pickupLocationFragment_to_nearbyOrdersFragment"
@@ -72,8 +71,7 @@
             app:enterAnim="@anim/anim_slide_in_from_right"
             app:exitAnim="@anim/anim_slide_out_from_right"
             app:popEnterAnim="@anim/anim_slide_in_from_left"
-            app:popExitAnim="@anim/anim_slide_out_from_left"
-            />
+            app:popExitAnim="@anim/anim_slide_out_from_left" />
         <action
             android:id="@+id/action_settingsFragment_to_legalFragment"
             app:destination="@id/legalFragment" />
@@ -89,7 +87,7 @@
         android:id="@+id/chatFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment"
         android:label="@string/app_name"
-        tools:layout="@layout/fragment_chat" >
+        tools:layout="@layout/fragment_chat">
 
 
     </fragment>
@@ -98,7 +96,7 @@
         android:id="@+id/blanceFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment"
         android:label="fragment_blance"
-        tools:layout="@layout/fragment_blance" >
+        tools:layout="@layout/fragment_blance">
         <action
             android:id="@+id/action_blanceFragment_to_balancePerWeekFragment"
             app:destination="@id/balancePerWeekFragment" />
