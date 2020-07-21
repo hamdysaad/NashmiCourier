@@ -11,6 +11,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.runningOrders.Response
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
@@ -89,6 +90,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
             if (it.response.isEmpty()) {
                 displayNoRunningOrders()
+                MainActivity.instance?.runningOrders = 0
                 return@Observer
             }
 

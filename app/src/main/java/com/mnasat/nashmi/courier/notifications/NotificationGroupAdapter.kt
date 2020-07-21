@@ -15,38 +15,26 @@ class NotificationGroupAdapter(
         private val listener: NotificationItemAdapter.NotificationsItemClickListener,
         val context: Context
 ) :
-    RecyclerView.Adapter<NotificationGroupAdapter.GroupViewHolder>() {
+        RecyclerView.Adapter<NotificationGroupAdapter.GroupViewHolder>() {
     var items = mutableListOf<NotificationsItem>()
-    val dates = mutableListOf<String?>()
-    val specificItems = HashMap<String?, List<NotificationsItem>>()
+    var dates = mutableListOf<String?>()
+    var specificItems = mutableMapOf<String, MutableList<NotificationsItem>>()
 
-    fun setTotalNotifications(itemsList: MutableList<NotificationsItem>) {
-        items = itemsList
-        items.forEach {
-            if (!dates.contains(extractDateToNewFormat(it.createdAt)))
-                dates.add(extractDateToNewFormat(it.createdAt))
-        }
-        dates.forEach { date: String? ->
-            val matchingNotifications = mutableListOf<NotificationsItem>()
-            matchingNotifications.clear()
-            items.forEach { item: NotificationsItem ->
-                if (extractDateToNewFormat(item.createdAt) == date) {
-                    matchingNotifications.add(item)
-                    specificItems.put(date, matchingNotifications)
-                }
+    fun setNotifications(items: MutableMap<String, MutableList<NotificationsItem>>){
+        specificItems = items
+        dates = items.keys.toMutableList()
 
-            }
-        }
-
+        notifyDataSetChanged()
     }
 
+
     override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
+            parent: ViewGroup,
+            viewType: Int
     ): GroupViewHolder {
         val view =
-            LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_group_notification, parent, false)
+                LayoutInflater.from(parent.context)
+                        .inflate(R.layout.item_group_notification, parent, false)
         return GroupViewHolder(view)
     }
 
@@ -56,15 +44,14 @@ class NotificationGroupAdapter(
 
     override fun onBindViewHolder(holder: GroupViewHolder, position: Int) {
         if (getTodayDate() == dates[position]) holder.tvName.text =
-            "${context.getString(R.string.title_today)} ${dates[position]}" else holder.tvName.text =
-            dates[position]
+                "${context.getString(R.string.title_today)} ${dates[position]}" else holder.tvName.text =
+                dates[position]
 
-        val finalList = specificItems.getValue(dates[position])
-        val adapter = NotificationItemAdapter(listener, finalList as MutableList<NotificationsItem>)
+        val adapter = NotificationItemAdapter(listener,  specificItems[dates[position]]!!)
         holder.rvNotify.layoutManager = LinearLayoutManager(context)
-//        holder.rvNotify.addItemDecoration(ThreeSidedSpacingItemDecoration(35, 10))
-        holder.rvNotify.setHasFixedSize(true)
+        holder.rvNotify.setHasFixedSize(false)
         holder.rvNotify.adapter = adapter
+        adapter.notifyDataSetChanged()
 
     }
 
@@ -72,5 +59,6 @@ class NotificationGroupAdapter(
         val tvName = itemView.findViewById<TextView>(R.id.tvTitleNotify)
         val rvNotify = itemView.findViewById<RecyclerView>(R.id.rv_notify)
     }
-    
+
+
 }

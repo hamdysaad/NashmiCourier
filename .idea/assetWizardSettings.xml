@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_bank_service_not_available" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\New folder\noSerive\android\drawable\group_3119.svg" />
+                            <entry key="outputName" value="ic_female" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\female_icon_2\android\drawable\icon_awesome_female.svg" />
                           </map>
                         </option>
                       </PersistentState>

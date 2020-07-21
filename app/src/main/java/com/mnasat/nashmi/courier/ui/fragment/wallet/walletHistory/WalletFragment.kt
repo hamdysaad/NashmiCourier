@@ -80,6 +80,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         mainActivityViewModel.getBalance()
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
             walletValue = it.response.balance
+            tv_wallet_value_wallet_main.text = walletValue.toString()
+
         })
         observeBanksResponse()
 
@@ -88,7 +90,6 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             btnWithdraw.isEnabled = false
         }
 
-        tv_wallet_value_wallet_main.text = walletValue.toString()
 
 
         if (NetworkingUtils.isNetworkConnected) {

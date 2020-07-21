@@ -596,6 +596,67 @@
                                 tools:text="10 SAR" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
+                        <!-- female fee-->
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/femaleFeeView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/bill_bg"
+                            android:paddingTop="10dp"
+                            android:visibility="gone"
+                            android:paddingBottom="10dp">
+
+                            <ImageView
+                                android:id="@+id/ivFemaleFee"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="15dp"
+                                android:src="@drawable/ic_female"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/femaleExtra"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginBottom="5dp"
+                                android:text="@string/female_fee"
+                                android:textSize="16sp"
+                                android:textColor="@color/cool_gray"                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@+id/ivFemaleFee"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <View
+                                android:id="@+id/view133"
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_marginTop="3dp"
+                                android:background="@color/yellow_orange"
+                                android:visibility="gone"
+                                app:layout_constraintEnd_toEndOf="@+id/femaleExtra"
+                                app:layout_constraintStart_toStartOf="@+id/femaleExtra"
+                                app:layout_constraintTop_toBottomOf="@+id/femaleExtra" />
+
+                            <TextView
+                                android:id="@+id/tvFemaleExtraFee"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="18dp"
+                                android:paddingStart="10dp"
+                                android:paddingTop="10dp"
+                                android:paddingBottom="10dp"
+                                android:textColor="@color/dimgray"
+                                android:textSize="16sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                tools:text="10 SAR" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
                         <!-- subtotal-->
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/subTotalContainer"

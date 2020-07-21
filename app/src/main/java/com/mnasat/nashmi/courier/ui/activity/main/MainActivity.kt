@@ -14,14 +14,16 @@ import android.os.Bundle
 import android.os.Handler
 import android.provider.Settings
 import android.util.Log
+import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.core.content.ContextCompat
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
@@ -37,9 +39,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
-import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.User
-import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -152,7 +152,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
-        tvName.text = user.name
+        tv_menu_header_user_name.text = user.name
     }
 
 
@@ -376,18 +376,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var user: User = User()
 
     private var counter = 0
-    private var orderId = ""
-    private var userId = ""
+    private var orderId: String? = ""
+    private var userId: String? = ""
     private var TAG = MainActivity::class.java.simpleName
     private var job: Job? = null
     lateinit var navOptions: NavOptions
     var navController: NavController? = null
     lateinit var drawerLayout: androidx.drawerlayout.widget.DrawerLayout
     lateinit var navigationView: NavigationView
-    internal var menuList = ArrayList<MenuModel>()
+    private lateinit var headerView: View
+
     lateinit var mDrawerToggle: ActionBarDrawerToggle
-    private var oldPosition: Int = 0
-    private var selectedItemPos: Int = 0
     var language = ""
     var socketServiceIntent: Intent? = null
     private var lastLocation: Location? = null
@@ -410,19 +409,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var batteryReceiver: BatteryReceiver
 
     var btnOpenIdentity: Button? = null
+    var tvUserName: TextView? = null
+    var clChangeLang: ConstraintLayout? = null
+    var clNameHeader: ConstraintLayout? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         instance = this
 
-        try {
-            multipleInvoices = MultipleOrderPrefs.getInvoicesFromSharedPrefs()
-
-        } catch (e: Exception) {
-
-        }
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
@@ -433,7 +428,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         parseRemoteConfigStaticUrls()
 //        initIntercomUserData()
         initNavOptions()
-        customizeSideMenu()
         if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getUser()
             observeProfileInfo()
@@ -442,8 +436,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         runOnUiThread {
             initSideMenuDirectionAndBg()
             setupNavigation()
+            customizeSideMenu()
             initSideMenuAnimation()
-            prepareLoggedInMenuItems("")
+//            prepareLoggedInMenuItems("")
 
             val intent = intent
             if (intent != null) {
@@ -455,7 +450,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
         }
         observeIsDriverActive()
-        getDriverBalance()
+        setWalletValue()
         checkNotification()
         registerBroadcastReceiver()
         observeSupportNotifications()
@@ -499,7 +494,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun loadInitialAPI() {
 
         //general config
-
+        val model = HomeViewModel()
         model.getGeneralConfiguration()
         model.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response!!
@@ -514,7 +509,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         //driverStatus
         mainFragmentModel.getDriverStatus()
-
         mainFragmentModel.getDriverStatusLiveData.observe(this, Observer {
             if (it.response == null)
                 return@Observer
@@ -526,7 +520,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun addSideMenuListeners() {
-        cl_change_language_menu_header.setOnClickListener {
+        clChangeLang?.setOnClickListener {
             changeAppLang(this)
 
             if (!isInternetConnected(this)) {
@@ -573,16 +567,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ibNotification.setImageResource(drawable)
     }
 
+    fun setWalletValue() {
+        if (!isInternetConnected(this@MainActivity))
+            return
 
-    fun getDriverBalance() {
-        if (NetworkingUtils.isNetworkConnected) {
+        GlobalScope.launch(Dispatchers.Main) {
             mainActivityViewModel.getBalance()
-            mainActivityViewModel.balanceResponseLiveData.observe(this, Observer {
-                if (it.response != null) {
-                    prepareLoggedInMenuItems(it.response.balance.toString().plus(" ").plus(getString(R.string.sar)))
-                    walletValue = it.response.balance
-                    sharedViewModel.updateWalletValue(walletValue = walletValue)
-                }
+            mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
+                walletValue = it.response.balance
+                navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
+                        .plus("  ")
+                        .plus(walletValue)
+                        .plus(" ")
+                        .plus(getString(R.string.currency_unit))
             })
         }
     }
@@ -627,12 +624,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onStop() {
         super.onStop()
         isAppInForeground = false
-        try {
-            MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
-
-        } catch (e: Exception) {
-
-        }
     }
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {
@@ -649,7 +640,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private val mFCMWalletUpdated = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (NetworkingUtils.isNetworkConnected) {
-                getDriverBalance()
+                setWalletValue()
                 Log.d(TAG, "Wallet updated")
             }
         }
@@ -742,7 +733,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 language = "ar-SA"
                 ib_menu_main_fragment.rotationY = 180f
                 nav_view.setBackgroundResource(R.drawable.ic_side_menu_left_bg)
-                sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
+//                sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
             }
         }
     }
@@ -857,40 +848,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navController?.popBackStack()
     }
 
-    private fun navigateToComplainCurrentOrder(orderNumber: String, orderId: String, orderType: Int) {
+    private fun navigateToComplainCurrentOrder(orderNumber: String?, orderId: String?, orderType: Int?) {
         val args = Bundle()
         args.putSerializable(ORDER_NUMBER, orderNumber)
         args.putSerializable(ORDER_ID, orderId)
         args.putSerializable(ORDER_TYPE, orderType)
         args.putSerializable(PHONE_NUMBER, callUs)
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.complainRunningOrderFragment, args, navOptions)
-    }
-
-    private fun prepareLoggedInMenuItems(driverBalance: String) {
-        menuList.clear()
-        menuList.add(MenuModel(getString(R.string.home), R.drawable.ic_menu_0, ""))
-        menuList.add(MenuModel(getString(R.string.orders_panel), R.drawable.ic_orders_panel, ""))
-        menuList.add(MenuModel(getString(R.string.personal_profile), R.drawable.ic_menu_1, ""))
-        menuList.add(MenuModel(getString(R.string.menu_my_orders), R.drawable.ic_menu_2, ""))
-        menuList.add(MenuModel(getString(R.string.menu_my_balance), R.drawable.ic_menu_4, ""))
-        menuList.add(MenuModel(getString(R.string.my_wallet).plus("      ").plus(driverBalance), R.drawable.ic_menu_5, ""))
-        menuList.add(MenuModel(getString(R.string.bank_account), R.drawable.icon_payment_card, ""))
-        menuList.add(MenuModel(getString(R.string.live_support), R.drawable.live_chat, ""))
-        menuList.add(MenuModel(getString(R.string.telegramSupport), R.drawable.group_3149, ""))
-
-        menuList.add(MenuModel(getString(R.string.call_us), R.drawable.ic_setting_2, ""))
-        menuList.add(MenuModel(getString(R.string.request_compensation), R.drawable.ic_compensation_menu, ""))
-        menuList.add(MenuModel(getString(R.string.shgardi_service), R.drawable.ic_shgardi_service_vector, ""))
-        menuList.add(MenuModel(getString(R.string.menu_settings), R.drawable.ic_menu_6, ""))
-        menuList.add(MenuModel(getString(R.string.video_tutorial), R.drawable.ic_video, ""))
-        menuList.add(MenuModel(getString(R.string.apply_tawakkalna), R.drawable.icon_ionic_ios_document, ""))
-        menuList.add(MenuModel(getString(R.string.permission_tawakkalna), R.drawable.icon_feather_help_circle, ""))
-
-
-        val layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
-        menuRv.layoutManager = layoutManager
-        menuRv.setHasFixedSize(true)
-        menuRv.adapter = SideMenuAdapter(this, menuList, R.layout.menu_list_item, this@MainActivity)
     }
 
 
@@ -1024,12 +988,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
 
         }
-        selectedItemPos = position
-        menuList[oldPosition].isSelected = false
-        menuRv.adapter?.notifyItemChanged(oldPosition)
-        menuList[position].isSelected = true
-        menuRv.adapter?.notifyItemChanged(position)
-        oldPosition = position
         drawer_layout.closeDrawer(GravityCompat.START)
     }
 
@@ -1045,19 +1003,30 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    fun clearSelectedMenuItem() {
-        if (menuRv.adapter != null) {
-            val holder = menuRv.findViewHolderForAdapterPosition(selectedItemPos) as SideMenuAdapter.SideMenuViewHolder?
-            holder?.itemLayout?.setBackgroundColor(ContextCompat.getColor(this, R.color.white))
-        }
-    }
 
     private fun customizeSideMenu() {
-        ivProfilePicture = findViewById(R.id.iv_profile_picture_menu)
-        btnOpenIdentity = findViewById(R.id.btnOpenIdentity)
+        ivProfilePicture = headerView.findViewById<ImageView>(R.id.iv_profile_picture_menu)
+        btnOpenIdentity = headerView.findViewById<Button>(R.id.btnOpenIdentity)
+        clChangeLang = headerView.findViewById<ConstraintLayout>(R.id.cl_change_language_menu_header)
+        clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader)
 
         btnOpenIdentity!!.setOnClickListener {
+            if (drawerLayout.isDrawerOpen(GravityCompat.START))
+                drawerLayout.closeDrawer(GravityCompat.START)
             mainFragmentModel.isDriverActive()
+
+        }
+        ivProfilePicture!!.setOnClickListener {
+            if (!checkInternet(this@MainActivity))
+                return@setOnClickListener
+
+            setFragmentDestination(R.id.personalProfileFragment, null)
+        }
+        clNameHeader!!.setOnClickListener {
+            if (!checkInternet(this@MainActivity))
+                return@setOnClickListener
+
+            setFragmentDestination(R.id.personalProfileFragment, null)
         }
 
         val user = PrefsUtils.getUserInfo(context = baseContext)
@@ -1065,14 +1034,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
         })
         setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
-        tvName.text = FastSave.getInstance().getString(USER_NAME, "")
+        tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
+        tvUserName!!.text = FastSave.getInstance().getString(USER_NAME, "")
     }
 
     private fun setupNavigation() {
         drawerLayout = findViewById(R.id.drawer_layout)
         navigationView = findViewById(R.id.nav_view)
+        headerView = navigationView.getHeaderView(0)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         NavigationUI.setupWithNavController(navigationView, navController!!)
+        navigationView.setNavigationItemSelectedListener(this)
     }
 
     private fun parseRemoteConfigStaticUrls() {
@@ -1091,7 +1063,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
-                tvName.text = it.fullName
+                tvUserName?.text = it.fullName
 //                initIntercomUserData()
                 saveLocale(it)
                 checkPhoneNumberWithPassword(it.phoneNumber)
@@ -1250,12 +1222,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onDestroy() {
         super.onDestroy()
 
-        try {
-            MultipleOrderPrefs.saveInvoicesToSharedPrefs(multipleInvoices)
-
-        } catch (e: Exception) {
-
-        }
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()

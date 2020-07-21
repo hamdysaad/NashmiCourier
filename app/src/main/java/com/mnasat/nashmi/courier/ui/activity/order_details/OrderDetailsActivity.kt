@@ -325,6 +325,10 @@ class OrderDetailsActivity : BaseActivity(),
                         extraStoresContainer.visibility = View.VISIBLE
                         tvExtraStoreFees.text = orderResponse?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
                     }
+                    if (orderResponse?.order?.femaleFee != 0.0) {
+                        femaleFeeView.visibility = View.VISIBLE
+                        tvFemaleExtraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
+                    }
                     storeLocationLiveData.postValue(storeLatLng)
                     clientLocationLiveData.postValue(clientLatLng)
                 }
