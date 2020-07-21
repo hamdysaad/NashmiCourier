@@ -560,6 +560,7 @@
     <string name="drop_off">DropOff Location</string>
     <string name="female_fee">Female Courier Extra Fee</string>
     <string name="location">Location</string>
+    <string name="ask_customer_to_pay">Please ask customer to pay the invoice</string>
 
 
 </resources>

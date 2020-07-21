@@ -581,6 +581,7 @@
     <string name="drop_off">مكان التوصيل</string>
     <string name="female_fee">رسوم اضافية للمندوب (امرأة)</string>
     <string name="location">الموقع</string>
+    <string name="ask_customer_to_pay">برجاء التاكيد على دفع الفاتورة</string>
 
 
 </resources>

@@ -409,14 +409,18 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 showIssueInvoiceBtn()
                 if (isDeliveredToCustomer == true) {
                     OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-
-                } else if (isPaid == true) {
-                    when (orderPaymentType) {
-                        PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
-                        else -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
-                    }
-                    ClientWalletInfoDialog(requireContext()).showDialog()
+                    return
                 }
+
+                if (isPaid != true) {
+                    doToast(requireContext(), getString(R.string.ask_customer_to_pay))
+                    return
+                }
+                when (orderPaymentType) {
+                    PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
+                    else -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
+                }
+                ClientWalletInfoDialog(requireContext()).showDialog()
 
 
             }
