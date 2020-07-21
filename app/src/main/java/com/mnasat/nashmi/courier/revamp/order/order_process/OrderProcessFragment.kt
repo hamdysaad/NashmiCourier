@@ -99,6 +99,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderAcceptanceViewHandler = object : StepViewHandler{
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
+
+            changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir{
+                override fun onClick() {
+                    orderProcessViewModel.changeState()
+                }
+            }
         }
     }
 
@@ -107,6 +113,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderPickupViewHandler = object : StepViewHandler{
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
+
+            changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir{
+                override fun onClick() {
+                    showSuccessMsgDialog("start upload invoice"){
+                        orderProcessViewModel.changeState()
+                    }
+                }
+
+            }
         }
     }
 
@@ -114,6 +129,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderDeliveringViewHandler = object : StepViewHandler{
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
+
+            changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir{
+                override fun onClick() {
+                    orderProcessViewModel.changeState()
+                }
+            }
         }
     }
 
@@ -125,8 +146,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             showSuccessMsgDialog("Order Finished"){
                 activity?.onBackPressed()
             }
-
-
 
             /*checkInternetConnection{
 
@@ -212,7 +231,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     val orderStepsMap = HashMap<OrderStateEnum , StepViewHandler >().apply {
         put(OrderStateEnum.DriverAssigned , orderAcceptanceViewHandler)
-        put(OrderStateEnum.DriverAssigned , orderPickupViewHandler)
+        put(OrderStateEnum.PICKUP , orderPickupViewHandler)
         put(OrderStateEnum.DELIVERING , orderDeliveringViewHandler)
         put(OrderStateEnum.DELIVERED , orderDeliveredViewHandler)
     }
@@ -225,6 +244,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         put(OrderType.MERCHANT , orderMerchantViewHandler)
         put(OrderType.GROCERY , orderGroceryViewHandler)
         put(OrderType.PHARMACY , orderPharamacyViewHandler)
+    }
+
+
+
+    /*Change status btn behavoir*/
+    var changeStatusBtnBahavoir : IChangeStatusBtnBahavoir ? = object  : IChangeStatusBtnBahavoir{
+
+        override fun onClick() {
+            orderProcessViewModel.changeState()
+        }
     }
 
 
@@ -295,11 +324,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     override fun initUI(savedInstanceState: Bundle?) {
-
-
-//        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-//            navigateToOrderPanel()
-//        })
 
         //Ger Order ID
         arguments ?: showOrderNotFoundError()
@@ -765,9 +789,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             btnChangeStatus -> {
 
-                checkInternetConnection {
-                    orderProcessViewModel.changeState()
-                }
+               onChangeBtnClick()
 
                 /* if (NetworkingUtils.isNetworkConnected) {
                      step++
@@ -798,6 +820,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             ivInfo -> {
                 ClientWalletInfoDialog(requireContext()).showDialog()
             }
+        }
+    }
+
+    private fun onChangeBtnClick() {
+        checkInternetConnection {
+            changeStatusBtnBahavoir?.onClick()
         }
     }
 
@@ -1111,6 +1139,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun initializeOrderProcessView(data: AbstractOrderStep?) {
 //        TODO("Not yet implemented")
+
     }
 
     private fun updateOrderStateView(it: AbstractOrderStep?) {
