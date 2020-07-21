@@ -2,19 +2,12 @@ package com.mnasat.nashmi.courier.revamp.home.map
 
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.maps.model.LatLng
-import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
-import com.mnasat.nashmi.courier.repo.repo.APICallResult
-import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.revamp.home.order_details.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.revamp.order.OrderRepo
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.utilis.Parser
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 class MapOrderDetailsViewModel(
         val orderRepo: OrderRepo,
@@ -54,9 +47,7 @@ class MapOrderDetailsViewModel(
     val acceptOrderSocketInvokReq  = MutableLiveData<AcceptOrderSocketReq?>()
 
     val driverAcceptedOrderLiveData = Transformations.switchMap(acceptOrderSocketInvokReq){
-
         it ?: return@switchMap MutableLiveData<Resource<String?>>(null)
-
         orderRepo.acceptOrderSocket(it)
     }
 
@@ -94,6 +85,10 @@ class MapOrderDetailsViewModel(
         acceptOrderSocketInvokReq.value.let {
             acceptOrderSocketInvokReq.value = it
         }
+    }
+
+    fun isOrderFoundRes(id: String): LiveData<Resource<OrderModel?>> {
+        return orderRepo.callGerOrderDetails(id)
     }
 
 }

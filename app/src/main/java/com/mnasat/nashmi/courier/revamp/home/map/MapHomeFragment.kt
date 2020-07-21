@@ -1,10 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
 import android.annotation.SuppressLint
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.graphics.Color
 import android.graphics.PorterDuff
 import android.location.Location
@@ -14,11 +10,9 @@ import android.view.View
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -30,13 +24,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
-import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
@@ -468,7 +458,34 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         }
 
         checkInternetConnection {
-            model.onAcceptOrder(orderModel, isFromQueue)
+
+            if(orderModel.id == null) {
+                showOrderNotFoundError()
+                return@checkInternetConnection
+            }
+
+            model.isOrderFoundRes(orderModel.id).observe(viewLifecycleOwner, Observer {
+                it ?: return@Observer
+
+                when(it.status){
+
+                    Status.LOADING -> showDialogLoading()
+
+                    Status.SUCCESS -> {
+                       if(it.data == null){
+                           showOrderNotFoundError()
+                           dismissOrderView()
+                           return@Observer
+                       }
+                        model.onAcceptOrder(orderModel, isFromQueue)
+                    }
+
+                    else -> showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
+                        model.reacceptOrder()
+                    }
+                }
+            })
+
         }
 
 
@@ -570,6 +587,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 }
             }
         })
+
+
     }
 
     open fun observeOrderReceive() {

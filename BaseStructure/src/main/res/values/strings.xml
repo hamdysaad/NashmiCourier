@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="ok">Ok</string>
+
+    <string name="change_langauge">العربية</string>
+    <string name="menu_be_with_nashmi_team">Join Shgardia</string>
+    <string name="mpos_retry_button">Retry</string>
+
+
+</resources>
