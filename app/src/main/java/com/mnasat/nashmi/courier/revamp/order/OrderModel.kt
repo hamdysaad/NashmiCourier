@@ -52,7 +52,7 @@ open class OrderModel {
 
      val promoCode: Any? = null
 
-     val orderStatus: Int? = null
+     var orderStatus: Int? = null
 
      val distance: Double? = null
 

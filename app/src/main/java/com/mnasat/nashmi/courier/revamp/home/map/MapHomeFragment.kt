@@ -1,6 +1,10 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Color
 import android.graphics.PorterDuff
 import android.location.Location
@@ -10,6 +14,7 @@ import android.view.View
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.location.FusedLocationProviderClient
@@ -414,18 +419,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     }
 
     private fun rejectOrder() {
-
-
         dismissOrderView()
-
-
-       /* SignalRService.getInstance()?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
-            orderId = orderModel.id
-        })
-
-        dismissOrderView()
-
-        navigateToOrderPanel()*/
     }
 
     open fun navigateToOrderPanel() {
@@ -571,9 +565,10 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     navigateToOrderProcess(it.data)
                 }
 
-                else -> showErrorMsgDialog("Error ${it.message}")
+                else -> showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
+                    model.reacceptOrder()
+                }
             }
-
         })
     }
 
@@ -688,6 +683,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
     }
+
 }

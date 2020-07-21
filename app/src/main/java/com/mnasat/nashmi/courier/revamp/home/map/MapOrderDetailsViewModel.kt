@@ -1,10 +1,8 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
@@ -92,5 +90,10 @@ class MapOrderDetailsViewModel(
         acceptOrderSocketInvokReq.value = null
     }
 
+    fun reacceptOrder() {
+        acceptOrderSocketInvokReq.value.let {
+            acceptOrderSocketInvokReq.value = it
+        }
+    }
 
 }

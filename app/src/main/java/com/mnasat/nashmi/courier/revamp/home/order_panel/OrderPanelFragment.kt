@@ -376,8 +376,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         }catch (ex : Exception){
             ex.printStackTrace()
         }
-
-
     }
 
     fun registerFCMCancelOrder(register : Boolean){
@@ -392,7 +390,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         }catch (ex : Exception){
             ex.printStackTrace()
         }
-
 
     }
 

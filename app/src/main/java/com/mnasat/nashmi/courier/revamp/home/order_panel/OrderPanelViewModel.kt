@@ -19,7 +19,7 @@ import timber.log.Timber
 * 2020-07-16 23:50:57.604 15361-15702/com.mnasat.nashmi.courier E/testSocket: ORDERED_DISMISSED listener=9ffc7f25-78d6-47c3-8651-12aead382fda
 2020-07-16 23:50:57.614 15361-15702/com.mnasat.nashmi.courier E/testSocket: REMOVE_ORDER_FROM_LIST_QUEUE listener={"orderId":"9ffc7f25-78d6-47c3-8651-12aead382fda","cancelReason":null,"inQueue":false}*/
 
-class OrderPanelViewModel(val orderRepo: OrderRepo, signalRService: SignalRService) : ViewModel() {
+class OrderPanelViewModel(val orderRepo: OrderRepo, val signalRService: SignalRService) : ViewModel() {
 
 
     var currentLocaton: Location? = null
@@ -91,6 +91,7 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, signalRService: SignalRServi
             orderRepo.callGerOrderDetails(it).observe(lifecycleOwner , Observer {
                 if(it.status == Status.SUCCESS ){
                     addOderToQueue.value = it.data
+                    signalRService.receivedOrder.value = it.data
                 }
             })
         }
@@ -99,6 +100,7 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, signalRService: SignalRServi
     fun onCancelOrderFromFCM(orderId: String?) {
         orderId?.let {
             removeOrderFromListQueueSocket.value = orderId
+            signalRService.orderDismissed.value = orderId
         }
 
     }

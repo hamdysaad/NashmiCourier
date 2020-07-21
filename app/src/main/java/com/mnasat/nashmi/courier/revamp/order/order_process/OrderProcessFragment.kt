@@ -121,6 +121,26 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderDeliveredViewHandler = object : StepViewHandler{
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
+
+            showSuccessMsgDialog("Order Finished"){
+                activity?.onBackPressed()
+            }
+
+
+
+            /*checkInternetConnection{
+
+//                if (orderId.isNullOrEmpty())
+//                    mListener?.onOrderProcessFragmentInteractRate(FastSave.getInstance().getString(ORDER_ID, ""), userId!!, userName!!, userImage!!)
+//                else
+
+                order ?: return@checkInternetConnection
+
+                mListener?.onOrderProcessFragmentInteractRate(order.id!!, order.buyerId ?: "" , order.buyerInfo?.fullName ?: "", order.buyerInfo?.profilePictureUrl ?: "")
+
+                finishOrder()
+                mListener?.onOrderProcessFragmentInteract()
+            }*/
         }
     }
 
@@ -199,6 +219,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     val orderTypesMap = HashMap<OrderType, IOrderTypeView >().apply {
         put(OrderType.NORMAL , orderNormalViewHandler)
+        put(OrderType.PACKAGE , orderPackageViewHandler)
+        put(OrderType.SERVE , orderServeViewHandler)
+        put(OrderType.SEARCH , orderSearchiewHandler)
+        put(OrderType.MERCHANT , orderMerchantViewHandler)
+        put(OrderType.GROCERY , orderGroceryViewHandler)
+        put(OrderType.PHARMACY , orderPharamacyViewHandler)
     }
 
 
@@ -859,6 +885,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
+                    initializeOrderProcessView(it.data)
                     updateOrderStateView(it.data)
                 }
                 Status.ERROR -> showErrorMsgDialog(it.message)
@@ -877,7 +904,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 Status.SUCCESS -> updateOrderStateView(it.data)
 
-                else   ->  showErrorMsgDialog(getString(R.string.anErrorOccured))
+                else   ->  showConfirmMessagDialog(it.message ?: getString(R.string.poorConnectionPleaseTryAgain)){
+                    orderProcessViewModel.resubmitChangeOrderStatus()
+                }
             }
 
         })
@@ -1078,6 +1107,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
              }
 
          })*/
+    }
+
+    private fun initializeOrderProcessView(data: AbstractOrderStep?) {
+//        TODO("Not yet implemented")
     }
 
     private fun updateOrderStateView(it: AbstractOrderStep?) {

@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
+import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
@@ -185,7 +186,7 @@ class SignalRService private constructor() {
     fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit , count : Int = 0) {
 
 
-        Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : $parameters" )
+        Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}" )
 
         try {
             if (hubConnection.connectionState == HubConnectionState.CONNECTED) {

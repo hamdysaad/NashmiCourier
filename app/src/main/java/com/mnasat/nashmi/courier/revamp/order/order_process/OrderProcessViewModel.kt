@@ -290,5 +290,12 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
         initializwOrderLivedata.value = orderId
     }
 
+    fun resubmitChangeOrderStatus() {
+        orderProcessLivedata.value?.let {
+            orderProcessLivedata.value = it
+
+        }
+    }
+
 
 }

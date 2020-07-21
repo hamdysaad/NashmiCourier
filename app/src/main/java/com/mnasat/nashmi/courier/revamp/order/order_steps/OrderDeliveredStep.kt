@@ -6,15 +6,12 @@ import com.mnasat.nashmi.courier.revamp.order.*
 class OrderDeliveredStep(orderModel: OrderModel?, orderPref: OrderRepo) : AbstractOrderStep(orderModel,  orderPref){
 
 
-
-
-
     override fun getOrder(): OrderModel?  = orderModel
 
     override fun getOrderStateEnum(): OrderStateEnum? = OrderStateEnum.DELIVERED
 
 
-    override fun getNextStep(orderModel: OrderModel?): AbstractOrderStep? = null
+    override fun getNextStep(orderModel: OrderModel?): AbstractOrderStep? = OrderFinishedStep(orderModel , orderRepo)
 
 
 }

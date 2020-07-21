@@ -577,6 +577,7 @@
     <string name="cantOpenTelegram">Can\'t open Telegram</string>
     <string name="NCB">NCB</string>
     <string name="anErrorOccured">An erro occured</string>
+    <string name="poorConnectionPleaseTryAgain">Poor connection, please try again</string>
 
 
 </resources>
