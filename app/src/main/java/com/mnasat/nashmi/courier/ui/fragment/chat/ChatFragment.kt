@@ -26,6 +26,9 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.order_details.OrderDetailsResponse
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.service.GeneralConnectivityReceiver
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageRequest
@@ -33,9 +36,9 @@ import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
@@ -79,9 +82,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     var x2Coordinate: Float = 0.0f
     var y1Coordinate: Float = 0.0f
     var y2Coordinate: Float = 0.0f
-    var orderDetails: com.mnasat.nashmi.courier.model.newDriverStateResponse.Response? = null
+    var orderDetails: Response? = null
     private var mListener: ChatFragment.OnChatFragmentInteract? = null
-    val mainActivityViewModel by viewModels<MainActivityViewModel>()
+    val mainActivityViewModel by viewModels<OrderDetailsViewModel>()
 
     var alreadyShown: Boolean? = null
     var refreshList = false
@@ -645,14 +648,15 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     }
 
     private fun getOrderDetails() {
-        mainActivityViewModel.getNewDriverState(FastSave.getInstance().getString(ORDER_ID, ""))
-        mainActivityViewModel.newDriverStateLiveData.observe(viewLifecycleOwner, Observer {
-            if (it?.order == null)
+        mainActivityViewModel.getOrdersDetails(FastSave.getInstance().getString(ORDER_ID, ""))
+
+        mainActivityViewModel.observedOrderDetailsResponse.observe(viewLifecycleOwner, Observer {
+            if (it?.response == null)
                 return@Observer
-            orderDetails = it
+            orderDetails = it.response
             assignViews()
         })
-        mainActivityViewModel.newDriverStateError.observe(viewLifecycleOwner, Observer {
+        mainActivityViewModel.oldOrderDetailsError.observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), it!!)
         })
     }

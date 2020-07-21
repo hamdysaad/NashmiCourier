@@ -99,9 +99,7 @@ import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.android.synthetic.main.nav_header_main.*
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.*
 import org.json.JSONObject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
@@ -152,7 +150,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
-        tv_menu_header_user_name.text = user.name
+//        tv_menu_header_user_name.text = user.name //Todo() George to handle it
     }
 
 
@@ -396,7 +394,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
-    lateinit var mainActivityViewModel: MainActivityViewModel
+    val mainActivityViewModel: MainActivityViewModel by viewModel()
     lateinit var orderProcessViewModel: OrderProcessViewModel
     var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
@@ -436,7 +434,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         runOnUiThread {
             initSideMenuDirectionAndBg()
             setupNavigation()
-            customizeSideMenu()
+//            customizeSideMenu() //Todo George
             initSideMenuAnimation()
 //            prepareLoggedInMenuItems("")
 
@@ -571,7 +569,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (!isInternetConnected(this@MainActivity))
             return
 
-        GlobalScope.launch(Dispatchers.Main) {
+        /*GlobalScope.launch(Dispatchers.Main) {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
                 walletValue = it.response.balance
@@ -581,7 +579,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .plus(" ")
                         .plus(getString(R.string.currency_unit))
             })
-        }
+        }*/ //Todo() George
     }
 
     fun passOrderDetails(mListener: MainActivityListener) {
@@ -1008,7 +1006,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ivProfilePicture = headerView.findViewById<ImageView>(R.id.iv_profile_picture_menu)
         btnOpenIdentity = headerView.findViewById<Button>(R.id.btnOpenIdentity)
         clChangeLang = headerView.findViewById<ConstraintLayout>(R.id.cl_change_language_menu_header)
-        clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader)
+//        clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader) //Todo() George
 
         btnOpenIdentity!!.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
@@ -1044,7 +1042,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         headerView = navigationView.getHeaderView(0)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         NavigationUI.setupWithNavController(navigationView, navController!!)
-        navigationView.setNavigationItemSelectedListener(this)
+//        navigationView.setNavigationItemSelectedListener(this)//Todo George
     }
 
     private fun parseRemoteConfigStaticUrls() {
@@ -1056,7 +1054,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun observeProfileInfo() {
         mainActivityViewModel.profileInfo.observe(this, Observer {
-            if (it != null) {
+           /* if (it != null) {
                 FastSave.getInstance().saveString(USER_NAME, it.fullName)
                 FastSave.getInstance().saveString(USER_EMAIL, it.email)
 //                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
@@ -1068,7 +1066,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 saveLocale(it)
                 checkPhoneNumberWithPassword(it.phoneNumber)
                 observeCheckPhoneNumberLiveData(it.phoneNumber)
-            }
+            }*/ //Todo George
         })
     }
 

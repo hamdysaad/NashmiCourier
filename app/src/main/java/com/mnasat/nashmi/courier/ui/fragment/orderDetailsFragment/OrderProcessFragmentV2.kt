@@ -35,8 +35,6 @@ import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
-import com.mnasat.nashmi.courier.model.newDriverStateResponse.BuyerInfo
-import com.mnasat.nashmi.courier.model.newDriverStateResponse.Response
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
@@ -60,7 +58,6 @@ import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import io.sentry.core.Sentry
-import kotlinx.android.synthetic.main.fragment_order_details.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
@@ -69,8 +66,19 @@ const val CURRENT_LOCATION_MARKER = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
 
-class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, GoogleMap.OnInfoWindowClickListener, SignalRService.SocketInterface {
-    private lateinit var nashmiMarker: Marker
+class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, GoogleMap.OnInfoWindowClickListener {
+    override fun onMapReady(p0: GoogleMap?) {
+        TODO("Not yet implemented")
+    }
+
+    override fun onClick(v: View?) {
+        TODO("Not yet implemented")
+    }
+
+    override fun onInfoWindowClick(p0: Marker?) {
+        TODO("Not yet implemented")
+    }
+    /*private lateinit var nashmiMarker: Marker
 
     //views
     lateinit var rootView: View
@@ -1044,5 +1052,5 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onSocketInvokeFailed() {
         Log.d("TestingInvoke", "Failed")
-    }
+    }*/
 }
