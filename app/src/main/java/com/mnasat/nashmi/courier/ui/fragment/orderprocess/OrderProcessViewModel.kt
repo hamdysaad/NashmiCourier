@@ -166,12 +166,12 @@ class OrderProcessViewModel : ViewModel() {
 
 
     fun listenCloseOrderBySystem() {
-        SignalRService.getInstance()?.closeOrderBySystem!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    closeOrderBySystemResponse.postValue(true)
-
-                })
+//        SignalRService.getInstance()?.closeOrderBySystem!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//                    closeOrderBySystemResponse.postValue(true)
+//
+//                })
 
     }
 
@@ -208,13 +208,13 @@ class OrderProcessViewModel : ViewModel() {
     }
 
     fun listenToStoreCanceled() {
-        SignalRService.getInstance()?.storeOrderCanceled!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    if (it != null) {
-                        isStoreCanceled.postValue(true)
-                    }
-                })
+//        SignalRService.getInstance()?.storeOrderCanceled!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//                    if (it != null) {
+//                        isStoreCanceled.postValue(true)
+//                    }
+//                })
     }
 
     fun sendCancelReason(request: CancelOrderModel) {

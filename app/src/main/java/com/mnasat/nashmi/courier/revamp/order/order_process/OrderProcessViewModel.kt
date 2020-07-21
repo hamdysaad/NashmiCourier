@@ -34,7 +34,7 @@ import retrofit2.Response
 import timber.log.Timber
 
 
-class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : OrderProcess) : ViewModel() {
+class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRService, val orderProcess : OrderProcess) : ViewModel() {
 
     var orderModel: OrderModel? = null
 
@@ -65,8 +65,8 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
     val TAG = OrderProcessViewModel::class.java.simpleName
 
-    var isOrderCanceled = MutableLiveData<Boolean>()
-    var isStoreCanceled = MutableLiveData<Boolean>()
+    var isOrderCanceled = signalRService.orderedCanceled
+    var isStoreCanceled = signalRService.storeOrderCanceled
     var MLDOrderStatusResponse = MutableLiveData<GetOrderStatusResponse>()
     var getOrderStatusResponse: GetOrderStatusResponse? = null
     var orderProcessRepo = OrderProcessRepo()
@@ -75,7 +75,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     val invoiceIssuedResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedUpdatedResponse = MutableLiveData<JsonObject>()
     val receiveMessageResponse = MutableLiveData<String>()
-    val closeOrderBySystemResponse = MutableLiveData<Boolean>()
+    val closeOrderBySystemResponse = signalRService.closeOrderBySystem
     val userOrderDeliveredConfirmation = MutableLiveData<Boolean>()
     val userOrderPaymentTypeUpdated = MutableLiveData<JsonObject>()
     val userOrderPaidConfirmation = MutableLiveData<Boolean>()
@@ -197,17 +197,6 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     }
 
 
-    fun listenCloseOrderBySystem() {
-        SignalRService.getInstance()?.closeOrderBySystem!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    closeOrderBySystemResponse.postValue(true)
-
-                })
-
-    }
-
-
     fun listenOrderReassignedBySupport() {
         SignalRService.getInstance()?.orderReassignedBySupport!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -225,28 +214,6 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
     fun issueInvoicePrice(price: String) {
         issueInvoicePriceLiveData.postValue(price)
-    }
-
-
-    fun listenToOrderCanceled() {
-//        SignalRService.getInstance()?.orderedCanceled!!.subscribeOn(Schedulers.io())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribe({
-//                    if (it != null) {
-//                        isOrderCanceled.postValue(true)
-//                    }
-//                })
-
-    }
-
-    fun listenToStoreCanceled() {
-        SignalRService.getInstance()?.storeOrderCanceled!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    if (it != null) {
-                        isStoreCanceled.postValue(true)
-                    }
-                })
     }
 
     fun sendCancelReason(request: CancelOrderModel) {
@@ -303,9 +270,6 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
         listenReceiveMessage()
         listenOrderStatus()
         listenOrdersHitMap()
-        listenToOrderCanceled()
-        listenCloseOrderBySystem()
-        listenToStoreCanceled()
         listenOrderReassignedBySupport()
         listenUserOrderDeliveredConfirmation()
         listenUserOrderPaymentTypeUpdated()
@@ -316,10 +280,6 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
         super.onCleared()
         myJob?.cancel()
     }
-
-
-
-
 
     fun changeState() {
         orderProcessLivedata.value = orderModel

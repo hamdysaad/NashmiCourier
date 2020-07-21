@@ -514,6 +514,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         //driverStatus
         mainFragmentModel.getDriverStatus()
+
         mainFragmentModel.getDriverStatusLiveData.observe(this, Observer {
             if (it.response == null)
                 return@Observer

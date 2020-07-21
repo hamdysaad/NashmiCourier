@@ -20,5 +20,5 @@ val viewModelModule = module {
     viewModel { OrderDetailsViewModel(get()) }
     viewModel { HomeViewModel() }
     viewModel { MapOrderDetailsViewModel(get(), get(), get()) }
-    viewModel { OrderProcessViewModel(get() , get()) }
+    viewModel { OrderProcessViewModel(get() , get() , get()) }
 }

@@ -7,6 +7,8 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.*
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
+import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
 import com.mnasat.nashmi.courier.revamp.home.order_details.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueRequest
@@ -23,7 +25,7 @@ class OrderRepo(
         val apiService: ApiService,
         val contextProviders: ContextProviders,
         val signalRService: SignalRService,
-        val orderPref: OrderPref) {
+        val orderPref: OrderPref) : BaseRepository(){
 
     fun callGerOrderDetails(it: String): LiveData<Resource<OrderModel?>> {
 
@@ -79,6 +81,14 @@ class OrderRepo(
         liveData.postValue(Resource.loading(null))
 
 
+        val counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
+            override fun onFinish() {
+                liveData.postValue(Resource.error<String?>(null , null ))
+            }
+
+            override fun onTick(millisUntilFinished: Long) {}
+        }
+
         val acceptModel = AcceptOrderModel().apply {
             orderId = req.orderModel.id
         }
@@ -90,14 +100,20 @@ class OrderRepo(
 
         signalRService.invokeMethod(event = vent, parameters = acceptModel, onSuccess = {
 
+            counter.cancel()
+            counter.start()
+
             liveData.removeSource(signalRService.driverAcceptedOrder)
 
             liveData.addSource(signalRService.driverAcceptedOrder) {
+
+                counter.cancel()
 
                 liveData.removeSource(signalRService.driverAcceptedOrder)
 
                 if (it.status == Status.SUCCESS) {
                     liveData.postValue(if(it.data == true) Resource.success(req.orderModel.id) else null)
+//                    signalRService.orderDismissed.postValue(req.orderModel.id)
                 } else
                     liveData.postValue(Resource.error("Error "))
 
@@ -106,6 +122,7 @@ class OrderRepo(
 
         }, onError = {
             liveData.postValue(Resource.error(it))
+            counter.cancel()
         })
 
 
@@ -157,11 +174,19 @@ class OrderRepo(
 
         }, onError = {
             liveData.postValue(Resource.error(it))
+            counter.cancel()
         })
 
 
         return liveData
 
+    }
+
+
+    suspend fun getOrderQueue(latitude: Double? = null, longitude: Double? = null, highestPrice: Boolean = false): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getOrderQueueAsync(latitude, longitude, highestPrice).await()
+        })
     }
 
 }

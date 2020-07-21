@@ -196,6 +196,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             mAdapter.removeItem(it)
         })
 
+        orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, Observer {
+            mAdapter.removeItem(it)
+        })
+
     }
 
     private fun displayQueueOrders(queueList: List<QueueItem>?) {

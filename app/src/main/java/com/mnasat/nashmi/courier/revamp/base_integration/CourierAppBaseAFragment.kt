@@ -25,7 +25,7 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
     }
 
     fun showOrderNotFoundError(){
-        showErrorToast(requireActivity() , getString(R.string.orderNotFound))
+        doToast(requireActivity() , getString(R.string.orderNotFound))
     }
 
      fun getCurrentLocation(callback : (Location?) -> Unit){

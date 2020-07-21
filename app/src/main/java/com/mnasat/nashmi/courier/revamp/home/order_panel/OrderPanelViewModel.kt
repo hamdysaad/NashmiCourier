@@ -29,6 +29,8 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, signalRService: SignalRServi
 
     val removeOrderFromListQueueSocket = signalRService.removeOrderFromListQueue
 
+    val orderedCanceledSocket = signalRService.orderedCanceled
+
     val addOrderToQueueFromSocket = Transformations.map(addOderToQueue) {
 
         try {

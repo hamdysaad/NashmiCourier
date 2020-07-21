@@ -54,17 +54,19 @@ import java.util.*
 class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
+    val orderDetailsViewModel : OrderDetailsViewModel by viewModel()
 
     override val layoutRes: Int
         get() = R.layout.fragment_home
 
-    override fun initUI(savedInstanceState: Bundle?) {}
+    override fun initUI(savedInstanceState: Bundle?) {
+        addObservers()
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         checkOrderFromQueue()
     }
-
 
     private fun checkOrderFromQueue() {
 
@@ -82,46 +84,7 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
 
     }
 
-    override fun addObservers() {
-        MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
-            checkOnlineStatus(isOnline)
-        })
-
-        mainModel.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
-//            ordersPoints = nearstHeatPoints
-//            drawHeatMap()
-        })
-
-
-
-        mainModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
-//            ordersPoints.putAll(newHeatPoint)
-//            updateHeatMap()
-        })
-
-        mainModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
-//            ordersPoints.remove(removedOrderId)
-//            updateHeatMap()
-        })
-
-
-
-        mainModel.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
-//            navigateToOrderPanel()
-        })
-
-
-
-        mainModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-//            navigateToOrderPanel()
-        })
-
-
-        mainModel.socketErrorLiveData.observe(viewLifecycleOwner, Observer { socketErrorMessage ->
-//            doToast(requireContext(), socketErrorMessage)
-//            progressBarHome?.visibility = View.GONE
-        })
-
+     fun addObservers() {
 
         orderDetailsViewModel.orderDetailsRes.observe(viewLifecycleOwner, Observer {
 
@@ -131,24 +94,33 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
 
                 Status.LOADING -> {showDialogLoading()}
 
-                Status.SUCCESS -> { addOrderDetailsPandelView(it.data)}
+                Status.SUCCESS -> {
+                    model.orderModel = it.data
+                    addOrderDetailsPandelView(it.data)}
 
                 else -> {showErrorMsgDialog(it.message)}
             }
-
-
         })
 
-        model.receivedOrderSocket.observe(viewLifecycleOwner, Observer {
-            addOrderDetailsPandelView(it)
-        })
+    }
 
-        model.orderDismissedSocket.observe(viewLifecycleOwner, Observer {
-            onOrderCanceled(it)
+    override fun navigateToOrderProcess(orderId: String?) {
+        val activity = activity
+        if (activity is MainActivity) {
+            activity.navController?.popBackStack()
+        }
+        super.navigateToOrderProcess(orderId)
+    }
 
-        })
+    override fun navigateToOrderPanel() {
 
-        observeOnOrderAccepted()
+        super.navigateToOrderPanel()
+
+        val activity = activity
+        if (activity is MainActivity) {
+            activity.onBackPressed()
+        }
+
     }
 
 }

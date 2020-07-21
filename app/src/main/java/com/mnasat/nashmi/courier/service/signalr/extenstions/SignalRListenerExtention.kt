@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.service.signalr.extenstions
 import android.annotation.SuppressLint
 import android.util.Log
 import base.shgardi.basestructure.data_layer.Resource
+import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
@@ -134,8 +135,13 @@ private fun SignalRService.orderedCanceled() {
 
 private fun SignalRService.storeOrderCanceled() {
     subscribe<JsonObject>(SocketMethodListener.STORE_ORDER_CANCELED.method, Action1 {
-        Log.e(SOCKET_TAG, "STORE_ORDER_CANCELED listener=$it")
-        storeOrderCanceled.onNext(it)
+        try {
+            Timber.e("$SOCKET_TAG ${SocketMethodListener.STORE_ORDER_CANCELED.method} listener=$it")
+            storeOrderCanceled.postValue(true)
+        }catch (ex: Exception){
+            ex.printStackTrace()
+        }
+
     })
 }
 
@@ -155,8 +161,14 @@ private fun SignalRService.invoiceIssuedUpdated() {
 
 private fun SignalRService.closeOrderBySystem() {
     subscribe<JsonObject>(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method, Action1 {
-        Log.e(SOCKET_TAG, "CLOSE_ORDER_BY_SYSTEM listener=$it")
-        closeOrderBySystem.onNext(it)
+
+        try {
+            Timber.e("$SOCKET_TAG ${SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method} listener=$it")
+            closeOrderBySystem.postValue(true)
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
+
     })
 }
 
@@ -187,8 +199,12 @@ private fun SignalRService.removeOrderFromListQueue() {
 
 private fun SignalRService.itemAddedToListQueue() {
     subscribe<JsonObject>(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method, Action1 {
-        Log.e(SOCKET_TAG, "ITEM_ADDED_TO_LIST_QUEUE listener=$it")
-        itemAddedToListQueue.onNext(it)
+        try {
+            Timber.e("$SOCKET_TAG ${SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method} listener = $it")
+            itemAddedToListQueue.postValue(it)
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
     })
 }
 
@@ -207,9 +223,21 @@ private fun SignalRService.addToOrderQueue() {
 }
 
 private fun SignalRService.addToHitMap() {
+
     subscribe<JsonObject>(SocketMethodListener.ADD_TO_HIT_MAP.method, Action1 {
-        Log.e(SOCKET_TAG, "ADD_TO_HIT_MAP listener=$it")
-        addToHitMap.onNext(it)
+
+        try {
+            Timber.e("$SOCKET_TAG ${SocketMethodListener.ADD_TO_HIT_MAP.method} = $it")
+
+            val orderId = it.get("orderId").asString
+            val latitude = it.get("latitude").asDouble
+            val longitude = it.get("longitude").asDouble
+
+            addToHitMap.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+        }catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
     })
 }
 

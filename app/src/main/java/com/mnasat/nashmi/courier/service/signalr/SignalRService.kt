@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
@@ -43,22 +44,27 @@ class SignalRService private constructor() {
     private lateinit var hubConnection: com.microsoft.signalr.HubConnection
 
     val receivedOrder by lazy {MutableLiveData<OrderModel>()}
+
     val receiveMessage by lazy { PublishSubject.create<JsonObject>() }
+
     val orderStatusUpdated by lazy { MutableLiveData<Resource<OrderModel?>>() }
+
     val orderHitMap by lazy { PublishSubject.create<JsonObject>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject>() }
+
     val orderDismissed by lazy {MutableLiveData<String?>() }
     val orderedCanceled by lazy { MutableLiveData<String?>()}
-    val storeOrderCanceled by lazy { PublishSubject.create<JsonObject>() }
+
+    val storeOrderCanceled by lazy {MutableLiveData<Boolean>() }
     val invoiceIssued by lazy { PublishSubject.create<JsonObject>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject>() }
-    val closeOrderBySystem by lazy { PublishSubject.create<JsonObject>() }
+    val closeOrderBySystem by lazy { MutableLiveData<Boolean>() }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject>() }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject>() }
     val removeOrderFromListQueue by lazy { MutableLiveData<String>() }
-    val itemAddedToListQueue by lazy { PublishSubject.create<JsonObject>() }
+    val itemAddedToListQueue by lazy {  MutableLiveData<JsonObject>() }
     val addToOrderQueue by lazy { MutableLiveData<OrderModel>()}
-    val addToHitMap by lazy { PublishSubject.create<JsonObject>() }
+    val addToHitMap by lazy {  MutableLiveData<MutableMap<String, LatLng>>() }
     val driverAcceptedOrder by lazy {MutableLiveData<Resource<Boolean?>>()}
     val userOrderDeliveredConfirmation by lazy { PublishSubject.create<JsonObject>() }
     val userOrderPaymentTypeUpdated by lazy { PublishSubject.create<JsonObject>() }

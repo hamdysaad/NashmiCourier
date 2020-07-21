@@ -62,18 +62,18 @@ fun openGoogleMap(context: Context, latitude: Double, longitude: Double) {
 }
 
 
-fun setMapStyle(googleMap: GoogleMap, activity: Activity, TAG: String = "") {
-    googleMap.uiSettings?.isCompassEnabled = false
-    googleMap.isTrafficEnabled = false
-    googleMap.isIndoorEnabled = false
-    googleMap.isBuildingsEnabled = false
+fun setMapStyle(googleMap: GoogleMap?, activity: Activity, TAG: String = "") {
+    googleMap?.uiSettings?.isCompassEnabled = false
+    googleMap?.isTrafficEnabled = false
+    googleMap?.isIndoorEnabled = false
+    googleMap?.isBuildingsEnabled = false
 
     try {
         // Customise the styling of the base map using a JSON object defined
         // in a raw resource file.
-        val success = googleMap.setMapStyle(
+        val success = googleMap?.setMapStyle(
                 MapStyleOptions.loadRawResourceStyle(activity, R.raw.mapstyle))
-        if (!success) {
+        if (success == false) {
             Log.e(TAG, "Style parsing failed.")
         }
     } catch (e: Resources.NotFoundException) {

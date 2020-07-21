@@ -67,29 +67,14 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
     val orderDismissLiveData = MutableLiveData<String>()
     val orderReceivedLiveData = MutableLiveData<Response>()
-    val closeOrderBySystemResponse = MutableLiveData<Boolean>()
-    val queueListLiveData = MutableLiveData<ArrayList<Response>>()
-    val addToOrderQueueLiveData = MutableLiveData<QueueItem>()
+    val closeOrderBySystemResponse = signalRService.closeOrderBySystem
     val receiveMessageResponse = MutableLiveData<Boolean>()
     val orderStatusResponse = MutableLiveData<JsonObject>()
     var isOrderCanceled = MutableLiveData<Boolean>()
     var isStoreCanceled = MutableLiveData<Boolean>()
 
-
     fun listenSocketMethods() {
-        listenAddToQueue()
-        listenRemoveFromQueue()
-        listenOrderDeclined()
-        listenDismissOrder()
-//        listenOrderReceived()
-        listenQueueList()
-        listenToStoreCanceled()
         listenReceiveMessage()
-        listenToOrderCanceled()
-        listenOrderStatus()
-        listenCloseOrderBySystem()
-        listenAddToOrderQueue()
-        listenAddToHitMap()
         listenSocketError()
     }
 
@@ -101,44 +86,6 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
         })
     }
 
-    private fun listenToOrderCanceled() {
-//        signalRService.orderedCanceled?.subscribeOn(Schedulers.io())
-//                ?.observeOn(AndroidSchedulers.mainThread())
-//                ?.subscribe {
-//                    isOrderCanceled.postValue(true)
-//                }
-
-    }
-
-    private fun listenCloseOrderBySystem() {
-       signalRService.closeOrderBySystem!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    closeOrderBySystemResponse.postValue(true)
-
-                })
-
-    }
-
-    private fun listenOrderStatus() {
-       /*signalRService.orderStatusUpdated!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    orderStatusResponse.postValue(it)
-
-                })*/
-
-    }
-
-    private fun listenToStoreCanceled() {
-       signalRService.storeOrderCanceled!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    isStoreCanceled.postValue(true)
-
-                })
-
-    }
 
     private fun listenReceiveMessage() {
 
@@ -149,100 +96,11 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
                 })
 
     }
-
-    private fun listenQueueList() {
-       signalRService.receiveListQueue!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    val queueList = Parser.getOrdersListQueueFromJson(it.toString())
-                    queueListLiveData.postValue(queueList)
-
-                })
-
-    }
-
     fun requestQueueList(filterType: Int = OrdersFilter.NEARBY) {
         val requestListQueueModel = RequestListQueueModel()
         requestListQueueModel.setIsHighestPrice(filterType == OrdersFilter.HIGHEST_PRICE)
        signalRService.sendMessage(ORDER_LIST_QUEUE, requestListQueueModel)
     }
-
-//    private fun listenOrderReceived() {
-//       signalRService.receivedOrder!!
-//                .subscribeOn(Schedulers.io())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribe({
-//                    val orderState = Parser.getClientDataFromJson(it.toString())
-//                    orderReceivedLiveData.postValue(orderState)
-//                })
-//
-//    }
-
-    private fun listenDismissOrder() {
-//       signalRService.orderDismissed!!.subscribeOn(Schedulers.io())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribe({
-//                    if (it != null) {
-//                        orderDismissLiveData.postValue(it)
-//                    }
-//                })
-    }
-
-    private fun listenOrderDeclined() {
-       signalRService.orderDecline!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    orderDeclinedLiveData.postValue(it)
-                })
-    }
-
-    private fun listenAddToQueue() {
-
-       signalRService.itemAddedToListQueue!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    val orderId = it.get("orderId").asString
-                    val latitude = it.get("latitude").asDouble
-                    val longitude = it.get("longitude").asDouble
-                    addedToQueueLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
-                })
-
-    }
-
-    private fun listenAddToOrderQueue() {
-//       signalRService.addToOrderQueue!!.subscribeOn(Schedulers.io())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribe({
-//                    Log.v("orderQueueTest", "ADD_TO_ORDER_QUEUE")
-//                    val queueItem = Parser.getQueueItemFromJson(it!!)
-//                    addToOrderQueueLiveData.postValue(queueItem)
-//                })
-
-    }
-
-    private fun listenAddToHitMap() {
-       signalRService.addToHitMap!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    val orderId = it.get("orderId").asString
-                    val latitude = it.get("latitude").asDouble
-                    val longitude = it.get("longitude").asDouble
-                    addedToHeatMapLiveData.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
-
-                })
-    }
-
-    private fun listenRemoveFromQueue() {
-//       signalRService.removeOrderFromListQueue!!.subscribeOn(Schedulers.io())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribe({
-//                    val orderId = it.get("orderId").asString
-//                    removedFromQueueLiveData.postValue(orderId)
-//
-//                })
-
-    }
-
 
     fun getDriverStatus() {
         viewModelScope.launch(Dispatchers.Main) {
@@ -315,6 +173,26 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
         }
     }
 
+
+
+    fun getOrderQueue(latitude: Double?, longitude: Double?, filter: Int = OrdersFilter.NEARBY) {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            val highestPrice = (filter == OrdersFilter.HIGHEST_PRICE)
+            when (val response = repo.getOrderQueue(latitude, longitude, highestPrice)) {
+                is APICallResult.Success<*> -> {
+                    val queueResponse = response.data as OrderQueueResponse
+                    orderQueueLiveData.postValue(queueResponse.response)
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
+        }
+    }
+
     fun getHeatPoint(latitude: Double, longitude: Double) {
         viewModelScope.launch(Dispatchers.Main) {
 
@@ -329,24 +207,6 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
                         return@launch
 
                     getHeatMapLiveData.postValue(ordersPoints)
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
-                }
-            }
-
-        }
-    }
-
-    fun getOrderQueue(latitude: Double?, longitude: Double?, filter: Int = OrdersFilter.NEARBY) {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            val highestPrice = (filter == OrdersFilter.HIGHEST_PRICE)
-            when (val response = repo.getOrderQueue(latitude, longitude, highestPrice)) {
-                is APICallResult.Success<*> -> {
-                    val queueResponse = response.data as OrderQueueResponse
-                    orderQueueLiveData.postValue(queueResponse.response)
                 }
 
                 is APICallResult.Error<*> -> {

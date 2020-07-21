@@ -42,6 +42,7 @@ import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
 import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
@@ -54,23 +55,24 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     private var ordersPoints = mutableMapOf<String, LatLng>()
     private lateinit var mProvider: HeatmapTileProvider
-    private lateinit var mOverlay: TileOverlay
+    private  var mOverlay: TileOverlay ? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private lateinit var map: GoogleMap
+    private  var map: GoogleMap ? = null
     private lateinit var currentLatLng: LatLng
 
 
     val model by viewModel<MapOrderDetailsViewModel>()
-    val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
 
-
-    val mainModel by viewModel<MainFragmentViewModel>()
+    val mainModel by sharedViewModel<MainFragmentViewModel>()
 
 
     override val layoutRes: Int
         get() = R.layout.fragment_home
 
-    override fun initUI(savedInstanceState: Bundle?) {}
+    override fun initUI(savedInstanceState: Bundle?) {
+
+        model.reset()
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -83,8 +85,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         addObservers()
 
-        listenSocketMethods()
-
     }
     
 
@@ -96,10 +96,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         displayReceivedOrder(it)
         addMarkers(it)
-    }
-
-    private fun listenSocketMethods() {
-//        mainModel.listenSocketMethods()
+        addMarkers(it)
     }
 
     private fun displayReceivedOrder(orderModel: OrderModel?) {
@@ -323,7 +320,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private fun initMap() {
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? SupportMapFragment
         mapFragment?.getMapAsync(this)
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
     }
 
     private fun drawHeatMap() {
@@ -342,10 +338,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 .build()
 
         try {
-            if (this::map.isInitialized) {
-                mOverlay = map.addTileOverlay(TileOverlayOptions()
-                        .tileProvider(mProvider))
-            }
+
+            mOverlay = map?.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
+
         } catch (e: Exception) {
 
         }
@@ -356,11 +351,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         if (!::mProvider.isInitialized)
             return
 
-        if (!::map.isInitialized)
-            return
 
-        map.clear()
-        addMarkers(orderDetailsViewModel.getOrderModel())
+        map?.clear()
+        addMarkers(model.orderModel)
         drawHeatMap()
     }
 
@@ -378,11 +371,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 return@setOnClickListener
             }
 
-            if (!::map.isInitialized) {
-                return@setOnClickListener
-            }
 
-            map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
+            map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
         }
 
         btnAccept.setOnClickListener {
@@ -397,13 +387,11 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             toggleItemsSlider()
             return@setOnTouchListener false
         }
-
-
     }
 
     private fun toggleItemsSlider() {
 
-        val orderModel = orderDetailsViewModel.getOrderModel()
+        val orderModel = model.orderModel
 
         orderModel ?: return
 
@@ -428,53 +416,49 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     private fun rejectOrder() {
 
-        val orderModel = orderDetailsViewModel.getOrderModel()
+
+        dismissOrderView()
 
 
-        if (orderModel == null) {
-            showErrorToast(requireActivity(), "order not found")
-            return
-        }
-
-        if (!checkInternet(requireContext())) {
-            showErrorToast(requireActivity(), getString(R.string.no_internet_connection))
-            return
-        }
-
-        SignalRService.getInstance()?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
+       /* SignalRService.getInstance()?.sendMessage(DECLINE_ORDER, AcceptOrderModel().apply {
             orderId = orderModel.id
         })
 
         dismissOrderView()
 
-        navigateToOrderPanel()
+        navigateToOrderPanel()*/
     }
 
-    private fun navigateToOrderPanel() {
+    open fun navigateToOrderPanel() {
 
         val activity = activity
 
         if (activity is MainActivity) {
             activity.mainFragmentModel.refresh()
-            activity.onBackPressed()
+            activity.mainFragmentModel.setSelectedTab(0)
         }
-
-
-//        (activity as MainActivity).navController!!.popBackStack()
-//        (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
     }
 
     private fun dismissOrderView() {
+
+        model.orderModel = null
+
         btn_detect_location.visibility = View.VISIBLE
 //        header_order_cell.slideUp()
         hideViewWithSlideDown(driver_new_order_footer)
         hideViewWithSlideDown(orderItemsContainer)
+
+        map?.clear()
+        getCurrentLocation {
+            it?.let { it1 -> addCurrenLocationMarker(it1) }
+        }
+        navigateToOrderPanel()
     }
 
     private fun acceptOrder() {
 
 
-        val orderModel = orderDetailsViewModel.getOrderModel()
+        val orderModel = model.orderModel
 
 
         if (orderModel == null) {
@@ -488,8 +472,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             return
         }
 
-
-
         checkInternetConnection {
             model.onAcceptOrder(orderModel, isFromQueue)
         }
@@ -501,7 +483,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private fun inAcceptDistance(): Boolean {
 
 
-        val orderModel = orderDetailsViewModel.getOrderModel()
+        val orderModel = model.orderModel
 
         orderModel ?: return false
 
@@ -526,7 +508,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     }
 
-    open fun addObservers() {
+    private fun addObservers() {
 
 
         MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
@@ -534,99 +516,41 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         })
 
 
-        mainModel.orderReceivedLiveData.observe(viewLifecycleOwner, Observer {
-//            orderState = it
-//            displayReceivedOrder()
-        })
-
-        mainModel.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
-//            ordersPoints = nearstHeatPoints
-//            drawHeatMap()
+        model.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
+            ordersPoints = nearstHeatPoints
+            drawHeatMap()
         })
 
 
 
-        mainModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
-//            ordersPoints.putAll(newHeatPoint)
-//            updateHeatMap()
+        model.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
+            ordersPoints.putAll(newHeatPoint)
+            updateHeatMap()
         })
 
-        mainModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
-//            ordersPoints.remove(removedOrderId)
-//            updateHeatMap()
+        model.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
+            ordersPoints.remove(removedOrderId)
+            updateHeatMap()
         })
 
-       /* model.driverAcceptedOrderLiveData?.observe(viewLifecycleOwner, Observer {
-
-//            model.onAcceptedOrder()
-
-
-//            MainFragment.instance?.hasOrder = true
-//            (activity as MainActivity).navController!!.popBackStack()
-//
-//            //Navigate to OrderProcess Fragment
-//            if (activity is MainActivity) {
-//                (activity as MainActivity).navigateToOrderProcessFragment(it)
-//            }
-//
-//
-//            progressBarHome?.visibility = View.GONE
-        })*/
-
-        mainModel.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
-//            navigateToOrderPanel()
+        model.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
+            navigateToOrderPanel()
         })
 
 
-
-        mainModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-//            navigateToOrderPanel()
-        })
-
-        mainModel.orderDismissLiveData.observe(viewLifecycleOwner, Observer {
-//            dismissOrderView()
-//            navigateToOrderPanel()
-        })
-
-        mainModel.socketErrorLiveData.observe(viewLifecycleOwner, Observer { socketErrorMessage ->
-//            doToast(requireContext(), socketErrorMessage)
-//            progressBarHome?.visibility = View.GONE
+        model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+            navigateToOrderPanel()
         })
 
 
-        orderDetailsViewModel.orderDetailsRes.observe(viewLifecycleOwner, Observer {
-
-            hideDialogLoading()
-
-            when(it.status ){
-
-                Status.LOADING -> {showDialogLoading()}
-
-                Status.SUCCESS -> { addOrderDetailsPandelView(it.data)}
-
-                else -> {showErrorMsgDialog(it.message)}
-            }
-
-
-        })
-
-        model.receivedOrderSocket.observe(viewLifecycleOwner, Observer {
+        model.receivedOrderLiveData.observe(viewLifecycleOwner, Observer {
             addOrderDetailsPandelView(it)
         })
 
-       observeOrderDismissed()
-
-       observeOnOrderAccepted()
-    }
-
-    private fun observeOrderDismissed() {
         model.orderDismissedSocket.observe(viewLifecycleOwner, Observer {
-            onOrderCanceled(it)
-
+            dismissOrderView()
         })
-    }
 
-    protected fun observeOnOrderAccepted() {
         model.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
 
             hideDialogLoading()
@@ -636,7 +560,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-//                    showSuccessMsgDialog("Success ${it.data}")
                     navigateToOrderProcess(it.data)
                 }
 
@@ -646,29 +569,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         })
     }
 
-    private fun navigateToOrderProcess(orderId: String?) {
+    open fun navigateToOrderProcess(orderId: String?) {
         val activity = activity
-
         if (activity is MainActivity) {
-            activity.supportFragmentManager.popBackStack()
             activity.navigateToOrderProcessFragment(orderId)
         }
-
-
     }
 
-    protected fun onOrderCanceled(it: String?) {
-
-        if(map == null) return
-
-        dismissOrderView()
-        map.clear()
-        getCurrentLocation {
-            it?.let { it1 -> addCurrenLocationMarker(it1) }
-        }
-        if (isFromQueue)
-            activity?.onBackPressed()
-    }
 
     protected fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
 
@@ -687,12 +594,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         orderModel ?: return
 
-
-        if (!::map.isInitialized) {
-            return
-        }
         //store marker
-        map.addMarker(MarkerOptions().apply {
+        map?.addMarker(MarkerOptions().apply {
             position(LatLng(orderModel?.pickupLocation?.latitude
                     ?: 0.0, orderModel?.pickupLocation?.longitude ?: 0.0))
             icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
@@ -700,7 +603,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
 
         //client marker
-        map.addMarker(MarkerOptions().apply {
+        map?.addMarker(MarkerOptions().apply {
             position(LatLng(orderModel.dropOffLocation?.latitude
                     ?: 0.0, orderModel.dropOffLocation?.longitude ?: 0.0))
             icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
@@ -713,16 +616,16 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
             location?.let {
                 currentLatLng = LatLng(it.latitude, it.longitude)
-                map.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
+                map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
                 addCurrenLocationMarker(location)
-                addMarkers(orderDetailsViewModel.getOrderModel())
-                updateDistances(orderDetailsViewModel.getOrderModel())
+                addMarkers(model.orderModel)
+                updateDistances(model.orderModel)
             }
         }
     }
 
     private fun addCurrenLocationMarker(location: Location) {
-        map.addMarker(MarkerOptions().apply {
+        map?.addMarker(MarkerOptions().apply {
             position(LatLng(location.latitude , location.longitude))
             icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
         })
