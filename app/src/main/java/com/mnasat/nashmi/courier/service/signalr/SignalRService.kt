@@ -43,7 +43,7 @@ class SignalRService private constructor() {
 
     private lateinit var hubConnection: com.microsoft.signalr.HubConnection
 
-    val receivedOrder by lazy {MutableLiveData<OrderModel>()}
+    val receivedOrder by lazy {MutableLiveData<OrderModel?>()}
 
     val receiveMessage by lazy { PublishSubject.create<JsonObject>() }
 
@@ -55,16 +55,16 @@ class SignalRService private constructor() {
     val orderDismissed by lazy {MutableLiveData<String?>() }
     val orderedCanceled by lazy { MutableLiveData<String?>()}
 
-    val storeOrderCanceled by lazy {MutableLiveData<Boolean>() }
-    val invoiceIssued by lazy { PublishSubject.create<JsonObject>() }
+    val storeOrderCanceled by lazy {MutableLiveData<Boolean?>() }
+    val invoiceIssued by lazy { PublishSubject.create<JsonObject?>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject>() }
-    val closeOrderBySystem by lazy { MutableLiveData<Boolean>() }
+    val closeOrderBySystem by lazy { MutableLiveData<Boolean?>() }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject>() }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject>() }
-    val removeOrderFromListQueue by lazy { MutableLiveData<String>() }
-    val itemAddedToListQueue by lazy {  MutableLiveData<JsonObject>() }
-    val addToOrderQueue by lazy { MutableLiveData<OrderModel>()}
-    val addToHitMap by lazy {  MutableLiveData<MutableMap<String, LatLng>>() }
+    val removeOrderFromListQueue by lazy { MutableLiveData<String?>() }
+    val itemAddedToListQueue by lazy {  MutableLiveData<JsonObject?>() }
+    val addToOrderQueue by lazy { MutableLiveData<OrderModel?>()}
+    val addToHitMap by lazy {  MutableLiveData<MutableMap<String, LatLng>?>() }
     val driverAcceptedOrder by lazy {MutableLiveData<Resource<Boolean?>>()}
     val userOrderDeliveredConfirmation by lazy { PublishSubject.create<JsonObject>() }
     val userOrderPaymentTypeUpdated by lazy { PublishSubject.create<JsonObject>() }

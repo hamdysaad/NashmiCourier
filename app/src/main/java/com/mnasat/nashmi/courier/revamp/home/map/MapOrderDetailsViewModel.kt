@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
@@ -51,11 +52,13 @@ class MapOrderDetailsViewModel(
         it
     }
 
-
     //On driver accept Order
-    val acceptOrderSocketInvokReq  = MutableLiveData<AcceptOrderSocketReq>()
+    val acceptOrderSocketInvokReq  = MutableLiveData<AcceptOrderSocketReq?>()
 
     val driverAcceptedOrderLiveData = Transformations.switchMap(acceptOrderSocketInvokReq){
+
+        it ?: return@switchMap MutableLiveData<Resource<String?>>()
+
         orderRepo.acceptOrderSocket(it)
     }
 
@@ -75,6 +78,18 @@ class MapOrderDetailsViewModel(
         acceptOrderSocketInvokReq.value = null
 
 
+    }
+
+    fun onDismissOrder() {
+        orderModel = null
+
+        orderDismissedSocket.value = null
+        isStoreCanceled.value = null
+        orderDeclinedLiveData.value = null
+        removedFromQueueLiveData.value = null
+        addedToHeatMapLiveData.value = null
+        receivedOrderSocket.value = null
+        acceptOrderSocketInvokReq.value = null
     }
 
 

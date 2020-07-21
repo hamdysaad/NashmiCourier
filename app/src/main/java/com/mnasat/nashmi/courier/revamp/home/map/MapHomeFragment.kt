@@ -71,7 +71,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     override fun initUI(savedInstanceState: Bundle?) {
 
-        model.reset()
+
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -93,9 +94,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             showOrderNotFoundError()
             return
         }
-
         displayReceivedOrder(it)
-        addMarkers(it)
         addMarkers(it)
     }
 
@@ -441,7 +440,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     private fun dismissOrderView() {
 
-        model.orderModel = null
+        model.onDismissOrder()
 
         btn_detect_location.visibility = View.VISIBLE
 //        header_order_cell.slideUp()
@@ -517,41 +516,48 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
 
         model.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
+
+            nearstHeatPoints ?: return@Observer
             ordersPoints = nearstHeatPoints
             drawHeatMap()
         })
 
-
-
         model.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
+
+            newHeatPoint ?: return@Observer
+
             ordersPoints.putAll(newHeatPoint)
             updateHeatMap()
         })
 
         model.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
+            removedOrderId ?: return@Observer
             ordersPoints.remove(removedOrderId)
             updateHeatMap()
         })
 
         model.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
-            navigateToOrderPanel()
+            it ?: return@Observer
+            dismissOrderView()
         })
 
 
         model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-            navigateToOrderPanel()
+            if(it == true)
+                dismissOrderView()
         })
 
 
-        model.receivedOrderLiveData.observe(viewLifecycleOwner, Observer {
-            addOrderDetailsPandelView(it)
-        })
+       observeOrderReceive()
 
         model.orderDismissedSocket.observe(viewLifecycleOwner, Observer {
+
+            it ?: return@Observer
             dismissOrderView()
         })
 
         model.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
+            it ?: return@Observer
 
             hideDialogLoading()
 
@@ -569,7 +575,17 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         })
     }
 
+    open fun observeOrderReceive() {
+        model.receivedOrderLiveData.observe(viewLifecycleOwner, Observer {
+            it ?: return@Observer
+            addOrderDetailsPandelView(it)
+        })
+    }
+
     open fun navigateToOrderProcess(orderId: String?) {
+
+        model.onDismissOrder()
+
         val activity = activity
         if (activity is MainActivity) {
             activity.navigateToOrderProcessFragment(orderId)
@@ -656,4 +672,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         getHeatMapAPI()
     }
 
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+    }
 }

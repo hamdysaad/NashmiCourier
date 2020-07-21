@@ -1113,7 +1113,7 @@ class OrderProcessFragmentV3 : androidx.fragment.app.Fragment()
     private fun observeSocketOrderClosedBySystem() {
         model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
             try {
-                if (it) {
+                if (it == true) {
                     sharedViewModel.orderCancelledBySystemLiveData.value = false
                     doToast(requireContext(), getString(R.string.order_canceled_by_support))
                     finishOrder()

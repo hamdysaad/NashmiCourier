@@ -42,7 +42,6 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
              callback.invoke(it)
 
          }
-
      }
 
 }

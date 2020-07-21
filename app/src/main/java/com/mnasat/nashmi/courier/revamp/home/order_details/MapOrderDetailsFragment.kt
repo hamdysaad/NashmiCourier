@@ -60,6 +60,7 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
         get() = R.layout.fragment_home
 
     override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
         addObservers()
     }
 
@@ -88,6 +89,8 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
 
         orderDetailsViewModel.orderDetailsRes.observe(viewLifecycleOwner, Observer {
 
+            it ?: return@Observer
+
             hideDialogLoading()
 
             when(it.status ){
@@ -96,13 +99,16 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
 
                 Status.SUCCESS -> {
                     model.orderModel = it.data
-                    addOrderDetailsPandelView(it.data)}
+//                    showSuccessMsgDialog("success")
+                    addOrderDetailsPandelView(it.data)
+                }
 
                 else -> {showErrorMsgDialog(it.message)}
             }
         })
-
     }
+
+    override fun observeOrderReceive() {}
 
     override fun navigateToOrderProcess(orderId: String?) {
         val activity = activity
