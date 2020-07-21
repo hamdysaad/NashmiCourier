@@ -6,6 +6,8 @@ import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderAcceptanceStep
+import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveredStep
+import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveringStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderPickupStep
 import timber.log.Timber
 
@@ -67,8 +69,10 @@ class OrderProcess(val orderRepo: OrderRepo) {
 
             OrderStateEnum.DriverAssigned.status -> OrderAcceptanceStep(orderModel , orderRepo)
             OrderStateEnum.PICKUP.status -> OrderPickupStep(orderModel , orderRepo)
+            OrderStateEnum.DELIVERING.status -> OrderDeliveringStep(orderModel , orderRepo)
+            OrderStateEnum.DELIVERED.status -> OrderDeliveredStep(orderModel , orderRepo)
 
-            else -> OrderAcceptanceStep(orderModel , orderRepo)
+            else -> OrderDeliveredStep(orderModel , orderRepo)
 
         }
 

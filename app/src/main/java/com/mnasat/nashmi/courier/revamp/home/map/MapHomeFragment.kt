@@ -473,6 +473,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
                     Status.SUCCESS -> {
                        if(it.data == null){
+                           hideDialogLoading()
                            showOrderNotFoundError()
                            dismissOrderView()
                            return@Observer
@@ -480,8 +481,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                         model.onAcceptOrder(orderModel, isFromQueue)
                     }
 
-                    else -> showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
-                        model.reacceptOrder()
+                    else ->{
+
+                        hideDialogLoading()
+
+                        showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
+                            model.reacceptOrder()
+                        }
                     }
                 }
             })
