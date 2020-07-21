@@ -440,6 +440,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     private fun dismissOrderView() {
 
+        model.orderModel ?: return
+
         model.onDismissOrder()
 
         btn_detect_location.visibility = View.VISIBLE
@@ -584,11 +586,22 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     open fun navigateToOrderProcess(orderId: String?) {
 
-        model.onDismissOrder()
 
         val activity = activity
         if (activity is MainActivity) {
             activity.navigateToOrderProcessFragment(orderId)
+        }
+
+        navigateToRunningOrder()
+        dismissOrderView()
+    }
+
+    private fun navigateToRunningOrder() {
+        val activity = activity
+
+        if (activity is MainActivity) {
+            activity.mainFragmentModel.refresh()
+            activity.mainFragmentModel.setSelectedTab(1)
         }
     }
 

@@ -189,15 +189,18 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         })
 
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
-            mAdapter.addItem(it)
+//            mAdapter.addItem(it)
+            orderPanelVM.refresh()
         })
 
         orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
-            mAdapter.removeItem(it)
+//            mAdapter.removeItem(it)
+            orderPanelVM.refresh()
         })
 
         orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, Observer {
-            mAdapter.removeItem(it)
+//            mAdapter.removeItem(it)
+            orderPanelVM.refresh()
         })
 
     }

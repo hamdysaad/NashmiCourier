@@ -57,7 +57,7 @@ class MapOrderDetailsViewModel(
 
     val driverAcceptedOrderLiveData = Transformations.switchMap(acceptOrderSocketInvokReq){
 
-        it ?: return@switchMap MutableLiveData<Resource<String?>>()
+        it ?: return@switchMap MutableLiveData<Resource<String?>>(null)
 
         orderRepo.acceptOrderSocket(it)
     }

@@ -10,6 +10,7 @@ import android.util.Log
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -269,6 +270,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+
+//        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+//            navigateToOrderPanel()
+//        })
+
         //Ger Order ID
         arguments ?: showOrderNotFoundError()
 
@@ -281,7 +287,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             activity?.onBackPressed()
         }
 
+    }
 
+    private fun navigateToOrderPanel() {
+        val activity = activity
+
+        if (activity is MainActivity) {
+//            activity.navigateToOrderPanel()
+            activity.mainFragmentModel.refresh()
+            activity.mainFragmentModel.setSelectedTab(0)
+        }
     }
 
 
