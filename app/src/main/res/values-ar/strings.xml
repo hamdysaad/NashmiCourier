@@ -224,6 +224,8 @@
     <string name="google_map">Google map</string>
     <string name="sum">الأجمالى</string>
     <string name="products">المنتجات</string>
+    <string name="payment_type">طريقة الدفع</string>
+
     <string name="please_select_reason">من فضلك اختر سبب</string>
     <string name="order_items">منتجات</string>
     <string name="are_you_sure_you_want_to_change_the_status">هل انت متاكد من تغيير الحالة؟</string>
@@ -582,6 +584,9 @@
     <string name="female_fee">رسوم اضافية للمندوب (امرأة)</string>
     <string name="location">الموقع</string>
     <string name="ask_customer_to_pay">برجاء التاكيد على دفع الفاتورة</string>
+    <string name="paid_with_cash">"يتم دفع الفاتورة كاش"</string>
+    <string name="paid_with_wallet">تم الدفع عن طريق تحويل من محفظة العميل</string>
+    <string name="paid_with_bank">"تم الدفع عن طريق تحويل بنكي من قِبل العميل"</string>
 
 
 </resources>

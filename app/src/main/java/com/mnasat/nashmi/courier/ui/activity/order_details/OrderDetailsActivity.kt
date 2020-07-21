@@ -31,6 +31,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.Order
 import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
@@ -333,6 +334,9 @@ class OrderDetailsActivity : BaseActivity(),
                         femaleFeeView.visibility = View.VISIBLE
                         tvFemaleExtraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
                     }
+
+                    setPayemntText(orderResponse?.order?.paymentType)
+
                     storeLocationLiveData.postValue(storeLatLng)
                     clientLocationLiveData.postValue(clientLatLng)
                 }
@@ -392,6 +396,15 @@ class OrderDetailsActivity : BaseActivity(),
             }
         } catch (e: Exception) {
 
+        }
+    }
+
+    private fun setPayemntText(paymentType: Int?) {
+        when (paymentType) {
+            PaymentType.Cash -> tvPaymentType.text = getString(R.string.paid_with_cash)
+            PaymentType.NWallet -> tvPaymentType.text = getString(R.string.paid_with_wallet)
+            PaymentType.Online -> tvPaymentType.text = getString(R.string.paid_with_bank)
+            else -> tvPaymentType.text = getString(R.string.paid_with_cash)
         }
     }
 

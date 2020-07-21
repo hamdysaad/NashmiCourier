@@ -215,6 +215,7 @@
     <string name="google_map">Google map</string>
     <string name="sum">Total</string>
     <string name="products">Products</string>
+    <string name="payment_type">Payment Type</string>
     <string name="please_select_reason">Please select reason</string>
     <string name="order_items">Order items</string>
     <string name="are_you_sure_you_want_to_change_the_status">Are you sure you want to change the status?</string>
@@ -561,6 +562,9 @@
     <string name="female_fee">Female Courier Extra Fee</string>
     <string name="location">Location</string>
     <string name="ask_customer_to_pay">Please ask customer to pay the invoice</string>
+    <string name="paid_with_cash">"The Order would be paid in Cash "</string>
+    <string name="paid_with_wallet">The Order Payment has been taken place through Wallet Transfer</string>
+    <string name="paid_with_bank">"The Order Payment has been taken place though Online Bank Transaction "</string>
 
 
 </resources>
