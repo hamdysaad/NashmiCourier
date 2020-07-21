@@ -394,8 +394,8 @@
                                 android:layout_marginStart="10dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/order_price"
-                                android:textSize="16sp"
                                 android:textColor="@color/cool_gray"
+                                android:textSize="16sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/ivOrderPrice"
                                 app:layout_constraintTop_toTopOf="parent" />
@@ -457,8 +457,9 @@
                                 android:layout_marginStart="10dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/delivery_fee"
+                                android:textColor="@color/cool_gray"
                                 android:textSize="16sp"
-                                android:textColor="@color/cool_gray"                                app:layout_constraintBottom_toBottomOf="@+id/imageView17"
+                                app:layout_constraintBottom_toBottomOf="@+id/imageView17"
                                 app:layout_constraintStart_toEndOf="@+id/imageView17"
                                 app:layout_constraintTop_toTopOf="@+id/imageView17" />
 
@@ -504,8 +505,9 @@
                                 android:layout_marginStart="10dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/extra_store_fees"
+                                android:textColor="@color/cool_gray"
                                 android:textSize="16sp"
-                                android:textColor="@color/cool_gray"                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/ivExtraStore"
                                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -564,8 +566,9 @@
                                 android:layout_marginStart="10dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/extra_fees"
+                                android:textColor="@color/cool_gray"
                                 android:textSize="16sp"
-                                android:textColor="@color/cool_gray"                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/ivExtraFees"
                                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -605,8 +608,8 @@
                             android:layout_marginTop="10dp"
                             android:background="@drawable/bill_bg"
                             android:paddingTop="10dp"
-                            android:visibility="gone"
-                            android:paddingBottom="10dp">
+                            android:paddingBottom="10dp"
+                            android:visibility="gone">
 
                             <ImageView
                                 android:id="@+id/ivFemaleFee"
@@ -625,8 +628,9 @@
                                 android:layout_marginStart="10dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/female_fee"
+                                android:textColor="@color/cool_gray"
                                 android:textSize="16sp"
-                                android:textColor="@color/cool_gray"                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/ivFemaleFee"
                                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -725,8 +729,9 @@
                                 android:layout_marginStart="10dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/store_discount"
+                                android:textColor="@color/cool_gray"
                                 android:textSize="16sp"
-                                android:textColor="@color/cool_gray"                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/ivStoreDiscount"
                                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -765,8 +770,8 @@
                             android:layout_marginTop="10dp"
                             android:background="@drawable/bill_bg"
                             android:paddingTop="10dp"
-                            android:visibility="gone"
-                            android:paddingBottom="10dp">
+                            android:paddingBottom="10dp"
+                            android:visibility="gone">
 
                             <ImageView
                                 android:id="@+id/ivStoreReceivables"
@@ -786,8 +791,9 @@
                                 android:layout_marginStart="10dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/store_receivables"
+                                android:textColor="@color/cool_gray"
                                 android:textSize="16sp"
-                                android:textColor="@color/cool_gray"                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/ivStoreReceivables"
                                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -878,8 +884,8 @@
                             android:layout_marginTop="10dp"
                             android:background="@drawable/bill_bg"
                             android:paddingTop="10dp"
-                            android:visibility="gone"
-                            android:paddingBottom="10dp">
+                            android:paddingBottom="10dp"
+                            android:visibility="gone">
 
 
                             <ImageView
@@ -928,10 +934,10 @@
                             android:layout_marginStart="5dp"
                             android:layout_marginTop="5dp"
                             android:layout_marginEnd="5dp"
-                            android:visibility="gone"
                             android:text="@string/the_amount_will_be_added_to_the_wallet_after_delivery_complete"
                             android:textColor="@color/cool_gray"
-                            android:textSize="10sp" />
+                            android:textSize="10sp"
+                            android:visibility="gone" />
                     </LinearLayout>
 
                     <androidx.constraintlayout.widget.ConstraintLayout
@@ -948,34 +954,57 @@
                         app:layout_constraintStart_toStartOf="@+id/linearLayout"
                         app:layout_constraintTop_toBottomOf="@+id/itemsContainer">
 
-                        <TextView
-                            android:id="@+id/tvPayment"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_horizontal"
-                            android:text="@string/payment_type"
-                            android:textColor="@color/yellow_orange"
-                            android:textSize="15sp"
+                        <View
+                            android:id="@+id/view66"
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="45dp"
+                            android:layout_marginEnd="45dp"
+                            android:background="@color/grey_100"
                             app:layout_constraintBottom_toTopOf="@+id/tvPaymentType"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
+                        <ImageView
+                            android:id="@+id/imageView7"
+                            android:layout_width="@dimen/_15sdp"
+                            android:layout_height="@dimen/_15sdp"
+                            android:layout_marginStart="16dp"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/ic_phone_info"
+                            app:layout_constraintBottom_toBottomOf="@+id/tvPaymentType"
+                            app:layout_constraintEnd_toStartOf="@+id/tvPaymentType"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="@+id/tvPaymentType" />
+
                         <TextView
                             android:id="@+id/tvPaymentType"
                             android:layout_width="0dp"
-                            android:textAlignment="center"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="5dp"
                             android:layout_marginBottom="5dp"
+                            android:paddingStart="@dimen/_15sdp"
+                            android:textAlignment="viewStart"
                             android:textColor="@color/outer_space"
-                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintBottom_toTopOf="@+id/view77"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/tvPayment"
+                            app:layout_constraintStart_toEndOf="@+id/imageView7"
+                            app:layout_constraintTop_toBottomOf="@+id/view66"
                             tools:text="Cash" />
 
 
+                        <View
+                            android:id="@+id/view77"
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="45dp"
+                            android:layout_marginEnd="45dp"
+                            android:background="@color/grey_100"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/imageView7" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
