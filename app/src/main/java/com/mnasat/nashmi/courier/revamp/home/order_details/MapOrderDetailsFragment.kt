@@ -114,8 +114,8 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
         val activity = activity
         if (activity is MainActivity) {
             activity.navController?.popBackStack()
+            activity.navigateToOrderProcessFragment(orderId)
         }
-        super.navigateToOrderProcess(orderId)
     }
 
     override fun navigateToOrderPanel() {
