@@ -58,7 +58,7 @@ open class OrderModel {
 
      val price: Double? = null
 
-     val deliveryFee: Double? = null
+     var deliveryFee: Double? = null
 
      val store: StoreModel? = null
 

@@ -23,6 +23,7 @@ import androidx.navigation.NavDeepLinkBuilder
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
@@ -61,7 +62,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
               return
           }*/
 
-        Timber.e("onMessageReceived $remoteMessage")
+        Timber.e("onMessageReceived ${Gson().toJson(remoteMessage)}")
 
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
@@ -156,6 +157,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             }
             return
         }
+
+        /*Order recieve Confirmed  D/FCM Service: Message data : {orderId=cd862bda-ff76-445e-9570-f8d73e965ee6, notificationType=18} */
 
         if (remoteMessage!!.data.isNotEmpty()) {
             Log.d(TAG, "Message data : " + remoteMessage.data)

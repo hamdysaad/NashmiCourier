@@ -28,7 +28,7 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
         doToast(requireActivity() , getString(R.string.orderNotFound))
     }
 
-     fun getCurrentLocation(callback : (Location?) -> Unit){
+     fun getCurrentLocation(callback : (Location) -> Unit){
 
          fusedLocationModel =  FusedLocation(this)
 
@@ -43,5 +43,11 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
 
          }
      }
+
+    override fun onDestroy() {
+        hideDialogLoading()
+        hideKeyboard()
+        super.onDestroy()
+    }
 
 }

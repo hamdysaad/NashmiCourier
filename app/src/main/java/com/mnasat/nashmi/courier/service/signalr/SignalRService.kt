@@ -57,7 +57,7 @@ class SignalRService private constructor() {
     val orderedCanceled by lazy { MutableLiveData<String?>()}
 
     val storeOrderCanceled by lazy {MutableLiveData<Boolean?>() }
-    val invoiceIssued by lazy { PublishSubject.create<JsonObject?>() }
+    val invoiceIssued by lazy { MutableLiveData<Resource<JsonObject?>>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject>() }
     val closeOrderBySystem by lazy { MutableLiveData<Boolean?>() }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject>() }
@@ -67,9 +67,9 @@ class SignalRService private constructor() {
     val addToOrderQueue by lazy { MutableLiveData<OrderModel?>()}
     val addToHitMap by lazy {  MutableLiveData<MutableMap<String, LatLng>?>() }
     val driverAcceptedOrder by lazy {MutableLiveData<Resource<Boolean?>>()}
-    val userOrderDeliveredConfirmation by lazy { PublishSubject.create<JsonObject>() }
+    val userOrderDeliveredConfirmation by lazy { MutableLiveData<JsonObject>() }
     val userOrderPaymentTypeUpdated by lazy { PublishSubject.create<JsonObject>() }
-    val userOrderPaidConfirmation by lazy { PublishSubject.create<JsonObject>() }
+    val userOrderPaidConfirmation by lazy { MutableLiveData<JsonObject>() }
 
 
     companion object {
@@ -142,6 +142,7 @@ class SignalRService private constructor() {
     @Synchronized
     fun openSocket() {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
+
 
         hubConnection = HubConnectionBuilder.create(SOCKET_URL)
                 .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))

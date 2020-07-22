@@ -58,7 +58,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
+import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions

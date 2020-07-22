@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.fragment.put_price
+package com.mnasat.nashmi.courier.revamp.order.put_price
 
 import android.app.Activity
 import androidx.lifecycle.ViewModelProviders
@@ -28,12 +28,15 @@ import androidx.fragment.app.Fragment
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.data_layer.Status
 import com.esafirm.imagepicker.features.ImagePicker
 import com.esafirm.imagepicker.features.ReturnMode
 import com.mnasat.nashmi.courier.data.multipleInvoices
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import io.sentry.core.Sentry
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
@@ -44,13 +47,13 @@ import java.lang.NumberFormatException
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
-class PutPriceFragment : Fragment(), View.OnClickListener {
+class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
     private var param1: String? = null
     private var param2: String? = null
 
     internal var context: Context? = null
-    private lateinit var model: IssueInvoiceViewModel
+    private  val model: IssueInvoiceViewModel by viewModel()
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String = ""
     private lateinit var sharedViewModel: SharedViewModel
@@ -72,7 +75,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
         Nammu.init(activity)
-        askForWriteToExternalStoragePermission(activity!!)
+        askForWriteToExternalStoragePermission(requireActivity())
 
         if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
@@ -88,15 +91,15 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
         if (isAdded) {
 
-            keyboardAdjustResize(activity!!)
+            keyboardAdjustResize(requireActivity())
             if (etPrice != null)
                 RxTextView.textChanges(etPrice).observeOn(AndroidSchedulers.mainThread()).subscribe {
                     if (etPrice.text.toString().isNotEmpty()) {
                         btnSend.isEnabled = true
-                        btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
+                        btnSend.background = ContextCompat.getDrawable(requireActivity(), R.drawable.active_btn_rounded_bg)
                     } else {
                         btnSend.isEnabled = false
-                        btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.unactive_btn_rounded_bg)
+                        btnSend.background = ContextCompat.getDrawable(requireActivity(), R.drawable.unactive_btn_rounded_bg)
                     }
                 }
             btnSend.isEnabled = false
@@ -115,13 +118,32 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
                 }
             }
         })
+
+        model.sendIssueInvoiceConfirm.observe(viewLifecycleOwner , Observer {
+
+            hideDialogLoading()
+
+            when(it.status){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {activity?.onBackPressed()}
+
+                Status.ERROR -> showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
+                    model.resendIssueInvoice()
+                }
+
+            }
+
+        })
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        model = ViewModelProviders.of(this).get(IssueInvoiceViewModel::class.java)
+
         if (activity is MainActivity)
-            sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
+            sharedViewModel = ViewModelProviders.of(requireActivity()).get(SharedViewModel::class.java)
+
     }
 
     override fun onClick(v: View?) {
@@ -132,7 +154,9 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
                     return
                 }
 
-                if (NetworkingUtils.isNetworkConnected) {
+                sendIssueInvoice()
+
+                /*if (NetworkingUtils.isNetworkConnected) {
                     sendIssueInvoice()
                     when (activity) {
                         is MainActivity -> {
@@ -144,11 +168,11 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
                     isFragmentIsPopped = true
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
+                }*/
             }
             uploadPhoto -> {
                 try {
-                    finalOpenPickupImageDialog(this@PutPriceFragment, activity!!)
+                    finalOpenPickupImageDialog(this@PutPriceFragment, requireActivity())
                 } catch (e: SecurityException) {
                     Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
                 }
@@ -176,9 +200,8 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
             issueInvoiceModel.invoicePrice = if(etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
 //            Log.e(TAG, "sendIssueInvoice: " + etPrice.text)
             issueInvoiceModel.invoicePicture = base64Image
-            issueInvoiceModel.orderId = FastSave.getInstance().getString(ORDER_ID, "")
             FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
-            model.sendIssueInvoice(ISSUE_INVOICE, issueInvoiceModel)
+            model.sendIssueInvoice(issueInvoiceModel)
             FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
             multipleInvoices.put(FastSave.getInstance().getString(ORDER_ID, ""), true)
 
@@ -189,8 +212,8 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
     override fun onStop() {
         super.onStop()
-        hideKeyboardFromFragment(activity!!, v!!)
-        keyboardAdjustResize(activity!!)
+        hideKeyboardFromFragment(requireActivity(), v!!)
+        keyboardAdjustResize(requireActivity())
         if (activity is MainActivity)
             (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
 
@@ -215,7 +238,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 //        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
-            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(activity!!, this@PutPriceFragment)
+            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@PutPriceFragment)
             REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@PutPriceFragment, 0)
         }
     }
@@ -232,7 +255,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
         when (requestCode) {
             RC_OPEN_GALLERY -> {
-                val bitmap: Bitmap? = getImageFromGallery(this.activity!!, intent)
+                val bitmap: Bitmap? = getImageFromGallery(this.requireActivity(), intent)
                 if (bitmap == null) {
                     Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
                     return
@@ -267,12 +290,12 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
     }
 
     private fun initOnBackPressed() {
-        view!!.isFocusableInTouchMode = true
-        view!!.requestFocus()
-        view!!.setOnKeyListener { v, keyCode, event ->
+        view?.isFocusableInTouchMode = true
+        view?.requestFocus()
+        view?.setOnKeyListener { v, keyCode, event ->
             if (event.action == KeyEvent.ACTION_UP && keyCode == KEYCODE_BACK) {
 
-                val backStackEntryCount = activity!!.supportFragmentManager.backStackEntryCount
+                val backStackEntryCount = requireActivity().supportFragmentManager.backStackEntryCount
                 if (backStackEntryCount > 0) {
                     when (activity) {
                         is MainActivity -> (activity as MainActivity).removeFragment(this)

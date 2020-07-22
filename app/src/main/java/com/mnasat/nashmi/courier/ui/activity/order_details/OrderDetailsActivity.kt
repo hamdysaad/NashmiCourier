@@ -36,7 +36,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
+import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkNetworkPermission
 import com.squareup.picasso.Picasso

@@ -6,7 +6,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.*
+import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
+import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
@@ -18,6 +20,7 @@ import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.UPDATE_ORDER_STATE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
+import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
@@ -183,10 +186,54 @@ class OrderRepo(
     }
 
 
-    suspend fun getOrderQueue(latitude: Double? = null, longitude: Double? = null, highestPrice: Boolean = false): Any {
-        return callApi(call = {
-            ApiManager().networkInterface.getOrderQueueAsync(latitude, longitude, highestPrice).await()
+    fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<Resource<JsonObject?>>  {
+
+        val liveData = MediatorLiveData<Resource<JsonObject?>>()
+
+        liveData.postValue(Resource.loading(null))
+
+
+
+        val counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
+            override fun onFinish() {
+                liveData.postValue(Resource.error<JsonObject?>(null , null ))
+            }
+
+            override fun onTick(millisUntilFinished: Long) {}
+        }
+
+
+        liveData.postValue(Resource.loading(null))
+
+
+        val orderStatusUpdated = signalRService.invoiceIssued
+
+        signalRService.invokeMethod(event = ISSUE_INVOICE, parameters = it, onSuccess = {
+
+            counter.cancel()
+            counter.start()
+
+            liveData.removeSource(orderStatusUpdated)
+
+            liveData.addSource(orderStatusUpdated) {
+
+                counter.cancel()
+
+                liveData.removeSource(orderStatusUpdated)
+
+                if (it.status == Status.SUCCESS) {
+                    liveData.postValue( Resource.success(it.data) )
+                } else
+                    liveData.postValue(Resource.error<JsonObject?>(null , null ))
+            }
+
+        }, onError = {
+            liveData.postValue(Resource.error(it))
+            counter.cancel()
         })
+
+
+        return liveData
     }
 
 }

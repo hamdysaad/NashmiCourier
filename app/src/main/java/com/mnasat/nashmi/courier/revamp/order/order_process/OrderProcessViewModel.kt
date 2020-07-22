@@ -39,13 +39,13 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
     var orderModel: OrderModel? = null
 
 
+    val invoiceIssued = signalRService.invoiceIssued
 
     val orderProcessLivedata = MutableLiveData<OrderModel>()
 
     val orderStateChanged = Transformations.switchMap(orderProcessLivedata){
         orderProcess.changeOrderState(it)
     }
-
 
     /*Initialize Order*/
     private val initializwOrderLivedata = MutableLiveData<String>()
@@ -60,6 +60,8 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
         orderProcess.initializeOrderProcess(it)
     }
 
+    val userOrderPaidConfirmation = orderProcess.orderPaidConfirmation
+    val orderDeliveredConfirmation = orderProcess.orderDeliveredConfirmation
 
 
 
@@ -78,7 +80,9 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
     val closeOrderBySystemResponse = signalRService.closeOrderBySystem
     val userOrderDeliveredConfirmation = MutableLiveData<Boolean>()
     val userOrderPaymentTypeUpdated = MutableLiveData<JsonObject>()
-    val userOrderPaidConfirmation = MutableLiveData<Boolean>()
+
+
+
 
 
     private var myJob: Job? = null
@@ -135,12 +139,12 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
     fun listenUserOrderDeliveredConfirmation() {
 
-        SignalRService.getInstance()?.userOrderDeliveredConfirmation!!.subscribeOn(Schedulers.io())
+    /*    SignalRService.getInstance()?.userOrderDeliveredConfirmation!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     if (FastSave.getInstance().getString(ORDER_ID, "").equals(it.get("orderId").asString))
                         userOrderDeliveredConfirmation.postValue(true)
-                })
+                })*/
 
     }
 
@@ -159,23 +163,23 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
     fun listenUserOrderPaidConfirmation() {
 
-        SignalRService.getInstance()?.userOrderPaidConfirmation!!.subscribeOn(Schedulers.io())
+       /* SignalRService.getInstance()?.userOrderPaidConfirmation!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     if (FastSave.getInstance().getString(ORDER_ID, "").equals(it.get("orderId").asString))
                         userOrderPaidConfirmation.postValue(true)
 
-                })
+                })*/
 
     }
 
     fun listenInvoiceIssued() {
-        SignalRService.getInstance()?.invoiceIssued!!.subscribeOn(Schedulers.io())
+        /*SignalRService.getInstance()?.invoiceIssued!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     invoiceIssuedResponse.postValue(it)
 
-                })
+                })*/
 
     }
 

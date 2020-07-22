@@ -16,7 +16,7 @@ val appModule: Module = module {
 
 
     //OrderProcess
-    single { OrderProcess(get())}
+    single { OrderProcess(get() ,  get())}
 
     //OrderPref
     single { OrderPref(get()) }

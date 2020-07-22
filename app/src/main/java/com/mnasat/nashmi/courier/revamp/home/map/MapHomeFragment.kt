@@ -435,7 +435,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         map?.clear()
         getCurrentLocation {
-            it?.let { it1 -> addCurrenLocationMarker(it1) }
+            it.let { it1 -> addCurrenLocationMarker(it1) }
         }
         navigateToOrderPanel()
     }

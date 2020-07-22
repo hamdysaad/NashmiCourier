@@ -5,21 +5,55 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderAcceptanceStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveredStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveringStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderPickupStep
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import timber.log.Timber
 
-class OrderProcess(val orderRepo: OrderRepo) {
+class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService) {
 
     private var currentStep : AbstractOrderStep? = null
 
+    //r E/testSocket: USER_ORDER__PAID_CONFIRMATION listener={"orderId":"cd862bda-ff76-445e-9570-f8d73e965ee6","isPaid":null}
 
-    /*fun setCurrentStep(step : AbstractOrderStep){
-        this.currentStep = step
-        step.updateState()
-    }*/
+    val orderPaidConfirmation = MediatorLiveData<Boolean?>()
+    val orderDeliveredConfirmation = MediatorLiveData<Boolean?>()
+
+    init {
+
+        val isPaidConfirmation = signalRService.userOrderPaidConfirmation
+
+        orderPaidConfirmation.addSource(isPaidConfirmation){
+
+            val isPaid = it.get("orderId")?.toString().equals(currentStep?.orderModel?.id)
+
+            if(isPaid){
+                currentStep?.orderModel?.isPaid = true
+            }
+
+            orderPaidConfirmation.postValue(isPaid)
+
+        }
+
+        val isUserOrderRecieveConfirmation = signalRService.userOrderDeliveredConfirmation
+
+        orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation){
+
+            val isDelivered = it.get("orderId")?.toString().equals(currentStep?.orderModel?.id)
+
+            if(isDelivered){
+                currentStep?.orderModel?.isDelivered = true
+            }
+
+            orderDeliveredConfirmation.postValue(isDelivered)
+
+
+        }
+
+    }
 
     fun getCurrenctStep(): AbstractOrderStep? {
        return currentStep
@@ -93,6 +127,42 @@ class OrderProcess(val orderRepo: OrderRepo) {
 
         return Resource(it.status , currentStep , it.message)
 
+    }
+
+
+
+    fun sendIssueInvoice(issueInvoiceModel : IssueInvoiceModel):  MediatorLiveData<Resource<AbstractOrderStep?>> {
+        val liveData = MediatorLiveData<Resource<AbstractOrderStep?>>()
+
+        val orderModel = currentStep?.orderModel
+
+
+
+        if(currentStep == null){
+            liveData.value = Resource.error<AbstractOrderStep>("Order Finished" , null)
+            return liveData
+        }
+
+        //Invoke send Issue invoice
+        Timber.e("updateState getOrder()?.id ${orderModel?.id}")
+
+        //Socket invoke method
+        val orderStatusUpdated =  orderRepo.invokeSendIssueInvoice(issueInvoiceModel.apply {
+            orderId = orderModel?.id
+        })
+
+        liveData.addSource(orderStatusUpdated){
+
+            if(it.status == Status.SUCCESS){
+                orderModel?.orderStatus = currentStep?.getOrderStateEnum()?.status
+                orderModel?.deliveryFee = issueInvoiceModel.invoicePrice?.toDouble()
+                liveData.value = Resource.success(currentStep)
+            }else{
+                liveData.value = Resource(it.status , null , it.message)
+            }
+        }
+
+        return liveData
     }
 
 

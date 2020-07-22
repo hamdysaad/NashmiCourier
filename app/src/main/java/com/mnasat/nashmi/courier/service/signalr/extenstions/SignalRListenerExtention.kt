@@ -147,8 +147,15 @@ private fun SignalRService.storeOrderCanceled() {
 
 private fun SignalRService.invoiceIssued() {
     subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED.method, Action1 {
-        Log.e(SOCKET_TAG, "INVOICE_ISSUED listener=$it")
-        invoiceIssued.onNext(it)
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.INVOICE_ISSUED.method} listener=$it")
+
+        try {
+            invoiceIssued.postValue( Resource.success(it))
+
+        }catch (ex : Exception){
+            ex.printStackTrace()
+            invoiceIssued.postValue(Resource.error(ex.message))
+        }
     })
 }
 
@@ -253,8 +260,8 @@ private fun SignalRService.subscribeConnectionInfo() {
 private fun SignalRService.userOrderDeliveredConfirmation() {
 
     subscribe<JsonObject>(SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method, Action1 {
-        Log.e(SOCKET_TAG, "USER_ORDER_DELIVERED_CONFIRMATION listener=$it")
-        userOrderDeliveredConfirmation.onNext(it)
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method} listener=$it")
+        userOrderDeliveredConfirmation.postValue(it)
     })
 
 }
@@ -271,8 +278,8 @@ private fun SignalRService.userOrderPaymentTypeUpdated() {
 private fun SignalRService.userOrderPaidConfirmation() {
 
     subscribe<JsonObject>(SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method, Action1 {
-        Log.e(SOCKET_TAG, "USER_ORDER__PAID_CONFIRMATION listener=$it")
-        userOrderPaidConfirmation.onNext(it)
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method} listener=$it")
+        userOrderPaidConfirmation.postValue(it)
     })
 
 }

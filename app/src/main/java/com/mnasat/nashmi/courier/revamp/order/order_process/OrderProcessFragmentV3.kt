@@ -59,7 +59,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.REQUEST_CODE_LOCATION_PERMISSON
-import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
+import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
@@ -328,7 +328,7 @@ class OrderProcessFragmentV3 : androidx.fragment.app.Fragment()
         model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             Log.d(TAG, "Socket: userOrderPaidConfirmation")
             try {
-                if (it)
+                if (it == true)
                     isPaid = true
 
                 ClientWalletInfoDialog(requireContext()).showDialog()
@@ -361,7 +361,7 @@ class OrderProcessFragmentV3 : androidx.fragment.app.Fragment()
     }
 
     private fun observeUserOrderDeliveredConfirmation() {
-        model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
+       /* model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
             try {
                 Log.d(TAG, "Socket: userOrderDeliveredConfirmation")
 //            includeOrderPayWalletStatus.visibility = View.GONE
@@ -371,7 +371,7 @@ class OrderProcessFragmentV3 : androidx.fragment.app.Fragment()
                 mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
             } catch (e: Exception) {
             }
-        })
+        })*/
     }
 
 

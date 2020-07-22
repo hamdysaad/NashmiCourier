@@ -561,7 +561,7 @@
     <string name="female_fee">Female Courier Extra Fee</string>
     <string name="location">Location</string>
     <string name="anErrorOccured">An erro occured</string>
-    <string name="poorConnectionPleaseTryAgain">Poor connection, please try again</string>
+    <string name="poorConnectionPleaseTryAgain">Poor connection, Do you want resend?</string>
 
 
 </resources>
