@@ -644,7 +644,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             return
         if (response?.order == null)
             return
-        
+
         addStoreMarker()
         addUserMarker()
         animateToAvailableMarkers()
@@ -677,7 +677,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 || !isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
                         ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                 || !isLatLngEmptyOrNull(myLatLng))
-            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 300))
+            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
 
     }
 
