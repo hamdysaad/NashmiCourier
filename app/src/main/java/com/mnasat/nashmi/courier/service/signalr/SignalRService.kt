@@ -144,28 +144,33 @@ class SignalRService private constructor() {
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
 
 
-        hubConnection = HubConnectionBuilder.create(SOCKET_URL)
-                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
-                .shouldSkipNegotiate(true)
-                .build()
 
-
-        hubConnection.keepAliveInterval = 10000000  // 1000 seconds
-        hubConnection.serverTimeout = 10000000      // 1000 seconds
 
         try {
+
+            hubConnection = HubConnectionBuilder.create(SOCKET_URL)
+                    .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                    .shouldSkipNegotiate(true)
+                    .build()
+
+            hubConnection.keepAliveInterval = 10000000  // 1000 seconds
+            hubConnection.serverTimeout = 10000000      // 1000 seconds
+
             hubConnection.start().blockingAwait()
+
+
+            hubConnection.onClosed {
+                Timber.e("%s connection closed", SOCKET_TAG)
+                openSocket()
+                connected.postValue(false)
+            }
+            connected.postValue(true)
+            initialListener()
+
+
         } catch (e: Exception) {
             e.printStackTrace()
         }
-
-        hubConnection.onClosed {
-            Timber.e("%s connection closed", SOCKET_TAG)
-            openSocket()
-            connected.postValue(false)
-        }
-        connected.postValue(true)
-        initialListener()
 
     }
 

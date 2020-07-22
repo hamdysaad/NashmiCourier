@@ -37,6 +37,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.CHAT_SUPPORT_MESSAGE
 import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
+import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_PAYMENT_METHOD
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.utilis.NotificationType.USER_ORDER_DELIVERED_CONFIRMATION
 import com.mnasat.nashmi.courier.utilis.NotificationType.USER_ORDER__PAID_CONFIRMATION
@@ -178,9 +179,18 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         /*USER_ORDER__PAID_CONFIRMATION*/
         if (remoteMessage.data["notificationType"] == USER_ORDER__PAID_CONFIRMATION) {
             try {
-
                 onUserOrderPaid(remoteMessage.data["orderId"])
 
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
+        /*USER_ORDER__PAID_CONFIRMATION*/ //onMessageReceived {"zza":{"mMap":{"google.delivered_priority":"normal","google.sent_time":1595437180348,"google.ttl":180,"google.original_priority":"normal","gcm.notification.e":"1","orderId":"a2bf0bbf-9719-4993-9854-8460cb46d816","gcm.notification.sound":"default","gcm.notification.title":"طريقه دفع الطلب","from":"136138935454","gcm.notification.sound2":"order","google.message_id":"0:1595437180353331%47b3465e47b3465e","gcm.notification.body":"تم تغيير طريقه الدفع للطلب 2007221954YAMS","google.c.a.e":"1","google.c.sender.id":"136138935454","notificationType":"20","collapse_key":"com.mnasat.nashmi.courier"}}}
+        if (remoteMessage.data["notificationType"] == ORDER_PAYMENT_METHOD) {
+            try {
+                onUserOrderPaid(remoteMessage.data["orderId"])
             } catch (e: Exception) {
                 e.printStackTrace()
             }

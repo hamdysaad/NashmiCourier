@@ -251,7 +251,7 @@ private fun SignalRService.addToHitMap() {
 private fun SignalRService.subscribeConnectionInfo() {
 
     subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject ->
-        Log.e(SOCKET_TAG, "$infoObject")
+        Timber.e("$SOCKET_TAG  $infoObject")
         SignalRService.connectionId = infoObject.get("connectionId").asString
     })
 
