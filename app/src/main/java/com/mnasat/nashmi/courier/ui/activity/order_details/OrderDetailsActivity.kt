@@ -342,15 +342,15 @@ class OrderDetailsActivity : BaseActivity(),
                 }
 
 
-                if (orderResponse?.order!!.price != null && orderResponse?.order!!.price.toDouble() !=
-                        INVOICE_NOT_ISSUED.toDouble()) {
-                    totalPrice = orderResponse?.order!!.deliveryFee +
-                            orderResponse?.order!!.price +
-                            orderResponse?.order!!.extraFee.toFloat() +
-                            orderResponse!!.order.extraStoreFee
-                } else {
-                    totalPrice = orderResponse?.order!!.deliveryFee + orderResponse?.order!!.extraFee.toFloat() + orderResponse!!.order.extraStoreFee
-                }
+//                if (orderResponse?.order!!.price != null && orderResponse?.order!!.price.toDouble() !=
+//                        INVOICE_NOT_ISSUED.toDouble()) {
+//                    totalPrice = orderResponse?.order!!.deliveryFee +
+//                            orderResponse?.order!!.price +
+//                            orderResponse?.order!!.extraFee.toFloat() +
+//                            orderResponse!!.order.extraStoreFee
+//                } else {
+//                    totalPrice = orderResponse?.order!!.deliveryFee + orderResponse?.order!!.extraFee.toFloat() + orderResponse!!.order.extraStoreFee
+//                }
 
                 //there is a discount
                 if (orderResponse!!.order.deliveryFeeAfterDiscount != orderResponse!!.order.deliveryFee
@@ -365,7 +365,7 @@ class OrderDetailsActivity : BaseActivity(),
 
                 //sub total , final total
                 tvOrderSum.text = orderResponse!!.order.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
-                tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                tvSubtotal.text = (orderResponse!!.order?.finalTotal!! - (orderResponse?.order?.deliveryFee!! - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
 
 
                 if (orderResponse?.order?.notes != null && orderResponse!!.order?.notes!!.isNotEmpty()) {

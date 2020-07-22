@@ -1046,6 +1046,7 @@ override fun onSocketInvokeSuccess() {
 
 
 override fun onSocketInvokeFailed() {
-    Log.d("TestingInvoke", "Failed")
+    doToast(requireContext(), "Socket invoke error")
+
 }
 }
