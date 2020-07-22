@@ -636,13 +636,15 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun addMarkersOnMapAndAnimate() {
+        if (context == null)
+            return
+        if (this@OrderDetails.isDetached)
+            return
         if (!this::mMap.isInitialized)
             return
         if (response?.order == null)
             return
-        if (this@OrderDetails.isDetached)
-            return
-
+        
         addStoreMarker()
         addUserMarker()
         animateToAvailableMarkers()
