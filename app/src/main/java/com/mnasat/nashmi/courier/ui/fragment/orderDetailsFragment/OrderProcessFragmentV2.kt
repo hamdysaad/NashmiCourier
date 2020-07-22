@@ -86,7 +86,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     //payment vars
     private var isDeliveredToCustomer: Boolean? = false
     private var orderPaymentType: Int? = -1
-    private var isCash: Boolean? = true
     private var isPaid: Boolean? = false
 
     // order items vars
@@ -246,10 +245,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         isPaid = it?.order?.isPaid
         isDeliveredToCustomer = it?.order?.isDelivered
         orderPaymentType = it?.order?.paymentType
-        isCash = when (orderPaymentType) {
-            PaymentType.Cash -> true
-            else -> false
-        }
+
     }
 
     private fun initOrderItems() {
@@ -359,7 +355,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             if (it) {
                 isDeliveredToCustomer = true
                 getOrderDetails()
-                OrderAlertConfirmOrderDialog(requireContext()).showDialog()
             }
 
         })
@@ -368,10 +363,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             try {
                 if (Parser.getOrderId(it) == response?.order?.id) {
                     orderPaymentType = Parser.getPaymentType(it)
-                    isCash = when (orderPaymentType) {
-                        PaymentType.Cash -> true
-                        else -> false
-                    }
+
                 }
             } catch (ex: Exception) {
                 Sentry.captureException(ex)
@@ -382,6 +374,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             if (it) {
                 isPaid = true
                 ClientWalletInfoDialog(requireContext()).showDialog()
+                setUi()
             }
 
         })
@@ -408,26 +401,16 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             3 -> {
             }
             4 -> {
-                showIssueInvoiceBtn()
-                if (isDeliveredToCustomer == true) {
-                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-                    return
-                }
-
-                if (isPaid != true) {
-                    doToast(requireContext(), getString(R.string.ask_customer_to_pay))
-                    return
-                }
-                when (orderPaymentType) {
-                    PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
-                    else -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
-                }
-                ClientWalletInfoDialog(requireContext()).showDialog()
-
-
             }
 
             5 -> {
+                showIssueInvoiceBtn()
+
+
+                if (!checkPayment())
+                    return
+
+
             }
             6 -> {
                 //todo order grocery finishes at 5
@@ -448,10 +431,21 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         moveToNextStep()
     }
 
-    private fun showClientPaid() {
-        if (cv_info_process_order_final.visibility == View.VISIBLE)
-            cv_info_process_order_final.visibility = View.GONE
+    private fun checkPayment(): Boolean {
+        if (isPaid != true) {
+            if (orderPaymentType != PaymentType.Cash) {
+                doToast(requireContext(), getString(R.string.ask_customer_to_pay))
+                return false
+            }
+        }
+        return true
+    }
 
+    private fun showClientPaid() {
+        when (orderPaymentType) {
+            PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
+            PaymentType.Online -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
+        }
         includeOrderPayWalletStatus_final.visibility = View.VISIBLE
         cv_info_process_order_final.visibility = View.GONE
     }
@@ -480,10 +474,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         if (!response?.order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(response?.order?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading_final)
 
-        if (response?.order?.isDelivered == true)
-            showClientConfirmed()
-        if (response?.order?.isPaid == true)
+        if (isPaid == true && orderPaymentType != PaymentType.Cash)
             showClientPaid()
+
+        if (isDeliveredToCustomer == true)
+            showClientConfirmed()
     }
 
     private fun invokeSocket(Status: Int? = orderStatus) {
@@ -501,12 +496,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     return
             }
             5 -> {
-                if (isDeliveredToCustomer == false) {
-                    if (isCash == false || isPaid == true) {
-                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-                        return
-                    }
+                if (!checkPayment())
+                    return
+                if (isDeliveredToCustomer != true && orderPaymentType != PaymentType.Cash) {
+                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+                    return
                 }
+
                 if (isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
                                 ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                         || isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
