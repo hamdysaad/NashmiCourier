@@ -401,10 +401,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             3 -> {
             }
             4 -> {
+                showIssueInvoiceBtn()
+
             }
 
             5 -> {
                 showIssueInvoiceBtn()
+
 
 
                 checkPayment()
@@ -964,88 +967,85 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun showIssueInvoiceBtn() {
-        when (response?.order?.orderType) {
-            OrderType.NORMAL, OrderType.GROCERY, OrderType.PHARMACY -> {
-                ivIssueInvoice_final.visibility = View.VISIBLE
-                btn_cancel_order_order_process_final.setOnClickListener(null)
-                tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
-            }
+        ivIssueInvoice_final.visibility = View.VISIBLE
+        btn_cancel_order_order_process_final.setOnClickListener(null)
+        tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
+
+}
+
+private fun handleVisibilityRelatedToSlider() {
+    if (isExpanded!!) {
+        rvDetails_final.visibility = View.GONE
+        if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+            setOrderDetailsVisibility(false)
         }
-    }
-
-    private fun handleVisibilityRelatedToSlider() {
-        if (isExpanded!!) {
-            rvDetails_final.visibility = View.GONE
-            if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-                setOrderDetailsVisibility(false)
-            }
-            isExpanded = false
-        } else {
-            rvDetails_final.visibility = View.VISIBLE
-            if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-                setOrderDetailsVisibility(true)
-            }
-            isExpanded = true
+        isExpanded = false
+    } else {
+        rvDetails_final.visibility = View.VISIBLE
+        if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+            setOrderDetailsVisibility(true)
         }
+        isExpanded = true
+    }
+}
+
+private fun setOrderDetailsVisibility(isVisible: Boolean) {
+    rvDetails_final.background = ContextCompat.getDrawable(requireActivity(), R.drawable.solid_white_bg)
+    if (isVisible) {
+        extraStoreContainer_final.visibility = View.VISIBLE
+        rvExtraStoreItems_final.visibility = View.VISIBLE
+        tvProductsDummy_final.visibility = View.VISIBLE
+    } else {
+        extraStoreContainer_final.visibility = View.GONE
+        rvExtraStoreItems_final.visibility = View.GONE
+        tvProductsDummy_final.visibility = View.GONE
+    }
+}
+
+override fun onInfoWindowClick(marker: Marker?) {
+    when (marker?.tag) {
+        PICKUP_LOCATION_MARKER ->
+            loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.pickupLocation?.latitude, response?.order?.pickupLocation?.longitude)
+
+        DROP_OFF_LOCATION_MARKER ->
+            loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)
+
+
+    }
+}
+
+fun mapItems(oldItems: java.util.ArrayList<com.mnasat.nashmi.courier.model.newDriverStateResponse.Item?>?): MutableList<Item> {
+    val newItems: MutableList<Item> = mutableListOf()
+    oldItems?.forEach {
+        val item = Item()
+        item.quantity = it?.quantity
+        item.name = it?.name
+        item.extra = it?.isExtra
+        item.fromCatalog = it?.isFromCatalog
+        item.imageUrl = it?.imageUrl
+        newItems.add(item)
     }
 
-    private fun setOrderDetailsVisibility(isVisible: Boolean) {
-        rvDetails_final.background = ContextCompat.getDrawable(requireActivity(), R.drawable.solid_white_bg)
-        if (isVisible) {
-            extraStoreContainer_final.visibility = View.VISIBLE
-            rvExtraStoreItems_final.visibility = View.VISIBLE
-            tvProductsDummy_final.visibility = View.VISIBLE
-        } else {
-            extraStoreContainer_final.visibility = View.GONE
-            rvExtraStoreItems_final.visibility = View.GONE
-            tvProductsDummy_final.visibility = View.GONE
-        }
-    }
+    return newItems
+}
 
-    override fun onInfoWindowClick(marker: Marker?) {
-        when (marker?.tag) {
-            PICKUP_LOCATION_MARKER ->
-                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.pickupLocation?.latitude, response?.order?.pickupLocation?.longitude)
+interface OnOrderDetailsFragmentInteract {
+    fun onOrderDetailsFragmentInteract()
+    fun onOrderDetailsFragmentInteract(userData: Response)
+    fun onOrderDetailsFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?)
+    fun onOrderDetailsFragmentInteractRate(orderId: String?, userId: String?, userName: String?, userProfileImage: String?)
+}
 
-            DROP_OFF_LOCATION_MARKER ->
-                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)
+override fun onSocketInvokeSuccess() {
+    Log.d("TestingInvoke", "Success")
+    pleaseWaitDialog?.show()
+    Handler().postDelayed({
+        mainActivityViewModel.getNewDriverState(response?.order?.id!!)
+    }, 1500)
+}
 
 
-        }
-    }
-
-    fun mapItems(oldItems: java.util.ArrayList<com.mnasat.nashmi.courier.model.newDriverStateResponse.Item?>?): MutableList<Item> {
-        val newItems: MutableList<Item> = mutableListOf()
-        oldItems?.forEach {
-            val item = Item()
-            item.quantity = it?.quantity
-            item.name = it?.name
-            item.extra = it?.isExtra
-            item.fromCatalog = it?.isFromCatalog
-            item.imageUrl = it?.imageUrl
-            newItems.add(item)
-        }
-
-        return newItems
-    }
-
-    interface OnOrderDetailsFragmentInteract {
-        fun onOrderDetailsFragmentInteract()
-        fun onOrderDetailsFragmentInteract(userData: Response)
-        fun onOrderDetailsFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?)
-        fun onOrderDetailsFragmentInteractRate(orderId: String?, userId: String?, userName: String?, userProfileImage: String?)
-    }
-
-    override fun onSocketInvokeSuccess() {
-        Log.d("TestingInvoke", "Success")
-        pleaseWaitDialog?.show()
-        Handler().postDelayed({
-            mainActivityViewModel.getNewDriverState(response?.order?.id!!)
-        }, 1500)
-    }
-
-
-    override fun onSocketInvokeFailed() {
-        Log.d("TestingInvoke", "Failed")
-    }
+override fun onSocketInvokeFailed() {
+    Log.d("TestingInvoke", "Failed")
+}
 }
