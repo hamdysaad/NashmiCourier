@@ -1046,7 +1046,5 @@ override fun onSocketInvokeSuccess() {
 
 
 override fun onSocketInvokeFailed() {
-    doToast(requireContext(), "Socket invoke error")
-
 }
 }
