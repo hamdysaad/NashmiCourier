@@ -6,6 +6,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.os.Bundle
@@ -38,6 +39,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
+import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.Config.MAX_VOICE_NOTE
 import com.mnasat.nashmi.courier.utilis.DateUtils.toTimer
@@ -671,6 +673,17 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         } catch (e: Exception) {
 
         }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            REQUEST_CALL_PERMISSIONS -> makeCallInFragment(requireActivity(), orderDetails?.order?.buyerInfo?.phoneNumber!!, this@ChatFragment)
+            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
+            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
+            REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED
+        }
+
     }
 
     interface OnChatFragmentInteract {
