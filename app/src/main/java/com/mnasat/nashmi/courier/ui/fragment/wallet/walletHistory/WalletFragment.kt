@@ -183,7 +183,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                     }
                 }
             }
-            if (walletValue == 0.0) {
+            if (walletValue <= 0.0) {
                 doToast(requireContext(), requireContext().getString(R.string.not_enough_balance))
                 return@Observer
             }

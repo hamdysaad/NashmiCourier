@@ -97,15 +97,15 @@ class ConfirmTransactionFragment : BaseFragment() {
     }
 
     private fun validate(): Boolean {
-        if (walletValue == 0.0) {
-            doToast(context!!, getString(R.string.not_enough_balance))
+        if (walletValue <= 0.0) {
+            doToast(requireContext(), getString(R.string.not_enough_balance))
             return false
         }
         if (rootview.etAmount.text.isEmpty()) {
             rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
-        if (Integer.parseInt(rootview.etAmount.text.toString()).equals(0)) {
+        if (Integer.parseInt(rootview.etAmount.text.toString()) == 0 ) {
             rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
