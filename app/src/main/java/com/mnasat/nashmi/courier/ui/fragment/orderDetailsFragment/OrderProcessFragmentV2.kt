@@ -407,8 +407,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 showIssueInvoiceBtn()
 
 
-                if (!checkPayment())
-                    return
+                checkPayment()
 
 
             }
