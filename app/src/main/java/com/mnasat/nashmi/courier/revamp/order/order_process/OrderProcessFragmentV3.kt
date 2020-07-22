@@ -328,10 +328,10 @@ class OrderProcessFragmentV3 : androidx.fragment.app.Fragment()
         model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             Log.d(TAG, "Socket: userOrderPaidConfirmation")
             try {
-                if (it == true)
+                /*if (it == true)
                     isPaid = true
 
-                ClientWalletInfoDialog(requireContext()).showDialog()
+                ClientWalletInfoDialog(requireContext()).showDialog()*/
 
 //            includeOrderPayWalletStatus.visibility = View.VISIBLE
                 // load data again from server

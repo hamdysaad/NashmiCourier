@@ -60,8 +60,8 @@ class ChangeDriverStatusCustomDialog {
 
         btnNo?.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
+                dialog?.dismiss()
                 changeStatusListener.onUpdateOrderCanceled()
-                dialog!!.dismiss()
             }else{
                 Toast.makeText(activity,activity.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }
@@ -71,8 +71,8 @@ class ChangeDriverStatusCustomDialog {
 
         btnDone?.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
-                changeStatusListener.changeStatus(id)
                 dialog?.dismiss()
+                changeStatusListener.changeStatus(id)
             }else{
                 Toast.makeText(activity,activity.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
             }

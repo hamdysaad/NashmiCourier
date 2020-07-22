@@ -302,7 +302,17 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
     }
 
     fun finishOrder() {
+        orderProcess.finishOrder()
     }
 
+
+    fun reset(){
+        userOrderPaidConfirmation.value = null
+        orderDeliveredConfirmation.value = null
+    }
+
+    fun refreshOrder() {
+        orderModel?.id?.let { initializeOrder(it) }
+    }
 
 }

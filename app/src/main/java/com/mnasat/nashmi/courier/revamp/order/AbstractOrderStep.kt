@@ -9,7 +9,7 @@ import timber.log.Timber
 
 abstract class AbstractOrderStep(var orderModel: OrderModel?, val orderRepo: OrderRepo) {
 
-     var orderType: OrderType ? = null
+     var orderType: OrderType  = orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
 
     fun updateState(): LiveData<Resource<OrderModel?>> {
 

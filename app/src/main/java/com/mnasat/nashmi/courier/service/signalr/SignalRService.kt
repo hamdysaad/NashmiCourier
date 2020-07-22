@@ -22,6 +22,7 @@ import io.reactivex.Single
 import io.reactivex.functions.Action
 import io.reactivex.subjects.PublishSubject
 import kotlinx.android.synthetic.main.custom_dialog_change_password.view.*
+import kotlinx.coroutines.CoroutineScope
 import timber.log.Timber
 import javax.inject.Singleton
 
@@ -41,10 +42,9 @@ import javax.inject.Singleton
 class SignalRService private constructor() {
 
 
-
     private lateinit var hubConnection: com.microsoft.signalr.HubConnection
 
-    val receivedOrder by lazy {MutableLiveData<OrderModel?>()}
+    val receivedOrder by lazy { MutableLiveData<OrderModel?>() }
 
     val receiveMessage by lazy { PublishSubject.create<JsonObject>() }
 
@@ -53,20 +53,20 @@ class SignalRService private constructor() {
     val orderHitMap by lazy { PublishSubject.create<JsonObject>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject>() }
 
-    val orderDismissed by lazy {MutableLiveData<String?>() }
-    val orderedCanceled by lazy { MutableLiveData<String?>()}
+    val orderDismissed by lazy { MutableLiveData<String?>() }
+    val orderedCanceled by lazy { MutableLiveData<String?>() }
 
-    val storeOrderCanceled by lazy {MutableLiveData<Boolean?>() }
+    val storeOrderCanceled by lazy { MutableLiveData<Boolean?>() }
     val invoiceIssued by lazy { MutableLiveData<Resource<JsonObject?>>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject>() }
     val closeOrderBySystem by lazy { MutableLiveData<Boolean?>() }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject>() }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject>() }
     val removeOrderFromListQueue by lazy { MutableLiveData<String?>() }
-    val itemAddedToListQueue by lazy {  MutableLiveData<JsonObject?>() }
-    val addToOrderQueue by lazy { MutableLiveData<OrderModel?>()}
-    val addToHitMap by lazy {  MutableLiveData<MutableMap<String, LatLng>?>() }
-    val driverAcceptedOrder by lazy {MutableLiveData<Resource<Boolean?>>()}
+    val itemAddedToListQueue by lazy { MutableLiveData<JsonObject?>() }
+    val addToOrderQueue by lazy { MutableLiveData<OrderModel?>() }
+    val addToHitMap by lazy { MutableLiveData<MutableMap<String, LatLng>?>() }
+    val driverAcceptedOrder by lazy { MutableLiveData<Resource<Boolean?>>() }
     val userOrderDeliveredConfirmation by lazy { MutableLiveData<JsonObject>() }
     val userOrderPaymentTypeUpdated by lazy { PublishSubject.create<JsonObject>() }
     val userOrderPaidConfirmation by lazy { MutableLiveData<JsonObject>() }
@@ -97,7 +97,7 @@ class SignalRService private constructor() {
         try {
             if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
                 hubConnection.invoke(event, parameters)
-                Log.e(SOCKET_TAG, "invoke Successfully : $event")
+                Timber.e("$SOCKET_TAG invoke Successfully : $event")
             } else {
                 openSocket()
             }
@@ -109,7 +109,7 @@ class SignalRService private constructor() {
 
     private fun onInvokeError(e: RuntimeException) {
         e.printStackTrace()
-        Log.e(SOCKET_TAG, "invoke failed")
+        Timber.e("$SOCKET_TAG invoke failed")
         openSocket()
     }
 
@@ -135,7 +135,7 @@ class SignalRService private constructor() {
 
     internal fun subscribeAction1Object(event: String, callback: Action1<Any>) {
         hubConnection.on(event, callback, Any::class.java)
-        Timber.e( "subscribe=$event")
+        Timber.e("subscribe=$event")
     }
 
 
@@ -160,7 +160,7 @@ class SignalRService private constructor() {
         }
 
         hubConnection.onClosed {
-            Log.e(SOCKET_TAG, "connection closed")
+            Timber.e("%s connection closed", SOCKET_TAG)
             openSocket()
             connected.postValue(false)
         }
@@ -175,43 +175,29 @@ class SignalRService private constructor() {
     }
 
 
- fun closeSocket(onClose : () -> Unit) {
-        hubConnection.stop()
-     hubConnection.onClosed{
-         onClose.invoke()
-     }
-    }
-
-
-
-    fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit , count : Int = 0) {
-
-
-        Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}" )
+    fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit, count: Int = 0) {
 
         try {
-            if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
-                hubConnection.invoke(event, parameters)
-                onSuccess.invoke()
-                return
-            } else {
-                Timber.e("$SOCKET_TAG socket not connected : $event")
+            hubConnection.invoke(event, parameters)
+            Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
+            onSuccess.invoke()
+            return
 
-                if(count > 10){
-                    onError.invoke(null)
-                    return
-                }
-
-                openSocket()
-                invokeMethod(event , parameters , onSuccess , onError ,  count + 1)
-
-            }
         } catch (e: RuntimeException) {
             e.printStackTrace()
-            onError.invoke(e.message)
-            openSocket()
-            invokeMethod(event , parameters , onSuccess , onError , count + 1)
+//            openSocket()
+//            invokeMethod(event , parameters , onSuccess , onError , count + 1)
 
+            Timber.e("$SOCKET_TAG socket not connected : $event")
+
+            if (count > 10) {
+                onError.invoke(null)
+                return
+            }
+
+            openSocket()
+
+            invokeMethod(event, parameters, onSuccess, onError, count + 1)
         }
 
     }

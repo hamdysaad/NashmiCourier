@@ -136,59 +136,68 @@ class OrderRepo(
     fun invokeOrderUpdateStatus(updateOrderStatusModel : UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
 
 
+
+
+
         val liveData = MediatorLiveData<Resource<OrderModel?>>()
 
         liveData.postValue(Resource.loading(null))
 
+        var counter : CountDownTimer ? = null
 
 
-        val counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
-            override fun onFinish() {
-                liveData.postValue(Resource.error<OrderModel?>(null , null ))
+        GlobalScope.launch(contextProviders.IO) {
+
+
+            GlobalScope.launch(contextProviders.Main) {
+
+                counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
+                    override fun onFinish() {
+                        liveData.postValue(Resource.error<OrderModel?>(null , null ))
+                    }
+
+                    override fun onTick(millisUntilFinished: Long) {}
+                }
             }
 
-            override fun onTick(millisUntilFinished: Long) {}
+
+            liveData.postValue(Resource.loading(null))
+
+
+            val orderStatusUpdated = signalRService.orderStatusUpdated
+
+            signalRService.invokeMethod(event = UPDATE_ORDER_STATE, parameters = updateOrderStatusModel, onSuccess = {
+
+                counter?.cancel()
+                counter?.start()
+
+                GlobalScope.launch(contextProviders.Main) {
+                    liveData.removeSource(orderStatusUpdated)
+                    liveData.addSource(orderStatusUpdated) {
+                        counter?.cancel()
+                        liveData.removeSource(orderStatusUpdated)
+                        if (it.status == Status.SUCCESS) {
+                            liveData.postValue( Resource.success(it.data) )
+                        } else
+                            liveData.postValue(Resource.error<OrderModel?>(null , null ))
+                    }
+                }
+
+            }, onError = {
+                liveData.postValue(Resource.error(it))
+                counter?.cancel()
+            })
+
         }
-
-
-        liveData.postValue(Resource.loading(null))
-
-
-        val orderStatusUpdated = signalRService.orderStatusUpdated
-
-        signalRService.invokeMethod(event = UPDATE_ORDER_STATE, parameters = updateOrderStatusModel, onSuccess = {
-
-            counter.cancel()
-            counter.start()
-
-            liveData.removeSource(orderStatusUpdated)
-
-            liveData.addSource(orderStatusUpdated) {
-
-                counter.cancel()
-
-                liveData.removeSource(orderStatusUpdated)
-
-                if (it.status == Status.SUCCESS) {
-                    liveData.postValue( Resource.success(it.data) )
-                } else
-                    liveData.postValue(Resource.error<OrderModel?>(null , null ))
-            }
-
-        }, onError = {
-            liveData.postValue(Resource.error(it))
-            counter.cancel()
-        })
-
 
         return liveData
 
     }
 
 
-    fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<Resource<JsonObject?>>  {
+    fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<Resource<Boolean?>>  {
 
-        val liveData = MediatorLiveData<Resource<JsonObject?>>()
+        val liveData = MediatorLiveData<Resource<Boolean?>>()
 
         liveData.postValue(Resource.loading(null))
 
@@ -196,7 +205,7 @@ class OrderRepo(
 
         val counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
             override fun onFinish() {
-                liveData.postValue(Resource.error<JsonObject?>(null , null ))
+                liveData.postValue(Resource.error<Boolean?>(null , null ))
             }
 
             override fun onTick(millisUntilFinished: Long) {}
@@ -211,9 +220,10 @@ class OrderRepo(
         signalRService.invokeMethod(event = ISSUE_INVOICE, parameters = it, onSuccess = {
 
             counter.cancel()
-            counter.start()
 
-            liveData.removeSource(orderStatusUpdated)
+            liveData.postValue( Resource.success(true) )
+
+            /*liveData.removeSource(orderStatusUpdated)
 
             liveData.addSource(orderStatusUpdated) {
 
@@ -225,7 +235,7 @@ class OrderRepo(
                     liveData.postValue( Resource.success(it.data) )
                 } else
                     liveData.postValue(Resource.error<JsonObject?>(null , null ))
-            }
+            }*/
 
         }, onError = {
             liveData.postValue(Resource.error(it))

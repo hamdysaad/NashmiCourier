@@ -127,16 +127,23 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
                 Status.LOADING -> showDialogLoading()
 
-                Status.SUCCESS -> {activity?.onBackPressed()}
+                Status.SUCCESS -> {goBack()}
 
                 Status.ERROR -> showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
                     model.resendIssueInvoice()
                 }
-
             }
 
         })
     }
+
+    private fun goBack() {
+        when (activity) {
+            is MainActivity -> (activity as MainActivity).removeFragment(this)
+            else -> (activity as OrderDetailsActivity).removeFragment(this)
+        }
+    }
+
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)

@@ -19,8 +19,8 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
     //r E/testSocket: USER_ORDER__PAID_CONFIRMATION listener={"orderId":"cd862bda-ff76-445e-9570-f8d73e965ee6","isPaid":null}
 
-    val orderPaidConfirmation = MediatorLiveData<Boolean?>()
-    val orderDeliveredConfirmation = MediatorLiveData<Boolean?>()
+    val orderPaidConfirmation = MediatorLiveData<AbstractOrderStep?>()
+    val orderDeliveredConfirmation = MediatorLiveData<AbstractOrderStep?>()
 
     init {
 
@@ -28,13 +28,13 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         orderPaidConfirmation.addSource(isPaidConfirmation){
 
-            val isPaid = it.get("orderId")?.toString().equals(currentStep?.orderModel?.id)
+            val isPaid = it.getAsJsonPrimitive("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
 
             if(isPaid){
                 currentStep?.orderModel?.isPaid = true
             }
 
-            orderPaidConfirmation.postValue(isPaid)
+            orderPaidConfirmation.postValue(currentStep)
 
         }
 
@@ -42,13 +42,13 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation){
 
-            val isDelivered = it.get("orderId")?.toString().equals(currentStep?.orderModel?.id)
+            val isDelivered = it.get("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
 
             if(isDelivered){
                 currentStep?.orderModel?.isDelivered = true
             }
 
-            orderDeliveredConfirmation.postValue(isDelivered)
+            orderDeliveredConfirmation.postValue(currentStep)
 
 
         }
@@ -78,6 +78,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
             if(it.status == Status.SUCCESS){
                 currentStep = nextStep
                 orderModel?.orderStatus = currentStep?.getOrderStateEnum()?.status
+                currentStep?.orderType = orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
                 liveData.value = Resource.success(currentStep)
             }else{
                 liveData.value = Resource(it.status , null , it.message)
@@ -110,25 +111,11 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         }
 
-
-        currentStep?.orderType =  when(orderModel?.orderType){
-
-            OrderType.NORMAL.type -> OrderType.NORMAL
-            OrderType.GROCERY.type -> OrderType.GROCERY
-            OrderType.MERCHANT.type -> OrderType.MERCHANT
-            OrderType.PACKAGE.type -> OrderType.PACKAGE
-            OrderType.SEARCH.type -> OrderType.SEARCH
-            OrderType.PHARMACY.type -> OrderType.PHARMACY
-            OrderType.SERVE.type -> OrderType.SERVE
-
-            else -> OrderType.NORMAL
-        }
-
+        currentStep?.orderType =  orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
 
         return Resource(it.status , currentStep , it.message)
 
     }
-
 
 
     fun sendIssueInvoice(issueInvoiceModel : IssueInvoiceModel):  MediatorLiveData<Resource<AbstractOrderStep?>> {
@@ -144,7 +131,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
         }
 
         //Invoke send Issue invoice
-        Timber.e("updateState getOrder()?.id ${orderModel?.id}")
+        Timber.e("sendIssueInvoice getOrder()?.id ${orderModel?.id}")
 
         //Socket invoke method
         val orderStatusUpdated =  orderRepo.invokeSendIssueInvoice(issueInvoiceModel.apply {
@@ -155,7 +142,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
             if(it.status == Status.SUCCESS){
                 orderModel?.orderStatus = currentStep?.getOrderStateEnum()?.status
-                orderModel?.deliveryFee = issueInvoiceModel.invoicePrice?.toDouble()
+                orderModel?.price = issueInvoiceModel.invoicePrice?.toDouble()
                 liveData.value = Resource.success(currentStep)
             }else{
                 liveData.value = Resource(it.status , null , it.message)
@@ -163,6 +150,10 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
         }
 
         return liveData
+    }
+
+    fun finishOrder() {
+        currentStep?.orderModel = null
     }
 
 

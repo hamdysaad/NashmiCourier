@@ -20,6 +20,19 @@ open class OrderModel {
         return round(distanceToPickup, 1).toString()
     }
 
+    fun getOrderTypeEnum(): OrderType = when(orderType){
+
+        OrderType.NORMAL.type -> OrderType.NORMAL
+        OrderType.GROCERY.type -> OrderType.GROCERY
+        OrderType.MERCHANT.type -> OrderType.MERCHANT
+        OrderType.PACKAGE.type -> OrderType.PACKAGE
+        OrderType.SEARCH.type -> OrderType.SEARCH
+        OrderType.PHARMACY.type -> OrderType.PHARMACY
+        OrderType.SERVE.type -> OrderType.SERVE
+
+        else -> OrderType.NORMAL
+    }
+
     var distanceToPickup: Float = 0f
 
     var buyerInfo : BuyerInfoModel ?= null
@@ -56,7 +69,7 @@ open class OrderModel {
 
      val distance: Double? = null
 
-     val price: Double? = null
+     var price: Double? = null
 
      var deliveryFee: Double? = null
 

@@ -24,9 +24,11 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.google.gson.Gson
+import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -36,6 +38,8 @@ import com.mnasat.nashmi.courier.utilis.NotificationType.CHAT_SUPPORT_MESSAGE
 import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.utilis.NotificationType.USER_ORDER_DELIVERED_CONFIRMATION
+import com.mnasat.nashmi.courier.utilis.NotificationType.USER_ORDER__PAID_CONFIRMATION
 import timber.log.Timber
 
 //import io.intercom.android.sdk.push.IntercomPushClient
@@ -159,8 +163,33 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         /*Order recieve Confirmed  D/FCM Service: Message data : {orderId=cd862bda-ff76-445e-9570-f8d73e965ee6, notificationType=18} */
+        if (remoteMessage.data["notificationType"] == USER_ORDER_DELIVERED_CONFIRMATION) {
+            try {
 
-        if (remoteMessage!!.data.isNotEmpty()) {
+                onUserOrderRecieveConfirmation(remoteMessage.data["orderId"])
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
+
+        /*USER_ORDER__PAID_CONFIRMATION*/
+        if (remoteMessage.data["notificationType"] == USER_ORDER__PAID_CONFIRMATION) {
+            try {
+
+                onUserOrderPaid(remoteMessage.data["orderId"])
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
+
+
+        if (remoteMessage?.data.isNotEmpty()) {
             Log.d(TAG, "Message data : " + remoteMessage.data)
             sendNotification(remoteMessage)
         }
@@ -172,6 +201,20 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
 
+    }
+
+    private fun onUserOrderRecieveConfirmation(orderId: String?) {
+//        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
+        SignalRService.getInstance()?.userOrderDeliveredConfirmation?.postValue(JsonObject().apply { addProperty("orderId" , orderId) })
+//        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
+//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
+    }
+
+    private fun onUserOrderPaid(orderId: String?) {
+//        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
+        SignalRService.getInstance()?.userOrderPaidConfirmation?.postValue(JsonObject().apply { addProperty("orderId" , orderId) })
+//        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
+//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
 
 
