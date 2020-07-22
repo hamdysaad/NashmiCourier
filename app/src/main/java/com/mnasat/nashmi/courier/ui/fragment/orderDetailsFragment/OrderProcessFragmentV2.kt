@@ -137,6 +137,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (!this::rootView.isInitialized)
+            return
         backPressedDispatcher()
         observeSocketResponses()
         observeFCMOrderCancelledBySystem()
