@@ -1041,10 +1041,11 @@ override fun onSocketInvokeSuccess() {
     pleaseWaitDialog?.show()
     Handler().postDelayed({
         mainActivityViewModel.getNewDriverState(response?.order?.id!!)
-    }, 1500)
+    }, 2000)
 }
 
 
 override fun onSocketInvokeFailed() {
+    Log.d("TestingInvoke", "Failed")
 }
 }
