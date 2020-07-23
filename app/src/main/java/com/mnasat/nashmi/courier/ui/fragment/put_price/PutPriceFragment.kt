@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.put_price
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -214,8 +215,16 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 //        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
-            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@PutPriceFragment)
-            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@PutPriceFragment, 0)
+            REQUEST_EXTERNAL_STORE -> {
+                if (grantResults.isNotEmpty()
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+                    askForCameraPermissionInFragment(requireActivity(), this@PutPriceFragment)
+            }
+            REQUEST_CAMERA_PERMISSION -> {
+                if (grantResults.isNotEmpty()
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+                EasyImage.openCameraForImage(this@PutPriceFragment, 0)
+            }
         }
     }
 
