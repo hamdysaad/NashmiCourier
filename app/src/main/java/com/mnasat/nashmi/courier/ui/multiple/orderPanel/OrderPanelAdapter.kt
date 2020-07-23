@@ -78,6 +78,9 @@ class OrderPanelAdapter(
                 OrderType.SEARCH -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_selective_yellow_view)
                 }
+                OrderType.NORMAL -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_selective_yellow_view)
+                }
                 OrderType.MERCHANT -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_merchant_view)
                 }
