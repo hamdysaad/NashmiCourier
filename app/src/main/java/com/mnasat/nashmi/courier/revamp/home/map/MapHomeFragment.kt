@@ -562,7 +562,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
 
         model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-            if(it == true)
+            if(it?.equals(model.orderModel?.id) == true)
                 dismissOrderView()
         })
 

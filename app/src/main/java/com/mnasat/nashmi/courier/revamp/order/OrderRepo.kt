@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
 import com.mnasat.nashmi.courier.revamp.home.order_details.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueRequest
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
+import com.mnasat.nashmi.courier.revamp.socket.io.SocketIo
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
@@ -23,6 +24,7 @@ import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 class OrderRepo(
         val apiService: ApiService,
@@ -76,8 +78,6 @@ class OrderRepo(
     }
 
     fun acceptOrderSocket(req: AcceptOrderSocketReq): MutableLiveData<Resource<String?>> {
-
-
 
         val liveData = MediatorLiveData<Resource<String?>>()
 

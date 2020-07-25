@@ -87,6 +87,7 @@ import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
@@ -101,6 +102,7 @@ import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.android.synthetic.main.nav_header_main.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 import kotlin.coroutines.CoroutineContext
@@ -143,8 +145,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener {
 
-    val model by viewModel<HomeViewModel> ()
+    init {
+        SignalRService.createInstance()
+    }
 
+
+    val model by viewModel<HomeViewModel> ()
+    val sharedViewModel by viewModel<SharedViewModel>()
+    val authViewModel by viewModel<AuthViewModel>()
+    val mainActivityViewModel: MainActivityViewModel by viewModel()
+    val orderProcessViewModel: OrderProcessViewModel  by viewModel()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
 
 
@@ -394,13 +404,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private lateinit var remoteConfig: FirebaseRemoteConfig
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
-    val mainActivityViewModel: MainActivityViewModel by viewModel()
-    lateinit var orderProcessViewModel: OrderProcessViewModel
     var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
-    private lateinit var sharedViewModel: SharedViewModel
-    private lateinit var authViewModel: AuthViewModel
 
 
     var runningOrders = 0
@@ -411,14 +417,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var clChangeLang: ConstraintLayout? = null
     var clNameHeader: ConstraintLayout? = null
 
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         instance = this
-
-        orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
-        sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
-        authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
         job = Job()
 
@@ -454,7 +458,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         observeSupportNotifications()
         addSideMenuListeners()
         loadInitialAPI()
-//        SignalRService.createInstance()
 
         //TODO()register broadcast here
 //        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -1267,6 +1270,28 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             putString(ORDER_ID_LIST_QUEUE, orderId)
             putBoolean(ORDER_IS_FROM_QUEUE, true)
         })
+    }
+
+
+    fun showDialogRating(order: OrderModel?) {
+        checkInternetConnection {
+
+            val rateDialog = RateDialog()
+
+            val username = order?.buyerInfo?.fullName
+
+            val userProfileImage = order?.buyerInfo?.profilePictureUrl
+
+            username?.let {
+                userProfileImage?.let { it1 ->
+                    rateDialog.showDialog(this, it, it1, object : RateDialog.RateDialogListener {
+                        override fun onSendRate(rateInfo: RateInfo) {
+                            callRateUser(rateInfo)
+                        }
+                    })
+                }
+            }
+        }
     }
 }
 

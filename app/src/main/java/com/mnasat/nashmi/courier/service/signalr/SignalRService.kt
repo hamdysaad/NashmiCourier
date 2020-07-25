@@ -1,7 +1,9 @@
 package com.mnasat.nashmi.courier.service.signalr
 
+import android.annotation.SuppressLint
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
@@ -14,16 +16,22 @@ import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.FailedMessage
+import com.mnasat.nashmi.courier.service.refreshAccessToken
+import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
+import com.mnasat.nashmi.courier.service.signalr.extenstions.removeAllMethod
+import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
+import com.mnasat.nashmi.courier.utilis.syncRefreshToken
 import io.reactivex.Single
 import io.reactivex.functions.Action
 import io.reactivex.subjects.PublishSubject
 import kotlinx.android.synthetic.main.custom_dialog_change_password.view.*
-import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.*
 import timber.log.Timber
+import java.util.concurrent.ExecutionException
 import javax.inject.Singleton
 
 
@@ -39,10 +47,12 @@ import javax.inject.Singleton
 2020-07-16 22:48:48.566 3868-3868/com.mnasat.nashmi.courier V/orderQueueTest: ADD_TO_ORDER_QUEUE
 * */
 
-class SignalRService private constructor() {
+class SignalRService{
 
 
-    private lateinit var hubConnection: com.microsoft.signalr.HubConnection
+    private var socketStatus: SocketStatus ? = null
+
+    private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
     val receivedOrder by lazy { MutableLiveData<OrderModel?>() }
 
@@ -56,10 +66,10 @@ class SignalRService private constructor() {
     val orderDismissed by lazy { MutableLiveData<String?>() }
     val orderedCanceled by lazy { MutableLiveData<String?>() }
 
-    val storeOrderCanceled by lazy { MutableLiveData<Boolean?>() }
+    val storeOrderCanceled by lazy { MutableLiveData<String?>() }
     val invoiceIssued by lazy { MutableLiveData<Resource<JsonObject?>>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject>() }
-    val closeOrderBySystem by lazy { MutableLiveData<Boolean?>() }
+    val closeOrderBySystem by lazy { MutableLiveData<String?>() }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject>() }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject>() }
     val removeOrderFromListQueue by lazy { MutableLiveData<String?>() }
@@ -79,13 +89,16 @@ class SignalRService private constructor() {
 
         //start service from any activity
         @Synchronized
-        fun getInstance(): SignalRService? {
+        fun createInstance() {
+            Timber.e("createInstance")
             if (instance == null) {
                 instance = SignalRService()
                 instance?.openSocket()
             }
-            return instance
         }
+
+
+        fun getInstance(): SignalRService? = instance
     }
 
 
@@ -95,8 +108,8 @@ class SignalRService private constructor() {
         FailedMessage.parameters = parameters
 
         try {
-            if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
-                hubConnection.invoke(event, parameters)
+            if (hubConnection?.connectionState == HubConnectionState.CONNECTED) {
+                hubConnection?.invoke(event, parameters)
                 Timber.e("$SOCKET_TAG invoke Successfully : $event")
             } else {
                 openSocket()
@@ -119,32 +132,37 @@ class SignalRService private constructor() {
             return
         }
 
-        if (hubConnection.connectionState == HubConnectionState.CONNECTED)
-            hubConnection.invoke(FailedMessage.event, FailedMessage.parameters)
+        if (hubConnection?.connectionState == HubConnectionState.CONNECTED)
+            hubConnection?.invoke(FailedMessage.event, FailedMessage.parameters)
         FailedMessage.clear()
     }
 
 
     internal inline fun <reified T> subscribe(event: String, callback: Action1<T>) {
 
-        hubConnection.on(event, callback, T::class.java)
+        hubConnection?.on(event, callback, T::class.java)
         Log.e(SOCKET_TAG, "subscribe=$event")
 
     }
 
 
-    internal fun subscribeAction1Object(event: String, callback: Action1<Any>) {
-        hubConnection.on(event, callback, Any::class.java)
-        Timber.e("subscribe=$event")
+    fun remove(event: String) {
+        Timber.e("remove method  $event")
+        hubConnection?.remove(event)
+
     }
 
 
-    @Synchronized
+    internal fun subscribeAction1Object(event: String, callback: Action1<Any>) {
+        hubConnection?.on(event, callback, Any::class.java)
+        Timber.e("subscribe=$event")
+    }
+
     fun openSocket() {
+
+        Timber.e("openSocket")
+
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
-
-
-
 
         try {
 
@@ -153,37 +171,36 @@ class SignalRService private constructor() {
                     .shouldSkipNegotiate(true)
                     .build()
 
-            hubConnection.keepAliveInterval = 10000000  // 1000 seconds
-            hubConnection.serverTimeout = 10000000      // 1000 seconds
+            hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
+            hubConnection?.serverTimeout = 10000000      // 1000 seconds
 
-            hubConnection.start().blockingAwait()
-
-
-            hubConnection.onClosed {
-                Timber.e("%s connection closed", SOCKET_TAG)
-                openSocket()
-                connected.postValue(false)
-            }
-            connected.postValue(true)
-            initialListener()
-
+            hubConnection?.start()?.blockingAwait()
 
         } catch (e: Exception) {
             e.printStackTrace()
         }
 
+        hubConnection?.onClosed {
+            Timber.e("%s connection closed", SOCKET_TAG)
+            openSocket()
+            connected.postValue(false)
+        }
+        connected.postValue(true)
+        initialListener()
+
     }
 
 
     fun closeSocket() {
-        hubConnection.stop()
+        hubConnection?.stop()
     }
 
 
+    @Synchronized
     fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit, count: Int = 0) {
 
         try {
-            hubConnection.invoke(event, parameters)
+            hubConnection?.invoke(event, parameters)
             Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
             onSuccess.invoke()
             return

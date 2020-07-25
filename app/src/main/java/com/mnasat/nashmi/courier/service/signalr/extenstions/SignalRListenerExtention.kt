@@ -115,29 +115,36 @@ private fun SignalRService.orderDecline() {
 }
 
 private fun SignalRService.orderDismissed() {
-    subscribe<String>(SocketMethodListener.ORDERED_DISMISSED.method, Action1 {
-        Timber.e("$SOCKET_TAG ORDERED_DISMISSED listener=$it")
-        orderDismissed.postValue(it)
+    subscribe<Any>(SocketMethodListener.ORDERED_DISMISSED.method, Action1 {
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.ORDERED_DISMISSED.method} listener = ${Gson().toJson(it)}")
+        if(it is String)
+            orderDismissed.postValue(it)
 
     })
 }
 
 private fun SignalRService.orderedCanceled() {
-    subscribe<JsonObject>(SocketMethodListener.ORDERED_CANCELED.method, Action1 {
+    subscribe<Any>(SocketMethodListener.ORDERED_CANCELED.method, Action1 {
         Timber.e("$SOCKET_TAG ORDERED_CANCELED listener=$it")
 
-        if(it is JsonObject){
-            orderedCanceled.postValue(it.get("orderId")?.asString)
+        if(it is String){
+            orderedCanceled.postValue(it)
         }
 
     })
 }
 
 private fun SignalRService.storeOrderCanceled() {
-    subscribe<JsonObject>(SocketMethodListener.STORE_ORDER_CANCELED.method, Action1 {
+    subscribe<Any>(SocketMethodListener.STORE_ORDER_CANCELED.method, Action1 {
+
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.STORE_ORDER_CANCELED.method} listener=$it")
+
         try {
-            Timber.e("$SOCKET_TAG ${SocketMethodListener.STORE_ORDER_CANCELED.method} listener=$it")
-            storeOrderCanceled.postValue(true)
+
+            if(it is String){
+                storeOrderCanceled.postValue(it)
+            }
+
         }catch (ex: Exception){
             ex.printStackTrace()
         }
@@ -167,11 +174,15 @@ private fun SignalRService.invoiceIssuedUpdated() {
 }
 
 private fun SignalRService.closeOrderBySystem() {
-    subscribe<JsonObject>(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method, Action1 {
+    subscribe<Any>(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method, Action1 {
+
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method} listener=$it")
 
         try {
-            Timber.e("$SOCKET_TAG ${SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method} listener=$it")
-            closeOrderBySystem.postValue(true)
+            if(it is String){
+                closeOrderBySystem.postValue(it)
+            }
+
         }catch (ex : Exception){
             ex.printStackTrace()
         }
@@ -194,10 +205,12 @@ private fun SignalRService.receiveListQueue() {
 }
 
 private fun SignalRService.removeOrderFromListQueue() {
-    subscribe<JsonObject>(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method, Action1 {
-        Timber.e("$SOCKET_TAG REMOVE_ORDER_FROM_LIST_QUEUE listener=$it")
+    subscribe<Any>(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method, Action1 {
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method} listener = $${Gson().toJson(it)}")
         try {
-            removeOrderFromListQueue.postValue(it.get("orderId").asString)
+
+            if(it is JsonObject)
+                removeOrderFromListQueue.postValue(it.get("orderId").asString)
         }catch (ex : Exception){
             ex.printStackTrace()
         }
@@ -287,11 +300,38 @@ private fun SignalRService.userOrderPaidConfirmation() {
 private fun SignalRService.subscribeSocketError() {
     subscribe(SocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
         val errorType = infoObject.get("errorType").asInt
-        if (errorType == INVALID_TOKEN) {
+       /* if (errorType == INVALID_TOKEN) {
             GlobalScope.launch(Dispatchers.Main) {
                 refreshAccessToken()
                 openSocket()
             }
-        }
+        }*/
     })
+}
+ fun SignalRService.removeAllMethod() {
+
+     remove(SocketMethodListener.RECEIVED_ORDER.method)
+     remove(SocketMethodListener.RECEIVE_MESSAGE.method)
+     remove(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method)
+     remove(SocketMethodListener.CONNECTION_INFO.method)
+     remove(SocketMethodListener.ORDER_STATUS_UPDATED.method)
+     remove(SocketMethodListener.ORDERS_HIT_MAP.method)
+     remove(SocketMethodListener.ORDER_DECLINED.method)
+     remove(SocketMethodListener.ORDERED_DISMISSED.method)
+     remove(SocketMethodListener.ORDERED_CANCELED.method)
+     remove(SocketMethodListener.STORE_ORDER_CANCELED.method)
+     remove(SocketMethodListener.INVOICE_ISSUED.method)
+     remove(SocketMethodListener.INVOICE_ISSUED_UPDATED.method)
+     remove(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method)
+     remove(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method)
+     remove(SocketMethodListener.RECEIVE_LIST_QUEUE.method)
+     remove(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method)
+     remove(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method)
+     remove(SocketMethodListener.ADD_TO_ORDER_QUEUE.method)
+     remove(SocketMethodListener.ADD_TO_HIT_MAP.method)
+     remove(SocketMethodListener.SOCKET_ERROR.method)
+     remove(SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method)
+     remove(SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED.method)
+     remove(SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method)
+
 }

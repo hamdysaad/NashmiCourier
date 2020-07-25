@@ -7,7 +7,9 @@ import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
@@ -15,12 +17,15 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
 
+    viewModel { com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel() }
+    viewModel { AuthViewModel() }
+    viewModel { SharedViewModel(get()) }
     viewModel { IssueInvoiceViewModel(get()) }
     viewModel { OrderPanelViewModel(get() , get()) }
     viewModel { MainFragmentViewModel(get() , get()) }
     viewModel { MainActivityViewModel() }
     viewModel { OrderDetailsViewModel(get()) }
     viewModel { HomeViewModel() }
-    viewModel { MapOrderDetailsViewModel(get(), get(), get()) }
-    viewModel { OrderProcessViewModel(get() , get() , get()) }
+    viewModel { MapOrderDetailsViewModel(get(), get() , get()) }
+    viewModel { OrderProcessViewModel(get() , get()) }
 }

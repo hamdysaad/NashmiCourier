@@ -6,11 +6,13 @@ import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
+import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderAcceptanceStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveredStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveringStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderPickupStep
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import timber.log.Timber
 
 class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService) {
@@ -154,6 +156,11 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
     fun finishOrder() {
         currentStep?.orderModel = null
+    }
+
+    fun sendUpdateLocation(apply: SendDriverLocationModel) {
+
+        signalRService.invokeMethod(UPDATE_DRIVER_LOCATION, apply , {} , {})
     }
 
 

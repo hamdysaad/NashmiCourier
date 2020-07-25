@@ -57,18 +57,16 @@ class OrderProcessViewModel : ViewModel() {
     val issueInvoicePriceLiveData = MutableLiveData<String>()
 
 
-    @SuppressLint("StaticFieldLeak")
-    val mSocketService = SignalRService.getInstance()
     var step = MutableLiveData<Int>()
     var counter = 1
 
     fun sendMessage(event: String, updateOrderStatusModel: UpdateOrderStatusModel) {
-        mSocketService?.sendMessage(event, updateOrderStatusModel)
-        Log.d("OrderProcessViewModel", "" + event)
+//        mSocketService?.sendMessage(event, updateOrderStatusModel)
+//        Log.d("OrderProcessViewModel", "" + event)
     }
 
     fun listenOrderStatus() {
-       /* SignalRService.getInstance()?.orderStatusUpdated!!
+       /* signalRService.orderStatusUpdated!!
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
@@ -80,30 +78,30 @@ class OrderProcessViewModel : ViewModel() {
     }
 
     fun listenOrdersHitMap() {
-        SignalRService.getInstance()?.orderHitMap!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    orderStatusResponse.postValue(it)
-
-                })
+//        signalRService.orderHitMap!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//                    orderStatusResponse.postValue(it)
+//
+//                })
 
     }
 
 
     fun listenReceiveMessage() {
 
-        SignalRService.getInstance()?.receiveMessage!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    receiveMessageResponse.postValue(it.get("orderId").asString)
-
-                })
+//        signalRService.receiveMessage!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//                    receiveMessageResponse.postValue(it.get("orderId").asString)
+//
+//                })
 
     }
 
     fun listenUserOrderDeliveredConfirmation() {
 
-      /*  SignalRService.getInstance()?.userOrderDeliveredConfirmation!!.subscribeOn(Schedulers.io())
+      /*  signalRService.userOrderDeliveredConfirmation!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     if (FastSave.getInstance().getString(ORDER_ID, "").equals(it.get("orderId").asString))
@@ -114,20 +112,20 @@ class OrderProcessViewModel : ViewModel() {
 
     fun listenUserOrderPaymentTypeUpdated() {
 
-        SignalRService.getInstance()?.userOrderPaymentTypeUpdated!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-
-                    userOrderPaymentTypeUpdated.postValue(it)
-
-                })
+//        signalRService.userOrderPaymentTypeUpdated!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//
+//                    userOrderPaymentTypeUpdated.postValue(it)
+//
+//                })
 
     }
 
 
     fun listenUserOrderPaidConfirmation() {
 
-//        SignalRService.getInstance()?.userOrderPaidConfirmation!!.subscribeOn(Schedulers.io())
+//        signalRService.userOrderPaidConfirmation!!.subscribeOn(Schedulers.io())
 //                .observeOn(AndroidSchedulers.mainThread())
 //                .subscribe({
 //                    if (FastSave.getInstance().getString(ORDER_ID, "").equals(it.get("orderId").asString))
@@ -138,7 +136,7 @@ class OrderProcessViewModel : ViewModel() {
     }
 
     fun listenInvoiceIssued() {
-//        SignalRService.getInstance()?.invoiceIssued!!.subscribeOn(Schedulers.io())
+//        signalRService.invoiceIssued!!.subscribeOn(Schedulers.io())
 //                .observeOn(AndroidSchedulers.mainThread())
 //                .subscribe({
 //                    invoiceIssuedResponse.postValue(it)
@@ -148,12 +146,12 @@ class OrderProcessViewModel : ViewModel() {
     }
 
     fun listenInvoiceIssuedUpdated() {
-        SignalRService.getInstance()?.invoiceIssuedUpdated!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    invoiceIssuedUpdatedResponse.postValue(it)
-
-                })
+//        signalRService.invoiceIssuedUpdated!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//                    invoiceIssuedUpdatedResponse.postValue(it)
+//
+//                })
 
     }
 
@@ -166,7 +164,7 @@ class OrderProcessViewModel : ViewModel() {
 
 
     fun listenCloseOrderBySystem() {
-//        SignalRService.getInstance()?.closeOrderBySystem!!.subscribeOn(Schedulers.io())
+//        signalRService.closeOrderBySystem!!.subscribeOn(Schedulers.io())
 //                .observeOn(AndroidSchedulers.mainThread())
 //                .subscribe({
 //                    closeOrderBySystemResponse.postValue(true)
@@ -177,27 +175,27 @@ class OrderProcessViewModel : ViewModel() {
 
 
     fun listenOrderReassignedBySupport() {
-        SignalRService.getInstance()?.orderReassignedBySupport!!.subscribeOn(Schedulers.io())
+      /*  signalRService.orderReassignedBySupport!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     closeOrderBySystemResponse.postValue(true)
 
-                })
+                })*/
 
     }
 
 
     fun updateDriverLocation(event: String, driverLocation: SendDriverLocationModel) {
-        mSocketService?.sendMessage(event, driverLocation)
+//        mSocketService?.sendMessage(event, driverLocation)
     }
 
     fun issueInvoicePrice(price: String) {
-        issueInvoicePriceLiveData.postValue(price)
+//        issueInvoicePriceLiveData.postValue(price)
     }
 
 
     fun listenToOrderCanceled() {
-//        SignalRService.getInstance()?.orderedCanceled!!.subscribeOn(Schedulers.io())
+//        signalRService.orderedCanceled!!.subscribeOn(Schedulers.io())
 //                .observeOn(AndroidSchedulers.mainThread())
 //                .subscribe({
 //                    if (it != null) {
@@ -208,7 +206,7 @@ class OrderProcessViewModel : ViewModel() {
     }
 
     fun listenToStoreCanceled() {
-//        SignalRService.getInstance()?.storeOrderCanceled!!.subscribeOn(Schedulers.io())
+//        signalRService.storeOrderCanceled!!.subscribeOn(Schedulers.io())
 //                .observeOn(AndroidSchedulers.mainThread())
 //                .subscribe({
 //                    if (it != null) {
@@ -218,7 +216,7 @@ class OrderProcessViewModel : ViewModel() {
     }
 
     fun sendCancelReason(request: CancelOrderModel) {
-        SignalRService.getInstance()!!.sendMessage(DRIVER_CANCEL_ORDER, request)
+//        signalRService!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
 
 
@@ -255,15 +253,15 @@ class OrderProcessViewModel : ViewModel() {
 
 
     fun subscribeSocketError() {
-        mSocketService?.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
-            val errorType = it.get("errorType").asInt
-            val message = it.get("message").asString
-            Log.e(TAG, "errorType=$errorType")
-            Log.e(TAG, "message=$message")
-            if (errorType == DISALLOWED_OPERATION) {
-                socketErrorType.postValue(errorType)
-            }
-        })
+//        mSocketService?.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
+//            val errorType = it.get("errorType").asInt
+//            val message = it.get("message").asString
+//            Log.e(TAG, "errorType=$errorType")
+//            Log.e(TAG, "message=$message")
+//            if (errorType == DISALLOWED_OPERATION) {
+//                socketErrorType.postValue(errorType)
+//            }
+//        })
     }
     fun listenSocketMethods() {
         listenReceiveMessage()

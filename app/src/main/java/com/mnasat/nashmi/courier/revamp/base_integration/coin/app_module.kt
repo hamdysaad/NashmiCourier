@@ -14,15 +14,14 @@ import org.koin.dsl.module
 
 val appModule: Module = module {
 
+    //SignalRService
+    single { SignalRService.getInstance()   }
 
     //OrderProcess
-    single { OrderProcess(get() ,  get())}
+    single { OrderProcess(get() , get())}
 
     //OrderPref
     single { OrderPref(get()) }
-
-    //SignalRService
-    single { SignalRService.getInstance() }
 
 
     single { ApiServiceFactory.getService<ApiService>( AppAPIConfig(get () , get() , get() , get() , get() ,get())) }//ApiService

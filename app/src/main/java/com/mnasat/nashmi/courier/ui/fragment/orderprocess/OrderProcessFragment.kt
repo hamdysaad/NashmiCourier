@@ -70,6 +70,8 @@ import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.vi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import org.koin.android.ext.android.inject
+import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 const val ORDER_PRICE = "-1.0"
@@ -1346,14 +1348,14 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
     }
 
     private fun updateDriverLocation() {
-        SignalRService.getInstance()?.sendMessage(UPDATE_DRIVER_LOCATION,
+     /*   model.signalRService.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
                         latitude = easyWayLocation?.latitude
                         longitude = easyWayLocation?.longitude
                     }
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                })
+                })*/
     }
 
 

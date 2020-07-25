@@ -13,4 +13,5 @@
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">dev.nashmi.co</domain>
     </domain-config>
+
 </network-security-config>

@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.revamp.order.order_process
 
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -27,8 +26,7 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.data.multipleInvoices
@@ -57,7 +55,6 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
@@ -93,6 +90,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     /*------START ORDER STATE OBJECTS */
+
+    private var storeMarker: Marker? = null
+    private var userMarker: Marker? = null
+    private var nashmiMarker: Marker? = null
+    private var mainActivity: MainActivity? = null
+
 
     /*Order Acceptance*/
     val orderAcceptanceViewHandler = object : StepViewHandler {
@@ -132,7 +135,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                 (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
                         }
 
-                        else -> {defaultChangeStatusBtnBahavoir?.onClick()}
+                        else -> {
+                            defaultChangeStatusBtnBahavoir?.onClick()
+                        }
                     }
                 }
 
@@ -200,38 +205,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             finishOrder(order)
 
-
         }
     }
 
     private fun finishOrder(order: OrderModel?) {
-
         orderProcessViewModel.finishOrder()
-        showDialogRating(order)
-
+        mainActivity?.showDialogRating(order)
+        mainActivity?.onBackPressed()
     }
 
-    private fun showDialogRating(order: OrderModel?) {
-        checkInternetConnection {
-
-            val rateDialog = RateDialog()
-
-            val username = order?.buyerInfo?.fullName
-
-            val userProfileImage = order?.buyerInfo?.profilePictureUrl
-
-            username?.let {
-                userProfileImage?.let { it1 ->
-                    rateDialog.showDialog(requireActivity(), it, it1, object : RateDialog.RateDialogListener {
-                        override fun onSendRate(rateInfo: RateInfo) {
-                            callRateUser(rateInfo)
-                            activity?.onBackPressed()
-                        }
-                    })
-                }
-            }
-        }
-    }
 
     /*----------END ORDER STATE OBJECTS*/
 
@@ -244,7 +226,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("ordersType ${order?.orderType}")
 
             //Set change btn text
-            setButtonAndContainerSteps((order?.orderStatus ?: OrderStateEnum.DriverAssigned.status) - 3)
+            setButtonAndContainerSteps((order?.orderStatus
+                    ?: OrderStateEnum.DriverAssigned.status) - 3)
         }
 
     }
@@ -282,7 +265,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             setStepsColors(R.color.dark_pink)
 
             /*Change order status text*/
-            setButtonAndContainerSteps((order?.orderStatus ?: OrderStateEnum.DriverAssigned.status) - 2 , R.array.arr_order_service_steps , R.array.btn_arr_order_service_steps)
+            setButtonAndContainerSteps((order?.orderStatus
+                    ?: OrderStateEnum.DriverAssigned.status) - 2, R.array.arr_order_service_steps, R.array.btn_arr_order_service_steps)
 
         }
     }
@@ -383,7 +367,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    private fun setButtonAndContainerSteps(status: Int , arrStepRes : Int = R.array.arr_order_steps , arrBtnRes : Int = R.array.btn_arr_order_steps) {
+    private fun setButtonAndContainerSteps(status: Int, arrStepRes: Int = R.array.arr_order_steps, arrBtnRes: Int = R.array.btn_arr_order_steps) {
 
         Timber.e("setChangeBtnTextBasedOnStatus $status")
         tv_on_way_to_client.text = requireContext().resources.getStringArray(arrStepRes)[status].toString()
@@ -426,9 +410,101 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun initializeOrderProcessView(data: AbstractOrderStep?) {
 
+        initOrderOnMap(data?.orderModel)
+
         data?.orderModel?.let { initOrderItems(it) }
 
         data?.orderModel?.let { assignViews(it) }
+
+    }
+
+    private fun initOrderOnMap(orderModel: OrderModel?) {
+
+        detectLocation()
+
+        map ?: return
+
+        orderModel ?: return
+
+        addStoreMarker(orderModel)
+        addUserMarker(orderModel)
+        animateToAvailableMarkers(orderModel)
+
+    }
+
+    private fun addStoreMarker(order: OrderModel?) {
+
+        storeMarker?.remove()
+
+        order ?: return
+
+        val storeLatLng: LatLng? = LatLng(order.pickupLocation?.latitude
+                ?: 0.0, order.pickupLocation?.longitude ?: 0.0)
+
+
+        if (!isLatLngEmptyOrNull(storeLatLng))
+          storeMarker =   map?.addMarker(
+                    MarkerOptions()
+                            .title(getString(R.string.pick_up))
+                            .position(storeLatLng!!)
+                            .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
+
+            )
+    }
+
+
+    private fun addUserMarker(order: OrderModel?){
+
+        userMarker?.remove()
+
+        order ?: return
+
+        val userLatLng: LatLng? = LatLng(order.dropOffLocation?.latitude
+                ?: 0.0, order.dropOffLocation?.longitude ?: 0.0)
+
+        if (!isLatLngEmptyOrNull(userLatLng))
+            userMarker = map?.addMarker(
+                    MarkerOptions()
+                            .title(getString(R.string.drop_off))
+                            .position(userLatLng!!)
+                            .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
+
+            )
+    }
+
+
+    private fun animateToAvailableMarkers(order: OrderModel?) {
+
+
+        getCurrentLocation {
+
+            val myLatLng = LatLng(it.latitude , it.longitude)
+
+            val builder = LatLngBounds.Builder()
+
+            if (!isLatLngEmptyOrNull(myLatLng))
+                builder.include(myLatLng)
+
+
+            if (!isLatLngEmptyOrNull(LatLng(order?.pickupLocation?.latitude ?: 0.0, order?.pickupLocation?.longitude ?: 0.0)))
+                builder.include(LatLng(order?.pickupLocation?.latitude
+                        ?: 0.0, order?.pickupLocation?.longitude ?: 0.0))
+
+
+            if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                            ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0)))
+                builder.include(LatLng(order?.dropOffLocation?.latitude
+                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+
+
+
+            if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                            ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+                    || !isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                            ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+                    || !isLatLngEmptyOrNull(myLatLng))
+                map?.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 300))
+        }
 
     }
 
@@ -575,26 +651,39 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-        /* model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             if (it != null) {
-                finishOrder()
-                mListener?.onOrderProcessFragmentInteract()
+                orderProcessViewModel.orderModel?.let { order ->
+                    if (order.id == it) {
+                        doToast(requireContext(), getString(R.string.order_cancelled))
+                        finishOrder(order)
+                    }
+                }
             }
         })
 
-        model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
             if (it != null) {
-                finishOrder()
-                doToast(requireContext(), getString(R.string.order_canceled_from_store))
-                mListener?.onOrderProcessFragmentInteract()
+                orderProcessViewModel.orderModel?.let { order ->
+                    if (order.id == it) {
+                        doToast(requireContext(), getString(R.string.order_canceled_from_store))
+                        finishOrder(order)
+                    }
+                }
             }
         })
 
-        observeOrderDetails.observe(viewLifecycleOwner, Observer {
+
+        orderProcessViewModel.closeOrderBySystem.observe(viewLifecycleOwner, Observer {
             if (it != null) {
-                setUiData()
+                orderProcessViewModel.orderModel?.let { order ->
+                    if (order.id == it) {
+                        doToast(requireContext(), getString(R.string.order_cancelled_by_system))
+                        finishOrder(order)
+                    }
+                }
             }
-        })*/
+        })
 
     }
 
@@ -665,6 +754,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
+        mapFragment?.getMapAsync(this)
+
         //Ger Order ID
         arguments ?: showOrderNotFoundError()
 
@@ -683,6 +775,59 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        assignOnClicks()
+        easyWayLocation = EasyWayLocation(activity)
+        easyWayLocation.setListener(this)
+    }
+
+    private fun updateCourierMarker(myLatLng: LatLng) {
+
+        map ?: return
+
+        val latLng = LatLng(myLatLng.latitude, myLatLng.longitude)
+        val markerOptions = MarkerOptions().position(latLng)
+        markerOptions.title(getString(R.string.you))
+        markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+
+        if(nashmiMarker == null)
+            nashmiMarker = map?.addMarker(markerOptions)
+
+        nashmiMarker?.isVisible = false
+        nashmiMarker?.position = myLatLng
+        nashmiMarker?.isVisible = true
+        map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+
+        orderProcessViewModel.sendUpdateLocation(latLng)
+    }
+
+
+    private fun assignOnClicks() {
+        ib_call_driver_order_process.setOnClickListener(this)
+        btnOrderDetails.setOnClickListener(this)
+        ibIssueInvoice.setOnClickListener(this)
+        ib_chat_driver_order_process.setOnClickListener(this)
+        cancelOrderContainer.setOnClickListener(this)
+        tvGoogleMap.setOnClickListener(this)
+        btnChangeStatus.setOnClickListener(this)
+        iv_search_driver_loading.setOnClickListener(this)
+        btn_detect_location.setOnClickListener(this)
+        tvLocationName.setOnClickListener(this)
+        ivFloatingButton.setOnClickListener(this)
+        btn_cancel_order_order_process.setOnClickListener(this)
+        linearStoreGoogleMap.setOnClickListener(this)
+        linearClientGoogleMap.setOnClickListener(this)
+        tvCancelOrder.setOnClickListener(this)
+        ivIssueInvoice.setOnClickListener(this)
+        tvComplain.setOnClickListener(this)
+        btn_complain.setOnClickListener(this)
+        ivInfo.setOnClickListener(this)
+
+    }
+
+
     private fun showIssueInvoiceBtn(orderModel: OrderModel?) {
 
         when (orderModel?.orderType) {
@@ -692,19 +837,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 binding.tvCancelOrder.text = getString(R.string.issuing_an_invoice)
             }
         }
-    }
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-
-        if (activity != null) {
-            try {
-                observeDriverCurrentLocationUpdate()
-            } catch (e: KotlinNullPointerException) {
-
-            }
-        }
-
     }
 
     interface OnOrderProcessFragmentInteract {
@@ -734,6 +866,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     override fun locationOn() {
+
+        Timber.e("locationOn")
+
         if (isAdded) {
             if (hasLocationPermissions(requireActivity())) {
                 ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
@@ -750,48 +885,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     override fun onPositionChanged() {
-        oldLocationLat = easyWayLocation.latitude
-        oldLocationLong = easyWayLocation.longitude
-    }
-
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
-        mapFragment!!.getMapAsync(this)
-        job = Job()
-
-        tvOrderPrice = view.findViewById(R.id.tv_order_cost_driver_process)
-
-        easyWayLocation = EasyWayLocation(activity)
-        easyWayLocation.setListener(this)
-
-
-
-
-        ib_call_driver_order_process.setOnClickListener(this)
-        btnOrderDetails.setOnClickListener(this)
-        ibIssueInvoice.setOnClickListener(this)
-        ib_chat_driver_order_process.setOnClickListener(this)
-        cancelOrderContainer.setOnClickListener(this)
-        tvGoogleMap.setOnClickListener(this)
-        btnChangeStatus.setOnClickListener(this)
-        iv_search_driver_loading.setOnClickListener(this)
-        btn_detect_location.setOnClickListener(this)
-        tvLocationName.setOnClickListener(this)
-        ivFloatingButton.setOnClickListener(this)
-        btn_cancel_order_order_process.setOnClickListener(this)
-        linearStoreGoogleMap.setOnClickListener(this)
-        linearClientGoogleMap.setOnClickListener(this)
-        tvCancelOrder.setOnClickListener(this)
-        ivIssueInvoice.setOnClickListener(this)
-        tvComplain.setOnClickListener(this)
-        btn_complain.setOnClickListener(this)
-        ivInfo.setOnClickListener(this)
+        Timber.e("onPositionChanged")
+        updateCourierMarker(LatLng(easyWayLocation.latitude , easyWayLocation.longitude))
 
     }
-
 
     override fun onClick(v: View?) {
         when (v) {
@@ -929,6 +1026,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
             tvGoogleMap -> {
+
                 if (NetworkingUtils.isNetworkConnected) {
                     when {
                         step < 2 -> {
@@ -954,14 +1052,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
             }
 
-
-            btn_detect_location -> {
-                if (NetworkingUtils.isNetworkConnected)
-                    detectLocation()
-                else
-                    Toast.makeText(activity, requireActivity().getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-
+            btn_detect_location -> { detectLocation() }
 
             btnChangeStatus -> {
 
@@ -1139,7 +1230,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun initOrderDetailsList(orderItems: ArrayList<OrderItemModel>, orderType: Int) {
         rvDetails?.layoutManager = LinearLayoutManager(context)
-        val orderDetailsAdapter = OrderDetailsAdapter(orderItems, requireActivity(),orderType = orderType)
+        val orderDetailsAdapter = OrderDetailsAdapter(orderItems, requireActivity(), orderType = orderType)
         rvDetails?.adapter = orderDetailsAdapter
     }
 
@@ -1174,6 +1265,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override fun onAttach(activity: Context) {
         super.onAttach(activity)
         try {
+
+            if (activity is MainActivity)
+                mainActivity = activity
+
             mListener = activity as OnOrderProcessFragmentInteract?
         } catch (e: ClassCastException) {
 //            throw ClassCastException(activity.toString() + " must implement OnOrderProcessFragmentInteract")
@@ -1182,10 +1277,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onMapReady(googleMap: GoogleMap) {
         map = googleMap
-        setMapStyle(map!!, requireActivity(), TAG)
 
-        addMapMarker()
-        updateDriverLocation()
+        map?.uiSettings?.isCompassEnabled = false
+        map?.uiSettings?.isRotateGesturesEnabled = false
+        setMapStyle(map, requireActivity(), com.mnasat.nashmi.courier.utilis.TAG)
+
+
+
+        detectLocation()
+
+
+/*
         map?.setInfoWindowAdapter(MapCustomInfoWindowAdapter(activity))
         map?.setOnInfoWindowClickListener(this)
 
@@ -1225,27 +1327,18 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     e.printStackTrace()
                 }
             }
-        })
+        })*/
     }
 
 
     private fun addMapMarker() {
         //add marker
+        map ?: return
         currentLatLng = LatLng(easyWayLocation.latitude, easyWayLocation.longitude)
         mapMarker = placeCustomMarkerOnMap(currentLatLng!!, 1, map!!, requireActivity(), R.drawable.ic_shgardi_current_location, CURRENT_LOCATION_MARKER)
         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
     }
 
-    private fun updateDriverLocation() {
-        SignalRService.getInstance()?.sendMessage(UPDATE_DRIVER_LOCATION,
-                SendDriverLocationModel().apply {
-                    location = Location().apply {
-                        latitude = easyWayLocation.latitude
-                        longitude = easyWayLocation.longitude
-                    }
-                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                })
-    }
 
 
     override fun onResume() {
@@ -1265,45 +1358,25 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+
+        when (requestCode) {
+            1001 ->
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    easyWayLocation.beginUpdates()
+                    lati = easyWayLocation.latitude
+                    longi = easyWayLocation.longitude
+                }
+        }
     }
 
-
-     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
-         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
-         when (requestCode) {
-             1001 ->
-                 // If request is cancelled, the result arrays are empty.
-                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                     easyWayLocation.beginUpdates()
-                     lati = easyWayLocation.latitude
-                     longi = easyWayLocation.longitude
-                 }
-         }
-     }
-
-    @SuppressLint("MissingPermission")
     private fun detectLocation() {
-        if (activity != null) {
-            if (step >= 3) {
-                if (isAdded) {
-                    try {
-                        map?.clear()
-                        addMapMarker()
-                        mapMarker = placeCustomMarkerOnMap(dropOffItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_user, DROP_OFF_LOCATION_MARKER)
-                    } catch (e: KotlinNullPointerException) {
-                        e.printStackTrace()
-                    }
-                }
-            } else {
-                if (NetworkingUtils.isNetworkConnected && isAdded && pickupItemLocation != null) {
-                    map?.clear()
-                    addMapMarker()
-                    mapMarker = placeCustomMarkerOnMap(pickupItemLocation!!, 1, map!!, requireActivity(), R.drawable.bitmap_store_new, PICKUP_LOCATION_MARKER)
-                }
-            }
+        getCurrentLocation{
+            updateCourierMarker(LatLng(it.latitude , it.longitude))
         }
     }
 

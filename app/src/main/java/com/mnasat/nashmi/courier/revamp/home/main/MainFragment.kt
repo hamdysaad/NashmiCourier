@@ -103,7 +103,7 @@ class MainFragment : BaseFragment() {
     }
 
     private fun sendCurrentLocation() {
-        SignalRService.getInstance()?.sendMessage(UPDATE_DRIVER_LOCATION,
+        model.signalRService.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
                         latitude = currentLatLng?.latitude

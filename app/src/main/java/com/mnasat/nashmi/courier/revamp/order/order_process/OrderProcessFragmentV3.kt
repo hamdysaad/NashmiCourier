@@ -1112,7 +1112,7 @@ class OrderProcessFragmentV3 : androidx.fragment.app.Fragment()
 
     private fun observeSocketOrderClosedBySystem() {
         model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
-            try {
+           /* try {
                 if (it == true) {
                     sharedViewModel.orderCancelledBySystemLiveData.value = false
                     doToast(requireContext(), getString(R.string.order_canceled_by_support))
@@ -1121,7 +1121,7 @@ class OrderProcessFragmentV3 : androidx.fragment.app.Fragment()
                 }
             } catch (e: Exception) {
 
-            }
+            }*/
         })
     }
 
@@ -1335,14 +1335,14 @@ class OrderProcessFragmentV3 : androidx.fragment.app.Fragment()
     }
 
     private fun updateDriverLocation() {
-        SignalRService.getInstance()?.sendMessage(UPDATE_DRIVER_LOCATION,
+      /*  signalRService.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
                         latitude = easyWayLocation?.latitude
                         longitude = easyWayLocation?.longitude
                     }
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                })
+                })*/
     }
 
 

@@ -6,12 +6,14 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
+import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
@@ -34,10 +36,12 @@ import retrofit2.Response
 import timber.log.Timber
 
 
-class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRService, val orderProcess : OrderProcess) : ViewModel() {
+class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : OrderProcess) : ViewModel() {
+
+
+       val signalRService = orderProcess.signalRService
 
     var orderModel: OrderModel? = null
-
 
     val invoiceIssued = signalRService.invoiceIssued
 
@@ -64,11 +68,13 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
     val orderDeliveredConfirmation = orderProcess.orderDeliveredConfirmation
 
 
-
     val TAG = OrderProcessViewModel::class.java.simpleName
 
     var isOrderCanceled = signalRService.orderedCanceled
     var isStoreCanceled = signalRService.storeOrderCanceled
+    var closeOrderBySystem = signalRService.closeOrderBySystem
+
+
     var MLDOrderStatusResponse = MutableLiveData<GetOrderStatusResponse>()
     var getOrderStatusResponse: GetOrderStatusResponse? = null
     var orderProcessRepo = OrderProcessRepo()
@@ -94,17 +100,16 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
 
     @SuppressLint("StaticFieldLeak")
-    val mSocketService = SignalRService.getInstance()
     var step = MutableLiveData<Int>()
     var counter = 1
 
     fun sendMessage(event: String, updateOrderStatusModel: UpdateOrderStatusModel) {
-        mSocketService?.sendMessage(event, updateOrderStatusModel)
+        signalRService.sendMessage(event, updateOrderStatusModel)
         Log.d("OrderProcessViewModel", "" + event)
     }
 
     fun listenOrderStatus() {
-       /* SignalRService.getInstance()?.orderStatusUpdated!!
+       /*signalRService.orderStatusUpdated!!
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
@@ -116,7 +121,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
     }
 
     fun listenOrdersHitMap() {
-        SignalRService.getInstance()?.orderHitMap!!.subscribeOn(Schedulers.io())
+       signalRService.orderHitMap!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     orderStatusResponse.postValue(it)
@@ -128,7 +133,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
     fun listenReceiveMessage() {
 
-        SignalRService.getInstance()?.receiveMessage!!.subscribeOn(Schedulers.io())
+       signalRService.receiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     receiveMessageResponse.postValue(it.get("orderId").asString)
@@ -139,7 +144,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
     fun listenUserOrderDeliveredConfirmation() {
 
-    /*    SignalRService.getInstance()?.userOrderDeliveredConfirmation!!.subscribeOn(Schedulers.io())
+    /*   signalRService.userOrderDeliveredConfirmation!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     if (FastSave.getInstance().getString(ORDER_ID, "").equals(it.get("orderId").asString))
@@ -150,7 +155,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
     fun listenUserOrderPaymentTypeUpdated() {
 
-        SignalRService.getInstance()?.userOrderPaymentTypeUpdated!!.subscribeOn(Schedulers.io())
+       signalRService.userOrderPaymentTypeUpdated!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
 
@@ -163,7 +168,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
     fun listenUserOrderPaidConfirmation() {
 
-       /* SignalRService.getInstance()?.userOrderPaidConfirmation!!.subscribeOn(Schedulers.io())
+       /*signalRService.userOrderPaidConfirmation!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     if (FastSave.getInstance().getString(ORDER_ID, "").equals(it.get("orderId").asString))
@@ -184,7 +189,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
     }
 
     fun listenInvoiceIssuedUpdated() {
-        SignalRService.getInstance()?.invoiceIssuedUpdated!!.subscribeOn(Schedulers.io())
+       signalRService.invoiceIssuedUpdated!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     invoiceIssuedUpdatedResponse.postValue(it)
@@ -202,18 +207,18 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
 
     fun listenOrderReassignedBySupport() {
-        SignalRService.getInstance()?.orderReassignedBySupport!!.subscribeOn(Schedulers.io())
+       /*signalRService.orderReassignedBySupport!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     closeOrderBySystemResponse.postValue(true)
 
-                })
+                })*/
 
     }
 
 
     fun updateDriverLocation(event: String, driverLocation: SendDriverLocationModel) {
-        mSocketService?.sendMessage(event, driverLocation)
+        signalRService.sendMessage(event, driverLocation)
     }
 
     fun issueInvoicePrice(price: String) {
@@ -221,7 +226,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
     }
 
     fun sendCancelReason(request: CancelOrderModel) {
-        SignalRService.getInstance()!!.sendMessage(DRIVER_CANCEL_ORDER, request)
+       signalRService!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
 
 
@@ -258,7 +263,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
 
     fun subscribeSocketError() {
-        mSocketService?.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
+        signalRService.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
             val errorType = it.get("errorType").asInt
             val message = it.get("message").asString
             Log.e(TAG, "errorType=$errorType")
@@ -313,6 +318,17 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , signalRService: SignalRS
 
     fun refreshOrder() {
         orderModel?.id?.let { initializeOrder(it) }
+    }
+
+    fun sendUpdateLocation(latLng: LatLng) {
+        orderProcess.sendUpdateLocation(
+                SendDriverLocationModel().apply {
+                    location = Location().apply {
+                        latitude = latLng.latitude
+                        longitude = latLng.longitude
+                    }
+                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                })
     }
 
 }

@@ -24,6 +24,7 @@ import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.revamp.base_integration.AppBase
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.INSTABUG_ID
@@ -84,6 +85,8 @@ class NashmiApplication : AppBase(), Application.ActivityLifecycleCallbacks {
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
         initInstaBug()
+
+//       val insstance =  SignalRService.getInstance()
 
 //        initAudioConverter()
 
