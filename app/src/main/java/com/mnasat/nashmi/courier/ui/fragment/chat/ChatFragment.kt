@@ -19,6 +19,7 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.daimajia.androidanimations.library.Techniques
@@ -26,17 +27,16 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.order_details.OrderDetailsResponse
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.service.GeneralConnectivityReceiver
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
@@ -55,21 +55,23 @@ import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
 import java.util.*
 
 
-class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageClickListener {
+class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
 
+    private var orderDetails: OrderModel? = null
     private lateinit var recyclerView: androidx.recyclerview.widget.RecyclerView
     private var mAdapter: androidx.recyclerview.widget.RecyclerView.Adapter<*>? = null
     private lateinit var mMessages: MutableList<Message>
     val model by viewModels<ChatViewModel>()
 
-    private val orderProcessModel by viewModels<MainFragmentViewModel>()
+    private val mainFragmentViewModel by viewModel<MainFragmentViewModel>()
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
     private var isNeedRefresh: Boolean = false
     private lateinit var connectivityReceiver: GeneralConnectivityReceiver
@@ -82,14 +84,16 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     var x2Coordinate: Float = 0.0f
     var y1Coordinate: Float = 0.0f
     var y2Coordinate: Float = 0.0f
-    var orderDetails: Response? = null
     private var mListener: ChatFragment.OnChatFragmentInteract? = null
-    val mainActivityViewModel by viewModels<OrderDetailsViewModel>()
+    val orderDetailsViewModel by viewModel<OrderDetailsViewModel>()
 
     var alreadyShown: Boolean? = null
     var refreshList = false
 
     lateinit var user: com.mnasat.nashmi.courier.data.User
+
+
+
     override fun onCreateView(
             inflater: LayoutInflater, container: ViewGroup?,
             savedInstanceState: Bundle?
@@ -113,8 +117,19 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.d("TestingCycle ", "onCreate")
+
         alreadyShown = false
+
+
+        val orderID = arguments?.getString(ORDER_ID)
+
+        if(orderID.isNullOrEmpty()){
+            showOrderNotFoundError()
+            activity?.onBackPressed()
+            return
+        }
+
+        orderDetailsViewModel.fetchOrder(orderID)
 
     }
 
@@ -128,10 +143,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         initVoiceFooter()
         RecordHelper.init(requireActivity())
 
-        if (alreadyShown != null && alreadyShown == false)
-            model.getChat()
-
-
         if (Locale.getDefault().language == "ar") {
             gif_voice_note.rotationY = 180f
             btn_send_message.rotationY = 180f
@@ -139,9 +150,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         }
 
 
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+        /*requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             goBack()
-        })
+        })*/
 
         observeResponses()
 
@@ -211,7 +222,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                 androidx.lifecycle.Observer { connected ->
                     if (connected) {
                         model.listenReceiveMessage()
-                        orderProcessModel.listenSocketMethods()
+                        mainFragmentViewModel.listenSocketMethods()
                     }
                 })
 
@@ -253,25 +264,26 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
             doToast(requireContext(), it!!)
         })
 
-        orderProcessModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
+        mainFragmentViewModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
             requireActivity().onBackPressed()
         })
 
-        orderProcessModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        mainFragmentViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             requireActivity().onBackPressed()
         })
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun assignOnClicks() {
         btn_call_driver_chat_screen.setOnClickListener {
-            makeCallInFragment(requireActivity(), orderDetails?.order?.buyerInfo?.phoneNumber!!, this@ChatFragment)
+            makeCallInFragment(requireActivity(), orderDetails?.buyerInfo?.phoneNumber!!, this@ChatFragment)
 
         }
 
         iv_bill_headr_chat.setOnClickListener {
             try {
                 startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                        .putExtra(ORDER_ID, orderDetails?.order?.id))
+                        .putExtra(ORDER_ID, orderDetails?.id))
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -356,7 +368,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                     voiceDuration = 0
                     //send voice
                     val request = MessageRequest()
-                    request.orderId = orderDetails?.order?.id!!
+                    request.orderId = orderDetails?.id!!
                     request.type = MessageResponse.VOICE
                     val bytes = File(RecordHelper.fileName).readBytes()
                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
@@ -374,7 +386,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
             }
 
             val messageRequest = MessageRequest()
-            messageRequest.orderId = orderDetails?.order?.id!!
+            messageRequest.orderId = orderDetails?.id!!
             messageRequest.type = MessageResponse.TEXT
             messageRequest.message = rootView.et_write_message_chat_screen.text.toString().trim()
             model.sendMessage(messageRequest)
@@ -385,11 +397,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     }
 
     private fun assignViews() {
-        tvOwnerName.text = orderDetails?.order?.buyerInfo?.fullName
-        tvRate.text = round(orderDetails?.order?.buyerInfo?.rate?.toFloat()!!, 1).toString()
-        if (!orderDetails?.order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
-            Glide.with(requireContext()).load(identityURL.plus(orderDetails?.order?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading)
-        tvCost.text = orderDetails?.order?.finalTotal?.toString() + " " + getString(R.string.SAR)
+        tvOwnerName.text = orderDetails?.buyerInfo?.fullName
+        tvRate.text = round(orderDetails?.buyerInfo?.rate?.toFloat()!!, 1).toString()
+        if (!orderDetails?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
+            Glide.with(requireContext()).load(identityURL.plus(orderDetails?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading)
+        tvCost.text = orderDetails?.finalTotal?.toString() + " " + getString(R.string.SAR)
     }
 
     private fun stopRecorder() {
@@ -419,7 +431,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                     object : CancelOrderDialog.ConfirmOrderCanclationListener {
                         override fun onConfirm(reason: OrderCancelReason, extra: String?) {
                             val cancelOrder = CancelOrderModel()
-                            cancelOrder.orderId = orderDetails?.order?.id
+                            cancelOrder.orderId = orderDetails?.id
                             cancelOrder.cancellationReasonId = "" + reason.id
                             if (!extra.isNullOrEmpty()) {
                                 cancelOrder.CancellationReasonDesc = extra
@@ -431,8 +443,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 //                        (activity as MainActivity).navigateTo(R.id.mainFragment, null)
                         }
                     },
-                    orderDetails?.order?.orderType!!.toInt(),
-                    orderDetails?.order?.orderStatus!!
+                    orderDetails?.orderType!!.toInt(),
+                    orderDetails?.orderStatus!!
             )
         }
 
@@ -448,7 +460,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                 val lastLat = lastLocationStr.split(",")[0].toDouble()
                 val lastLng = lastLocationStr.split(",")[1].toDouble()
                 val messageRequest = MessageRequest()
-                messageRequest.orderId = orderDetails?.order?.id
+                messageRequest.orderId = orderDetails?.id
                 messageRequest.type = MessageResponse.LOCATION
                 messageRequest.location!!.latitude = lastLat
                 messageRequest.location!!.longitude = lastLng
@@ -469,7 +481,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         if (refreshList) {
             mMessages.clear()
             mAdapter!!.notifyDataSetChanged()
-            model.getChat()
+            model.getChat(orderDetails?.id)
         }
 
         Log.d("TestingCycle ", "onResume")
@@ -507,13 +519,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                             val base64Image = encodeToBase64(imagePath)
 
                             val req = MessageRequest()
-                            req.orderId = orderDetails?.order?.id
+                            req.orderId = orderDetails?.id
                             req.imageBase64 = base64Image!!
                             req.type = MessageResponse.IMAGE
                             model.sendMessage(req)
                         }
                     })
-
 
         }
 
@@ -526,8 +537,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
             if (NetworkingUtils.isNetworkConnected) {
                 val req = MessageRequest()
-                if (orderDetails?.order != null)
-                    req.orderId = orderDetails?.order?.id
+                if (orderDetails != null)
+                    req.orderId = orderDetails?.id
                 else
                     req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 req.imageBase64 = encodeBitmapToBase64(bitmap)!!
@@ -648,17 +659,39 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     }
 
     private fun getOrderDetails() {
-        mainActivityViewModel.getOrdersDetails(FastSave.getInstance().getString(ORDER_ID, ""))
 
-        mainActivityViewModel.observedOrderDetailsResponse.observe(viewLifecycleOwner, Observer {
-            if (it?.response == null)
-                return@Observer
-            orderDetails = it.response
-            assignViews()
+        orderDetailsViewModel.orderDetailsRes.observe(viewLifecycleOwner, Observer {
+            hideDialogLoading()
+
+            when(it.status){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+
+                    if(it.data == null){
+                        showOrderNotFoundError()
+                        activity?.onBackPressed()
+                        return@Observer
+                    }
+
+                    orderDetails = it.data
+                    assignViews()
+
+                    if (alreadyShown != null && alreadyShown == false)
+                        model.getChat(it.data?.id)
+                }
+
+                else -> {
+                    doToast(requireContext() , getString(R.string.anErrorOccured))
+                    activity?.onBackPressed()
+                    return@Observer
+                }
+
+            }
+
         })
-        mainActivityViewModel.oldOrderDetailsError.observe(viewLifecycleOwner, Observer {
-            doToast(requireContext(), it!!)
-        })
+
     }
 
     private fun goBack() {

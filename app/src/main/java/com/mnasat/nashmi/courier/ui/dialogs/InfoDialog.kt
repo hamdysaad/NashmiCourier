@@ -10,11 +10,10 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.content.ContextCompat.startActivity
 import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
+import com.mnasat.nashmi.courier.revamp.order.BuyerInfoModel
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.identityURL
@@ -28,7 +27,7 @@ class InfoDialog(fragment: Fragment) {
     var context: Context? = null
     var fragment: Fragment? = null
 
-     var user: User ?= null
+     var user: BuyerInfoModel?= null
     lateinit var btnConfirm: LinearLayout
     lateinit var btnCancel: TextView
 
@@ -64,7 +63,7 @@ class InfoDialog(fragment: Fragment) {
         btnConfirm.setOnClickListener {
             dialog?.dismiss()
             if (!user!!.phoneNumber.isNullOrEmpty()) {
-                listener.onDialogConfirmed(user!!.phoneNumber)
+                user?.phoneNumber?.let { it1 -> listener.onDialogConfirmed(it1) }
             }
         }
         btnCancel.setOnClickListener {
@@ -81,7 +80,7 @@ class InfoDialog(fragment: Fragment) {
             listener.onDialogDismissed()
         }
 
-        setUserInfo(user!!)
+        setUserInfo(user)
     }
 
     interface UserDialogListener {
@@ -90,11 +89,11 @@ class InfoDialog(fragment: Fragment) {
     }
 
 
-    fun setUserInfo(user: User) {
-        dialog?.tv_user_name?.text = user.fullName
-        dialog?.tv_user_phone?.text = user.phoneNumber
-        if (!user.profilePictureUrl.isNullOrEmpty()) {
-            Glide.with(context!!).load(identityURL.plus(user.profilePictureUrl)).into(dialog?.user_profile_image!!)
+    fun setUserInfo(user: BuyerInfoModel?) {
+        dialog?.tv_user_name?.text = user?.fullName
+        dialog?.tv_user_phone?.text = user?.phoneNumber
+        if (!user?.profilePictureUrl.isNullOrEmpty()) {
+            Glide.with(context!!).load(identityURL.plus(user?.profilePictureUrl)).into(dialog?.user_profile_image!!)
         }
     }
 }

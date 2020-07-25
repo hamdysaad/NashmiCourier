@@ -47,10 +47,10 @@ import javax.inject.Singleton
 2020-07-16 22:48:48.566 3868-3868/com.mnasat.nashmi.courier V/orderQueueTest: ADD_TO_ORDER_QUEUE
 * */
 
-class SignalRService{
+class SignalRService {
 
 
-    private var socketStatus: SocketStatus ? = null
+    private var socketStatus: SocketStatus? = null
 
     private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
@@ -89,16 +89,16 @@ class SignalRService{
 
         //start service from any activity
         @Synchronized
-        fun createInstance() {
-            Timber.e("createInstance")
+        fun getInstance(): SignalRService? {
+
             if (instance == null) {
+                Timber.e("getInstance")
                 instance = SignalRService()
                 instance?.openSocket()
             }
+
+            return instance
         }
-
-
-        fun getInstance(): SignalRService? = instance
     }
 
 
@@ -160,34 +160,64 @@ class SignalRService{
 
     fun openSocket() {
 
-        Timber.e("openSocket")
+        runBlocking {
+            GlobalScope.launch(ContextProviders.getInstance().IO) {
 
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
+                Timber.e("openSocket")
 
-        try {
+                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return@launch
 
-            hubConnection = HubConnectionBuilder.create(SOCKET_URL)
-                    .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
-                    .shouldSkipNegotiate(true)
-                    .build()
+                try {
 
-            hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
-            hubConnection?.serverTimeout = 10000000      // 1000 seconds
+                    hubConnection = HubConnectionBuilder.create(SOCKET_URL)
+                            .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                            .shouldSkipNegotiate(true)
+                            .build()
 
-            hubConnection?.start()?.blockingAwait()
+                    hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
+                    hubConnection?.serverTimeout = 10000000      // 1000 seconds
 
-        } catch (e: Exception) {
-            e.printStackTrace()
+                    Timber.e("connecting...")
+                    hubConnection?.start()?.blockingAwait()
+
+                    if (isConnected()) {
+
+                        Timber.e("connected")
+
+                        hubConnection?.onClosed {
+                            Timber.e("connection closed")
+                            it?.printStackTrace()
+                            Timber.e("Exception message  ${it?.message}")
+                            Timber.e("Exception ${Gson().toJson(it)}")
+
+                            if(it?.message?.contains("401") == true || it?.message?.contains("transport") == true)
+                                syncRefreshToken()
+
+                            openSocket()
+                            connected.postValue(false)
+                        }
+
+                        connected.postValue(true)
+                        initialListener()
+                    } else
+                        openSocket()
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Timber.e("Exception message  ${e.message}")
+                    Timber.e("Exception ${Gson().toJson(e)}")
+
+                    if(e.message?.contains("401") == true || e.message?.contains("transport") == true)
+                        syncRefreshToken()
+
+                    openSocket()
+                }
+            }
         }
+    }
 
-        hubConnection?.onClosed {
-            Timber.e("%s connection closed", SOCKET_TAG)
-            openSocket()
-            connected.postValue(false)
-        }
-        connected.postValue(true)
-        initialListener()
-
+    private fun isConnected(): Boolean {
+        return hubConnection?.connectionState == HubConnectionState.CONNECTED
     }
 
 

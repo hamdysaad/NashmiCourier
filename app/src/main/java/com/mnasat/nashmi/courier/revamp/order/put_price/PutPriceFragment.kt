@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import io.sentry.core.Sentry
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
@@ -56,7 +57,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
     private  val model: IssueInvoiceViewModel by viewModel()
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String = ""
-    private lateinit var sharedViewModel: SharedViewModel
+    private val sharedViewModel: SharedViewModel by sharedViewModel()
     lateinit var mainActivityViewModel: MainActivityViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -144,14 +145,6 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-
-        if (activity is MainActivity)
-            sharedViewModel = ViewModelProviders.of(requireActivity()).get(SharedViewModel::class.java)
-
-    }
 
     override fun onClick(v: View?) {
         when (v) {

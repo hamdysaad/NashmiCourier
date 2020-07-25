@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
 import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
+import com.mnasat.nashmi.courier.utilis.syncRefreshToken
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -264,8 +265,14 @@ private fun SignalRService.addToHitMap() {
 private fun SignalRService.subscribeConnectionInfo() {
 
     subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject ->
-        Timber.e("$SOCKET_TAG  $infoObject")
-        SignalRService.connectionId = infoObject.get("connectionId").asString
+
+        Timber.e("$SOCKET_TAG   ${Gson().toJson(infoObject)}")
+
+        try {
+            SignalRService.connectionId = infoObject.get("connectionId").asString
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
     })
 
 }
@@ -299,13 +306,14 @@ private fun SignalRService.userOrderPaidConfirmation() {
 
 private fun SignalRService.subscribeSocketError() {
     subscribe(SocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
+        Timber.e("${SocketMethodListener.SOCKET_ERROR.method} ${Gson().toJson(infoObject)}")
         val errorType = infoObject.get("errorType").asInt
-       /* if (errorType == INVALID_TOKEN) {
+        if (errorType == INVALID_TOKEN) {
             GlobalScope.launch(Dispatchers.Main) {
                 refreshAccessToken()
                 openSocket()
             }
-        }*/
+        }
     })
 }
  fun SignalRService.removeAllMethod() {

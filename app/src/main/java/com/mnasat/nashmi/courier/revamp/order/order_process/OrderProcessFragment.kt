@@ -12,8 +12,10 @@ import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.os.bundleOf
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
+import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
@@ -35,19 +37,14 @@ import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
-import com.mnasat.nashmi.courier.model.send_driver_location.Location
-import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.order.*
 import com.mnasat.nashmi.courier.revamp.order.order_step_view.StepViewHandler
 import com.mnasat.nashmi.courier.revamp.order.order_type.IOrderTypeView
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
@@ -410,6 +407,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun initializeOrderProcessView(data: AbstractOrderStep?) {
 
+       /* if (data?.orderModel == null) {
+           doToast(requireContext() , getString(R.string.order_assigned_to_another_driver))
+            activity?.onBackPressed()
+            return
+        }*/
+
         initOrderOnMap(data?.orderModel)
 
         data?.orderModel?.let { initOrderItems(it) }
@@ -687,10 +690,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     }
 
-
-    private val TAG = OrderProcessFragment::class.java.simpleName
-
-    private var job: Job? = null
     private var map: GoogleMap? = null
 
     lateinit var easyWayLocation: EasyWayLocation
@@ -698,54 +697,32 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private var longi: Double? = null
     var orderId: String? = null
     var step = 1
-    private var orderStep = MutableLiveData<Int>()
     var status = 0
-    private var orderStatus = MutableLiveData<Int>()
     private var mListener: OnOrderProcessFragmentInteract? = null
     var isDirectionDrawn = false
     var oldLocationLat: Double? = null
     var oldLocationLong: Double? = null
-    var clientPhoneNumber: String? = null
-    var updateOrderStatusModel = UpdateOrderStatusModel()
     var tvOrderPrice: TextView? = null
     var pickupItemLocation: LatLng? = null
     var dropOffItemLocation: LatLng? = null
     private var mapMarker: Marker? = null
-    private var observeOrderDetails = MutableLiveData<Response>()
     private var response = Response()
     var clientName: String? = null
     var orderPrice: String = ORDER_PRICE
     var deliveryFee: String = DELIVERY_FEE
     var userData: Response? = null
     var args: Bundle? = null
-    lateinit var rootView: View
-    val imageBaseUrl = NetworkConstants.getBaseUrl() + "identity/"
     var locationName = ""
-    var orderItems: ArrayList<Item> = ArrayList()
-    var extraStoresItems: ArrayList<Item> = ArrayList()
 
     private var numberOfMessages = 0
     val orderProcessViewModel by viewModel<OrderProcessViewModel>()
-    private var orderNumber: String? = null
     private var userId: String = ""
-    private var userName: String = ""
-    private var extraStoreFee: Double = 0.0
 
     var orderPaymentType = -1
-    var isCash = true
-
-    var isPaid = false
-    var isDeliveredToCustomer = false
     private var extraFee = 0.0
     private var orderType = NORMAL_ORDER
     private var isExpanded: Boolean = false
-    private var deliveryFeeAfterDiscount = 0.0
-    private var isThereDiscount: Boolean = false
     private var currentLatLng: LatLng? = null
-    private var orderDetailsAdapter: OrderDetailsAdapter? = null
-    private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
-    private var userImage = ""
-    var totalPrice = 0.0
 
 
     override val layoutRes: Int
@@ -892,90 +869,21 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onClick(v: View?) {
         when (v) {
-            ib_call_driver_order_process -> {
-                if (clientPhoneNumber != null)
-                    makeCall(this.requireActivity(), "" + clientPhoneNumber)
-            }
+            ivInfo -> ClientWalletInfoDialog(requireContext()).showDialog()
 
-            btnOrderDetails -> {
-                if (isAdded)
-                    if (isExpanded) {
-                        rvDetails.visibility = View.GONE
-                        if (extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-                            setOrderDetailsVisibility(false)
-                        }
-                        isExpanded = false
-                    } else {
-                        rvDetails.visibility = View.VISIBLE
-                        if (extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-                            setOrderDetailsVisibility(true)
-                        }
-                        isExpanded = true
-                    }
-            }
-
-            tvLocationName -> {
-                if (isExpanded) {
-                    rvDetails.visibility = View.GONE
-                    if (extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-                        setOrderDetailsVisibility(false)
-                    }
-                    isExpanded = false
-                } else {
-                    rvDetails.visibility = View.VISIBLE
-                    if (extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-                        setOrderDetailsVisibility(true)
-                    }
-                    isExpanded = true
-                }
-            }
-
-            ibIssueInvoice -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setIssueInvoice()
-                } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
-            }
-
-
-            ib_chat_driver_order_process -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    /* if (SocketService.instance == null) {
-                         val customServiceIntent = Intent(activity, SocketService::class.java)
-                         ContextCompat.startForegroundService(requireActivity().baseContext, customServiceIntent)
-                         activity?.bindService(customServiceIntent, SocketService.mConnection, Context.BIND_AUTO_CREATE)
-                     }*/
-                    userData?.stepNumber = step
-                    args?.putSerializable(ARG_COURIER, userData)
-                    Navigation.findNavController(rootView).navigate(R.id.chatFragment, args)
-                } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
-            }
-
-            ivIssueInvoice -> {
-                setIssueInvoice()
-            }
-            tvComplain -> {
-                if (orderNumber != null && orderId != null)
-                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
-            }
-            btn_complain -> {
-                try {
-                    mListener?.onOrderProcessFragmentInteract(orderNumber!!, orderId!!, orderType.toInt())
-                } catch (e: KotlinNullPointerException) {
-
-                }
-            }
-
+            btnChangeStatus -> { onChangeBtnClick()}
+            tvLocationName, btnOrderDetails -> handleVisibilityRelatedToSlider()
+            ivFloatingButton -> handleSlider()
             tvCancelOrder -> {
                 if (ivIssueInvoice.visibility == View.GONE) {
                     cancelOrder()
                 } else {
-                    setIssueInvoice()
+                    if (!needInvoice())
+                        startActivity(Intent(activity, OrderDetailsActivity::class.java)
+                                .putExtra(ORDER_ID, orderProcessViewModel.orderModel?.id))
                 }
             }
+
 
             btn_cancel_order_order_process -> {
                 if (ivIssueInvoice.visibility == View.GONE) {
@@ -983,101 +891,77 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
             }
 
-            linearClientGoogleMap -> {
-                if (!NetworkingUtils.isNetworkConnected) {
-                    Toast.makeText(activity, requireActivity().getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            btn_detect_location -> animateToAvailableMarkers(orderProcessViewModel.orderModel)
+
+            tvComplain, btn_complain -> {
+                try {
+                    val order = orderProcessViewModel.orderModel
+                    mainActivity?.navigateToComplainCurrentOrder(order?.orderNumber, order?.id , order?.orderType)
+                } catch (ex: KotlinNullPointerException) {
+                    Sentry.captureException(ex)
+                }
+            }
+            ivIssueInvoice, ibIssueInvoice -> {
+
+                val order = orderProcessViewModel.orderModel
+
+
+                if ((order?.orderStatus ?: OrderStateEnum.DriverAssigned.status) < 4) {
+                    doToast(requireActivity(), getString(R.string.cant_issue_invoice))
                     return
                 }
 
+                if (!needInvoice())
+                    startActivity(Intent(activity, OrderDetailsActivity::class.java)
+                            .putExtra(ORDER_ID, order?.id))
+            }
 
-                try {
-                    if (response.order != null)
-                        loadNavigationView("" + response.order.pickupLocation.latitude,
-                                "" + response.order.pickupLocation.longitude,
-                                "" + response.order.dropOffLocation.latitude,
-                                "" + response.order.dropOffLocation.longitude
-                                , requireActivity())
-                } catch (e: Exception) {
-                    Sentry.captureException(e)
-                }
+            iv_search_driver_loading -> {
+                val order = orderProcessViewModel.orderModel
 
+                if (order?.buyerInfo != null)
+                    showDialogCall(order?.buyerInfo)
 
             }
 
+            ib_chat_driver_order_process -> navigateToChat()
+
+            ib_call_driver_order_process -> makeCall(this.requireActivity(), "" + response?.order?.buyerInfo?.phoneNumber)
+
+            linearClientGoogleMap -> {
+
+                val order = orderProcessViewModel.orderModel
+
+                loadNavigation(order?.pickupLocation?.latitude, order?.pickupLocation?.longitude
+                        , order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)
+            }
+
             linearStoreGoogleMap -> {
-                if (!NetworkingUtils.isNetworkConnected) {
-                    Toast.makeText(activity, requireActivity().getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                    return
+                val order = orderProcessViewModel.orderModel
+                getCurrentLocation {
+                    loadNavigation(it.latitude, it.longitude, order?.pickupLocation?.latitude, order?.pickupLocation?.longitude)
                 }
-
-                try {
-                    if (response.order != null)
-                        loadNavigationView("" + oldLocationLat,
-                                "" + oldLocationLong,
-                                "" + response.order.pickupLocation.latitude,
-                                "" + response.order.pickupLocation.longitude
-                                , requireActivity())
-                } catch (e: Exception) {
-                    Sentry.captureException(e)
-                }
-
-
             }
 
 
             tvGoogleMap -> {
 
-                if (NetworkingUtils.isNetworkConnected) {
-                    when {
-                        step < 2 -> {
+                val order = orderProcessViewModel.orderModel
 
-                            if (response.order != null)
-                                loadNavigationView("" + oldLocationLat,
-                                        "" + oldLocationLong,
-                                        "" + response.order.pickupLocation.latitude,
-                                        "" + response.order.pickupLocation.longitude
-                                        , requireActivity())
-                        }
-                        else -> {
-                            if (response.order != null)
-                                loadNavigationView("" + response.order.pickupLocation.latitude,
-                                        "" + response.order.pickupLocation.longitude,
-                                        "" + response.order.dropOffLocation.latitude,
-                                        "" + response.order.dropOffLocation.longitude
-                                        , requireActivity())
+                when (order?.orderStatus) {
+                    OrderStateEnum.SUBMITTED.status -> {
+
+                        getCurrentLocation {
+                            loadNavigation(it.latitude, it.longitude, order?.pickupLocation?.latitude, order?.pickupLocation?.longitude)
                         }
                     }
-                } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    else -> {
+                        loadNavigation(order?.pickupLocation?.latitude, order?.pickupLocation?.longitude
+                                , order?.dropOffLocation?.latitude,order?.dropOffLocation?.longitude)
+                    }
                 }
             }
 
-            btn_detect_location -> { detectLocation() }
-
-            btnChangeStatus -> {
-
-                onChangeBtnClick()
-            }
-
-
-            iv_search_driver_loading -> {
-                if (response.user != null && response.order != null)
-                    showDialogCall(response.user)
-                else
-                    showDialogCall(response.order.buyerInfo)
-
-            }
-
-            ivFloatingButton -> {
-                when {
-                    cancelOrderContainer.visibility == View.GONE -> slideViewDownWithAlpha(cancelOrderContainer)
-                    else -> slideViewUpWithAlpha(cancelOrderContainer)
-                }
-            }
-
-            ivInfo -> {
-                ClientWalletInfoDialog(requireContext()).showDialog()
-            }
         }
     }
 
@@ -1087,7 +971,60 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
-    private fun showDialogCall(user: User) {
+    private fun handleVisibilityRelatedToSlider() {
+
+        val order = orderProcessViewModel.orderModel
+
+        order ?: return
+
+        if (isExpanded!!) {
+            rvDetails.visibility = View.GONE
+            if (order.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                setOrderDetailsVisibility(false)
+            }
+            isExpanded = false
+        } else {
+            rvDetails.visibility = View.VISIBLE
+            if (order.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                setOrderDetailsVisibility(true)
+            }
+            isExpanded = true
+        }
+    }
+
+    private fun handleSlider() {
+        when (cancelOrderContainer.visibility) {
+            View.GONE -> slideViewDownWithAlpha(cancelOrderContainer)
+            else -> slideViewUpWithAlpha(cancelOrderContainer)
+        }
+    }
+
+    private fun needInvoice(): Boolean {
+
+        val order = orderProcessViewModel.orderModel
+
+        order ?: return false
+
+        if ((order.orderStatus ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
+            doToast(requireActivity(), getString(R.string.cant_issue_invoice))
+            return false
+        }
+
+        when (order.orderType) {
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
+                // todo check if invoice is needed and already issued or not and do toast
+                if (order.price != -1.0)
+                    return false
+
+                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+                return true
+            }
+            else -> return false
+        }
+
+    }
+
+    private fun showDialogCall(user: BuyerInfoModel?) {
         val callDialog = InfoDialog(this)
         callDialog.user = user
         callDialog.showDialog(requireContext(), object : InfoDialog.UserDialogListener {
@@ -1100,7 +1037,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
     }
 
-
     private fun setOrderDetailsVisibility(isVisible: Boolean) {
         rvDetails.background = ContextCompat.getDrawable(requireActivity(), R.drawable.solid_white_bg)
         if (isVisible) {
@@ -1111,6 +1047,30 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             extraStoreContainer.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE
             tvProductsDummy.visibility = View.GONE
+        }
+    }
+
+    private fun navigateToChat() {
+
+        checkInternetConnection{
+            val bundle: Bundle? = Bundle().apply { putString(ORDER_ID , orderProcessViewModel.orderModel?.id) }
+            Navigation.findNavController(binding.root).navigate(R.id.chatFragment, bundle, NavOptions.Builder().build())
+        }
+
+    }
+
+    private fun loadNavigation(pickupLat: Double?, pickupLong: Double?, dropOffLat: Double?, dropOffLng: Double?) {
+
+        checkInternetConnection{
+            try {
+                loadNavigationView("" + pickupLat,
+                        "" + pickupLong,
+                        "" + dropOffLat,
+                        "" + dropOffLng
+                        , requireActivity())
+            } catch (e: Exception) {
+                Sentry.captureException(e)
+            }
         }
     }
 

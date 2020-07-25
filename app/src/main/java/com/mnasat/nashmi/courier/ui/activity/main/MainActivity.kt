@@ -145,11 +145,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener {
 
-    init {
-        SignalRService.createInstance()
-    }
-
-
     val model by viewModel<HomeViewModel> ()
     val sharedViewModel by viewModel<SharedViewModel>()
     val authViewModel by viewModel<AuthViewModel>()
@@ -849,7 +844,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navController?.popBackStack()
     }
 
-    private fun navigateToComplainCurrentOrder(orderNumber: String?, orderId: String?, orderType: Int?) {
+    fun navigateToComplainCurrentOrder(orderNumber: String?, orderId: String?, orderType: Int?) {
         val args = Bundle()
         args.putSerializable(ORDER_NUMBER, orderNumber)
         args.putSerializable(ORDER_ID, orderId)

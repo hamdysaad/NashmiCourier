@@ -1,9 +1,83 @@
 package com.mnasat.nashmi.courier.revamp.order
 
+import android.os.Parcelable
 import com.mnasat.nashmi.courier.utilis.round
+import kotlinx.android.parcel.Parcelize
+import java.io.Serializable
 
 
-open class OrderModel {
+@Parcelize
+open class OrderModel(
+
+        var distanceToPickup: Float = 0f,
+
+        var buyerInfo : BuyerInfoModel ?= null,
+
+        var pickupLocation : PickupLocation ?= null,
+
+        var pickupLocationDetails : String ? = null,
+
+        var pickupGeoLocation : String ? = null,
+
+        val id: String? = null,
+
+        val details: String? = null,
+
+        val orderNumber: String? = null,
+
+        val dropOffLocation: DropOffLocation? = null,
+
+        val dropOffLocationDetails: String? = null,
+
+        val dropOffGeoLocation: String? = null,
+
+        val imageBase64String: String? = null,
+
+        val imageUrl: String? = null,
+
+        val buyerId: String? = null,
+
+        val invoiceImageUrl: String? = null,
+
+        val promoCode: String? = null,
+
+        var orderStatus: Int? = null,
+
+        val distance: Double? = null,
+
+        var price: Double? = null,
+
+        var deliveryFee: Double? = null,
+
+        val store: StoreModel? = null,
+
+        var deliveryFeeAfterDiscount: Double? = null,
+
+        val notes: String? = null,
+
+        val orderType: Int? = null,
+
+        val extraFee : Double = 0.0,
+
+        var storeDiscount: Double? = null,
+
+        var finalTotal: Double? = null,
+
+        var storeReceivables : Double = 0.0,
+
+        val extraStoreFee : Double? = 0.0,
+
+        val items: List<OrderItemModel>? = null,
+
+        var isDelivered  : Boolean = false,
+
+        var isPaid  : Boolean = false,
+
+        var paymentType : Int = 0
+
+) : Serializable, Parcelable {
+
+
     fun calculateDeliveryFee(): CharSequence? {
         return (deliveryFee ?: 0 + extraFee).toString()
     }
@@ -33,71 +107,6 @@ open class OrderModel {
         else -> OrderType.NORMAL
     }
 
-    var distanceToPickup: Float = 0f
-
-    var buyerInfo : BuyerInfoModel ?= null
-
-    var pickupLocation : PickupLocation ?= null
-
-    var pickupLocationDetails : String ? = null
-
-    var pickupGeoLocation : String ? = null
-
-     val id: String? = null
-
-     val details: String? = null
-
-     val orderNumber: String? = null
-
-     val dropOffLocation: DropOffLocation? = null
-
-     val dropOffLocationDetails: String? = null
-
-     val dropOffGeoLocation: String? = null
-
-     val imageBase64String: String? = null
-
-     val imageUrl: String? = null
-
-     val buyerId: String? = null
-
-     val invoiceImageUrl: String? = null
-
-     val promoCode: Any? = null
-
-     var orderStatus: Int? = null
-
-     val distance: Double? = null
-
-     var price: Double? = null
-
-     var deliveryFee: Double? = null
-
-     val store: StoreModel? = null
-
-     val deliveryFeeAfterDiscount: Double? = null
-
-     val notes: String? = null
-
-     val orderType: Int? = null
-
-     val extraFee = 0.0
-
-    var storeDiscount: Double? = null
-
-    var finalTotal: Double? = null
-
-    var storeReceivables = 0.0
-
-     val extraStoreFee : Double? = 0.0
-
-     val items: List<OrderItemModel>? = null
-
-    var isDelivered = false
-
-    var isPaid = false
-
-    var paymentType = 0
 
 }
 

@@ -94,8 +94,10 @@ class ChatViewModel : ViewModel() {
     }
 
 
-    fun getChat() {
-        orderId = FastSave.getInstance().getString(ORDER_ID, "")
+    fun getChat(orderId : String?) {
+
+        orderId ?: return
+
         viewModelScope.launch {
             when (val response = repo.getChat(orderId)) {
                 is APICallResult.Success<*> -> {

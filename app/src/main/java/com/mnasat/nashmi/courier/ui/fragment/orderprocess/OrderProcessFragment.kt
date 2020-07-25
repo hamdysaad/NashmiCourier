@@ -638,7 +638,7 @@ class OrderProcessFragment : androidx.fragment.app.Fragment()
 
     private fun showDialogCall(user: User?) {
         val callDialog = InfoDialog(this)
-        callDialog.user = user
+//        callDialog.user = user
         callDialog.showDialog(requireContext(), object : InfoDialog.UserDialogListener {
             override fun onDialogDismissed() {
             }

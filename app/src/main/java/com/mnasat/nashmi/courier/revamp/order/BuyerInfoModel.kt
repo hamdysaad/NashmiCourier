@@ -1,13 +1,18 @@
 package com.mnasat.nashmi.courier.revamp.order
 
-class BuyerInfoModel {
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
 
-    var id : String ? = null
-    var fullName : String ? = null
-    var phoneNumber : String ? = null
-    var profilePictureUrl : String ? = null
+
+@Parcelize
+class BuyerInfoModel (
+
+    var id : String ? = null,
+    var fullName : String ? = null,
+    var phoneNumber : String ? = null,
+    var profilePictureUrl : String ? = null,
     var rate : Float ? = null
-}
+) : Parcelable
 
 /*
 *
