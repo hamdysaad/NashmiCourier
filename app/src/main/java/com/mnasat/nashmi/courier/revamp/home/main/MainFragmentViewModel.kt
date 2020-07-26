@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.home.main
 
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.maps.model.LatLng
@@ -68,7 +69,9 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
     val orderDismissLiveData = MutableLiveData<String>()
     val orderReceivedLiveData = MutableLiveData<Response>()
     val closeOrderBySystemResponse = signalRService.closeOrderBySystem
-    val receiveMessageResponse = MutableLiveData<Boolean>()
+    val receiveMessageResponse = Transformations.map(signalRService.receiveMessage){
+        true
+    }
     val orderStatusResponse = MutableLiveData<JsonObject>()
     var isOrderCanceled = MutableLiveData<Boolean>()
     var isStoreCanceled = MutableLiveData<Boolean>()
@@ -89,11 +92,11 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
 
     private fun listenReceiveMessage() {
 
-       signalRService.receiveMessage!!.subscribeOn(Schedulers.io())
+    /*   signalRService.receiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     receiveMessageResponse.postValue(true)
-                })
+                })*/
 
     }
     fun requestQueueList(filterType: Int = OrdersFilter.NEARBY) {

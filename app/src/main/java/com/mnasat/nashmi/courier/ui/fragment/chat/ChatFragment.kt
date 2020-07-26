@@ -69,7 +69,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     private lateinit var recyclerView: androidx.recyclerview.widget.RecyclerView
     private var mAdapter: androidx.recyclerview.widget.RecyclerView.Adapter<*>? = null
     private lateinit var mMessages: MutableList<Message>
-    val model by viewModels<ChatViewModel>()
+    val model by viewModel<ChatViewModel>()
 
     private val mainFragmentViewModel by viewModel<MainFragmentViewModel>()
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
@@ -128,6 +128,8 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             activity?.onBackPressed()
             return
         }
+
+        model.orderId = orderID
 
         orderDetailsViewModel.fetchOrder(orderID)
 
@@ -229,12 +231,14 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         model.receivedMessage.observe(
                 viewLifecycleOwner,
                 androidx.lifecycle.Observer { receivedMessage ->
-                    mMessages.add(receivedMessage!!)
-                    mAdapter!!.notifyItemInserted(mMessages.size - 1)
 
-                    //   recyclerView.postDelayed({
+                    receivedMessage ?: return@Observer
+
+                    mMessages.add(receivedMessage)
+                    mAdapter?.notifyItemInserted(mMessages.size - 1)
+
                     recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
-                    // }, 100)
+
                 })
 
 
@@ -271,6 +275,23 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         mainFragmentViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             requireActivity().onBackPressed()
         })
+
+        model.sendChatMessageSocketResult.observe(viewLifecycleOwner , Observer {
+
+            when(it.status ){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.ERROR -> showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
+
+                    model.resendMessage()
+                }
+
+                else -> hideDialogLoading()
+            }
+
+        })
+
     }
 
     @SuppressLint("ClickableViewAccessibility")

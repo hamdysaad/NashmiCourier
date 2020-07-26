@@ -1288,6 +1288,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
         }
     }
+
+    fun navigateToChat(id: String) {
+        navController?.navigate(R.id.chatFragment, Bundle().apply {
+            putString(ORDER_ID, id)
+        })
+    }
 }
 
 

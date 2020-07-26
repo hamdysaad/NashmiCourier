@@ -19,6 +19,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.lang.Exception
+import kotlin.time.TimedValue
 
 fun SignalRService.initialListener() {
     subscribeConnectionInfo()
@@ -64,8 +65,8 @@ private fun SignalRService.orderReceived() {
 
 private fun SignalRService.receiveMessage() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVE_MESSAGE.method, Action1 {
-        Log.e(SOCKET_TAG, "RECEIVE_MESSAGE listener=$it")
-        receiveMessage.onNext(it)
+        Timber.e("$SOCKET_TAG RECEIVE_MESSAGE listener=$it")
+        receiveMessage.postValue(it)
     })
 }
 
@@ -264,17 +265,17 @@ private fun SignalRService.addToHitMap() {
 
 private fun SignalRService.subscribeConnectionInfo() {
 
-    subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject ->
+    subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject? ->
 
-        Timber.e("$SOCKET_TAG   ${Gson().toJson(infoObject)}")
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.CONNECTION_INFO.method} ${Gson().toJson(infoObject)}")
 
         try {
-            SignalRService.connectionId = infoObject.get("connectionId").asString
+            SignalRService.connectionId = infoObject?.get("connectionId")!!.asString
         }catch (ex : Exception){
             ex.printStackTrace()
+            openSocket()
         }
     })
-
 }
 
 private fun SignalRService.userOrderDeliveredConfirmation() {

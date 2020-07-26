@@ -82,7 +82,11 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     val ordersHitMapResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedUpdatedResponse = MutableLiveData<JsonObject>()
-    val receiveMessageResponse = MutableLiveData<String>()
+
+    val receiveMessageResponse = Transformations.map(signalRService.receiveMessage){
+        it.get("orderId").asString
+    }
+
     val closeOrderBySystemResponse = signalRService.closeOrderBySystem
     val userOrderDeliveredConfirmation = MutableLiveData<Boolean>()
     val userOrderPaymentTypeUpdated = MutableLiveData<JsonObject>()
@@ -133,12 +137,12 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
     fun listenReceiveMessage() {
 
-       signalRService.receiveMessage!!.subscribeOn(Schedulers.io())
+       /*signalRService.receiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     receiveMessageResponse.postValue(it.get("orderId").asString)
 
-                })
+                })*/
 
     }
 

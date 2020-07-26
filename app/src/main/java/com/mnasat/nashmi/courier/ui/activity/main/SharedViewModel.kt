@@ -62,12 +62,12 @@ class SharedViewModel(val signalRService: SignalRService) : ViewModel() , KoinCo
 
     fun listenReceiveMessage() {
 
-        signalRService.receiveMessage!!.
+    /*    signalRService.receiveMessage!!.
         subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
             receiveMessageResponse.postValue(true)
-                })
+                })*/
 
     }
 

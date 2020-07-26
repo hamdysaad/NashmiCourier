@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.service.signalr
 
 import android.annotation.SuppressLint
 import android.util.Log
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.Resource
@@ -56,7 +57,7 @@ class SignalRService {
 
     val receivedOrder by lazy { MutableLiveData<OrderModel?>() }
 
-    val receiveMessage by lazy { PublishSubject.create<JsonObject>() }
+    val receiveMessage by lazy { MutableLiveData<JsonObject>() }
 
     val orderStatusUpdated by lazy { MutableLiveData<Resource<OrderModel?>>() }
 
@@ -160,60 +161,61 @@ class SignalRService {
 
     fun openSocket() {
 
-        runBlocking {
-            GlobalScope.launch(ContextProviders.getInstance().IO) {
+        if(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNullOrEmpty()) return
 
-                Timber.e("openSocket")
+//        runBlocking {
+//            GlobalScope.launch(ContextProviders.getInstance().IO) {
+//                suspend {
+                    Timber.e("openSocket")
+                    try {
+                        hubConnection = HubConnectionBuilder.create(SOCKET_URL)
+                                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                                .shouldSkipNegotiate(true)
+                                .build()
 
-                if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return@launch
+                        hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
+                        hubConnection?.serverTimeout = 10000000      // 1000 seconds
 
-                try {
+                        Timber.e("connecting...")
+                        hubConnection?.start()?.blockingAwait()
 
-                    hubConnection = HubConnectionBuilder.create(SOCKET_URL)
-                            .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
-                            .shouldSkipNegotiate(true)
-                            .build()
+                        if (isConnected()) {
 
-                    hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
-                    hubConnection?.serverTimeout = 10000000      // 1000 seconds
+                            Timber.e("connected")
 
-                    Timber.e("connecting...")
-                    hubConnection?.start()?.blockingAwait()
+                            hubConnection?.onClosed {
+                                Timber.e("connection closed")
+                                it?.printStackTrace()
+                                Timber.e("Exception message  ${it?.message}")
+                                Timber.e("Exception ${Gson().toJson(it)}")
 
-                    if (isConnected()) {
+                                if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true)
+                                    syncRefreshToken()
 
-                        Timber.e("connected")
+                                openSocket()
+                                connected.postValue(false)
+                            }
 
-                        hubConnection?.onClosed {
-                            Timber.e("connection closed")
-                            it?.printStackTrace()
-                            Timber.e("Exception message  ${it?.message}")
-                            Timber.e("Exception ${Gson().toJson(it)}")
-
-                            if(it?.message?.contains("401") == true || it?.message?.contains("transport") == true)
-                                syncRefreshToken()
-
+                            connected.postValue(true)
+                            initialListener()
+                        } else
                             openSocket()
-                            connected.postValue(false)
-                        }
 
-                        connected.postValue(true)
-                        initialListener()
-                    } else
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        Timber.e("Exception message  ${e.message}")
+                        Timber.e("Exception ${Gson().toJson(e)}")
+
+                        if (e.message?.contains("401") == true || e.message?.contains("transport") == true)
+                            syncRefreshToken()
+
                         openSocket()
+                    }
+//                }
 
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                    Timber.e("Exception message  ${e.message}")
-                    Timber.e("Exception ${Gson().toJson(e)}")
 
-                    if(e.message?.contains("401") == true || e.message?.contains("transport") == true)
-                        syncRefreshToken()
-
-                    openSocket()
-                }
-            }
-        }
+//            }
+//        }
     }
 
     private fun isConnected(): Boolean {
@@ -229,28 +231,34 @@ class SignalRService {
     @Synchronized
     fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit, count: Int = 0) {
 
-        try {
-            hubConnection?.invoke(event, parameters)
-            Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
-            onSuccess.invoke()
-            return
+//        runBlocking {
 
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-//            openSocket()
-//            invokeMethod(event , parameters , onSuccess , onError , count + 1)
+//            GlobalScope.launch(ContextProviders.getInstance().IO) {
 
-            Timber.e("$SOCKET_TAG socket not connected : $event")
 
-            if (count > 10) {
-                onError.invoke(null)
-                return
-            }
 
-            openSocket()
+                try {
+                    hubConnection?.invoke(event, parameters)
+                    Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
+                    onSuccess.invoke()
+                    return
 
-            invokeMethod(event, parameters, onSuccess, onError, count + 1)
-        }
+                } catch (e: RuntimeException) {
+                    e.printStackTrace()
+
+                    Timber.e("$SOCKET_TAG socket not connected : $event")
+
+                    if (count > 10) {
+                        onError.invoke(null)
+                        return
+                    }
+
+                    openSocket()
+                    invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                }
+
+//            }
+//        }
 
     }
 

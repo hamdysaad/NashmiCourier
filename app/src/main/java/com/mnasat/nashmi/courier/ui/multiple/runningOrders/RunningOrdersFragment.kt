@@ -179,10 +179,8 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     override fun onClickChat(pos: Int) {
         FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
-        (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.chatFragment, Bundle().apply {
-            putSerializable(ARG_COURIER, orders[pos])
-        })
+        (activity as MainActivity).navigateToChat(orders[pos].id)
+
     }
 
 

@@ -646,8 +646,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
         orderProcessViewModel.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
+
+            val orderId = orderProcessViewModel.orderModel?.id
+
             if (orderId.isNullOrEmpty() || it.isNullOrEmpty()) return@Observer
-            if (orderId!! == it) {
+            if (orderId == it) {
                 tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
                 val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
                 tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()

@@ -29,6 +29,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -81,6 +82,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             try {
                 SoundUtils.playReceiveChatMessageSound()
+                SignalRService.getInstance()?.receiveMessage?.postValue(createChatMessageJson(remoteMessage.data["message"]))
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -376,7 +378,62 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
 
         }
+    }
 
+
+    fun createChatMessageJson(dataString: String?): JsonObject? {
+
+        /*
+        * {
+          "zza": {
+            "mMap": {
+              "google.delivered_priority": "normal",
+              "google.sent_time": 1595718510949,
+              "google.ttl": 180,
+              "google.original_priority": "normal",
+              "gcm.notification.e": "1",
+              "orderId": "5d39d320-d95e-4fc8-9cc9-8db6399a2c5e",
+              "gcm.notification.sound": "default",
+              "gcm.notification.title": "رسالة جديدة! (2007260036ZIRK)",
+              "from": "136138935454",
+              "gcm.notification.sound2": "client_courier_chat",
+              "google.message_id": "0:1595718510953750%47b3465e47b3465e",
+              "gcm.notification.body": "Hamza : dgbkbf",
+              "message": "{\"MessageDate\":\"2020-07-25T23:08:30.8602695Z\",\"Message\":\"dgbkbf\",\"SenderName\":\"Hamza\",\"SenderType\":1,\"ImageUrl\":\"\",\"OrderId\":\"5d39d320-d95e-4fc8-9cc9-8db6399a2c5e\",\"SenderId\":\"8691a521-9102-4ced-b1f9-28150a8d3f0f\",\"ImageBase64\":\"\",\"VoiceNoteBase64\":\"\",\"IsDriver\":true,\"ConnectionId\":\"R0fxDXggwuu3-PcqN4FE_Q\",\"Type\":1,\"SenderImageUrl\":\"UsersProfileImages\\/5506c860-32ad-4f11-982c-512d9269e244.jpg\",\"Location\":{\"Latitude\":0.0,\"Longitude\":0.0},\"ReceiverIds\":[\"8691a521-9102-4ced-b1f9-28150a8d3f0f\",\"bc84081d-e9fa-471f-8bb9-a89a2db91dec\",\"00000000-0000-0000-0000-000000000000\"]}",
+              "google.c.a.e": "1",
+              "google.c.sender.id": "136138935454",
+              "notificationType": "0",
+              "collapse_key": "com.mnasat.nashmi.courier"
+            }
+          }
+}
+        * */
+
+        val data = Gson().fromJson(dataString  , JsonObject::class.java)
+
+        val jsonObject = JsonObject()
+
+        jsonObject.addProperty("orderId" , data["OrderId"].asString )
+        jsonObject.addProperty("connectionId" , data["ConnectionId"].asString )
+        jsonObject.addProperty("type" , data["Type"].asString )
+        jsonObject.addProperty("isDriver" , data["IsDriver"].asString )
+        jsonObject.addProperty("messageDate" , data["MessageDate"].asString )
+        jsonObject.addProperty("senderName" , data["SenderName"].asString )
+        jsonObject.addProperty("senderType" , data["SenderType"].asString )
+        jsonObject.addProperty("senderImageUrl" , data[""].asString )
+        jsonObject.addProperty("senderImageUrl" , data[""].asString )
+        jsonObject.addProperty("message" , data["Message"].asString )
+        jsonObject.addProperty("imageUrl" , data["ImageUrl"].asString )
+        jsonObject.addProperty("imageUrl" , data["ImageUrl"].asString )
+        jsonObject.addProperty("voiceNoteUrl" , data["VoiceNoteUrl"].asString )
+        jsonObject.add("imageUrl" , JsonObject().apply {
+
+            addProperty("latitude" , data["Latitude"].asString)
+            addProperty("longitude" , data["Longitude"].asString)
+        } )
+
+
+        return jsonObject
     }
 
 
