@@ -22,7 +22,7 @@ import java.lang.Exception
 import kotlin.time.TimedValue
 
 fun SignalRService.initialListener() {
-    subscribeConnectionInfo()
+//    subscribeConnectionInfo()
     subscribeSocketError()
     orderReceived()
     receiveMessage()
@@ -263,7 +263,7 @@ private fun SignalRService.addToHitMap() {
     })
 }
 
-private fun SignalRService.subscribeConnectionInfo() {
+fun SignalRService.subscribeConnectionInfo() {
 
     subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject? ->
 
@@ -273,7 +273,7 @@ private fun SignalRService.subscribeConnectionInfo() {
             SignalRService.connectionId = infoObject?.get("connectionId")!!.asString
         }catch (ex : Exception){
             ex.printStackTrace()
-            openSocket()
+//            openSocket()
         }
     })
 }
@@ -307,14 +307,16 @@ private fun SignalRService.userOrderPaidConfirmation() {
 
 private fun SignalRService.subscribeSocketError() {
     subscribe(SocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
-        Timber.e("${SocketMethodListener.SOCKET_ERROR.method} ${Gson().toJson(infoObject)}")
-        val errorType = infoObject.get("errorType").asInt
-        if (errorType == INVALID_TOKEN) {
-            GlobalScope.launch(Dispatchers.Main) {
+        isSoketError = true
+        Timber.e("${SocketMethodListener.SOCKET_ERROR.method} ${Gson().toJson(infoObject)}") // SocketError {"errorType":0,"message":"Invalid access token","connectionId":"-0ntfMOCszudSskCMoTMfA"}
+//        val errorType = infoObject.get("errorType").asInt
+//        if (errorType == INVALID_TOKEN) {
+           /* GlobalScope.launch(Dispatchers.Main) {
                 refreshAccessToken()
                 openSocket()
-            }
-        }
+
+            }*/
+//        }
     })
 }
  fun SignalRService.removeAllMethod() {

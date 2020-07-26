@@ -1,10 +1,7 @@
 package com.mnasat.nashmi.courier.service.signalr
 
-import android.annotation.SuppressLint
 import android.util.Log
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
@@ -13,27 +10,20 @@ import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
 import com.microsoft.signalr.HubConnectionState
-import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.FailedMessage
 import com.mnasat.nashmi.courier.service.refreshAccessToken
 import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
-import com.mnasat.nashmi.courier.service.signalr.extenstions.removeAllMethod
-import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
+import com.mnasat.nashmi.courier.service.signalr.extenstions.subscribeConnectionInfo
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.syncRefreshToken
 import io.reactivex.Single
-import io.reactivex.functions.Action
 import io.reactivex.subjects.PublishSubject
-import kotlinx.android.synthetic.main.custom_dialog_change_password.view.*
 import kotlinx.coroutines.*
 import timber.log.Timber
-import java.util.concurrent.ExecutionException
-import javax.inject.Singleton
 
 
 /*
@@ -50,6 +40,7 @@ import javax.inject.Singleton
 
 class SignalRService {
 
+    var isSoketError: Boolean = false
 
     private var socketStatus: SocketStatus? = null
 
@@ -95,11 +86,44 @@ class SignalRService {
             if (instance == null) {
                 Timber.e("getInstance")
                 instance = SignalRService()
-                instance?.openSocket()
+                GlobalScope.launch(Dispatchers.IO) {
+                    instance?.openSocket()
+                }
             }
 
             return instance
         }
+
+    }
+
+    /*private fun initConnection() {
+
+
+        initHubConnection()
+
+        subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject? ->
+
+            Timber.e("$SOCKET_TAG ${SocketMethodListener.CONNECTION_INFO.method} ${Gson().toJson(infoObject)}")
+
+            try {
+                connectionId = infoObject?.get("connectionId")!!.asString
+            } catch (ex: java.lang.Exception) {
+                ex.printStackTrace()
+                openSocket()
+            }
+        })
+
+        openSocket()
+    }*/
+
+    private fun initHubConnection() {
+        hubConnection = HubConnectionBuilder.create(SOCKET_URL)
+                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                .shouldSkipNegotiate(true)
+                .build()
+
+        hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
+        hubConnection?.serverTimeout = 10000000      // 1000 seconds
     }
 
 
@@ -159,64 +183,80 @@ class SignalRService {
         Timber.e("subscribe=$event")
     }
 
+    @Synchronized
     fun openSocket() {
 
-        if(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNullOrEmpty()) return
+        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNullOrEmpty()) return
 
 //        runBlocking {
-//            GlobalScope.launch(ContextProviders.getInstance().IO) {
+//            GlobalScope.launch(Dispatchers.IO) {
 //                suspend {
-                    Timber.e("openSocket")
-                    try {
-                        hubConnection = HubConnectionBuilder.create(SOCKET_URL)
-                                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
-                                .shouldSkipNegotiate(true)
-                                .build()
+        Timber.e("openSocket")
+        try {
+            hubConnection = HubConnectionBuilder.create(SOCKET_URL)
+                    .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                    .shouldSkipNegotiate(true)
+                    .build()
 
-                        hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
-                        hubConnection?.serverTimeout = 10000000      // 1000 seconds
+            hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
+            hubConnection?.serverTimeout = 10000000      // 1000 seconds
 
-                        Timber.e("connecting...")
-                        hubConnection?.start()?.blockingAwait()
+            subscribeConnectionInfo()
+            initialListener()
 
-                        if (isConnected()) {
+            Timber.e("connecting...")
+            hubConnection?.start()?.blockingAwait()
 
-                            Timber.e("connected")
+            if (isConnected()) {
 
-                            hubConnection?.onClosed {
-                                Timber.e("connection closed")
-                                it?.printStackTrace()
-                                Timber.e("Exception message  ${it?.message}")
-                                Timber.e("Exception ${Gson().toJson(it)}")
+                /*ON CONNECTION CLOSED*/
+                hubConnection?.onClosed {
 
-                                if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true)
-                                    syncRefreshToken()
+                    Timber.e("connection closed")
+                    it?.printStackTrace()
+                    Timber.e("Exception message  ${it?.message}")
+                    Timber.e("Exception ${Gson().toJson(it)}")
 
-                                openSocket()
-                                connected.postValue(false)
-                            }
+                    connected.postValue(false)
 
-                            connected.postValue(true)
-                            initialListener()
-                        } else
-                            openSocket()
+                    onExceptionConnection(it)
+                }
 
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                        Timber.e("Exception message  ${e.message}")
-                        Timber.e("Exception ${Gson().toJson(e)}")
+                Timber.e("connected")
+                connected.postValue(true)
+            } else
+                openSocket()
 
-                        if (e.message?.contains("401") == true || e.message?.contains("transport") == true)
-                            syncRefreshToken()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Timber.e("Exception message  ${e.message}")
+            Timber.e("Exception ${Gson().toJson(e)}")
 
-                        openSocket()
-                    }
+            onExceptionConnection(e)
+        }
 //                }
-
 
 //            }
 //        }
     }
+
+    fun onExceptionConnection(it: java.lang.Exception?) {
+        Timber.e("onExceptionConnection")
+        if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true) {
+            Timber.e("401 or transport")
+
+//            runBlocking {
+
+//                GlobalScope.launch(Dispatchers.IO) {
+                    syncRefreshToken()
+                    openSocket()
+//                }
+//            }
+
+
+        } else openSocket()
+    }
+
 
     private fun isConnected(): Boolean {
         return hubConnection?.connectionState == HubConnectionState.CONNECTED
@@ -231,35 +271,53 @@ class SignalRService {
     @Synchronized
     fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit, count: Int = 0) {
 
+        Timber.e("invokeing... Method $event parameter : ${Gson().toJson(parameters)}")
+
+        isSoketError = false
+
 //        runBlocking {
 
-//            GlobalScope.launch(ContextProviders.getInstance().IO) {
+//            GlobalScope.launch(Dispatchers.IO) {
 
 
+        try {
 
-                try {
-                    hubConnection?.invoke(event, parameters)
-                    Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
-                    onSuccess.invoke()
+            hubConnection?.invoke(event, parameters)?.blockingAwait()
+
+            if (!isInvokeError()) {
+                Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
+                onSuccess.invoke()
+                return
+            } else {
+
+                if (count > 10) {
+                    onError.invoke(null)
                     return
-
-                } catch (e: RuntimeException) {
-                    e.printStackTrace()
-
-                    Timber.e("$SOCKET_TAG socket not connected : $event")
-
-                    if (count > 10) {
-                        onError.invoke(null)
-                        return
-                    }
-
-                    openSocket()
-                    invokeMethod(event, parameters, onSuccess, onError, count + 1)
                 }
+                openSocket()
+                invokeMethod(event, parameters, onSuccess, onError, count + 1)
+            }
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Timber.e("$SOCKET_TAG socket not connected : $event")
+
+            if (count > 10) {
+                onError.invoke(null)
+                return
+            }
+
+            openSocket()
+            invokeMethod(event, parameters, onSuccess, onError, count + 1)
+        }
 
 //            }
 //        }
 
+    }
+
+    private fun isInvokeError(): Boolean {
+        return isSoketError
     }
 
 }

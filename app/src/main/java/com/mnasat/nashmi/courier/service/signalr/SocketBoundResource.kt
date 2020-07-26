@@ -7,7 +7,9 @@ import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.socket.SEND_MESSAGE_GROUP
+import com.mnasat.nashmi.courier.socket.UPDATE_ORDER_STATE
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
@@ -19,60 +21,57 @@ constructor(private val contextProviders: ContextProviders, val signalRService: 
 
     private val result = MediatorLiveData<Resource<ResponseType>>()
 
-
     init {
 
+        var counter : CountDownTimer ? = null
 
-        result.postValue(Resource.loading(null))
+        GlobalScope.launch(contextProviders.IO) {
 
+            GlobalScope.launch(contextProviders.Main) {
 
-        val counter = object : CountDownTimer(10 * 1000, 1 * 1000) {
-            override fun onFinish() {
-                result.postValue(Resource.error<ResponseType>(null, null))
-            }
+                counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
+                    override fun onFinish() {
+                        result.postValue(Resource.error<ResponseType>(null , null ))
+                    }
 
-            override fun onTick(millisUntilFinished: Long) {}
-        }
-
-
-        result.postValue(Resource.loading(null))
-
-
-        signalRService.invokeMethod(event = getEvent(), parameters = getParameter(), onSuccess = {
-
-            counter.cancel()
-            counter.start()
-
-            if(getMethodConfirm() == null){
-                counter.cancel()
-                result.postValue(Resource.success(null))
-                onInvokeSuccess()
-                return@invokeMethod
-            }
-
-            getMethodConfirm()?.let {
-                result.removeSource(it)
-            }
-
-            getMethodConfirm()?.let { methodConfirm ->
-                result.addSource(methodConfirm) {
-                    counter.cancel()
-                    result.removeSource(methodConfirm)
-
-                    if (it.status == Status.SUCCESS) {
-                        result.postValue(Resource.success(it.data))
-                        onMethodConfirmSuccess(it)
-                    } else
-                        result.postValue(Resource.error("Error "))
-
+                    override fun onTick(millisUntilFinished: Long) {}
                 }
             }
 
-        }, onError = {
-            result.postValue(Resource.error(it))
-            onInvokeError(it)
-            counter.cancel()
-        })
+
+            result.postValue(Resource.loading(null))
+
+
+            signalRService.invokeMethod(event = getEvent(), parameters = getParameter(), onSuccess = {
+
+                if(getMethodConfirm() == null){
+                    counter?.cancel()
+                    result.postValue(Resource.success(null))
+                    onInvokeSuccess()
+                    return@invokeMethod
+                }
+
+                counter?.cancel()
+                counter?.start()
+
+
+                GlobalScope.launch(contextProviders.Main) {
+                    result.removeSource(getMethodConfirm()!!)
+                    result.addSource(getMethodConfirm()!!) {
+                        counter?.cancel()
+                        result.removeSource(getMethodConfirm()!!)
+                        if (it.status == Status.SUCCESS) {
+                            result.postValue( Resource.success(it.data) )
+                        } else
+                            result.postValue(Resource.error<ResponseType>(null , null ))
+                    }
+                }
+
+            }, onError = {
+                result.postValue(Resource.error(it))
+                counter?.cancel()
+            })
+        }
     }
 
     abstract fun onInvokeSuccess()
