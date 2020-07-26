@@ -55,7 +55,7 @@ import java.util.*
 class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
-    private lateinit var rootView: View
+    private var rootView: View? = null
     private var ordersPoints = mutableMapOf<String, LatLng>()
     private lateinit var mProvider: HeatmapTileProvider
     private lateinit var mOverlay: TileOverlay
@@ -735,7 +735,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
 
-
     private fun removeObservers() {
         mainModel.socketErrorLiveData.removeObservers(viewLifecycleOwner)
         mainModel.driverAcceptedOrderLiveData.removeObservers(viewLifecycleOwner)
@@ -753,4 +752,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         model.errorMessage.removeObservers(viewLifecycleOwner)
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        rootView = null
+    }
 }
