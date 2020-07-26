@@ -38,7 +38,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     //payment vars
     private var isDeliveredToCustomer: Boolean? = false
     private var orderPaymentType: Int? = -1
-    private var isCash: Boolean? = true
     private var isPaid: Boolean? = false
 
     // order items vars
@@ -89,6 +88,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (!this::rootView.isInitialized)
+            return
         backPressedDispatcher()
         observeSocketResponses()
         observeFCMOrderCancelledBySystem()
@@ -196,10 +197,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         isPaid = it?.order?.isPaid
         isDeliveredToCustomer = it?.order?.isDelivered
         orderPaymentType = it?.order?.paymentType
-        isCash = when (orderPaymentType) {
-            PaymentType.Cash -> true
-            else -> false
-        }
+
     }
 
     private fun initOrderItems() {
@@ -309,7 +307,6 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             if (it) {
                 isDeliveredToCustomer = true
                 getOrderDetails()
-                OrderAlertConfirmOrderDialog(requireContext()).showDialog()
             }
 
         })
@@ -318,10 +315,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             try {
                 if (Parser.getOrderId(it) == response?.order?.id) {
                     orderPaymentType = Parser.getPaymentType(it)
-                    isCash = when (orderPaymentType) {
-                        PaymentType.Cash -> true
-                        else -> false
-                    }
+
                 }
             } catch (ex: Exception) {
                 Sentry.captureException(ex)
@@ -332,6 +326,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             if (it) {
                 isPaid = true
                 ClientWalletInfoDialog(requireContext()).showDialog()
+                setUi()
             }
 
         })
@@ -359,21 +354,17 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
             4 -> {
                 showIssueInvoiceBtn()
-                if (isDeliveredToCustomer == true) {
-                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-
-                } else if (isPaid == true) {
-                    when (orderPaymentType) {
-                        PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
-                        else -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
-                    }
-                    ClientWalletInfoDialog(requireContext()).showDialog()
-                }
-
 
             }
 
             5 -> {
+                showIssueInvoiceBtn()
+
+
+
+                checkPayment()
+
+
             }
             6 -> {
                 //todo order grocery finishes at 5
@@ -394,10 +385,21 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         moveToNextStep()
     }
 
-    private fun showClientPaid() {
-        if (cv_info_process_order_final.visibility == View.VISIBLE)
-            cv_info_process_order_final.visibility = View.GONE
+    private fun checkPayment(): Boolean {
+        if (isPaid != true) {
+            if (orderPaymentType != PaymentType.Cash) {
+                doToast(requireContext(), getString(R.string.ask_customer_to_pay))
+                return false
+            }
+        }
+        return true
+    }
 
+    private fun showClientPaid() {
+        when (orderPaymentType) {
+            PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
+            PaymentType.Online -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
+        }
         includeOrderPayWalletStatus_final.visibility = View.VISIBLE
         cv_info_process_order_final.visibility = View.GONE
     }
@@ -426,10 +428,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         if (!response?.order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(response?.order?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading_final)
 
-        if (response?.order?.isDelivered == true)
-            showClientConfirmed()
-        if (response?.order?.isPaid == true)
+        if (isPaid == true && orderPaymentType != PaymentType.Cash)
             showClientPaid()
+
+        if (isDeliveredToCustomer == true)
+            showClientConfirmed()
     }
 
     private fun invokeSocket(Status: Int? = orderStatus) {
@@ -447,12 +450,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     return
             }
             5 -> {
-                if (isDeliveredToCustomer == false) {
-                    if (isCash == false || isPaid == true) {
-                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-                        return
-                    }
+                if (!checkPayment())
+                    return
+                if (isDeliveredToCustomer != true && orderPaymentType != PaymentType.Cash) {
+                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+                    return
                 }
+
                 if (isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
                                 ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                         || isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
@@ -582,11 +586,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun addMarkersOnMapAndAnimate() {
+        if (context == null)
+            return
+        if (this@OrderDetails.isDetached)
+            return
         if (!this::mMap.isInitialized)
             return
         if (response?.order == null)
-            return
-        if (this@OrderDetails.isDetached)
             return
 
         addStoreMarker()
@@ -621,7 +627,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 || !isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
                         ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                 || !isLatLngEmptyOrNull(myLatLng))
-            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 300))
+            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
 
     }
 
@@ -911,88 +917,85 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun showIssueInvoiceBtn() {
-        when (response?.order?.orderType) {
-            OrderType.NORMAL, OrderType.GROCERY, OrderType.PHARMACY -> {
-                ivIssueInvoice_final.visibility = View.VISIBLE
-                btn_cancel_order_order_process_final.setOnClickListener(null)
-                tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
-            }
+        ivIssueInvoice_final.visibility = View.VISIBLE
+        btn_cancel_order_order_process_final.setOnClickListener(null)
+        tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
+
+}
+
+private fun handleVisibilityRelatedToSlider() {
+    if (isExpanded!!) {
+        rvDetails_final.visibility = View.GONE
+        if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+            setOrderDetailsVisibility(false)
         }
-    }
-
-    private fun handleVisibilityRelatedToSlider() {
-        if (isExpanded!!) {
-            rvDetails_final.visibility = View.GONE
-            if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-                setOrderDetailsVisibility(false)
-            }
-            isExpanded = false
-        } else {
-            rvDetails_final.visibility = View.VISIBLE
-            if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-                setOrderDetailsVisibility(true)
-            }
-            isExpanded = true
+        isExpanded = false
+    } else {
+        rvDetails_final.visibility = View.VISIBLE
+        if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+            setOrderDetailsVisibility(true)
         }
+        isExpanded = true
+    }
+}
+
+private fun setOrderDetailsVisibility(isVisible: Boolean) {
+    rvDetails_final.background = ContextCompat.getDrawable(requireActivity(), R.drawable.solid_white_bg)
+    if (isVisible) {
+        extraStoreContainer_final.visibility = View.VISIBLE
+        rvExtraStoreItems_final.visibility = View.VISIBLE
+        tvProductsDummy_final.visibility = View.VISIBLE
+    } else {
+        extraStoreContainer_final.visibility = View.GONE
+        rvExtraStoreItems_final.visibility = View.GONE
+        tvProductsDummy_final.visibility = View.GONE
+    }
+}
+
+override fun onInfoWindowClick(marker: Marker?) {
+    when (marker?.tag) {
+        PICKUP_LOCATION_MARKER ->
+            loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.pickupLocation?.latitude, response?.order?.pickupLocation?.longitude)
+
+        DROP_OFF_LOCATION_MARKER ->
+            loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)
+
+
+    }
+}
+
+fun mapItems(oldItems: java.util.ArrayList<com.mnasat.nashmi.courier.model.newDriverStateResponse.Item?>?): MutableList<Item> {
+    val newItems: MutableList<Item> = mutableListOf()
+    oldItems?.forEach {
+        val item = Item()
+        item.quantity = it?.quantity
+        item.name = it?.name
+        item.extra = it?.isExtra
+        item.fromCatalog = it?.isFromCatalog
+        item.imageUrl = it?.imageUrl
+        newItems.add(item)
     }
 
-    private fun setOrderDetailsVisibility(isVisible: Boolean) {
-        rvDetails_final.background = ContextCompat.getDrawable(requireActivity(), R.drawable.solid_white_bg)
-        if (isVisible) {
-            extraStoreContainer_final.visibility = View.VISIBLE
-            rvExtraStoreItems_final.visibility = View.VISIBLE
-            tvProductsDummy_final.visibility = View.VISIBLE
-        } else {
-            extraStoreContainer_final.visibility = View.GONE
-            rvExtraStoreItems_final.visibility = View.GONE
-            tvProductsDummy_final.visibility = View.GONE
-        }
-    }
+    return newItems
+}
 
-    override fun onInfoWindowClick(marker: Marker?) {
-        when (marker?.tag) {
-            PICKUP_LOCATION_MARKER ->
-                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.pickupLocation?.latitude, response?.order?.pickupLocation?.longitude)
+interface OnOrderDetailsFragmentInteract {
+    fun onOrderDetailsFragmentInteract()
+    fun onOrderDetailsFragmentInteract(userData: Response)
+    fun onOrderDetailsFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?)
+    fun onOrderDetailsFragmentInteractRate(orderId: String?, userId: String?, userName: String?, userProfileImage: String?)
+}
 
-            DROP_OFF_LOCATION_MARKER ->
-                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)
+override fun onSocketInvokeSuccess() {
+    Log.d("TestingInvoke", "Success")
+    pleaseWaitDialog?.show()
+    Handler().postDelayed({
+        mainActivityViewModel.getNewDriverState(response?.order?.id!!)
+    }, 2000)
+}
 
 
-        }
-    }
-
-    fun mapItems(oldItems: java.util.ArrayList<com.mnasat.nashmi.courier.model.newDriverStateResponse.Item?>?): MutableList<Item> {
-        val newItems: MutableList<Item> = mutableListOf()
-        oldItems?.forEach {
-            val item = Item()
-            item.quantity = it?.quantity
-            item.name = it?.name
-            item.extra = it?.isExtra
-            item.fromCatalog = it?.isFromCatalog
-            item.imageUrl = it?.imageUrl
-            newItems.add(item)
-        }
-
-        return newItems
-    }
-
-    interface OnOrderDetailsFragmentInteract {
-        fun onOrderDetailsFragmentInteract()
-        fun onOrderDetailsFragmentInteract(userData: Response)
-        fun onOrderDetailsFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?)
-        fun onOrderDetailsFragmentInteractRate(orderId: String?, userId: String?, userName: String?, userProfileImage: String?)
-    }
-
-    override fun onSocketInvokeSuccess() {
-        Log.d("TestingInvoke", "Success")
-        pleaseWaitDialog?.show()
-        Handler().postDelayed({
-            mainActivityViewModel.getNewDriverState(response?.order?.id!!)
-        }, 1500)
-    }
-
-
-    override fun onSocketInvokeFailed() {
-        Log.d("TestingInvoke", "Failed")
-    }*/
+override fun onSocketInvokeFailed() {
+    Log.d("TestingInvoke", "Failed")
+}
 }

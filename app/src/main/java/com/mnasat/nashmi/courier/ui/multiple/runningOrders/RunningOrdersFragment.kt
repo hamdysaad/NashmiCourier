@@ -118,11 +118,15 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun initAdapter() {
-        adapter = RunningOrdersAdapter(orders, context!!, this)
-        val rvRecent = rvRunningOrders as AnimatedRecyclerView
-        rvRecent.adapter = adapter
-        adapter.notifyDataSetChanged()
-        rvRecent.scheduleLayoutAnimation()
+        try {
+            adapter = RunningOrdersAdapter(orders, context!!, this)
+            val rvRecent = rvRunningOrders as AnimatedRecyclerView
+            rvRecent.adapter = adapter
+            adapter.notifyDataSetChanged()
+            rvRecent.scheduleLayoutAnimation()
+        } catch (e: Exception) {
+
+        }
     }
 
     override fun onPauseFragment() {

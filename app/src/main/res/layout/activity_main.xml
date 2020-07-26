@@ -127,15 +127,13 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- android:theme="@style/AppTheme.Drawer"-->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
         android:layout_width="@dimen/_220sdp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:itemHorizontalPadding="@dimen/_50sdp"
-        app:itemIconPadding="25dp"
-
+        app:itemHorizontalPadding="@dimen/_20sdp"
+        android:theme="@style/AppTheme.Drawer"
         android:background="@drawable/ic_side_menu_right_bg"
         android:fitsSystemWindows="true"
         app:itemTextColor="@color/liver"

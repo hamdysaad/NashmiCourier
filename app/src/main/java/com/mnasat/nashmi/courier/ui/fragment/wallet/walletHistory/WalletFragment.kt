@@ -183,7 +183,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                     }
                 }
             }
-            if (walletValue == 0.0) {
+            if (walletValue <= 0.0) {
                 doToast(requireContext(), requireContext().getString(R.string.not_enough_balance))
                 return@Observer
             }
@@ -303,7 +303,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         loop@ for (i in 0 until transactions.size) {
             if (transactions[i] is TransactionItem)
                 recentTransactions.add(transactions[i])
-//            if (recentTransactions.size == 3) break@loop
+            if (recentTransactions.size == 3) break@loop
         }
 
         val adapterRecent = TransactionHistoryAdapter(context!!, recentTransactions, this)

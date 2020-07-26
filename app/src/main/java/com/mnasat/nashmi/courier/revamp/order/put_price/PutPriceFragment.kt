@@ -4,6 +4,7 @@ import android.app.Activity
 import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -112,7 +113,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
 
     private fun observeOrderState() {
-        mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
+        mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer { orderStateResponse ->
             if (orderStateResponse != null && orderStateResponse.response != null) {
                 if (orderStateResponse.response.order.deliveryFeeAfterDiscount != orderStateResponse.response!!.order.deliveryFee) {
                     promoCodeContainer.visibility = View.VISIBLE
@@ -138,13 +139,6 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
         })
     }
 
-    private fun goBack() {
-        when (activity) {
-            is MainActivity -> (activity as MainActivity).removeFragment(this)
-            else -> (activity as OrderDetailsActivity).removeFragment(this)
-        }
-    }
-
 
     override fun onClick(v: View?) {
         when (v) {
@@ -158,13 +152,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
                 /*if (NetworkingUtils.isNetworkConnected) {
                     sendIssueInvoice()
-                    when (activity) {
-                        is MainActivity -> {
-                            sharedViewModel.issueInvoicePrice(etPrice.text.toString())
-                            (activity as MainActivity).removeFragment(this)
-                        }
-                        else -> (activity as OrderDetailsActivity).removeFragment(this)
-                    }
+                    goBack()
                     isFragmentIsPopped = true
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
@@ -179,11 +167,15 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
             }
             ivClose -> {
-                when (activity) {
-                    is MainActivity -> (activity as MainActivity).removeFragment(this)
-                    else -> (activity as OrderDetailsActivity).removeFragment(this)
-                }
+                goBack()
             }
+        }
+    }
+
+    private fun goBack() {
+        when (activity) {
+            is MainActivity -> (activity as MainActivity).removeFragment(this)
+            else -> (activity as OrderDetailsActivity).removeFragment(this)
         }
     }
 
@@ -238,8 +230,16 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 //        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
-            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@PutPriceFragment)
-            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@PutPriceFragment, 0)
+            REQUEST_EXTERNAL_STORE -> {
+                if (grantResults.isNotEmpty()
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+                    askForCameraPermissionInFragment(requireActivity(), this@PutPriceFragment)
+            }
+            REQUEST_CAMERA_PERMISSION -> {
+                if (grantResults.isNotEmpty()
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+                EasyImage.openCameraForImage(this@PutPriceFragment, 0)
+            }
         }
     }
 
