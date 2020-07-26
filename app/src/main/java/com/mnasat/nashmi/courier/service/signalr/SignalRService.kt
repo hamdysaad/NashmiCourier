@@ -240,13 +240,13 @@ class SignalRService {
 //        }
     }
 
+    @Synchronized
     fun onExceptionConnection(it: java.lang.Exception?) {
         Timber.e("onExceptionConnection")
         if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true) {
             Timber.e("401 or transport")
 
 //            runBlocking {
-
 //                GlobalScope.launch(Dispatchers.IO) {
                     syncRefreshToken()
                     openSocket()
@@ -275,9 +275,9 @@ class SignalRService {
 
         isSoketError = false
 
-//        runBlocking {
+        runBlocking {
 
-//            GlobalScope.launch(Dispatchers.IO) {
+            GlobalScope.launch(Dispatchers.IO) {
 
 
         try {
@@ -287,12 +287,12 @@ class SignalRService {
             if (!isInvokeError()) {
                 Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
                 onSuccess.invoke()
-                return
+                return@launch
             } else {
 
                 if (count > 10) {
                     onError.invoke(null)
-                    return
+                    return@launch
                 }
                 openSocket()
                 invokeMethod(event, parameters, onSuccess, onError, count + 1)
@@ -304,15 +304,15 @@ class SignalRService {
 
             if (count > 10) {
                 onError.invoke(null)
-                return
+                return@launch
             }
 
             openSocket()
             invokeMethod(event, parameters, onSuccess, onError, count + 1)
         }
 
-//            }
-//        }
+            }
+        }
 
     }
 

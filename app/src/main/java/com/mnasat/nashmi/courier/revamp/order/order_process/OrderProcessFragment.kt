@@ -12,8 +12,6 @@ import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.core.os.bundleOf
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
@@ -35,12 +33,9 @@ import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
-import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
-import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.order.*
 import com.mnasat.nashmi.courier.revamp.order.order_step_view.StepViewHandler
@@ -60,7 +55,6 @@ import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
-import kotlinx.coroutines.Job
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
@@ -310,8 +304,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderGroceryViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-            cv_info_process_order.visibility = View.VISIBLE
-            cv_info_process_order.visibility = View.VISIBLE
+
+            cv_info_process_order.visibility = if(order?.isPaid == true || order?.isDelivered == true) View.GONE else View.VISIBLE
             tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
             selectColorsBasedOnOrderType(R.drawable.order_process_grocery_header, R.drawable.cornered_gorcery)
             setStepsColors(R.color.dark_slate_blue)
@@ -328,7 +322,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderPharamacyViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
+
+            cv_info_process_order.visibility = if(order?.isPaid == true || order?.isDelivered == true) View.GONE else View.VISIBLE
+
             tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
+
             selectColorsBasedOnOrderType(R.drawable.order_process_pharmacy_header, R.drawable.cornered_pharmacy)
             setStepsColors(R.color.mountain_meadow)
 
@@ -535,7 +533,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         if (order.isDelivered)
             showClientConfirmed()
-        if (order.isPaid)
+        if (order.isPaid && order.paymentType != PaymentType.Cash)
             showClientPaid(order)
     }
 
@@ -551,9 +549,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             PaymentType.NWallet -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
             else -> includeOrderPayWalletStatus.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
         }
-
-        if (cv_info_process_order.visibility == View.VISIBLE)
-            cv_info_process_order.visibility = View.GONE
 
         includeOrderPayWalletStatus.visibility = View.VISIBLE
         cv_info_process_order.visibility = View.GONE
