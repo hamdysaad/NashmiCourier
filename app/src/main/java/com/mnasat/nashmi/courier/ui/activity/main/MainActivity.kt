@@ -34,6 +34,7 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
@@ -396,6 +397,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     val mainFragmentModel by viewModels<MainFragmentViewModel>()
 
     var runningOrders = 0
+    var hasOrder = false
+    var currentLatLng: LatLng? = null
+
     private lateinit var batteryReceiver: BatteryReceiver
 
     var btnOpenIdentity: Button? = null

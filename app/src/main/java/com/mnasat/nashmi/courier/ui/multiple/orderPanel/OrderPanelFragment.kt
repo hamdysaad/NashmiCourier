@@ -72,7 +72,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             return
 
 
-        val latLng = MainFragment.instance?.currentLatLng
+        val latLng = MainActivity.instance?.currentLatLng
 
         mainModel.getOrderQueue(latLng?.latitude, latLng?.longitude, filterType)
     }

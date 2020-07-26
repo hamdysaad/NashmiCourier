@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView.Adapter
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.queue.QueueItem
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
@@ -37,7 +38,7 @@ class OrderPanelAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         val item = listQueueOrders[position]
-        val currentLatLng = MainFragment.instance?.currentLatLng
+        val currentLatLng = MainActivity.instance?.currentLatLng
 
         holder.itemView.apply {
 

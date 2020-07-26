@@ -586,7 +586,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
 
         mainModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
-            MainFragment.instance?.hasOrder = true
+            MainActivity.instance?.hasOrder = true
 
             (activity as MainActivity).navController!!.popBackStack()
             val bundle =Bundle()
@@ -694,11 +694,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         if (!isAdded)
             return
 
-        if (MainFragment.instance?.currentLatLng == null) {
+        if (MainActivity.instance?.currentLatLng == null) {
             return
         }
 
-        currentLatLng = MainFragment.instance?.currentLatLng!!
+        currentLatLng = MainActivity.instance?.currentLatLng!!
         mainModel.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
     }
 
@@ -712,6 +712,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
         checkOnlineStatus()
         getHeatMapAPI()
+
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
 
     }
 

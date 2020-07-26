@@ -29,8 +29,6 @@ import kotlinx.android.synthetic.main.fragment_main.*
 class MainFragment : BaseFragment() {
 
     val model by viewModels<MainFragmentViewModel>()
-    var currentLatLng: LatLng? = null
-    var hasOrder: Boolean = false
     lateinit var viewPagerAdapter: MainViewPagerAdapter
 
     companion object {
@@ -67,7 +65,7 @@ class MainFragment : BaseFragment() {
 
     private fun getCurrentLocation() {
         FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
-            currentLatLng = LatLng(it.latitude, it.longitude)
+            MainActivity.instance?.currentLatLng = LatLng(it.latitude, it.longitude)
             model.getOrderQueue(it.latitude, it.longitude)
             sendCurrentLocation()
         })
@@ -92,7 +90,7 @@ class MainFragment : BaseFragment() {
 
         model.getRunningOrders()
         model.runningOrdersLiveData.observe(viewLifecycleOwner, Observer { it ->
-            hasOrder = it.response.isNotEmpty()
+            MainActivity.instance?.hasOrder = it.response.isNotEmpty()
 
         })
 
@@ -103,8 +101,8 @@ class MainFragment : BaseFragment() {
         SignalRService.instance?.sendMessage(UPDATE_DRIVER_LOCATION,
                 SendDriverLocationModel().apply {
                     location = Location().apply {
-                        latitude = currentLatLng?.latitude
-                        longitude = currentLatLng?.longitude
+                        latitude = MainActivity.instance?.currentLatLng?.latitude
+                        longitude = MainActivity.instance?.currentLatLng?.longitude
                     }
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 })
@@ -116,10 +114,10 @@ class MainFragment : BaseFragment() {
                 return@setOnToggledListener
             }
 
-            if (!isOn && hasOrder) {
+            if (!isOn && MainActivity?.instance?.hasOrder!!) {
                 doToast(requireContext(), getString(R.string.you_have_running_order))
                 Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = true }, 400)
-                if (currentLatLng == null) {
+                if (MainActivity.instance?.currentLatLng == null) {
                     doToast(context!!, getString(R.string.open_gps))
                     return@setOnToggledListener
                 }
@@ -128,8 +126,8 @@ class MainFragment : BaseFragment() {
             } else {
                 model.changeDriverStatus(ChangeDriverStatusModel().apply {
                     isOnline = isOn
-                    latitude = currentLatLng?.latitude
-                    longitude = currentLatLng?.longitude
+                    latitude = MainActivity.instance?.currentLatLng?.latitude
+                    longitude = MainActivity.instance?.currentLatLng?.longitude
                 })
             }
 
@@ -153,8 +151,8 @@ class MainFragment : BaseFragment() {
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
         MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
             toggleSwitch?.isOn = isOnline
-            if(isOnline)
-                model.getOrderQueue(currentLatLng?.latitude, currentLatLng?.longitude)
+            if (isOnline)
+                model.getOrderQueue(MainActivity.instance?.currentLatLng?.latitude, MainActivity.instance?.currentLatLng?.longitude)
 
         })
     }
@@ -208,5 +206,10 @@ class MainFragment : BaseFragment() {
             }
 
         })
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        instance = null
     }
 }

@@ -7,6 +7,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.queue.QueueItem
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.utilis.round
@@ -24,7 +25,7 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
     override fun bind(viewHolder: ViewHolder, position: Int) {
         val item = listQueueOrders[position]
 
-        currentLatLng = MainFragment.instance?.currentLatLng
+        currentLatLng = MainActivity.instance?.currentLatLng
 
         viewHolder.itemView.apply {
             //update UI

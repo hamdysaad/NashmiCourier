@@ -83,7 +83,6 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
         initInstaBug()
-
 //        initAudioConverter()
 
 
@@ -107,6 +106,8 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
 
     }
 
+
+
     private fun addGeneralizedRxErrorHandler() {
         RxJavaPlugins.setErrorHandler {
         }
@@ -118,6 +119,7 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
                         InstabugInvocationEvent.SHAKE)
                 .build()
     }
+
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private fun scheduleNetworkAlarmJob() {
         val myJob = JobInfo.Builder(0, ComponentName(this, NetworkSchedulerService::class.java))
