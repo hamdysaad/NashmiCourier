@@ -14,8 +14,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
 
-abstract class SocketBoundResource<ResponseType>
-constructor(private val contextProviders: ContextProviders, val signalRService: SignalRService) {
+abstract class SocketBoundResource<ResponseType> constructor(private val contextProviders: ContextProviders, val signalRService: SignalRService) {
 
     var itemsData: ResponseType? = null
 
@@ -23,15 +22,17 @@ constructor(private val contextProviders: ContextProviders, val signalRService: 
 
     init {
 
-        var counter : CountDownTimer ? = null
+        var counter: CountDownTimer? = null
+
 
         GlobalScope.launch(contextProviders.IO) {
 
+
             GlobalScope.launch(contextProviders.Main) {
 
-                counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
+                counter = object : CountDownTimer(10 * 1000, 1 * 1000) {
                     override fun onFinish() {
-                        result.postValue(Resource.error<ResponseType>(null , null ))
+                        result.postValue(Resource.error<ResponseType>(null, null))
                     }
 
                     override fun onTick(millisUntilFinished: Long) {}
@@ -44,26 +45,25 @@ constructor(private val contextProviders: ContextProviders, val signalRService: 
 
             signalRService.invokeMethod(event = getEvent(), parameters = getParameter(), onSuccess = {
 
-                if(getMethodConfirm() == null){
-                    counter?.cancel()
-                    result.postValue(Resource.success(null))
-                    onInvokeSuccess()
-                    return@invokeMethod
-                }
-
                 counter?.cancel()
-                counter?.start()
 
+                if (getMethodConfirm() == null) {
+                    result.postValue(Resource.success(getSuccessData()))
+                    onInvokeSuccess(null)
+                }
+                else {
 
-                GlobalScope.launch(contextProviders.Main) {
-                    result.removeSource(getMethodConfirm()!!)
-                    result.addSource(getMethodConfirm()!!) {
-                        counter?.cancel()
+                    GlobalScope.launch(contextProviders.Main) {
                         result.removeSource(getMethodConfirm()!!)
-                        if (it.status == Status.SUCCESS) {
-                            result.postValue( Resource.success(it.data) )
-                        } else
-                            result.postValue(Resource.error<ResponseType>(null , null ))
+                        result.addSource(getMethodConfirm()!!) {
+                            counter?.cancel()
+                            result.removeSource(getMethodConfirm()!!)
+                            if (it.status == Status.SUCCESS) {
+                                result.postValue(Resource.success(it.data))
+                                onInvokeSuccess(it.data)
+                            } else
+                                result.postValue(Resource.error<ResponseType>(null, null))
+                        }
                     }
                 }
 
@@ -71,14 +71,17 @@ constructor(private val contextProviders: ContextProviders, val signalRService: 
                 result.postValue(Resource.error(it))
                 counter?.cancel()
             })
+
         }
     }
 
-    abstract fun onInvokeSuccess()
+    open fun getSuccessData(): ResponseType ? = null
+
+    abstract fun onInvokeSuccess(data :  ResponseType?)
 
     abstract fun onInvokeError(it: String?)
 
-    open fun onMethodConfirmSuccess(it: Resource<ResponseType>){}
+    open fun onMethodConfirmSuccess(it: Resource<ResponseType>) {}
 
     open fun getMethodConfirm(): LiveData<Resource<ResponseType>>? = null
 

@@ -595,7 +595,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 Status.SUCCESS -> {
                     updateOrderStateView(it.data)
                 }
-                else -> showErrorMsgDialog(it.message)
+                else -> showSuccessMsgDialog(it.message){
+                    activity?.onBackPressed()
+                }
             }
         })
 

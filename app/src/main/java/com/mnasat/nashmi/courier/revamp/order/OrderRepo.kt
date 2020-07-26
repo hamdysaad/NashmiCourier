@@ -14,13 +14,16 @@ import com.mnasat.nashmi.courier.revamp.home.order_details.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueRequest
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.service.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
+import com.mnasat.nashmi.courier.socket.SEND_MESSAGE_GROUP
 import com.mnasat.nashmi.courier.socket.UPDATE_ORDER_STATE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 class OrderRepo(
         val apiService: ApiService,
@@ -191,8 +194,29 @@ class OrderRepo(
 
     fun invokeOrderUpdateStatus(updateOrderStatusModel : UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
 
+        return object : SocketBoundResource<OrderModel?>(contextProviders , signalRService){
 
-        val liveData = MediatorLiveData<Resource<OrderModel?>>()
+            override fun onInvokeSuccess(data: OrderModel?) {
+                Timber.e("onInvokeSuccess ${getEvent()}")
+            }
+
+            override fun onInvokeError(it: String?) {
+                Timber.e("it")
+            }
+
+            override fun getParameter(): Any = updateOrderStatusModel
+
+            override fun getEvent(): String = UPDATE_ORDER_STATE
+
+            override fun getMethodConfirm(): LiveData<Resource<OrderModel?>>? =  signalRService.orderStatusUpdated
+
+
+
+        }.asLiveData()
+
+
+
+        /*val liveData = MediatorLiveData<Resource<OrderModel?>>()
 
         liveData.postValue(Resource.loading(null))
 
@@ -243,7 +267,7 @@ class OrderRepo(
 
         }
 
-        return liveData
+        return liveData*/
 
     }
 
@@ -251,7 +275,27 @@ class OrderRepo(
     fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<Resource<Boolean?>>  {
 
 
-        val liveData = MediatorLiveData<Resource<Boolean?>>()
+        return object : SocketBoundResource<Boolean?>(contextProviders , signalRService){
+
+            override fun onInvokeSuccess(data : Boolean?) {
+                Timber.e("onInvokeSuccess ${getEvent()}")
+            }
+
+            override fun onInvokeError(it: String?) {
+                Timber.e("it")
+            }
+
+            override fun getParameter(): Any = it
+
+            override fun getEvent(): String = ISSUE_INVOICE
+
+            override fun getSuccessData(): Boolean? = true
+
+        }.asLiveData()
+
+
+
+        /*val liveData = MediatorLiveData<Resource<Boolean?>>()
 
         liveData.postValue(Resource.loading(null))
 
@@ -287,7 +331,7 @@ class OrderRepo(
         }
 
         return liveData
-
+*/
 
 
 

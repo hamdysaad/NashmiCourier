@@ -22,6 +22,8 @@ import timber.log.Timber
 
 
 class ChatFragmentRepo(val signalRService: SignalRService , val contextProviders: ContextProviders) : BaseRepository() {
+
+
     suspend fun getChat(orderId: String): Any {
         return callApi(call = {
             ApiManager().networkInterface.getChats(orderId).await()
@@ -31,60 +33,9 @@ class ChatFragmentRepo(val signalRService: SignalRService , val contextProviders
 
     fun sendChatMessageBySocket(req: MessageRequest): LiveData<Resource<String?>> {
 
+        return object : SocketBoundResource<String?>(contextProviders , signalRService){
 
-
-        val liveData = MediatorLiveData<Resource<String?>>()
-
-        var counter : CountDownTimer ? = null
-
-
-        GlobalScope.launch(contextProviders.IO) {
-
-
-            GlobalScope.launch(contextProviders.Main) {
-
-                counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
-                    override fun onFinish() {
-                        liveData.postValue(Resource.error<String?>(null , null ))
-                    }
-
-                    override fun onTick(millisUntilFinished: Long) {}
-                }
-            }
-
-
-            liveData.postValue(Resource.loading(null))
-
-
-            signalRService.invokeMethod(event = SEND_MESSAGE_GROUP, parameters = req, onSuccess = {
-
-                counter?.cancel()
-                liveData.postValue( Resource.success<String?>("") )
-
-                /*GlobalScope.launch(contextProviders.Main) {
-                    liveData.removeSource(orderStatusUpdated)
-                    liveData.addSource(orderStatusUpdated) {
-                        counter?.cancel()
-                        liveData.removeSource(orderStatusUpdated)
-                        if (it.status == Status.SUCCESS) {
-                            liveData.postValue( Resource.success(it.data) )
-                        } else
-                            liveData.postValue(Resource.error<OrderModel?>(null , null ))
-                    }
-                }*/
-
-            }, onError = {
-                liveData.postValue(Resource.error(it))
-                counter?.cancel()
-            })
-
-        }
-
-        return liveData
-
-
-       /* return object : SocketBoundResource<String?>(contextProviders , signalRService){
-            override fun onInvokeSuccess() {
+            override fun onInvokeSuccess(data : String?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
             }
 
@@ -96,9 +47,9 @@ class ChatFragmentRepo(val signalRService: SignalRService , val contextProviders
 
             override fun getEvent(): String = SEND_MESSAGE_GROUP
 
-        }.asLiveData()*/
 
+            override fun getSuccessData(): String? = ""
 
-
+        }.asLiveData()
     }
 }
