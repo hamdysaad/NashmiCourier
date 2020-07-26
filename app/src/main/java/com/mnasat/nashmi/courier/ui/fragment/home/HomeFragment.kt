@@ -39,7 +39,6 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsViewModel
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
@@ -68,6 +67,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private val model by viewModels<HomeViewModel>()
     private val mainModel by viewModels<MainFragmentViewModel>()
     private val mainActivityModel by viewModels<MainActivityViewModel>()
+    val viewModel = OrderDetailsViewModel()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -100,7 +100,6 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             return
         }
         val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)!!
-        val viewModel = OrderDetailsViewModel()
         viewModel.getOrdersDetails(orderId)
         viewModel.observedOrderDetailsResponse.observe(viewLifecycleOwner, Observer {
             orderState = it.response
@@ -543,6 +542,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     private fun addObservers() {
 
+
         mainActivityModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
             if (it?.response == null) return@Observer
             orderState = it?.response!!
@@ -565,56 +565,73 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
 
 
+
+
         mainModel.orderReceivedLiveData.observe(viewLifecycleOwner, Observer {
             orderState = it
             displayReceivedOrder()
         })
+
+
 
         mainModel.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
             ordersPoints = nearstHeatPoints
             drawHeatMap()
         })
 
+
+
         mainModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
             ordersPoints.putAll(newHeatPoint)
             updateHeatMap()
         })
+
+
 
         mainModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
             ordersPoints.remove(removedOrderId)
             updateHeatMap()
         })
 
+
         mainModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
             MainActivity.instance?.hasOrder = true
 
             (activity as MainActivity).navController!!.popBackStack()
-            val bundle =Bundle()
+            val bundle = Bundle()
             bundle.putString(ORDER_ID, orderState.order?.id)
             (activity as MainActivity).navController!!.navigate(R.id.orderDetails, bundle)
             progressBarHome?.visibility = View.GONE
         })
 
+
         mainModel.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
             navigateToOrderPanel()
         })
+
+
 
         mainModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             navigateToOrderPanel()
         })
 
+
+
         mainModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
             navigateToOrderPanel()
         })
+
 
         mainModel.orderDismissLiveData.observe(viewLifecycleOwner, Observer {
             dismissOrderView()
             navigateToOrderPanel()
         })
 
+
         model.errorMessage.observe(viewLifecycleOwner, Observer {
             // doToast(context!!, it)
         })
+
 
         mainModel.socketErrorLiveData.observe(viewLifecycleOwner, Observer { socketErrorMessage ->
             doToast(requireContext(), socketErrorMessage)
@@ -703,6 +720,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     override fun onPauseFragment() {
+        removeObservers()
+
 
     }
 
@@ -715,9 +734,23 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
 
+
+    private fun removeObservers() {
+        mainModel.socketErrorLiveData.removeObservers(viewLifecycleOwner)
+        mainModel.driverAcceptedOrderLiveData.removeObservers(viewLifecycleOwner)
+        mainModel.removedFromQueueLiveData.removeObservers(viewLifecycleOwner)
+        mainModel.addedToHeatMapLiveData.removeObservers(viewLifecycleOwner)
+        mainModel.getHeatMapLiveData.removeObservers(viewLifecycleOwner)
+        mainActivityModel.mLDDriverStateResponse.removeObservers(viewLifecycleOwner)
+        viewModel.observedOrderDetailsResponse.removeObservers(viewLifecycleOwner)
+        MainActivity.instance?.statusLiveDate?.removeObservers(viewLifecycleOwner)
+        mainModel.orderReceivedLiveData.removeObservers(viewLifecycleOwner)
+        mainModel.orderDeclinedLiveData.removeObservers(viewLifecycleOwner)
+        mainModel.isOrderCanceled.removeObservers(viewLifecycleOwner)
+        mainModel.isStoreCanceled.removeObservers(viewLifecycleOwner)
+        mainModel.orderDismissLiveData.removeObservers(viewLifecycleOwner)
+        model.errorMessage.removeObservers(viewLifecycleOwner)
     }
 
 }
