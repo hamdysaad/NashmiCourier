@@ -115,7 +115,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
             adapter.notifyDataSetChanged()
             rvRecent.scheduleLayoutAnimation()
         } catch (e: Exception) {
-           
+
         }
     }
 
