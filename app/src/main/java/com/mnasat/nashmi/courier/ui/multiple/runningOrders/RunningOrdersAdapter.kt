@@ -19,7 +19,7 @@ import com.mnasat.nashmi.courier.utilis.identityURL
 import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 
-class RunningOrdersAdapter(private var orders: MutableList<Response>,
+class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                            private var mContext: Context,
                            private var mListener: OnOrderClickListener)
     : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
@@ -34,13 +34,13 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
 
         //update data
         holder.apply {
-            tvStoreName.text = orders[position].pickup_Details
-            tvClientNAme.text = orders[position].name
-            tvDeliveryFee.text = orders[position].finalTotal.toString()
+            tvStoreName.text = orders?.get(position)?.pickup_Details
+            tvClientNAme.text =  orders?.get(position)?.name
+            tvDeliveryFee.text =  orders?.get(position)?.finalTotal.toString()
                     .plus(" ")
                     .plus(mContext.getString(R.string.sar))
 
-            val statusIndex = orders[position].orderStatus - 2
+            val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
             tvOrderState.text = mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex - 1].toString()
 
@@ -49,12 +49,12 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
                     .placeholder(R.drawable.profile_default_image)
             Glide
                     .with(mContext)
-                    .load(identityURL + orders[position].profileImageURL)
+                    .load(identityURL + orders?.get(position)?.profileImageURL)
                     .apply(options)
                     .into(tvClientImage)
 
             //customize color
-            when (orders[position].orderType) {
+            when ( orders?.get(position)?.orderType) {
                 OrderType.PACKAGE -> {
                     setCustomColor(R.color.international_orange, R.drawable.order_process_international_orange_header)
                 }
@@ -95,7 +95,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
             }
             ivClientImageRunningOrder.setOnClickListener {
                 context.startActivity(Intent(context!!, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, identityURL.plus(orders[position].profileImageURL)))
+                        .putExtra(PHOTO_URL, identityURL.plus( orders?.get(position)?.profileImageURL)))
             }
 
         }
@@ -111,7 +111,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>,
 
 
     override fun getItemCount(): Int {
-        return orders.size
+        return orders?.size ?: 0
     }
 
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
