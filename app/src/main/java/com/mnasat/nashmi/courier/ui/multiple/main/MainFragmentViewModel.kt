@@ -90,8 +90,9 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenSocketError() {
-        SignalRService.instance?.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
-
+        SignalRService.instance?.socketError!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
             val errorMessage = it.get("message").asString
             socketErrorLiveData.postValue(errorMessage)
         })

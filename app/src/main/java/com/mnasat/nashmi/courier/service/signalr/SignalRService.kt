@@ -25,6 +25,7 @@ class SignalRService {
 
     val receivedOrder by lazy { PublishSubject.create<JsonObject>() }
     val receiveMessage by lazy { PublishSubject.create<JsonObject>() }
+    val socketError by lazy { PublishSubject.create<JsonObject>() }
     val orderStatusUpdated by lazy { PublishSubject.create<JsonObject>() }
     val orderHitMap by lazy { PublishSubject.create<JsonObject>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject>() }

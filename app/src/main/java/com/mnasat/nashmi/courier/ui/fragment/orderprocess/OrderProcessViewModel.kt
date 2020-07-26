@@ -217,6 +217,20 @@ class OrderProcessViewModel : ViewModel() {
                 })
     }
 
+    fun subscribeSocketError() {
+        SignalRService.instance?.socketError!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+            val errorType = it.get("errorType").asInt
+            val message = it.get("message").asString
+            Log.e(TAG, "errorType=$errorType")
+            Log.e(TAG, "message=$message")
+            if (errorType == DISALLOWED_OPERATION) {
+                socketErrorType.postValue(errorType)
+            }
+        })
+    }
+
     fun sendCancelReason(request: CancelOrderModel) {
         SignalRService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
@@ -254,17 +268,7 @@ class OrderProcessViewModel : ViewModel() {
     }
 
 
-    fun subscribeSocketError() {
-        mSocketService?.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
-            val errorType = it.get("errorType").asInt
-            val message = it.get("message").asString
-            Log.e(TAG, "errorType=$errorType")
-            Log.e(TAG, "message=$message")
-            if (errorType == DISALLOWED_OPERATION) {
-                socketErrorType.postValue(errorType)
-            }
-        })
-    }
+
     fun listenSocketMethods() {
         listenReceiveMessage()
         listenOrderStatus()

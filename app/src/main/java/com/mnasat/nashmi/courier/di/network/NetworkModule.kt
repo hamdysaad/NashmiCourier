@@ -110,11 +110,11 @@ class NetworkModule {
     fun okHttpClient(tokenAuthenticator: TokenAuthenticator, loggingInterceptor: HttpLoggingInterceptor, dispatcher: Dispatcher): OkHttpClient {
 
         return OkHttpClient.Builder()
-                .connectTimeout(100, TimeUnit.SECONDS)
-                .writeTimeout(100, TimeUnit.SECONDS)
-                .readTimeout(100, TimeUnit.SECONDS)
-                .cache(null)
-                .retryOnConnectionFailure(true)
+                .followRedirects(true)
+                .followSslRedirects(true)
+                .connectTimeout(30, TimeUnit.SECONDS)
+                .writeTimeout(30, TimeUnit.SECONDS)
+                .readTimeout(30, TimeUnit.SECONDS)
                 .addInterceptor { chain ->
                     val request = chain.request() //original request
                     val newRequest = request.newBuilder() //modified request
@@ -141,7 +141,7 @@ class NetworkModule {
                     response!!
                 }
                 .dispatcher(dispatcher)
-                .addInterceptor(loggingInterceptor)
+//                .addInterceptor(loggingInterceptor)
                 .build()
     }
 
