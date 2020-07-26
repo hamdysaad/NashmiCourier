@@ -89,7 +89,7 @@
     <string name="write_your_phone_number">Please write your phone number</string>
     <string name="phone_number">Phone number</string>
     <string name="verification_code_is_not_correct">The verification code is not correct</string>
-    <string name="with_nashmi_dont_worry">Shgardia Deliver Everything</string>
+    <string name="with_nashmi_dont_worry">Shgardi Deliver Anything</string>
     <string name="we_will_send_activitation_code" tools:ignore="MissingTranslation">We\'ll send you an activation code to document your account</string>
     <string name="id_number">Id number</string>
     <string name="identity_photo">Id number &amp; Image</string>
