@@ -147,18 +147,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir {
                 override fun onClick() {
 
-                    val isCash = when (orderPaymentType) {
-                        PaymentType.Cash -> true
-                        else -> false
-                    }
-
-                    if (order?.isPaid == false) {
-                        doToast(requireContext(), "Ask user to pay invoice")
+                    if (order?.isPaid == false && order.paymentType != PaymentType.Cash) {
+                        doToast(requireContext(),  getString(R.string.ask_customer_to_pay))
 //                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
                         return
                     }
 
-                    if (order?.isDelivered == false) {
+                    if (order?.isDelivered == false && order.paymentType != PaymentType.Cash) {
                         OrderAlertConfirmOrderDialog(requireContext()).showDialog()
                         return
                     }
