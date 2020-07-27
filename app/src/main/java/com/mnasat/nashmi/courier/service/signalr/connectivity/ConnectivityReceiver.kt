@@ -8,6 +8,9 @@ import android.os.Build
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 
 class ConnectivityReceiver internal constructor(private val mConnectivityReceiverListener: ConnectivityReceiverListener) : BroadcastReceiver() {
@@ -17,7 +20,9 @@ class ConnectivityReceiver internal constructor(private val mConnectivityReceive
 //        val serviceIntent = Intent(context, SignalRService::class.java)
         if (isConnected(context)) {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != "") {
-                SignalRService.instance?.openSocket()
+                CoroutineScope(Dispatchers.IO).launch {
+                    SignalRService.instance?.openSocket()
+                }
             }
         } else {
             SignalRService.instance?.closeSocket()

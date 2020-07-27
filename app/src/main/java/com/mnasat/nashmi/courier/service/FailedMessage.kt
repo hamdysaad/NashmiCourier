@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.service
 
+import android.util.Log
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.accessToken
@@ -12,6 +13,8 @@ import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenReque
 //class hold failed message when socket failed to invoke it
 
 suspend fun refreshAccessToken() {
+    Log.d("TestingSocket ", "refresh Access token")
+
     val req = RefreshTokenRequest()
     req.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
     req.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")

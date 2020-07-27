@@ -412,6 +412,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         setContentView(R.layout.activity_main)
         instance = this
 
+
+        SignalRService.invoking.observe(this@MainActivity, Observer {
+                Log.d("TestingSocket ", "invoking in mainActivity "+it)
+        })
+
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)

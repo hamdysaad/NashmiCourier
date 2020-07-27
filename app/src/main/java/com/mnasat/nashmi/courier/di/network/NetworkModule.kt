@@ -141,7 +141,7 @@ class NetworkModule {
                     response!!
                 }
                 .dispatcher(dispatcher)
-//                .addInterceptor(loggingInterceptor)
+                .addInterceptor(loggingInterceptor)
                 .build()
     }
 

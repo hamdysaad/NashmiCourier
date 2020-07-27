@@ -4,6 +4,7 @@ import android.util.Log
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.service.refreshAccessToken
+import com.mnasat.nashmi.courier.service.signalr.InvokeStatus
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
 import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
@@ -205,10 +206,7 @@ private fun SignalRService.subscribeSocketError() {
         socketError.onNext(infoObject)
         val errorType = infoObject.get("errorType").asInt
         if (errorType == INVALID_TOKEN) {
-            GlobalScope.launch(Dispatchers.Main) {
-                refreshAccessToken()
-                openSocket()
-            }
+            SignalRService.invokeStatus.postValue(InvokeStatus.UNAUTHORIZED)
         }
     })
 }
