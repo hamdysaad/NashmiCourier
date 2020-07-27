@@ -421,6 +421,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         job = Job()
 
+        connectivityReceiver = ConnectivityReceiver()
+        batteryReceiver = BatteryReceiver()
+
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
 //        initIntercomUserData()
@@ -449,7 +452,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         observeIsDriverActive()
         setWalletValue()
         checkNotification()
-        registerBroadcastReceiver()
         observeSupportNotifications()
         addSideMenuListeners()
         loadInitialAPI()
@@ -587,6 +589,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onResume() {
         super.onResume()
+
+        registerBroadcastReceiver()
+
         isAppInForeground = true
 
         try {
@@ -741,6 +746,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onPause() {
         super.onPause()
+
+
+        registerBroadcastReceiver(false)
+
+
         try {
 
             checkFloatingButtonOverlayPermission()
@@ -854,9 +864,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    private fun registerBroadcastReceiver() {
-        connectivityReceiver = ConnectivityReceiver()
-        batteryReceiver = BatteryReceiver()
+    private fun registerBroadcastReceiver(b :  Boolean = true)  {
+
+        if(!b) {
+            unregisterReceiver(connectivityReceiver)
+            return
+        }
+
 
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
