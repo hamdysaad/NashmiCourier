@@ -51,6 +51,7 @@ import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
 import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
+import kotlinx.coroutines.*
 import java.util.*
 
 
@@ -70,8 +71,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private val mainModel by viewModels<MainFragmentViewModel>()
     private val socketViewModel by activityViewModels<SocketViewModel>()
 
+
     private val mainActivityModel by viewModels<MainActivityViewModel>()
     val viewModel = OrderDetailsViewModel()
+
+    companion object {
+        var mJob: Job? = null
+    }
+
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -83,46 +90,50 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        initUI()
+        mJob = CoroutineScope(Dispatchers.Main).launch {
 
-        checkOrderFromQueue()
+            checkOrderFromQueue()
+            initMap()
 
-        initMap()
+            addListeners()
 
-        addListeners()
+            withContext(Dispatchers.Main) { moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density) }
 
-        moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
+            addObservers()
 
-        addObservers()
-
-        listenSocketMethods()
-
-    }
-
-    private fun checkOrderFromQueue() {
-        if (arguments?.getSerializable(ORDER_ID_LIST_QUEUE) == null) {
-            return
+            listenSocketMethods()
         }
-        val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)!!
-        viewModel.getOrdersDetails(orderId)
-        viewModel.observedOrderDetailsResponse.observe(viewLifecycleOwner, Observer {
-            orderState = it.response
-            isFromQueue = true
-
-            if (it?.response?.order != null)
-                displayReceivedOrder()
-            else {
-                //show message error
-                activity?.let { it1 -> showErrorToast(it1, getString(R.string.orderNotFound)) }
-            }
-
-            addMarkers()
-        })
 
     }
 
-    private fun listenSocketMethods() {
-        socketViewModel.listenSocketMethods()
+    private suspend fun checkOrderFromQueue() {
+        withContext(Dispatchers.Main) {
+            if (arguments?.getSerializable(ORDER_ID_LIST_QUEUE) == null) {
+                return@withContext
+            }
+            val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)!!
+            viewModel.getOrdersDetails(orderId)
+            viewModel.observedOrderDetailsResponse.observe(viewLifecycleOwner, Observer {
+                orderState = it.response
+                isFromQueue = true
+
+                if (it?.response?.order != null)
+                    displayReceivedOrder()
+                else {
+                    //show message error
+                    activity?.let { it1 -> showErrorToast(it1, getString(R.string.orderNotFound)) }
+                }
+
+                addMarkers()
+            })
+
+        }
+    }
+
+    private suspend fun listenSocketMethods() {
+        withContext(Dispatchers.IO) {
+            socketViewModel.listenSocketMethods()
+        }
     }
 
     private fun displayReceivedOrder() {
@@ -373,11 +384,13 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                 color), PorterDuff.Mode.SRC_IN)
     }
 
-    private fun initMap() {
-        val mapFragment = childFragmentManager
-                .findFragmentById(R.id.fragmentMapHomeFragment) as? SupportMapFragment
-        mapFragment?.getMapAsync(this)
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
+    private suspend fun initMap() {
+        withContext(Dispatchers.Main) {
+            val mapFragment = childFragmentManager
+                    .findFragmentById(R.id.fragmentMapHomeFragment) as? SupportMapFragment
+            mapFragment?.getMapAsync(this@HomeFragment)
+            fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
+        }
     }
 
     private fun drawHeatMap() {
@@ -418,42 +431,41 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         drawHeatMap()
     }
 
-    private fun initUI() {
 
-    }
+    private suspend fun addListeners() {
 
-    private fun addListeners() {
+        withContext(Dispatchers.Main) {
+            requireActivity().onBackPressedDispatcher.addCallback(this@HomeFragment, onBackPressed = {
+                navigateToOrderPanel()
+            })
 
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            navigateToOrderPanel()
-        })
+            btn_detect_location.setOnClickListener {
+                if (!::currentLatLng.isInitialized) {
+                    detectCurrentLocation()
+                    return@setOnClickListener
+                }
 
-        btn_detect_location.setOnClickListener {
-            if (!::currentLatLng.isInitialized) {
-                detectCurrentLocation()
-                return@setOnClickListener
+                if (!::map.isInitialized) {
+                    return@setOnClickListener
+                }
+
+                map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
             }
 
-            if (!::map.isInitialized) {
-                return@setOnClickListener
+            btnAccept.setOnClickListener {
+                acceptOrder()
             }
 
-            map.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
-        }
+            btnReject.setOnClickListener {
+                rejectOrder()
+            }
 
-        btnAccept.setOnClickListener {
-            acceptOrder()
-        }
+            orderItemsContainer.setOnTouchListener { v, event ->
+                toggleItemsSlider()
+                return@setOnTouchListener false
+            }
 
-        btnReject.setOnClickListener {
-            rejectOrder()
         }
-
-        orderItemsContainer.setOnTouchListener { v, event ->
-            toggleItemsSlider()
-            return@setOnTouchListener false
-        }
-
 
     }
 
@@ -544,103 +556,105 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     }
 
-    private fun addObservers() {
+    private suspend fun addObservers() {
+
+        withContext(Dispatchers.Main) {
+
+            mainActivityModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
+                if (it?.response == null) return@Observer
+                orderState = it?.response!!
 
 
-        mainActivityModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer {
-            if (it?.response == null) return@Observer
-            orderState = it?.response!!
-
-
-            if (orderState?.order?.orderStatus == ASSIGNING_DRIVER) {
-                displayReceivedOrder()
-                return@Observer
-            }
+                if (orderState?.order?.orderStatus == ASSIGNING_DRIVER) {
+                    displayReceivedOrder()
+                    return@Observer
+                }
 
 //            if (orderState.order.orderStatus in DRIVER_ASSIGNED..DELIVERED) {
 //                (activity as MainActivity).navController!!.navigate(R.id.orderProcessFragment)
 //                return@Observer
 //            }
-        })
+            })
 
 
-        MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
-            checkOnlineStatus(isOnline)
-        })
-
-
-
-
-        socketViewModel.orderReceivedLiveData.observe(viewLifecycleOwner, Observer {
-            orderState = it
-            displayReceivedOrder()
-        })
+            MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
+                checkOnlineStatus(isOnline)
+            })
 
 
 
-        mainModel.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
-            ordersPoints = nearstHeatPoints
-            drawHeatMap()
-        })
+
+            socketViewModel.orderReceivedLiveData.observe(viewLifecycleOwner, Observer {
+                orderState = it
+                displayReceivedOrder()
+            })
 
 
 
-        socketViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
-            ordersPoints.putAll(newHeatPoint)
-            updateHeatMap()
-        })
+            mainModel.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
+                ordersPoints = nearstHeatPoints
+                drawHeatMap()
+            })
 
 
 
-        socketViewModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
-            ordersPoints.remove(removedOrderId)
-            updateHeatMap()
-        })
-
-
-        socketViewModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
-            MainActivity.instance?.hasOrder = true
-
-            (activity as MainActivity).navController!!.popBackStack()
-            val bundle = Bundle()
-            bundle.putString(ORDER_ID, orderState.order?.id)
-            (activity as MainActivity).navController!!.navigate(R.id.orderDetails, bundle)
-            progressBarHome?.visibility = View.GONE
-        })
-
-
-        socketViewModel.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
-            navigateToOrderPanel()
-        })
+            socketViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
+                ordersPoints.putAll(newHeatPoint)
+                updateHeatMap()
+            })
 
 
 
-        socketViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
-            navigateToOrderPanel()
-        })
+            socketViewModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
+                ordersPoints.remove(removedOrderId)
+                updateHeatMap()
+            })
+
+
+            socketViewModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
+                MainActivity.instance?.hasOrder = true
+
+                (activity as MainActivity).navController!!.popBackStack()
+                val bundle = Bundle()
+                bundle.putString(ORDER_ID, orderState.order?.id)
+                (activity as MainActivity).navController!!.navigate(R.id.orderDetails, bundle)
+                progressBarHome?.visibility = View.GONE
+            })
+
+
+            socketViewModel.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
+                navigateToOrderPanel()
+            })
 
 
 
-        socketViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-            navigateToOrderPanel()
-        })
+            socketViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+                navigateToOrderPanel()
+            })
 
 
-        socketViewModel.orderDismissLiveData.observe(viewLifecycleOwner, Observer {
-            dismissOrderView()
-            navigateToOrderPanel()
-        })
+
+            socketViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+                navigateToOrderPanel()
+            })
 
 
-        mainModel.errorMessage.observe(viewLifecycleOwner, Observer {
-            // doToast(context!!, it)
-        })
+            socketViewModel.orderDismissLiveData.observe(viewLifecycleOwner, Observer {
+                dismissOrderView()
+                navigateToOrderPanel()
+            })
 
 
-        socketViewModel.socketErrorLiveData.observe(viewLifecycleOwner, Observer { socketErrorMessage ->
-            doToast(requireContext(), "Socket Error")
-            progressBarHome?.visibility = View.GONE
-        })
+            mainModel.errorMessage.observe(viewLifecycleOwner, Observer {
+                // doToast(context!!, it)
+            })
+
+
+            socketViewModel.socketErrorLiveData.observe(viewLifecycleOwner, Observer { socketErrorMessage ->
+                doToast(requireContext(), "Socket Error")
+                progressBarHome?.visibility = View.GONE
+            })
+        }
     }
 
     private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
@@ -725,7 +739,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     override fun onPauseFragment() {
         removeObservers()
-
+        mJob?.cancel()
 
     }
 
