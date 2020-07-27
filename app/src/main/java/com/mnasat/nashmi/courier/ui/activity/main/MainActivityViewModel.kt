@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.networkComponent
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -110,6 +111,7 @@ class MainActivityViewModel : ViewModel() {
         //call Retrofit
         Log.d(TAG,"getProfileInfo is being called")
         val call: Call<ProfileResponse> = ApiManager().networkInterface.getProfile(/*"Bearer " + token*/)
+        Log.d("TestingSingleton ", "networkInterface"+networkComponent.getApiManager().toString())
         call.enqueue(object : Callback<ProfileResponse> {
             override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
                 Log.d(TAG,"getProfileInfo failed")
