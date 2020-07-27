@@ -19,6 +19,7 @@ import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.*
+import retrofit2.HttpException
 import java.io.IOException
 
 
@@ -127,10 +128,14 @@ class SignalRService {
                         mListener?.onSocketInvokeSuccess()
                 }.doOnError {
                     Log.d("TestingSocket ", "invoke error")
+                    if (it is HttpException) {
+                        if ((it as HttpException).code() == 401)
+                            invokeStatus.postValue(InvokeStatus.UNAUTHORIZED)
+                    }
+
                     if (hubConnection.connectionState != HubConnectionState.CONNECTED) {
                         invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
                         Log.d("TestingSocket ", "invoke error not connected")
-
                     }
 
                 }.doOnComplete {
@@ -199,7 +204,17 @@ class SignalRService {
         hubConnection.serverTimeout = 10000000      // 1000 seconds
 
         try {
-            retryIO { hubConnection.start().blockingAwait() }
+            retryIO {
+                hubConnection.start().doOnError {
+                    if (it is HttpException) {
+                        if ((it as HttpException).code() == 401)
+                            scope?.launch {
+                                refreshAccessToken()
+                                openSocket()
+                            }
+                    }
+                }.blockingAwait()
+            }
         } catch (e: Exception) {
             e.printStackTrace()
         }
