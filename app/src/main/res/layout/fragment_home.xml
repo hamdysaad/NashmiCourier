@@ -90,6 +90,7 @@
                 tools:text="Mac" />
 
             <androidx.core.widget.NestedScrollView
+                android:id="@+id/nested_scroll_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:fillViewport="true"
@@ -97,9 +98,10 @@
                 android:focusable="true"
                 android:background="@drawable/driver_new_order_bg">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="100dp"
                     android:orientation="vertical">
 
                     <TextView
@@ -115,22 +117,26 @@
                         app:layout_constraintTop_toTopOf="parent"
                         tools:visibility="visible" />
 
+
                     <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvExtraStoreItems"
+                        android:id="@+id/rvOrderItems"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
                         android:padding="15dp"
-                        app:layout_constraintBottom_toBottomOf="parent"
+                        android:visibility="visible"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/extraStoreContainerHome"
-                        tools:itemCount="3" />
+                        app:layout_constraintTop_toBottomOf="@+id/tvProductsDummy"
+                        app:layout_constraintVertical_bias="0.0"
+                        tools:itemCount="13">
+
+                    </androidx.recyclerview.widget.RecyclerView>
 
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/extraStoreContainerHome"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="25dp"
                         android:layout_marginTop="10dp"
@@ -169,23 +175,19 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvOrderItems"
-
+                        android:id="@+id/rvExtraStoreItems"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
                         android:padding="15dp"
-                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tvProductsDummy"
-                        app:layout_constraintVertical_bias="0.0"
-                        tools:itemCount="3">
-
-                    </androidx.recyclerview.widget.RecyclerView>
+                        app:layout_constraintTop_toBottomOf="@+id/extraStoreContainerHome"
+                        tools:itemCount="3" />
 
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                </LinearLayout>
 
             </androidx.core.widget.NestedScrollView>
 
