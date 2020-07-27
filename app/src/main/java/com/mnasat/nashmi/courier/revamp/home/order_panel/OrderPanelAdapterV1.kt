@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.revamp.home.order_panel
 import android.content.Context
 import android.location.Location
 import android.view.View
+import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
@@ -52,8 +53,6 @@ class OrderPanelAdapterV1(
                 item.getFromCourierToStoreDistanceFormat()
             }
 
-
-
             tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat()
 
             if (item?.orderType == OrderType.GROCERY ||
@@ -82,14 +81,19 @@ class OrderPanelAdapterV1(
                 OrderType.PHARMACY -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pharmacy_view)
                     tvOrderNearest.text=context.getString(R.string.order_from_nearest_pharmacy)
-                    tvOrderNearest.setTextColor(context.resources.getColor(R.color.mountain_meadow))
+                    tvOrderNearest.setTextColor( ContextCompat.getColor(context , R.color.mountain_meadow))
                     ivOrderSeparator.setImageResource(R.drawable.ic_pharmacy_item)
                 }
                 OrderType.GROCERY -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
                     tvOrderNearest.text=context.getString(R.string.order_from_nearest_gorcery)
-                    tvOrderNearest.setTextColor(context.resources.getColor(R.color.dark_slate_blue))
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(context , R.color.dark_slate_blue))
                     ivOrderSeparator.setImageResource(R.drawable.ic_garcey_item)
+                }
+
+                else ->{
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(context , R.color.white))
                 }
 
             }

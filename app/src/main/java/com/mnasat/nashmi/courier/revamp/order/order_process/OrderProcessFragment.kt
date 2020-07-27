@@ -678,6 +678,26 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
             }
         })
+
+        orderProcessViewModel.cancelOrderBySocket.observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
+            when (it.status) {
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    doToast(requireContext() , getString(R.string.order_cancelled))
+                    activity?.onBackPressed()
+                }
+
+                else -> showConfirmMessagDialog(it.message
+                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
+                    orderProcessViewModel.resubmitChangeOrderStatus()
+                }
+            }
+        })
     }
 
     val orderProcessViewModel by viewModel<OrderProcessViewModel>()
@@ -839,7 +859,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             ivFloatingButton -> handleSlider()
             tvCancelOrder -> {
                 if (ivIssueInvoice.visibility == View.GONE) {
-
                     val order = orderProcessViewModel.orderModel
                     cancelOrder(order)
                 } else {
@@ -1065,6 +1084,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                             cancelOrder.CancellationReasonDesc = extra
                         }
                         cancelOrder.cancellationReasonId = "" + reason.id
+
+                        orderProcessViewModel.sendCancelReason(cancelOrder)
 
                         mListener?.onOrderProcessFragmentInteract()
                     }

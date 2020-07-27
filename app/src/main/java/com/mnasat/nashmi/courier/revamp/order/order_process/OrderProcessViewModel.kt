@@ -45,6 +45,14 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
     val invoiceIssued = signalRService.invoiceIssued
 
+    //Start Cancel Order livedata
+    val cancelOrderReqLivedata = MutableLiveData<CancelOrderModel>()
+
+    val cancelOrderBySocket = Transformations.switchMap(cancelOrderReqLivedata){
+        orderRepo.cancelOrderBySocket(it)
+    }
+    //End Cancel Order livedata
+
     val orderProcessLivedata = MutableLiveData<OrderModel>()
 
     val orderStateChanged = Transformations.switchMap(orderProcessLivedata){
@@ -230,7 +238,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     }
 
     fun sendCancelReason(request: CancelOrderModel) {
-       signalRService!!.sendMessage(DRIVER_CANCEL_ORDER, request)
+        cancelOrderReqLivedata.value = request
     }
 
 

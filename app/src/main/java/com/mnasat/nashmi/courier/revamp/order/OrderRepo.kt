@@ -7,6 +7,7 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.*
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
+import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
@@ -15,10 +16,7 @@ import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueRequest
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.SocketBoundResource
-import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
-import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
-import com.mnasat.nashmi.courier.socket.SEND_MESSAGE_GROUP
-import com.mnasat.nashmi.courier.socket.UPDATE_ORDER_STATE
+import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
 import kotlinx.coroutines.GlobalScope
@@ -382,6 +380,28 @@ class OrderRepo(
 
 
         return liveData*/
+    }
+
+    fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
+
+        // // signalRService.sendMessage(DRIVER_CANCEL_ORDER, request)
+        return object : SocketBoundResource<Boolean?>(contextProviders , signalRService){
+
+            override fun onInvokeSuccess(data : Boolean?) {
+                Timber.e("onInvokeSuccess ${getEvent()}")
+            }
+
+            override fun onInvokeError(it: String?) {
+                Timber.e("it")
+            }
+
+            override fun getParameter(): Any = it
+
+            override fun getEvent(): String = DRIVER_CANCEL_ORDER
+
+            override fun getSuccessData(): Boolean? = true
+
+        }.asLiveData()
     }
 
 }

@@ -5,6 +5,7 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderAcceptanceStep
@@ -162,6 +163,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         signalRService.invokeMethod(UPDATE_DRIVER_LOCATION, apply , {} , {})
     }
+
 
 
 }
