@@ -11,7 +11,7 @@ import com.mnasat.nashmi.courier.ui.multiple.orderPanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment
 
 
-class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private val context: Context) : FragmentPagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
+class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private val context: Context) : FragmentStatePagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
     private var orderPanel = OrderPanelFragment()
     private var runningOrder = RunningOrdersFragment()
     private var map = HomeFragment()
