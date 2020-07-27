@@ -735,8 +735,11 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        orderDetailsViewModel.getOrderModel()
+
         when (requestCode) {
-            REQUEST_CALL_PERMISSIONS -> makeCallInFragment(requireActivity(), orderDetails?.order?.buyerInfo?.phoneNumber!!, this@ChatFragment)
+            REQUEST_CALL_PERMISSIONS -> makeCallInFragment(requireActivity(), orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber!!, this@ChatFragment)
             REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
             REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
             REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.content.Context
+import base.shgardi.basestructure.localization.LocaleHelper
 import com.appizona.yehiahd.fastsave.FastSave
 import java.util.*
 
@@ -15,9 +16,11 @@ fun changeAppLang(context : Context){
     if (Locale.getDefault().language == "en") {
         FastSave.getInstance().saveString(APP_LANGUAGE, getAppLanguage())
         LocaleUtils.setLocale(context, LocaleUtils.ARABIC_LANG_CODE)
+        LocaleHelper.setLocale(context , LocaleUtils.ARABIC_LANG_CODE)
     } else {
         FastSave.getInstance().saveString(APP_LANGUAGE, getAppLanguage())
         LocaleUtils.setLocale(context, LocaleUtils.ENGLISH_LANG_CODE)
+        LocaleHelper.setLocale(context , LocaleUtils.ENGLISH_LANG_CODE)
     }
 
 }

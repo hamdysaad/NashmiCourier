@@ -143,7 +143,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
-        CoroutineScope, View.OnClickListener {
+        CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
     val model by viewModel<HomeViewModel> ()
     val sharedViewModel by viewModel<SharedViewModel>()
@@ -433,7 +433,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         runOnUiThread {
             initSideMenuDirectionAndBg()
             setupNavigation()
-//            customizeSideMenu() //Todo George
+            customizeSideMenu() //Todo George
             initSideMenuAnimation()
 //            prepareLoggedInMenuItems("")
 
@@ -567,7 +567,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (!isInternetConnected(this@MainActivity))
             return
 
-        /*GlobalScope.launch(Dispatchers.Main) {
+        GlobalScope.launch(Dispatchers.Main) {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
                 walletValue = it.response.balance
@@ -577,7 +577,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .plus(" ")
                         .plus(getString(R.string.currency_unit))
             })
-        }*/ //Todo() George
+        } //Todo() George
     }
 
     fun passOrderDetails(mListener: MainActivityListener) {
@@ -1004,7 +1004,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ivProfilePicture = headerView.findViewById<ImageView>(R.id.iv_profile_picture_menu)
         btnOpenIdentity = headerView.findViewById<Button>(R.id.btnOpenIdentity)
         clChangeLang = headerView.findViewById<ConstraintLayout>(R.id.cl_change_language_menu_header)
-//        clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader) //Todo() George
+        clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader) //Todo() George
 
         btnOpenIdentity!!.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
@@ -1040,7 +1040,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         headerView = navigationView.getHeaderView(0)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         NavigationUI.setupWithNavController(navigationView, navController!!)
-//        navigationView.setNavigationItemSelectedListener(this)//Todo George
+        navigationView.setNavigationItemSelectedListener(this)//Todo George
     }
 
     private fun parseRemoteConfigStaticUrls() {
@@ -1052,7 +1052,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun observeProfileInfo() {
         mainActivityViewModel.profileInfo.observe(this, Observer {
-           /* if (it != null) {
+            if (it != null) {
                 FastSave.getInstance().saveString(USER_NAME, it.fullName)
                 FastSave.getInstance().saveString(USER_EMAIL, it.email)
 //                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
@@ -1064,7 +1064,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 saveLocale(it)
                 checkPhoneNumberWithPassword(it.phoneNumber)
                 observeCheckPhoneNumberLiveData(it.phoneNumber)
-            }*/ //Todo George
+            } //Todo George
         })
     }
 
@@ -1293,6 +1293,126 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navController?.navigate(R.id.chatFragment, Bundle().apply {
             putString(ORDER_ID, id)
         })
+    }
+
+    override fun onNavigationItemSelected(item: MenuItem): Boolean {
+
+        when (item.itemId) {
+
+            R.id.nav_home -> {
+                navController?.popBackStack()
+                navController?.navigate(R.id.mainFragment)
+            }
+//                    ORDERS_PANEL -> {
+//                        if (!checkInternet(this@MainActivity))
+//                            return false
+//
+//                        setToolbarTitle(getString(R.string.orders_panel))
+//                        setFragmentDestination(R.id.orderPanelFragment, null)
+//                    }
+//                    PERSONAL_PROFILE -> {
+//                        if (!checkInternet(this@MainActivity))
+//                            return false
+//
+//                        setFragmentDestination(R.id.personalProfileFragment, null)
+//                    }
+            R.id.nav_my_orders -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.myOrdersFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+
+            MENU_MY_BALANCE -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.blanceFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+
+            R.id.nav_wallet -> {
+
+                val bundle = Bundle()
+                setFragmentDestination(R.id.walletFragment, bundle)
+
+
+            }
+            R.id.nav_bank -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.bankAccountsFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+
+            }
+            R.id.nav_support -> {
+                if (NetworkingUtils.isNetworkConnected) {
+//                    Intercom.client().displayMessenger()
+                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+
+            }
+            R.id.nav_telegram -> {
+                startSupportTelegram()
+            }
+
+            R.id.nav_compensation -> {
+                if (!NetworkingUtils.isNetworkConnected) {
+                    return false
+                }
+
+                startActivity(Intent(this, CompensationActivity::class.java))
+
+            }
+//
+//                    SHGRADI_SERVICE -> {
+//                        askForSystemOverlayPermission(this)
+//                    }
+
+            R.id.nav_call_us -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    makeCall(this, callUs!!)
+                    remoteConfig.fetch(cacheExpiration!!)
+                    remoteConfig.activateFetched()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+            R.id.nav_settings -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    setFragmentDestination(R.id.settingsFragment, null)
+                    isOrderRunning()
+                } else
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+
+            R.id.nav_use_application -> {
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                }
+            }
+
+//                    APPLY_TAWAKKALNA -> {
+//                        when {
+//                            NetworkingUtils.isNetworkConnected -> openWebViewActivity(APPLY_TAWAKKALNA_URL, getString(R.string.apply_tawakkalna), this)
+//                            else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+//                        }
+//                    }
+//
+//                    PERMESSION_TAWAKKALNA -> {
+//                        when {
+//                            NetworkingUtils.isNetworkConnected -> openWebViewActivity(PERMESSION_TAWAKKALNA_URL, getString(R.string.permission_tawakkalna), this)
+//                            else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+//                        }
+//                    }
+
+
+        }
+        drawer_layout.closeDrawer(GravityCompat.START)
+        return true
     }
 }
 
