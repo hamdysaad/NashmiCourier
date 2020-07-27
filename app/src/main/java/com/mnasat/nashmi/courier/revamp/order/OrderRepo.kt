@@ -27,7 +27,7 @@ class OrderRepo(
         val apiService: ApiService,
         val contextProviders: ContextProviders,
         val signalRService: SignalRService,
-        val orderPref: OrderPref) : BaseRepository(){
+        val orderPref: OrderPref) : BaseRepository() {
 
     fun callGerOrderDetails(it: String): LiveData<Resource<OrderModel?>> {
 
@@ -74,10 +74,39 @@ class OrderRepo(
 
     }
 
-    fun acceptOrderSocket(req: AcceptOrderSocketReq): MutableLiveData<Resource<String?>> {
+    fun acceptOrderSocket(req: AcceptOrderSocketReq): LiveData<Resource<String?>> {
+
+        return object : SocketBoundResource<String?>(contextProviders, signalRService) {
+
+            override fun onInvokeSuccess(data: String?) {
+                Timber.e("onInvokeSuccess ${getEvent()}")
+            }
+
+            override fun onInvokeError(it: String?) {
+                Timber.e("it")
+            }
+
+            override fun getParameter(): Any = AcceptOrderModel().apply {
+                orderId = req.orderModel.id
+            }
+
+            override fun getEvent(): String = ACCEPT_ORDER_FROM_LIST_QUEUE
+
+            override fun getMethodConfirm(): LiveData<Resource<String?>>? {
+
+                return MediatorLiveData<Resource<String?>>().apply {
+                    addSource(signalRService.driverAcceptedOrder) {
+                        val resource = if (it.data == true) Resource.success(req.orderModel.id) else Resource.error<String?>(null)
+                        postValue(resource)
+                    }
+                }
+
+            }
+
+        }.asLiveData()
 
 
-        val liveData = MediatorLiveData<Resource<String?>>()
+        /*val liveData = MediatorLiveData<Resource<String?>>()
 
         liveData.postValue(Resource.loading(null))
 
@@ -134,65 +163,13 @@ class OrderRepo(
 
         }
 
-        return liveData
-
-        /*val liveData = MediatorLiveData<Resource<String?>>()
-
-        liveData.postValue(Resource.loading(null))
-
-
-        val counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
-            override fun onFinish() {
-                liveData.postValue(Resource.error<String?>(null , null ))
-            }
-
-            override fun onTick(millisUntilFinished: Long) {}
-        }
-
-        val acceptModel = AcceptOrderModel().apply {
-            orderId = req.orderModel.id
-        }
-
-        val vent = if (req.fromQueue) ACCEPT_ORDER_FROM_LIST_QUEUE else ACCEPT_ORDER
-
-        liveData.postValue(Resource.loading(null))
-
-
-        signalRService.invokeMethod(event = vent, parameters = acceptModel, onSuccess = {
-
-            counter.cancel()
-            counter.start()
-
-            liveData.removeSource(signalRService.driverAcceptedOrder)
-
-            liveData.addSource(signalRService.driverAcceptedOrder) {
-
-                counter.cancel()
-
-                liveData.removeSource(signalRService.driverAcceptedOrder)
-
-                if (it.status == Status.SUCCESS) {
-                    liveData.postValue(if(it.data == true) Resource.success(req.orderModel.id) else null)
-//                    signalRService.orderDismissed.postValue(req.orderModel.id)
-                } else
-                    liveData.postValue(Resource.error("Error "))
-
-            }
-
-
-        }, onError = {
-            liveData.postValue(Resource.error(it))
-            counter.cancel()
-        })
-
-
         return liveData*/
 
     }
 
-    fun invokeOrderUpdateStatus(updateOrderStatusModel : UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
+    fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
 
-        return object : SocketBoundResource<OrderModel?>(contextProviders , signalRService){
+        return object : SocketBoundResource<OrderModel?>(contextProviders, signalRService) {
 
             override fun onInvokeSuccess(data: OrderModel?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
@@ -206,76 +183,20 @@ class OrderRepo(
 
             override fun getEvent(): String = UPDATE_ORDER_STATE
 
-            override fun getMethodConfirm(): LiveData<Resource<OrderModel?>>? =  signalRService.orderStatusUpdated
-
+            override fun getMethodConfirm(): LiveData<Resource<OrderModel?>>? = signalRService.orderStatusUpdated
 
 
         }.asLiveData()
 
-
-
-        /*val liveData = MediatorLiveData<Resource<OrderModel?>>()
-
-        liveData.postValue(Resource.loading(null))
-
-        var counter : CountDownTimer ? = null
-
-
-        GlobalScope.launch(contextProviders.IO) {
-
-
-            GlobalScope.launch(contextProviders.Main) {
-
-                counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
-                    override fun onFinish() {
-                        liveData.postValue(Resource.error<OrderModel?>(null , null ))
-                    }
-
-                    override fun onTick(millisUntilFinished: Long) {}
-                }
-            }
-
-
-            liveData.postValue(Resource.loading(null))
-
-
-            val orderStatusUpdated = signalRService.orderStatusUpdated
-
-            signalRService.invokeMethod(event = UPDATE_ORDER_STATE, parameters = updateOrderStatusModel, onSuccess = {
-
-                counter?.cancel()
-                counter?.start()
-
-                GlobalScope.launch(contextProviders.Main) {
-                    liveData.removeSource(orderStatusUpdated)
-                    liveData.addSource(orderStatusUpdated) {
-                        counter?.cancel()
-                        liveData.removeSource(orderStatusUpdated)
-                        if (it.status == Status.SUCCESS) {
-                            liveData.postValue( Resource.success(it.data) )
-                        } else
-                            liveData.postValue(Resource.error<OrderModel?>(null , null ))
-                    }
-                }
-
-            }, onError = {
-                liveData.postValue(Resource.error(it))
-                counter?.cancel()
-            })
-
-        }
-
-        return liveData*/
-
     }
 
 
-    fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<Resource<Boolean?>>  {
+    fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<Resource<Boolean?>> {
 
 
-        return object : SocketBoundResource<Boolean?>(contextProviders , signalRService){
+        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
 
-            override fun onInvokeSuccess(data : Boolean?) {
+            override fun onInvokeSuccess(data: Boolean?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
             }
 
@@ -290,104 +211,13 @@ class OrderRepo(
             override fun getSuccessData(): Boolean? = true
 
         }.asLiveData()
-
-
-
-        /*val liveData = MediatorLiveData<Resource<Boolean?>>()
-
-        liveData.postValue(Resource.loading(null))
-
-        var counter : CountDownTimer ? = null
-
-
-        GlobalScope.launch(contextProviders.IO) {
-
-
-            GlobalScope.launch(contextProviders.Main) {
-
-                counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
-                    override fun onFinish() {
-                        liveData.postValue(Resource.error<Boolean?>(null , null ))
-                    }
-
-                    override fun onTick(millisUntilFinished: Long) {}
-                }
-            }
-
-            liveData.postValue(Resource.loading(null))
-
-
-            signalRService.invokeMethod(event = ISSUE_INVOICE, parameters = it, onSuccess = {
-                counter?.cancel()
-                liveData.postValue( Resource.success(true) )
-
-            }, onError = {
-                liveData.postValue(Resource.error(it))
-                counter?.cancel()
-            })
-
-        }
-
-        return liveData
-*/
-
-
-
-        /*val liveData = MediatorLiveData<Resource<Boolean?>>()
-
-        liveData.postValue(Resource.loading(null))
-
-
-
-        val counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
-            override fun onFinish() {
-                liveData.postValue(Resource.error<Boolean?>(null , null ))
-            }
-
-            override fun onTick(millisUntilFinished: Long) {}
-        }
-
-
-        liveData.postValue(Resource.loading(null))
-
-
-        val orderStatusUpdated = signalRService.invoiceIssued
-
-        signalRService.invokeMethod(event = ISSUE_INVOICE, parameters = it, onSuccess = {
-
-            counter.cancel()
-
-            liveData.postValue( Resource.success(true) )
-
-            *//*liveData.removeSource(orderStatusUpdated)
-
-            liveData.addSource(orderStatusUpdated) {
-
-                counter.cancel()
-
-                liveData.removeSource(orderStatusUpdated)
-
-                if (it.status == Status.SUCCESS) {
-                    liveData.postValue( Resource.success(it.data) )
-                } else
-                    liveData.postValue(Resource.error<JsonObject?>(null , null ))
-            }*//*
-
-        }, onError = {
-            liveData.postValue(Resource.error(it))
-            counter.cancel()
-        })
-
-
-        return liveData*/
     }
 
     fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
 
-        // // signalRService.sendMessage(DRIVER_CANCEL_ORDER, request)
-        return object : SocketBoundResource<Boolean?>(contextProviders , signalRService){
+        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
 
-            override fun onInvokeSuccess(data : Boolean?) {
+            override fun onInvokeSuccess(data: Boolean?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
             }
 

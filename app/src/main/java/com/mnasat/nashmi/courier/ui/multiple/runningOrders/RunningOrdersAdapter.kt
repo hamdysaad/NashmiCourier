@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.identityURL
 import com.shuhart.stepview.StepView
+import kotlinx.android.synthetic.main.item_queue_order.view.*
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 
 class RunningOrdersAdapter(private var orders: MutableList<Response>?,
@@ -75,6 +76,10 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                 }
                 OrderType.PHARMACY -> {
                     setCustomColor(R.color.mountain_meadow, R.drawable.order_process_pharmacy_header)
+                }
+
+                else ->{
+                    setCustomColor(R.color.yellow_orange, R.drawable.order_process_orange_header)
                 }
             }
         }

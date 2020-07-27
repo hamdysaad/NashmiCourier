@@ -30,6 +30,7 @@ import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
@@ -472,6 +473,14 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     Status.LOADING -> showDialogLoading()
 
                     Status.SUCCESS -> {
+
+                        if(it.data?.orderStatus?: OrderStateEnum.ASSIGNING_DRIVER.status  > OrderStateEnum.ASSIGNING_DRIVER.status){
+                            hideDialogLoading()
+                            doToast(requireContext() , getString(R.string.order_assigned_to_another_driver))
+                            dismissOrderView()
+                            return@Observer
+                        }
+
                        if(it.data == null){
                            hideDialogLoading()
                            showOrderNotFoundError()

@@ -689,7 +689,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 Status.SUCCESS -> {
                     doToast(requireContext() , getString(R.string.order_cancelled))
-                    activity?.onBackPressed()
+                    mainActivity?.mainFragmentModel?.refresh()
+                    mainActivity?.onBackPressed()
                 }
 
                 else -> showConfirmMessagDialog(it.message
