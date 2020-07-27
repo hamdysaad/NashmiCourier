@@ -55,6 +55,7 @@ class SignalRService {
 
 
     companion object {
+
         val connected = MutableLiveData<Boolean>()
         val invoking = MediatorLiveData<Boolean>()
         val invokeStatus = MediatorLiveData<String>()
@@ -82,7 +83,7 @@ class SignalRService {
         mJob = Job()
         scope = CoroutineScope(Dispatchers.Default + mJob!!)
         invoking.addSource(invokeStatus, Observer {
-            Log.d("TestingSocket ", "observing invoking "+it)
+            Log.d("TestingSocket ", "observing invoking " + it)
             when (it) {
                 InvokeStatus.NOT_CONNECTED -> {
                     scope!!.launch {
@@ -126,13 +127,16 @@ class SignalRService {
                         mListener?.onSocketInvokeSuccess()
                 }.doOnError {
                     Log.d("TestingSocket ", "invoke error")
-
                     if (hubConnection.connectionState != HubConnectionState.CONNECTED) {
                         invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
                         Log.d("TestingSocket ", "invoke error not connected")
 
                     }
+
+                }.doOnComplete {
+
                 }
+
 
             } else {
                 if (mListener != null)
@@ -195,7 +199,7 @@ class SignalRService {
         hubConnection.serverTimeout = 10000000      // 1000 seconds
 
         try {
-            hubConnection.start().blockingAwait()
+            retryIO { hubConnection.start().blockingAwait() }
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -256,7 +260,7 @@ class SignalRService {
 //    }
 
     suspend fun <T> retryIO(
-            times: Int = 3,
+            times: Int = 5,
             initialDelay: Long = 100, // 0.1 second
             maxDelay: Long = 1000,    // 1 second
             factor: Double = 2.0,
