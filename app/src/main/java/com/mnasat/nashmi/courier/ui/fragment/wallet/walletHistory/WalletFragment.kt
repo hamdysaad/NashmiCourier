@@ -59,11 +59,6 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
 
-    /*
-    * Dev courier
-Revamp for Orderpanel , home, orderProcess, Socket
-please make sure that every thing is working fine,
- @atef attia @Dina @Muhammad El-Ghazaly @Monica @Ashraf */
 
 
     @SuppressLint("WrongConstant")
