@@ -42,6 +42,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
+import com.mnasat.nashmi.courier.ui.SocketViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -102,6 +103,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     //viewModels
     val model by viewModels<OrderProcessViewModel>()
+    val socketViewModel by activityViewModels<SocketViewModel>()
+
     val mainActivityViewModel by viewModels<MainActivityViewModel>()
     val sharedViewModel by activityViewModels<SharedViewModel>()
 
@@ -109,7 +112,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SignalRService.instance?.setListener(this)
-        model.listenSocketMethods()
+        socketViewModel.listenSocketMethods()
         getCurrentLatLng(requireActivity())
         getPassedArgs()
         getOrderDetails()
@@ -295,7 +298,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun observeSocketResponses() {
-        model.socketErrorType.observe(viewLifecycleOwner, Observer {
+        socketViewModel.socketErrorLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null && it == DISALLOWED_OPERATION) {
                 doToast(requireActivity(), getString(R.string.operation_not_allowed))
                 finishOrder()
@@ -303,7 +306,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 goBack()
             }
         })
-        model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        socketViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             if (it.isNullOrEmpty())
                 return@Observer
             if (response?.order?.id == it) {
@@ -312,13 +315,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
         })
 
-        model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+        socketViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
             if (it) {
                 finishOrder()
                 goBack()
             }
         })
-        model.orderStatusResponse.observe(viewLifecycleOwner, Observer {
+        socketViewModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             try {
                 if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
@@ -335,14 +338,14 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 Sentry.captureException(ex)
             }
         })
-        model.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
+        socketViewModel.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
             if (response?.order?.id.isNullOrEmpty() || it.isNullOrEmpty()) return@Observer
             if (response?.order?.id == it) {
                 incrementChatBadge()
             }
 
         })
-        model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
+        socketViewModel.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
             if (it) {
                 finishOrder()
                 mListener?.onOrderDetailsFragmentInteract()
@@ -351,14 +354,14 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
 
         })
-        model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
+        socketViewModel.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
             if (it) {
                 isDeliveredToCustomer = true
                 getOrderDetails()
             }
 
         })
-        model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
+        socketViewModel.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             try {
                 if (Parser.getOrderId(it) == response?.order?.id) {
@@ -370,7 +373,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
 
         })
-        model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
+        socketViewModel.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             if (it) {
                 isPaid = true
                 ClientWalletInfoDialog(requireContext()).showDialog()
@@ -971,81 +974,102 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         btn_cancel_order_order_process_final.setOnClickListener(null)
         tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
 
-}
+    }
 
-private fun handleVisibilityRelatedToSlider() {
-    if (isExpanded!!) {
-        rvDetails_final.visibility = View.GONE
-        if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-            setOrderDetailsVisibility(false)
+    private fun handleVisibilityRelatedToSlider() {
+        if (isExpanded!!) {
+            rvDetails_final.visibility = View.GONE
+            if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                setOrderDetailsVisibility(false)
+            }
+            isExpanded = false
+        } else {
+            rvDetails_final.visibility = View.VISIBLE
+            if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
+                setOrderDetailsVisibility(true)
+            }
+            isExpanded = true
         }
-        isExpanded = false
-    } else {
-        rvDetails_final.visibility = View.VISIBLE
-        if (response?.order?.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
-            setOrderDetailsVisibility(true)
+    }
+
+    private fun setOrderDetailsVisibility(isVisible: Boolean) {
+        rvDetails_final.background = ContextCompat.getDrawable(requireActivity(), R.drawable.solid_white_bg)
+        if (isVisible) {
+            extraStoreContainer_final.visibility = View.VISIBLE
+            rvExtraStoreItems_final.visibility = View.VISIBLE
+            tvProductsDummy_final.visibility = View.VISIBLE
+        } else {
+            extraStoreContainer_final.visibility = View.GONE
+            rvExtraStoreItems_final.visibility = View.GONE
+            tvProductsDummy_final.visibility = View.GONE
         }
-        isExpanded = true
-    }
-}
-
-private fun setOrderDetailsVisibility(isVisible: Boolean) {
-    rvDetails_final.background = ContextCompat.getDrawable(requireActivity(), R.drawable.solid_white_bg)
-    if (isVisible) {
-        extraStoreContainer_final.visibility = View.VISIBLE
-        rvExtraStoreItems_final.visibility = View.VISIBLE
-        tvProductsDummy_final.visibility = View.VISIBLE
-    } else {
-        extraStoreContainer_final.visibility = View.GONE
-        rvExtraStoreItems_final.visibility = View.GONE
-        tvProductsDummy_final.visibility = View.GONE
-    }
-}
-
-override fun onInfoWindowClick(marker: Marker?) {
-    when (marker?.tag) {
-        PICKUP_LOCATION_MARKER ->
-            loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.pickupLocation?.latitude, response?.order?.pickupLocation?.longitude)
-
-        DROP_OFF_LOCATION_MARKER ->
-            loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)
-
-
-    }
-}
-
-fun mapItems(oldItems: java.util.ArrayList<com.mnasat.nashmi.courier.model.newDriverStateResponse.Item?>?): MutableList<Item> {
-    val newItems: MutableList<Item> = mutableListOf()
-    oldItems?.forEach {
-        val item = Item()
-        item.quantity = it?.quantity
-        item.name = it?.name
-        item.extra = it?.isExtra
-        item.fromCatalog = it?.isFromCatalog
-        item.imageUrl = it?.imageUrl
-        newItems.add(item)
     }
 
-    return newItems
-}
+    override fun onInfoWindowClick(marker: Marker?) {
+        when (marker?.tag) {
+            PICKUP_LOCATION_MARKER ->
+                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.pickupLocation?.latitude, response?.order?.pickupLocation?.longitude)
 
-interface OnOrderDetailsFragmentInteract {
-    fun onOrderDetailsFragmentInteract()
-    fun onOrderDetailsFragmentInteract(userData: Response)
-    fun onOrderDetailsFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?)
-    fun onOrderDetailsFragmentInteractRate(orderId: String?, userId: String?, userName: String?, userProfileImage: String?)
-}
-
-override fun onSocketInvokeSuccess() {
-    Log.d("TestingInvoke", "Success")
-    pleaseWaitDialog?.show()
-    Handler().postDelayed({
-        mainActivityViewModel.getNewDriverState(response?.order?.id!!)
-    }, 2000)
-}
+            DROP_OFF_LOCATION_MARKER ->
+                loadNavigation(myLatLng?.latitude, myLatLng?.longitude, response?.order?.dropOffLocation?.latitude, response?.order?.dropOffLocation?.longitude)
 
 
-override fun onSocketInvokeFailed() {
-    Log.d("TestingInvoke", "Failed")
-}
+        }
+    }
+
+    fun mapItems(oldItems: java.util.ArrayList<com.mnasat.nashmi.courier.model.newDriverStateResponse.Item?>?): MutableList<Item> {
+        val newItems: MutableList<Item> = mutableListOf()
+        oldItems?.forEach {
+            val item = Item()
+            item.quantity = it?.quantity
+            item.name = it?.name
+            item.extra = it?.isExtra
+            item.fromCatalog = it?.isFromCatalog
+            item.imageUrl = it?.imageUrl
+            newItems.add(item)
+        }
+
+        return newItems
+    }
+
+    interface OnOrderDetailsFragmentInteract {
+        fun onOrderDetailsFragmentInteract()
+        fun onOrderDetailsFragmentInteract(userData: Response)
+        fun onOrderDetailsFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?)
+        fun onOrderDetailsFragmentInteractRate(orderId: String?, userId: String?, userName: String?, userProfileImage: String?)
+    }
+
+    override fun onSocketInvokeSuccess() {
+        Log.d("TestingInvoke", "Success")
+        pleaseWaitDialog?.show()
+        Handler().postDelayed({
+            mainActivityViewModel.getNewDriverState(response?.order?.id!!)
+        }, 2000)
+    }
+
+
+
+    override fun onStop() {
+        super.onStop()
+        removeObservers()
+
+    }
+    private fun removeObservers() {
+        socketViewModel.socketErrorLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.userOrderDeliveredConfirmation.removeObservers(viewLifecycleOwner)
+        socketViewModel.userOrderPaidConfirmation.removeObservers(viewLifecycleOwner)
+        socketViewModel.userOrderPaymentTypeUpdated.removeObservers(viewLifecycleOwner)
+        socketViewModel.driverAcceptedOrderLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.removedFromQueueLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.addedToHeatMapLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderReceivedLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderDeclinedLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.isOrderCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.isStoreCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderDismissLiveData.removeObservers(viewLifecycleOwner)
+    }
+
+    override fun onSocketInvokeFailed() {
+        Log.d("TestingInvoke", "Failed")
+    }
 }

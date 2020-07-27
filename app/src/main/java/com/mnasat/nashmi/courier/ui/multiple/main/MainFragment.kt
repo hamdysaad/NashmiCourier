@@ -6,6 +6,7 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
@@ -17,6 +18,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
+import com.mnasat.nashmi.courier.ui.SocketViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
@@ -29,6 +31,7 @@ import kotlinx.android.synthetic.main.fragment_main.*
 class MainFragment : BaseFragment() {
 
     val model by viewModels<MainFragmentViewModel>()
+    val socketViewModel by activityViewModels<SocketViewModel>()
     lateinit var viewPagerAdapter: MainViewPagerAdapter
 
     companion object {
@@ -60,7 +63,7 @@ class MainFragment : BaseFragment() {
     }
 
     private fun listenSocketMethods() {
-        model.listenSocketMethods()
+        socketViewModel.listenSocketMethods()
     }
 
     private fun getCurrentLocation() {
@@ -83,7 +86,7 @@ class MainFragment : BaseFragment() {
 
         })
 
-        model.orderReceivedLiveData.observe(this, Observer {
+        socketViewModel.orderReceivedLiveData.observe(this, Observer {
             if (viewPagerMain?.currentItem == HomeTabs.RUNNING_ORDER)
                 viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
         })
@@ -206,6 +209,17 @@ class MainFragment : BaseFragment() {
             }
 
         })
+    }
+
+    private fun removeObservers() {
+        socketViewModel.orderReceivedLiveData.removeObservers(viewLifecycleOwner)
+
+    }
+
+    override fun onPause() {
+        super.onPause()
+        removeObservers()
+
     }
 
     override fun onDestroy() {

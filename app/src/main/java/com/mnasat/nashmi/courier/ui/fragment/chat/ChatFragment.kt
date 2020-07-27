@@ -18,6 +18,7 @@ import android.util.Log
 import android.view.*
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
@@ -31,12 +32,12 @@ import com.mnasat.nashmi.courier.service.GeneralConnectivityReceiver
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.ui.SocketViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
@@ -68,7 +69,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     private lateinit var mMessages: MutableList<Message>
     val model by viewModels<ChatViewModel>()
 
-    private val orderProcessModel by viewModels<MainFragmentViewModel>()
+    private val socketViewModel by activityViewModels<SocketViewModel>()
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
     private var isNeedRefresh: Boolean = false
     private lateinit var connectivityReceiver: GeneralConnectivityReceiver
@@ -210,7 +211,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                 androidx.lifecycle.Observer { connected ->
                     if (connected) {
                         model.listenReceiveMessage()
-                        orderProcessModel.listenSocketMethods()
+                        socketViewModel.listenSocketMethods()
                     }
                 })
 
@@ -252,11 +253,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
             doToast(requireContext(), it!!)
         })
 
-        orderProcessModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
+        socketViewModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
             requireActivity().onBackPressed()
         })
 
-        orderProcessModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        socketViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             requireActivity().onBackPressed()
         })
     }
@@ -691,5 +692,16 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         fun onChatFragmentInteract(type: Int)
         fun onChatFragmentInteract(type: Int, imgPath: String)
         fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        removeObservers()
+    }
+
+
+    private fun removeObservers() {
+        socketViewModel.isOrderCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderStatusResponse.removeObservers(viewLifecycleOwner)
     }
 }

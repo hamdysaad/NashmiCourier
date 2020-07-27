@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.multiple.other
 
 import android.content.Context
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.fragment.app.FragmentStatePagerAdapter
@@ -27,6 +28,10 @@ class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private va
 
     override fun getCount(): Int {
         return NUM_FRAGMENTS
+    }
+    
+    override fun destroyItem(container: ViewGroup, position: Int, `object`: Any) {
+        super.destroyItem(container, position, `object`)
     }
 
     override fun getPageTitle(position: Int): CharSequence? {

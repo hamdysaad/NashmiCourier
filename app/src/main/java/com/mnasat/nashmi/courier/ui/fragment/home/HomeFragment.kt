@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -35,6 +36,7 @@ import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER_FROM_LIST_QUEUE
 import com.mnasat.nashmi.courier.socket.DECLINE_ORDER
+import com.mnasat.nashmi.courier.ui.SocketViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -66,6 +68,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private var isFromQueue: Boolean = false
     private val model by viewModels<HomeViewModel>()
     private val mainModel by viewModels<MainFragmentViewModel>()
+    private val socketViewModel by activityViewModels<SocketViewModel>()
+
     private val mainActivityModel by viewModels<MainActivityViewModel>()
     val viewModel = OrderDetailsViewModel()
 
@@ -118,7 +122,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     private fun listenSocketMethods() {
-        mainModel.listenSocketMethods()
+        socketViewModel.listenSocketMethods()
     }
 
     private fun displayReceivedOrder() {
@@ -567,7 +571,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
 
-        mainModel.orderReceivedLiveData.observe(viewLifecycleOwner, Observer {
+        socketViewModel.orderReceivedLiveData.observe(viewLifecycleOwner, Observer {
             orderState = it
             displayReceivedOrder()
         })
@@ -581,20 +585,20 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
 
-        mainModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
+        socketViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
             ordersPoints.putAll(newHeatPoint)
             updateHeatMap()
         })
 
 
 
-        mainModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
+        socketViewModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
             ordersPoints.remove(removedOrderId)
             updateHeatMap()
         })
 
 
-        mainModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
+        socketViewModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
             MainActivity.instance?.hasOrder = true
 
             (activity as MainActivity).navController!!.popBackStack()
@@ -605,36 +609,36 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         })
 
 
-        mainModel.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
+        socketViewModel.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
             navigateToOrderPanel()
         })
 
 
 
-        mainModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        socketViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             navigateToOrderPanel()
         })
 
 
 
-        mainModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+        socketViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
             navigateToOrderPanel()
         })
 
 
-        mainModel.orderDismissLiveData.observe(viewLifecycleOwner, Observer {
+        socketViewModel.orderDismissLiveData.observe(viewLifecycleOwner, Observer {
             dismissOrderView()
             navigateToOrderPanel()
         })
 
 
-        model.errorMessage.observe(viewLifecycleOwner, Observer {
+        mainModel.errorMessage.observe(viewLifecycleOwner, Observer {
             // doToast(context!!, it)
         })
 
 
-        mainModel.socketErrorLiveData.observe(viewLifecycleOwner, Observer { socketErrorMessage ->
-            doToast(requireContext(), socketErrorMessage)
+        socketViewModel.socketErrorLiveData.observe(viewLifecycleOwner, Observer { socketErrorMessage ->
+            doToast(requireContext(), "Socket Error")
             progressBarHome?.visibility = View.GONE
         })
     }
@@ -736,19 +740,19 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
 
     private fun removeObservers() {
-        mainModel.socketErrorLiveData.removeObservers(viewLifecycleOwner)
-        mainModel.driverAcceptedOrderLiveData.removeObservers(viewLifecycleOwner)
-        mainModel.removedFromQueueLiveData.removeObservers(viewLifecycleOwner)
-        mainModel.addedToHeatMapLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.socketErrorLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.driverAcceptedOrderLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.removedFromQueueLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.addedToHeatMapLiveData.removeObservers(viewLifecycleOwner)
         mainModel.getHeatMapLiveData.removeObservers(viewLifecycleOwner)
         mainActivityModel.mLDDriverStateResponse.removeObservers(viewLifecycleOwner)
         viewModel.observedOrderDetailsResponse.removeObservers(viewLifecycleOwner)
         MainActivity.instance?.statusLiveDate?.removeObservers(viewLifecycleOwner)
-        mainModel.orderReceivedLiveData.removeObservers(viewLifecycleOwner)
-        mainModel.orderDeclinedLiveData.removeObservers(viewLifecycleOwner)
-        mainModel.isOrderCanceled.removeObservers(viewLifecycleOwner)
-        mainModel.isStoreCanceled.removeObservers(viewLifecycleOwner)
-        mainModel.orderDismissLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderReceivedLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderDeclinedLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.isOrderCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.isStoreCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderDismissLiveData.removeObservers(viewLifecycleOwner)
         model.errorMessage.removeObservers(viewLifecycleOwner)
     }
 
