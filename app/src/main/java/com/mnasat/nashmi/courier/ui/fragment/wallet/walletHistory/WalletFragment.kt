@@ -175,14 +175,16 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 return@Observer
             }
 
-            it.response.forEach { service ->
-                if (service.name == getString(R.string.NCB)) {
-                    if (!service.isAvailable) {
-                        showNotAvailableDialog()
-                        return@Observer
-                    }
-                }
-            }
+            val ncb = it.response.firstOrNull { it.name  == getString(R.string.NCB) }
+            val stc = it.response.firstOrNull { it.name  == getString(R.string.NCB) }
+//            it.response.forEach { service ->
+//                if (service.name == getString(R.string.NCB)) {
+//                    if (!service.isAvailable) {
+//                        showNotAvailableDialog()
+//                        return@Observer
+//                    }
+//                }
+//            }
             if (walletValue <= 0.0) {
                 doToast(requireContext(), requireContext().getString(R.string.not_enough_balance))
                 return@Observer
