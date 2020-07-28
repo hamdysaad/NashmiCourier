@@ -42,6 +42,7 @@ class SocketViewModel : ViewModel() {
     var isOrderCanceled = MutableLiveData<String>()
     var isStoreCanceled = MutableLiveData<Boolean>()
     val userOrderDeliveredConfirmation = MutableLiveData<Boolean>()
+    val userConfirmation = MutableLiveData<String>()
     val userOrderPaymentTypeUpdated = MutableLiveData<JsonObject>()
     val userOrderPaidConfirmation = MutableLiveData<Boolean>()
 
@@ -77,6 +78,8 @@ class SocketViewModel : ViewModel() {
                 })
 
     }
+
+
 
     fun listenUserOrderPaymentTypeUpdated() {
 

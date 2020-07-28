@@ -59,7 +59,7 @@ class SignalRService {
 
         val connected = MutableLiveData<Boolean>()
         val invoking = MediatorLiveData<Boolean>()
-        val invokeStatus = MediatorLiveData<String>()
+        val invokeStatus = MutableLiveData<String>()
         var instance: SignalRService? = null
         var connectionId: String = ""
 
@@ -82,7 +82,7 @@ class SignalRService {
 
     init {
         mJob = Job()
-        scope = CoroutineScope(Dispatchers.Default + mJob!!)
+        scope = CoroutineScope(Dispatchers.IO + mJob!!)
         invoking.addSource(invokeStatus, Observer {
             Log.d("TestingSocket ", "observing invoking " + it)
             when (it) {
@@ -119,28 +119,28 @@ class SignalRService {
 
         try {
             if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
-            hubConnection.invoke(event, parameters).doOnComplete {
-                Log.d("TestingSocket ", "invoke completed")
+                hubConnection.invoke(event, parameters).doOnComplete {
+                    Log.d("TestingSocket ", "invoke completed")
 
-                invoking.postValue(false)
-                Log.e(SOCKET_TAG, "invoke Successfully : $event")
-                if (mListener != null && event == ISSUE_INVOICE)
-                    mListener?.onSocketInvokeSuccess()
-            }.doOnError {
-                Log.d("TestingSocket ", "invoke error")
+                    invoking.postValue(false)
+                    Log.e(SOCKET_TAG, "invoke Successfully : $event")
+                    if (mListener != null && event == ISSUE_INVOICE)
+                        mListener?.onSocketInvokeSuccess()
+                }.doOnError {
+                    Log.d("TestingSocket ", "invoke error "+it.localizedMessage)
 
-                if (hubConnection.connectionState != HubConnectionState.CONNECTED) {
-                    invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
-                    Log.d("TestingSocket ", "invoke error not connected")
-                }
-                if (it is HttpException) {
-                    if ((it as HttpException).code() == 401)
-                        invokeStatus.postValue(InvokeStatus.UNAUTHORIZED)
-                }
-                if (mListener != null)
-                    mListener?.onSocketInvokeFailed()
+                    if (hubConnection.connectionState != HubConnectionState.CONNECTED) {
+                        invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
+                        Log.d("TestingSocket ", "invoke error not connected")
+                    }
+                    if (it is HttpException) {
+                        if ((it as HttpException).code() == 401)
+                            invokeStatus.postValue(InvokeStatus.UNAUTHORIZED)
+                    }
+                    if (mListener != null)
+                        mListener?.onSocketInvokeFailed()
 
-            }.blockingAwait()
+                }.blockingAwait()
 
 
             } else {
@@ -150,18 +150,11 @@ class SignalRService {
                 invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
             }
         } catch (e: RuntimeException) {
-            onInvokeError(e)
+            if (mListener != null)
+                mListener?.onSocketInvokeFailed()
             if (hubConnection.connectionState != HubConnectionState.CONNECTED)
                 invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
         }
-    }
-
-    private fun onInvokeError(e: RuntimeException) {
-        if (mListener != null)
-            mListener?.onSocketInvokeFailed()
-        e.printStackTrace()
-        Log.e(SOCKET_TAG, "invoke failed")
-
     }
 
 
@@ -200,7 +193,7 @@ class SignalRService {
                 .build()
 
 
-        hubConnection.keepAliveInterval = 500  // 1000 seconds
+        hubConnection.keepAliveInterval = 10000000  // 1000 seconds
         hubConnection.serverTimeout = 10000000      // 1000 seconds
 
         try {
@@ -221,7 +214,7 @@ class SignalRService {
             Log.e(SOCKET_TAG, "connection closed")
             connected.postValue(false)
             scope!!.launch {
-                openSocket()
+//                openSocket()
             }
 
         }

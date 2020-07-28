@@ -33,6 +33,7 @@ import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.model.OrderCancelReason
+import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.newDriverStateResponse.BuyerInfo
@@ -86,6 +87,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     //payment vars
     private var isDeliveredToCustomer: Boolean? = false
+    private var userConfirmed: Boolean? = false
     private var orderPaymentType: Int? = -1
     private var isPaid: Boolean? = false
 
@@ -504,7 +506,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 if (!checkPayment())
                     return
                 if (isDeliveredToCustomer != true && orderPaymentType != PaymentType.Cash) {
-                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+                    OrderAlertConfirmOrderDialog(requireContext()).showDialog(object : OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
+                        override fun onDialogConfirmed() {
+                            invokeShowUserConfirmed()
+                        }
+
+                    })
+
                     return
                 }
 
@@ -746,7 +754,15 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         updateOrderStatusModel.orderId = response?.order?.id
         updateOrderStatusModel.status = response?.order?.orderStatus!! + 1
         Log.d("TestInvoke", "id " + response?.order?.id + " status " + response?.order?.orderStatus)
-        model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+        model.invokeUpdateOrderStatus("UpdateOrderStatus", updateOrderStatusModel)
+    }
+
+    private fun invokeShowUserConfirmed() {
+        val showUserConfirmedModel = ShowUserConfirmedModel()
+        showUserConfirmedModel.buyerId = response?.order?.buyerId
+        showUserConfirmedModel.orderId = response?.order?.id
+        model.socketInvoke("ShowUserConfirmed", showUserConfirmedModel)
+
     }
 
     private fun needInvoice(): Boolean {
@@ -1048,12 +1064,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
 
-
     override fun onStop() {
         super.onStop()
         removeObservers()
 
     }
+
     private fun removeObservers() {
         socketViewModel.socketErrorLiveData.removeObservers(viewLifecycleOwner)
         socketViewModel.userOrderDeliveredConfirmation.removeObservers(viewLifecycleOwner)

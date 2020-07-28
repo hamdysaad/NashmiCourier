@@ -200,7 +200,6 @@ private fun SignalRService.userOrderPaidConfirmation() {
     })
 
 }
-
 private fun SignalRService.subscribeSocketError() {
     subscribe(SocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
         socketError.onNext(infoObject)

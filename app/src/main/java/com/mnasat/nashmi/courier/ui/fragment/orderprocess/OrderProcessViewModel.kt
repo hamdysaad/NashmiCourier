@@ -34,11 +34,15 @@ class OrderProcessViewModel : ViewModel() {
     val mSocketService = SignalRService.instance
 
 
-    fun sendMessage(event: String, updateOrderStatusModel: UpdateOrderStatusModel) {
+    fun invokeUpdateOrderStatus(event: String, updateOrderStatusModel: UpdateOrderStatusModel) {
         mSocketService?.sendMessage(event, updateOrderStatusModel)
         Log.d("OrderProcessViewModel", "" + event)
     }
 
+    fun socketInvoke(event: String, parameters: Any?){
+        mSocketService?.sendMessage(event, parameters!!)
+
+    }
     fun sendCancelReason(request: CancelOrderModel) {
         SignalRService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
     }
