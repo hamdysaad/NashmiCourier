@@ -25,24 +25,9 @@ import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.*
 import timber.log.Timber
 
-
-/*
-*
-2020-07-16 22:48:48.511 3868-4170/com.mnasat.nashmi.courier E/testSocket: ADD_TO_HIT_MAP listener={"orderId":"c41896b7-0820-40cc-bac6-c321aaa91c9b","latitude":29.971616744995117,"longitude":31.247035980224609}
-2020-07-16 22:48:48.525 3868-4170/com.mnasat.nashmi.courier E/testSocket: ITEM_ADDED_TO_LIST_QUEUE listener={"orderId":"c41896b7-0820-40cc-bac6-c321aaa91c9b","latitude":29.971616744995117,"longitude":31.247035980224609}
-2020-07-16 22:48:48.537 3868-4170/com.mnasat.nashmi.courier E/testSocket: ADD_TO_ORDER_QUEUE listener={"id":"c41896b7-0820-40cc-bac6-c321aaa91c9b","pickupLocationDetails":"Al Wahy","pickupLocation":{"latitude":29.971616744995117,"longitude":31.247035980224609},"distance":0.75599998235702515,"deliveryFee":14.0,"extraFee":0.0,"extraStoreFee":0.0,"orderType":1,"finalTotal":14.0}
-2020-07-16 22:48:48.546 3868-3868/com.mnasat.nashmi.courier V/orderQueueTest: ADD_TO_ORDER_QUEUE
-2020-07-16 22:48:48.556 3868-4170/com.mnasat.nashmi.courier E/testSocket: RECEIVED_ORDER listener={"id":"c41896b7-0820-40cc-bac6-c321aaa91c9b","pickupLocation":{"latitude":29.971616744995117,"longitude":31.247035980224609},"pickupLocationDetails":"Al Wahy","pickupGeoLocation":"Misr Helwan Agriculture Rd, Maadi, Cairo Governorate, Egypt","dropOffLocation":{"latitude":29.977958679199219,"longitude":31.244537353515625},"dropOffLocationDetails":"Masr - Helwan Agriculture Rd, Al Isaweyah, El Basatin, Cairo Governorate, Egypt","dropOffGeoLocation":"Masr - Helwan Agriculture Rd, Al Isaweyah, El Basatin, Cairo Governorate, Egypt","imageBase64String":null,"imageUrl":null,"promoCode":null,"buyerInfo":{"id":"8691a521-9102-4ced-b1f9-28150a8d3f0f","fullName":"Hamza","phoneNumber":"+201012341234","profilePictureUrl":"UsersProfileImages/5506c860-32ad-4f11-982c-512d9269e244.jpg","rate":0.0},"storeInfo":null,"items":[{"orderId":"c41896b7-0820-40cc-bac6-c321aaa91c9b","name":"jvjvj","quantity":1,"imageUrl":"","note":null,"isExtra":false,"extraPrice":0.0,"isFromCatalog":false}],"distance":0.75599998235702515,"orderNumber":"2007162348WCVU","deliveryFee":14.0,"deliveryFeeAfterDiscount":14.0,"notes":"","extraFee":0.0,"extraStoreFee":0.0,"orderType":1,"paymentType":1,"areaId":10,"areaOfWorkId":2,"buyerId":"8691a521-9102-4ced-b1f9-28150a8d3f0f","storeId":null,"orderStatus":2}
-2020-07-16 22:48:48.561 3868-3868/com.mnasat.nashmi.courier V/orderQueueTest: ADD_TO_ORDER_QUEUE
-2020-07-16 22:48:48.565 3868-3868/com.mnasat.nashmi.courier I/chatty: uid=10552(com.mnasat.nashmi.courier) identical 3 lines
-2020-07-16 22:48:48.566 3868-3868/com.mnasat.nashmi.courier V/orderQueueTest: ADD_TO_ORDER_QUEUE
-* */
-
 class SignalRService {
 
     var isSoketError: Boolean = false
-
-    private var socketStatus: SocketStatus? = null
 
     private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
@@ -158,9 +143,6 @@ class SignalRService {
 
         if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNullOrEmpty()) return
 
-//        runBlocking {
-//            GlobalScope.launch(Dispatchers.IO) {
-//                suspend {
         Timber.e("openSocket")
         try {
             hubConnection = HubConnectionBuilder.create(SOCKET_URL)
@@ -204,10 +186,6 @@ class SignalRService {
 
             onExceptionConnection(e)
         }
-//                }
-
-//            }
-//        }
     }
 
     @Synchronized
@@ -215,15 +193,8 @@ class SignalRService {
         Timber.e("onExceptionConnection")
         if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true) {
             Timber.e("401 or transport")
-
-//            runBlocking {
-//                GlobalScope.launch(Dispatchers.IO) {
             syncRefreshToken()
             openSocket()
-//                }
-//            }
-
-
         } else openSocket()
     }
 
