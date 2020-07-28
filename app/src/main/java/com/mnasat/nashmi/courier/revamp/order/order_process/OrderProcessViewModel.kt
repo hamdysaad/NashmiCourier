@@ -9,6 +9,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
+import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
@@ -19,9 +20,7 @@ import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusMode
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.revamp.order.OrderRepo
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
 
-import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
@@ -52,6 +51,15 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
         orderRepo.cancelOrderBySocket(it)
     }
     //End Cancel Order livedata
+
+
+    // Start invoke ShowU ser Confirmed
+    val ShowUserConfirmedModelLD = MutableLiveData<ShowUserConfirmedModel>()
+
+    val showUserConfirmedModelRes = Transformations.switchMap(ShowUserConfirmedModelLD){
+        orderRepo.showUserConfirmedMode(it)
+    }
+    //Start invoke ShowU ser Confirmed
 
     val orderProcessLivedata = MutableLiveData<OrderModel>()
 
@@ -341,6 +349,28 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
                     }
                     orderId = FastSave.getInstance().getString(ORDER_ID, "")
                 })
+    }
+
+    fun invokeShowUserConfirmed(order: OrderModel) {
+
+        ShowUserConfirmedModelLD.value =  ShowUserConfirmedModel().apply {
+
+            buyerId = order.buyerId
+            orderId = order.id
+        }
+
+    }
+
+    fun resubmitCancelOrder() {
+        cancelOrderReqLivedata.value?.let {
+            cancelOrderReqLivedata.value = it
+        }
+    }
+
+    fun resubmitUserConfirmation() {
+        ShowUserConfirmedModelLD.value?.let {
+            ShowUserConfirmedModelLD.value  = it
+        }
     }
 
 }

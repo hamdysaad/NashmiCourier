@@ -96,36 +96,6 @@ class SignalRService {
 
     }
 
-    /*private fun initConnection() {
-
-
-        initHubConnection()
-
-        subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject? ->
-
-            Timber.e("$SOCKET_TAG ${SocketMethodListener.CONNECTION_INFO.method} ${Gson().toJson(infoObject)}")
-
-            try {
-                connectionId = infoObject?.get("connectionId")!!.asString
-            } catch (ex: java.lang.Exception) {
-                ex.printStackTrace()
-                openSocket()
-            }
-        })
-
-        openSocket()
-    }*/
-
-    private fun initHubConnection() {
-        hubConnection = HubConnectionBuilder.create(SOCKET_URL)
-                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
-                .shouldSkipNegotiate(true)
-                .build()
-
-        hubConnection?.keepAliveInterval = 500  // 1000 seconds
-        hubConnection?.serverTimeout = 10000000      // 1000 seconds
-    }
-
 
     fun sendMessage(event: String, parameters: Any) {
 
@@ -198,7 +168,7 @@ class SignalRService {
                     .shouldSkipNegotiate(true)
                     .build()
 
-            hubConnection?.keepAliveInterval =  500//10000000  // 1000 seconds
+            hubConnection?.keepAliveInterval = 500//10000000  // 1000 seconds
             hubConnection?.serverTimeout = 10000000      // 1000 seconds
 
             subscribeConnectionInfo()
@@ -248,8 +218,8 @@ class SignalRService {
 
 //            runBlocking {
 //                GlobalScope.launch(Dispatchers.IO) {
-                    syncRefreshToken()
-                    openSocket()
+            syncRefreshToken()
+            openSocket()
 //                }
 //            }
 
@@ -280,36 +250,36 @@ class SignalRService {
             GlobalScope.launch(Dispatchers.IO) {
 
 
-        try {
+                try {
 
-            hubConnection?.invoke(event, parameters)?.blockingAwait()
+                    hubConnection?.invoke(event, parameters)?.blockingAwait()
 
-            if (!isInvokeError()) {
-                Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
-                onSuccess.invoke()
-                return@launch
-            } else {
+                    if (!isInvokeError()) {
+                        Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
+                        onSuccess.invoke()
+                        return@launch
+                    } else {
 
-                if (count > 10) {
-                    onError.invoke(null)
-                    return@launch
+                        if (count > 10) {
+                            onError.invoke(null)
+                            return@launch
+                        }
+                        openSocket()
+                        invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                    }
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Timber.e("$SOCKET_TAG socket not connected : $event")
+
+                    if (count > 10) {
+                        onError.invoke(null)
+                        return@launch
+                    }
+
+                    openSocket()
+                    invokeMethod(event, parameters, onSuccess, onError, count + 1)
                 }
-                openSocket()
-                invokeMethod(event, parameters, onSuccess, onError, count + 1)
-            }
-
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Timber.e("$SOCKET_TAG socket not connected : $event")
-
-            if (count > 10) {
-                onError.invoke(null)
-                return@launch
-            }
-
-            openSocket()
-            invokeMethod(event, parameters, onSuccess, onError, count + 1)
-        }
 
             }
         }

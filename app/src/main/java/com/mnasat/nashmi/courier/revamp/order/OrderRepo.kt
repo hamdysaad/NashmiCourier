@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.*
+import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
@@ -232,6 +233,32 @@ class OrderRepo(
             override fun getSuccessData(): Boolean? = true
 
         }.asLiveData()
+    }
+
+
+
+    fun showUserConfirmedMode(it: ShowUserConfirmedModel): LiveData<Resource<Boolean?>> {
+
+        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
+
+            override fun onInvokeSuccess(data: Boolean?) {
+                Timber.e("onInvokeSuccess ${getEvent()}")
+            }
+
+            override fun onInvokeError(it: String?) {
+                Timber.e("it")
+            }
+
+            override fun getParameter(): Any = it
+
+            override fun getEvent(): String = ShowUserConfirmed
+
+            override fun getSuccessData(): Boolean? = true
+
+        }.asLiveData()
+
+
+
     }
 
 }

@@ -15,6 +15,7 @@ const val ORDER_LIST_QUEUE = "OrderQueue"
 
 /*Invocation methods*/
 const val UPDATE_ORDER_STATE = "UpdateOrderStatus"
+const val ShowUserConfirmed = "ShowUserConfirmed"
 
 
 //Tags

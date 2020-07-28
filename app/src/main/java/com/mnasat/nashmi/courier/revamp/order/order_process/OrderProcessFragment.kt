@@ -163,7 +163,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     }
 
                     if (order?.isDelivered == false && order.paymentType != PaymentType.Cash) {
-                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
+                        OrderAlertConfirmOrderDialog(requireContext()).showDialog(object : OrderAlertConfirmOrderDialog.OrderAlertDialogInterface{
+                            override fun onDialogConfirmed() {
+                               orderProcessViewModel.invokeShowUserConfirmed(order)
+                            }
+
+                        })
                         return
                     }
 
@@ -695,7 +700,24 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 else -> showConfirmMessagDialog(it.message
                         ?: getString(R.string.poorConnectionPleaseTryAgain)) {
-                    orderProcessViewModel.resubmitChangeOrderStatus()
+                    orderProcessViewModel.resubmitCancelOrder()
+                }
+            }
+        })
+
+        orderProcessViewModel.showUserConfirmedModelRes.observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
+            when (it.status) {
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> { }
+
+                else -> showConfirmMessagDialog(it.message
+                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
+                    orderProcessViewModel.resubmitUserConfirmation()
                 }
             }
         })

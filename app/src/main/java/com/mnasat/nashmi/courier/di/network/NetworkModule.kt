@@ -125,22 +125,17 @@ class NetworkModule {
 
                     var response: Response? = null
 
-                    try {
-                        response = chain.proceed(newRequest)
-                        if (response?.code() == 401) {
-                            syncRefreshToken()
-                            val newRequest = request.newBuilder() //modified request with the new access token
-                                    .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                                    .addHeader("Accept-Language", getAppLanguage())
-                                    .header("Connection", "close")
-                                    .build()
+                    response = chain.proceed(newRequest)
+                    if (response?.code() == 401) {
+                        syncRefreshToken()
+                        val newRequest = request.newBuilder() //modified request with the new access token
+                                .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+                                .addHeader("Accept-Language", getAppLanguage())
+                                .header("Connection", "close")
+                                .build()
 
-                            response = chain.proceed(newRequest) // proceed with the response
-                        }
-                    }catch (ex : Exception){
-                        ex.printStackTrace()
+                        response = chain.proceed(newRequest) // proceed with the response
                     }
-
 
 
                     response

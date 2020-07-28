@@ -19,6 +19,8 @@ import com.instabug.library.Instabug
 import com.instabug.library.invocation.InstabugInvocationEvent
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
+import com.mnasat.nashmi.courier.di.network.DaggerNetworkComponent
+import com.mnasat.nashmi.courier.di.network.NetworkComponent
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -66,6 +68,12 @@ class NashmiApplication : AppBase(), Application.ActivityLifecycleCallbacks {
 
         @SuppressLint("StaticFieldLeak")
         lateinit var context: Context
+
+        lateinit var networkComponent: NetworkComponent
+
+
+
+
     }
 
     override fun onCreate() {
@@ -85,6 +93,7 @@ class NashmiApplication : AppBase(), Application.ActivityLifecycleCallbacks {
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
         initInstaBug()
+        networkComponent = DaggerNetworkComponent.builder().build()
 
 //       val insstance =  SignalRService.getInstance()
 
