@@ -216,11 +216,12 @@ class MainFragment : BaseFragment() {
 
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onStop() {
+        super.onStop()
         removeObservers()
 
     }
+
 
     override fun onDestroy() {
         super.onDestroy()

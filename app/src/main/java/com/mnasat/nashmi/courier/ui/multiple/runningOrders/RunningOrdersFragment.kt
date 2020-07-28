@@ -123,7 +123,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onPauseFragment() {
-        removeObservers()
     }
 
     override fun onResumeFragment() {
@@ -137,6 +136,12 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         super.onResume()
         getRunningOrders()
     }
+
+    override fun onStop() {
+        super.onStop()
+        removeObservers()
+    }
+
 
     override fun onClick(pos: Int) {
         try {

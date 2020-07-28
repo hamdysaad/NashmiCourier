@@ -283,7 +283,6 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     override fun onPauseFragment() {
         if (!isAdded)
             return
-        removeObservers()
     }
 
     override fun onResumeFragment() {
@@ -294,6 +293,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         checkOnlineStatus()
     }
 
+    override fun onStop() {
+        super.onStop()
+        removeObservers()
+
+    }
     fun convertOrderDetailsToOrderQueue(item: com.mnasat.nashmi.courier.model.old_order_details.Order): QueueItem {
 
         val queueItem = QueueItem()
