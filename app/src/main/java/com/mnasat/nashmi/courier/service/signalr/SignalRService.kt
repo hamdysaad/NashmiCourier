@@ -134,7 +134,7 @@ class SignalRService {
                 .build()
 
 
-        hubConnection.keepAliveInterval = 500 // 1000 seconds
+        hubConnection.keepAliveInterval = 15000 // 1000 seconds
         hubConnection.serverTimeout = 10000000      // 1000 seconds
 
         try {
@@ -145,7 +145,7 @@ class SignalRService {
 
         hubConnection.onClosed {
             Log.e(SOCKET_TAG, "connection closed")
-//            openSocket()
+            openSocket()
             connected.postValue(false)
         }
         connected.postValue(true)
