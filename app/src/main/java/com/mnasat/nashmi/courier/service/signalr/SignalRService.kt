@@ -118,35 +118,37 @@ class SignalRService {
         FailedMessage.parameters = parameters
 
         try {
-//            if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
-                 hubConnection.invoke(event, parameters).doOnComplete {
-                    Log.d("TestingSocket ", "invoke completed")
+            if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
+            hubConnection.invoke(event, parameters).doOnComplete {
+                Log.d("TestingSocket ", "invoke completed")
 
-                    invoking.postValue(false)
-                    Log.e(SOCKET_TAG, "invoke Successfully : $event")
-                    if (mListener != null && event == ISSUE_INVOICE)
-                        mListener?.onSocketInvokeSuccess()
-                }.doOnError {
-                    Log.d("TestingSocket ", "invoke error")
-                    if (it is HttpException) {
-                        if ((it as HttpException).code() == 401)
-                            invokeStatus.postValue(InvokeStatus.UNAUTHORIZED)
-                    }
+                invoking.postValue(false)
+                Log.e(SOCKET_TAG, "invoke Successfully : $event")
+                if (mListener != null && event == ISSUE_INVOICE)
+                    mListener?.onSocketInvokeSuccess()
+            }.doOnError {
+                Log.d("TestingSocket ", "invoke error")
 
-                    if (hubConnection.connectionState != HubConnectionState.CONNECTED) {
-                        invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
-                        Log.d("TestingSocket ", "invoke error not connected")
-                    }
+                if (hubConnection.connectionState != HubConnectionState.CONNECTED) {
+                    invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
+                    Log.d("TestingSocket ", "invoke error not connected")
+                }
+                if (it is HttpException) {
+                    if ((it as HttpException).code() == 401)
+                        invokeStatus.postValue(InvokeStatus.UNAUTHORIZED)
+                }
+                if (mListener != null)
+                    mListener?.onSocketInvokeFailed()
 
-                }.blockingAwait()
+            }.blockingAwait()
 
 
-//            } else {
-//                if (mListener != null)
-//                    mListener?.onSocketInvokeFailed()
-//                Log.d("TestingSocket ", "else not connected")
-//                invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
-//            }
+            } else {
+                if (mListener != null)
+                    mListener?.onSocketInvokeFailed()
+                Log.d("TestingSocket ", "else not connected")
+                invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
+            }
         } catch (e: RuntimeException) {
             onInvokeError(e)
             if (hubConnection.connectionState != HubConnectionState.CONNECTED)
@@ -198,19 +200,19 @@ class SignalRService {
                 .build()
 
 
-        hubConnection.keepAliveInterval = 10000000  // 1000 seconds
+        hubConnection.keepAliveInterval = 500  // 1000 seconds
         hubConnection.serverTimeout = 10000000      // 1000 seconds
 
         try {
-                hubConnection.start().doOnError {
-                    if (it is HttpException) {
-                        if ((it as HttpException).code() == 401)
-                            scope?.launch {
-                                refreshAccessToken()
-                                openSocket()
-                            }
-                    }
-                }.blockingAwait()
+            hubConnection.start().doOnError {
+                if (it is HttpException) {
+                    if ((it as HttpException).code() == 401)
+                        scope?.launch {
+                            refreshAccessToken()
+                            openSocket()
+                        }
+                }
+            }.blockingAwait()
         } catch (e: Exception) {
             e.printStackTrace()
         }
