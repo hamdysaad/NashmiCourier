@@ -105,7 +105,7 @@ class ConfirmTransactionFragment : BaseFragment() {
             rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
-        if (Integer.parseInt(rootview.etAmount.text.toString()) == 0 ) {
+        if (Integer.parseInt(rootview.etAmount.text.toString()) == 0) {
             rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }

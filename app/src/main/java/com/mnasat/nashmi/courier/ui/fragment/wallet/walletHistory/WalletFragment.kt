@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -35,6 +36,7 @@ import com.mnasat.nashmi.courier.utilis.doToast
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import kotlinx.android.synthetic.main.fragment_wallet.*
 import kotlinx.android.synthetic.main.layout_accounts.view.*
+import kotlinx.android.synthetic.main.layout_accounts2.view.*
 import kotlinx.android.synthetic.main.layout_wallet_main_content.*
 import kotlinx.android.synthetic.main.layout_wallet_transaction_history.*
 import java.net.UnknownHostException
@@ -56,12 +58,13 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     private lateinit var accountsView: View
 
     val mainActivityViewModel by viewModels<MainActivityViewModel>()
-
+    var ncb: ClaimResponse? = null
+    var stc: ClaimResponse? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (activity is MainActivity)
-            sharedViewModel = ViewModelProviders.of(activity!!).get(SharedViewModel::class.java)
+            sharedViewModel = ViewModelProviders.of(requireActivity()).get(SharedViewModel::class.java)
 
     }
 
@@ -75,7 +78,6 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        initWithdrawOptionsDialog()
 
         mainActivityViewModel.getBalance()
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
@@ -102,7 +104,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         }
 
         model.errorMessage.observe(viewLifecycleOwner, Observer { errorMessage ->
-            doToast(context!!, errorMessage)
+            doToast(requireContext(), errorMessage)
         })
 
         model.transactionHistoryResponse.observe(viewLifecycleOwner, Observer { response ->
@@ -113,7 +115,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
 
         ib_back_header_wallet_main.setOnClickListener {
-            activity!!.onBackPressed()
+            requireActivity().onBackPressed()
         }
 
 
@@ -169,26 +171,23 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             btnWithdraw.isEnabled = true
 
             Log.e(TAG, "observeBanksResponse: ")
-
+            if (walletValue <= 0.0) {
+                doToast(requireContext(), requireContext().getString(R.string.not_enough_balance))
+                return@Observer
+            }
             if (it?.response == null) {
                 showNotAvailableDialog()
                 return@Observer
             }
 
-            val ncb = it.response.firstOrNull { it.name  == getString(R.string.NCB) }
-            val stc = it.response.firstOrNull { it.name  == getString(R.string.NCB) }
-//            it.response.forEach { service ->
-//                if (service.name == getString(R.string.NCB)) {
-//                    if (!service.isAvailable) {
-//                        showNotAvailableDialog()
-//                        return@Observer
-//                    }
-//                }
-//            }
-            if (walletValue <= 0.0) {
-                doToast(requireContext(), requireContext().getString(R.string.not_enough_balance))
+            ncb = it.response.firstOrNull { it.name == getString(R.string.NCB) }
+            stc = it.response.firstOrNull { it.name == getString(R.string.STC) }
+            if (stc?.isAvailable == false && ncb?.isAvailable == false) {
+                showNotAvailableDialog()
                 return@Observer
             }
+            initWithdrawOptionsDialog()
+
             if (!withdrawOptionsDialog.isShowing)
                 withdrawOptionsDialog.show()
 
@@ -196,7 +195,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
         model.banksResponseError.observe(viewLifecycleOwner, Observer {
             btnWithdraw.isEnabled = true
-            doToast(context!!, getString(it))
+            doToast(requireContext(), getString(it))
         })
     }
 
@@ -205,13 +204,25 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     }
 
     private fun initWithdrawOptionsDialog() {
-        withdrawOptionsDialog = BottomSheetDialog(activity!!)
+        withdrawOptionsDialog = BottomSheetDialog(requireActivity())
         accountsView = LayoutInflater.from(context)
-                .inflate(R.layout.layout_accounts, null)
+                .inflate(R.layout.layout_accounts2, null)
         withdrawOptionsDialog.setContentView(accountsView)
-        accountsView.layout_withdraw_bank.setOnClickListener {
+
+        if (ncb?.isAvailable == false)
+            accountsView.cl_ncb.visibility = View.GONE
+        if (stc?.isAvailable == false)
+            accountsView.cl_stc.visibility = View.GONE
+
+        accountsView.cl_ncb.setOnClickListener {
             withdrawOptionsDialog.dismiss()
             (activity as MainActivity).navController!!.navigate(R.id.accountDetailsFragment)
+
+        }
+
+        accountsView.cl_stc.setOnClickListener {
+            withdrawOptionsDialog.dismiss()
+           // todo add new
 
         }
     }
@@ -294,8 +305,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     private fun displayAllTransactionHistory() {
         rvHistory = rootView.findViewById(R.id.rv_transaction_history) as RecyclerView
         rvHistory.setHasFixedSize(true)
-        rvHistory.layoutManager = LinearLayoutManager(context!!, LinearLayoutManager.VERTICAL, false)
-        adapterHistory = TransactionHistoryAdapter(context!!, transactions, this)
+        rvHistory.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        adapterHistory = TransactionHistoryAdapter(requireContext(), transactions, this)
         rvHistory.adapter = adapterHistory
     }
 
@@ -308,7 +319,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             if (recentTransactions.size == 3) break@loop
         }
 
-        val adapterRecent = TransactionHistoryAdapter(context!!, recentTransactions, this)
+        val adapterRecent = TransactionHistoryAdapter(requireContext(), recentTransactions, this)
         val rvRecent = rootView.findViewById(R.id.rv_recent_transaction) as AnimatedRecyclerView
         rvRecent.adapter = adapterRecent
         adapterRecent.notifyDataSetChanged()
