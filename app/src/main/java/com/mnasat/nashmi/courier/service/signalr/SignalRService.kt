@@ -79,7 +79,7 @@ class SignalRService {
 
 
     }
-
+//
     init {
         mJob = Job()
         scope = CoroutineScope(Dispatchers.IO + mJob!!)
