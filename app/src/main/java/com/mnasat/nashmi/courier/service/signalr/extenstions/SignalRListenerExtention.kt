@@ -45,6 +45,22 @@ fun SignalRService.initialListener() {
     userOrderDeliveredConfirmation()
     userOrderPaymentTypeUpdated()
     userOrderPaidConfirmation()
+    OrderRequested()
+    BroadcastDriverLocationMobile()
+}
+
+private fun SignalRService.BroadcastDriverLocationMobile() {
+    subscribe<JsonObject>(SocketMethodListener.BroadcastDriverLocationMobile.method, Action1 {
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.BroadcastDriverLocationMobile.method} listener=$it")
+
+    })
+}
+
+private fun SignalRService.OrderRequested() {
+    subscribe<JsonObject>(SocketMethodListener.OrderRequested.method, Action1 {
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.OrderRequested.method} listener=$it")
+
+    })
 }
 
 private fun SignalRService.orderReceived() {

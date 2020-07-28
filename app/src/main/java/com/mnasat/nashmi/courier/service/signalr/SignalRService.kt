@@ -122,7 +122,7 @@ class SignalRService {
                 .shouldSkipNegotiate(true)
                 .build()
 
-        hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
+        hubConnection?.keepAliveInterval = 500  // 1000 seconds
         hubConnection?.serverTimeout = 10000000      // 1000 seconds
     }
 
@@ -198,7 +198,7 @@ class SignalRService {
                     .shouldSkipNegotiate(true)
                     .build()
 
-            hubConnection?.keepAliveInterval = 10000000  // 1000 seconds
+            hubConnection?.keepAliveInterval =  500//10000000  // 1000 seconds
             hubConnection?.serverTimeout = 10000000      // 1000 seconds
 
             subscribeConnectionInfo()
