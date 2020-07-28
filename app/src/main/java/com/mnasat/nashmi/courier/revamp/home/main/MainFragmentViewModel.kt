@@ -47,7 +47,6 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
     val isDriverActiveLiveData = MutableLiveData<IsActiveResponse>()
     val isDriveActiveError = MutableLiveData<Int>()
     val getDriverStateLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
-    val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse>()
     val orderQueueLiveData = MutableLiveData<List<QueueItem>>()
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
@@ -68,7 +67,7 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
     val orderDeclinedLiveData = MutableLiveData<JsonObject>()
     val orderDismissLiveData = MutableLiveData<String>()
     val orderReceivedLiveData = MutableLiveData<Response>()
-    val closeOrderBySystemResponse = signalRService.closeOrderBySystem
+
     val receiveMessageResponse = Transformations.map(signalRService.receiveMessage){
         true
     }
@@ -139,22 +138,6 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
         }
     }
 
-    fun getRunningOrders() {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            when (val response = repo.getRunningOrders()) {
-                is APICallResult.Success<*> -> {
-                    val responseBody = response.data as RunningOrdersResponse
-                    runningOrdersLiveData.postValue(responseBody)
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
-                }
-            }
-
-        }
-    }
 
 
     fun changeDriverStatus(request: ChangeDriverStatusModel) {

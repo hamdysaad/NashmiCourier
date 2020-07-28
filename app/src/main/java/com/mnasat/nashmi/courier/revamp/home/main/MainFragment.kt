@@ -83,22 +83,15 @@ class MainFragment : BaseFragment() {
                 return@Observer
 
             MainActivity.instance!!.isConnected = it.response.isOnline
-            VibrationUtils.playVibrationTick(context!!, 75)
+            VibrationUtils.playVibrationTick(requireContext(), 75)
             MainActivity.instance?.statusLiveDate?.postValue(it.response.isOnline)
 
         })
 
-        model.orderReceivedLiveData.observe(this, Observer {
+        model.orderReceivedLiveData.observe(viewLifecycleOwner, Observer {
             if (viewPagerMain?.currentItem == HomeTabs.RUNNING_ORDER)
                 viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
         })
-
-        model.getRunningOrders()
-        model.runningOrdersLiveData.observe(viewLifecycleOwner, Observer { it ->
-            hasOrder = it.response.isNotEmpty()
-
-        })
-
 
     }
 

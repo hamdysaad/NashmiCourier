@@ -25,10 +25,6 @@ class MainActivityViewModel : ViewModel() {
     var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
 
-    /*  fun getDriverState() {
-          mLDDriverStateResponse = mainActivityRepo.getDriverStates()
-      }
-  */
 
 
     fun getDriverStates(orderId:String) {
@@ -51,30 +47,6 @@ class MainActivityViewModel : ViewModel() {
                 }
             })
         }
-    }
-
-
-
-    fun isDriverHasOrder() {
-//        myJob = CoroutineScope(Dispatchers.IO).launch {
-//            mainActivityRepo?.getDriverStates(object : ResponseListener {
-//                override fun onSuccess(response: retrofit2.Response<*>) {
-//                    driverStateResponse = response.body() as GetDriverOrderStatesResponse
-//                    isDriverHasOrderLiveData.postValue(driverStateResponse)
-//                }
-//
-//                override fun onFailure(response: retrofit2.Response<*>) {
-//                    if (response.body() !=null){
-//                        driverStateResponse = response.body() as GetDriverOrderStatesResponse
-//                        isDriverHasOrderLiveData.postValue(driverStateResponse)
-//                    }
-//                }
-//
-//                override fun onFailure() {
-//
-//                }
-//            })
-//        }
     }
 
     val profileInfo: MutableLiveData<ProfileResponse.ProfileInfo> = MutableLiveData()

@@ -28,6 +28,7 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
@@ -42,6 +43,7 @@ import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_PAYMENT_METHOD
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.utilis.NotificationType.USER_ORDER_DELIVERED_CONFIRMATION
 import com.mnasat.nashmi.courier.utilis.NotificationType.USER_ORDER__PAID_CONFIRMATION
+import org.koin.android.ext.android.inject
 import timber.log.Timber
 
 //import io.intercom.android.sdk.push.IntercomPushClient
@@ -53,6 +55,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     var notificationSound: Uri? = null
     var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
+
+
+
+    val signalRService : SignalRService by inject()
 
     override fun onNewToken(s: String) {
         super.onNewToken(s)
@@ -237,14 +243,23 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     private fun orderCancelledBySystem(remoteMessage: RemoteMessage) {
         Timber.e("orderCancelledBySystem $remoteMessage")
-        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM).putExtra("fcmOrderId", remoteMessage.data["orderId"])
-        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+
+        signalRService.orderedCanceled.postValue(remoteMessage.data["orderId"])
+
+//        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM).putExtra("fcmOrderId", remoteMessage.data["orderId"])
+//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
     private fun NewOrder(remoteMessage: RemoteMessage) {
         Timber.e("NewOrder $remoteMessage")
-        val mainActivityIntent = Intent(NEW_ORDER).putExtra("fcmOrderId", remoteMessage.data["orderId"])
-        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+
+        try {
+            signalRService.addToOrderQueue.postValue(OrderModel(id = remoteMessage.data["orderId"]))
+        }catch (ex : java.lang.Exception){}
+
+
+//        val mainActivityIntent = Intent(NEW_ORDER).putExtra("fcmOrderId", remoteMessage.data["orderId"])
+//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
     @SuppressLint("WrongConstant")

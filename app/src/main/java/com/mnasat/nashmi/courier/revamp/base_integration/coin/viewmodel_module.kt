@@ -12,12 +12,14 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatViewModel
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
 
 val viewModelModule = module {
 
+    viewModel { RunningOrderVM(get() , get()) }
     viewModel { ChatViewModel(get()) }
     viewModel { com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel() }
     viewModel { AuthViewModel() }

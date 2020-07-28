@@ -146,11 +146,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
-    val model by viewModel<HomeViewModel> ()
+    val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
     val authViewModel by viewModel<AuthViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModel()
-    val orderProcessViewModel: OrderProcessViewModel  by viewModel()
+    val orderProcessViewModel: OrderProcessViewModel by viewModel()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
 
 
@@ -282,8 +282,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
         // to check if has running order or not after finish order
-        MainFragment.instance?.model?.getRunningOrders()
-        if (NetworkingUtils.isNetworkConnected) {
+
+        checkInternetConnection {
             this.orderId = orderId
             this.userId = userId
             rateDialog = RateDialog()
@@ -294,11 +294,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         callRateUser(rateInfo)
                     }
                 })
-
-        } else {
-            Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
         }
-
     }
 
 
@@ -415,7 +411,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var tvUserName: TextView? = null
     var clChangeLang: ConstraintLayout? = null
     var clNameHeader: ConstraintLayout? = null
-
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -868,9 +863,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    private fun registerBroadcastReceiver(b :  Boolean = true)  {
+    private fun registerBroadcastReceiver(b: Boolean = true) {
 
-        if(!b) {
+        if (!b) {
             unregisterReceiver(connectivityReceiver)
             return
         }
@@ -1270,9 +1265,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {
-        navController?.navigate(R.id.orderProcessFragment , Bundle().apply {
+        navController?.navigate(R.id.orderProcessFragment, Bundle().apply {
 
-            putString(OrderContants.EXTRA_ORDER_ID , orderId)
+            putString(OrderContants.EXTRA_ORDER_ID, orderId)
 
         })
     }

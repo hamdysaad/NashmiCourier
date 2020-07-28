@@ -24,7 +24,6 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val signalRService: SignalRS
 
     var currentLocaton: Location? = null
 
-
     val addOderToQueue = signalRService.addToOrderQueue
 
     val removeOrderFromListQueueSocket = signalRService.removeOrderFromListQueue

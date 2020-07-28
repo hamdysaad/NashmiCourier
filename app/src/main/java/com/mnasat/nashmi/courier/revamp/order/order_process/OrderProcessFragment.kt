@@ -584,6 +584,19 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
+
+                    if(it.data == null){
+                        showOrderNotFoundError()
+                        activity?.onBackPressed()
+                        return@Observer
+                    }
+
+                    if((it.data?.orderModel?.orderStatus ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status){
+                        doToast(requireContext() , getString(R.string.order_assigned_to_another_driver))
+                        activity?.onBackPressed()
+                        return@Observer
+                    }
+
                     updateOrderStateView(it.data)
                 }
                 else -> showSuccessMsgDialog(it.message) {

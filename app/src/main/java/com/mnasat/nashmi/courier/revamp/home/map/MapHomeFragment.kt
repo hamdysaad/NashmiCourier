@@ -65,11 +65,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     override val layoutRes: Int
         get() = R.layout.fragment_home
 
-    override fun initUI(savedInstanceState: Bundle?) {
-
-
-
-    }
+    override fun initUI(savedInstanceState: Bundle?) {}
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -356,9 +352,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     @SuppressLint("ClickableViewAccessibility")
     private fun addListeners() {
 
-//        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-//            navigateToOrderPanel()
-//        })
 
         btn_detect_location.setOnClickListener {
             if (!::currentLatLng.isInitialized) {
@@ -557,12 +550,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             ordersPoints.putAll(newHeatPoint)
             updateHeatMap()
         })
-
+/*
         model.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
             removedOrderId ?: return@Observer
             ordersPoints.remove(removedOrderId)
             updateHeatMap()
-        })
+        })*/
 
         model.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer

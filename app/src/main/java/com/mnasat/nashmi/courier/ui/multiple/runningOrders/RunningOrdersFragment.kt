@@ -21,17 +21,22 @@ import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
+
+
     private var orders = mutableListOf<Response>()
 
     private val mainFragmentModel by sharedViewModel<MainFragmentViewModel>()
+    private val runningOrderVM by viewModel<RunningOrderVM>()
 
     private lateinit var adapter: RunningOrdersAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
+
         return inflater.inflate(R.layout.fragment_running_orders, container, false)
     }
 
@@ -39,9 +44,9 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
 
-        if(savedInstanceState == null)
-            getRunningOrders()
+
     }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -53,14 +58,12 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         initSwipeToRefresh()
 
+        getRunningOrders()
+
     }
 
     private fun initSwipeToRefresh() {
-        swipeRefreshLayout.setOnRefreshListener {
-
-            refresh()
-
-        }
+        swipeRefreshLayout.setOnRefreshListener { refresh() }
     }
 
     private fun refresh() {
@@ -69,31 +72,25 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     private fun addObservers() {
 
-        mainFragmentModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
+
+        runningOrderVM.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
-        mainFragmentModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
-            getRunningOrders()
-        })
-
-        mainFragmentModel.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
+        runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
 
-        mainFragmentModel.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
+        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
             orders.clear()
 
-            swipeRefreshLayout.isRefreshing  = false
+            swipeRefreshLayout.isRefreshing = false
 
             if (it.response.isEmpty()) {
                 displayNoRunningOrders()
-                MainActivity.instance?.runningOrders = 0
                 return@Observer
             }
-
-            MainActivity.instance?.runningOrders = it.response.size
 
             layoutNoRunningOrders.visibility = View.GONE
             rvRunningOrders.visibility = View.VISIBLE
@@ -108,18 +105,17 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun getRunningOrders() {
-        mainFragmentModel.getRunningOrders()
+        runningOrderVM.getRunningOrders()
     }
 
     private fun displayNoRunningOrders() {
         layoutNoRunningOrders.visibility = View.VISIBLE
         rvRunningOrders.visibility = View.GONE
-        FastSave.getInstance().saveString(ORDER_ID, "")
     }
 
     private fun initAdapter() {
         try {
-            adapter = RunningOrdersAdapter(orders, context!!, this)
+            adapter = RunningOrdersAdapter(orders, requireContext(), this)
             val rvRecent = rvRunningOrders as AnimatedRecyclerView
             rvRecent.adapter = adapter
             adapter.notifyDataSetChanged()
@@ -135,8 +131,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     override fun onResumeFragment() {
         if (!isAdded)
             return
-
-
     }
 
     override fun onResume() {
@@ -147,9 +141,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     override fun onClick(pos: Int) {
         try {
             if (orders.isNotEmpty()) {
-//                FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
-//                (activity as MainActivity).navController!!.popBackStack()
-
                 navigateToOrderProcess(orders[pos].id)
             }
         } catch (ex: IndexOutOfBoundsException) {
@@ -160,18 +151,18 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     private fun navigateToOrderProcess(id: String) {
         val activity = activity
 
-        if(activity is MainActivity){
+        if (activity is MainActivity) {
             activity.navigateToOrderProcessFragment(id)
         }
     }
 
     override fun onClickCall(pos: Int) {
-//        val phone = orders[pos].user?.phoneNumber
-//
-//        if (phone.isNullOrEmpty())
-//            return
-//
-//        makeCall(activity!!, phone)
+        /*val phone = orders[pos].?. phoneNumber
+
+                if (phone.isNullOrEmpty())
+                    return
+
+        makeCall(activity!!, phone)*/
     }
 
     override fun onClickBill(pos: Int) {
