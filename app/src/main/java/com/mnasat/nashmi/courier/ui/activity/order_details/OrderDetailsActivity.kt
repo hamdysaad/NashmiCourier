@@ -365,7 +365,7 @@ class OrderDetailsActivity : BaseActivity(),
 
                 //sub total , final total
                 tvOrderSum.text = orderResponse!!.order.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
-                tvSubtotal.text = (orderResponse!!.order?.finalTotal!! - (orderResponse?.order?.deliveryFee!! - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
+                tvSubtotal.text = (orderResponse!!.order?.finalTotal!! + (orderResponse?.order?.deliveryFee!! - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
 
 
                 if (orderResponse?.order?.notes != null && orderResponse!!.order?.notes!!.isNotEmpty()) {
