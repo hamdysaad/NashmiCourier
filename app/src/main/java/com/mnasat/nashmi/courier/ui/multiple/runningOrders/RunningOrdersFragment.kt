@@ -139,7 +139,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     override fun onStop() {
         super.onStop()
-        removeObservers()
+        try {
+            removeObservers()
+        } catch (e: Exception) {
+
+        }
     }
 
 

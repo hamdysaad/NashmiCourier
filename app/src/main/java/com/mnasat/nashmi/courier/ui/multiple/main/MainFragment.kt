@@ -218,7 +218,11 @@ class MainFragment : BaseFragment() {
 
     override fun onStop() {
         super.onStop()
-        removeObservers()
+        try {
+            removeObservers()
+        }catch (e:Exception){
+
+        }
 
     }
 

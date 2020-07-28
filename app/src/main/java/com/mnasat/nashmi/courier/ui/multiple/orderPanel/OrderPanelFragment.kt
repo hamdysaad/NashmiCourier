@@ -295,7 +295,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
     override fun onStop() {
         super.onStop()
-        removeObservers()
+        try {
+            removeObservers()
+        }catch (e:Exception){
+
+        }
 
     }
     fun convertOrderDetailsToOrderQueue(item: com.mnasat.nashmi.courier.model.old_order_details.Order): QueueItem {
