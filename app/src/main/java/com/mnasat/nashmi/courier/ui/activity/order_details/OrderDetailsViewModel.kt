@@ -39,25 +39,6 @@ class OrderDetailsViewModel : ViewModel() {
         }
     }
 
-//    fun getOldOrdersDetails(orderId: String) {
-//        myJob = CoroutineScope(Dispatchers.IO).launch {
-//            orderDetailsRepo?.getOldOrdersDetails(orderId, object : ResponseListener {
-//                override fun onSuccess(response: Response<*>) {
-//                }
-//
-//                override fun onFailure(response: Response<*>) {
-//                    suggestStatusCode.postValue(response.code())
-//                    oldOrderDetailsError.postValue((response.body() as OrderDetailsResponse)!!.message)
-//
-//                }
-//
-//                override fun onFailure() {
-//                    suggestStatusCode.postValue(500)
-//                }
-//            })
-//        }
-//    }
-
 
     fun getOrdersDetails(orderId: String) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
@@ -86,8 +67,12 @@ class OrderDetailsViewModel : ViewModel() {
     }
 
 
+
     override fun onCleared() {
         super.onCleared()
         myJob?.cancel()
     }
+
+    fun isInvoiseIssued(): Boolean  = orderDetailsResponse?.response?.order?.price  ?: 0.0 > 0
+
 }

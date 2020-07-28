@@ -13,7 +13,6 @@ import androidx.core.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
@@ -25,14 +24,12 @@ import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent
 import android.widget.Toast
 import androidx.core.text.isDigitsOnly
-import androidx.fragment.app.Fragment
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import com.esafirm.imagepicker.features.ImagePicker
 import com.esafirm.imagepicker.features.ReturnMode
-import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -46,31 +43,18 @@ import java.io.File
 import java.lang.NumberFormatException
 
 
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
 class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
-    private var param1: String? = null
-    private var param2: String? = null
+
 
     internal var context: Context? = null
     private  val model: IssueInvoiceViewModel by viewModel()
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String = ""
-    private val sharedViewModel: SharedViewModel by sharedViewModel()
     lateinit var mainActivityViewModel: MainActivityViewModel
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
 
     var v: View? = null
-    var isFragmentIsPopped = false
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         v = inflater.inflate(R.layout.layout_put_price, container, false)
@@ -79,8 +63,20 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
         Nammu.init(activity)
         askForWriteToExternalStoragePermission(requireActivity())
 
-        if (NetworkingUtils.isNetworkConnected) {
-            mainActivityViewModel.getDriverStates(FastSave.getInstance().getString(ORDER_ID, ""))
+        checkInternetConnection {
+
+            arguments?.getString(ORDER_ID).let {
+
+                if(it.isNullOrEmpty()){
+                    showOrderNotFoundError()
+                    goBack()
+                    return@let
+                }
+
+                mainActivityViewModel.getDriverStates(it)
+
+            }
+
         }
 
         observeOrderState()
@@ -114,8 +110,12 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
     private fun observeOrderState() {
         mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer { orderStateResponse ->
+
             if (orderStateResponse != null && orderStateResponse.response != null) {
-                if (orderStateResponse.response.order.deliveryFeeAfterDiscount != orderStateResponse.response!!.order.deliveryFee) {
+
+                model.orderModelResponse = orderStateResponse.response
+
+                if (orderStateResponse.response.order.deliveryFeeAfterDiscount != orderStateResponse.response?.order?.deliveryFee) {
                     promoCodeContainer.visibility = View.VISIBLE
                 }
             }
@@ -149,14 +149,6 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
                 }
 
                 sendIssueInvoice()
-
-                /*if (NetworkingUtils.isNetworkConnected) {
-                    sendIssueInvoice()
-                    goBack()
-                    isFragmentIsPopped = true
-                } else {
-                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }*/
             }
             uploadPhoto -> {
                 try {
@@ -175,7 +167,14 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
     private fun goBack() {
         when (activity) {
             is MainActivity -> (activity as MainActivity).removeFragment(this)
-            else -> (activity as OrderDetailsActivity).removeFragment(this)
+            else ->{
+
+                val activity  = activity
+                if(activity is OrderDetailsActivity){
+                    activity.refreshOrder()
+                    activity.removeFragment(this)
+                }
+            }
         }
     }
 
@@ -190,12 +189,9 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
                 return
             }
             issueInvoiceModel.invoicePrice = if(etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
-//            Log.e(TAG, "sendIssueInvoice: " + etPrice.text)
             issueInvoiceModel.invoicePicture = base64Image
-            FastSave.getInstance().saveString(DELIVERY_FEE, etPrice.text.toString())
+            issueInvoiceModel.orderId =  model.orderModelResponse?.order?.id
             model.sendIssueInvoice(issueInvoiceModel)
-            FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
-            multipleInvoices.put(FastSave.getInstance().getString(ORDER_ID, ""), true)
 
         } catch (ex: NumberFormatException) {
             Sentry.captureException(ex)
@@ -309,8 +305,11 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
     companion object {
         @JvmStatic
-        fun newInstance() =
+        fun newInstance(orderId : String) =
                 PutPriceFragment().apply {
+                    arguments = Bundle().apply {
+                        putString(ORDER_ID , orderId)
+                    }
                 }
     }
 

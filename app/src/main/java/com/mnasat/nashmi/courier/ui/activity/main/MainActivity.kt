@@ -75,38 +75,32 @@ import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
 import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
-import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
 import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
-import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
-import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
+import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
-import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
-import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
-import kotlinx.android.synthetic.main.nav_header_main.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
-import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import java.util.*
 import kotlin.coroutines.CoroutineContext
 
 
@@ -171,9 +165,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             DRIVER_HAS_ORDER_ASSIGNED ->
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
 
-            DRIVER_DOESNT_HAVE_ORDER ->
-                startActivity(Intent(this, OrderDetailsActivity::class.java)
-                        .putExtra(ORDER_ID, orderId))
+            DRIVER_DOESNT_HAVE_ORDER -> navigateToOrderDetailsActivity(orderId)
+
         }
     }
 
@@ -310,13 +303,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
-    override fun onChatFragmentInteract(type: Int) {
+    override fun onChatPinIconClick(orderId: String?, type: Int){
+
         when (type) {
             BACK -> {
                 popUpFragment()
-                Navigation
-                        .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.orderProcessFragment)
+               navigateToOrderProcessFragment(orderId)
             }
 
             CANCEL_ORDER -> {
@@ -324,16 +316,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
 
             PUSH_NOTIFICATION_BACK -> {
-                Navigation
-                        .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.orderProcessFragment)
+
+                navigateToOrderProcessFragment(orderId)
             }
 
             ORDER_CANCELLED -> {
                 popUpFragment()
-                Navigation
-                        .findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.mainFragment)
+                navigateToOrderProcessFragment(orderId)
             }
         }
     }
@@ -1417,6 +1406,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
         drawer_layout.closeDrawer(GravityCompat.START)
         return true
+    }
+
+    fun navigateToOrderDetailsActivity(id: String) {
+        startActivity(Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, id))
+    }
+
+    fun navigateToPutPriceFragment(id: String?) {
+        id?.let { PutPriceFragment.newInstance(it) }?.let { addFragmentWithMargin(it) }
     }
 }
 

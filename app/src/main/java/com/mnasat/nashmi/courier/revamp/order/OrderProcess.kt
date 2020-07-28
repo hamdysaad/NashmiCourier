@@ -126,8 +126,6 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         val orderModel = currentStep?.orderModel
 
-
-
         if(currentStep == null){
             liveData.value = Resource.error<AbstractOrderStep>("Order Finished" , null)
             return liveData
@@ -138,7 +136,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         //Socket invoke method
         val orderStatusUpdated =  orderRepo.invokeSendIssueInvoice(issueInvoiceModel.apply {
-            orderId = orderModel?.id
+            if(orderId == null) orderId = orderModel?.id
         })
 
         liveData.addSource(orderStatusUpdated){

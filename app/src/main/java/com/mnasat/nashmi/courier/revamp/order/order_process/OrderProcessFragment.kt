@@ -29,25 +29,20 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
-import com.mnasat.nashmi.courier.data.multipleInvoices
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.rate.RateInfo
-import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.order.*
 import com.mnasat.nashmi.courier.revamp.order.order_step_view.StepViewHandler
 import com.mnasat.nashmi.courier.revamp.order.order_type.IOrderTypeView
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
 import io.sentry.core.Sentry
@@ -58,19 +53,11 @@ import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.vi
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
-const val ORDER_PRICE = "-1.0"
-const val DELIVERY_FEE = "0.0"
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
-const val DRAW_DIRECTION_DELAY_TIME = 1000L
-const val CURRENT_LOCATION_MARKER = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
-const val EXTRA_FEES = "3"
-const val ORDER_PACKAGE = "2"
-const val NORMAL_ORDER = "1"
-const val SPECIAL_ORDER = "4"
-const val COMPLETE_ORDER = 6
-const val FINISH = 4
+const val CURRENT_LOCATION_MARKER = 1
+
 
 class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding>()
         , OnMapReadyCallback
@@ -132,7 +119,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                             if ((order.price ?: 0.0) > 0.0)
                                 defaultChangeStatusBtnBahavoir?.onClick()
                             else
-                                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+                                navigatToPutPriceFragment(order)
                         }
 
                         else -> {
@@ -143,6 +130,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             }
         }
+    }
+
+    private fun navigatToPutPriceFragment(order: OrderModel) {
+
+        val activity = activity
+        if(activity is MainActivity)
+            activity.navigateToPutPriceFragment(order.id)
     }
 
     /*Order Delivering 5*/
@@ -290,7 +284,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             selectColorsBasedOnOrderType(R.drawable.order_process_merchant_header, R.drawable.cornered_merchant)
             tvStoreReceivableOrderReady.text = if ((order?.storeReceivables
                             ?: 0.0) > 0.0) order?.storeReceivables?.toString() else "0"
-            FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
 
             //Set change btn text
             setButtonAndContainerSteps((order?.orderStatus
@@ -899,8 +892,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     cancelOrder(order)
                 } else {
                     if (!needInvoice())
-                        startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                                .putExtra(ORDER_ID, orderProcessViewModel.orderModel?.id))
+                        navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
                 }
             }
 
@@ -933,8 +925,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
 
                 if (!needInvoice())
-                    startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                            .putExtra(ORDER_ID, order?.id))
+                    navigateToOrderDetailsActivity(order?.id)
+
             }
 
             iv_search_driver_loading -> {
@@ -990,6 +982,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
+    private fun navigateToOrderDetailsActivity(id: String?) {
+        val activity = activity
+        if(activity is MainActivity)
+            id?.let { activity.navigateToOrderDetailsActivity(it) }
+    }
+
     private fun onChangeBtnClick() {
         checkInternetConnection {
             changeStatusBtnBahavoir?.onClick()
@@ -1042,7 +1040,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 if (order.price != -1.0)
                     return false
 
-                (activity as MainActivity).addFragmentWithMargin(PutPriceFragment.newInstance())
+                navigatToPutPriceFragment(order)
                 return true
             }
             else -> return false

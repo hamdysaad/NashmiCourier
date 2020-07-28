@@ -17,8 +17,6 @@ import android.util.Base64
 import android.util.Log
 import android.view.*
 import android.widget.Toast
-import androidx.activity.addCallback
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
@@ -37,7 +35,6 @@ import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
@@ -305,8 +302,11 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         iv_bill_headr_chat.setOnClickListener {
             try {
-                startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                        .putExtra(ORDER_ID, orderDetails?.id))
+                val activity = activity
+                if(activity is MainActivity){
+                    orderDetails?.id?.let { it1 -> activity.navigateToOrderDetailsActivity(it1) }
+                }
+
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -314,9 +314,9 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         btnLocation.setOnClickListener {
             if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-                mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
+                mListener?.onChatPinIconClick(model.orderId ,  PUSH_NOTIFICATION_BACK)
             } else {
-                mListener?.onChatFragmentInteract(BACK)
+                mListener?.onChatPinIconClick(   model.orderId ,  BACK)
             }
         }
 
@@ -462,7 +462,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                             model.sendCancelReason(cancelOrder)
                             FastSave.getInstance().deleteValue(ORDER_ID)
                             include_order_chat_actions.visibility = View.GONE
-                            mListener?.onChatFragmentInteract(CANCEL_ORDER)
+                            mListener?.onChatPinIconClick(model.orderId , CANCEL_ORDER)
 //                        (activity as MainActivity).navigateTo(R.id.mainFragment, null)
                         }
                     },
@@ -717,7 +717,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     }
 
-    private fun goBack() {
+    /*private fun goBack() {
         try {
             if (NetworkingUtils.isNetworkConnected) {
                 if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
@@ -731,7 +731,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         } catch (e: Exception) {
 
         }
-    }
+    }*/
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -749,7 +749,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     interface OnChatFragmentInteract {
         fun onChatFragmentInteract()
-        fun onChatFragmentInteract(type: Int)
+        fun onChatPinIconClick(orderId: String?, type: Int)
         fun onChatFragmentInteract(type: Int, imgPath: String)
         fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int)
     }

@@ -1,23 +1,17 @@
 package com.mnasat.nashmi.courier.ui.multiple.runningOrders
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import com.appizona.yehiahd.fastsave.FastSave
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.runningOrders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
-import com.mnasat.nashmi.courier.utilis.ARG_COURIER
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -166,14 +160,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClickBill(pos: Int) {
-        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
-        startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                .putExtra(ORDER_ID, orders[pos].id))
+        (activity as MainActivity).navigateToOrderDetailsActivity(orders[pos].id)
 
     }
 
     override fun onClickChat(pos: Int) {
-        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
         (activity as MainActivity).navigateToChat(orders[pos].id)
 
     }

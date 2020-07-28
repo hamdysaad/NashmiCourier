@@ -34,20 +34,20 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
                 if (NetworkingUtils.isNetworkConnected) {
                     when {
                         isValidReason && isValidDescription -> complain()
-                        !isValidDescription -> Toast.makeText(activity!!, getString(R.string.minimum_destrcition), Toast.LENGTH_SHORT).show()
-                        !isValidReason -> Toast.makeText(activity!!, getString(R.string.select_complain_reason), Toast.LENGTH_SHORT).show()
+                        !isValidDescription -> Toast.makeText(requireActivity(), getString(R.string.minimum_destrcition), Toast.LENGTH_SHORT).show()
+                        !isValidReason -> Toast.makeText(requireActivity(), getString(R.string.select_complain_reason), Toast.LENGTH_SHORT).show()
                     }
                 }
             }
 
             ibCall -> {
-                makeCall(this.activity!!, supportCallNumber)
+                makeCall(this.requireActivity(), supportCallNumber)
             }
 
             ibChat -> {
                 if (NetworkingUtils.isNetworkConnected) {
 //                    Intercom.client().displayMessenger()
-                    startSupportChat(activity!!, LauncherType.COMPLAIN_ORDER)
+                    startSupportChat(requireActivity(), LauncherType.COMPLAIN_ORDER)
 
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
@@ -62,7 +62,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
             complainTitle = reasonsList[position].name
             isValidReason = true
             if (isValidDescription) {
-                btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
+                btnSend.background = ContextCompat.getDrawable(requireActivity(), R.drawable.active_btn_rounded_bg)
             }
         } catch (e: Exception) {
         }

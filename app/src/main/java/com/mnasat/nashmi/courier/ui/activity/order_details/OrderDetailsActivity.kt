@@ -79,16 +79,17 @@ class OrderDetailsActivity : BaseActivity(),
             tvOrderPrice -> {
 
                 when {
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) != TRUE
+                    (!viewModel.isInvoiseIssued())
                             && orderResponse?.order != null
                             && ((orderResponse?.order!!.orderStatus - 2) == 2 || (orderResponse?.order!!.orderStatus - 2) == 3)
                     -> {
                         fragmentContainer.visibility = View.VISIBLE
                         scrollView.visibility = View.GONE
-                        supportFragmentManager.beginTransaction().add(R.id.fragmentContainer, PutPriceFragment.newInstance()).addToBackStack("").commit()
+                        supportFragmentManager.beginTransaction().add(R.id.fragmentContainer, PutPriceFragment.newInstance(orderId)).addToBackStack("").commit()
                     }
-                    FastSave.getInstance().getInt(IS_ISSUE_INVOICED, 0) == TRUE ->
-                        Toast.makeText(this, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
+
+
+                    (viewModel.isInvoiseIssued()) -> Toast.makeText(this, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
 
                     else -> Toast.makeText(this, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
                 }
@@ -123,6 +124,7 @@ class OrderDetailsActivity : BaseActivity(),
 
     }
 
+    private lateinit var orderId: String
     private var totalPrice: Double = 0.0
     private var clientLatLng: LatLng? = null
     private var storeLatLng: LatLng? = null
@@ -147,6 +149,13 @@ class OrderDetailsActivity : BaseActivity(),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+
+        intent?.getStringExtra(ORDER_ID)?.let {
+            if(it.isNullOrEmpty()) onBackPressed()
+            orderId = it
+        }
+
         setContentView(R.layout.activity_close_order)
 
         val mapFragment = this.supportFragmentManager
@@ -160,7 +169,7 @@ class OrderDetailsActivity : BaseActivity(),
         viewModel.oldOrderDetailsLiveData.observe(this, Observer {
             if (it != null) {
                 orderResponse = it.response
-                if (it != null && it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
+                if (it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
 
                     issueInvoiceImage = it.response.order.invoiceImageUrl
                     ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
@@ -185,8 +194,6 @@ class OrderDetailsActivity : BaseActivity(),
         val userDataIntent = intent
         if (userDataIntent != null) {
             if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
-
-
                 if (orderResponse != null && orderResponse!!.order != null) {
                     if (NetworkingUtils.isNetworkConnected) {
                         viewModel.getOldOrdersDetails((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
@@ -512,5 +519,9 @@ class OrderDetailsActivity : BaseActivity(),
                     makeCall(this, orderResponse?.user?.phoneNumber.toString())
             }
         }
+    }
+
+    fun refreshOrder() {
+        viewModel.getOldOrdersDetails(orderId)
     }
 }
