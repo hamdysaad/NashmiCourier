@@ -31,7 +31,7 @@ import kotlinx.android.synthetic.main.fragment_main.*
 class MainFragment : BaseFragment() {
 
     val model by viewModels<MainFragmentViewModel>()
-    val socketViewModel by activityViewModels<SocketViewModel>()
+    val socketViewModel by viewModels<SocketViewModel>()
     lateinit var viewPagerAdapter: MainViewPagerAdapter
 
     companion object {

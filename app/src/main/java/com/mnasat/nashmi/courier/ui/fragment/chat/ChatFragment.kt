@@ -69,7 +69,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     private lateinit var mMessages: MutableList<Message>
     val model by viewModels<ChatViewModel>()
 
-    private val socketViewModel by activityViewModels<SocketViewModel>()
+    private val socketViewModel by viewModels<SocketViewModel>()
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
     private var isNeedRefresh: Boolean = false
     private lateinit var connectivityReceiver: GeneralConnectivityReceiver

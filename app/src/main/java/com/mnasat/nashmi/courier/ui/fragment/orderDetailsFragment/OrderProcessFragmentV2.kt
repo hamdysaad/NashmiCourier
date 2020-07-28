@@ -105,7 +105,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     //viewModels
     val model by viewModels<OrderProcessViewModel>()
-    val socketViewModel by activityViewModels<SocketViewModel>()
+    val socketViewModel by viewModels<SocketViewModel>()
 
     val mainActivityViewModel by viewModels<MainActivityViewModel>()
     val sharedViewModel by activityViewModels<SharedViewModel>()

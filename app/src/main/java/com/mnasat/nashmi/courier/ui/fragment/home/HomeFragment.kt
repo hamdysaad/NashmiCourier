@@ -69,7 +69,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     private var isFromQueue: Boolean = false
     private val model by viewModels<HomeViewModel>()
     private val mainModel by viewModels<MainFragmentViewModel>()
-    private val socketViewModel by activityViewModels<SocketViewModel>()
+    private val socketViewModel by viewModels<SocketViewModel>()
 
 
     private val mainActivityModel by viewModels<MainActivityViewModel>()
@@ -614,6 +614,8 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             socketViewModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
                 MainActivity.instance?.hasOrder = true
 
+                if(orderState?.order?.id == null)
+                    return@Observer
                 (activity as MainActivity).navController!!.popBackStack()
                 val bundle = Bundle()
                 bundle.putString(ORDER_ID, orderState.order?.id)
@@ -738,6 +740,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     override fun onPauseFragment() {
+        removeObservers()
 
 
     }

@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.addCallback
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -36,8 +35,8 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     private var queue = ArrayList<QueueItem>()
     private var filterType = NEARBY
     private val mainModel by viewModels<MainFragmentViewModel>()
-    private val socketViewModel by activityViewModels<SocketViewModel>()
-    private val sharedViewModel by activityViewModels<SharedViewModel>()
+    private val socketViewModel by viewModels<SocketViewModel>()
+    private val sharedViewModel by viewModels<SharedViewModel>()
     private val orderDetailsViewModel by viewModels<OrderDetailsViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -297,10 +296,11 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         super.onDestroyView()
         try {
             removeObservers()
-        }catch (e:Exception){
+        } catch (e: Exception) {
 
         }
     }
+
     fun convertOrderDetailsToOrderQueue(item: com.mnasat.nashmi.courier.model.old_order_details.Order): QueueItem {
 
         val queueItem = QueueItem()
