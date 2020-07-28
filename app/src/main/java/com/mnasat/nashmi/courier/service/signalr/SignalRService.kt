@@ -118,8 +118,8 @@ class SignalRService {
         FailedMessage.parameters = parameters
 
         try {
-            if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
-                hubConnection.invoke(event, parameters).doOnComplete {
+//            if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
+                 hubConnection.invoke(event, parameters).doOnComplete {
                     Log.d("TestingSocket ", "invoke completed")
 
                     invoking.postValue(false)
@@ -138,17 +138,15 @@ class SignalRService {
                         Log.d("TestingSocket ", "invoke error not connected")
                     }
 
-                }.doOnComplete {
-
-                }
+                }.blockingAwait()
 
 
-            } else {
-                if (mListener != null)
-                    mListener?.onSocketInvokeFailed()
-                Log.d("TestingSocket ", "else not connected")
-                invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
-            }
+//            } else {
+//                if (mListener != null)
+//                    mListener?.onSocketInvokeFailed()
+//                Log.d("TestingSocket ", "else not connected")
+//                invokeStatus.postValue(InvokeStatus.NOT_CONNECTED)
+//            }
         } catch (e: RuntimeException) {
             onInvokeError(e)
             if (hubConnection.connectionState != HubConnectionState.CONNECTED)
@@ -204,7 +202,6 @@ class SignalRService {
         hubConnection.serverTimeout = 10000000      // 1000 seconds
 
         try {
-            retryIO {
                 hubConnection.start().doOnError {
                     if (it is HttpException) {
                         if ((it as HttpException).code() == 401)
@@ -214,7 +211,6 @@ class SignalRService {
                             }
                     }
                 }.blockingAwait()
-            }
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -223,7 +219,7 @@ class SignalRService {
             Log.e(SOCKET_TAG, "connection closed")
             connected.postValue(false)
             scope!!.launch {
-//                openSocket()
+                openSocket()
             }
 
         }
