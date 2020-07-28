@@ -124,7 +124,7 @@ class NetworkModule {
                             .build()
 
                     var response: Response? = null
-                    response = chain.proceed(newRequest)
+                    response = chain?.proceed(newRequest)
                     if (response?.code() == 401) {
                         syncRefreshToken()
                         val newRequest = request.newBuilder() //modified request with the new access token
@@ -138,7 +138,7 @@ class NetworkModule {
 
 
 
-                    response!!
+                    response
                 }
                 .dispatcher(dispatcher)
                 .addInterceptor(loggingInterceptor)

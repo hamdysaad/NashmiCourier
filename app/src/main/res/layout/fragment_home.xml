@@ -129,7 +129,7 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/tvProductsDummy"
                         app:layout_constraintVertical_bias="0.0"
-                        tools:itemCount="13">
+                        tools:itemCount="1">
 
                     </androidx.recyclerview.widget.RecyclerView>
 
@@ -184,7 +184,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/extraStoreContainerHome"
-                        tools:itemCount="3" />
+                        tools:itemCount="1" />
 
 
                 </LinearLayout>
