@@ -13,8 +13,6 @@ import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenReque
 //class hold failed message when socket failed to invoke it
 
 suspend fun refreshAccessToken() {
-    Log.d("TestingSocket ", "refresh Access token")
-
     val req = RefreshTokenRequest()
     req.accessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
     req.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
