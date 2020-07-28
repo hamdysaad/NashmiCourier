@@ -738,10 +738,15 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     override fun onPauseFragment() {
-        removeObservers()
-        mJob?.cancel()
+
 
     }
+
+    override fun onStop() {
+        super.onStop()
+        mJob?.cancel()
+    }
+
 
     override fun onResumeFragment() {
         if (!isAdded)
@@ -772,6 +777,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        try {
+            removeObservers()
+        }catch (e:Exception){
+
+        }
         rootView = null
     }
 }

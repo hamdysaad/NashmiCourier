@@ -137,15 +137,14 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         getRunningOrders()
     }
 
-    override fun onStop() {
-        super.onStop()
+    override fun onDestroyView() {
+        super.onDestroyView()
         try {
             removeObservers()
         } catch (e: Exception) {
 
         }
     }
-
 
     override fun onClick(pos: Int) {
         try {

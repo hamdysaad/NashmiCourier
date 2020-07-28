@@ -696,7 +696,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
     override fun onDestroyView() {
         super.onDestroyView()
-        removeObservers()
+        try {
+            removeObservers()
+        }catch (e:Exception){
+
+        }
     }
 
 
