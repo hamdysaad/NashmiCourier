@@ -83,24 +83,4 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val signalRService: SignalRS
         }
 
     }
-
-    fun onNewOrderFromFCM(lifecycleOwner:  LifecycleOwner, orderId: String?) {
-
-        orderId?.let {
-            orderRepo.callGerOrderDetails(it).observe(lifecycleOwner , Observer {
-                if(it.status == Status.SUCCESS ){
-                    addOderToQueue.value = it.data
-                    signalRService.receivedOrder.value = it.data
-                }
-            })
-        }
-    }
-
-    fun onCancelOrderFromFCM(orderId: String?) {
-        orderId?.let {
-            removeOrderFromListQueueSocket.value = orderId
-            signalRService.orderDismissed.value = orderId
-        }
-
-    }
 }

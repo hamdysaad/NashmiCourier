@@ -69,7 +69,7 @@ class MainFragment : BaseFragment() {
     }
 
     private fun getCurrentLocation() {
-        FusedLocationUtils(activity!!).requestLocationUpdates()?.observe(this, Observer {
+        FusedLocationUtils(requireActivity()).requestLocationUpdates()?.observe(this, Observer {
             currentLatLng = LatLng(it.latitude, it.longitude)
             model.getOrderQueue(it.latitude, it.longitude)
             sendCurrentLocation()
@@ -78,7 +78,7 @@ class MainFragment : BaseFragment() {
 
 
     private fun addObservers() {
-        model.changeDriverStatusLiveData.observe(this, Observer {
+        model.changeDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
             if (it.response == null)
                 return@Observer
 
@@ -108,7 +108,7 @@ class MainFragment : BaseFragment() {
 
     private fun addListeners() {
         toggleSwitch?.setOnToggledListener { _, isOn ->
-            if (!checkInternet(context!!)) {
+            if (!checkInternet(requireContext())) {
                 return@setOnToggledListener
             }
 
@@ -116,7 +116,7 @@ class MainFragment : BaseFragment() {
                 doToast(requireContext(), getString(R.string.you_have_running_order))
                 Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = true }, 400)
                 if (currentLatLng == null) {
-                    doToast(context!!, getString(R.string.open_gps))
+                    doToast(requireContext(), getString(R.string.open_gps))
                     return@setOnToggledListener
                 }
 

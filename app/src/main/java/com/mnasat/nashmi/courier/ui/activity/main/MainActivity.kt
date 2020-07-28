@@ -88,6 +88,7 @@ import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
@@ -365,7 +366,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     companion object {
-        var isUpdateLocationOn = false
         var isFcmSent = false
         var isNotificationChat = false
         var isOrderFinished = true
@@ -388,7 +388,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     lateinit var mDrawerToggle: ActionBarDrawerToggle
     var language = ""
-    var socketServiceIntent: Intent? = null
     private var lastLocation: Location? = null
     private var callUs: String? = null
     var isConnected: Boolean = false
@@ -454,10 +453,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         observeSupportNotifications()
         addSideMenuListeners()
         loadInitialAPI()
-
-        //TODO()register broadcast here
-//        context!!.registerReceiver(BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-
 
         orderProcessViewModel.rateStatusCode.observe(this, Observer {
             if (it == null)
@@ -578,11 +573,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         .plus(" ")
                         .plus(getString(R.string.currency_unit))
             })
-        } //Todo() George
-    }
-
-    fun passOrderDetails(mListener: MainActivityListener) {
-        this.mListener = mListener
+        }
     }
 
 
@@ -661,7 +652,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun checkFloatingButtonVisibility(orderDetails: String?) {
         val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
         navHost?.let { navFragment ->
-            if (navFragment.childFragmentManager.primaryNavigationFragment is HomeFragment) {
+            if (navFragment.childFragmentManager.primaryNavigationFragment is MapHomeFragment) {
                 navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
                     if (!isOrderFinished)
                         setFloatingButtonVisibility(false)
