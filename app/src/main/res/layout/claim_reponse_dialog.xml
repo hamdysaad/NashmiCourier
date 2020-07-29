@@ -64,7 +64,7 @@
         android:elevation="10dp"
         android:text="@string/confirm"
         android:textAllCaps="false"
-        android:textColor="@color/white"
+        android:textColor="@color/black"
         android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"

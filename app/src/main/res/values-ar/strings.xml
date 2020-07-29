@@ -592,6 +592,8 @@
     <string name="confirm_phone_number">اعادة ادخال رقم الهاتف</string>
     <string name="withdrawal_amount">مبلغ السحب</string>
     <string name="please_enter_valid_phone_number">برجاء ادخال رقم هاتف صحيح</string>
+    <string name="withdrawal_through">سحب من خلال</string>
+    <string name="select_service">برجاء اختيار احدى طرق السحب المتاحة</string>
 
 
 </resources>

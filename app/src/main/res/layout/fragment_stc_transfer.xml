@@ -38,7 +38,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <androidx.appcompat.widget.AppCompatImageView
+            <ImageView
                 android:id="@+id/iv_ic_wallet_main_header"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
@@ -52,7 +52,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <androidx.appcompat.widget.AppCompatTextView
+            <TextView
                 android:id="@+id/tv_title_wallet_main_header"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -112,8 +112,11 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_wallet_value_main"
         android:layout_width="wrap_content"
+        android:elevation="5dp"
+        android:background="@drawable/rounded_button_white"
         android:layout_height="wrap_content"
         android:layout_marginTop="25dp"
+        android:padding="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView66">
@@ -205,6 +208,10 @@
             android:layout_marginTop="10dp"
             android:background="@drawable/white_rounded_corners"
             android:elevation="5dp"
+            android:editable="false"
+            android:enabled="false"
+            android:textColor="@color/junglegreen"
+            android:focusable="false"
             android:minWidth="@dimen/_250sdp"
             android:paddingTop="10dp"
             android:paddingBottom="10dp"
@@ -235,7 +242,10 @@
             android:background="@drawable/white_rounded_corners"
             android:elevation="5dp"
             android:minWidth="@dimen/_250sdp"
+            android:hint="@string/confirm_phone_number"
             android:paddingTop="10dp"
+            android:textColorHint="@color/silver_2"
+            android:textColor="@color/junglegreen"
             android:paddingBottom="10dp"
             android:textAlignment="center"
             android:textSize="14sp"
@@ -282,8 +292,9 @@
         android:hint="@string/example_50_sar"
         android:inputType="number"
         android:maxLength="4"
+        android:textColorHint="@color/silver_2"
+        android:textColor="@color/junglegreen"
         android:textAllCaps="false"
-        android:textColorHint="@color/grey_200"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvStaticAmountStc" />

@@ -19,7 +19,6 @@ import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewMode
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import com.mnasat.nashmi.courier.utilis.doToast
-import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.view.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
@@ -39,6 +38,7 @@ class StcFragment : BaseFragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootview = inflater.inflate(R.layout.fragment_stc_transfer, container, false)
+        MainActivity.instance?.showOrHideToolbar(false)
         return rootview
     }
 
@@ -90,10 +90,10 @@ class StcFragment : BaseFragment() {
             return false
         }
 
-//        if (rootview.etConfirmPhoneNumberStc.text.toString().length !in 9..11) {
-//            rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
-//            return false
-//        }
+        if (rootview.etConfirmPhoneNumberStc.text.toString().length !in 9..13) {
+            rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
+            return false
+        }
 //        if (PrefsUtils.getUserInfo(requireContext()).phoneNumber.isNotEmpty()) {
 //            if (rootview.etConfirmPhoneNumberStc.text.toString() != PrefsUtils.getUserInfo(requireContext()).phoneNumber) {
 //                rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
@@ -152,6 +152,20 @@ class StcFragment : BaseFragment() {
 
             })
         }
+    }
+
+
+
+    override fun onResume() {
+        super.onResume()
+        MainActivity.instance?.showOrHideToolbar(false)
+
+    }
+
+    override fun onStop() {
+        super.onStop()
+        MainActivity.instance?.showOrHideToolbar(true)
+
     }
 
 }
