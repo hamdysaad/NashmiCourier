@@ -42,6 +42,14 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         }
 
+        orderPaidConfirmation.addSource(signalRService.userOrderPaymentTypeUpdated){
+
+            val isPaid = it?.getAsJsonPrimitive("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
+
+            orderPaidConfirmation.postValue(currentStep)
+
+        }
+
         val isUserOrderRecieveConfirmation = signalRService.userOrderDeliveredConfirmation
 
         orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation){

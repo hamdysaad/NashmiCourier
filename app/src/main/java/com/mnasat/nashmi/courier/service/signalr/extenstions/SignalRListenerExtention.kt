@@ -307,7 +307,7 @@ private fun SignalRService.userOrderPaymentTypeUpdated() {
 
     subscribe<JsonObject>(SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED.method, Action1 {
         Log.e(SOCKET_TAG, "USER_ORDER_PAYMENT_TYPE_UPDATED listener=$it")
-        userOrderPaymentTypeUpdated.onNext(it)
+        userOrderPaymentTypeUpdated.postValue(it)
     })
 
 }

@@ -178,13 +178,13 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
     fun listenUserOrderPaymentTypeUpdated() {
 
-       signalRService.userOrderPaymentTypeUpdated!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-
-                    userOrderPaymentTypeUpdated.postValue(it)
-
-                })
+//       signalRService.userOrderPaymentTypeUpdated!!.subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe({
+//
+//                    userOrderPaymentTypeUpdated.postValue(it)
+//
+//                })
 
     }
 

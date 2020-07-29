@@ -55,7 +55,7 @@ class SignalRService {
     val addToHitMap by lazy { MutableLiveData<MutableMap<String, LatLng>?>() }
     val driverAcceptedOrder by lazy { MutableLiveData<Resource<Boolean?>>() }
     val userOrderDeliveredConfirmation by lazy { MutableLiveData<JsonObject>() }
-    val userOrderPaymentTypeUpdated by lazy { PublishSubject.create<JsonObject>() }
+    val userOrderPaymentTypeUpdated by lazy { MutableLiveData<JsonObject?>() }
     val userOrderPaidConfirmation by lazy { MutableLiveData<JsonObject>() }
 
 
@@ -150,8 +150,8 @@ class SignalRService {
                     .shouldSkipNegotiate(true)
                     .build()
 
-            hubConnection?.keepAliveInterval = 10 * 1000 //10000000  // 1000 seconds
-            hubConnection?.serverTimeout = 10000000      // 1000 seconds
+//            hubConnection?.keepAliveInterval = 10 * 1000 //10000000  // 1000 seconds
+//            hubConnection?.serverTimeout = 10000000      // 1000 seconds
 
             subscribeConnectionInfo()
             initialListener()
