@@ -700,7 +700,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 Status.SUCCESS -> {
                     doToast(requireContext() , getString(R.string.order_cancelled))
-                    mainActivity?.mainFragmentModel?.refresh()
+                    mainActivity?.mainFragmentModel?.setSelectedTab(0)
                     mainActivity?.onBackPressed()
                 }
 
@@ -1121,7 +1121,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                         orderProcessViewModel.sendCancelReason(cancelOrder)
 
-                        mListener?.onOrderProcessFragmentInteract()
+//                        mListener?.onOrderProcessFragmentInteract()
                     }
                 }
             }, order!!.getOrderTypeEnum().type, order.orderStatus)
