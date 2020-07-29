@@ -90,10 +90,10 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
 
         viewModel = ViewModelProviders.of(this).get(SuggestAndComplainViewModel::class.java)
 
-        orderNumber = arguments!!.getString(ORDER_NUMBER)!!
-        orderId = arguments!!.getString(ORDER_ID)!!
-        orderType = arguments!!.getInt(ORDER_TYPE)
-        supportCallNumber = arguments!!.getString(PHONE_NUMBER)!!
+        orderNumber = requireArguments().getString(ORDER_NUMBER)!!
+        orderId = requireArguments().getString(ORDER_ID)!!
+        orderType = requireArguments().getInt(ORDER_TYPE)
+        supportCallNumber = requireArguments().getString(PHONE_NUMBER)!!
 
         return rootView
     }
@@ -135,8 +135,8 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
                     isValidDescription = etComment!!.text.toString().trim().length >= 15
 
                     when {
-                        isValidReason && isValidDescription -> btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
-                        else -> btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.unactive_btn_rounded_bg)
+                        isValidReason && isValidDescription -> btnSend.background = ContextCompat.getDrawable(requireActivity(), R.drawable.active_btn_rounded_bg)
+                        else -> btnSend.background = ContextCompat.getDrawable(requireActivity(), R.drawable.unactive_btn_rounded_bg)
                     }
                 }
     }
@@ -147,14 +147,14 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
             if (it == null) return@Observer
 
             val complainDialog = ComplainCustomDialog()
-            complainDialog.showComplainDialog(orderNumber, activity!!)
+            complainDialog.showComplainDialog(orderNumber, requireActivity())
         })
     }
 
 
     private fun initComplainReasonsList() {
         rvComplainReasons?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
-        complainReasonsAdapter = ComplainReasonsAdapter(activity!!, reasonsList!!, this)
+        complainReasonsAdapter = ComplainReasonsAdapter(requireActivity(), reasonsList!!, this)
         rvComplainReasons?.adapter = complainReasonsAdapter
     }
 
