@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.annotation.SuppressLint
 import android.util.Log
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import java.text.DateFormat
 import java.text.DateFormatSymbols
 import java.text.ParseException
@@ -171,7 +171,7 @@ object DateUtils {
             spf = SimpleDateFormat("dd/MM/yyyy")
             date = spf.format(newDate)
         } catch (e: Exception) {
-            Sentry.captureException(e)
+//            Sentry.captureException(e)
 
         }
         Log.d("TestingDate ", "result "+date.toString())

@@ -61,7 +61,7 @@ import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_details.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
@@ -337,7 +337,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     getOrderDetails()
                 }
             } catch (ex: Exception) {
-                Sentry.captureException(ex)
+//                Sentry.captureException(ex)
             }
         })
         socketViewModel.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
@@ -371,7 +371,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
                 }
             } catch (ex: Exception) {
-                Sentry.captureException(ex)
+//                Sentry.captureException(ex)
             }
 
         })
@@ -878,7 +878,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 try {
                     mListener?.onOrderDetailsFragmentInteract(response?.order?.orderNumber, response?.order?.id, response?.order?.orderType?.toInt())
                 } catch (ex: KotlinNullPointerException) {
-                    Sentry.captureException(ex)
+//                    Sentry.captureException(ex)
                 }
             }
             ivIssueInvoice_final, ibIssueInvoice_final -> {
@@ -934,7 +934,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     "" + dropOffLng
                     , requireActivity())
         } catch (e: Exception) {
-            Sentry.captureException(e)
+//            Sentry.captureException(e)
         }
 
     }
@@ -953,7 +953,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         try {
             mListener = activity as OnOrderDetailsFragmentInteract
         } catch (ex: java.lang.Exception) {
-            Sentry.captureException(ex)
+//            Sentry.captureException(ex)
         }
     }
 

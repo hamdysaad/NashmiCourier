@@ -20,7 +20,7 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.ARG_COURIER
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 
 
@@ -156,7 +156,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
                 })
             }
         } catch (ex: IndexOutOfBoundsException) {
-            Sentry.captureException(ex)
+//            Sentry.captureException(ex)
         }
     }
 

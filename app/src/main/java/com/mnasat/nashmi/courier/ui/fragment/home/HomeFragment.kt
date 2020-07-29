@@ -45,7 +45,7 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkLocationPermissions
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
@@ -242,7 +242,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             tvPlaceDistance.text = round(distanceToPickup, 1).toString()
             tvDistanceFromCourierToClient.text = round(distanceToPickup, 1).toString()
         } catch (ex: Exception) {
-            Sentry.captureException(ex)
+//            Sentry.captureException(ex)
         }
 
 
@@ -414,7 +414,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
                         .tileProvider(mProvider))
             }
         } catch (ex: Exception) {
-            Sentry.captureException(ex)
+//            Sentry.captureException(ex)
         }
 
     }

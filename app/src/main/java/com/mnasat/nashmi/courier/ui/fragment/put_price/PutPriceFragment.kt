@@ -31,7 +31,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.layout_put_price.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
@@ -183,7 +183,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
             FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
 
         } catch (ex: NumberFormatException) {
-            Sentry.captureException(ex)
+//            Sentry.captureException(ex)
         }
     }
 
