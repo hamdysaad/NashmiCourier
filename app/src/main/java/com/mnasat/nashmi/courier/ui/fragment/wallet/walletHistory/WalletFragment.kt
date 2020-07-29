@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.Transactio
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.dialogs.AvailableServicesDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.utilis.ARG_TRANASCTION_DETAILS
 import com.mnasat.nashmi.courier.utilis.AnimationsUtils
@@ -35,8 +36,6 @@ import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import kotlinx.android.synthetic.main.fragment_wallet.*
-import kotlinx.android.synthetic.main.layout_accounts.view.*
-import kotlinx.android.synthetic.main.layout_accounts2.view.*
 import kotlinx.android.synthetic.main.layout_wallet_main_content.*
 import kotlinx.android.synthetic.main.layout_wallet_transaction_history.*
 import java.net.UnknownHostException
@@ -54,8 +53,6 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     var emptyView: View? = null
     val TAG = WalletFragment::class.java.simpleName
     private lateinit var sharedViewModel: SharedViewModel
-    lateinit var withdrawOptionsDialog: BottomSheetDialog
-    private lateinit var accountsView: View
 
     val mainActivityViewModel by viewModels<MainActivityViewModel>()
     var ncb: ClaimResponse? = null
@@ -186,11 +183,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 showNotAvailableDialog()
                 return@Observer
             }
-            initWithdrawOptionsDialog()
-
-            if (!withdrawOptionsDialog.isShowing)
-                withdrawOptionsDialog.show()
-
+            AvailableServicesDialog().showDialog(requireActivity(), ncb, stc)
 
         })
         model.banksResponseError.observe(viewLifecycleOwner, Observer {
@@ -201,30 +194,6 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
     private fun showNotAvailableDialog() {
         ServiceNotAvailableDialog().showDialog()
-    }
-
-    private fun initWithdrawOptionsDialog() {
-        withdrawOptionsDialog = BottomSheetDialog(requireActivity())
-        accountsView = LayoutInflater.from(context)
-                .inflate(R.layout.layout_accounts2, null)
-        withdrawOptionsDialog.setContentView(accountsView)
-
-        if (ncb?.isAvailable == false)
-            accountsView.cl_ncb.visibility = View.GONE
-        if (stc?.isAvailable == false)
-            accountsView.cl_stc.visibility = View.GONE
-
-        accountsView.cl_ncb.setOnClickListener {
-            withdrawOptionsDialog.dismiss()
-            (activity as MainActivity).navController!!.navigate(R.id.accountDetailsFragment)
-
-        }
-
-        accountsView.cl_stc.setOnClickListener {
-            withdrawOptionsDialog.dismiss()
-           // todo add new
-
-        }
     }
 
 

@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_stc" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\stc\stc\android\drawable\component_7_1.svg" />
+                            <entry key="outputName" value="ic_stc_rounded" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\stc\stc_rounded\android\drawable\group_4190.svg" />
                           </map>
                         </option>
                       </PersistentState>

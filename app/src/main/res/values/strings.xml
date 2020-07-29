@@ -566,6 +566,10 @@
     <string name="paid_with_cash">"The Order would be paid in Cash "</string>
     <string name="paid_with_wallet">The Order Payment has been taken place through Wallet Transfer</string>
     <string name="paid_with_bank">"The Order Payment has been taken place though Online Bank Transaction "</string>
+    <string name="withdraw_from">Withdraw from</string>
+    <string name="confirm_phone_number">Confirm Phone Number</string>
+    <string name="withdrawal_amount">Withdrawal Amount</string>
+    <string name="please_enter_valid_phone_number">Please Enter Valid Phone Number</string>
 
 
 </resources>
