@@ -188,6 +188,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         if (remoteMessage.data["notificationType"] == USER_ORDER__PAID_CONFIRMATION) {
             try {
                 onUserOrderPaid(remoteMessage.data["orderId"])
+                sendNotification(remoteMessage)
 
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -199,6 +200,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         if (remoteMessage.data["notificationType"] == ORDER_PAYMENT_METHOD) {
             try {
                 onUserOrderPaid(remoteMessage.data["orderId"])
+                sendNotification(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }

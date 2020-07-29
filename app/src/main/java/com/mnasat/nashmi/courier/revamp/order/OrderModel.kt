@@ -107,6 +107,9 @@ open class OrderModel(
         else -> OrderType.NORMAL
     }
 
+    fun isOrderCompleted(): Boolean = orderStatus == OrderStateEnum.DELIVERED.status
+
+
 
 }
 

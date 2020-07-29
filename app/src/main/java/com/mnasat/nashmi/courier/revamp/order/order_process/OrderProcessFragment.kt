@@ -195,9 +195,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             //Set Step Number to 4
             setStepNember(4)
 
-            doToast(requireContext(), "order finished status")
-
-            finishOrder(order)
 
         }
     }
@@ -349,6 +346,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun finishOrder(order: OrderModel?) {
+        doToast(requireContext(), "order finished status")
         orderProcessViewModel.finishOrder()
         mainActivity?.showDialogRating(order)
         mainActivity?.onBackPressed()
@@ -565,6 +563,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         initializeOrderProcessView(it)
         it.updateView(orderStepsMap[it.getOrderStateEnum()], orderTypesMap[it.orderType])
+
+
+        if(it.orderModel?.isOrderCompleted() == true)
+            finishOrder(it.orderModel)
     }
 
 
