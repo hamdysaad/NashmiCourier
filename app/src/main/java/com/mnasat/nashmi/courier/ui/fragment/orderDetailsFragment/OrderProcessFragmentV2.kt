@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -219,8 +220,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     private fun observeOrderDetails() {
         mainActivityViewModel.newDriverStateLiveData.observe(viewLifecycleOwner, Observer {
-            if (pleaseWaitDialog?.isShowing!!)
-                pleaseWaitDialog?.dismiss()
+            requireActivity().runOnUiThread {
+                if (pleaseWaitDialog?.isShowing!!)
+                    pleaseWaitDialog?.dismiss()
+            }
 
             if (it?.order == null) {
                 orderReassignedToAnotherDriver()
@@ -236,8 +239,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         })
 
         mainActivityViewModel.newDriverStateError.observe(viewLifecycleOwner, Observer {
-            if (pleaseWaitDialog?.isShowing!!)
-                pleaseWaitDialog?.dismiss()
+           requireActivity().runOnUiThread {
+               if (pleaseWaitDialog?.isShowing!!)
+                   pleaseWaitDialog?.dismiss()
+           }
             doToast(requireContext(), it!!)
         })
     }
@@ -1062,8 +1067,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onSocketInvokeSuccess() {
         Log.d("TestingInvoke", "Success")
-        pleaseWaitDialog?.show()
-        Handler().postDelayed({
+        requireActivity().runOnUiThread {
+            pleaseWaitDialog?.show()
+        }
+        Handler(Looper.getMainLooper()).postDelayed({
             mainActivityViewModel.getNewDriverState(response?.order?.id!!)
         }, 5000)
     }

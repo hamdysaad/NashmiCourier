@@ -417,7 +417,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
         job = Job()
-
+        SignalRService.invoking.observe(this@MainActivity, Observer {
+            Log.d("TestingSocket ", "invoking in mainActivity "+it)
+        })
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
 //        initIntercomUserData()
