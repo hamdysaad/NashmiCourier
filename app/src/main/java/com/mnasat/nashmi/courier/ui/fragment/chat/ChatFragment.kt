@@ -300,7 +300,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         }
 
         ib_image_chat_horizontal.setOnClickListener {
-            openPickupImageDialog(this, requireActivity())
+            try {
+                finalOpenPickupImageDialog(this@ChatFragment, activity!!)
+            } catch (e: SecurityException) {
+                Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
+            }
+
         }
 
         ib_location_chat_horizontal.setOnClickListener {
@@ -406,7 +411,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
 
         view__select_image_chat!!.setOnClickListener {
-            openPickupImageDialog(this, requireActivity())
+            try {
+                finalOpenPickupImageDialog(this@ChatFragment, activity!!)
+            } catch (e: SecurityException) {
+                Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
+            }
             include_order_chat_actions.visibility = View.GONE
         }
 
@@ -476,71 +485,65 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     }
 
 
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
+
+
         if (resultCode != Activity.RESULT_OK) {
             return
         }
 
         super.onActivityResult(requestCode, resultCode, intent)
 
-        if (requestCode == RC_OPEN_CAMERA) {
-            EasyImage.handleActivityResult(
-                    requestCode,
-                    resultCode,
-                    intent,
-                    activity,
-                    object : DefaultCallback() {
-                        override fun onImagePickerError(
-                                e: Exception?,
-                                source: EasyImage.ImageSource?,
-                                type: Int
-                        ) {
-                            e!!.printStackTrace()
-                        }
 
-                        override fun onImagesPicked(
-                                imageFiles: List<File>,
-                                source: EasyImage.ImageSource,
-                                easyImageType: Int
-                        ) {
-                            val imagePath = imageFiles[0].absoluteFile.toString()
-                            val base64Image = encodeToBase64(imagePath)
+        when (requestCode) {
+            RC_OPEN_GALLERY -> {
+                val bitmap: Bitmap? = getSelectedImageFromGallery(this.requireActivity(), intent)
+                if (bitmap == null) {
+                    Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
+                    return
+                }
 
-                            val req = MessageRequest()
-                            req.orderId = orderDetails?.order?.id
-                            req.imageBase64 = base64Image!!
-                            req.type = MessageResponse.IMAGE
-                            model.sendMessage(req)
-                        }
-                    })
+                if (NetworkingUtils.isNetworkConnected) {
+                    val req = MessageRequest()
+                    if (orderDetails?.order != null)
+                        req.orderId = orderDetails?.order?.id
+                    else
+                        req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
+                    req.imageBase64 = encodeBitmapToBase64(bitmap)!!
+                    req.type = MessageResponse.IMAGE
+                    model.sendMessage(req)
+                } else {
+                    Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                }
 
-
-        }
-
-        if (requestCode == RC_OPEN_GALLERY) {
-            val bitmap: Bitmap? = getSelectedImageFromGallery(this.requireActivity(), intent)
-            if (bitmap == null) {
-                Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
-                return
             }
 
-            if (NetworkingUtils.isNetworkConnected) {
-                val req = MessageRequest()
-                if (orderDetails?.order != null)
+            else -> EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
+                override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
+                    Log.d("TestingCamera ", "failed")
+                    e!!.printStackTrace()
+                }
+
+                override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
+                    Log.d("TestingCamera ", "success")
+
+                    val imagePath = imageFiles[0].absoluteFile.toString()
+                    val base64Image = encodeToBase64(imagePath)
+
+                    val req = MessageRequest()
                     req.orderId = orderDetails?.order?.id
-                else
-                    req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                req.imageBase64 = encodeBitmapToBase64(bitmap)!!
-                req.type = MessageResponse.IMAGE
-                model.sendMessage(req)
-            } else {
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-
-
+                    req.imageBase64 = base64Image!!
+                    req.type = MessageResponse.IMAGE
+                    model.sendMessage(req)
+                }
+            })
         }
 
     }
+
+
+
 
     override fun onAttach(activity: Context) {
         super.onAttach(activity)

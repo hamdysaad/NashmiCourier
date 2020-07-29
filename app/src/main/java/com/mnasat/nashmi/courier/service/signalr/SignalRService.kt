@@ -60,7 +60,7 @@ class SignalRService {
 
         val connected = MutableLiveData<Boolean>()
         val invoking = MediatorLiveData<Boolean>()
-        val invokeStatus = MediatorLiveData<String>()
+        val invokeStatus = MutableLiveData<String>()
         var instance: SignalRService? = null
         var connectionId: String = ""
 
@@ -203,8 +203,8 @@ class SignalRService {
                 .build()
 
 
-        hubConnection.keepAliveInterval = 500  // 1000 seconds
-        hubConnection.serverTimeout = 10000000      // 1000 seconds
+//        hubConnection.keepAliveInterval = 500  // 1000 seconds
+//        hubConnection.serverTimeout = 10000000      // 1000 seconds
 
         try {
             hubConnection.start().doOnError {

@@ -19,6 +19,7 @@ import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
@@ -218,6 +219,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
             FCMManager.deleteFCMToken()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
+            SignalRService.instance?.closeSocket()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
 
             restartToActivity(context!!)
