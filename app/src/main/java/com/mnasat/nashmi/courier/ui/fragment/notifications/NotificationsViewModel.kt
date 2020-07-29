@@ -1,50 +1,63 @@
 package com.mnasat.nashmi.courier.ui.fragment.notifications
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.TIMEOUT
+import com.mnasat.nashmi.courier.repo.repo.APICallResult
+import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.utilis.groupNotificationsByDate
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.withTimeout
-import java.net.ConnectException
-import java.net.UnknownHostException
-import javax.net.ssl.SSLException
-import javax.net.ssl.SSLHandshakeException
+import kotlinx.coroutines.launch
 
 class NotificationsViewModel : ViewModel() {
 
-    val notificationsResponse = MutableLiveData<NotificationsResponse>()
-    val errorMesage = MutableLiveData<String>()
+    private var page = 0
+    private val size = 10
+    val hasNextPage: MutableLiveData<Boolean> = MutableLiveData()
 
-    suspend fun getNotifications(pageIndex: Int = 1, pageSize: Int = 10) {
-        if (NetworkingUtils.isNetworkConnected) {
-            try {
-                withTimeout(TIMEOUT) {
-                    val response = ApiManager().networkInterface.getNotifications(pageIndex, pageSize).await()
-                    if (response.isSuccessful) {
-                        notificationsResponse.postValue(response.body())
-                    } else {
-                        errorMesage.postValue(response.message())
-                    }
+    val isRequesting = MutableLiveData<Boolean>()
+    private var repo = NotificationsRepo()
+
+    internal val extractedItems =
+            MutableLiveData<MutableMap<String, MutableList<NotificationsItem>>>()
+    internal val errorSingleLiveEvent = MutableLiveData<Int>()
+
+
+    fun getNotifications(pageIndex: Int = page, pageSize: Int = size) {
+        Log.d("TestingNotify ", "getNotifications viewModel triggered")
+
+        page = pageIndex
+        viewModelScope.launch {
+            when (val response = repo.getNotifications(pageIndex, pageSize)) {
+                is APICallResult.Success<*> -> {
+                    Log.d("TestingNotify ", "response success")
+                    isRequesting.postValue(false)
+                    extractedItems.postValue(
+                            groupNotificationsByDate(
+                                    (response.data as NotificationsResponse?)?.response?.items,
+                                    page
+                            )
+                    )
+                    hasNextPage.value =
+                            (response.data as NotificationsResponse?)?.response?.hasNextPage
                 }
-            } catch (e: RuntimeException) {
-                e.printStackTrace()
-            } catch (e: Throwable) {
-                e.printStackTrace()
-            } catch (e: TimeoutCancellationException) {
-                e.printStackTrace()
-            } catch (e: SSLHandshakeException){
-                e.printStackTrace()
-            } catch(e : UnknownHostException){
-                e.printStackTrace()
-            } catch(e : SSLException){
-                e.printStackTrace()
-            } catch(e : ConnectException){
-                e.printStackTrace()
-            }
 
+                is APICallResult.Error<*> -> {
+                    Log.d("TestingNotify ", "response error")
+
+                    isRequesting.postValue(false)
+                    errorSingleLiveEvent.postValue(response.toErrorMessage())
+                }
+            }
         }
     }
+
+    fun findNextNotifications() {
+        getNotifications(page + 1)
+    }
+
+
 }

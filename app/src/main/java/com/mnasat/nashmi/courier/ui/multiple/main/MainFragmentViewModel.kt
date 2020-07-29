@@ -32,6 +32,7 @@ import io.reactivex.schedulers.Schedulers
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import rx.Scheduler
 
 class MainFragmentViewModel : ViewModel() {
 
@@ -65,6 +66,7 @@ class MainFragmentViewModel : ViewModel() {
     var isStoreCanceled = MutableLiveData<Boolean>()
 
 
+
     fun listenSocketMethods() {
         listenAddToQueue()
         listenRemoveFromQueue()
@@ -88,15 +90,16 @@ class MainFragmentViewModel : ViewModel() {
     }
 
     private fun listenSocketError() {
-        SignalRService.instance?.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
-
+        SignalRService.instance?.socketError!!.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
             val errorMessage = it.get("message").asString
             socketErrorLiveData.postValue(errorMessage)
         })
     }
 
     private fun listenToOrderCanceled() {
-        SignalRService.instance?.orderedCanceled!!.subscribeOn(Schedulers.io())
+        SignalRService.instance?.orderedCanceled!!.subscribeOn(Schedulers.trampoline())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     isOrderCanceled.postValue(true)

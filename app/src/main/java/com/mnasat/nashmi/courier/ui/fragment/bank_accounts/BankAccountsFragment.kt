@@ -25,7 +25,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DeleteBankAccountDialog
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import kotlinx.android.synthetic.main.fragment_help.*
@@ -152,7 +152,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
                         bankAccountsAdapter!!.notifyItemRemoved(deletedBankItemPosition)
                     }
                 } catch (e: IndexOutOfBoundsException) {
-                    Sentry.captureException(e)
+//                    Sentry.captureException(e)
                 }
 
             }

@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="menu_wallet" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\menu\menu_wallet\android\drawable\icon_ionic_ios_wallet.svg" />
+                            <entry key="outputName" value="ic_female" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\female_icon_2\android\drawable\icon_awesome_female.svg" />
                           </map>
                         </option>
                       </PersistentState>

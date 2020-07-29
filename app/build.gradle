@@ -15,8 +15,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 22
         targetSdkVersion 29
-        versionCode 70
-        versionName "3.26"
+        versionCode 71
+        versionName "3.27"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -37,10 +37,6 @@ android {
         }
     }
 
-    dexOptions
-            {
-                javaMaxHeapSize "4g"
-            }
 
     lintOptions {
         abortOnError false
@@ -103,7 +99,9 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
 
     // instabug
-    implementation 'com.instabug.library:instabug:9.1.5'
+    implementation 'com.instabug.library:instabug:9.1.6'
+    //leak canary
+//    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.4'
 
     //firebase
     implementation 'com.google.firebase:firebase-core:17.4.2'
@@ -299,7 +297,7 @@ dependencies {
 
 
     // https://github.com/getsentry/sentry-android/releases
-    implementation "io.sentry:sentry-android:2.1.6"
+//    implementation "io.sentry:sentry-android:2.1.6"
 
 
 }

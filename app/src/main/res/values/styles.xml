@@ -14,7 +14,7 @@
     </style>
 
     <style name="AppTheme.Drawer">
-        <item name="textSize">14sp</item>
+        <item name="textSize">@dimen/_14ssp</item>
         <item name="android:textStyle">bold</item>
     </style>
 

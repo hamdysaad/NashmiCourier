@@ -6,13 +6,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.addCallback
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.queue.PickupLocation
 import com.mnasat.nashmi.courier.model.queue.QueueItem
+import com.mnasat.nashmi.courier.ui.SocketViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
@@ -35,7 +35,8 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     private var queue = ArrayList<QueueItem>()
     private var filterType = NEARBY
     private val mainModel by viewModels<MainFragmentViewModel>()
-    private val sharedViewModel by activityViewModels<SharedViewModel>()
+    private val socketViewModel by viewModels<SocketViewModel>()
+    private val sharedViewModel by viewModels<SharedViewModel>()
     private val orderDetailsViewModel by viewModels<OrderDetailsViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -60,7 +61,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
 
     private fun listenSocketMethods() {
-        mainModel.listenSocketMethods()
+        socketViewModel.listenSocketMethods()
     }
 
     private fun initUI() {
@@ -72,7 +73,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             return
 
 
-        val latLng = MainFragment.instance?.currentLatLng
+        val latLng = MainActivity.instance?.currentLatLng
 
         mainModel.getOrderQueue(latLng?.latitude, latLng?.longitude, filterType)
     }
@@ -109,7 +110,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             checkOnlineStatus(isOnline)
         })
 
-        mainModel.addToOrderQueueLiveData.observe(viewLifecycleOwner, Observer { addedItem ->
+        socketViewModel.addToOrderQueueLiveData.observe(viewLifecycleOwner, Observer { addedItem ->
             if (queue.contains(addedItem))
                 return@Observer
 
@@ -123,7 +124,7 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
             }
         })
 
-        mainModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { orderId ->
+        socketViewModel.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { orderId ->
 
             val removedIndex = queue.indexOfFirst { it.id == orderId }
 
@@ -279,7 +280,8 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
     }
 
     override fun onPauseFragment() {
-
+        if (!isAdded)
+            return
     }
 
     override fun onResumeFragment() {
@@ -288,6 +290,15 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
 
         fetchListQueue()
         checkOnlineStatus()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        try {
+            removeObservers()
+        } catch (e: Exception) {
+
+        }
     }
 
     fun convertOrderDetailsToOrderQueue(item: com.mnasat.nashmi.courier.model.old_order_details.Order): QueueItem {
@@ -308,5 +319,18 @@ class OrderPanelFragment : BaseFragment(), ListQueueAdapter.OnListQueueOrdersIte
         return queueItem
     }
 
+    private fun removeObservers() {
+        socketViewModel.socketErrorLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.driverAcceptedOrderLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.removedFromQueueLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.addedToHeatMapLiveData.removeObservers(viewLifecycleOwner)
+        mainModel.getHeatMapLiveData.removeObservers(viewLifecycleOwner)
+        MainActivity.instance?.statusLiveDate?.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderReceivedLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderDeclinedLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.isOrderCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.isStoreCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderDismissLiveData.removeObservers(viewLifecycleOwner)
+    }
 
 }

@@ -1,10 +1,12 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -32,6 +34,7 @@ import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.model.OrderCancelReason
+import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.newDriverStateResponse.BuyerInfo
@@ -41,6 +44,7 @@ import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationMo
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
+import com.mnasat.nashmi.courier.ui.SocketViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -57,7 +61,8 @@ import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.utilis.*
-import io.sentry.core.Sentry
+import dmax.dialog.SpotsDialog
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_details.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
@@ -79,11 +84,12 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     private var orderStatus: Int? = 0
 
     private var isExpanded: Boolean? = false
+    private var pleaseWaitDialog: AlertDialog? = null
 
     //payment vars
     private var isDeliveredToCustomer: Boolean? = false
+    private var userConfirmed: Boolean? = false
     private var orderPaymentType: Int? = -1
-    private var isCash: Boolean? = true
     private var isPaid: Boolean? = false
 
     // order items vars
@@ -100,6 +106,8 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     //viewModels
     val model by viewModels<OrderProcessViewModel>()
+    val socketViewModel by viewModels<SocketViewModel>()
+
     val mainActivityViewModel by viewModels<MainActivityViewModel>()
     val sharedViewModel by activityViewModels<SharedViewModel>()
 
@@ -107,7 +115,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SignalRService.instance?.setListener(this)
-        model.listenSocketMethods()
+        socketViewModel.listenSocketMethods()
         getCurrentLatLng(requireActivity())
         getPassedArgs()
         getOrderDetails()
@@ -134,11 +142,19 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (!this::rootView.isInitialized)
+            return
         backPressedDispatcher()
         observeSocketResponses()
         observeFCMOrderCancelledBySystem()
         getCurrentLocation()
         assignOnClicks()
+        initPleaseWaitDialog()
+    }
+
+    private fun initPleaseWaitDialog() {
+        if (pleaseWaitDialog == null)
+            pleaseWaitDialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(requireContext()).build()
     }
 
     private fun backPressedDispatcher() {
@@ -204,6 +220,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     private fun observeOrderDetails() {
         mainActivityViewModel.newDriverStateLiveData.observe(viewLifecycleOwner, Observer {
+            requireActivity().runOnUiThread {
+                if (pleaseWaitDialog?.isShowing!!)
+                    pleaseWaitDialog?.dismiss()
+            }
+
             if (it?.order == null) {
                 orderReassignedToAnotherDriver()
                 return@Observer
@@ -217,6 +238,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
         })
 
+        mainActivityViewModel.newDriverStateError.observe(viewLifecycleOwner, Observer {
+           requireActivity().runOnUiThread {
+               if (pleaseWaitDialog?.isShowing!!)
+                   pleaseWaitDialog?.dismiss()
+           }
+            doToast(requireContext(), it!!)
+        })
     }
 
     private fun assignOrderVars(it: Response?) {
@@ -227,10 +255,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         isPaid = it?.order?.isPaid
         isDeliveredToCustomer = it?.order?.isDelivered
         orderPaymentType = it?.order?.paymentType
-        isCash = when (orderPaymentType) {
-            PaymentType.Cash -> true
-            else -> false
-        }
+
     }
 
     private fun initOrderItems() {
@@ -280,7 +305,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun observeSocketResponses() {
-        model.socketErrorType.observe(viewLifecycleOwner, Observer {
+        socketViewModel.socketErrorLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null && it == DISALLOWED_OPERATION) {
                 doToast(requireActivity(), getString(R.string.operation_not_allowed))
                 finishOrder()
@@ -288,7 +313,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 goBack()
             }
         })
-        model.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        socketViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             if (it.isNullOrEmpty())
                 return@Observer
             if (response?.order?.id == it) {
@@ -297,13 +322,13 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
         })
 
-        model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+        socketViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
             if (it) {
                 finishOrder()
                 goBack()
             }
         })
-        model.orderStatusResponse.observe(viewLifecycleOwner, Observer {
+        socketViewModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             try {
                 if (Parser.getOrderId(it) == FastSave.getInstance().getString(ORDER_ID, "")) {
@@ -317,17 +342,17 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     getOrderDetails()
                 }
             } catch (ex: Exception) {
-                Sentry.captureException(ex)
+//                Sentry.captureException(ex)
             }
         })
-        model.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
+        socketViewModel.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
             if (response?.order?.id.isNullOrEmpty() || it.isNullOrEmpty()) return@Observer
             if (response?.order?.id == it) {
                 incrementChatBadge()
             }
 
         })
-        model.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
+        socketViewModel.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
             if (it) {
                 finishOrder()
                 mListener?.onOrderDetailsFragmentInteract()
@@ -336,33 +361,30 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
 
         })
-        model.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
+        socketViewModel.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
             if (it) {
                 isDeliveredToCustomer = true
                 getOrderDetails()
-                OrderAlertConfirmOrderDialog(requireContext()).showDialog()
             }
 
         })
-        model.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
+        socketViewModel.userOrderPaymentTypeUpdated.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             try {
                 if (Parser.getOrderId(it) == response?.order?.id) {
                     orderPaymentType = Parser.getPaymentType(it)
-                    isCash = when (orderPaymentType) {
-                        PaymentType.Cash -> true
-                        else -> false
-                    }
+
                 }
             } catch (ex: Exception) {
-                Sentry.captureException(ex)
+//                Sentry.captureException(ex)
             }
 
         })
-        model.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
+        socketViewModel.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             if (it) {
                 isPaid = true
                 ClientWalletInfoDialog(requireContext()).showDialog()
+                setUi()
             }
 
         })
@@ -390,21 +412,17 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
             }
             4 -> {
                 showIssueInvoiceBtn()
-                if (isDeliveredToCustomer == true) {
-                    OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-
-                } else if (isPaid == true) {
-                    when (orderPaymentType) {
-                        PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
-                        else -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
-                    }
-                    ClientWalletInfoDialog(requireContext()).showDialog()
-                }
-
 
             }
 
             5 -> {
+                showIssueInvoiceBtn()
+
+
+
+                checkPayment()
+
+
             }
             6 -> {
                 //todo order grocery finishes at 5
@@ -425,10 +443,21 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         moveToNextStep()
     }
 
-    private fun showClientPaid() {
-        if (cv_info_process_order_final.visibility == View.VISIBLE)
-            cv_info_process_order_final.visibility = View.GONE
+    private fun checkPayment(): Boolean {
+        if (isPaid != true) {
+            if (orderPaymentType != PaymentType.Cash) {
+                doToast(requireContext(), getString(R.string.ask_customer_to_pay))
+                return false
+            }
+        }
+        return true
+    }
 
+    private fun showClientPaid() {
+        when (orderPaymentType) {
+            PaymentType.NWallet -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_wallet)
+            PaymentType.Online -> includeOrderPayWalletStatus_final.tvPaymentType.text = getString(R.string.client_pay_online_with_bank)
+        }
         includeOrderPayWalletStatus_final.visibility = View.VISIBLE
         cv_info_process_order_final.visibility = View.GONE
     }
@@ -457,10 +486,11 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         if (!response?.order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(response?.order?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading_final)
 
-        if (response?.order?.isDelivered == true)
-            showClientConfirmed()
-        if (response?.order?.isPaid == true)
+        if (isPaid == true && orderPaymentType != PaymentType.Cash)
             showClientPaid()
+
+        if (isDeliveredToCustomer == true)
+            showClientConfirmed()
     }
 
     private fun invokeSocket(Status: Int? = orderStatus) {
@@ -478,12 +508,19 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     return
             }
             5 -> {
-                if (isDeliveredToCustomer == false) {
-                    if (isCash == false || isPaid == true) {
-                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-                        return
-                    }
+                if (!checkPayment())
+                    return
+                if (isDeliveredToCustomer != true && orderPaymentType != PaymentType.Cash) {
+                    OrderAlertConfirmOrderDialog(requireContext()).showDialog(object : OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
+                        override fun onDialogConfirmed() {
+                            invokeShowUserConfirmed()
+                        }
+
+                    })
+
+                    return
                 }
+
                 if (isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
                                 ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                         || isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
@@ -615,16 +652,23 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun addMarkersOnMapAndAnimate() {
+        if (context == null)
+            return
+        if (!isAdded)
+            return
+        if (this@OrderDetails.isDetached)
+            return
         if (!this::mMap.isInitialized)
             return
         if (response?.order == null)
             return
-        if (this@OrderDetails.isDetached)
-            return
+        try {
 
-        addStoreMarker()
-        addUserMarker()
-        animateToAvailableMarkers()
+            addStoreMarker()
+            addUserMarker()
+            animateToAvailableMarkers()
+        } catch (e: Exception) {
+        }
     }
 
     override fun onDetach() {
@@ -654,7 +698,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 || !isLatLngEmptyOrNull(LatLng(response?.order?.dropOffLocation?.latitude
                         ?: 0.0, response?.order?.dropOffLocation?.longitude ?: 0.0))
                 || !isLatLngEmptyOrNull(myLatLng))
-            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 300))
+            mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
 
     }
 
@@ -720,7 +764,15 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         updateOrderStatusModel.orderId = response?.order?.id
         updateOrderStatusModel.status = response?.order?.orderStatus!! + 1
         Log.d("TestInvoke", "id " + response?.order?.id + " status " + response?.order?.orderStatus)
-        model.sendMessage("UpdateOrderStatus", updateOrderStatusModel)
+        model.invokeUpdateOrderStatus("UpdateOrderStatus", updateOrderStatusModel)
+    }
+
+    private fun invokeShowUserConfirmed() {
+        val showUserConfirmedModel = ShowUserConfirmedModel()
+        showUserConfirmedModel.buyerId = response?.order?.buyerId
+        showUserConfirmedModel.orderId = response?.order?.id
+        model.socketInvoke("ShowUserConfirmed", showUserConfirmedModel)
+
     }
 
     private fun needInvoice(): Boolean {
@@ -831,7 +883,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                 try {
                     mListener?.onOrderDetailsFragmentInteract(response?.order?.orderNumber, response?.order?.id, response?.order?.orderType?.toInt())
                 } catch (ex: KotlinNullPointerException) {
-                    Sentry.captureException(ex)
+//                    Sentry.captureException(ex)
                 }
             }
             ivIssueInvoice_final, ibIssueInvoice_final -> {
@@ -887,7 +939,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                     "" + dropOffLng
                     , requireActivity())
         } catch (e: Exception) {
-            Sentry.captureException(e)
+//            Sentry.captureException(e)
         }
 
     }
@@ -906,7 +958,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         try {
             mListener = activity as OnOrderDetailsFragmentInteract
         } catch (ex: java.lang.Exception) {
-            Sentry.captureException(ex)
+//            Sentry.captureException(ex)
         }
     }
 
@@ -944,13 +996,10 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
     }
 
     private fun showIssueInvoiceBtn() {
-        when (response?.order?.orderType) {
-            OrderType.NORMAL, OrderType.GROCERY, OrderType.PHARMACY -> {
-                ivIssueInvoice_final.visibility = View.VISIBLE
-                btn_cancel_order_order_process_final.setOnClickListener(null)
-                tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
-            }
-        }
+        ivIssueInvoice_final.visibility = View.VISIBLE
+        btn_cancel_order_order_process_final.setOnClickListener(null)
+        tvCancelOrder_final.text = getString(R.string.issuing_an_invoice)
+
     }
 
     private fun handleVisibilityRelatedToSlider() {
@@ -1018,9 +1067,34 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
 
     override fun onSocketInvokeSuccess() {
         Log.d("TestingInvoke", "Success")
-        Handler().postDelayed({
+        requireActivity().runOnUiThread {
+            pleaseWaitDialog?.show()
+        }
+        Handler(Looper.getMainLooper()).postDelayed({
             mainActivityViewModel.getNewDriverState(response?.order?.id!!)
-        }, 1500)
+        }, 5000)
+    }
+
+
+    override fun onStop() {
+        super.onStop()
+        removeObservers()
+
+    }
+
+    private fun removeObservers() {
+        socketViewModel.socketErrorLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.userOrderDeliveredConfirmation.removeObservers(viewLifecycleOwner)
+        socketViewModel.userOrderPaidConfirmation.removeObservers(viewLifecycleOwner)
+        socketViewModel.userOrderPaymentTypeUpdated.removeObservers(viewLifecycleOwner)
+        socketViewModel.driverAcceptedOrderLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.removedFromQueueLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.addedToHeatMapLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderReceivedLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderDeclinedLiveData.removeObservers(viewLifecycleOwner)
+        socketViewModel.isOrderCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.isStoreCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.orderDismissLiveData.removeObservers(viewLifecycleOwner)
     }
 
     override fun onSocketInvokeFailed() {

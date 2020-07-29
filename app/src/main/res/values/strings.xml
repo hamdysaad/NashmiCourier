@@ -89,7 +89,7 @@
     <string name="write_your_phone_number">Please write your phone number</string>
     <string name="phone_number">Phone number</string>
     <string name="verification_code_is_not_correct">The verification code is not correct</string>
-    <string name="with_nashmi_dont_worry">Shgardia Deliver Everything</string>
+    <string name="with_nashmi_dont_worry">Shgardi Deliver Anything</string>
     <string name="we_will_send_activitation_code" tools:ignore="MissingTranslation">We\'ll send you an activation code to document your account</string>
     <string name="id_number">Id number</string>
     <string name="identity_photo">Id number &amp; Image</string>
@@ -215,6 +215,7 @@
     <string name="google_map">Google map</string>
     <string name="sum">Total</string>
     <string name="products">Products</string>
+    <string name="payment_type">Payment Type</string>
     <string name="please_select_reason">Please select reason</string>
     <string name="order_items">Order items</string>
     <string name="are_you_sure_you_want_to_change_the_status">Are you sure you want to change the status?</string>
@@ -281,6 +282,7 @@
     <string name="wallet">Wallet</string>
     <string name="currency_unit">SAR</string>
     <string name="tutorial">Tutorial</string>
+    <string name="menu_tutorial">Tutorial</string>
     <string name="no_account_found">No account found</string>
     <string name="add_your_account">Add your account</string>
     <string name="bank_account">Bank account</string>
@@ -557,6 +559,12 @@
     <string name="NCB">NCB</string>
     <string name="pick_up">Pickup Location</string>
     <string name="drop_off">DropOff Location</string>
+    <string name="female_fee">Female Courier Extra Fee</string>
+    <string name="location">Location</string>
+    <string name="ask_customer_to_pay">Please ask customer to pay the invoice</string>
+    <string name="paid_with_cash">"The Order would be paid in Cash "</string>
+    <string name="paid_with_wallet">The Order Payment has been taken place through Wallet Transfer</string>
+    <string name="paid_with_bank">"The Order Payment has been taken place though Online Bank Transaction "</string>
 
 
 </resources>

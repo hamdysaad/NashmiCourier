@@ -20,6 +20,8 @@ import com.google.android.gms.maps.MapsInitializer
 import com.instabug.library.Instabug
 import com.instabug.library.invocation.InstabugInvocationEvent
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.di.network.DaggerNetworkComponent
+import com.mnasat.nashmi.courier.di.network.NetworkComponent
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -57,6 +59,8 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
     }
 
     companion object {
+        lateinit var networkComponent: NetworkComponent
+
         var instance: NashmiApplication? = null
         var isAppInForeground = true
 
@@ -83,9 +87,9 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
         initInstaBug()
-
 //        initAudioConverter()
 
+        networkComponent = DaggerNetworkComponent.builder().build()
 
         /**
          * Manual Initialization of the Sentry Android SDK
@@ -107,6 +111,8 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
 
     }
 
+
+
     private fun addGeneralizedRxErrorHandler() {
         RxJavaPlugins.setErrorHandler {
         }
@@ -118,6 +124,7 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
                         InstabugInvocationEvent.SHAKE)
                 .build()
     }
+
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private fun scheduleNetworkAlarmJob() {
         val myJob = JobInfo.Builder(0, ComponentName(this, NetworkSchedulerService::class.java))

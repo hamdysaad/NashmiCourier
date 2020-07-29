@@ -89,7 +89,7 @@
     <string name="permission_tawakkalna">استفسر عن تصريح توكلنا</string>
     <string name="mail_address_required">البريد الاكترونى مطلوب</string>
     <string name="verification_code_is_not_correct">الرقم التاكيدى غير صحيح</string>
-    <string name="with_nashmi_dont_worry">الشقردي يسوي أي شي</string>
+    <string name="with_nashmi_dont_worry">شقردى يوصل أى شىء</string>
     <string name="we_will_send_activitation_code">سنرسل لك رمز التفعيل لتوثيق حسابك</string>
     <string name="id_number">رقم الهوية</string>
     <string name="identity_photo"> الهوية والصورة</string>
@@ -103,7 +103,7 @@
     <string name="km">كم</string>
 
     <string name="menu_personal_profile">الملف الشخصي</string>
-    <string name="menu_my_orders">طلباتي</string>
+    <string name="menu_my_orders">الطلبات السابقة</string>
     <string name="menu_help">المساعدة</string>
     <string name="menu_my_balance">رصيدى</string>
     <string name="my_liver">المحفظة</string>
@@ -224,6 +224,8 @@
     <string name="google_map">Google map</string>
     <string name="sum">الأجمالى</string>
     <string name="products">المنتجات</string>
+    <string name="payment_type">طريقة الدفع</string>
+
     <string name="please_select_reason">من فضلك اختر سبب</string>
     <string name="order_items">منتجات</string>
     <string name="are_you_sure_you_want_to_change_the_status">هل انت متاكد من تغيير الحالة؟</string>
@@ -294,6 +296,7 @@
     <string name="currency_unit">ريال</string>
     <string name="wallet">المحفظة</string>
     <string name="tutorial">استخدام التطبيق</string>
+    <string name="menu_tutorial">طريقة استخدام التطبيق</string>
     <string name="no_account_found">لم يتم العثور على حساب</string>
     <string name="add_your_account">أضف حسابك</string>
     <string name="bank_account">حساب البنك</string>
@@ -523,7 +526,7 @@
     <string name="client_pay_online_with_wallet">دفع العميل من خلال المحفظة الالكترونية</string>
     <string name="client_pay_online_with_bank">دفع العميل من خلال البنك</string>
     <string name="client_confirm_order">العميل أكد استيلام الطلب يمكنك انهاء الطلب الان</string>
-    <string name="support">الدعم</string>
+    <string name="support">الدعم المباشر</string>
     <string name="string_ok">تم</string>
     <string name="i_ban_must_be_letters_or_numbers">الاي بان لابد ان يحتوي علي ارقام و حروف فقط.</string>
     <string name="invoice_greater_than_zero">قيمة الفاتورة يجب ان تكون اعلي من 0</string>
@@ -578,6 +581,12 @@
     <string name="NCB">NCB</string>
     <string name="pick_up">مكان الالتقاط</string>
     <string name="drop_off">مكان التوصيل</string>
+    <string name="female_fee">رسوم اضافية للمندوب (امرأة)</string>
+    <string name="location">الموقع</string>
+    <string name="ask_customer_to_pay">برجاء التاكيد على دفع الفاتورة</string>
+    <string name="paid_with_cash">"يتم دفع الفاتورة كاش"</string>
+    <string name="paid_with_wallet">تم الدفع عن طريق تحويل من محفظة العميل</string>
+    <string name="paid_with_bank">"تم الدفع عن طريق تحويل بنكي من قِبل العميل"</string>
 
 
 </resources>

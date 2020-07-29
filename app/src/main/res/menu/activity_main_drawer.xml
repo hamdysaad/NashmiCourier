@@ -62,7 +62,7 @@
         <item
             android:id="@+id/nav_use_application"
             android:icon="@drawable/menu_tutorial"
-            android:title="@string/tutorial" />
+            android:title="@string/menu_tutorial" />
     </group>
 
 

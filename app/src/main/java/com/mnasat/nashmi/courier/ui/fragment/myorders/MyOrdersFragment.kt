@@ -23,7 +23,7 @@ import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
 
@@ -142,7 +142,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
                         viewModel.getMyOrders(pageIndex, pageSize)
                     }
                 } catch (exc: IllegalStateException) {
-                    Sentry.captureException(exc)
+//                    Sentry.captureException(exc)
                 }
             }
         }

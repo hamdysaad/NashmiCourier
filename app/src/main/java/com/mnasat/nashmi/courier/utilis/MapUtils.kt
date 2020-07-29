@@ -24,7 +24,7 @@ import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment.CURRENT_LOCATION_MARKER
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import java.io.IOException
 import java.util.*
 
@@ -48,7 +48,7 @@ object MapUtils {
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
             Log.e(TAG, "Exception: " + e.message)
-            Sentry.captureException(e)
+//            Sentry.captureException(e)
         }
     }
 

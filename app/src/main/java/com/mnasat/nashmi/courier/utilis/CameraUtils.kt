@@ -221,10 +221,6 @@ fun askForCameraPermissionInFragment(activity: Activity, fragment: Fragment) {
 fun finalOpenEasyCamera(fragment: androidx.fragment.app.Fragment, activity: Activity) {
     if(askForStoragePermissionInFragment(activity, fragment))
         askForCameraPermissionInFragment(activity, fragment)
-
-
-
-
 }
 fun askForCameraPermission(activity: Activity) {
     val cameraPermissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.CAMERA)

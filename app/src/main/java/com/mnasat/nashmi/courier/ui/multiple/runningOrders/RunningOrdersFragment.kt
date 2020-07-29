@@ -5,28 +5,29 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.OrderStatus
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.model.runningOrders.Response
+import com.mnasat.nashmi.courier.ui.SocketViewModel
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.ARG_COURIER
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 
 
 class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
     private var orders = mutableListOf<Response>()
     private val mainFragmentModel by viewModels<MainFragmentViewModel>()
+    private val socketViewModel by activityViewModels<SocketViewModel>()
     private lateinit var adapter: RunningOrdersAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -61,15 +62,15 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     private fun addObservers() {
 
-        mainFragmentModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
+        socketViewModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
-        mainFragmentModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        socketViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
-        mainFragmentModel.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
+        socketViewModel.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
@@ -77,7 +78,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         mainFragmentModel.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
             orders.clear()
 
-            swipeRefreshLayout.isRefreshing  = false
+            swipeRefreshLayout.isRefreshing = false
 
             if (it.response.isEmpty()) {
                 displayNoRunningOrders()
@@ -96,7 +97,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun listenSocketMethods() {
-        mainFragmentModel.listenSocketMethods()
+        socketViewModel.listenSocketMethods()
     }
 
     private fun getRunningOrders() {
@@ -110,11 +111,15 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun initAdapter() {
-        adapter = RunningOrdersAdapter(orders, context!!, this)
-        val rvRecent = rvRunningOrders as AnimatedRecyclerView
-        rvRecent.adapter = adapter
-        adapter.notifyDataSetChanged()
-        rvRecent.scheduleLayoutAnimation()
+        try {
+            adapter = RunningOrdersAdapter(orders, requireContext(), this)
+            val rvRecent = rvRunningOrders as AnimatedRecyclerView
+            rvRecent.adapter = adapter
+            adapter.notifyDataSetChanged()
+            rvRecent.scheduleLayoutAnimation()
+        } catch (e: Exception) {
+
+        }
     }
 
     override fun onPauseFragment() {
@@ -132,6 +137,15 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         getRunningOrders()
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        try {
+            removeObservers()
+        } catch (e: Exception) {
+
+        }
+    }
+
     override fun onClick(pos: Int) {
         try {
             if (orders.isNotEmpty()) {
@@ -142,7 +156,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
                 })
             }
         } catch (ex: IndexOutOfBoundsException) {
-            Sentry.captureException(ex)
+//            Sentry.captureException(ex)
         }
     }
 
@@ -170,5 +184,10 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         })
     }
 
+    private fun removeObservers() {
 
+        socketViewModel.orderStatusResponse.removeObservers(viewLifecycleOwner)
+        socketViewModel.isOrderCanceled.removeObservers(viewLifecycleOwner)
+        socketViewModel.closeOrderBySystemResponse.removeObservers(viewLifecycleOwner)
+    }
 }

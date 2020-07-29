@@ -34,6 +34,7 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
@@ -92,7 +93,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -396,6 +397,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     val mainFragmentModel by viewModels<MainFragmentViewModel>()
 
     var runningOrders = 0
+    var hasOrder = false
+    var currentLatLng: LatLng? = null
+
     private lateinit var batteryReceiver: BatteryReceiver
 
     var btnOpenIdentity: Button? = null
@@ -413,7 +417,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 
         job = Job()
-
+        SignalRService.invoking.observe(this@MainActivity, Observer {
+            Log.d("TestingSocket ", "invoking in mainActivity "+it)
+        })
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
 //        initIntercomUserData()
@@ -571,7 +577,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
                 walletValue = it.response.balance
                 navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
-                        .plus("   ")
+                        .plus("  ")
                         .plus(walletValue)
                         .plus(" ")
                         .plus(getString(R.string.currency_unit))
@@ -608,7 +614,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 //                BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
 
         } catch (ex: Exception) {
-            Sentry.captureException(ex)
+//            Sentry.captureException(ex)
         }
 
         if (isOrderFinished) {

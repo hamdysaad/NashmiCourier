@@ -31,6 +31,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.Order
 import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
@@ -329,20 +330,27 @@ class OrderDetailsActivity : BaseActivity(),
                         extraStoresContainer.visibility = View.VISIBLE
                         tvExtraStoreFees.text = orderResponse?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
                     }
+                    if (orderResponse?.order?.femaleFee != 0.0) {
+                        femaleFeeView.visibility = View.VISIBLE
+                        tvFemaleExtraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
+                    }
+
+                    setPayemntText(orderResponse?.order?.paymentType)
+
                     storeLocationLiveData.postValue(storeLatLng)
                     clientLocationLiveData.postValue(clientLatLng)
                 }
 
 
-                if (orderResponse?.order!!.price != null && orderResponse?.order!!.price.toDouble() !=
-                        INVOICE_NOT_ISSUED.toDouble()) {
-                    totalPrice = orderResponse?.order!!.deliveryFee +
-                            orderResponse?.order!!.price +
-                            orderResponse?.order!!.extraFee.toFloat() +
-                            orderResponse!!.order.extraStoreFee
-                } else {
-                    totalPrice = orderResponse?.order!!.deliveryFee + orderResponse?.order!!.extraFee.toFloat() + orderResponse!!.order.extraStoreFee
-                }
+//                if (orderResponse?.order!!.price != null && orderResponse?.order!!.price.toDouble() !=
+//                        INVOICE_NOT_ISSUED.toDouble()) {
+//                    totalPrice = orderResponse?.order!!.deliveryFee +
+//                            orderResponse?.order!!.price +
+//                            orderResponse?.order!!.extraFee.toFloat() +
+//                            orderResponse!!.order.extraStoreFee
+//                } else {
+//                    totalPrice = orderResponse?.order!!.deliveryFee + orderResponse?.order!!.extraFee.toFloat() + orderResponse!!.order.extraStoreFee
+//                }
 
                 //there is a discount
                 if (orderResponse!!.order.deliveryFeeAfterDiscount != orderResponse!!.order.deliveryFee
@@ -357,7 +365,7 @@ class OrderDetailsActivity : BaseActivity(),
 
                 //sub total , final total
                 tvOrderSum.text = orderResponse!!.order.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
-                tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                tvSubtotal.text = (orderResponse!!.order?.finalTotal!! + (orderResponse?.order?.deliveryFee!! - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
 
 
                 if (orderResponse?.order?.notes != null && orderResponse!!.order?.notes!!.isNotEmpty()) {
@@ -388,6 +396,15 @@ class OrderDetailsActivity : BaseActivity(),
             }
         } catch (e: Exception) {
 
+        }
+    }
+
+    private fun setPayemntText(paymentType: Int?) {
+        when (paymentType) {
+            PaymentType.Cash -> tvPaymentType.text = getString(R.string.paid_with_cash)
+            PaymentType.NWallet -> tvPaymentType.text = getString(R.string.paid_with_wallet)
+            PaymentType.Online -> tvPaymentType.text = getString(R.string.paid_with_bank)
+            else -> tvPaymentType.text = getString(R.string.paid_with_cash)
         }
     }
 

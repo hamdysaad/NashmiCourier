@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.put_price
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -29,13 +30,11 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-import com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment.OrderDetails
 import com.mnasat.nashmi.courier.utilis.*
-import io.sentry.core.Sentry
+//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.layout_put_price.*
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
-import pl.tajchert.nammu.Nammu
 import rx.android.schedulers.AndroidSchedulers
 import java.io.File
 
@@ -70,7 +69,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         v = inflater.inflate(R.layout.layout_put_price, container, false)
         mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
-        Nammu.init(activity)
+//        Nammu.init(activity)
         askForWriteToExternalStoragePermission(activity!!)
 
         if (NetworkingUtils.isNetworkConnected) {
@@ -110,6 +109,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
             goBack()
         })
     }
+
     private fun observeOrderState() {
         mainActivityViewModel.mLDDriverStateResponse.observe(this, Observer { orderStateResponse ->
             if (orderStateResponse != null && orderStateResponse.response != null) {
@@ -152,7 +152,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
 
             }
             ivClose -> {
-               goBack()
+                goBack()
             }
         }
     }
@@ -183,7 +183,7 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
             FastSave.getInstance().saveInt(IS_ISSUE_INVOICED, TRUE)
 
         } catch (ex: NumberFormatException) {
-            Sentry.captureException(ex)
+//            Sentry.captureException(ex)
         }
     }
 
@@ -215,8 +215,16 @@ class PutPriceFragment : Fragment(), View.OnClickListener {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 //        Nammu.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
-            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(activity!!, this@PutPriceFragment)
-            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@PutPriceFragment, 0)
+            REQUEST_EXTERNAL_STORE -> {
+                if (grantResults.isNotEmpty()
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+                    askForCameraPermissionInFragment(requireActivity(), this@PutPriceFragment)
+            }
+            REQUEST_CAMERA_PERMISSION -> {
+                if (grantResults.isNotEmpty()
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+                EasyImage.openCameraForImage(this@PutPriceFragment, 0)
+            }
         }
     }
 

@@ -27,8 +27,10 @@ class OrderAlertConfirmOrderDialog (var context: Context){
 
     var btnConfirm: Button? = null
 
+    var mListener: OrderAlertDialogInterface? = null
 
-    fun showDialog() {
+    fun showDialog(listener: OrderAlertDialogInterface) {
+        mListener = listener
         dialog = Dialog(context)
         dialog?.window?.setGravity(Gravity.CENTER)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -36,6 +38,7 @@ class OrderAlertConfirmOrderDialog (var context: Context){
         dialog?.setCancelable(true)
         btnConfirm = dialog?.findViewById(R.id.btnConfirmClaim)
         btnConfirm?.setOnClickListener {
+            mListener?.onDialogConfirmed()
             dialog?.dismiss()
         }
 
@@ -43,6 +46,10 @@ class OrderAlertConfirmOrderDialog (var context: Context){
         dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         dialog?.show()
 
+    }
+
+    interface OrderAlertDialogInterface{
+        fun onDialogConfirmed()
     }
 
 
