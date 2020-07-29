@@ -134,7 +134,7 @@ class SignalRService {
                 .build()
 
 
-        hubConnection.keepAliveInterval = 500 // 1000 seconds
+        hubConnection.keepAliveInterval = 10000000 // 1000 seconds
         hubConnection.serverTimeout = 10000000      // 1000 seconds
 
         try {
