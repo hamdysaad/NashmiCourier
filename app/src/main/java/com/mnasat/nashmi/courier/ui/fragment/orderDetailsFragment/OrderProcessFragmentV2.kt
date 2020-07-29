@@ -1065,7 +1065,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         pleaseWaitDialog?.show()
         Handler().postDelayed({
             mainActivityViewModel.getNewDriverState(response?.order?.id!!)
-        }, 2000)
+        }, 5000)
     }
 
 
