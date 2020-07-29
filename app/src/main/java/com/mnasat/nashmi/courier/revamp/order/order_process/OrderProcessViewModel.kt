@@ -44,6 +44,9 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
     val invoiceIssued = signalRService.invoiceIssued
 
+
+    val orderRefreshLivedata = orderProcess.orderRefreshLivedata
+
     //Start Cancel Order livedata
     val cancelOrderReqLivedata = MutableLiveData<CancelOrderModel>()
 

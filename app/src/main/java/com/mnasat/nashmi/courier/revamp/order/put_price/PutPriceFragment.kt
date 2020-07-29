@@ -166,6 +166,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
     private fun goBack() {
         when (activity) {
+
             is MainActivity -> (activity as MainActivity).removeFragment(this)
             else ->{
 

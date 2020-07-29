@@ -598,6 +598,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
+        orderProcessViewModel.orderRefreshLivedata.observe(viewLifecycleOwner, Observer {
+            Timber.e("orderRefreshLivedata $it")
+            orderProcessViewModel.refreshOrder()
+        })
+
 
 
         orderProcessViewModel.orderStateChanged.observe(viewLifecycleOwner, Observer {
@@ -744,6 +749,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
         mapFragment?.getMapAsync(this)
 
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        assignOnClicks()
+        easyWayLocation = EasyWayLocation(activity)
+        easyWayLocation.setListener(this)
+
         //Ger Order ID
         arguments ?: showOrderNotFoundError()
 
@@ -759,15 +773,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         observeLiveData()
 
         orderProcessViewModel.reset()
-
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        assignOnClicks()
-        easyWayLocation = EasyWayLocation(activity)
-        easyWayLocation.setListener(this)
     }
 
     private fun updateCourierMarker(myLatLng: LatLng) {
@@ -873,7 +878,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onPositionChanged() {
         Timber.e("onPositionChanged")
-        updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
+        if(!isDetached) updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
 
     }
 
@@ -1187,6 +1192,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onResume() {
         super.onResume()
+
+//        orderProcessViewModel.refreshOrder()
 
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)

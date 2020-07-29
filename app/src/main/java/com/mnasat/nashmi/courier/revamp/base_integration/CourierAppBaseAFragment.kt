@@ -39,7 +39,8 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
                  return@getLocation
              }
 
-             callback.invoke(it)
+             if(!isDetached)
+                 callback.invoke(it)
 
          }
      }

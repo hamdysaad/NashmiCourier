@@ -1,11 +1,9 @@
 package com.mnasat.nashmi.courier.revamp.order
 
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderAcceptanceStep
@@ -17,6 +15,9 @@ import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import timber.log.Timber
 
 class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService) {
+
+
+    val orderRefreshLivedata = MutableLiveData<AbstractOrderStep?>()
 
     private var currentStep : AbstractOrderStep? = null
 
@@ -145,6 +146,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
                 orderModel?.orderStatus = currentStep?.getOrderStateEnum()?.status
                 orderModel?.price = issueInvoiceModel.invoicePrice?.toDouble()
                 liveData.value = Resource.success(currentStep)
+                orderRefreshLivedata.value = currentStep
             }else{
                 liveData.value = Resource(it.status , null , it.message)
             }
