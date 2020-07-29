@@ -74,7 +74,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
               return
           }*/
 
-        Timber.e("onMessageReceived ${Gson().toJson(remoteMessage)}")
+//        Timber.e("onMessageReceived ${remoteMessage.toString()}")
 
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
