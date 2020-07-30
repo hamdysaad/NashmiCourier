@@ -163,7 +163,7 @@ class SignalRService {
         if (mListener != null)
             mListener?.onSocketInvokeFailed()
         e.printStackTrace()
-        Log.e(SOCKET_TAG, "invoke failed "+e.localizedMessage )
+        Log.e(SOCKET_TAG, "invoke failed " + e.localizedMessage)
 
     }
 
@@ -215,7 +215,7 @@ class SignalRService {
                             openSocket()
                         }
                 }
-            }.doOnComplete{
+            }.doOnComplete {
                 connected.postValue(true)
                 initialListener()
             }.retry(100).delay(5000, TimeUnit.MILLISECONDS).blockingAwait()
@@ -233,11 +233,15 @@ class SignalRService {
         }
 
 
-
     }
 
     fun closeSocket() {
-        hubConnection.stop()
+        try {
+            if (hubConnection.connectionState == HubConnectionState.CONNECTED)
+                hubConnection.stop()
+        } catch (e: Exception) {
+           
+        }
     }
 
     interface SocketInterface {
