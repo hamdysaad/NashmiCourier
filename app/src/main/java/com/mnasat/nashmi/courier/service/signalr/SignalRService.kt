@@ -64,8 +64,9 @@ class SignalRService {
         var instance: SignalRService? = null
         var connectionId: String = ""
 
-        var mJob: Job? = null
-        var scope: CoroutineScope? = null
+        var mJob: Job? = Job()
+        var scope: CoroutineScope? = CoroutineScope(Dispatchers.IO + mJob!!)
+
 
         //start service from any activity
         @Synchronized
@@ -81,35 +82,6 @@ class SignalRService {
 
     }
 
-    init {
-        mJob = Job()
-        scope = CoroutineScope(Dispatchers.IO + mJob!!)
-        invoking.addSource(invokeStatus, Observer {
-            Log.d("TestingSocket ", "observing invoking " + it)
-            when (it) {
-                InvokeStatus.NOT_CONNECTED -> {
-                    scope!!.launch {
-                        async { openSocket() }.await()
-                        async {
-                            if (hubConnection.connectionState == HubConnectionState.CONNECTED)
-                                sendMessage(mEvent, mParameters)
-                        }.await()
-                    }
-                }
-                InvokeStatus.UNAUTHORIZED -> {
-                    scope!!.launch {
-                        async { refreshAccessToken() }.await()
-                        async { openSocket() }.await()
-                        async {
-                            if (hubConnection.connectionState == HubConnectionState.CONNECTED)
-                                sendMessage(mEvent, mParameters)
-                        }.await()
-                    }
-                }
-            }
-
-        })
-    }
 
     fun setListener(listener: SocketInterface) {
         mListener = listener
@@ -223,6 +195,7 @@ class SignalRService {
                 }
             }.doOnComplete {
                 connected.postValue(true)
+                observeInvoking()
                 initialListener()
             }.retry(100).delay(5000, TimeUnit.MILLISECONDS).blockingAwait()
         } catch (e: Exception) {
@@ -239,6 +212,36 @@ class SignalRService {
         }
 
 
+    }
+
+    private fun observeInvoking() {
+        if (invoking.hasActiveObservers() || invoking.hasObservers())
+            return
+        invoking.addSource(invokeStatus, Observer {
+            Log.d("TestingSocket ", "observing invoking " + it)
+            when (it) {
+                InvokeStatus.NOT_CONNECTED -> {
+                    scope!!.launch {
+                        async { openSocket() }.await()
+                        async {
+                            if (hubConnection.connectionState == HubConnectionState.CONNECTED)
+                                sendMessage(mEvent, mParameters)
+                        }.await()
+                    }
+                }
+                InvokeStatus.UNAUTHORIZED -> {
+                    scope!!.launch {
+                        async { refreshAccessToken() }.await()
+                        async { openSocket() }.await()
+                        async {
+                            if (hubConnection.connectionState == HubConnectionState.CONNECTED)
+                                sendMessage(mEvent, mParameters)
+                        }.await()
+                    }
+                }
+            }
+
+        })
     }
 
     fun closeSocket() {
