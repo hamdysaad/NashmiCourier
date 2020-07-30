@@ -90,14 +90,20 @@ class SignalRService {
                 InvokeStatus.NOT_CONNECTED -> {
                     scope!!.launch {
                         async { openSocket() }.await()
-                        async { sendMessage(mEvent, mParameters) }.await()
+                        async {
+                            if (hubConnection.connectionState == HubConnectionState.CONNECTED)
+                                sendMessage(mEvent, mParameters)
+                        }.await()
                     }
                 }
                 InvokeStatus.UNAUTHORIZED -> {
                     scope!!.launch {
                         async { refreshAccessToken() }.await()
                         async { openSocket() }.await()
-                        async { sendMessage(mEvent, mParameters) }.await()
+                        async {
+                            if (hubConnection.connectionState == HubConnectionState.CONNECTED)
+                                sendMessage(mEvent, mParameters)
+                        }.await()
                     }
                 }
             }
@@ -240,7 +246,7 @@ class SignalRService {
             if (hubConnection.connectionState == HubConnectionState.CONNECTED)
                 hubConnection.stop()
         } catch (e: Exception) {
-           
+
         }
     }
 
