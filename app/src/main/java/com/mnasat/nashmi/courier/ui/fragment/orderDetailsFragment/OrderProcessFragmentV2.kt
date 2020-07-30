@@ -364,7 +364,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         socketViewModel.userOrderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
             if (it) {
                 isDeliveredToCustomer = true
-                getOrderDetails()
+                setUi()
             }
 
         })
@@ -1072,15 +1072,9 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
         }
         Handler(Looper.getMainLooper()).postDelayed({
             mainActivityViewModel.getNewDriverState(response?.order?.id!!)
-        }, 5000)
+        }, 10000)
     }
 
-
-    override fun onStop() {
-        super.onStop()
-        removeObservers()
-
-    }
 
     private fun removeObservers() {
         socketViewModel.socketErrorLiveData.removeObservers(viewLifecycleOwner)

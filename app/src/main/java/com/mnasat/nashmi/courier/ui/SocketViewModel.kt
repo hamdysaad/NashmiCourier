@@ -6,13 +6,9 @@ import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
-import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
 import com.mnasat.nashmi.courier.model.list_queue.RequestListQueueModel
 import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ORDER_LIST_QUEUE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
@@ -21,7 +17,6 @@ import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.Parser
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
-import kotlinx.coroutines.Job
 
 class SocketViewModel : ViewModel() {
 
@@ -68,6 +63,7 @@ class SocketViewModel : ViewModel() {
         listenUserOrderPaymentTypeUpdated()
 
     }
+
     fun listenUserOrderDeliveredConfirmation() {
 
         SignalRService.instance?.userOrderDeliveredConfirmation!!.subscribeOn(Schedulers.io())
@@ -78,7 +74,6 @@ class SocketViewModel : ViewModel() {
                 })
 
     }
-
 
 
     fun listenUserOrderPaymentTypeUpdated() {
