@@ -42,7 +42,7 @@ class SocketViewModel : ViewModel() {
     val userOrderPaidConfirmation = MutableLiveData<Boolean>()
 
     fun listenSocketMethods() {
-        listenAddToQueue()
+//        listenAddToQueue()
         listenRemoveFromQueue()
         listenOrderDeclined()
         listenOrderManualAssigned()
