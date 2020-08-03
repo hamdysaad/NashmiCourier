@@ -37,7 +37,7 @@ class ComplainCustomDialog : View.OnClickListener {
     private var btnSubmit: Button? = null
     private var activity: Activity? = null
 
-    fun showComplainDialog(orderNumber: String, mActivity: Activity) {
+    fun showComplainDialog(orderNumber: String?, mActivity: Activity) {
         dialog = Dialog(mActivity)
         activity = mActivity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
