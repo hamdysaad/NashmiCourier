@@ -32,7 +32,7 @@ class MessageRequest() : Serializable {
 
     @SerializedName("imageBase64")
     @Expose
-    var imageBase64: String = ""
+    var imageBase64: String? = ""
 
     @SerializedName("location")
     @Expose

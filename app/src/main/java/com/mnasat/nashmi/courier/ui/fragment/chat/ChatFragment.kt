@@ -18,7 +18,6 @@ import android.util.Log
 import android.view.*
 import android.widget.Toast
 import androidx.activity.addCallback
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.appizona.yehiahd.fastsave.FastSave
@@ -218,8 +217,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         model.receivedMessage.observe(
                 viewLifecycleOwner,
                 androidx.lifecycle.Observer { receivedMessage ->
-                    mMessages.add(receivedMessage!!)
-                    mAdapter!!.notifyItemInserted(mMessages.size - 1)
+                    mMessages.add(receivedMessage)
+                    mAdapter?.notifyItemInserted(mMessages.size - 1)
 
                     //   recyclerView.postDelayed({
                     recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
@@ -236,11 +235,11 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                 refreshList = false
 
             Log.d("TestingMessage ", "size " + messages.size.toString())
-            for (message in messages!!) {
+            for (message in messages) {
                 Log.d("TestingMessage", "message senderType " + message.senderType.toString())
 
                 mMessages.add(message)
-                mAdapter!!.notifyItemInserted(mMessages.size - 1)
+                mAdapter?.notifyItemInserted(mMessages.size - 1)
                 recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
                 alreadyShown = true
 
@@ -250,7 +249,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
 
         model.getChatErrorMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
-            doToast(requireContext(), it!!)
+            doToast(requireContext(), it)
         })
 
         socketViewModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
@@ -264,7 +263,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
     private fun assignOnClicks() {
         btn_call_driver_chat_screen.setOnClickListener {
-            makeCallInFragment(requireActivity(), orderDetails?.order?.buyerInfo?.phoneNumber!!, this@ChatFragment)
+            makeCallInFragment(requireActivity(), orderDetails?.order?.buyerInfo?.phoneNumber, this@ChatFragment)
 
         }
 
@@ -301,7 +300,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
         ib_image_chat_horizontal.setOnClickListener {
             try {
-                finalOpenPickupImageDialog(this@ChatFragment, activity!!)
+                finalOpenPickupImageDialog(this@ChatFragment, requireActivity())
             } catch (e: SecurityException) {
                 Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
             }
@@ -327,7 +326,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                     include_order_chat_voice_record.visibility = View.VISIBLE
                     normal_footer_chat_screen.visibility = View.GONE
                     RecordHelper.startRecording()
-                    cTimer!!.start()
+                    cTimer?.start()
                 }
 
                 MotionEvent.ACTION_UP -> {
@@ -361,7 +360,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                     voiceDuration = 0
                     //send voice
                     val request = MessageRequest()
-                    request.orderId = orderDetails?.order?.id!!
+                    request.orderId = orderDetails?.order?.id
                     request.type = MessageResponse.VOICE
                     val bytes = File(RecordHelper.fileName).readBytes()
                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
@@ -379,7 +378,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
             }
 
             val messageRequest = MessageRequest()
-            messageRequest.orderId = orderDetails?.order?.id!!
+            messageRequest.orderId = orderDetails?.order?.id
             messageRequest.type = MessageResponse.TEXT
             messageRequest.message = rootView.et_write_message_chat_screen.text.toString().trim()
             model.sendMessage(messageRequest)
@@ -401,7 +400,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         try {
             include_order_chat_voice_record.visibility = View.GONE
             normal_footer_chat_screen.visibility = View.VISIBLE
-            cTimer!!.cancel()
+            cTimer?.cancel()
             RecordHelper.stopRecording()
         } catch (e: Exception) {
         }
@@ -410,9 +409,9 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     private fun listenChatActions() {
 
 
-        view__select_image_chat!!.setOnClickListener {
+        view__select_image_chat.setOnClickListener {
             try {
-                finalOpenPickupImageDialog(this@ChatFragment, activity!!)
+                finalOpenPickupImageDialog(this@ChatFragment, requireActivity())
             } catch (e: SecurityException) {
                 Toast.makeText(activity, "Permission denied", Toast.LENGTH_SHORT).show()
             }
@@ -421,7 +420,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
 
 
-        view__cancel_order_chat!!.setOnClickListener {
+        view__cancel_order_chat.setOnClickListener {
             val cancelOrderDialog = CancelOrderDialog()
             cancelOrderDialog.showDialog(
                     requireActivity(),
@@ -440,12 +439,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 //                        (activity as MainActivity).navigateTo(R.id.mainFragment, null)
                         }
                     },
-                    orderDetails?.order?.orderType!!.toInt(),
-                    orderDetails?.order?.orderStatus!!
+                    orderDetails?.order?.orderType?.toInt(),
+                    orderDetails?.order?.orderStatus
             )
         }
 
-        view__share_location_chat!!.setOnClickListener {
+        view__share_location_chat.setOnClickListener {
             sendLocation()
         }
     }
@@ -459,8 +458,8 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                 val messageRequest = MessageRequest()
                 messageRequest.orderId = orderDetails?.order?.id
                 messageRequest.type = MessageResponse.LOCATION
-                messageRequest.location!!.latitude = lastLat
-                messageRequest.location!!.longitude = lastLng
+                messageRequest.location?.latitude = lastLat
+                messageRequest.location?.longitude = lastLng
                 model.sendMessage(messageRequest)
                 include_order_chat_actions.visibility = View.GONE
             } catch (e: Exception) {
@@ -477,13 +476,12 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         compositeDisposable.add(keyBoardDisposable)
         if (refreshList) {
             mMessages.clear()
-            mAdapter!!.notifyDataSetChanged()
+            mAdapter?.notifyDataSetChanged()
             model.getChat()
         }
 
         Log.d("TestingCycle ", "onResume")
     }
-
 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
@@ -510,7 +508,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
                         req.orderId = orderDetails?.order?.id
                     else
                         req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                    req.imageBase64 = encodeBitmapToBase64(bitmap)!!
+                    req.imageBase64 = encodeBitmapToBase64(bitmap)
                     req.type = MessageResponse.IMAGE
                     model.sendMessage(req)
                 } else {
@@ -533,7 +531,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
                     val req = MessageRequest()
                     req.orderId = orderDetails?.order?.id
-                    req.imageBase64 = base64Image!!
+                    req.imageBase64 = base64Image
                     req.type = MessageResponse.IMAGE
                     model.sendMessage(req)
                 }
@@ -541,8 +539,6 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         }
 
     }
-
-
 
 
     override fun onAttach(activity: Context) {
@@ -612,7 +608,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
 
             if (!isConnect!!) {
                 if (isNeedRefresh) {
-                    (activity as MainActivity).navController!!.navigate(R.id.chatFragment)
+                    (activity as MainActivity).navController?.navigate(R.id.chatFragment)
                     SnackbarUtils.dismissNoInternet()
                 }
             }
@@ -660,6 +656,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         })
         mainActivityViewModel.newDriverStateError.observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), it!!)
+            goBack()
         })
     }
 
@@ -682,7 +679,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
-            REQUEST_CALL_PERMISSIONS -> makeCallInFragment(requireActivity(), orderDetails?.order?.buyerInfo?.phoneNumber!!, this@ChatFragment)
+            REQUEST_CALL_PERMISSIONS -> makeCallInFragment(requireActivity(), orderDetails?.order?.buyerInfo?.phoneNumber, this@ChatFragment)
             REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
             REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
             REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED
@@ -701,7 +698,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         super.onDestroyView()
         try {
             removeObservers()
-        }catch (e:Exception){
+        } catch (e: Exception) {
 
         }
     }

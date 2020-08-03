@@ -346,7 +346,7 @@ fun makeCall(activity: Activity, phoneNumber: String?) {
         return
     }
 }
-fun makeCallInFragment(activity: Activity, phoneNumber: String, fragment: Fragment) {
+fun makeCallInFragment(activity: Activity, phoneNumber: String?, fragment: Fragment) {
 
     if (checkCallPermissionInFragment(activity, fragment)) {
         val intent = Intent(Intent.ACTION_CALL)
