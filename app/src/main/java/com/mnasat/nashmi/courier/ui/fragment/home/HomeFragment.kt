@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.home
 
+//import io.sentry.core.Sentry
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.graphics.PorterDuff
@@ -11,7 +12,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -45,7 +45,6 @@ import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkLocationPermissions
-//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_close_order.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
@@ -614,7 +613,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
             socketViewModel.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
                 MainActivity.instance?.hasOrder = true
 
-                if(orderState?.order?.id == null)
+                if (orderState?.order?.id == null)
                     return@Observer
                 (activity as MainActivity).navController!!.popBackStack()
                 val bundle = Bundle()
@@ -740,7 +739,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
     }
 
     override fun onPauseFragment() {
-        removeObservers()
+        try {
+            removeObservers()
+        } catch (e: Exception) {
+           
+        }
 
 
     }
@@ -782,7 +785,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback, FragmentLifecycle {
         super.onDestroyView()
         try {
             removeObservers()
-        }catch (e:Exception){
+        } catch (e: Exception) {
 
         }
         rootView = null
