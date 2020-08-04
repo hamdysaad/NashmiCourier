@@ -349,7 +349,6 @@
         layout="@layout/layout_chat_actions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/cl_footer_frame_chat"
         app:layout_constraintStart_toStartOf="parent" />
 

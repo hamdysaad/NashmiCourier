@@ -332,7 +332,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-    override fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
+    override fun onChatFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?) {
         navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
     }
 

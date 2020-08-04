@@ -447,6 +447,14 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         view__share_location_chat.setOnClickListener {
             sendLocation()
         }
+
+        view__make_complain_chat.setOnClickListener {
+            try {
+                mListener?.onChatFragmentInteract(orderDetails?.order?.orderNumber, orderDetails?.order?.id, orderDetails?.order?.orderType?.toInt())
+            } catch (ex: KotlinNullPointerException) {
+//                    Sentry.captureException(ex)
+            }
+        }
     }
 
     private fun sendLocation() {
@@ -691,7 +699,7 @@ class ChatFragment : androidx.fragment.app.Fragment(), MessageAdapter.ChatImageC
         fun onChatFragmentInteract()
         fun onChatFragmentInteract(type: Int)
         fun onChatFragmentInteract(type: Int, imgPath: String)
-        fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int)
+        fun onChatFragmentInteract(orderNumber: String?, orderId: String?, orderType: Int?)
     }
 
     override fun onDestroyView() {
