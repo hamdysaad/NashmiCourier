@@ -101,6 +101,7 @@ import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 
@@ -172,6 +173,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     private fun checkNotification() {
+
+        Timber.e("checkNotification ${intent?.getStringExtra(ORDER_ID)}" )
+
         if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
             return
 
@@ -198,7 +202,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 when (notificationType) {
                     NotificationType.CHAT_MESSAGE -> {
                         isNotificationChat = true
-                        val args = Bundle()
+                        val args = Bundle().apply {
+                            putString(ORDER_ID , intent?.getStringExtra(ORDER_ID))
+                        }
                         args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
                         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                     }

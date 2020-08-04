@@ -271,7 +271,9 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
                 if (it.response?.hasPassword!! && user.enteredPassword) {
 
-                    startActivity(Intent(this, MainActivity::class.java))
+                    startActivity(Intent(this, MainActivity::class.java).apply {
+                        putExtra(ORDER_ID , intent.getStringExtra("orderId"))
+                    })
                     finish()
                     return@Observer
                 }
