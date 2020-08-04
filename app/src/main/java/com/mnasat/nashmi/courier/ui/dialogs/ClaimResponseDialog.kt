@@ -34,7 +34,7 @@ class ClaimResponseDialog {
 
 
     @RequiresApi(Build.VERSION_CODES.M)
-    fun showDialog(activity: Activity, type: Int,remaining:String?,amount: String?) {
+    fun showDialog(activity: Activity, type: Int,remaining:String?,amount: String?, errorString: String?) {
         dialog = Dialog(activity)
         context = activity
         dialog?.window?.setGravity(Gravity.CENTER)
@@ -70,7 +70,7 @@ class ClaimResponseDialog {
             CLAIM_FAILED -> {
                 dialog?.tvStatus!!.setTextColor(activity.getColor(R.color.coral_red))
                 dialog?.tvStatus!!.text = activity.getString(R.string.money_not_sent)
-                dialog?.tvDesc!!.text = activity.getString(R.string.check_account_number)
+                dialog?.tvDesc!!.text = errorString ?: activity.getString(R.string.check_account_number)
                 dialog?.ivSatus!!.setImageResource(R.drawable.claim_error)
             }
         }

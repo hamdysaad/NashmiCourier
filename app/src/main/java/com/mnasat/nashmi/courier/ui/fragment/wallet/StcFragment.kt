@@ -74,7 +74,7 @@ class StcFragment : BaseFragment() {
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
-            ClaimResponseDialog().showDialog(activity = requireActivity(), amount = null, remaining = null, type = CLAIM_FAILED)
+            ClaimResponseDialog().showDialog(activity = requireActivity(), amount = null, remaining = null, type = CLAIM_FAILED, errorString = it)
 
         })
     }
@@ -143,7 +143,7 @@ class StcFragment : BaseFragment() {
 
                 try {
                     if (showDialog) {
-                        ClaimResponseDialog().showDialog(activity = requireActivity(), amount = etAmountStc.text.toString(), remaining = walletValue.toString(), type = CLAIM_SUCCESS)
+                        ClaimResponseDialog().showDialog(activity = requireActivity(), amount = etAmountStc.text.toString(), remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null)
                         showDialog = false
                     }
                 } catch (e: Exception) {

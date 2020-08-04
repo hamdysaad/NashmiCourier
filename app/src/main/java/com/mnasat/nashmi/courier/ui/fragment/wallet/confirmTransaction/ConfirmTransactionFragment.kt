@@ -30,12 +30,12 @@ import kotlinx.coroutines.launch
 
 
 class ConfirmTransactionFragment : BaseFragment() {
-    var isClicked = false
+    private var isClicked = false
 
     lateinit var request: UserClaimRequest
-    var walletValue: Double = 0.0
+    private var walletValue: Double = 0.0
     var amount = ""
-    var chosenBank: Item? = null
+    private var chosenBank: Item? = null
     private val mainActivityViewModel by viewModels<MainActivityViewModel>()
     private val walletViewModel by viewModels<WalletViewModel>()
     var showDialog = false
@@ -58,7 +58,7 @@ class ConfirmTransactionFragment : BaseFragment() {
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
-            ClaimResponseDialog().showDialog(activity = activity!!, amount = null, remaining = null, type = CLAIM_FAILED)
+            ClaimResponseDialog().showDialog(activity = requireActivity(), amount = null, remaining = null, type = CLAIM_FAILED, errorString = it)
 
         })
     }
@@ -102,26 +102,26 @@ class ConfirmTransactionFragment : BaseFragment() {
             return false
         }
         if (rootview.etAmount.text.isEmpty()) {
-            rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
+            rootview.etAmount.error = requireContext().getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
         if (Integer.parseInt(rootview.etAmount.text.toString()) == 0) {
-            rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
+            rootview.etAmount.error = requireContext().getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
         if (Integer.parseInt(etAmount.text.toString()) > 2000) {
-            doToast(context!!, getString(R.string.max_value_for_transaction))
+            doToast(requireContext(), getString(R.string.max_value_for_transaction))
             return false
         }
         if (Integer.parseInt(etAmount.text.toString()) > walletValue) {
-            doToast(context!!, getString(R.string.not_enough_balance))
-            rootview.etAmount.error = context!!.getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
+            doToast(requireContext(), getString(R.string.not_enough_balance))
+            rootview.etAmount.error = requireContext().getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
             return false
         }
 
 
         if (chosenBank == null) {
-            doToast(context!!, "Error choosing bank, please try again!")
+            doToast(requireContext(), "Error choosing bank, please try again!")
             return false
         }
         amount = rootview.etAmount.text.toString()
@@ -143,7 +143,7 @@ class ConfirmTransactionFragment : BaseFragment() {
     fun getDriverBalance() {
         if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getBalance()
-            mainActivityViewModel.balanceResponseLiveData.observe(this, Observer {
+            mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
                 if (it.response != null) {
                     rootview.tv_wallet_value_wallet_main.text = it.response.balance.toString()
                     walletValue = it.response.balance
@@ -151,7 +151,7 @@ class ConfirmTransactionFragment : BaseFragment() {
 
                 try {
                     if (showDialog) {
-                        ClaimResponseDialog().showDialog(activity = activity!!, amount = amount, remaining = walletValue.toString(), type = CLAIM_SUCCESS)
+                        ClaimResponseDialog().showDialog(activity = requireActivity(), amount = amount, remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null)
                         showDialog = false
                     }
                 } catch (e: Exception) {

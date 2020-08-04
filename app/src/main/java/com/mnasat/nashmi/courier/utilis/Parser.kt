@@ -24,6 +24,19 @@ import org.json.JSONObject
 
 object Parser {
 
+    fun extractError(jsonString: String?): String {
+        try {
+            val jsonObject: JSONObject? = JSONObject(jsonString)
+            val message = jsonObject?.get("message").toString()
+            if (message.isNullOrEmpty())
+                return " "
+            else
+                return message
+        } catch (e: Exception) {
+            return " "
+        }
+    }
+
     fun getClientDataFromJson(jsonString: String): Response {
 
 
@@ -214,7 +227,7 @@ object Parser {
         messageResponse.senderName = jsonObject.get("senderName").asString
         messageResponse.senderType = jsonObject.get("senderType").asInt
         if (!jsonObject.get("senderImageUrl").isJsonNull)
-        messageResponse.senderImageUrl = jsonObject.get("senderImageUrl").asString
+            messageResponse.senderImageUrl = jsonObject.get("senderImageUrl").asString
 
 
 
@@ -253,6 +266,7 @@ object Parser {
         return jsonObject.get("status").asInt
 
     }
+
     fun getOrderId(jsonObject: JsonObject): String {
         return jsonObject.get("orderId").asString
 
@@ -284,8 +298,6 @@ object Parser {
         }
         return orders
     }
-
-
 
 
     fun getCompensationsList(response: CompensationListResponse?): java.util.ArrayList<CompensationItem> {
