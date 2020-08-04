@@ -33,7 +33,7 @@ class SignalRService {
 
     val receivedOrder by lazy { MutableLiveData<OrderModel?>() }
 
-    val receiveMessage by lazy { MutableLiveData<JsonObject>() }
+    val receiveMessage by lazy { MutableLiveData<JsonObject?>() }
 
     val orderStatusUpdated by lazy { MutableLiveData<Resource<OrderModel?>>() }
 

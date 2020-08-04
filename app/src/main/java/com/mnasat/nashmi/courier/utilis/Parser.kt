@@ -220,10 +220,10 @@ object Parser {
 
         when (messageResponse.type) {
             MessageResponse.TEXT -> {
-                messageResponse.message = jsonObject.get("message").asString
+                messageResponse.message = jsonObject.get("message")?.asString
             }
             MessageResponse.IMAGE -> {
-                messageResponse.imageUrl = jsonObject.get("imageUrl").asString
+                messageResponse.imageUrl = jsonObject.get("imageUrl")?.asString
 
             }
             MessageResponse.LOCATION -> {

@@ -19,7 +19,6 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
     val messagesChatMap = HashMap<String , ArrayList<MessageResponse>>()
 
-
     val messageBadgesCount = MutableLiveData<HashMap<String , ArrayList<MessageResponse>>>()
 
 

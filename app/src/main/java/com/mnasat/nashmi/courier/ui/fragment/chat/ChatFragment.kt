@@ -245,7 +245,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             //            mMessages = messages
             //          mAdapter!!.notifyDataSetChanged()
 
-
             if (refreshList)
                 refreshList = false
 
@@ -518,7 +517,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         super.onActivityResult(requestCode, resultCode, intent)
 
-        if (requestCode == RC_OPEN_CAMERA) {
+        if (requestCode == 9068) {
             EasyImage.handleActivityResult(
                     requestCode,
                     resultCode,

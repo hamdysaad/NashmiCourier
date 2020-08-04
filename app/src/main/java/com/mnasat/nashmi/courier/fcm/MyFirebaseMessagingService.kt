@@ -457,9 +457,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         jsonObject.addProperty("senderImageUrl" , data["SenderImageUrl"]?.asString )
         jsonObject.addProperty("message" , data["Message"]?.asString )
         jsonObject.addProperty("imageUrl" , data["ImageUrl"]?.asString )
-        jsonObject.addProperty("imageUrl" , data["ImageUrl"]?.asString )
         jsonObject.addProperty("voiceNoteUrl" , data["VoiceNoteUrl"]?.asString )
-        jsonObject.add("imageUrl" , JsonObject().apply {
+        jsonObject.add("location" , JsonObject().apply {
 
             addProperty("latitude" , data["Latitude"]?.asString)
             addProperty("longitude" , data["Longitude"]?.asString)

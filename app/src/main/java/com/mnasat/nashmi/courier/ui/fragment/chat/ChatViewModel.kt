@@ -35,6 +35,9 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
 
     val receivedMessage = Transformations.switchMap(repo.signalRService.receiveMessage){
 
+
+        it ?: return@switchMap  MutableLiveData<Message>(null)
+
         Timber.e("receiveMessage ${it}")
 
         val msgResponse = Parser.getChatMessageFromJson(it)
@@ -55,6 +58,11 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
 
     val sendChatMessageSocketResult = Transformations.switchMap(sendChatMessageReq){
         repo.sendChatMessageBySocket(it)
+    }
+
+
+    init {
+        clearReceiveMessage()
     }
 
     fun sendMessage(request: MessageRequest) {
@@ -243,6 +251,10 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
         sendChatMessageReq.value?.let {
             sendChatMessageReq.value = it
         }
+    }
+
+    fun clearReceiveMessage() {
+        repo.signalRService.receiveMessage.value = null
     }
 
 }

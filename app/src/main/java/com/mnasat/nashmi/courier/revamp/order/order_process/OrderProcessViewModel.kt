@@ -20,10 +20,13 @@ import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusMode
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.revamp.order.OrderRepo
+import com.mnasat.nashmi.courier.socket.MessageResponse
 
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
+import com.mnasat.nashmi.courier.ui.multiple.runningOrders.MessageChatBadge
 import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
@@ -38,7 +41,12 @@ import timber.log.Timber
 class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : OrderProcess) : ViewModel() {
 
 
-       val signalRService = orderProcess.signalRService
+    val messagesChatMap = HashMap<String , ArrayList<MessageResponse>>()
+
+    val messageBadgesCount = MutableLiveData<MessageChatBadge>()
+
+
+    val signalRService = orderProcess.signalRService
 
     var orderModel: OrderModel? = null
 
@@ -80,6 +88,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     val initializeOrderRes = Transformations.map(orderDetailsRes){
         Timber.e("status ${it.status}")
         orderModel = it.data
+        clearMessageChat()
         orderProcess.initializeOrderProcess(it)
     }
 
@@ -102,9 +111,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     val invoiceIssuedResponse = MutableLiveData<JsonObject>()
     val invoiceIssuedUpdatedResponse = MutableLiveData<JsonObject>()
 
-    val receiveMessageResponse = Transformations.map(signalRService.receiveMessage){
-        it.get("orderId").asString
-    }
+    val receiveMessageResponse = signalRService.receiveMessage
 
     val closeOrderBySystemResponse = signalRService.closeOrderBySystem
     val userOrderDeliveredConfirmation = MutableLiveData<Boolean>()
@@ -373,6 +380,36 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     fun resubmitUserConfirmation() {
         ShowUserConfirmedModelLD.value?.let {
             ShowUserConfirmedModelLD.value  = it
+        }
+    }
+
+    fun clearMessageChat() {
+        messagesChatMap.clear()
+        messageBadgesCount.value = null
+    }
+
+    fun onRecieveMessage(messageJson: JsonObject?) {
+
+        messageJson ?: return
+
+        val message = Parser.getChatMessageFromJson(messageJson)
+
+        message.orderId?.let { orderId ->
+
+            val list =  messagesChatMap[orderId] ?: ArrayList()
+
+            //if messageFound
+            list.forEach {
+                if(it.messageDate == message.messageDate)   {
+                    messageBadgesCount.value = MessageChatBadge(orderId , list.size.toString())
+                    return
+                }
+            }
+
+            list.add(message)
+            messagesChatMap[orderId] = list
+            messageBadgesCount.value = MessageChatBadge(orderId , list.size.toString())
+
         }
     }
 

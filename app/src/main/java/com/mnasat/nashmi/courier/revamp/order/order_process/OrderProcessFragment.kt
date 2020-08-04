@@ -653,16 +653,27 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
 
-        orderProcessViewModel.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.messageBadgesCount.observe(viewLifecycleOwner, Observer {
 
             val orderId = orderProcessViewModel.orderModel?.id
 
-            if (orderId.isNullOrEmpty() || it.isNullOrEmpty()) return@Observer
-            if (orderId == it) {
-                tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
-                val numberOfMessages = tv_number_of_messages_chat_order_process.text.toString().toInt() + 1
-                tv_number_of_messages_chat_order_process.text = numberOfMessages.toString()
+
+            if(it == null || it.count == "0"){
+                tv_number_of_messages_chat_order_process.visibility = View.GONE
+                tv_number_of_messages_chat_order_process.text = null
+                return@Observer
             }
+
+            if (orderId.isNullOrEmpty()) return@Observer
+
+            if (orderId == it.orderId) {
+                tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
+                tv_number_of_messages_chat_order_process.text = it.count
+            }
+        })
+
+        orderProcessViewModel.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
+            orderProcessViewModel.onRecieveMessage(it)
         })
 
         orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
