@@ -23,14 +23,18 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
+import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.custom_dialog_auth.view.*
 import kotlinx.android.synthetic.main.fragment_main.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class MainFragment : BaseFragment() {
 
     val model by sharedViewModel<MainFragmentViewModel>()
+    val runningOrderVM by viewModel<RunningOrderVM>()
 
     var currentLatLng: LatLng? = null
     var hasOrder: Boolean = false
@@ -78,6 +82,16 @@ class MainFragment : BaseFragment() {
 
 
     private fun addObservers() {
+
+        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner , Observer {
+            hideDialogLoading()
+
+            switchConnect(!it.response.isNullOrEmpty())
+
+
+        })
+
+
         model.changeDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
             if (it.response == null)
                 return@Observer
@@ -108,28 +122,43 @@ class MainFragment : BaseFragment() {
 
     private fun addListeners() {
         toggleSwitch?.setOnToggledListener { _, isOn ->
-            if (!checkInternet(requireContext())) {
-                return@setOnToggledListener
-            }
 
-            if (!isOn && hasOrder) {
+            checkInternetConnection{
+
+                if(isOn){
+                  changeDriverState(isOn)
+                }else{
+                    showDialogLoading()
+                    runningOrderVM.getRunningOrders()
+                }
+
+            }
+        }
+
+    }
+
+    private fun changeDriverState(isOn: Boolean) {
+        model.changeDriverStatus(ChangeDriverStatusModel().apply {
+            isOnline = isOn
+            latitude = currentLatLng?.latitude
+            longitude = currentLatLng?.longitude
+        })
+    }
+
+    private fun switchConnect(hasOrder: Boolean) {
+
+            if (hasOrder) {
                 doToast(requireContext(), getString(R.string.you_have_running_order))
                 Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = true }, 400)
                 if (currentLatLng == null) {
                     doToast(requireContext(), getString(R.string.open_gps))
-                    return@setOnToggledListener
+                    return
                 }
 
-
             } else {
-                model.changeDriverStatus(ChangeDriverStatusModel().apply {
-                    isOnline = isOn
-                    latitude = currentLatLng?.latitude
-                    longitude = currentLatLng?.longitude
-                })
+               changeDriverState(false)
             }
 
-        }
 
     }
 
