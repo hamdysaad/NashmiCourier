@@ -192,6 +192,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             FastSave.getInstance().saveString(NOTIFICATION_TYPE, remoteMessage.data["notificationType"])
+            FastSave.getInstance().saveString(ORDER_ID, remoteMessage.data["orderId"])
         }
 
 

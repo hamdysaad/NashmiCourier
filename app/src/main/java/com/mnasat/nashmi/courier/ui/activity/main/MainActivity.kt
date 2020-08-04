@@ -193,6 +193,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                         isNotificationChat = true
                         val args = Bundle()
                         args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
+
                         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                         NotificationPrefs.setNotificationType("")
                         FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
