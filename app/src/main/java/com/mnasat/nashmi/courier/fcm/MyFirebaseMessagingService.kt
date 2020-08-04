@@ -87,8 +87,19 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             try {
+
+                val messageJson = createChatMessageJson(remoteMessage.data["message"])
+
                 SoundUtils.playReceiveChatMessageSound()
-                SignalRService.getInstance()?.receiveMessage?.postValue(createChatMessageJson(remoteMessage.data["message"]))
+                SignalRService.getInstance()?.receiveMessage?.postValue(messageJson)
+
+
+                //Send Message broadcast
+                LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(Intent(NotificationType.CHAT_MESSAGE).apply {
+                    putExtra("argChatMessage" , messageJson?.toString())
+                })
+
+
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -125,6 +136,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
+
+        //NEW ORDER
         if (remoteMessage.data["notificationType"] == NEW_ORDER) {
             try {
 
@@ -136,6 +149,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
+        //ORDER SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
             try {
                 val intent = Intent(NashmiApplication.instance, PendingActivity::class.java)
@@ -149,6 +163,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
 
+        //USER ACTIVATED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
             try {
                 val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
@@ -161,6 +176,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
+
+        //PAYMENT
         if (remoteMessage.data["notificationType"] == PAYMENT) {
             try {
                 onWalletUpdated()
@@ -196,7 +213,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
-        /*USER_ORDER__PAID_CONFIRMATION*/ //onMessageReceived {"zza":{"mMap":{"google.delivered_priority":"normal","google.sent_time":1595437180348,"google.ttl":180,"google.original_priority":"normal","gcm.notification.e":"1","orderId":"a2bf0bbf-9719-4993-9854-8460cb46d816","gcm.notification.sound":"default","gcm.notification.title":"طريقه دفع الطلب","from":"136138935454","gcm.notification.sound2":"order","google.message_id":"0:1595437180353331%47b3465e47b3465e","gcm.notification.body":"تم تغيير طريقه الدفع للطلب 2007221954YAMS","google.c.a.e":"1","google.c.sender.id":"136138935454","notificationType":"20","collapse_key":"com.mnasat.nashmi.courier"}}}
+        /*USER ORDER PAID METHOS */
         if (remoteMessage.data["notificationType"] == ORDER_PAYMENT_METHOD) {
             try {
                 onUserOrderPaid(remoteMessage.data["orderId"])
@@ -287,7 +304,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
 
-        if (remoteMessage.data["notificationType"] != NotificationType.NEW_ORDER) {
+        if (remoteMessage.data["notificationType"] != NEW_ORDER) {
 
             withSound = true
             notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -431,22 +448,21 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         val jsonObject = JsonObject()
 
         jsonObject.addProperty("orderId" , data["OrderId"].asString )
-        jsonObject.addProperty("connectionId" , data["ConnectionId"].asString )
-        jsonObject.addProperty("type" , data["Type"].asString )
-        jsonObject.addProperty("isDriver" , data["IsDriver"].asString )
-        jsonObject.addProperty("messageDate" , data["MessageDate"].asString )
-        jsonObject.addProperty("senderName" , data["SenderName"].asString )
-        jsonObject.addProperty("senderType" , data["SenderType"].asString )
-        jsonObject.addProperty("senderImageUrl" , data[""].asString )
-        jsonObject.addProperty("senderImageUrl" , data[""].asString )
-        jsonObject.addProperty("message" , data["Message"].asString )
-        jsonObject.addProperty("imageUrl" , data["ImageUrl"].asString )
-        jsonObject.addProperty("imageUrl" , data["ImageUrl"].asString )
-        jsonObject.addProperty("voiceNoteUrl" , data["VoiceNoteUrl"].asString )
+        jsonObject.addProperty("connectionId" , data["ConnectionId"]?.asString )
+        jsonObject.addProperty("type" , data["Type"]?.asString )
+        jsonObject.addProperty("isDriver" , data["IsDriver"]?.asString )
+        jsonObject.addProperty("messageDate" , data["MessageDate"]?.asString )
+        jsonObject.addProperty("senderName" , data["SenderName"]?.asString )
+        jsonObject.addProperty("senderType" , data["SenderType"]?.asString )
+        jsonObject.addProperty("senderImageUrl" , data["SenderImageUrl"]?.asString )
+        jsonObject.addProperty("message" , data["Message"]?.asString )
+        jsonObject.addProperty("imageUrl" , data["ImageUrl"]?.asString )
+        jsonObject.addProperty("imageUrl" , data["ImageUrl"]?.asString )
+        jsonObject.addProperty("voiceNoteUrl" , data["VoiceNoteUrl"]?.asString )
         jsonObject.add("imageUrl" , JsonObject().apply {
 
-            addProperty("latitude" , data["Latitude"].asString)
-            addProperty("longitude" , data["Longitude"].asString)
+            addProperty("latitude" , data["Latitude"]?.asString)
+            addProperty("longitude" , data["Longitude"]?.asString)
         } )
 
 

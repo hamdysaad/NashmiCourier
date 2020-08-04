@@ -221,7 +221,8 @@
                     android:textSize="10sp"
                     android:textStyle="bold"
                     android:visibility="gone"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    tools:visibility="visible"
+                    app:layout_constraintEnd_toEndOf="@+id/ibChatRunningOrder"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="HardcodedText,SmallSp" />
             </androidx.constraintlayout.widget.ConstraintLayout>

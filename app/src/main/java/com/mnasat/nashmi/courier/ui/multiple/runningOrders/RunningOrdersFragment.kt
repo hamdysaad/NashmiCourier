@@ -1,10 +1,17 @@
 package com.mnasat.nashmi.courier.ui.multiple.runningOrders
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.google.gson.Gson
+import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.runningOrders.Response
@@ -12,10 +19,13 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
+import com.mnasat.nashmi.courier.utilis.NotificationType
+import com.mnasat.nashmi.courier.utilis.Parser
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 
 
 class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
@@ -46,7 +56,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         initAdapter()
 
-        listenSocketMethods()
+//        listenSocketMethods()
 
         addObservers()
 
@@ -65,6 +75,15 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun addObservers() {
+
+
+//        runningOrderVM.receiveMessage.observe(viewLifecycleOwner, Observer {
+////            runningOrderVM.onRecieveMessage(it)
+//        })
+
+        runningOrderVM.messageBadgesCount.observe(viewLifecycleOwner, Observer {
+            adapter.addChatMessageBadges(it)
+        })
 
 
         runningOrderVM.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
@@ -129,12 +148,18 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     override fun onResume() {
         super.onResume()
-//        getRunningOrders()
+        registerMessageBroadcastReceiver(true)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        registerMessageBroadcastReceiver(false)
     }
 
     override fun onClick(pos: Int) {
         try {
             if (orders.isNotEmpty()) {
+                runningOrderVM.clearMessageChat()
                 navigateToOrderProcess(orders[pos].id)
             }
         } catch (ex: IndexOutOfBoundsException) {
@@ -166,6 +191,28 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     override fun onClickChat(pos: Int) {
         (activity as MainActivity).navigateToChat(orders[pos].id)
+    }
+
+
+    val messageRecieveBroadcast = object  : BroadcastReceiver(){
+        override fun onReceive(context: Context?, intent: Intent?) {
+            Timber.e("${intent?.getStringExtra("argChatMessage")}")
+            intent?.getStringExtra("argChatMessage")?.let {
+                runningOrderVM.onRecieveMessage(Gson().fromJson(it , JsonObject::class.java))
+            }
+        }
+    }
+
+    private fun registerMessageBroadcastReceiver(b: Boolean = true) {
+
+        if (!b) {
+            LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(messageRecieveBroadcast )
+            return
+        }
+
+
+        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(messageRecieveBroadcast , IntentFilter(NotificationType.CHAT_MESSAGE))
+
 
     }
 

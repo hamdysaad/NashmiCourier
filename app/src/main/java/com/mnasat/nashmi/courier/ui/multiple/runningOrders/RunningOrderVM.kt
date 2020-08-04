@@ -3,26 +3,39 @@ package com.mnasat.nashmi.courier.ui.multiple.runningOrders
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentRepo
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.utilis.Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRepo)  : ViewModel(){
 
 
+    val messagesChatMap = HashMap<String , ArrayList<MessageResponse>>()
+
+
+    val messageBadgesCount = MutableLiveData<HashMap<String , ArrayList<MessageResponse>>>()
+
 
     val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse>()
+
     val errorMessage = MutableLiveData<String>()
 
     val closeOrderBySystemResponse = signalRService.closeOrderBySystem
 
+    val receiveMessage = signalRService.receiveMessage
+
     val orderCanceled = signalRService.orderedCanceled
 
     fun getRunningOrders() {
+
+        clearMessageChat()
 
         viewModelScope.launch(Dispatchers.Main) {
 
@@ -36,6 +49,36 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
                     errorMessage.postValue(response.toErrorMessage().toString())
                 }
             }
+        }
+    }
+
+     fun clearMessageChat() {
+        messagesChatMap.clear()
+        messageBadgesCount.value = messagesChatMap
+    }
+
+    fun onRecieveMessage(messageJson: JsonObject) {
+
+
+        val message = Parser.getChatMessageFromJson(messageJson)
+
+        message.orderId?.let { orderId ->
+
+            val list =  messagesChatMap[orderId] ?: ArrayList()
+
+            //if messageFound
+            list.forEach {
+                if(it.messageDate == message.messageDate)   {
+//                    messageBadgesCount.value = MessageChatBadge(orderId , list.size.toString())
+                    messageBadgesCount.value = messagesChatMap
+                    return
+                }
+            }
+
+            list.add(message)
+            messagesChatMap[orderId] = list
+//            messageBadgesCount.value = MessageChatBadge(orderId , list.size.toString())
+            messageBadgesCount.value = messagesChatMap
 
         }
     }

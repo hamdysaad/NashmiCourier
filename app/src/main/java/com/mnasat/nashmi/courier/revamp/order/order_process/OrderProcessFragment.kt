@@ -346,7 +346,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun finishOrder(order: OrderModel?) {
-        doToast(requireContext(), "order finished status")
         orderProcessViewModel.finishOrder()
         mainActivity?.showDialogRating(order)
         mainActivity?.onBackPressed()
