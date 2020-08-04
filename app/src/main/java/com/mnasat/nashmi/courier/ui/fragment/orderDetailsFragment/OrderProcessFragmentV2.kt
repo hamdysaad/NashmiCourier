@@ -244,6 +244,7 @@ class OrderDetails : BaseFragment(), OnMapReadyCallback, View.OnClickListener, G
                    pleaseWaitDialog?.dismiss()
            }
             doToast(requireContext(), it!!)
+            goBack()
         })
     }
 
