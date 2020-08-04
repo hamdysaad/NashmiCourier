@@ -82,7 +82,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private var mainActivity: MainActivity? = null
 
 
-
     /*------START ORDER STATE OBJECTS */
     /*Order Acceptance*/
     val orderAcceptanceViewHandler = object : StepViewHandler {
@@ -135,7 +134,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun navigatToPutPriceFragment(order: OrderModel) {
 
         val activity = activity
-        if(activity is MainActivity)
+        if (activity is MainActivity)
             activity.navigateToPutPriceFragment(order.id)
     }
 
@@ -157,9 +156,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     }
 
                     if (order?.isDelivered == false && order.paymentType != PaymentType.Cash) {
-                        OrderAlertConfirmOrderDialog(requireContext()).showDialog(object : OrderAlertConfirmOrderDialog.OrderAlertDialogInterface{
+                        OrderAlertConfirmOrderDialog(requireContext()).showDialog(object : OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
                             override fun onDialogConfirmed() {
-                               orderProcessViewModel.invokeShowUserConfirmed(order)
+                                orderProcessViewModel.invokeShowUserConfirmed(order)
                             }
 
                         })
@@ -360,9 +359,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun setButtonAndContainerSteps(status: Int, arrStepRes: Int = R.array.arr_order_steps, arrBtnRes: Int = R.array.btn_arr_order_steps) {
 
-        Timber.e("setChangeBtnTextBasedOnStatus $status")
-        tv_on_way_to_client.text = requireContext().resources.getStringArray(arrStepRes)[status].toString()
-        btnChangeStatus.text = requireContext().resources.getStringArray(arrBtnRes)[status].toString()
+        try {
+            Timber.e("setChangeBtnTextBasedOnStatus $status")
+            tv_on_way_to_client.text = requireContext().resources.getStringArray(arrStepRes)[status].toString()
+            btnChangeStatus.text = requireContext().resources.getStringArray(arrBtnRes)[status].toString()
+        }catch (ex : java.lang.Exception){}
+
     }
 
     var defaultChangeStatusBtnBahavoir: IChangeStatusBtnBahavoir? = object : IChangeStatusBtnBahavoir {
@@ -564,7 +566,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         it.updateView(orderStepsMap[it.getOrderStateEnum()], orderTypesMap[it.orderType])
 
 
-        if(it.orderModel?.isOrderCompleted() == true)
+        if (it.orderModel?.isOrderCompleted() == true)
             finishOrder(it.orderModel)
     }
 
@@ -579,14 +581,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
 
-                    if(it.data == null){
+                    if (it.data == null) {
                         showOrderNotFoundError()
                         activity?.onBackPressed()
                         return@Observer
                     }
 
-                    if((it.data?.orderModel?.orderStatus ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status){
-                        doToast(requireContext() , getString(R.string.order_assigned_to_another_driver))
+                    if ((it.data?.orderModel?.orderStatus
+                                    ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
+                        doToast(requireContext(), getString(R.string.order_assigned_to_another_driver))
                         activity?.onBackPressed()
                         return@Observer
                     }
@@ -705,7 +708,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-                    doToast(requireContext() , getString(R.string.order_cancelled))
+                    doToast(requireContext(), getString(R.string.order_cancelled))
                     mainActivity?.mainFragmentModel?.setSelectedTab(0)
                     mainActivity?.onBackPressed()
                 }
@@ -725,7 +728,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 Status.LOADING -> showDialogLoading()
 
-                Status.SUCCESS -> { }
+                Status.SUCCESS -> {
+                }
 
                 else -> showConfirmMessagDialog(it.message
                         ?: getString(R.string.poorConnectionPleaseTryAgain)) {
@@ -879,7 +883,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onPositionChanged() {
         Timber.e("onPositionChanged")
-        if(!isDetached) updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
+        if (!isDetached) updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
 
     }
 
@@ -923,6 +927,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             ivIssueInvoice, ibIssueInvoice -> {
 
                 val order = orderProcessViewModel.orderModel
+
+
+                //IF ORDER TYPE MERCHANT OR SERVE OR PACKAGE , SHOW INVOICE
+                if (order?.orderType == OrderType.MERCHANT.type ||
+                        order?.orderType == OrderType.SERVE.type ||
+                        order?.orderType == OrderType.PACKAGE.type) {
+                    navigateToOrderDetailsActivity(order.id)
+                    return
+                }
 
 
                 if ((order?.orderStatus ?: OrderStateEnum.DriverAssigned.status) < 4) {
@@ -990,7 +1003,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun navigateToOrderDetailsActivity(id: String?) {
         val activity = activity
-        if(activity is MainActivity)
+        if (activity is MainActivity)
             id?.let { activity.navigateToOrderDetailsActivity(it) }
     }
 
