@@ -150,9 +150,13 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.btnVerify -> {
-                btnVerify.isEnabled = false
+//                btnVerify.isEnabled = false
+
+                dialog?.show()
+
                 if (checkValidation()) {
                     if (!isInternetConnected(this)) {
+                        dialog?.dismiss()
                         showErrorToast(this, getString(R.string.no_internet_connection))
                         return
                     }
@@ -166,14 +170,18 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
                     try {
 //                        if (!this::mCredential.isInitialized)
-                            mCredential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
+                        mCredential = PhoneAuthProvider.getCredential(storedVerificationId!!, code!!)
                         signInWithPhoneAuthCredential(mCredential, this, auth)
                     } catch (e: Exception) {
-                        doToast(this, "Error")
+                        e.printStackTrace()
+                        dialog?.dismiss()
+                        btnVerify.isEnabled = true
+                        doToast(this, getString(R.string.verification_code_is_not_correct))
                     }
 
                 } else {
-//                    btnVerify.isEnabled = true
+                    dialog?.dismiss()
+                    btnVerify.isEnabled = true
                     Toast.makeText(this, getString(R.string.verification_code_is_not_correct), Toast.LENGTH_SHORT).show()
                 }
             }
@@ -217,9 +225,12 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             override fun onVerificationCompleted(credential: PhoneAuthCredential) {
 //                btnVerify.isEnabled = true
 //                mCredential = credential
-                signInWithPhoneAuthCredential(credential, this@VerificationActivity, auth)
 
                 dialog?.dismiss()
+
+                signInWithPhoneAuthCredential(credential, this@VerificationActivity, auth)
+
+
                 Log.d("TestingFirebase ", " onVerificationCompleted " + credential.smsCode.toString() + " +  " + credential.provider.toString())
 
 
@@ -279,105 +290,108 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             fragmentActivity: androidx.fragment.app.FragmentActivity,
             auth: FirebaseAuth
     ) {
-        auth.signInWithCredential(credential)
-                .addOnCompleteListener(fragmentActivity) { task ->
 
-                    Log.d("TestingFirebase ", " 3 SignInWihPhoneAuthCredential Triggered")
+        auth.signInWithCredential(credential).addOnCompleteListener(fragmentActivity) { task ->
 
-                    if (task.exception is FirebaseAuthInvalidCredentialsException) {
-                        Toast.makeText(
-                                fragmentActivity,
-                                getString(R.string.verification_code_entered_is_invalid),
-                                Toast.LENGTH_LONG
-                        ).show()
-                        Log.d("TestingFirebase ", " 3 SignInWihPhoneAuthCredential failed1")
 
-                        return@addOnCompleteListener
+            dialog?.dismiss()
 
-                    }
+            Log.d("TestingFirebase ", " 3 SignInWihPhoneAuthCredential Triggered")
 
-                    if (!task.isSuccessful) {
-                        Log.d("TestingFirebase ", " 3 SignInWihPhoneAuthCredential failed2")
-                        Toast.makeText(fragmentActivity, "Failed", Toast.LENGTH_LONG).show()
-                        return@addOnCompleteListener
-                    }
-                    Log.d("TestingFirebase ", " 3 SignInWihPhoneAuthCredential success")
+            if (task.exception is FirebaseAuthInvalidCredentialsException) {
+                Toast.makeText(
+                        fragmentActivity,
+                        getString(R.string.verification_code_entered_is_invalid),
+                        Toast.LENGTH_LONG
+                ).show()
+                Log.d("TestingFirebase ", " 3 SignInWihPhoneAuthCredential failed1")
 
-                    userDetails.verified = true
+                return@addOnCompleteListener
+
+            }
+
+            if (!task.isSuccessful) {
+                Log.d("TestingFirebase ", " 3 SignInWihPhoneAuthCredential failed2")
+                Toast.makeText(fragmentActivity, "Failed", Toast.LENGTH_LONG).show()
+                return@addOnCompleteListener
+            }
+            Log.d("TestingFirebase ", " 3 SignInWihPhoneAuthCredential success")
+
+            userDetails.verified = true
+            PrefsUtils.setUserInfo(userDetails, this)
+            Log.d("TestingVerified ", "verified " + PrefsUtils.getUserInfo(this).verified.toString())
+
+
+
+            if (userDetails.isChangingPhone) {
+                userDetails.isChangingPhone = false
+                PrefsUtils.setUserInfo(userDetails, this@VerificationActivity)
+
+                hideKeyboard(this)
+                val request = ChangePhoneRequest(newPhoneNumber = "+$newCountryCode$newPhoneNumberWithoutCountryCode", userType = 2, fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
+                authViewModel.newChangePhoneNumber(request)
+                authViewModel.newChangePhoneNumberLiveData.observe(this, Observer {
+                    userDetails.accessToken = it.response.access_token
+                    userDetails.refreshToken = it.response.refreshToken
+                    userDetails.isComplete = it.response.isComplete
+                    userDetails.isActivated = it.response.isActivated
+                    userDetails.isSuspended = it.response.isSuspended
+                    userDetails.hasPassword = it.response.hasPassword
+                    userDetails.phoneNumber = "+$newCountryCode$newPhoneNumberWithoutCountryCode"
+                    userDetails.numberWithoutCountryCode = newPhoneNumberWithoutCountryCode!!
+                    userDetails.countryCode = newCountryCode!!
                     PrefsUtils.setUserInfo(userDetails, this)
-                    Log.d("TestingVerified ", "verified " + PrefsUtils.getUserInfo(this).verified.toString())
+
+                    FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, "+$newCountryCode$newPhoneNumberWithoutCountryCode")
 
 
+                    NashmiApplication.accessToken = it.response.access_token
+                    NashmiApplication.refreshToken = it.response.refreshToken
+                    FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
+                    FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+                    hideKeyboard(this)
 
-                    if (userDetails.isChangingPhone) {
-                        userDetails.isChangingPhone = false
-                        PrefsUtils.setUserInfo(userDetails, this@VerificationActivity)
-
-                        hideKeyboard(this)
-                        val request = ChangePhoneRequest(newPhoneNumber = "+$newCountryCode$newPhoneNumberWithoutCountryCode", userType = 2, fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
-                        authViewModel.newChangePhoneNumber(request)
-                        authViewModel.newChangePhoneNumberLiveData.observe(this, Observer {
-                            userDetails.accessToken = it.response.access_token
-                            userDetails.refreshToken = it.response.refreshToken
-                            userDetails.isComplete = it.response.isComplete
-                            userDetails.isActivated = it.response.isActivated
-                            userDetails.isSuspended = it.response.isSuspended
-                            userDetails.hasPassword = it.response.hasPassword
-                            userDetails.phoneNumber = "+$newCountryCode$newPhoneNumberWithoutCountryCode"
-                            userDetails.numberWithoutCountryCode = newPhoneNumberWithoutCountryCode!!
-                            userDetails.countryCode = newCountryCode!!
-                            PrefsUtils.setUserInfo(userDetails, this)
-
-                            FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, "+$newCountryCode$newPhoneNumberWithoutCountryCode")
-
-
-                            NashmiApplication.accessToken = it.response.access_token
-                            NashmiApplication.refreshToken = it.response.refreshToken
-                            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
-                            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
-                            hideKeyboard(this)
-
-                            try {
-                                AuthCustomDialog().showDialog(
-                                        this,
-                                        CHANGE_PHONE_NUMBER
-                                )
-                                Handler().postDelayed({
-                                    finish()
-                                }, TWO_SECOND)
-                            } catch (exception: Exception) {
-                                finish()
-                            }
-                        })
-                        return@addOnCompleteListener
-                    }
-                    login()
-
-                    if (userDetails.isForgetPassword) {
-                        startActivity(Intent(this, CreatePasswordActivity::class.java))
-                        finish()
-                        return@addOnCompleteListener
-                    }
-
-                    if (!userDetails.isComplete) {
-                        startActivity(Intent(this, CompleteProfileActivity::class.java))
-                        finish()
-                        return@addOnCompleteListener
-                    }
-
-                    if (!PrefsUtils.getUserInfo(this).hasPassword || PrefsUtils.getUserInfo(this).isForgetPassword) {
-                        startActivity(Intent(this, CreatePasswordActivity::class.java))
-                        finish()
-                        return@addOnCompleteListener
-                    }
-
-
-                    if (PrefsUtils.getUserInfo(this).hasPassword && !PrefsUtils.getUserInfo(this).isForgetPassword) {
-                        startActivity(Intent(this, SetPasswordActivity::class.java))
+                    try {
+                        AuthCustomDialog().showDialog(
+                                this,
+                                CHANGE_PHONE_NUMBER
+                        )
+                        Handler().postDelayed({
+                            finish()
+                        }, TWO_SECOND)
+                    } catch (exception: Exception) {
                         finish()
                     }
+                })
+                return@addOnCompleteListener
+            }
+            login()
 
-                }
+            if (userDetails.isForgetPassword) {
+                startActivity(Intent(this, CreatePasswordActivity::class.java))
+                finish()
+                return@addOnCompleteListener
+            }
+
+            if (!userDetails.isComplete) {
+                startActivity(Intent(this, CompleteProfileActivity::class.java))
+                finish()
+                return@addOnCompleteListener
+            }
+
+            if (!PrefsUtils.getUserInfo(this).hasPassword || PrefsUtils.getUserInfo(this).isForgetPassword) {
+                startActivity(Intent(this, CreatePasswordActivity::class.java))
+                finish()
+                return@addOnCompleteListener
+            }
+
+
+            if (PrefsUtils.getUserInfo(this).hasPassword && !PrefsUtils.getUserInfo(this).isForgetPassword) {
+                startActivity(Intent(this, SetPasswordActivity::class.java))
+                finish()
+            }
+
+        }
 
     }
 
