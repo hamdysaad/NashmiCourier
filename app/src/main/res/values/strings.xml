@@ -568,6 +568,7 @@
     <string name="anErrorOccured">An erro occured</string>
     <string name="poorConnectionPleaseTryAgain">Poor connection, Do you want resend?</string>
     <string name="cant_cancel_order">Can\'t cancel order</string>
+    <string name="no_phone_number">No phone number found</string>
 
 
 </resources>

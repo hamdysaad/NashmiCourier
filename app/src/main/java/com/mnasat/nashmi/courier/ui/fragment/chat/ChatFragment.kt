@@ -295,7 +295,14 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     @SuppressLint("ClickableViewAccessibility")
     private fun assignOnClicks() {
         btn_call_driver_chat_screen.setOnClickListener {
-            makeCallInFragment(requireActivity(), orderDetails?.buyerInfo?.phoneNumber!!, this@ChatFragment)
+
+            if(orderDetails?.buyerInfo?.phoneNumber.isNullOrEmpty()){
+                doToast(requireContext() , getString(R.string.no_phone_number))
+                return@setOnClickListener
+            }
+
+
+            orderDetails?.buyerInfo?.phoneNumber?.let { it1 -> makeCallInFragment(requireActivity(), it1, this@ChatFragment) }
 
         }
 
@@ -418,11 +425,13 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     }
 
+    @SuppressLint("SetTextI18n")
     private fun assignViews() {
         tvOwnerName.text = orderDetails?.buyerInfo?.fullName
-        tvRate.text = round(orderDetails?.buyerInfo?.rate?.toFloat()!!, 1).toString()
+        tvRate.text = round(orderDetails?.buyerInfo?.rate ?: 0f , 1).toString()
         if (!orderDetails?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(orderDetails?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading)
+
         tvCost.text = orderDetails?.finalTotal?.toString() + " " + getString(R.string.SAR)
     }
 
@@ -439,14 +448,14 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     private fun listenChatActions() {
 
 
-        view__select_image_chat!!.setOnClickListener {
+        view__select_image_chat?.setOnClickListener {
             openPickupImageDialog(this, requireActivity())
             include_order_chat_actions.visibility = View.GONE
         }
 
 
 
-        view__cancel_order_chat!!.setOnClickListener {
+        view__cancel_order_chat?.setOnClickListener {
             val cancelOrderDialog = CancelOrderDialog()
             cancelOrderDialog.showDialog(
                     requireActivity(),
@@ -470,9 +479,19 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             )
         }
 
-        view__share_location_chat!!.setOnClickListener {
+        view__share_location_chat?.setOnClickListener {
             sendLocation()
         }
+
+        view__make_complain_chat?.setOnClickListener {
+            navigateToComplain()
+        }
+    }
+
+    private fun navigateToComplain() {
+        val activity = activity
+        if(activity is MainActivity)
+            activity.navigateToComplainCurrentOrder(orderDetails?.orderNumber , orderDetails?.id , orderDetails?.orderType)
     }
 
     private fun sendLocation() {
