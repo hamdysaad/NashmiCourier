@@ -46,8 +46,10 @@ class MainFragment : BaseFragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-
         instance = this
+
+        runningOrderVM.runningOrdersLiveData.value = null
+
         return inflater.inflate(R.layout.fragment_main, container, false)
     }
 
@@ -85,15 +87,13 @@ class MainFragment : BaseFragment() {
 
         runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner , Observer {
             hideDialogLoading()
-
+            it ?: return@Observer
             switchConnect(!it.response.isNullOrEmpty())
-
-
         })
 
 
         model.changeDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
-            if (it.response == null)
+            if (it?.response == null)
                 return@Observer
 
             MainActivity.instance!!.isConnected = it.response.isOnline

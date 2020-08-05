@@ -47,7 +47,7 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
     val isDriverActiveLiveData = MutableLiveData<IsActiveResponse>()
     val isDriveActiveError = MutableLiveData<Int>()
     val orderQueueLiveData = MutableLiveData<List<QueueItem>>()
-    val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
+    val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse?>()
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMessage = MutableLiveData<String>()
 

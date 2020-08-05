@@ -45,12 +45,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
 
-    override fun initUI(savedInstanceState: Bundle?) {
-        super.initUI(savedInstanceState)
-
-
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -96,6 +90,9 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
 
         runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
+
+            it ?: return@Observer
+
             orders.clear()
 
             swipeRefreshLayout.isRefreshing = false

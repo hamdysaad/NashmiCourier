@@ -22,7 +22,7 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
     val messageBadgesCount = MutableLiveData<HashMap<String , ArrayList<MessageResponse>>>()
 
 
-    val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse>()
+    val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse?>()
 
     val errorMessage = MutableLiveData<String>()
 
