@@ -176,7 +176,6 @@
                     android:background="@drawable/black_oval"
                     android:contentDescription="@null"
                     android:paddingBottom="5dp"
-                    android:elevation="3dp"
                     app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
                     app:layout_constraintEnd_toStartOf="@id/ibCallRunningOrder"
                     app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
