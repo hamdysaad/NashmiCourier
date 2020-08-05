@@ -21,6 +21,7 @@ import kotlinx.android.synthetic.main.fragment_notifications.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 
 class NotificationsFragment : BaseFragment(),
@@ -46,28 +47,31 @@ class NotificationsFragment : BaseFragment(),
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
         initRecyclerView()
-
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             if (MainActivity.instance!!.navController != null)
                 MainActivity.instance!!.navController?.popBackStack()
         })
+
+
         GlobalScope.launch(Dispatchers.Main) {
-            if (!isInternetConnected(requireContext())) {
-                include_no_notifications_fragment.visibility = View.GONE
-                rv_notifications_fragments.visibility = View.GONE
-                include_no_internet_notifications_fragment.visibility = View.VISIBLE
-                return@launch
-            }
 
+            checkInternetConnection(
+                    action = {
 
-            model.extractedItems.postValue(mutableMapOf())
-            Log.d("TestingNotify ", "getNotifications")
+                        model.extractedItems.postValue(mutableMapOf())
+                        Timber.d("getNotifications")
+                        model.isRequesting.value = true
+                        showDialogLoading()
+                        model.getNotifications()
 
-            model.isRequesting.value = true
-            model.getNotifications()
+                    },
+                    onDisconnected = {
+                        include_no_internet_notifications_fragment.visibility = View.GONE
+                        rv_notifications_fragments.visibility = View.GONE
+                        include_no_internet_notifications_fragment.visibility = View.VISIBLE
+                    })
         }
 
         if (view != null) {
@@ -77,15 +81,18 @@ class NotificationsFragment : BaseFragment(),
         }
 
         model.extractedItems.observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
             if (it.isEmpty()) {
-                include_no_notifications_fragment.visibility = View.VISIBLE
+                include_no_internet_notifications_fragment.visibility = View.VISIBLE
                 rv_notifications_fragments.visibility = View.GONE
                 include_no_internet_notifications_fragment.visibility = View.GONE
                 return@Observer
             }
             Log.d("TestingNotifi ", "size " + it.size)
             mAdapterNotification.setNotifications(it)
-            include_no_notifications_fragment.visibility = View.GONE
+            include_no_internet_notifications_fragment.visibility = View.GONE
             rv_notifications_fragments.visibility = View.VISIBLE
 
             include_no_internet_notifications_fragment.visibility = View.GONE

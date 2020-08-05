@@ -21,4 +21,14 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseActivity<T>(
         action?.invoke()
     }
 
+    fun checkInternetConnection(action: (() -> Unit)? , onDisconnected : (() -> Unit)? ) {
+        if (!checkInternet(this)) {
+            doToast(this, getString(R.string.no_internet_connection))
+            onDisconnected?.invoke()
+            return
+        }
+
+        action?.invoke()
+    }
+
 }

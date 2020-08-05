@@ -939,6 +939,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 val order = orderProcessViewModel.orderModel
 
+                navigateToOrderDetailsActivity(order?.id)
+
+                /*
 
                 //IF ORDER TYPE MERCHANT OR SERVE OR PACKAGE , SHOW INVOICE
                 if (order?.orderType == OrderType.MERCHANT.type ||
@@ -955,7 +958,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
 
                 if (!needInvoice())
-                    navigateToOrderDetailsActivity(order?.id)
+                    navigateToOrderDetailsActivity(order?.id)*/
+
 
             }
 

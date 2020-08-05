@@ -24,6 +24,18 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
         }
     }
 
+    fun checkInternetConnection(action :( () -> Unit)? = null , onDisconnected : (() -> Unit)?= null ) {
+
+        activity?.let {
+
+            it.runOnUiThread {
+                if (activity is CourierAppBaseActivity<*>) {
+                    (activity as CourierAppBaseActivity<*> ).checkInternetConnection( action = action , onDisconnected =  onDisconnected)
+                }
+            }
+        }
+    }
+
     fun showOrderNotFoundError(){
         doToast(requireActivity() , getString(R.string.orderNotFound))
     }

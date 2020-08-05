@@ -6,22 +6,31 @@
     android:layout_height="match_parent">
 
 
-    <include
+  <!--  <include
         android:id="@+id/include_no_notifications_fragment"
         layout="@layout/layout_no_internet_connection"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone" />
+        android:visibility="gone" />-->
 
 
-    <include
+    <FrameLayout
         android:id="@+id/include_no_internet_notifications_fragment"
-        layout="@layout/layout_no_internet_connection"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent" >
+
+        <include
+            layout="@layout/layout_no_internet_connection"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </FrameLayout>
 
 
     <androidx.recyclerview.widget.RecyclerView
