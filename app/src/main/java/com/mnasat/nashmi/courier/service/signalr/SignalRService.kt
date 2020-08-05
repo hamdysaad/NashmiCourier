@@ -32,31 +32,26 @@ class SignalRService {
     private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
     val receivedOrder by lazy { MutableLiveData<OrderModel?>() }
-
     val receiveMessage by lazy { MutableLiveData<JsonObject?>() }
-
     val orderStatusUpdated by lazy { MutableLiveData<Resource<OrderModel?>>() }
-
-    val orderHitMap by lazy { PublishSubject.create<JsonObject>() }
-    val orderDecline by lazy { PublishSubject.create<JsonObject>() }
-
+    val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
+    val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
     val orderDismissed by lazy { MutableLiveData<String?>() }
     val orderedCanceled by lazy { MutableLiveData<String?>() }
-
     val storeOrderCanceled by lazy { MutableLiveData<String?>() }
     val invoiceIssued by lazy { MutableLiveData<Resource<JsonObject?>>() }
-    val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject>() }
+    val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject?>() }
     val closeOrderBySystem by lazy { MutableLiveData<String?>() }
-    val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject>() }
-    val receiveListQueue by lazy { PublishSubject.create<JsonObject>() }
+    val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject?>() }
+    val receiveListQueue by lazy { PublishSubject.create<JsonObject?>() }
     val removeOrderFromListQueue by lazy { MutableLiveData<String?>() }
     val itemAddedToListQueue by lazy { MutableLiveData<JsonObject?>() }
     val addToOrderQueue by lazy { MutableLiveData<OrderModel?>() }
     val addToHitMap by lazy { MutableLiveData<MutableMap<String, LatLng>?>() }
     val driverAcceptedOrder by lazy { MutableLiveData<Resource<Boolean?>>() }
-    val userOrderDeliveredConfirmation by lazy { MutableLiveData<JsonObject>() }
+    val userOrderDeliveredConfirmation by lazy { MutableLiveData<JsonObject?>() }
     val userOrderPaymentTypeUpdated by lazy { MutableLiveData<JsonObject?>() }
-    val userOrderPaidConfirmation by lazy { MutableLiveData<JsonObject>() }
+    val userOrderPaidConfirmation by lazy { MutableLiveData<JsonObject?>() }
 
 
     companion object {
@@ -71,9 +66,7 @@ class SignalRService {
             if (instance == null) {
                 Timber.e("getInstance")
                 instance = SignalRService()
-                GlobalScope.launch(Dispatchers.IO) {
-                    instance?.openSocket()
-                }
+                instance?.reconnect()
             }
 
             return instance
@@ -259,6 +252,16 @@ class SignalRService {
 
     private fun isInvokeError(): Boolean {
         return isSoketError
+    }
+
+    fun reconnect() {
+        GlobalScope.launch(Dispatchers.IO) {
+            instance?.openSocket()
+        }
+    }
+
+    fun stopSocket() {
+        hubConnection?.stop()
     }
 
 }

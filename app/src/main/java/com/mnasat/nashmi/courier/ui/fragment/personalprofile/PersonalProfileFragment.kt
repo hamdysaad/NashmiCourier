@@ -46,10 +46,16 @@ import kotlinx.android.synthetic.main.fragment_personal_profile.ivIdPhoto
 import kotlinx.android.synthetic.main.fragment_personal_profile.ivLicencePhoto
 import kotlinx.android.synthetic.main.fragment_personal_profile.iv_profile
 import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.tajchert.nammu.Nammu
 
 
 class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
+
+
+    val model : MainActivityViewModel by viewModel()
+
+
     override fun onClick(v: View?) {
         when (v) {
             phoneNumberContainer -> {
@@ -225,7 +231,6 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     private fun getProfile() {
         if(user.name.isEmpty() || user.email.isEmpty() || user.gender.isEmpty() || user.profilePictureUrl.isEmpty() || user.nationalId.isEmpty())
         {
-            val model = MainActivityViewModel()
             model.getUser()
             model.profileInfo.observe(this, Observer {
                 saveLocal(it)

@@ -32,7 +32,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         orderPaidConfirmation.addSource(isPaidConfirmation){
 
-            val isPaid = it.getAsJsonPrimitive("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
+            val isPaid = it?.getAsJsonPrimitive("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
 
             if(isPaid){
                 currentStep?.orderModel?.isPaid = true
@@ -54,7 +54,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation){
 
-            val isDelivered = it.get("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
+            val isDelivered = it?.get("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
 
             if(isDelivered){
                 currentStep?.orderModel?.isDelivered = true

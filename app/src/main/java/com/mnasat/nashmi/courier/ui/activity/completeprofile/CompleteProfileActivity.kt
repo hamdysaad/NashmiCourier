@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import kotlinx.android.synthetic.main.toolbar_signup.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import java.io.File
@@ -73,7 +74,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     var citiesList: List<RegionResponse>? = null
 
 
-    lateinit var mainActivityViewModel: MainActivityViewModel
+    val mainActivityViewModel: MainActivityViewModel by viewModel()
     private lateinit var viewModel: SplashActivityViewModel
     private lateinit var authViewModel: AuthViewModel
     private lateinit var model: CompleteProfileViewModel
@@ -94,7 +95,6 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         userDetails = PrefsUtils.getUserInfo(this)
 
         model = ViewModelProviders.of(this).get(CompleteProfileViewModel::class.java)
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
 

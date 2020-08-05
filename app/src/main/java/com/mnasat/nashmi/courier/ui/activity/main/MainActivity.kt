@@ -195,18 +195,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         try {
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
-//            launchService()
-            //   launchServiceThroughBroadcast()
-
             Handler().postDelayed({
                 when (notificationType) {
                     NotificationType.CHAT_MESSAGE -> {
-                        isNotificationChat = true
-                        val args = Bundle().apply {
-                            putString(ORDER_ID , intent?.getStringExtra(ORDER_ID))
+
+                        val orderId = intent?.getStringExtra(ORDER_ID)
+
+                        if(!orderId.isNullOrEmpty()){
+                            isNotificationChat = true
+                            val args = Bundle().apply {
+                                putString(ORDER_ID , orderId)
+                            }
+                            args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
+                            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                         }
-                        args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
-                        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                     }
 
                     /*NotificationType.INTERCOM_NOTIFICATION -> {
@@ -409,6 +411,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContentView(R.layout.activity_main)
         instance = this
 

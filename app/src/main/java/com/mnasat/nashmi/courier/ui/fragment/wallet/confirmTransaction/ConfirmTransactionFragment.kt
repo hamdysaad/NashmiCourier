@@ -27,6 +27,7 @@ import kotlinx.android.synthetic.main.item_bank_accounts.view.tvBankName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class ConfirmTransactionFragment : BaseFragment() {
@@ -36,7 +37,7 @@ class ConfirmTransactionFragment : BaseFragment() {
     var walletValue: Double = 0.0
     var amount = ""
     var chosenBank: Item? = null
-    private val mainActivityViewModel by viewModels<MainActivityViewModel>()
+    private val mainActivityViewModel : MainActivityViewModel by viewModel()
     private val walletViewModel by viewModels<WalletViewModel>()
     var showDialog = false
     lateinit var rootview: View

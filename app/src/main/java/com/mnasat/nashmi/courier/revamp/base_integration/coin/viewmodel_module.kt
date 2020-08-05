@@ -27,7 +27,7 @@ val viewModelModule = module {
     viewModel { IssueInvoiceViewModel(get()) }
     viewModel { OrderPanelViewModel(get() , get()) }
     viewModel { MainFragmentViewModel(get() , get()) }
-    viewModel { MainActivityViewModel() }
+    viewModel { MainActivityViewModel(get()) }
     viewModel { OrderDetailsViewModel(get()) }
     viewModel { HomeViewModel() }
     viewModel { MapOrderDetailsViewModel(get(), get() , get()) }

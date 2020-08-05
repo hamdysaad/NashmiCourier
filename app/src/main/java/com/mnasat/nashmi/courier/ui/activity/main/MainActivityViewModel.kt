@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +16,7 @@ import kotlinx.coroutines.launch
 import retrofit2.Call
 import retrofit2.Callback
 
-class MainActivityViewModel : ViewModel() {
+class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
 
     var mainActivityRepo = MainActivityRepo()
     var driverStateResponse = GetDriverOrderStatesResponse()
@@ -25,6 +26,14 @@ class MainActivityViewModel : ViewModel() {
     var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
 
+
+    init {
+        reconnectSocket()
+    }
+
+    private fun reconnectSocket() {
+        signalRService.reconnect()
+    }
 
 
     fun getDriverStates(orderId:String) {
@@ -96,6 +105,8 @@ class MainActivityViewModel : ViewModel() {
     override fun onCleared() {
         super.onCleared()
         myJob?.cancel()
+
+        signalRService.stopSocket()
     }
 
 

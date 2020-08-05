@@ -51,14 +51,13 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
     private  val model: IssueInvoiceViewModel by viewModel()
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String = ""
-    lateinit var mainActivityViewModel: MainActivityViewModel
+    val mainActivityViewModel: MainActivityViewModel by viewModel()
 
 
     var v: View? = null
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         v = inflater.inflate(R.layout.layout_put_price, container, false)
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
 
         Nammu.init(activity)
         askForWriteToExternalStoragePermission(requireActivity())

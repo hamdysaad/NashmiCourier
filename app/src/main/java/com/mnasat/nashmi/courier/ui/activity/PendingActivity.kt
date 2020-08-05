@@ -28,12 +28,13 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_pending.*
 import kotlinx.android.synthetic.main.custom_toolbar.view.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class PendingActivity : BaseActivity(), View.OnClickListener {
 
     var isSuspended: String = ""
     private lateinit var model: SettingViewModel
-    lateinit var mainActivityViewModel: MainActivityViewModel
+    val mainActivityViewModel: MainActivityViewModel by viewModel()
     private lateinit var viewModel: SplashActivityViewModel
     var user: User = User()
 
@@ -41,7 +42,6 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pending)
         model = ViewModelProviders.of(this).get(SettingViewModel::class.java)
-        mainActivityViewModel = ViewModelProviders.of(this).get(MainActivityViewModel::class.java)
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
 
         val intent = intent
