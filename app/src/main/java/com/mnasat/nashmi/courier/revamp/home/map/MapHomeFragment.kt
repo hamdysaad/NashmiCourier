@@ -132,8 +132,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             clientProfilePic = identityURL + user.profilePictureUrl
         }
 
-        tvTotalCost.text = (orderModel.deliveryFee ?: 0.0 + (orderModel.extraStoreFee
-                ?: 0.0) + orderModel.extraFee.toInt()).toString()
+        tvTotalCost.text = orderModel.finalTotal?.toString()
 
         if (orderModel.distance != null) {
             val calculatedPlaceDistance = round(orderModel.distance.toFloat(), 1)

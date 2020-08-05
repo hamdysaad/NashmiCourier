@@ -36,7 +36,7 @@ class OrderPanelAdapterV1(
             tvNameQueueItem.text = item?.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
-            tvDeliveryFee.text = item?.calculateDeliveryFee()
+            tvDeliveryFee.text = item?.finalTotal?.toString()
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
 
