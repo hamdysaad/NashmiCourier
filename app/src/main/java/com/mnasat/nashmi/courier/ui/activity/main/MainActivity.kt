@@ -2,11 +2,13 @@ package com.mnasat.nashmi.courier.ui.activity.main
 
 /*import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes*/
+//import io.sentry.core.Sentry
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
+import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Build
@@ -93,7 +95,6 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -423,6 +424,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         job = Job()
 
+        detectSoundSettings()
+
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
 //        initIntercomUserData()
@@ -479,6 +482,18 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         //     launchServiceThroughBroadcast()
 
+    }
+
+    private fun detectSoundSettings() {
+        val am: AudioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+        when (am.ringerMode) {
+            AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE ->
+                if (NotificationUtils.shouldOpenNotificationSettings(this@MainActivity))
+                    openAccessNotification(this@MainActivity)
+               
+
+        }
     }
 
 
@@ -596,7 +611,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onResume() {
         super.onResume()
         isAppInForeground = true
-
+        if (!NotificationUtils.shouldOpenNotificationSettings(this@MainActivity))
+            disableDoNotDisturbMode(this@MainActivity)
         try {
             LocalBroadcastManager
                     .getInstance(this)

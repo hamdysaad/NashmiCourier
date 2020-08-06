@@ -173,6 +173,7 @@ const val CHAT_SESSION_DATA: String = "chat_session_data"
 var IS_PROFILE_COMPLETED: String = "is_profile_completed"
 const val REQUEST_NETWORK_PERMISSIONS = 1001
 const val REQUEST_CALL_PERMISSIONS = 1
+const val ACCESS_NOTIFICATIONS_POLICY = 125
 const val SELECT_IMAGE = 600
 const val ISSUING_INVOICE = 620
 const val SHARE_LOCATION = 630

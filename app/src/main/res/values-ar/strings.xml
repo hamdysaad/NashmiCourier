@@ -587,6 +587,8 @@
     <string name="paid_with_cash">"يتم دفع الفاتورة كاش"</string>
     <string name="paid_with_wallet">تم الدفع عن طريق تحويل من محفظة العميل</string>
     <string name="paid_with_bank">"تم الدفع عن طريق تحويل بنكي من قِبل العميل"</string>
+    <string name="access_do_not_disturb">Allow Shgardia to notify through Do not disturb mode?</string>
+    <string name="disable_do_not_disturb">Disable not disturb mode, to play notifications sounds ?</string>
 
 
 </resources>

@@ -1,55 +1,54 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.app.Activity
-import android.app.AlarmManager
+import android.app.AlertDialog
 import android.app.Application
-import android.app.PendingIntent
-import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import androidx.annotation.ColorRes
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import androidx.core.content.ContextCompat
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
-import android.view.View
-import android.view.WindowManager
-import android.widget.TextView
-import android.widget.Toast
-import com.firebase.ui.auth.AuthUI
-import com.google.firebase.auth.PhoneAuthProvider
-import com.mnasat.nashmi.courier.BuildConfig
-import com.mnasat.nashmi.courier.R
-import java.util.*
-import java.util.concurrent.TimeUnit
 import android.util.Base64
 import android.util.LayoutDirection
 import android.util.Log
 import android.view.KeyEvent
+import android.view.View
+import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
+import android.widget.TextView
+import android.widget.Toast
+import androidx.annotation.ColorRes
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
+import com.firebase.ui.auth.AuthUI
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.mnasat.nashmi.courier.BuildConfig
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkCallPermissionInFragment
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasCallPermission
 import java.io.ByteArrayOutputStream
-import kotlin.system.exitProcess
+import java.util.*
+import java.util.concurrent.TimeUnit
 
 
 fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
@@ -87,6 +86,63 @@ fun disableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
     activity.window!!.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
 
 
+}
+
+fun openAccessNotification(activity: Activity) {
+    // Initialize a new instance of
+    val builder = AlertDialog.Builder(activity)
+
+    // Set the alert dialog title
+    builder.setTitle(activity.getString(R.string.app_name))
+
+    // Display a message on alert dialog
+    builder.setMessage(activity.getString(R.string.access_do_not_disturb))
+
+    // Set a positive button and its click listener on alert dialog
+    builder.setPositiveButton(activity.getString(R.string.confirm)) { dialog, which ->
+        NotificationUtils.openNotificationsSettings(activity)
+    }
+
+
+    // Display a neutral button on alert dialog
+    builder.setNeutralButton(activity.getString(R.string.cancel)) { dialog, _ ->
+        dialog.dismiss()
+    }
+
+    // Finally, make the alert dialog using builder
+    val dialog: AlertDialog = builder.create()
+
+    // Display the alert dialog on app interface
+    dialog.show()
+}
+
+fun disableDoNotDisturbMode(activity: Activity) {
+    // Initialize a new instance of
+    val builder = AlertDialog.Builder(activity)
+
+    // Set the alert dialog title
+    builder.setTitle(activity.getString(R.string.app_name))
+
+    // Display a message on alert dialog
+    builder.setMessage(activity.getString(R.string.disable_do_not_disturb))
+
+    // Set a positive button and its click listener on alert dialog
+    builder.setPositiveButton(activity.getString(R.string.confirm)) { dialog, which ->
+        val am: AudioManager = activity.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        am.ringerMode = AudioManager.RINGER_MODE_NORMAL
+    }
+
+
+    // Display a neutral button on alert dialog
+    builder.setNeutralButton(activity.getString(R.string.cancel)) { dialog, _ ->
+        dialog.dismiss()
+    }
+
+    // Finally, make the alert dialog using builder
+    val dialog: AlertDialog = builder.create()
+
+    // Display the alert dialog on app interface
+    dialog.show()
 }
 
 
@@ -188,6 +244,7 @@ fun hideKeyboard(activity: Activity) {
         )
     }
 }
+
 fun switchLanguage(activity: Activity?) {
     var langCode = ""
 
@@ -346,6 +403,7 @@ fun makeCall(activity: Activity, phoneNumber: String?) {
         return
     }
 }
+
 fun makeCallInFragment(activity: Activity, phoneNumber: String?, fragment: Fragment) {
 
     if (checkCallPermissionInFragment(activity, fragment)) {
@@ -356,6 +414,7 @@ fun makeCallInFragment(activity: Activity, phoneNumber: String?, fragment: Fragm
         return
     }
 }
+
 fun setAppViewDirection(): Int {
     var layoutDirection = 0
     if (Locale.getDefault().language == "en") {
