@@ -412,12 +412,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var tvUserName: TextView? = null
     var clChangeLang: ConstraintLayout? = null
     var clNameHeader: ConstraintLayout? = null
+    lateinit var am: AudioManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         instance = this
-
+       am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         orderProcessViewModel = ViewModelProviders.of(this).get(OrderProcessViewModel::class.java)
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
         authViewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
@@ -485,13 +486,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun detectSoundSettings() {
-        val am: AudioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
         when (am.ringerMode) {
             AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE ->
                 if (NotificationUtils.shouldOpenNotificationSettings(this@MainActivity))
                     openAccessNotification(this@MainActivity)
-               
+
 
         }
     }
@@ -611,8 +611,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onResume() {
         super.onResume()
         isAppInForeground = true
-        if (!NotificationUtils.shouldOpenNotificationSettings(this@MainActivity))
-            disableDoNotDisturbMode(this@MainActivity)
+
+
+        when (am.ringerMode) {
+            AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE ->
+                if (!NotificationUtils.shouldOpenNotificationSettings(this@MainActivity))
+                    disableDoNotDisturbMode(this@MainActivity)
+        }
         try {
             LocalBroadcastManager
                     .getInstance(this)
