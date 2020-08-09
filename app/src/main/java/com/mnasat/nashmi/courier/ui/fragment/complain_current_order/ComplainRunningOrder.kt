@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.complain_current_order
 
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -21,7 +22,9 @@ import com.mnasat.nashmi.courier.ui.dialogs.ComplainCustomDialog
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
+import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import kotlinx.android.synthetic.main.layout_complain_order.*
+import pl.aprilapps.easyphotopicker.EasyImage
 import rx.android.schedulers.AndroidSchedulers
 import java.lang.Exception
 import java.util.concurrent.TimeUnit
@@ -41,7 +44,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
             }
 
             ibCall -> {
-                makeCall(this.requireActivity(), supportCallNumber)
+                makeCallInFragment(this.requireActivity(), supportCallNumber , this)
             }
 
             ibChat -> {
@@ -185,6 +188,15 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
 
     interface OnComplainRunningOrderInteractionListener {
         fun onComplainRunningOrderInteraction()
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        when (requestCode) {
+            REQUEST_CALL_PERMISSIONS -> { call(requireActivity(), orderId) }
+        }
+
     }
 
 }

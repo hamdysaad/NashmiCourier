@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.utilis
 
+import android.Manifest
 import android.app.Activity
 import android.app.AlarmManager
 import android.app.Application
@@ -7,6 +8,7 @@ import android.app.PendingIntent
 import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
@@ -36,6 +38,7 @@ import android.util.Log
 import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
+import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -188,6 +191,7 @@ fun hideKeyboard(activity: Activity) {
         )
     }
 }
+
 fun switchLanguage(activity: Activity?) {
     var langCode = ""
 
@@ -339,23 +343,33 @@ fun restartApp(activity: Application) {
 fun makeCall(activity: Activity, phoneNumber: String) {
 
     if (hasCallPermission(activity)) {
-        val intent = Intent(Intent.ACTION_CALL)
-        intent.data = Uri.parse("tel:$phoneNumber")
-        activity.startActivity(intent)
+        call(activity , phoneNumber)
     } else {
         return
     }
 }
+
 fun makeCallInFragment(activity: Activity, phoneNumber: String, fragment: Fragment) {
 
     if (checkCallPermissionInFragment(activity, fragment)) {
-        val intent = Intent(Intent.ACTION_CALL)
-        intent.data = Uri.parse("tel:$phoneNumber")
-        activity.startActivity(intent)
+        call(activity , phoneNumber)
     } else {
         return
     }
 }
+
+fun call(activity: Activity, phoneNumber: String) {
+
+    val intent = Intent(Intent.ACTION_CALL)
+    intent.data = Uri.parse("tel:$phoneNumber")
+
+    if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+        return
+    }
+    activity.startActivity(intent)
+
+}
+
 fun setAppViewDirection(): Int {
     var layoutDirection = 0
     if (Locale.getDefault().language == "en") {

@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.content.pm.PermissionGroupInfo
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.os.Bundle
@@ -789,7 +790,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         orderDetailsViewModel.getOrderModel()
 
         when (requestCode) {
-            REQUEST_CALL_PERMISSIONS -> makeCallInFragment(requireActivity(), orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber!!, this@ChatFragment)
+            REQUEST_CALL_PERMISSIONS -> orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber?.let { call(requireActivity(), it) }
             REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
             REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
             REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED

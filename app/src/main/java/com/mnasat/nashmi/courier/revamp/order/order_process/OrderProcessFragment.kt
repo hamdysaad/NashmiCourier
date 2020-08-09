@@ -43,6 +43,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
+import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
 import io.sentry.core.Sentry
@@ -51,6 +52,7 @@ import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import pl.aprilapps.easyphotopicker.EasyImage
 import timber.log.Timber
 
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
@@ -996,7 +998,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             ib_call_driver_order_process -> {
 
                 val order = orderProcessViewModel.orderModel
-                makeCall(this.requireActivity(), "" + order?.buyerInfo?.phoneNumber)
+                makeCallInFragment(this.requireActivity(), "" + order?.buyerInfo?.phoneNumber , this)
             }
 
             linearClientGoogleMap -> {
@@ -1116,7 +1118,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
 
             override fun onDialogConfirmed(phoneNumber: String) {
-                makeCall(requireActivity(), phoneNumber)
+                makeCallInFragment(requireActivity(), phoneNumber , this@OrderProcessFragment)
             }
         })
     }
@@ -1275,6 +1277,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     lati = easyWayLocation?.latitude
                     longi = easyWayLocation?.longitude
                 }
+            REQUEST_CALL_PERMISSIONS -> orderProcessViewModel.orderModel?.buyerInfo?.phoneNumber?.let { call(requireActivity(), it) }
+
         }
     }
 
@@ -1297,6 +1301,21 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onUpdateOrderCanceled() {
     }
+
+
+//    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+//        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//
+//        orderDetailsViewModel.getOrderModel()
+//
+//        when (requestCode) {
+//            REQUEST_CALL_PERMISSIONS -> orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber?.let { call(requireActivity(), it) }
+//            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
+//            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
+//            RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED
+//        }
+//
+//    }
 
 
 }
