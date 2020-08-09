@@ -484,7 +484,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     || !isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
                             ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
                     || !isLatLngEmptyOrNull(myLatLng))
-                map?.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 300))
+                map?.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
         }
 
     }
