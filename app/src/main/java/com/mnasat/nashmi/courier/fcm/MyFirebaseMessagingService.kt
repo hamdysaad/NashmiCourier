@@ -112,6 +112,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             sendNotification(remoteMessage)
         }
 
+
     }
 
     private fun typePayment(remoteMessage: RemoteMessage) {
@@ -228,20 +229,29 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
         }
 
-        if (remoteMessage.data["notificationType"] != NotificationType.NEW_ORDER) {
+        if (remoteMessage.data["notificationType"] != NEW_ORDER) {
 
-            withSound = true
-            notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+//            withSound = true
+//            notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+//            try {
+//                setNotificationBuilder(withSound, remoteMessage, pendingIntent)
+//            } catch (e: KotlinNullPointerException) {
+//                e.printStackTrace()
+//            }
+
+            withSound = false
             try {
+                val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.ring_tone_new_order)
+                val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
                 setNotificationBuilder(withSound, remoteMessage, pendingIntent)
-
+                ringTone.play()
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
 
+
         } else if (remoteMessage.data["notificationType"] != PAYMENT) {
             withSound = false
-
             try {
                 val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
                 val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
@@ -310,7 +320,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setLights(Color.RED, 1000, 1000)
                     .setDefaults(DEFAULT_SOUND and DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
                     .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
+
+                    //this addition
                     .setSound(notificationSound)
+
                     .setContentIntent(pendingIntent)
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                     .setPriority(NotificationCompat.PRIORITY_MAX)
