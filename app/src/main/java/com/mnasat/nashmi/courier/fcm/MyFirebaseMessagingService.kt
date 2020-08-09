@@ -63,42 +63,34 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
             NotificationType.COMPENSATION_REQUEST -> {
                 typeCompensationRequest(remoteMessage = remoteMessage)
-                break
             }
 
             NotificationType.CHAT_MESSAGE -> {
                 typeChatMessage()
-                break
             }
 
             CHAT_SUPPORT_MESSAGE -> {
                 typeChatSupportMessage(remoteMessage = remoteMessage)
-                break
             }
 
             ORDER_CANCELED_BY_SYSTEM -> {
                 typeOrderCancelledBySystem()
-                break
             }
 
             NEW_ORDER -> {
                 typeNewOrder(remoteMessage = remoteMessage)
-                break
             }
 
             NotificationType.USER_SUSPENDED -> {
                 typeUserSuspend()
-                break
             }
 
             NotificationType.USER_ACTIVATED -> {
                 typeUserActivated()
-                break
             }
 
             PAYMENT -> {
                 typePayment(remoteMessage = remoteMessage)
-                break
             }
 
         }
