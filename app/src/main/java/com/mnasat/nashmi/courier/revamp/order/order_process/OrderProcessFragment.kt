@@ -160,12 +160,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                             override fun onDialogConfirmed() {
                                 orderProcessViewModel.invokeShowUserConfirmed(order)
                             }
-
                         })
                         return
                     }
 
                     getCurrentLocation {
+
+                        it ?: return@getCurrentLocation
 
                         if (isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
                                         ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
@@ -458,6 +459,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         getCurrentLocation {
 
+            it ?: return@getCurrentLocation
+
             val myLatLng = LatLng(it.latitude, it.longitude)
 
             val builder = LatLngBounds.Builder()
@@ -724,9 +727,18 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     mainActivity?.onBackPressed()
                 }
 
-                else -> showConfirmMessagDialog(it.message
-                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
-                    orderProcessViewModel.resubmitCancelOrder()
+                else -> {
+
+                    if(!checkInternet(requireContext())){
+                        mainActivity?.mainFragmentModel?.refresh()
+                        mainActivity?.onBackPressed()
+                        return@Observer
+                    }
+
+                    showConfirmMessagDialog(it.message
+                            ?: getString(R.string.poorConnectionPleaseTryAgain)) {
+                        orderProcessViewModel.resubmitCancelOrder()
+                    }
                 }
             }
         })
@@ -897,7 +909,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onPositionChanged() {
         Timber.e("onPositionChanged")
-        Toast.makeText(context , "OrderProcess onPositionChanged ${easyWayLocation.toString()}" , Toast.LENGTH_LONG).show() // Todo will be removed
+//        Toast.makeText(context , "OrderProcess onPositionChanged ${easyWayLocation.toString()}" , Toast.LENGTH_LONG).show() // Todo will be removed
 
         easyWayLocation?.let {  easyWayLocation ->
             updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
@@ -998,6 +1010,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             linearStoreGoogleMap -> {
                 val order = orderProcessViewModel.orderModel
                 getCurrentLocation {
+
+                    it ?: return@getCurrentLocation
+
                     loadNavigation(it.latitude, it.longitude, order?.pickupLocation?.latitude, order?.pickupLocation?.longitude)
                 }
             }
@@ -1011,6 +1026,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     OrderStateEnum.SUBMITTED.status -> {
 
                         getCurrentLocation {
+
+                            it ?: return@getCurrentLocation
+
                             loadNavigation(it.latitude, it.longitude, order?.pickupLocation?.latitude, order?.pickupLocation?.longitude)
                         }
                     }
@@ -1262,6 +1280,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun detectLocation() {
         getCurrentLocation {
+            it ?: return@getCurrentLocation
             updateCourierMarker(LatLng(it.latitude, it.longitude))
         }
     }

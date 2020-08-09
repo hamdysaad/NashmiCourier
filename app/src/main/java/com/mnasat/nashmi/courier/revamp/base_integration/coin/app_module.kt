@@ -6,7 +6,6 @@ import com.mnasat.nashmi.courier.revamp.base_integration.auth.Auth
 import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
 import com.mnasat.nashmi.courier.revamp.base_integration.data.AppAPIConfig
 import com.mnasat.nashmi.courier.revamp.base_integration.data.NetworkModule
-import com.mnasat.nashmi.courier.revamp.order.OrderPref
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import org.koin.core.module.Module
@@ -20,8 +19,6 @@ val appModule: Module = module {
     //OrderProcess
     single { OrderProcess(get() , get())}
 
-    //OrderPref
-    single { OrderPref(get()) }
 
 
     single { ApiServiceFactory.getService<ApiService>( AppAPIConfig(get () , get() , get() , get() , get() ,get())) }//ApiService

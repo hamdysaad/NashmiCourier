@@ -26,8 +26,6 @@ class NoInternetConnection : BaseActivity() ,View.OnClickListener{
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_no_internet_connection)
         btnRetry.setOnClickListener(this)
-
-        registerBroadcastReceiver()
     }
 
 
@@ -67,12 +65,22 @@ class NoInternetConnection : BaseActivity() ,View.OnClickListener{
         Log.d(TAG,"onBackPressed")
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onResume() {
+        super.onResume()
+        registerBroadcastReceiver()
+    }
+
+    override fun onPause() {
+        super.onPause()
         try {
             unregisterReceiver(connectivityReceiver)
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+
     }
 }

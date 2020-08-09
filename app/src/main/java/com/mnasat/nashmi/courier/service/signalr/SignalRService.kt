@@ -184,11 +184,16 @@ class SignalRService {
     @Synchronized
     fun onExceptionConnection(it: java.lang.Exception?) {
         Timber.e("onExceptionConnection")
-        if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true) {
-            Timber.e("401 or transport")
-            syncRefreshToken()
-            openSocket()
-        } else openSocket()
+        try {
+            if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true) {
+                Timber.e("401 or transport")
+                syncRefreshToken()
+                openSocket()
+            } else openSocket()
+        }catch (ex : java.lang.Exception){
+            ex.printStackTrace()
+        }
+
     }
 
 
@@ -209,10 +214,9 @@ class SignalRService {
 
         isSoketError = false
 
-        runBlocking {
+        runBlocking(Dispatchers.IO) {
 
             GlobalScope.launch(Dispatchers.IO) {
-
 
                 try {
 
