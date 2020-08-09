@@ -67,7 +67,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         , GoogleMap.OnInfoWindowClickListener {
 
     private var map: GoogleMap? = null
-    private lateinit var easyWayLocation: EasyWayLocation
+    private  var easyWayLocation: EasyWayLocation ? = null
     private var lati: Double? = null
     private var longi: Double? = null
     private var mListener: OnOrderProcessFragmentInteract? = null
@@ -115,7 +115,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     when (order?.orderType) {
                         OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
                             // todo check if invoice is needed and already issued or not and do toast
-                            if ((order.price ?: 0.0) > 0.0)
+                            if ((order.price ?: -1.0) > -1)
                                 defaultChangeStatusBtnBahavoir?.onClick()
                             else
                                 navigatToPutPriceFragment(order)
@@ -772,7 +772,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         assignOnClicks()
         easyWayLocation = EasyWayLocation(activity)
-        easyWayLocation.setListener(this)
+        easyWayLocation?.setListener(this)
 
         //Ger Order ID
         arguments ?: showOrderNotFoundError()
@@ -885,9 +885,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
             } else {
                 try {
-                    easyWayLocation.beginUpdates()
-                    oldLocationLat = easyWayLocation.latitude
-                    oldLocationLong = easyWayLocation.longitude
+                    easyWayLocation?.beginUpdates()
+                    oldLocationLat = easyWayLocation?.latitude
+                    oldLocationLong = easyWayLocation?.longitude
                 } catch (e: SecurityException) {
 
                 }
@@ -897,7 +897,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onPositionChanged() {
         Timber.e("onPositionChanged")
-        updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
+        Toast.makeText(context , "OrderProcess onPositionChanged ${easyWayLocation.toString()}" , Toast.LENGTH_LONG).show() // Todo will be removed
+
+        easyWayLocation?.let {  easyWayLocation ->
+            updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
+        }
+
 
     }
 
@@ -1224,19 +1229,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onResume() {
         super.onResume()
-
-//        orderProcessViewModel.refreshOrder()
-
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
+        easyWayLocation?.beginUpdates()
 
     }
 
     override fun onPause() {
         // stop location updates (saves battery)
-        easyWayLocation.endUpdates()
-        resetChatBadgeMessages()
         super.onPause()
+        easyWayLocation?.endUpdates()
+        resetChatBadgeMessages()
 
     }
 
@@ -1250,9 +1253,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             1001 ->
                 // If request is cancelled, the result arrays are empty.
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    easyWayLocation.beginUpdates()
-                    lati = easyWayLocation.latitude
-                    longi = easyWayLocation.longitude
+                    easyWayLocation?.beginUpdates()
+                    lati = easyWayLocation?.latitude
+                    longi = easyWayLocation?.longitude
                 }
         }
     }
@@ -1266,7 +1269,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             LOCATION_SETTING_REQUEST_CODE ->
-                easyWayLocation.onActivityResult(resultCode);
+                easyWayLocation?.onActivityResult(resultCode);
         }
     }
 
