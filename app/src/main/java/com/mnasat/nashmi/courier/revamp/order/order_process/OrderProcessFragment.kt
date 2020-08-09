@@ -41,6 +41,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
+import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
 import io.sentry.core.Sentry
@@ -50,6 +51,7 @@ import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import pl.aprilapps.easyphotopicker.EasyImage
 import timber.log.Timber
 
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
@@ -66,7 +68,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         , GoogleMap.OnInfoWindowClickListener {
 
     private var map: GoogleMap? = null
-    private lateinit var easyWayLocation: EasyWayLocation
+    private var easyWayLocation: EasyWayLocation? = null
     private var lati: Double? = null
     private var longi: Double? = null
     private var mListener: OnOrderProcessFragmentInteract? = null
@@ -114,7 +116,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     when (order?.orderType) {
                         OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
                             // todo check if invoice is needed and already issued or not and do toast
-                            if ((order.price ?: 0.0) > 0.0)
+                            if ((order.price ?: -1.0) > -1)
                                 defaultChangeStatusBtnBahavoir?.onClick()
                             else
                                 navigatToPutPriceFragment(order)
@@ -159,12 +161,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                             override fun onDialogConfirmed() {
                                 orderProcessViewModel.invokeShowUserConfirmed(order)
                             }
-
                         })
                         return
                     }
 
                     getCurrentLocation {
+
+                        it ?: return@getCurrentLocation
 
                         if (isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
                                         ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
@@ -458,6 +461,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         getCurrentLocation {
 
+            it ?: return@getCurrentLocation
+
             val myLatLng = LatLng(it.latitude, it.longitude)
 
             val builder = LatLngBounds.Builder()
@@ -724,9 +729,18 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     mainActivity?.onBackPressed()
                 }
 
-                else -> showConfirmMessagDialog(it.message
-                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
-                    orderProcessViewModel.resubmitCancelOrder()
+                else -> {
+
+                    if (!checkInternet(requireContext())) {
+                        mainActivity?.mainFragmentModel?.refresh()
+                        mainActivity?.onBackPressed()
+                        return@Observer
+                    }
+
+                    showConfirmMessagDialog(it.message
+                            ?: getString(R.string.poorConnectionPleaseTryAgain)) {
+                        orderProcessViewModel.resubmitCancelOrder()
+                    }
                 }
             }
         })
@@ -772,7 +786,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         assignOnClicks()
         easyWayLocation = EasyWayLocation(activity)
-        easyWayLocation.setListener(this)
+        easyWayLocation?.setListener(this)
 
         //Ger Order ID
         arguments ?: showOrderNotFoundError()
@@ -886,9 +900,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1001)
             } else {
                 try {
-                    easyWayLocation.beginUpdates()
-                    oldLocationLat = easyWayLocation.latitude
-                    oldLocationLong = easyWayLocation.longitude
+                    easyWayLocation?.beginUpdates()
+                    oldLocationLat = easyWayLocation?.latitude
+                    oldLocationLong = easyWayLocation?.longitude
                 } catch (e: SecurityException) {
 
                 }
@@ -898,7 +912,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onPositionChanged() {
         Timber.e("onPositionChanged")
-        updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
+//        Toast.makeText(context , "OrderProcess onPositionChanged ${easyWayLocation.toString()}" , Toast.LENGTH_LONG).show() // Todo will be removed
+
+        easyWayLocation?.let { easyWayLocation ->
+            updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
+        }
+
 
     }
 
@@ -980,7 +999,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             ib_call_driver_order_process -> {
 
                 val order = orderProcessViewModel.orderModel
-                makeCall(this.requireActivity(), "" + order?.buyerInfo?.phoneNumber)
+                makeCallInFragment(this.requireActivity(), "" + order?.buyerInfo?.phoneNumber, this)
             }
 
             linearClientGoogleMap -> {
@@ -994,6 +1013,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             linearStoreGoogleMap -> {
                 val order = orderProcessViewModel.orderModel
                 getCurrentLocation {
+
+                    it ?: return@getCurrentLocation
+
                     loadNavigation(it.latitude, it.longitude, order?.pickupLocation?.latitude, order?.pickupLocation?.longitude)
                 }
             }
@@ -1007,6 +1029,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     OrderStateEnum.SUBMITTED.status -> {
 
                         getCurrentLocation {
+
+                            it ?: return@getCurrentLocation
+
                             loadNavigation(it.latitude, it.longitude, order?.pickupLocation?.latitude, order?.pickupLocation?.longitude)
                         }
                     }
@@ -1096,7 +1121,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
 
             override fun onDialogConfirmed(phoneNumber: String) {
-                makeCall(requireActivity(), phoneNumber)
+                makeCallInFragment(requireActivity(), phoneNumber, this@OrderProcessFragment)
             }
         })
     }
@@ -1141,32 +1166,39 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun cancelOrder(order: OrderModel?) {
 
-        if (order == null) {
-            doToast(requireContext(), getString(R.string.cant_cancel_order))
-        }
+        try {
 
+            if (order == null) {
+                doToast(requireContext(), getString(R.string.cant_cancel_order))
+                activity?.onBackPressed()
+                return
+            }
 
-        checkInternetConnection {
-            val cancelOrderDialog = CancelOrderDialog()
-            cancelOrderDialog.showDialog(requireActivity(), object : CancelOrderDialog.ConfirmOrderCanclationListener {
+            checkInternetConnection {
+                val cancelOrderDialog = CancelOrderDialog()
+                cancelOrderDialog.showDialog(requireActivity(), object : CancelOrderDialog.ConfirmOrderCanclationListener {
 
-                override fun onConfirm(reason: OrderCancelReason, extra: String?) {
+                    override fun onConfirm(reason: OrderCancelReason, extra: String?) {
 
-                    if (isAdded) {
-                        val cancelOrder = CancelOrderModel()
-                        cancelOrder.orderId = order?.id
-                        if (!extra.isNullOrEmpty()) {
-                            cancelOrder.CancellationReasonDesc = extra
+                        if (isAdded) {
+                            val cancelOrder = CancelOrderModel()
+                            cancelOrder.orderId = order?.id
+                            if (!extra.isNullOrEmpty()) {
+                                cancelOrder.CancellationReasonDesc = extra
+                            }
+                            cancelOrder.cancellationReasonId = "" + reason.id
+
+                            orderProcessViewModel.sendCancelReason(cancelOrder)
+
                         }
-                        cancelOrder.cancellationReasonId = "" + reason.id
-
-                        orderProcessViewModel.sendCancelReason(cancelOrder)
-
-//                        mListener?.onOrderProcessFragmentInteract()
                     }
-                }
-            }, order!!.getOrderTypeEnum().type, order.orderStatus)
+                }, order.getOrderTypeEnum().type, order.orderStatus)
 
+            }
+
+        } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+            activity?.onBackPressed()
         }
 
     }
@@ -1228,19 +1260,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onResume() {
         super.onResume()
-
-//        orderProcessViewModel.refreshOrder()
-
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
+        easyWayLocation?.beginUpdates()
 
     }
 
     override fun onPause() {
         // stop location updates (saves battery)
-        easyWayLocation.endUpdates()
-        resetChatBadgeMessages()
         super.onPause()
+        easyWayLocation?.endUpdates()
+        resetChatBadgeMessages()
 
     }
 
@@ -1254,15 +1284,18 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             1001 ->
                 // If request is cancelled, the result arrays are empty.
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    easyWayLocation.beginUpdates()
-                    lati = easyWayLocation.latitude
-                    longi = easyWayLocation.longitude
+                    easyWayLocation?.beginUpdates()
+                    lati = easyWayLocation?.latitude
+                    longi = easyWayLocation?.longitude
                 }
+            REQUEST_CALL_PERMISSIONS -> orderProcessViewModel.orderModel?.buyerInfo?.phoneNumber?.let { call(requireActivity(), it) }
+
         }
     }
 
     private fun detectLocation() {
         getCurrentLocation {
+            it ?: return@getCurrentLocation
             updateCourierMarker(LatLng(it.latitude, it.longitude))
         }
     }
@@ -1270,7 +1303,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             LOCATION_SETTING_REQUEST_CODE ->
-                easyWayLocation.onActivityResult(resultCode);
+                easyWayLocation?.onActivityResult(resultCode);
         }
     }
 
@@ -1279,6 +1312,5 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onUpdateOrderCanceled() {
     }
-
 
 }

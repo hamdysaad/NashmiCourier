@@ -12,6 +12,6 @@ val repoModule = module {
 
     single { ChatFragmentRepo(get() , get()) }
     single { MainFragmentRepo() }
-    single { OrderRepo(get() , get()  , get() , get()) }
+    single { OrderRepo(get() , get()  , get()) }
 
 }

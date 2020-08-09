@@ -76,7 +76,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
             getCurrentLocation{
 
-                it?: return@getCurrentLocation
+                if(it == null){
+                    binding.swiperefreshOrderPanel.isRefreshing = false
+                    return@getCurrentLocation
+                }
 
                 orderPanelVM.currentLocaton = it
 
