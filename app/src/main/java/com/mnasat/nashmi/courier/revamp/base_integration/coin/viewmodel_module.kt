@@ -26,7 +26,7 @@ val viewModelModule = module {
     viewModel { SharedViewModel(get()) }
     viewModel { IssueInvoiceViewModel(get()) }
     viewModel { OrderPanelViewModel(get() , get()) }
-    viewModel { MainFragmentViewModel(get() , get()) }
+    viewModel { MainFragmentViewModel(get() , get() , get()) }
     viewModel { MainActivityViewModel(get()) }
     viewModel { OrderDetailsViewModel(get()) }
     viewModel { HomeViewModel() }

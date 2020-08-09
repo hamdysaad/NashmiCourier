@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 
 
@@ -33,7 +34,7 @@ import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class MainFragmentViewModel(val signalRService: SignalRService , val repo : MainFragmentRepo ) : ViewModel() {
+class MainFragmentViewModel(val signalRService: SignalRService , val repo : MainFragmentRepo , val orderProcess: OrderProcess) : ViewModel() {
 
     val selectedTab = MutableLiveData<Int>()
 
@@ -94,13 +95,14 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
                 .subscribe({
                     receiveMessageResponse.postValue(true)
                 })*/
-
     }
-    fun requestQueueList(filterType: Int = OrdersFilter.NEARBY) {
+
+
+   /* fun requestQueueList(filterType: Int = OrdersFilter.NEARBY) {
         val requestListQueueModel = RequestListQueueModel()
         requestListQueueModel.setIsHighestPrice(filterType == OrdersFilter.HIGHEST_PRICE)
        signalRService.sendMessage(ORDER_LIST_QUEUE, requestListQueueModel)
-    }
+    }*/
 
     fun getDriverStatus() {
         viewModelScope.launch(Dispatchers.Main) {

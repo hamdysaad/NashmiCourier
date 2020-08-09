@@ -1,31 +1,23 @@
 package com.mnasat.nashmi.courier.revamp.home.main
 
-import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.send_driver_location.Location
-import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
-import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.custom_dialog_auth.view.*
 import kotlinx.android.synthetic.main.fragment_main.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -35,9 +27,9 @@ class MainFragment : BaseFragment() {
 
     val model by sharedViewModel<MainFragmentViewModel>()
     val runningOrderVM by viewModel<RunningOrderVM>()
+    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
 
     var currentLatLng: LatLng? = null
-    var hasOrder: Boolean = false
     lateinit var viewPagerAdapter: MainViewPagerAdapter
 
     companion object {
@@ -78,7 +70,7 @@ class MainFragment : BaseFragment() {
         FusedLocationUtils(requireActivity()).requestLocationUpdates()?.observe(this, Observer {
             currentLatLng = LatLng(it.latitude, it.longitude)
             model.getOrderQueue(it.latitude, it.longitude)
-            sendCurrentLocation()
+            sendCurrentLocation(currentLatLng)
         })
     }
 
@@ -109,15 +101,8 @@ class MainFragment : BaseFragment() {
 
     }
 
-    private fun sendCurrentLocation() {
-        model.signalRService.sendMessage(UPDATE_DRIVER_LOCATION,
-                SendDriverLocationModel().apply {
-                    location = Location().apply {
-                        latitude = currentLatLng?.latitude
-                        longitude = currentLatLng?.longitude
-                    }
-                    orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                })
+    private fun sendCurrentLocation(latLng: LatLng?) {
+        orderProcessViewModel.sendUpdateLocation(latLng)
     }
 
     private fun addListeners() {

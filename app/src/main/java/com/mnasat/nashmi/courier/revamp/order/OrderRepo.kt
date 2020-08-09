@@ -214,7 +214,7 @@ class OrderRepo(
         }.asLiveData()
     }
 
-    fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
+    fun cancelOrderBySocket(it: CancelOrderModel , onInvokeSuccess : () -> Unit): LiveData<Resource<Boolean?>> {
 
         return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
 
