@@ -61,7 +61,7 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
         val message = Parser.getChatMessageFromJson(messageJson)
 
-        message.orderId?.let { orderId ->
+        message?.orderId?.let { orderId ->
 
             val list =  messagesChatMap[orderId] ?: ArrayList()
 

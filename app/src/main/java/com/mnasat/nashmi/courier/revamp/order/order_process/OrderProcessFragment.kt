@@ -793,22 +793,25 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun updateCourierMarker(myLatLng: LatLng) {
 
-        map ?: return
+        try {
+            map ?: return
 
-        val latLng = LatLng(myLatLng.latitude, myLatLng.longitude)
-        val markerOptions = MarkerOptions().position(latLng)
-        markerOptions.title(getString(R.string.you))
-        markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+            val latLng = LatLng(myLatLng.latitude, myLatLng.longitude)
+            val markerOptions = MarkerOptions().position(latLng)
+            markerOptions.title(getString(R.string.you))
+            markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
 
-        if (nashmiMarker == null)
-            nashmiMarker = map?.addMarker(markerOptions)
+            if (nashmiMarker == null)
+                nashmiMarker = map?.addMarker(markerOptions)
 
-        nashmiMarker?.isVisible = false
-        nashmiMarker?.position = myLatLng
-        nashmiMarker?.isVisible = true
-        map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+            nashmiMarker?.isVisible = false
+            nashmiMarker?.position = myLatLng
+            nashmiMarker?.isVisible = true
+            map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
-        orderProcessViewModel.sendUpdateLocation(latLng)
+            orderProcessViewModel.sendUpdateLocation(latLng)
+        }catch (ex : Exception){}
+
     }
 
 
@@ -894,7 +897,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onPositionChanged() {
         Timber.e("onPositionChanged")
-        if (!isDetached) updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
+        updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
 
     }
 

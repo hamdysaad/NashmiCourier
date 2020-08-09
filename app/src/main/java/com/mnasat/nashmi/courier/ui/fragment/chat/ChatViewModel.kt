@@ -42,7 +42,7 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
 
         val msgResponse = Parser.getChatMessageFromJson(it)
 
-        if (orderId == msgResponse.orderId) {
+        if (orderId == msgResponse?.orderId) {
             SoundUtils.playSendChatMessageSound()
             handleReceivedMessage(msgResponse)
         }else
