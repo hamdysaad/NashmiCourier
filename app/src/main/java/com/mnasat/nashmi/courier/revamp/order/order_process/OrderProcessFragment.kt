@@ -69,7 +69,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         , GoogleMap.OnInfoWindowClickListener {
 
     private var map: GoogleMap? = null
-    private  var easyWayLocation: EasyWayLocation ? = null
+    private var easyWayLocation: EasyWayLocation? = null
     private var lati: Double? = null
     private var longi: Double? = null
     private var mListener: OnOrderProcessFragmentInteract? = null
@@ -366,7 +366,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("setChangeBtnTextBasedOnStatus $status")
             tv_on_way_to_client.text = requireContext().resources.getStringArray(arrStepRes)[status].toString()
             btnChangeStatus.text = requireContext().resources.getStringArray(arrBtnRes)[status].toString()
-        }catch (ex : java.lang.Exception){}
+        } catch (ex: java.lang.Exception) {
+        }
 
     }
 
@@ -663,7 +664,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             val orderId = orderProcessViewModel.orderModel?.id
 
 
-            if(it == null || it.count == "0"){
+            if (it == null || it.count == "0") {
                 tv_number_of_messages_chat_order_process.visibility = View.GONE
                 tv_number_of_messages_chat_order_process.text = null
                 return@Observer
@@ -731,7 +732,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 else -> {
 
-                    if(!checkInternet(requireContext())){
+                    if (!checkInternet(requireContext())) {
                         mainActivity?.mainFragmentModel?.refresh()
                         mainActivity?.onBackPressed()
                         return@Observer
@@ -824,7 +825,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
             orderProcessViewModel.sendUpdateLocation(latLng)
-        }catch (ex : Exception){}
+        } catch (ex: Exception) {
+        }
 
     }
 
@@ -913,7 +915,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         Timber.e("onPositionChanged")
 //        Toast.makeText(context , "OrderProcess onPositionChanged ${easyWayLocation.toString()}" , Toast.LENGTH_LONG).show() // Todo will be removed
 
-        easyWayLocation?.let {  easyWayLocation ->
+        easyWayLocation?.let { easyWayLocation ->
             updateCourierMarker(LatLng(easyWayLocation.latitude, easyWayLocation.longitude))
         }
 
@@ -998,7 +1000,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             ib_call_driver_order_process -> {
 
                 val order = orderProcessViewModel.orderModel
-                makeCallInFragment(this.requireActivity(), "" + order?.buyerInfo?.phoneNumber , this)
+                makeCallInFragment(this.requireActivity(), "" + order?.buyerInfo?.phoneNumber, this)
             }
 
             linearClientGoogleMap -> {
@@ -1118,7 +1120,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
 
             override fun onDialogConfirmed(phoneNumber: String) {
-                makeCallInFragment(requireActivity(), phoneNumber , this@OrderProcessFragment)
+                makeCallInFragment(requireActivity(), phoneNumber, this@OrderProcessFragment)
             }
         })
     }
@@ -1162,32 +1164,39 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun cancelOrder(order: OrderModel?) {
 
-        if (order == null) {
-            doToast(requireContext(), getString(R.string.cant_cancel_order))
-        }
+        try {
 
+            if (order == null) {
+                doToast(requireContext(), getString(R.string.cant_cancel_order))
+                activity?.onBackPressed()
+                return
+            }
 
-        checkInternetConnection {
-            val cancelOrderDialog = CancelOrderDialog()
-            cancelOrderDialog.showDialog(requireActivity(), object : CancelOrderDialog.ConfirmOrderCanclationListener {
+            checkInternetConnection {
+                val cancelOrderDialog = CancelOrderDialog()
+                cancelOrderDialog.showDialog(requireActivity(), object : CancelOrderDialog.ConfirmOrderCanclationListener {
 
-                override fun onConfirm(reason: OrderCancelReason, extra: String?) {
+                    override fun onConfirm(reason: OrderCancelReason, extra: String?) {
 
-                    if (isAdded) {
-                        val cancelOrder = CancelOrderModel()
-                        cancelOrder.orderId = order?.id
-                        if (!extra.isNullOrEmpty()) {
-                            cancelOrder.CancellationReasonDesc = extra
+                        if (isAdded) {
+                            val cancelOrder = CancelOrderModel()
+                            cancelOrder.orderId = order?.id
+                            if (!extra.isNullOrEmpty()) {
+                                cancelOrder.CancellationReasonDesc = extra
+                            }
+                            cancelOrder.cancellationReasonId = "" + reason.id
+
+                            orderProcessViewModel.sendCancelReason(cancelOrder)
+
                         }
-                        cancelOrder.cancellationReasonId = "" + reason.id
-
-                        orderProcessViewModel.sendCancelReason(cancelOrder)
-
-//                        mListener?.onOrderProcessFragmentInteract()
                     }
-                }
-            }, order!!.getOrderTypeEnum().type, order.orderStatus)
+                }, order.getOrderTypeEnum().type, order.orderStatus)
 
+            }
+
+        } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+            activity?.onBackPressed()
         }
 
     }
