@@ -51,6 +51,13 @@ class MapOrderDetailsViewModel(
         orderRepo.acceptOrderSocket(it)
     }
 
+    //get Order details
+    val orderDetailsLD  = MutableLiveData<String>()
+
+    val orderDetailsRes = Transformations.switchMap(orderDetailsLD){
+        orderRepo.callGerOrderDetails(it)
+    }
+
     /*ON DRIVER ACCEPT ORDER*/
     fun onAcceptOrder(orderModel: OrderModel, isFromQueue: Boolean) {
         acceptOrderSocketInvokReq.value = AcceptOrderSocketReq(orderModel , isFromQueue)
@@ -87,8 +94,9 @@ class MapOrderDetailsViewModel(
         }
     }
 
-    fun isOrderFoundRes(id: String): LiveData<Resource<OrderModel?>> {
-        return orderRepo.callGerOrderDetails(id)
+
+    fun getOrderDetails(id: String) {
+        orderDetailsLD.value = id
     }
 
 }

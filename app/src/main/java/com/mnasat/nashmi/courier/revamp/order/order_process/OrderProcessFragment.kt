@@ -1302,20 +1302,4 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override fun onUpdateOrderCanceled() {
     }
 
-
-//    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-//        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-//
-//        orderDetailsViewModel.getOrderModel()
-//
-//        when (requestCode) {
-//            REQUEST_CALL_PERMISSIONS -> orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber?.let { call(requireActivity(), it) }
-//            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
-//            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
-//            RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED
-//        }
-//
-//    }
-
-
 }
