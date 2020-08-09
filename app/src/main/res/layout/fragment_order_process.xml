@@ -15,7 +15,6 @@
             android:layoutDirection="locale"
             android:textDirection="locale">
 
-
             <fragment
                 android:id="@+id/fragment_map_order_process"
                 android:name="com.google.android.gms.maps.SupportMapFragment"
@@ -231,7 +230,6 @@
                             android:text="@string/products"
                             android:visibility="gone" />
 
-
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/rvDetails"
                             android:layout_width="match_parent"
@@ -312,7 +310,6 @@
                             android:background="@drawable/view_rounded_corner">
 
                             <!-- -->
-
                             <TextView
                                 android:id="@+id/tv_on_way_to_client"
                                 android:layout_width="wrap_content"
@@ -444,7 +441,6 @@
                     app:srcCompat="@drawable/ic_issue_invoice" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/tvMapbox"
                 android:layout_width="60dp"
@@ -460,40 +456,6 @@
                 app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
                 app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
                 tools:text="@string/mapbox_" />
-
-
-            <LinearLayout
-                android:id="@+id/linearStoreGoogleMap"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="21dp"
-                android:layout_marginTop="10dp"
-
-                android:gravity="center"
-                android:orientation="vertical"
-                app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
-                app:layout_constraintTop_toBottomOf="@+id/linearClientGoogleMap">
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@android:color/transparent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/map_box_store"
-                    android:textColor="@color/yellow_orange"
-                    tools:ignore="ContentDescription"
-                    tools:text="@string/google_map"
-                    tools:textSize="20sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/curved_white_bg"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
-                    android:text="@string/store" />
-
-            </LinearLayout>
 
 
             <LinearLayout
@@ -530,6 +492,50 @@
 
             </LinearLayout>
 
+            <LinearLayout
+                android:id="@+id/linearStoreGoogleMap"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="21dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="@+id/btn_detect_location"
+                app:layout_constraintTop_toBottomOf="@+id/linearClientGoogleMap">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/map_box_store"
+                    android:textColor="@color/yellow_orange"
+                    tools:ignore="ContentDescription"
+                    tools:text="@string/google_map"
+                    tools:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/curved_white_bg"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/store" />
+
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btn_detect_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@color/fui_transparent"
+                android:src="@drawable/detect_location"
+                android:visibility="visible"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/linearStoreGoogleMap"
+                tools:ignore="ContentDescription" />
 
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/tvGoogleMap"
@@ -546,20 +552,6 @@
                 app:layout_constraintStart_toStartOf="@+id/btn_detect_location"
                 tools:text="@string/google_map"
                 tools:textSize="20sp" />
-
-            <ImageButton
-                android:id="@+id/btn_detect_location"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="10dp"
-                android:background="@color/fui_transparent"
-                android:src="@drawable/detect_location"
-                android:visibility="visible"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/linearStoreGoogleMap"
-                tools:ignore="ContentDescription" />
-
 
             <include
                 android:id="@+id/includeOrderReady"
@@ -644,6 +636,8 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ic_cancel_complain" />
+
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </FrameLayout>

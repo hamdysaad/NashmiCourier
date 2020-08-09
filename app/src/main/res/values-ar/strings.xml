@@ -591,6 +591,8 @@
     <string name="poorConnectionPleaseTryAgain">Poor connection, please try again</string>
     <string name="cant_cancel_order">Can\'t cancel order</string>
     <string name="no_phone_number">لا يوجد رقم جوال</string>
+    <string name="has_aproblem">اواجه مشكلة</string>
+    <string name="make_complain">ارفع شكوى</string>
 
 
 </resources>
