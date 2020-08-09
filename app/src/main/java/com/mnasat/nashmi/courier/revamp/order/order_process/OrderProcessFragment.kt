@@ -8,7 +8,6 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
-import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -17,7 +16,6 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
-import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
@@ -50,6 +48,7 @@ import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
+import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
@@ -363,7 +362,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("setChangeBtnTextBasedOnStatus $status")
             tv_on_way_to_client.text = requireContext().resources.getStringArray(arrStepRes)[status].toString()
             btnChangeStatus.text = requireContext().resources.getStringArray(arrBtnRes)[status].toString()
-        }catch (ex : java.lang.Exception){}
+        } catch (ex: java.lang.Exception) {
+        }
 
     }
 
@@ -658,7 +658,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             val orderId = orderProcessViewModel.orderModel?.id
 
 
-            if(it == null || it.count == "0"){
+            if (it == null || it.count == "0") {
                 tv_number_of_messages_chat_order_process.visibility = View.GONE
                 tv_number_of_messages_chat_order_process.text = null
                 return@Observer
@@ -810,7 +810,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
 
             orderProcessViewModel.sendUpdateLocation(latLng)
-        }catch (ex : Exception){}
+        } catch (ex: Exception) {
+        }
 
     }
 
@@ -1038,12 +1039,14 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         order ?: return
 
         if (isExpanded!!) {
+            include2.visibility = View.GONE
             rvDetails.visibility = View.GONE
             if (order.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
                 setOrderDetailsVisibility(false)
             }
             isExpanded = false
         } else {
+            include2.visibility = View.VISIBLE
             rvDetails.visibility = View.VISIBLE
             if (order.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
                 setOrderDetailsVisibility(true)
@@ -1105,6 +1108,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             rvExtraStoreItems.visibility = View.VISIBLE
             tvProductsDummy.visibility = View.VISIBLE
         } else {
+            include2.visibility = View.GONE
             extraStoreContainer.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE
             tvProductsDummy.visibility = View.GONE
