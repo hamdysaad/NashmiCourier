@@ -3,6 +3,9 @@ package com.mnasat.nashmi.courier.utilis
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 
 
+const val FIREBASE_MESS_SERVICE_LOGOUT = "logout";
+
+
 const val TRANSFER_STATUS = "TRANSFER_STATUS"
 const val TRANSFER_DONE = "TRANSFER_DONE"
 const val TRANSFER_FAILED = "TRANSFER_FAILED"

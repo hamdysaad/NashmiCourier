@@ -59,34 +59,48 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
               return
           }*/
 
+        when (remoteMessage.data[FCM_NOTIFICATION_TYPE]) {
 
-        if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
-            val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
-            NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
-            NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, compensationId)
-            sendNotification(remoteMessage)
-            return
-        }
-
-
-        if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
-            try {
-                SoundUtils.playReceiveChatMessageSound()
-            } catch (e: Exception) {
-                e.printStackTrace()
+            NotificationType.COMPENSATION_REQUEST -> {
+                typeCompensationRequest(remoteMessage = remoteMessage)
+                break
             }
 
-            return
-        }
+            NotificationType.CHAT_MESSAGE -> {
+                typeChatMessage()
+                break
+            }
 
-        //chat support
-        if (remoteMessage!!.data[FCM_NOTIFICATION_TYPE] == CHAT_SUPPORT_MESSAGE) {
-            SupportChatPrefs.setSessionId(remoteMessage.data["chatSessionId"]!!)
-            SoundUtils.playReceiveSupportMessageSound()
-            FloatingButtonObserver.isVisible.postValue(true)
-            FloatingButtonObserver.notificationCount.postValue(++FloatingButtonObserver.count)
+            CHAT_SUPPORT_MESSAGE -> {
+                typeChatSupportMessage(remoteMessage = remoteMessage)
+                break
+            }
 
-            return
+            ORDER_CANCELED_BY_SYSTEM -> {
+                typeOrderCancelledBySystem()
+                break
+            }
+
+            NEW_ORDER -> {
+                typeNewOrder(remoteMessage = remoteMessage)
+                break
+            }
+
+            NotificationType.USER_SUSPENDED -> {
+                typeUserSuspend()
+                break
+            }
+
+            NotificationType.USER_ACTIVATED -> {
+                typeUserActivated()
+                break
+            }
+
+            PAYMENT -> {
+                typePayment(remoteMessage = remoteMessage)
+                break
+            }
+
         }
 
         //silent notification
@@ -96,75 +110,90 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
-        //order canceled by system
-        if (remoteMessage.data["notificationType"] == ORDER_CANCELED_BY_SYSTEM) {
-            try {
-                doHandlerToast(this, this.getString(R.string.order_canceled_by_support))
-                orderCancelledBySystem()
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            return
-        }
-
-        if (remoteMessage.data["notificationType"] == NEW_ORDER) {
-            try {
-
-                NewOrder(remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            return
-        }
-
-        if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
-            try {
-                val intent = Intent(NashmiApplication.instance, PendingActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.instance!!.startActivity(intent)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            return
-        }
-
-
-        if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
-            try {
-                val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.instance!!.startActivity(intent)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            return
-        }
-
-        if (remoteMessage.data["notificationType"] == PAYMENT) {
-            try {
-                onWalletUpdated()
-                sendNotification(remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            return
-        }
-
         if (remoteMessage!!.data.isNotEmpty()) {
             Log.d(TAG, "Message data : " + remoteMessage.data)
             sendNotification(remoteMessage)
         }
-
 
         if (remoteMessage.notification != null) {
             Log.d(TAG, "Message body : " + remoteMessage.notification!!.body)
             sendNotification(remoteMessage)
         }
 
+    }
+
+    private fun typePayment(remoteMessage: RemoteMessage) {
+        try {
+            onWalletUpdated()
+            sendNotification(remoteMessage)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return
+    }
+
+    private fun typeUserActivated() {
+        try {
+            val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            NashmiApplication.instance!!.startActivity(intent)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        return
+    }
+
+    private fun typeUserSuspend() {
+        try {
+            val intent = Intent(NashmiApplication.instance, PendingActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            NashmiApplication.instance!!.startActivity(intent)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        return
+    }
+
+    private fun typeNewOrder(remoteMessage: RemoteMessage) {
+        try {
+            NewOrder(remoteMessage)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun typeOrderCancelledBySystem() {
+        try {
+            doHandlerToast(this, this.getString(R.string.order_canceled_by_support))
+            orderCancelledBySystem()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun typeChatSupportMessage(remoteMessage: RemoteMessage) {
+        SupportChatPrefs.setSessionId(remoteMessage.data["chatSessionId"]!!)
+        SoundUtils.playReceiveSupportMessageSound()
+        FloatingButtonObserver.isVisible.postValue(true)
+        FloatingButtonObserver.notificationCount.postValue(++FloatingButtonObserver.count)
+    }
+
+    private fun typeChatMessage() {
+        try {
+            SoundUtils.playReceiveChatMessageSound()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+    }
+
+    private fun typeCompensationRequest(remoteMessage: RemoteMessage) {
+        val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
+        NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
+        NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, compensationId)
+        sendNotification(remoteMessage)
 
     }
 
@@ -207,7 +236,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
         }
 
-
         if (remoteMessage.data["notificationType"] != NotificationType.NEW_ORDER) {
 
             withSound = true
@@ -233,10 +261,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             }
         } else {
             withSound = false
-
             try {
                 setNotificationBuilder(withSound, remoteMessage, pendingIntent)
-
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
