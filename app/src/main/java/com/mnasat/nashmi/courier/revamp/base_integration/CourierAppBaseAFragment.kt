@@ -40,20 +40,22 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
         doToast(requireActivity() , getString(R.string.orderNotFound))
     }
 
-     fun getCurrentLocation(callback : (Location) -> Unit){
+     fun getCurrentLocation(callback : (Location?) -> Unit){
 
-         fusedLocationModel =  FusedLocation(this)
+         try {
+             fusedLocationModel =  FusedLocation(this)
 
-         fusedLocationModel?.getLocation {
+             fusedLocationModel?.getLocation {
 
-             if(it == null){
-                 doToast(requireContext() , getString(R.string.need_open_location))
-                 return@getLocation
-             }
+                 if(it == null){
+                     doToast(requireContext() , getString(R.string.need_open_location))
+                 }
 
-             if(!isDetached)
                  callback.invoke(it)
 
+             }
+         }catch (ex : Exception){
+             ex.printStackTrace()
          }
      }
 

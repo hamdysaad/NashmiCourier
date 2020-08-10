@@ -9,6 +9,7 @@ import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+import com.mnasat.nashmi.courier.revamp.base_integration.data.UnAuthorizeIntercepter
 import com.mnasat.nashmi.courier.utilis.TokenAuthenticator
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.getAppLanguage
@@ -115,31 +116,7 @@ class NetworkModule {
                 .connectTimeout(30, TimeUnit.SECONDS)
                 .writeTimeout(30, TimeUnit.SECONDS)
                 .readTimeout(30, TimeUnit.SECONDS)
-                .addInterceptor { chain ->
-                    val request = chain.request() //original request
-                    val newRequest = request.newBuilder() //modified request
-                            .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                            .addHeader("Accept-Language", getAppLanguage())
-                            .header("Connection", "close")
-                            .build()
-
-                    var response: Response? = null
-
-                    response = chain.proceed(newRequest)
-                    if (response?.code() == 401) {
-                        syncRefreshToken()
-                        val newRequest = request.newBuilder() //modified request with the new access token
-                                .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                                .addHeader("Accept-Language", getAppLanguage())
-                                .header("Connection", "close")
-                                .build()
-
-                        response = chain.proceed(newRequest) // proceed with the response
-                    }
-
-
-                    response
-                }
+                .addInterceptor(UnAuthorizeIntercepter())
                 .dispatcher(dispatcher)
                 .addInterceptor(loggingInterceptor)
                 .build()

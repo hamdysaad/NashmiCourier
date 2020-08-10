@@ -428,7 +428,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         map?.clear()
         getCurrentLocation {
-            it.let { it1 -> addCurrenLocationMarker(it1) }
+            it?.let { it1 -> addCurrenLocationMarker(it1) }
         }
         navigateToOrderPanel()
     }
@@ -457,42 +457,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 return@checkInternetConnection
             }
 
-            model.isOrderFoundRes(orderModel.id).observe(viewLifecycleOwner, Observer {
-                it ?: return@Observer
-
-                when(it.status){
-
-                    Status.LOADING -> showDialogLoading()
-
-                    Status.SUCCESS -> {
-
-                        if(it.data?.orderStatus?: OrderStateEnum.ASSIGNING_DRIVER.status  > OrderStateEnum.ASSIGNING_DRIVER.status){
-                            hideDialogLoading()
-                            doToast(requireContext() , getString(R.string.order_assigned_to_another_driver))
-                            dismissOrderView()
-                            return@Observer
-                        }
-
-                       if(it.data == null){
-                           hideDialogLoading()
-                           showOrderNotFoundError()
-                           dismissOrderView()
-                           return@Observer
-                       }
-                        model.onAcceptOrder(orderModel, isFromQueue)
-                    }
-
-                    else ->{
-
-                        hideDialogLoading()
-
-                        showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
-                            model.reacceptOrder()
-                        }
-                    }
-                }
-            })
-
+            model.onAcceptOrder(orderModel, isFromQueue)
         }
 
 
@@ -576,6 +541,36 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             dismissOrderView()
         })
 
+
+        //Order details
+        model.orderDetailsRes.observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
+
+            when(it.status){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+
+                    if(it.data?.orderStatus?: OrderStateEnum.ASSIGNING_DRIVER.status  > OrderStateEnum.ASSIGNING_DRIVER.status){
+                        doToast(requireContext() , getString(R.string.order_assigned_to_another_driver))
+                        dismissOrderView()
+                        return@Observer
+                    }
+
+                    if(it.data == null){
+                        showOrderNotFoundError()
+                        dismissOrderView()
+                        return@Observer
+                    }
+                }
+
+                else ->{ dismissOrderView() }
+            }
+        })
+
         model.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer
 
@@ -589,8 +584,22 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     navigateToOrderProcess(it.data)
                 }
 
-                else -> showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
-                    model.reacceptOrder()
+                else -> {
+
+                    if(!checkInternet(requireContext())){
+                        showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
+                            model.reacceptOrder()
+                        }
+                        return@Observer
+                    }
+
+                    if(model.orderModel?.id.isNullOrEmpty()) {
+                        showOrderNotFoundError()
+                        dismissOrderView()
+                        return@Observer
+                    }
+
+                    model.getOrderDetails(model.orderModel?.id!!)
                 }
             }
         })

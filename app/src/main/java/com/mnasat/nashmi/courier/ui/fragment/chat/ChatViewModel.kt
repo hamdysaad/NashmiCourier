@@ -42,7 +42,7 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
 
         val msgResponse = Parser.getChatMessageFromJson(it)
 
-        if (orderId == msgResponse.orderId) {
+        if (orderId == msgResponse?.orderId) {
             SoundUtils.playSendChatMessageSound()
             handleReceivedMessage(msgResponse)
         }else
@@ -237,9 +237,6 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
     }
 
 
-    fun sendCancelReason(request: CancelOrderModel) {
-        SignalRService.getInstance()!!.sendMessage(DRIVER_CANCEL_ORDER, request)
-    }
 
 
     override fun onCleared() {

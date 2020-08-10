@@ -1,10 +1,8 @@
 package com.mnasat.nashmi.courier.revamp.order
 
 
-import android.os.CountDownTimer
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
-import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.*
 import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
@@ -20,15 +18,12 @@ import com.mnasat.nashmi.courier.service.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class OrderRepo(
         val apiService: ApiService,
         val contextProviders: ContextProviders,
-        val signalRService: SignalRService,
-        val orderPref: OrderPref) : BaseRepository() {
+        val signalRService: SignalRService) : BaseRepository() {
 
     fun callGerOrderDetails(it: String): LiveData<Resource<OrderModel?>> {
 
@@ -214,7 +209,7 @@ class OrderRepo(
         }.asLiveData()
     }
 
-    fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
+    fun cancelOrderBySocket(it: CancelOrderModel , onInvokeSuccess : () -> Unit): LiveData<Resource<Boolean?>> {
 
         return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
 

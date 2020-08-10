@@ -221,15 +221,8 @@
                             tools:text="Mac" />
 
 
-                        <TextView
-                            android:id="@+id/tvProductsDummy"
-                            android:layout_width="match_parent"
-                            android:layout_height="54dp"
-                            android:background="@drawable/cornered_pickup_location_products_bg"
-                            android:gravity="center"
-                            android:text="@string/products"
-                            android:visibility="gone" />
 
+<<<<<<< HEAD
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/rvDetails"
                             android:layout_width="match_parent"
@@ -247,66 +240,35 @@
                             >
 
                         </androidx.recyclerview.widget.RecyclerView>
+=======
 
+>>>>>>> d1a65cfa64973045dd838f5771e261919f4c9706
 
-                        <FrameLayout
-                            android:id="@+id/extraStoreContainer"
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/card_search_driver"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/view_rounded_corner"
+                        app:layout_constraintBottom_toBottomOf="parent">
+
+                        <include
+                            android:id="@+id/include2"
+                            android:visibility="gone"
+                            layout="@layout/layout_recycler_order_details"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@color/white"
-                            android:visibility="gone">
+                            android:layout_marginBottom="5dp"
+                            app:layout_constraintBottom_toTopOf="@+id/tv_on_way_to_client"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHorizontal_bias="0.0"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
 
-                            <androidx.constraintlayout.widget.ConstraintLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="54dp"
-                                android:layout_marginStart="10dp"
-                                android:layout_marginEnd="10dp"
-                                android:background="@drawable/unactive_btn_rounded_bg"
-                                android:visibility="visible">
-
-                                <TextView
-                                    android:id="@+id/textView12"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginBottom="5dp"
-                                    android:text="@string/extra_store"
-                                    android:textColor="@color/white"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintEnd_toEndOf="parent"
-                                    app:layout_constraintHorizontal_bias="0.5"
-                                    app:layout_constraintStart_toStartOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-                                <ImageView
-                                    android:layout_width="30dp"
-                                    android:layout_height="30dp"
-                                    android:layout_marginEnd="15dp"
-                                    android:src="@drawable/ic_extra_store"
-                                    app:layout_constraintBottom_toBottomOf="@+id/textView12"
-                                    app:layout_constraintEnd_toStartOf="@+id/textView12"
-                                    app:layout_constraintTop_toTopOf="@+id/textView12" />
-
-                            </androidx.constraintlayout.widget.ConstraintLayout>
-
-                        </FrameLayout>
-
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rvExtraStoreItems"
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/_100sdp"
-                            android:layout_marginBottom="-25dp"
-                            android:background="@color/white"
-                            android:padding="15dp"
-                            android:paddingTop="5dp"
-                            android:paddingBottom="-25dp"
-                            android:visibility="gone">
-
-                        </androidx.recyclerview.widget.RecyclerView>
-
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/card_search_driver"
-                            android:layout_width="match_parent"
+                        <TextView
+                            android:id="@+id/tv_on_way_to_client"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+<<<<<<< HEAD
                             android:background="@drawable/view_rounded_corner">
 
                             <!-- -->
@@ -353,6 +315,52 @@
 
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
+=======
+                            android:layout_marginBottom="5dp"
+                            android:text="@string/order_accepted"
+                            android:textSize="15sp"
+                            app:layout_constraintBottom_toTopOf="@+id/step_view_order_process"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/include2" />
+
+                        <com.shuhart.stepview.StepView
+                            android:id="@+id/step_view_order_process"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="30dp"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginEnd="30dp"
+                            android:layout_marginBottom="5dp"
+                            android:layoutDirection="locale"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/tv_on_way_to_client"
+                            app:sv_animationDuration="1000"
+                            app:sv_animationType="All"
+                            app:sv_doneCircleColor="@color/colorAccent"
+                            app:sv_doneCircleRadius="12dp"
+                            app:sv_doneStepLineColor="@color/colorAccent"
+                            app:sv_doneStepMarkColor="@color/white"
+                            app:sv_nextStepLineColor="@color/darkgray"
+                            app:sv_nextTextColor="@color/darkgray"
+                            app:sv_selectedCircleColor="@color/colorAccent"
+                            app:sv_selectedCircleRadius="12dp"
+                            app:sv_selectedStepNumberColor="@color/white"
+                            app:sv_selectedTextColor="@color/colorAccent"
+                            app:sv_stepLineWidth="1dp"
+                            app:sv_stepNumberTextSize="12sp"
+                            app:sv_stepPadding="0dp"
+                            app:sv_stepViewStyle="@style/StepView"
+                            app:sv_steps="@array/arr_order_steps"
+                            app:sv_stepsNumber="4"
+                            app:sv_textSize="0sp"
+                            app:sv_typeface="@font/din_next_lt_arabic_regular" />
+
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+>>>>>>> d1a65cfa64973045dd838f5771e261919f4c9706
 
 
                     </LinearLayout>
@@ -573,6 +581,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="25dp"
+                android:maxHeight="250dp"
                 android:layout_marginEnd="25dp"
                 android:layout_marginBottom="10dp"
                 android:visibility="gone"

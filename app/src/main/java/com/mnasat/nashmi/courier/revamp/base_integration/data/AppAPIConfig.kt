@@ -38,35 +38,8 @@ class AppAPIConfig(
                 .readTimeout(100, TimeUnit.SECONDS)
                 .cache(null)
                 .retryOnConnectionFailure(true)
-                .addInterceptor { chain ->
-                    val request = chain.request() //original request
-                    val newRequest = request.newBuilder() //modified request
-                            .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                            .addHeader("Accept-Language", getAppLanguage())
-                            .header("Connection", "close")
-                            .build()
-
-                    var response: Response? = null
-                    response = chain.proceed(newRequest)
-                    if (response?.code() == 401) {
-                        syncRefreshToken()
-                        val newRequest = request.newBuilder() //modified request with the new access token
-                                .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
-                                .addHeader("Accept-Language", getAppLanguage())
-                                .header("Connection", "close")
-                                .build()
-
-                        response = chain.proceed(newRequest) // proceed with the response
-                    }
-
-
-
-                    response!!
-                }
+                .addInterceptor(UnAuthorizeIntercepter())
                 .dispatcher(dispatcher)
-//                .addInterceptor(loggingInterceptor)
-
-
     }
 
     override fun addRetrofitConfig(retrofitBuilder: Retrofit.Builder) {

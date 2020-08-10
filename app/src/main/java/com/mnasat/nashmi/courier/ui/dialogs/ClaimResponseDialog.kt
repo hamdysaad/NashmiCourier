@@ -13,6 +13,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.claim_reponse_dialog.*
 
@@ -22,6 +23,7 @@ import kotlinx.android.synthetic.main.claim_reponse_dialog.*
 
 const val CLAIM_SUCCESS = 1
 const val CLAIM_FAILED = 2
+
 class ClaimResponseDialog {
     var dialog: Dialog? = null
     var context: Context? = null
@@ -34,7 +36,7 @@ class ClaimResponseDialog {
 
 
     @RequiresApi(Build.VERSION_CODES.M)
-    fun showDialog(activity: Activity, type: Int,remaining:String?,amount: String?) {
+    fun showDialog(activity: Activity, type: Int, remaining: String?, amount: String?) {
         dialog = Dialog(activity)
         context = activity
         dialog?.window?.setGravity(Gravity.CENTER)
@@ -58,17 +60,25 @@ class ClaimResponseDialog {
         dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
 
 
-        when(type){
+        when (type) {
             CLAIM_SUCCESS -> {
-                dialog?.tvStatus!!.setTextColor(activity.getColor(R.color.olive_drape))
-                if(amount!= null && remaining != null){
+                try {
+                    dialog?.tvStatus!!.setTextColor(ContextCompat.getColor(activity, R.color.olive_drape))
+                } catch (e: Exception) {
+
+                }
+                if (amount != null && remaining != null) {
                     dialog?.tvStatus!!.text = "${activity.getString(R.string.money_sent)} $amount ${activity.getString(R.string.SAR)}"
 //                    dialog?.tvDesc!!.text = "${activity.getString(R.string.money_valid_for_withdrawal)} $remaining ${activity.getString(R.string.SAR)}"
                 }
                 dialog?.ivSatus!!.setImageResource(R.drawable.claim_success)
             }
             CLAIM_FAILED -> {
-                dialog?.tvStatus!!.setTextColor(activity.getColor(R.color.coral_red))
+                try {
+                    dialog?.tvStatus!!.setTextColor(ContextCompat.getColor(activity, R.color.coral_red))
+                } catch (e: Exception) {
+
+                }
                 dialog?.tvStatus!!.text = activity.getString(R.string.money_not_sent)
                 dialog?.tvDesc!!.text = activity.getString(R.string.check_account_number)
                 dialog?.ivSatus!!.setImageResource(R.drawable.claim_error)
@@ -78,6 +88,7 @@ class ClaimResponseDialog {
         dialog?.show()
 
     }
-
-
 }
+
+
+

@@ -204,40 +204,47 @@ object Parser {
         return courier
     }
 
-    fun getChatMessageFromJson(jsonObject: JsonObject): MessageResponse {
+    fun getChatMessageFromJson(jsonObject: JsonObject): MessageResponse? {
+
         val messageResponse = MessageResponse()
-        messageResponse.orderId = jsonObject.get("orderId").asString
-        messageResponse.connectionId = jsonObject.get("connectionId").asString
-        messageResponse.type = jsonObject.get("type").asInt
-        messageResponse.isDriver = jsonObject.get("isDriver").asBoolean
-        messageResponse.messageDate = jsonObject.get("messageDate").asString
-        messageResponse.senderName = jsonObject.get("senderName").asString
-        messageResponse.senderType = jsonObject.get("senderType").asInt
-        if (!jsonObject.get("senderImageUrl").isJsonNull)
-        messageResponse.senderImageUrl = jsonObject.get("senderImageUrl").asString
+
+        try {
+            messageResponse.orderId = jsonObject.get("orderId")?.asString
+            messageResponse.connectionId = jsonObject.get("connectionId")?.asString
+            messageResponse.type = jsonObject.get("type")?.asInt ?: 0
+            messageResponse.isDriver = jsonObject.get("isDriver")?.asBoolean ?: false
+            messageResponse.messageDate = jsonObject.get("messageDate")?.asString ?: ""
+            messageResponse.senderName = jsonObject.get("senderName")?.asString
+            messageResponse.senderType = jsonObject.get("senderType")?.asInt
+
+            if (!jsonObject.get("senderImageUrl").isJsonNull)
+                messageResponse.senderImageUrl = jsonObject.get("senderImageUrl")?.asString
 
 
 
-        when (messageResponse.type) {
-            MessageResponse.TEXT -> {
-                messageResponse.message = jsonObject.get("message")?.asString
-            }
-            MessageResponse.IMAGE -> {
-                messageResponse.imageUrl = jsonObject.get("imageUrl")?.asString
+            when (messageResponse.type) {
 
+                MessageResponse.TEXT -> {
+                    messageResponse.message = jsonObject.get("message")?.asString
+                }
+                MessageResponse.IMAGE -> {
+                    messageResponse.imageUrl = jsonObject.get("imageUrl")?.asString
+                }
+                MessageResponse.LOCATION -> {
+                    val locationObject = jsonObject.get("location")?.asJsonObject
+                    messageResponse.location?.latitude = locationObject?.get("latitude")?.asDouble ?: 0.0
+                    messageResponse.location?.longitude = locationObject?.get("longitude")?.asDouble ?: 0.0
+                }
+                MessageResponse.VOICE -> {
+                    messageResponse.voiceNoteUrl = jsonObject.get("voiceNoteUrl")?.asString
+                }
             }
-            MessageResponse.LOCATION -> {
-                val locationObject = jsonObject.get("location").asJsonObject
-                messageResponse.location!!.latitude = locationObject.get("latitude").asDouble
-                messageResponse.location!!.longitude = locationObject.get("longitude").asDouble
-            }
-            MessageResponse.VOICE -> {
-                messageResponse.voiceNoteUrl = jsonObject.get("voiceNoteUrl").asString
-            }
+
+            return messageResponse
+        }catch (ex : Exception){
+            ex.printStackTrace()
+            return null
         }
-
-
-        return messageResponse
     }
 
     fun getListOfOrdersHitMap(response: OrdersHitMapResponse): MutableMap<String, LatLng> {

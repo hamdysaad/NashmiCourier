@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.content.pm.PermissionGroupInfo
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.os.Bundle
@@ -29,6 +30,7 @@ import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.service.GeneralConnectivityReceiver
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageRequest
@@ -68,7 +70,9 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     private lateinit var recyclerView: androidx.recyclerview.widget.RecyclerView
     private var mAdapter: androidx.recyclerview.widget.RecyclerView.Adapter<*>? = null
     private lateinit var mMessages: MutableList<Message>
+
     val model by viewModel<ChatViewModel>()
+    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
 
     private val mainFragmentViewModel by viewModel<MainFragmentViewModel>()
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
@@ -271,8 +275,27 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         })
 
         mainFragmentViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
-            requireActivity().onBackPressed()
+
+            if(it == true) OrderCanceled()
         })
+
+        orderProcessViewModel.cancelOrderBySocket.observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
+            when (it.status) {
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> { OrderCanceled() }
+
+                else -> showConfirmMessagDialog(it.message
+                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
+                    orderProcessViewModel.resubmitCancelOrder()
+                }
+            }
+        })
+
 
         model.sendChatMessageSocketResult.observe(viewLifecycleOwner , Observer {
 
@@ -290,6 +313,15 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         })
 
+    }
+
+    private fun OrderCanceled() {
+
+        val activity = activity
+        if(activity is MainActivity)
+            activity.mainFragmentModel?.refresh()
+
+        requireActivity().onBackPressed()
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -467,7 +499,8 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                             if (!extra.isNullOrEmpty()) {
                                 cancelOrder.CancellationReasonDesc = extra
                             }
-                            model.sendCancelReason(cancelOrder)
+                            orderProcessViewModel.sendCancelReason(cancelOrder)
+
                             FastSave.getInstance().deleteValue(ORDER_ID)
                             include_order_chat_actions.visibility = View.GONE
                             mListener?.onChatPinIconClick(model.orderId , CANCEL_ORDER)
@@ -757,7 +790,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         orderDetailsViewModel.getOrderModel()
 
         when (requestCode) {
-            REQUEST_CALL_PERMISSIONS -> makeCallInFragment(requireActivity(), orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber!!, this@ChatFragment)
+            REQUEST_CALL_PERMISSIONS -> orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber?.let { call(requireActivity(), it) }
             REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
             REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
             REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED
