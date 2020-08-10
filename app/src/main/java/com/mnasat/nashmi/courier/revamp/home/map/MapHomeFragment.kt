@@ -25,12 +25,12 @@ import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
+import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
@@ -51,9 +51,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     private var ordersPoints = mutableMapOf<String, LatLng>()
     private lateinit var mProvider: HeatmapTileProvider
-    private  var mOverlay: TileOverlay ? = null
+    private var mOverlay: TileOverlay? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private  var map: GoogleMap ? = null
+    private var map: GoogleMap? = null
     private lateinit var currentLatLng: LatLng
 
 
@@ -69,7 +69,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        
+
         initMap()
 
         addListeners()
@@ -78,8 +78,10 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         addObservers()
 
+        checkOnlineStatus()
+
     }
-    
+
 
     protected fun addOrderDetailsPandelView(it: OrderModel?) {
         if (it == null) {
@@ -452,7 +454,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         checkInternetConnection {
 
-            if(orderModel.id == null) {
+            if (orderModel.id == null) {
                 showOrderNotFoundError()
                 return@checkInternetConnection
             }
@@ -500,7 +502,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         })
 
 
-        model.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
+        mainModel.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
 
             nearstHeatPoints ?: return@Observer
             ordersPoints = nearstHeatPoints
@@ -528,12 +530,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
 
         model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-            if(it?.equals(model.orderModel?.id) == true)
+            if (it?.equals(model.orderModel?.id) == true)
                 dismissOrderView()
         })
 
 
-       observeOrderReceive()
+        observeOrderReceive()
 
         model.orderDismissedSocket.observe(viewLifecycleOwner, Observer {
 
@@ -548,26 +550,28 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             hideDialogLoading()
 
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
 
-                    if(it.data?.orderStatus?: OrderStateEnum.ASSIGNING_DRIVER.status  > OrderStateEnum.ASSIGNING_DRIVER.status){
-                        doToast(requireContext() , getString(R.string.order_assigned_to_another_driver))
+                    if (it.data?.orderStatus ?: OrderStateEnum.ASSIGNING_DRIVER.status > OrderStateEnum.ASSIGNING_DRIVER.status) {
+                        doToast(requireContext(), getString(R.string.order_assigned_to_another_driver))
                         dismissOrderView()
                         return@Observer
                     }
 
-                    if(it.data == null){
+                    if (it.data == null) {
                         showOrderNotFoundError()
                         dismissOrderView()
                         return@Observer
                     }
                 }
 
-                else ->{ dismissOrderView() }
+                else -> {
+                    dismissOrderView()
+                }
             }
         })
 
@@ -576,7 +580,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
             hideDialogLoading()
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
@@ -586,14 +590,14 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
                 else -> {
 
-                    if(!checkInternet(requireContext())){
-                        showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
+                    if (!checkInternet(requireContext())) {
+                        showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)) {
                             model.reacceptOrder()
                         }
                         return@Observer
                     }
 
-                    if(model.orderModel?.id.isNullOrEmpty()) {
+                    if (model.orderModel?.id.isNullOrEmpty()) {
                         showOrderNotFoundError()
                         dismissOrderView()
                         return@Observer
@@ -679,13 +683,14 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 addCurrenLocationMarker(location)
                 addMarkers(model.orderModel)
                 updateDistances(model.orderModel)
+                getHeatMapAPI()
             }
         }
     }
 
     private fun addCurrenLocationMarker(location: Location) {
         map?.addMarker(MarkerOptions().apply {
-            position(LatLng(location.latitude , location.longitude))
+            position(LatLng(location.latitude, location.longitude))
             icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
         })
 
@@ -694,12 +699,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private fun getHeatMapAPI() {
         if (!isAdded)
             return
-
-        if (MainFragment.instance?.currentLatLng == null) {
-            return
-        }
-
-        currentLatLng = MainFragment.instance?.currentLatLng!!
         mainModel.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
     }
 
@@ -711,8 +710,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         if (!isAdded)
             return
 
-        checkOnlineStatus()
-        getHeatMapAPI()
+
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
