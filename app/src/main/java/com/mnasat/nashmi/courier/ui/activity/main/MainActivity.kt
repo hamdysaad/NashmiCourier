@@ -445,39 +445,38 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 }
             }
         }
-        observeIsDriverActive()
+
         setWalletValue()
         checkNotification()
         observeSupportNotifications()
         addSideMenuListeners()
         loadInitialAPI()
 
-        orderProcessViewModel.rateStatusCode.observe(this, Observer {
-            if (it == null)
-                return@Observer
-            Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT).show()
-
-        })
-
+        addObserve()
 
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
-        //     launchServiceThroughBroadcast()
-
     }
 
-    private fun observeIsDriverActive() {
+    private fun addObserve() {
+
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
             if (it == null) return@Observer
             if (it.response == null) return@Observer
             IdentityDialog().showDialog(this, it.response.isActive)
-
-
         })
+
         mainFragmentModel.isDriveActiveError.observe(this@MainActivity, Observer {
             doToast(this@MainActivity, getString(it))
+        })
+
+        orderProcessViewModel.rateStatusCode.observe(this, Observer {
+            if (it == null)
+                return@Observer
+            Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT).show()
+
         })
     }
 
@@ -493,20 +492,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         //polygon points
         model.getPolygonsGeometry()
+
         model.getPolygonsLiveData.observe(this, Observer { it ->
             PolygonUtils.saveGeometricPolygon(it.response?.geometries!!)
         })
 
-        //driverStatus
-        mainFragmentModel.getDriverStatus()
-        mainFragmentModel.getDriverStatusLiveData.observe(this, Observer {
-            if (it.response == null)
-                return@Observer
-
-            instance!!.isConnected = it.response.isOnline
-            //SocketService.instance!!.updateForegroundService(it.response.isOnline)
-            statusLiveDate.postValue(it.response.isOnline)
-        })
     }
 
     private fun addSideMenuListeners() {
@@ -1093,22 +1083,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         })
     }
-
-
-/*
-    private fun initIntercomUserData() {
-        val userAttributes = UserAttributes.Builder()
-                .withName(FastSave.getInstance().getString(USER_NAME, ""))
-                .withEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
-                .withPhone(FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
-                .withCustomAttribute(INTERCOM_ORDER_ID, FastSave.getInstance().getString(ORDER_ID, ""))
-                .withCustomAttribute(INTERCOM_USER_TYPE, USER_TYPE)
-                .build()
-        Intercom.client().updateUser(userAttributes)
-        Intercom.client().handlePushMessage()
-    }
-*/
-
 
     private fun isOrderRunning() {
         if (!isOrderFinished) {

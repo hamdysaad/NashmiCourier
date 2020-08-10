@@ -44,84 +44,33 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
 
 
 
-    val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
     val isDriverActiveLiveData = MutableLiveData<IsActiveResponse>()
     val isDriveActiveError = MutableLiveData<Int>()
     val orderQueueLiveData = MutableLiveData<List<QueueItem>>()
-    val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse?>()
+
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val errorMessage = MutableLiveData<String>()
 
     //socket observers
-    val addedToHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
     val socketErrorLiveData = MutableLiveData<String>()
-    val removedFromQueueLiveData = MutableLiveData<String>()
 
 
-    //On driver accept Order
-    val driverAcceptedOrderLiveData = signalRService.driverAcceptedOrder
-
-
-
-    val orderDeclinedLiveData = MutableLiveData<JsonObject>()
-    val orderDismissLiveData = MutableLiveData<String>()
     val orderReceivedLiveData = MutableLiveData<Response>()
 
-    val receiveMessageResponse = Transformations.map(signalRService.receiveMessage){
-        true
-    }
     val orderStatusResponse = MutableLiveData<JsonObject>()
     var isOrderCanceled = MutableLiveData<Boolean>()
-    var isStoreCanceled = MutableLiveData<Boolean>()
 
     fun listenSocketMethods() {
-        listenReceiveMessage()
         listenSocketError()
     }
 
     private fun listenSocketError() {
        signalRService.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
-
             val errorMessage = it.get("message").asString
             socketErrorLiveData.postValue(errorMessage)
         })
     }
 
-
-    private fun listenReceiveMessage() {
-
-    /*   signalRService.receiveMessage!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    receiveMessageResponse.postValue(true)
-                })*/
-    }
-
-
-   /* fun requestQueueList(filterType: Int = OrdersFilter.NEARBY) {
-        val requestListQueueModel = RequestListQueueModel()
-        requestListQueueModel.setIsHighestPrice(filterType == OrdersFilter.HIGHEST_PRICE)
-       signalRService.sendMessage(ORDER_LIST_QUEUE, requestListQueueModel)
-    }*/
-
-    fun getDriverStatus() {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            when (val response = repo.getDriverStatus()) {
-                is APICallResult.Success<*> -> {
-                    val driverStatusResponse = response.data as DriverStatusResponse
-                    if (driverStatusResponse.response == null)
-                        return@launch
-                    getDriverStatusLiveData.postValue(driverStatusResponse)
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
-                }
-            }
-
-        }
-    }
     fun isDriverActive() {
         viewModelScope.launch(Dispatchers.Main) {
 
@@ -132,27 +81,6 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
 
                 is APICallResult.Error<*> -> {
                     isDriveActiveError.postValue(response.toErrorMessage())
-                }
-            }
-
-        }
-    }
-
-
-
-    fun changeDriverStatus(request: ChangeDriverStatusModel) {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            when (val response = repo.changeDriverStatus(request)) {
-                is APICallResult.Success<*> -> {
-                    val driverStatusResponse = response.data as DriverStatusResponse
-                    if (driverStatusResponse.response == null)
-                        return@launch
-                    changeDriverStatusLiveData.postValue(driverStatusResponse)
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
                 }
             }
 

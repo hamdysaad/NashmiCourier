@@ -24,6 +24,8 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
     val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse?>()
 
+
+
     val errorMessage = MutableLiveData<String>()
 
     val closeOrderBySystemResponse = signalRService.closeOrderBySystem

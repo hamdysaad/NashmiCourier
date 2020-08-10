@@ -2,6 +2,8 @@ package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.activity.addCallback
 import androidx.lifecycle.Observer
@@ -9,48 +11,54 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.base_integration.ListItemsUtils
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
+import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
+import com.mnasat.nashmi.courier.utilis.VibrationUtils
 import com.mnasat.nashmi.courier.utilis.checkInternet
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
 
 class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(), ListQueueAdapter.OnListQueueOrdersItemClickListener {
 
+    private var currentLatLng: LatLng? = null
+
+    val runningOrderVM by viewModel<RunningOrderVM>()
+
+    private val orderPanelVM by viewModel<OrderPanelViewModel>()
 
     private var orderQueuelistItemsUtils: ListItemsUtils? = null
+
     override val layoutRes: Int
         get() = R.layout.fragment_order_panel
-
-    override fun initUI(savedInstanceState: Bundle?) {
-
-        if(savedInstanceState == null)
-            fetchListQueue()
-    }
 
 
     private lateinit var mAdapter: OrderPanelAdapterV1
     private var queue = ArrayList<QueueItem>()
     private var filterType = NEARBY
 
-    private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        initUI()
+        getCurrentLocation {
+            it ?: return@getCurrentLocation
+            currentLatLng = LatLng(it.latitude, it.longitude)
+        }
 
-        listenSocketMethods()
+        initSwitchBtn()
 
         addListeners()
 
@@ -60,48 +68,131 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
     }
 
+    override fun initUI(savedInstanceState: Bundle?) {
 
-    private fun listenSocketMethods() {
-//        mainModel.listenSocketMethods()
+        if (savedInstanceState == null)
+            fetchListQueue()
     }
 
-    private fun initUI() {
-        checkOnlineStatus(MainActivity.instance!!.isConnected)
+    private fun initSwitchBtn() {
+
+        toggleSwitch?.setOnToggledListener { _, isOn ->
+
+            activity?.runOnUiThread {
+                checkInternetConnection {
+
+                    getCurrentLocation {
+
+                        it ?: return@getCurrentLocation
+
+                        currentLatLng = LatLng(it.latitude, it.longitude)
+
+                        if (isOn) {
+                            changeDriverState(isOn)
+                        } else {
+                            showDialogLoading()
+                            runningOrderVM.getRunningOrders()
+                        }
+                    }
+
+                }
+            }
+        }
+
+        orderPanelVM.getDriverStatus()
+
+        orderPanelVM.getDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
+            if (it.response == null)
+                return@Observer
+            updateViewBasedConnected(it.response.isOnline)
+        })
+
+        orderPanelVM.changeDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
+            if (it?.response == null)
+                return@Observer
+
+            VibrationUtils.playVibrationTick(requireContext(), 75)
+
+            updateViewBasedConnected(it.response.isOnline)
+
+//            orderPanelVM.statusLiveDate.postValue(it.response.isOnline)
+
+        })
+
+
+        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
+            hideDialogLoading()
+            it ?: return@Observer
+            switchConnect(!it.response.isNullOrEmpty())
+        })
     }
+
+    private fun updateViewBasedConnected(isOnline: Boolean) {
+        Timber.e("isOnline $isOnline")
+        checkOnlineStatus(isOnline)
+        toggleSwitch?.isOn = isOnline
+    }
+
+    private fun checkOnlineStatus(isOnline: Boolean) {
+        when(isOnline) {
+            false -> showNotConnected()
+            else -> visibleOrderList()
+        }
+
+    }
+
+    private fun changeDriverState(isOn: Boolean) {
+        orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+            isOnline = isOn
+            latitude = currentLatLng?.latitude
+            longitude = currentLatLng?.longitude
+        })
+    }
+
+    private fun switchConnect(hasOrder: Boolean) {
+
+        if (hasOrder) {
+            doToast(requireContext(), getString(R.string.you_have_running_order))
+            Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = true }, 400)
+            if (currentLatLng == null) {
+                doToast(requireContext(), getString(R.string.open_gps))
+                return
+            }
+
+        } else {
+            changeDriverState(false)
+        }
+    }
+
 
     private fun fetchListQueue() {
 
+        checkInternetConnection {
 
-        checkInternetConnection{
+            getCurrentLocation {
 
-            getCurrentLocation{
-
-                if(it == null){
+                if (it == null) {
                     binding.swiperefreshOrderPanel.isRefreshing = false
                     return@getCurrentLocation
                 }
 
                 orderPanelVM.currentLocaton = it
 
-                val latLng = it.let { LatLng(it.latitude , it.longitude) }
-                orderPanelVM.getOrderQueue(latLng , filterType)
+                val latLng = it.let { LatLng(it.latitude, it.longitude) }
+                orderPanelVM.getOrderQueue(latLng, filterType)
             }
-
         }
-
-
-
     }
 
 
     private fun initQueueAdapter() {
 
-         orderQueuelistItemsUtils = ListItemsUtils(context , binding.rvListQueue , binding.swiperefreshOrderPanel)
+        orderQueuelistItemsUtils = ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
 
         mAdapter = OrderPanelAdapterV1(
                 mContext = requireContext(),
                 currentLatLng = orderPanelVM.currentLocaton,
-                refresh = {refresh()}){ onOrderItemClick(it) }
+                refresh = { refresh() }) { onOrderItemClick(it) }
 
 
         binding.rvListQueue.apply {
@@ -110,7 +201,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
         orderQueuelistItemsUtils?.listAdapter = mAdapter
 
-        orderQueuelistItemsUtils?.refresh = {refresh()}
+        orderQueuelistItemsUtils?.refresh = { refresh() }
 
     }
 
@@ -118,8 +209,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         Timber.e("order id ${it?.id}")
 
 
-        if(it == null) {
-            doToast(requireContext() , getString(R.string.orderNotFound))
+        if (it == null) {
+            doToast(requireContext(), getString(R.string.orderNotFound))
             return
         }
 
@@ -131,11 +222,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     }
 
     private fun addObservers() {
-
-        MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
-            checkOnlineStatus(isOnline)
-        })
-
 
         orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
             orderQueuelistItemsUtils?.updateData(it)
@@ -218,7 +304,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     override fun onListQueueOrdersItemClick(position: Int) {
 
 
-        checkInternetConnection{
+        checkInternetConnection {
 
         }
 
@@ -239,8 +325,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
     private fun navigateToHome(orderId: String) {
 
-        if(activity is MainActivity){
-            (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId )
+        if (activity is MainActivity) {
+            (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId)
         }
     }
 
