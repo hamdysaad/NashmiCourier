@@ -3,15 +3,23 @@ package com.mnasat.nashmi.courier.revamp.home.map
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
+import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
+import com.mnasat.nashmi.courier.repo.repo.APICallResult
+import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentRepo
 import com.mnasat.nashmi.courier.revamp.home.order_details.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.revamp.order.OrderRepo
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.utilis.Parser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class MapOrderDetailsViewModel(
         val orderRepo: OrderRepo,
         val orderProcess: OrderProcess,
+        val repo : MainFragmentRepo,
         val signalRService: SignalRService) : ViewModel() {
 
 
@@ -19,6 +27,9 @@ class MapOrderDetailsViewModel(
     var orderModel: OrderModel? = null
 
     val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+
+    val errorMessage = MutableLiveData<String>()
+
 
     //On Order Dissmiss
     val orderDismissedSocket =  signalRService.orderDismissed
@@ -91,6 +102,30 @@ class MapOrderDetailsViewModel(
     fun reacceptOrder() {
         acceptOrderSocketInvokReq.value.let {
             acceptOrderSocketInvokReq.value = it
+        }
+    }
+
+    fun getHeatPoint(latitude: Double, longitude: Double) {
+        viewModelScope.launch(Dispatchers.Main) {
+
+            when (val response = repo.getHeatPoint(latitude, longitude)) {
+                is APICallResult.Success<*> -> {
+                    val ordersHitMapResponse = response.data as OrdersHitMapResponse
+                    if (ordersHitMapResponse.response == null)
+                        return@launch
+
+                    val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)
+                    if (ordersPoints.isEmpty())
+                        return@launch
+
+                    getHeatMapLiveData.postValue(ordersPoints)
+                }
+
+                is APICallResult.Error<*> -> {
+                    errorMessage.postValue(response.toErrorMessage().toString())
+                }
+            }
+
         }
     }
 

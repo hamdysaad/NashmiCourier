@@ -48,7 +48,7 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
     val isDriveActiveError = MutableLiveData<Int>()
     val orderQueueLiveData = MutableLiveData<List<QueueItem>>()
 
-    val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+
     val errorMessage = MutableLiveData<String>()
 
     //socket observers
@@ -107,29 +107,6 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
         }
     }
 
-    fun getHeatPoint(latitude: Double, longitude: Double) {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            when (val response = repo.getHeatPoint(latitude, longitude)) {
-                is APICallResult.Success<*> -> {
-                    val ordersHitMapResponse = response.data as OrdersHitMapResponse
-                    if (ordersHitMapResponse.response == null)
-                        return@launch
-
-                    val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)
-                    if (ordersPoints.isEmpty())
-                        return@launch
-
-                    getHeatMapLiveData.postValue(ordersPoints)
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
-                }
-            }
-
-        }
-    }
 
     fun refresh() {
         selectedTab.value = selectedTab.value

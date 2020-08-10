@@ -30,6 +30,6 @@ val viewModelModule = module {
     viewModel { MainActivityViewModel(get()) }
     viewModel { OrderDetailsViewModel(get()) }
     viewModel { HomeViewModel() }
-    viewModel { MapOrderDetailsViewModel(get(), get() , get()) }
+    viewModel { MapOrderDetailsViewModel(get(), get() , get() , get()) }
     viewModel { OrderProcessViewModel(get() , get()) }
 }

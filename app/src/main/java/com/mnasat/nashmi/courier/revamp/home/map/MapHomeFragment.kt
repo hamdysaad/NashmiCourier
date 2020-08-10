@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
@@ -56,6 +57,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private var map: GoogleMap? = null
     private lateinit var currentLatLng: LatLng
 
+
+    private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
 
     val model by viewModel<MapOrderDetailsViewModel>()
 
@@ -232,17 +235,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             OrderType.SEARCH -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
-//                ivLocation.visibility = View.GONE
-//                tvTotalDistance.visibility = View.GONE
-//                tvDistanceDummy.visibility = View.GONE
                 if (extraFeesContainer != null) {
                     extraFeesContainer.visibility = View.GONE
                 }
-
-//                val params = guideline.layoutParams as ConstraintLayout.LayoutParams
-//                params.guidePercent = 1.0f // 100% // range: 0 <-> 1
-//                guideline.layoutParams = params
-
 
                 customizeStuffColors(R.color.yellow_orange)
 
@@ -300,8 +295,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     }
 
     private fun customizeStuffColors(color: Int) {
-//        setVectorColor(activity!!, ivOrderSeparator,
-//                color)
+
         tvOrderNearest.setTextColor(ContextCompat.getColor(requireActivity(),
                 color))
 
@@ -343,7 +337,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         if (!::mProvider.isInitialized)
             return
 
-
         map?.clear()
         addMarkers(model.orderModel)
         drawHeatMap()
@@ -354,15 +347,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private fun addListeners() {
 
 
-        btn_detect_location.setOnClickListener {
-            if (!::currentLatLng.isInitialized) {
-                detectCurrentLocation()
-                return@setOnClickListener
-            }
-
-
-            map?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
-        }
+        btn_detect_location.setOnClickListener { detectCurrentLocation() }
 
         btnAccept.setOnClickListener {
             acceptOrder()
@@ -497,31 +482,39 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private fun addObservers() {
 
 
-        MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
-            checkOnlineStatus(isOnline)
+        orderPanelVM.getDriverStatusLiveData?.observe(viewLifecycleOwner, Observer {
+            it ?: return@Observer
+            checkOnlineStatus(it.response.isOnline)
         })
 
 
-        mainModel.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
+        model.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
 
-            nearstHeatPoints ?: return@Observer
             ordersPoints = nearstHeatPoints
-            drawHeatMap()
+
+//            drawHeatMap()
+//            updateHeatMap()
+
+            updateMap(nearstHeatPoints)
         })
 
         model.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
 
-            newHeatPoint ?: return@Observer
+//            newHeatPoint ?: return@Observer
+//
+//            ordersPoints.putAll(newHeatPoint)
+            detectCurrentLocation()
 
-            ordersPoints.putAll(newHeatPoint)
-            updateHeatMap()
         })
-/*
+
+
         model.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
             removedOrderId ?: return@Observer
-            ordersPoints.remove(removedOrderId)
-            updateHeatMap()
-        })*/
+            detectCurrentLocation()
+
+//            ordersPoints.remove(removedOrderId)
+//            updateHeatMap()
+        })
 
         model.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer
@@ -611,6 +604,22 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     }
 
+    private fun updateMap(nearstHeatPoints: MutableMap<String, LatLng>?) {
+
+        map?.clear()
+
+        addCurrenLocationMarker(Location("").apply {
+            latitude = currentLatLng.latitude
+            longitude = currentLatLng.longitude
+        })
+
+        addMarkers(model.orderModel)
+        updateDistances(model.orderModel)
+        drawHeatMap()
+
+    }
+
+
     open fun observeOrderReceive() {
         model.receivedOrderLiveData.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer
@@ -680,10 +689,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             location?.let {
                 currentLatLng = LatLng(it.latitude, it.longitude)
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
-                addCurrenLocationMarker(location)
-                addMarkers(model.orderModel)
-                updateDistances(model.orderModel)
-                getHeatMapAPI()
+
+//                addCurrenLocationMarker(location)
+//                addMarkers(model.orderModel)
+//                updateDistances(model.orderModel)
+//
+                getHeatMapAPI(location)
             }
         }
     }
@@ -696,10 +707,10 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     }
 
-    private fun getHeatMapAPI() {
+    private fun getHeatMapAPI(location: Location) {
         if (!isAdded)
             return
-        mainModel.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
+        model.getHeatPoint(location.latitude, location.longitude)
     }
 
     override fun onPauseFragment() {
