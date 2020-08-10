@@ -21,7 +21,6 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -252,21 +251,33 @@ class OrderDetailsActivity : BaseActivity(),
                 if (orderResponse!!.order != null && orderResponse!!.order.orderType != null) {
                     when {
                         orderResponse!!.order.orderType.toString() == EXTRA_FEES -> {
-                            setServiceColor(R.color.dark_pink, R.drawable.close_order_pink_bg)
+                            setServiceColor(R.color.Blush, R.drawable.close_order_pink_bg)
+                            setContainersBackground(subTotalContainer, R.drawable.sum_bg_blush)
                             hideViews()
                         }
                         orderResponse!!.order.orderType.toString() == ORDER_PACKAGE -> {
                             setServiceColor(R.color.international_orange, R.drawable.close_order_orange_bg)
+                            setContainersBackground(subTotalContainer, R.drawable.bg_details_package)
+
                         }
 
                         orderResponse!!.order.orderType.toString() == SPECIAL_ORDER -> {
                             setServiceColor(R.color.selective_yellow, R.drawable.close_order_selective_yellow_bg)
+                            setContainersBackground(subTotalContainer, R.drawable.bg_details_special)
                             hideViews()
                         }
 
                         orderResponse!!.order.orderType == OrderType.MERCHANT -> {
                             setServiceColor(R.color.brightMaroon, R.drawable.close_order_bright_marron_bg)
-                            setContainersBackground(subTotalContainer, R.drawable.sum_bg_blush)
+                            setContainersBackground(subTotalContainer, R.drawable.bg_details_merchant)
+                        }
+                        orderResponse!!.order.orderType == OrderType.GROCERY -> {
+                            setServiceColor(R.color.dark_slate_blue, R.drawable.bg_details_grocery)
+                            setContainersBackground(subTotalContainer, R.drawable.bg_details_grocery)
+                        }
+                        orderResponse!!.order.orderType == OrderType.PHARMACY -> {
+                            setServiceColor(R.color.mountain_meadow, R.drawable.bg_details_pharmacy)
+                            setContainersBackground(subTotalContainer, R.drawable.bg_details_pharmacy)
                         }
                     }
                 }
