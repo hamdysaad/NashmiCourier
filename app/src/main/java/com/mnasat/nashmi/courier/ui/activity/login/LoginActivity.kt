@@ -135,15 +135,11 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun changeLanguage() {
-        if (btn_langauge.text.toString() != "English") {
-            LocaleUtils.setLocale(this@LoginActivity, LocaleUtils.ARABIC_LANG_CODE)
-        } else {
-            LocaleUtils.setLocale(this@LoginActivity, LocaleUtils.ENGLISH_LANG_CODE)
-        }
+        changeAppLang(this@LoginActivity)
         val refresh = Intent(this@LoginActivity, LoginActivity::class.java)
         refresh.putExtra(LANGUAGE_CHANGED, "true")
         startActivity(refresh)
-        overridePendingTransition(0, 0)
+//        overridePendingTransition(0, 0)
         this@LoginActivity.finish()
     }
 
