@@ -61,6 +61,10 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
         null
     }
 
+    init {
+        getDriverStatus()
+    }
+
     val orderQueueReqLD = MutableLiveData<OrderQueueRequest>()
 
     val orderQueueRes = Transformations.switchMap(orderQueueReqLD) {

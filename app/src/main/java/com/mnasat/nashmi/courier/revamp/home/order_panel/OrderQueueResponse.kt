@@ -5,5 +5,5 @@ import com.mnasat.nashmi.courier.revamp.order.OrderModel
 
 class OrderQueueResponse : AppBaseResponse() {
 
-    val response: ArrayList<OrderModel?> ? = null
+    var response: ArrayList<OrderModel?> ? = null
 }

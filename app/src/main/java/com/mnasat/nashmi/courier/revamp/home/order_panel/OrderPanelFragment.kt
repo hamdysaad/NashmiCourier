@@ -76,49 +76,34 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
     private fun initSwitchBtn() {
 
-        toggleSwitch?.setOnToggledListener { _, isOn ->
-
-            activity?.runOnUiThread {
-                checkInternetConnection {
-
-                    getCurrentLocation {
-
-                        it ?: return@getCurrentLocation
-
-                        currentLatLng = LatLng(it.latitude, it.longitude)
-
-                        if (isOn) {
-                            changeDriverState(isOn)
-                        } else {
-                            showDialogLoading()
-                            runningOrderVM.getRunningOrders()
-                        }
-                    }
-
-                }
-            }
-        }
-
-        orderPanelVM.getDriverStatus()
-
         orderPanelVM.getDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
             if (it.response == null)
                 return@Observer
             updateViewBasedConnected(it.response.isOnline)
+            toggleSwitch?.setOnToggledListener { _, isOn ->
+                activity?.runOnUiThread {
+                    checkInternetConnection {
+                        getCurrentLocation {
+                            it ?: return@getCurrentLocation
+                            currentLatLng = LatLng(it.latitude, it.longitude)
+                            if (isOn) {
+                                changeDriverState(isOn)
+                            } else {
+                                showDialogLoading()
+                                runningOrderVM.getRunningOrders()
+                            }
+                        }
+                    }
+                }
+            }
         })
 
         orderPanelVM.changeDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
             if (it?.response == null)
                 return@Observer
-
             VibrationUtils.playVibrationTick(requireContext(), 75)
-
             updateViewBasedConnected(it.response.isOnline)
-
-//            orderPanelVM.statusLiveDate.postValue(it.response.isOnline)
-
         })
-
 
         runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
             hideDialogLoading()
@@ -130,7 +115,9 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     private fun updateViewBasedConnected(isOnline: Boolean) {
         Timber.e("isOnline $isOnline")
         checkOnlineStatus(isOnline)
-        toggleSwitch?.isOn = isOnline
+
+        if(toggleSwitch?.isOn != isOnline)
+            toggleSwitch?.isOn = isOnline
     }
 
     private fun checkOnlineStatus(isOnline: Boolean) {
