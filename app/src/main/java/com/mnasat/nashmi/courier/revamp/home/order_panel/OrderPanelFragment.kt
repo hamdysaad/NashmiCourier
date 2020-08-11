@@ -1,11 +1,13 @@
 package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 
+import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
 import androidx.activity.addCallback
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.gms.maps.model.LatLng
@@ -76,33 +78,28 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
     private fun initSwitchBtn() {
 
+        Timber.e("initSwitchBtn")
+
+        orderPanelVM.changeDriverStatusLiveData.value = null
+        orderPanelVM.getDriverStatusLiveData.value = null
+        runningOrderVM.runningOrdersLiveData.value = null
+
         orderPanelVM.getDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
-            if (it.response == null)
+            if (it?.response == null)
                 return@Observer
-            updateViewBasedConnected(it.response.isOnline)
-            toggleSwitch?.setOnToggledListener { _, isOn ->
-                activity?.runOnUiThread {
-                    checkInternetConnection {
-                        getCurrentLocation {
-                            it ?: return@getCurrentLocation
-                            currentLatLng = LatLng(it.latitude, it.longitude)
-                            if (isOn) {
-                                changeDriverState(isOn)
-                            } else {
-                                showDialogLoading()
-                                runningOrderVM.getRunningOrders()
-                            }
-                        }
-                    }
-                }
-            }
+            orderPanelVM.statusLiveDate.value = it?.response?.isOnline
         })
 
         orderPanelVM.changeDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
-            if (it?.response == null)
-                return@Observer
+            it ?: return@Observer
+            orderPanelVM.statusLiveDate.value = it.response.isOnline
+        })
+
+
+        orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, Observer {
+            it ?: return@Observer
             VibrationUtils.playVibrationTick(requireContext(), 75)
-            updateViewBasedConnected(it.response.isOnline)
+            updateViewBasedConnected(it)
         })
 
         runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
@@ -110,6 +107,23 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             it ?: return@Observer
             switchConnect(!it.response.isNullOrEmpty())
         })
+
+        toggleSwitch?.setOnToggledListener { _, isOn ->
+            activity?.runOnUiThread {
+                checkInternetConnection {
+                    getCurrentLocation {
+                        it ?: return@getCurrentLocation
+                        currentLatLng = LatLng(it.latitude, it.longitude)
+                        if (isOn) {
+                            changeDriverState(isOn)
+                        } else {
+                            showDialogLoading()
+                            runningOrderVM.getRunningOrders()
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun updateViewBasedConnected(isOnline: Boolean) {
@@ -228,17 +242,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
     }
 
-
-    private fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
-
-        when {
-            !isOnline!! -> showNotConnected()
-            queue.isNotEmpty() -> visibleOrderList()
-            else -> visibleOrderList()
-        }
-
-    }
-
     private fun visibleOrderList() {
         try {
 
@@ -320,7 +323,19 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
 
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        Timber.e("onAttach")
+
+        if(context is MainActivity)
+            context.orderPanelFragment = this
+    }
+
+    fun getDriverState(): LiveData<Boolean?>? {
+        return orderPanelVM.statusLiveDate
     }
 
 }

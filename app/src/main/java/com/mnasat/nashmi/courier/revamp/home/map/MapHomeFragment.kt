@@ -9,6 +9,7 @@ import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
@@ -80,9 +81,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
 
         addObservers()
-
-        checkOnlineStatus()
-
     }
 
 
@@ -482,9 +480,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private fun addObservers() {
 
 
-        orderPanelVM.getDriverStatusLiveData?.observe(viewLifecycleOwner, Observer {
+        getDriverStatusLiveData()?.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer
-            checkOnlineStatus(it.response.isOnline)
+            checkOnlineStatus(it)
         })
 
 
@@ -604,6 +602,18 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     }
 
+    private fun getDriverStatusLiveData(): LiveData<Boolean?>? {
+
+        val activity = activity
+
+        if(activity is MainActivity)
+            return activity.orderPanelFragment?.getDriverState()
+
+        return null
+
+
+    }
+
     private fun updateMap(nearstHeatPoints: MutableMap<String, LatLng>?) {
 
         map?.clear()
@@ -649,7 +659,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     }
 
 
-    protected fun checkOnlineStatus(isOnline: Boolean? = MainActivity.instance?.isConnected) {
+    protected fun checkOnlineStatus(isOnline: Boolean?) {
+
+        Timber.e("checkOnlineStatus $isOnline")
 
         if (!isOnline!!)
             dismissOrderView()
@@ -720,9 +732,10 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     override fun onResumeFragment() {
         if (!isAdded)
             return
-
-
     }
+
+
+
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)

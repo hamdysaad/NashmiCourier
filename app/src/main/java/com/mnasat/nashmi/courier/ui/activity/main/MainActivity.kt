@@ -86,6 +86,7 @@ import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
+import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
@@ -142,6 +143,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
+    var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
     val authViewModel by viewModel<AuthViewModel>()

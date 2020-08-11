@@ -27,12 +27,12 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
 
     val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse?>()
 
-    val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse>()
+    val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse?>()
 
 
     val errorMessage = MutableLiveData<String>()
 
-    var statusLiveDate = MutableLiveData<Boolean>()
+    var statusLiveDate = MutableLiveData<Boolean?>()
 
     var currentLocaton: Location? = null
 
@@ -62,6 +62,7 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
     }
 
     init {
+        Timber.e("init")
         getDriverStatus()
     }
 
