@@ -54,17 +54,10 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private var ordersPoints = mutableMapOf<String, LatLng>()
     private lateinit var mProvider: HeatmapTileProvider
     private var mOverlay: TileOverlay? = null
-    private lateinit var fusedLocationClient: FusedLocationProviderClient
     private var map: GoogleMap? = null
-    private lateinit var currentLatLng: LatLng
-
-
-    private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
+    private  var currentLatLng: LatLng ? = null
 
     val model by viewModel<MapOrderDetailsViewModel>()
-
-    val mainModel by sharedViewModel<MainFragmentViewModel>()
-
 
     override val layoutRes: Int
         get() = R.layout.fragment_home
@@ -151,9 +144,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     @SuppressLint("SetTextI18n")
     private fun updateDistances(orderModel: OrderModel?) {
-        if (!::currentLatLng.isInitialized)
-            return
 
+        currentLatLng ?: return
 
         val distanceToPickup = calcDistanceBetweenTwoLocations(
                 currentLatLng?.latitude,
@@ -331,14 +323,14 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     }
 
-    private fun updateHeatMap() {
+   /* private fun updateHeatMap() {
         if (!::mProvider.isInitialized)
             return
 
         map?.clear()
         addMarkers(model.orderModel)
         drawHeatMap()
-    }
+    }*/
 
 
     @SuppressLint("ClickableViewAccessibility")
@@ -407,14 +399,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         model.onDismissOrder()
 
         btn_detect_location.visibility = View.VISIBLE
-//        header_order_cell.slideUp()
         hideViewWithSlideDown(driver_new_order_footer)
         hideViewWithSlideDown(orderItemsContainer)
-
-        map?.clear()
-        getCurrentLocation {
-            it?.let { it1 -> addCurrenLocationMarker(it1) }
-        }
+       detectCurrentLocation()
         navigateToOrderPanel()
     }
 
@@ -457,16 +444,15 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         orderModel ?: return false
 
 
-        if (!::currentLatLng.isInitialized)
-            return false
+        currentLatLng ?: return false
 
         if (GeneralConfig.instance.maxAcceptDistance == 0)
             return false
 
 
         val distanceToPickup = calcDistanceBetweenTwoLocations(
-                currentLatLng.latitude,
-                currentLatLng.longitude,
+                currentLatLng?.latitude,
+                currentLatLng?.longitude,
                 orderModel.pickupLocation?.latitude,
                 orderModel.pickupLocation?.longitude
         )
@@ -493,7 +479,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 //            drawHeatMap()
 //            updateHeatMap()
 
-            updateMap(nearstHeatPoints)
+            updateMap()
         })
 
         model.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
@@ -614,18 +600,31 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     }
 
-    private fun updateMap(nearstHeatPoints: MutableMap<String, LatLng>?) {
+    private fun updateMap() {
 
-        map?.clear()
 
-        addCurrenLocationMarker(Location("").apply {
-            latitude = currentLatLng.latitude
-            longitude = currentLatLng.longitude
-        })
+        try {
 
-        addMarkers(model.orderModel)
-        updateDistances(model.orderModel)
-        drawHeatMap()
+            currentLatLng?.let { currentLatLng ->
+
+                map?.clear()
+
+                PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
+
+                addCurrenLocationMarker(Location("").apply {
+                    latitude = currentLatLng.latitude
+                    longitude = currentLatLng.longitude
+                })
+
+                addMarkers(model.orderModel)
+                updateDistances(model.orderModel)
+                drawHeatMap()
+            }
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
+
+
 
     }
 
@@ -697,28 +696,30 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private fun detectCurrentLocation() {
 
         getCurrentLocation { location ->
-
             location?.let {
-
-                map?.clear()
-
                 currentLatLng = LatLng(it.latitude, it.longitude)
-                map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
-
-                addCurrenLocationMarker(location)
-//                addMarkers(model.orderModel)
-//                updateDistances(model.orderModel)
-//
                 getHeatMapAPI(location)
             }
         }
     }
 
     private fun addCurrenLocationMarker(location: Location) {
-        map?.addMarker(MarkerOptions().apply {
-            position(LatLng(location.latitude, location.longitude))
-            icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
-        })
+
+
+        try {
+            map?: return
+
+            map?.addMarker(MarkerOptions().apply {
+                position(LatLng(location.latitude, location.longitude))
+                icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location)) })
+
+            map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
+
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
+
+
 
     }
 
