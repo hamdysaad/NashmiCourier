@@ -532,7 +532,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         if (order.isDelivered)
             showClientConfirmed()
-        if (order.isPaid && order.paymentType != PaymentType.Cash)
+        else if (order.isPaid && order.paymentType != PaymentType.Cash)
             showClientPaid(order)
     }
 
@@ -540,6 +540,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         includeOrderPayWalletStatus.visibility = View.GONE
         tvClientConfirmOrder.visibility = View.VISIBLE
         cv_info_process_order.visibility = View.GONE
+
+        hideClientPaid()
+    }
+
+    private fun hideClientConfirmed() {
+        tvClientConfirmOrder.visibility = View.GONE
     }
 
     private fun showClientPaid(order: OrderModel) {
@@ -551,6 +557,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         includeOrderPayWalletStatus.visibility = View.VISIBLE
         cv_info_process_order.visibility = View.GONE
+
+        hideClientConfirmed()
+    }
+
+    private fun hideClientPaid() {
+        includeOrderPayWalletStatus.visibility = View.GONE
     }
 
     private fun initOrderItems(orderModel: OrderModel) {
