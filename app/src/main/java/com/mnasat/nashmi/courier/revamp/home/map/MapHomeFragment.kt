@@ -699,10 +699,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         getCurrentLocation { location ->
 
             location?.let {
+
+                map?.clear()
+
                 currentLatLng = LatLng(it.latitude, it.longitude)
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
 
-//                addCurrenLocationMarker(location)
+                addCurrenLocationMarker(location)
 //                addMarkers(model.orderModel)
 //                updateDistances(model.orderModel)
 //
