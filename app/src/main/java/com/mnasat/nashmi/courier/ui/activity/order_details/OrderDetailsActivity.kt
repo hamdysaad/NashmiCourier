@@ -378,7 +378,10 @@ class OrderDetailsActivity : BaseActivity(),
                 }
 
 
-                tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
+//                tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
+//                tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
+
+
 
                 extraStoresItems.clear()
                 orderItems.clear()

@@ -325,6 +325,9 @@ dependencies {
 //    }
 
     implementation 'com.github.nkzawa:socket.io-client:0.6.0'
+
+//    implementation 'me.zhanghai.android.materialratingbar:library:1.4.0'
+
 }
 
 

@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_female" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\female_icon_2\android\drawable\icon_awesome_female.svg" />
+                            <entry key="outputName" value="dash_line_from_to" />
+                            <entry key="sourceFile" value="$PROJECT_DIR$/../../../android/drawable/group_4287.svg" />
                           </map>
                         </option>
                       </PersistentState>
