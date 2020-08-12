@@ -21,7 +21,7 @@ abstract class AppBaseRVAdapter<T , BINDING : ViewDataBinding>(context: Context?
         get() = com.mnasat.nashmi.courier.R.layout.error_layout
 
     override val retryAgainText: String?
-        get() = appInstance.getString(R.string.mpos_retry_button)  ?: super.retryAgainText
+        get() = context?.getString(R.string.mpos_retry_button)  ?: super.retryAgainText
 
     override fun bindErrorViewHolder(holder: BaseRVAdapter<* ,*>.ErrorItem, resource: Resource<ArrayList<T>?>?) {
 
