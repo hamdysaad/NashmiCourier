@@ -593,6 +593,13 @@
     <string name="no_phone_number">لا يوجد رقم جوال</string>
     <string name="has_aproblem">اواجه مشكلة</string>
     <string name="make_complain">ارفع شكوى</string>
-
+    <string name="order_on_way">طلب في الطريق</string>
+    <string name="total_order_price">اجمالي المبلغ</string>
+    <string name="delivery_fees_amount">سعر التوصيل</string>
+    <string name="female_shgardi">شقردي (امرأه)</string>
+    <string name="tips_for_shgardi">اكرامية شقردي</string>
+    <string name="total_after_discount">الاجمالي بعد الخصم</string>
+    <string name="promo_code_discount">خصم برومو كود</string>
+    <string name="delivery_price">سعر الطلب</string>
 
 </resources>

@@ -53,7 +53,6 @@ const val SPECIAL_ORDER = "4"
 const val ORDER_PACKAGE = "2"
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
 
-
 class OrderDetailsActivity : BaseActivity(),
         OnMapReadyCallback,
         LocationListener,
@@ -87,13 +86,11 @@ class OrderDetailsActivity : BaseActivity(),
                         supportFragmentManager.beginTransaction().add(R.id.fragmentContainer, PutPriceFragment.newInstance(orderId)).addToBackStack("").commit()
                     }
 
-
                     (viewModel.isInvoiseIssued()) -> Toast.makeText(this, getString(R.string.invoice_is_issued), Toast.LENGTH_SHORT).show()
 
                     else -> Toast.makeText(this, getString(R.string.cant_issue_invoice), Toast.LENGTH_SHORT).show()
                 }
             }
-
 
             ivOrderPrice -> {
                 if (isImageInvoiced) {
@@ -387,7 +384,7 @@ class OrderDetailsActivity : BaseActivity(),
                 }
 
 
-                tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
+                tv_distance_from.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
 
                 extraStoresItems.clear()
                 orderItems.clear()

@@ -571,6 +571,16 @@
     <string name="no_phone_number">No phone number found</string>
     <string name="has_aproblem">Has a problem</string>
     <string name="make_complain">Make complain</string>
+    <string name="order_on_way">Order On Way</string>
+    <string name="total_order_price">Total Price</string>
+    <string name="delivery_fees_amount">سعر التوصيل</string>
+    <string name="female_shgardi">Total Price</string>
+    <string name="tips_for_shgardi">Total Price</string>
+    <string name="total_after_discount">Total Price</string>
+    <string name="promo_code_discount">Total Price</string>
+    <string name="delivery_price">Delivery Price</string>
+
+
 
 
 </resources>

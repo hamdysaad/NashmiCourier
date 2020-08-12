@@ -13,7 +13,6 @@
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/munsell"
         android:fillViewport="true">
 
         <LinearLayout
@@ -669,6 +668,51 @@
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layout_products_header_view"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_17sdp"
+                            android:layout_marginTop="@dimen/_14sdp"
+                            android:layout_marginEnd="@dimen/_20sdp"
+                            android:background="@drawable/top_corner_gray"
+                            android:paddingStart="@dimen/_15sdp"
+                            android:paddingTop="@dimen/_5sdp"
+                            android:paddingBottom="@dimen/_10sdp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/layout_header_products">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/text_number"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="عدد"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_13ssp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+
+                                />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/text_category"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_20sdp"
+                                android:text="الصنف"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_13ssp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/text_number"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/itemsList"
                             android:layout_width="match_parent"
@@ -679,7 +723,7 @@
                             android:visibility="visible"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/layout_header_products"
+                            app:layout_constraintTop_toBottomOf="@id/layout_products_header_view"
                             tools:itemCount="2"
                             tools:listitem="@layout/order_list_item" />
 
@@ -699,13 +743,20 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/layout_products" />
 
+                    <include
+                        android:id="@+id/total_details_card"
+                        layout="@layout/total_details_card" />
+
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
+                        android:visibility="gone"
                         app:layout_constraintEnd_toEndOf="@+id/linearLayout"
                         app:layout_constraintStart_toStartOf="@+id/linearLayout"
-                        app:layout_constraintTop_toBottomOf="@+id/tvBill">
+                        app:layout_constraintTop_toBottomOf="@+id/total_details_card"
+
+                        >
 
                         <!-- order price-->
                         <androidx.constraintlayout.widget.ConstraintLayout
@@ -1011,7 +1062,7 @@
                             android:background="@drawable/close_order_sum_bg"
                             android:paddingTop="15dp"
                             android:paddingBottom="15dp"
-                            android:visibility="visible">
+                            android:visibility="gone">
 
 
                             <TextView
@@ -1353,20 +1404,20 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnCloseOrder"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="40dp"
                 android:layout_marginEnd="16dp"
                 android:layout_marginBottom="20dp"
                 android:background="@drawable/unactive_button"
                 android:text="@string/close_order"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                android:visibility="gone" />
+                android:visibility="visible" />
+
         </LinearLayout>
 
 
