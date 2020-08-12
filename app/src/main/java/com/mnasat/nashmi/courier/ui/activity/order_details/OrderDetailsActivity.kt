@@ -40,7 +40,7 @@ import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkNetworkPermission
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_close_order.*
+import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
 import java.math.BigDecimal
 
@@ -104,12 +104,10 @@ class OrderDetailsActivity : BaseActivity(),
         }
     }
 
-
     override fun onLocationChanged(location: Location?) {
         lastLocation = location
         lastLocationLiveData.postValue(lastLocation)
     }
-
 
     override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {
 
@@ -155,7 +153,7 @@ class OrderDetailsActivity : BaseActivity(),
             orderId = it
         }
 
-        setContentView(R.layout.activity_close_order)
+        setContentView(R.layout.activity_order_details)
 
         val mapFragment = this.supportFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
@@ -389,10 +387,7 @@ class OrderDetailsActivity : BaseActivity(),
                 }
 
 
-//                tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
-//                tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
-
-
+                tvPickUpLocationDistance.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
 
                 extraStoresItems.clear()
                 orderItems.clear()
