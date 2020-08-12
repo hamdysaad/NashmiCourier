@@ -103,7 +103,7 @@
     <string name="km">كم</string>
 
     <string name="menu_personal_profile">الملف الشخصي</string>
-    <string name="menu_my_orders">الطلبات السابقة</string>
+    <string name="menu_my_orders">طلباتي</string>
     <string name="menu_help">المساعدة</string>
     <string name="menu_my_balance">رصيدى</string>
     <string name="my_liver">المحفظة</string>
@@ -494,7 +494,7 @@
     <string name="order_from_nearest_gorcery">توجه الى اقرب سوبر ماركت</string>
     <string name="your_order_will_appear_here">"سيتم اظهار الطلبات هنا "</string>
     <string name="change_status_to_accept_order">غير الحالة لمتصل لقبول الطلبات</string>
-    <string name="inactive">غير متاح</string>
+    <string name="inactive">غير نشط</string>
     <string name="contact_us_with_support">او تواصل مع الدعم للاستفسار عن سبب ايقاف حسابك</string>
     <string name="sagardi_agancy">توكيل شقردي</string>
     <string name="amount_cannot_be_greater_than">الرصيد المتاح للسحب</string>
@@ -525,7 +525,7 @@
     <string name="pay_online_message">سيتم اضافة كامل مبلغ الطلب  الى المحفظة عندك بعد تاكيد الاستلام</string>
     <string name="client_pay_online_with_wallet">دفع العميل من خلال المحفظة الالكترونية</string>
     <string name="client_pay_online_with_bank">دفع العميل من خلال البنك</string>
-    <string name="client_confirm_order">العميل أكد استيلام الطلب يمكنك انهاء الطلب الان</string>
+    <string name="client_confirm_order">العميل أكد استلام الطلب يمكنك انهاء الطلب الان</string>
     <string name="support">الدعم المباشر</string>
     <string name="string_ok">تم</string>
     <string name="i_ban_must_be_letters_or_numbers">الاي بان لابد ان يحتوي علي ارقام و حروف فقط.</string>

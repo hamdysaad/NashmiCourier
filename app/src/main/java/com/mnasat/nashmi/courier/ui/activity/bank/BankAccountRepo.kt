@@ -107,7 +107,7 @@ class BankAccountRepo {
     var banksLitsLiveData :LiveData<BanksListResponse> = _banksListLiveData
 
     fun getBanksList(){
-        ApiManager().networkInterface.getBanksList()
+        ApiManager().networkInterface.getBanksList(HashMap<String , Any>().apply { put("isActive" , true) })
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(object : Observer<Response<BanksListResponse>> {

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.order
 
 
+import android.provider.MediaStore
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import base.shgardi.basestructure.data_layer.*
@@ -58,7 +59,19 @@ class OrderRepo(
 
         return object : NetworkBoundResource<List<OrderModel?>?, OrderQueueResponse?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<OrderQueueResponse?>> {
-                return apiService.getOrderQueueAsync(map)
+                return MediatorLiveData<ApiResponse<OrderQueueResponse?>>().apply {
+
+                    addSource(apiService.getOrderQueueAsync(map)){
+
+                        var apiResponse : ApiResponse<OrderQueueResponse?> = it
+
+                        if(it is ApiErrorResponse<*>)
+                            apiResponse = ApiSuccessResponse<OrderQueueResponse?>(OrderQueueResponse().apply { response = ArrayList() } , null)
+
+                        postValue(apiResponse)
+                    }
+
+                }
             }
 
             override fun getResult(): List<OrderModel?>? = itemsData

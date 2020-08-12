@@ -182,37 +182,51 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             changeStatusBtnBahavoir = object : IChangeStatusBtnBahavoir {
                 override fun onClick() {
 
-                    if (order?.isPaid == false && order.paymentType != PaymentType.Cash) {
-                        doToast(requireContext(), getString(R.string.ask_customer_to_pay))
-//                        OrderAlertConfirmOrderDialog(requireContext()).showDialog()
-                        return
-                    }
+                    order?.id?.let {
+                        orderProcessViewModel.orderRepo.callGerOrderDetails(it).observe(viewLifecycleOwner , Observer {
+                            hideDialogLoading()
 
-                    if (order?.isDelivered == false && order.paymentType != PaymentType.Cash) {
-                        OrderAlertConfirmOrderDialog(requireContext()).showDialog(object : OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
-                            override fun onDialogConfirmed() {
-                                orderProcessViewModel.invokeShowUserConfirmed(order)
+                            when(it.status){
+                                Status.LOADING -> showDialogLoading()
+                                Status.SUCCESS -> {
+
+                                    val order = it.data
+
+                                    if (order?.isPaid == false && order.paymentType != PaymentType.Cash) {
+                                        doToast(requireContext(), getString(R.string.ask_customer_to_pay))
+                                        return@Observer
+                                    }
+
+                                    if (order?.isDelivered == false && order.paymentType != PaymentType.Cash) {
+                                        OrderAlertConfirmOrderDialog(requireContext()).showDialog(object : OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
+                                            override fun onDialogConfirmed() {
+                                                orderProcessViewModel.invokeShowUserConfirmed(order)
+                                            }
+                                        })
+                                        return@Observer
+                                    }
+
+                                    getCurrentLocation {
+
+                                        it ?: return@getCurrentLocation
+
+                                        if (isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                                                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+                                                || isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                                                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+                                                || isLatLngEmptyOrNull(LatLng(it.latitude, it.longitude)))
+                                            return@getCurrentLocation
+
+
+                                        if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)) {
+                                            doToast(requireActivity(), getString(R.string.change_status_customer))
+                                        } else
+                                            defaultChangeStatusBtnBahavoir?.onClick()
+                                    }
+                                }
                             }
+
                         })
-                        return
-                    }
-
-                    getCurrentLocation {
-
-                        it ?: return@getCurrentLocation
-
-                        if (isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
-                                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
-                                || isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
-                                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
-                                || isLatLngEmptyOrNull(LatLng(it.latitude, it.longitude)))
-                            return@getCurrentLocation
-
-
-                        if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)) {
-                            doToast(requireActivity(), getString(R.string.change_status_customer))
-                        } else
-                            defaultChangeStatusBtnBahavoir?.onClick()
                     }
                 }
             }
@@ -559,7 +573,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         if (order.isDelivered)
             showClientConfirmed()
-        if (order.isPaid && order.paymentType != PaymentType.Cash)
+        else if (order.isPaid && order.paymentType != PaymentType.Cash)
             showClientPaid(order)
     }
 
@@ -567,6 +581,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         includeOrderPayWalletStatus.visibility = View.GONE
         tvClientConfirmOrder.visibility = View.VISIBLE
         cv_info_process_order.visibility = View.GONE
+
+        hideClientPaid()
+    }
+
+    private fun hideClientConfirmed() {
+        tvClientConfirmOrder.visibility = View.GONE
     }
 
     private fun showClientPaid(order: OrderModel) {
@@ -578,6 +598,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         includeOrderPayWalletStatus.visibility = View.VISIBLE
         cv_info_process_order.visibility = View.GONE
+
+        hideClientConfirmed()
+    }
+
+    private fun hideClientPaid() {
+        includeOrderPayWalletStatus.visibility = View.GONE
     }
 
     private fun initOrderItems(orderModel: OrderModel) {

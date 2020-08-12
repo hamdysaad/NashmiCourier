@@ -32,7 +32,6 @@
                 android:visibility="gone"
                 app:layout_constraintTop_toTopOf="parent" />
 
-
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayout9"
                 android:layout_width="match_parent"
@@ -45,7 +44,6 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toStartOf="parent">
-
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardview_driver_image_process_order"
@@ -127,7 +125,7 @@
                     app:layout_constraintEnd_toStartOf="@+id/ibIssueInvoice"
                     app:layout_constraintTop_toBottomOf="@+id/ib_chat_driver_order_process"
                     app:layout_constraintVertical_bias="0.71000004" />
-
+                
                 <ImageButton
                     android:id="@+id/ibIssueInvoice"
                     android:layout_width="50dp"

@@ -257,7 +257,7 @@ interface ApiEndpointInterface {
 
 
     @GET(ApiUrls.GET_BANKS_LIST)
-    fun getBanksList(): Observable<Response<BanksListResponse>>
+    fun getBanksList(@QueryMap map : HashMap<String, Any>): Observable<Response<BanksListResponse>>
 
 
     @GET(ApiUrls.GET_COMPLAIN_REASONS)

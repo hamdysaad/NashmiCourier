@@ -27,7 +27,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class MainFragment : BaseFragment() {
 
     val model by sharedViewModel<MainFragmentViewModel>()
-    val runningOrderVM by viewModel<RunningOrderVM>()
+
     val orderProcessViewModel by viewModel<OrderProcessViewModel>()
 
     var currentLatLng: LatLng? = null
@@ -40,8 +40,6 @@ class MainFragment : BaseFragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         instance = this
-
-        runningOrderVM.runningOrdersLiveData.value = null
 
         return inflater.inflate(R.layout.fragment_main, container, false)
     }
@@ -56,8 +54,6 @@ class MainFragment : BaseFragment() {
         setSpecificTab()
 
         listenSocketMethods()
-
-        addListeners()
 
         addObservers()
 
@@ -81,23 +77,6 @@ class MainFragment : BaseFragment() {
 
     private fun addObservers() {
 
-        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner , Observer {
-            hideDialogLoading()
-            it ?: return@Observer
-            switchConnect(!it.response.isNullOrEmpty())
-        })
-
-
-        model.changeDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
-            if (it?.response == null)
-                return@Observer
-
-            MainActivity.instance!!.isConnected = it.response.isOnline
-            VibrationUtils.playVibrationTick(requireContext(), 75)
-            MainActivity.instance?.statusLiveDate?.postValue(it.response.isOnline)
-
-        })
-
         model.orderReceivedLiveData.observe(viewLifecycleOwner, Observer {
             if (viewPagerMain?.currentItem == HomeTabs.RUNNING_ORDER)
                 viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
@@ -107,49 +86,6 @@ class MainFragment : BaseFragment() {
     private fun sendCurrentLocation(latLng: LatLng?) {
         orderProcessViewModel.sendUpdateLocation(latLng)
     }
-
-    private fun addListeners() {
-        toggleSwitch?.setOnToggledListener { _, isOn ->
-
-            checkInternetConnection{
-
-                if(isOn){
-                  changeDriverState(isOn)
-                }else{
-                    showDialogLoading()
-                    runningOrderVM.getRunningOrders()
-                }
-
-            }
-        }
-
-    }
-
-    private fun changeDriverState(isOn: Boolean) {
-        model.changeDriverStatus(ChangeDriverStatusModel().apply {
-            isOnline = isOn
-            latitude = currentLatLng?.latitude
-            longitude = currentLatLng?.longitude
-        })
-    }
-
-    private fun switchConnect(hasOrder: Boolean) {
-
-            if (hasOrder) {
-                doToast(requireContext(), getString(R.string.you_have_running_order))
-                Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = true }, 400)
-                if (currentLatLng == null) {
-                    doToast(requireContext(), getString(R.string.open_gps))
-                    return
-                }
-
-            } else {
-               changeDriverState(false)
-            }
-
-
-    }
-
 
     private fun setSpecificTab() {
 
@@ -166,12 +102,6 @@ class MainFragment : BaseFragment() {
     private fun initUI() {
         (activity as MainActivity).showOrHideToolbarButtonsButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
-        MainActivity.instance?.statusLiveDate?.observe(viewLifecycleOwner, Observer { isOnline ->
-            toggleSwitch?.isOn = isOnline
-            if(isOnline)
-                model.getOrderQueue(currentLatLng?.latitude, currentLatLng?.longitude)
-
-        })
     }
 
     override fun onResume() {
