@@ -416,16 +416,13 @@ class OrderDetailsActivity : BaseActivity(),
         }
     }
 
-
     @BindingAdapter("imageUrl")
-    fun loadImage(ivUserPhoto: CircleImageView, imageUrl: String?) {
+    fun loadImageUserAvatar(ivUserPhoto: CircleImageView, imageUrl: String?) {
         if (!imageUrl.isNullOrEmpty()) {
 //            Picasso.get().load(imageUrl).into(ivUserPhoto)
             Glide.with(applicationContext).load(imageBaseUrl + imageUrl).into(ivUserPhoto)
-
         }
     }
-
 
     private fun setPayemntText(paymentType: Int?) {
         when (paymentType) {
@@ -463,13 +460,11 @@ class OrderDetailsActivity : BaseActivity(),
         tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
     }
 
-
     private fun hideViews() {
         tvFee.text = getString(R.string.service_fees)
         orderFeeContainer.visibility = View.GONE
         extraFeesContainer.visibility = View.GONE
     }
-
 
     private fun setServiceColor(@ColorRes colorId: Int, @DrawableRes drawableId: Int) {
         setTextColor(colorId, tvNotesDummy)
