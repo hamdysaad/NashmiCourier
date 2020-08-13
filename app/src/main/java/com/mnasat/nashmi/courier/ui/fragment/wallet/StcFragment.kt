@@ -90,10 +90,10 @@ class StcFragment : BaseFragment() {
             doToast(requireContext(), getString(R.string.not_enough_balance))
             return false
         }
-        if (rootview.etConfirmPhoneNumberStc.text.isEmpty()) {
+        /*if (rootview.etConfirmPhoneNumberStc.text.isEmpty()) {
             rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
             return false
-        }
+        }*/
 
        /* if (rootview.etConfirmPhoneNumberStc.text.toString().length !in 9..13) {
             rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
@@ -108,7 +108,7 @@ class StcFragment : BaseFragment() {
         if (PrefsUtils.getUserInfo(requireContext()).phoneNumber.isNotEmpty()) {
 
             if ((rootview.etConfirmPhoneNumberStc.text.toString()  != rootview.etPhoneNumberStc.text.toString())  ) {
-                rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
+                rootview.etConfirmPhoneNumberStc.error = getString(R.string.phone_number_not_match)
                 return false
             }
         }

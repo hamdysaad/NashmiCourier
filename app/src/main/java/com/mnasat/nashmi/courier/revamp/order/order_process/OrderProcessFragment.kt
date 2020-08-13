@@ -659,10 +659,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 Status.SUCCESS -> updateOrderStateView(it.data)
 
-                else -> showConfirmMessagDialog(it.message
-                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
-                    orderProcessViewModel.resubmitChangeOrderStatus()
-                }
+                else -> orderProcessViewModel.refreshOrder()
             }
         })
 

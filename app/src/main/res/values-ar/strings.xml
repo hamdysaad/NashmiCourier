@@ -476,7 +476,7 @@
     <string name="money_will_be_transferred_to_the_following_bank_account">سيتم التحويل الي الحساب الاتي</string>
     <string name="transfer">تحويل</string>
     <string name="money_sent">تم ارسال المعامله للبنك بمبلغ</string>
-    <string name="money_not_sent">ناسف تعذر تحويل الملغ</string>
+    <string name="money_not_sent">ناسف تعذر تحويل المبلغ</string>
     <string name="money_valid_for_withdrawal">الرصيد القابل للسحب</string>
     <string name="check_account_number">حاول مرة اخري وتاكد من رقم الحساب</string>
     <string name="SAR">ريال</string>
@@ -598,7 +598,8 @@
     <string name="please_enter_valid_phone_number">برجاء ادخال رقم هاتف صحيح</string>
     <string name="withdrawal_through">سحب من خلال</string>
     <string name="select_service">برجاء اختيار احدى طرق السحب المتاحة</string>
-    <string name="you_have_no_mobile">You have no phone</string>
+    <string name="you_have_no_mobile">ليس عندك رقم جوال</string>
+    <string name="phone_number_not_match">رقم الجوال ليس متطابق</string>
 
 
 </resources>
