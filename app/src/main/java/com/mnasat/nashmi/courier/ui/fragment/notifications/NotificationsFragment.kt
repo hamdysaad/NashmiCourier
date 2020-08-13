@@ -107,30 +107,34 @@ class NotificationsFragment : BaseFragment(),
 
     private fun initRecyclerView() {
 
-        rv_notifications_fragments.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
-        rv_notifications_fragments?.setHasFixedSize(true)
-        rv_notifications_fragments?.addOnScrollListener(object :
-                RecyclerView.OnScrollListener() {
-            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                if (!rv_notifications_fragments!!.canScrollVertically(1)) {
-                    if (!hasNextPage)
-                        return
-                    if (!model.isRequesting.value!!) {
-                        model.isRequesting.value = true
-                        model.findNextNotifications()
+        try {
+            rv_notifications_fragments.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
+            rv_notifications_fragments?.setHasFixedSize(true)
+            rv_notifications_fragments?.addOnScrollListener(object :
+                    RecyclerView.OnScrollListener() {
+                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                    if (rv_notifications_fragments?.canScrollVertically(1) == false) {
+                        if (!hasNextPage)
+                            return
+                        if (!model.isRequesting.value!!) {
+                            model.isRequesting.value = true
+                            model.findNextNotifications()
+                        }
                     }
-
-
                 }
-            }
+            })
+            mAdapterNotification =
+                    NotificationGroupAdapter(
+                            this,
+                            requireContext()
+                    )
+            rv_notifications_fragments.adapter = mAdapterNotification
+        }catch (ex : Exception) {
+            ex.printStackTrace()
+            context?.let { doToast(it, getString(R.string.anErrorOccured)) }
+            activity?.onBackPressed()
 
-        })
-        mAdapterNotification =
-                NotificationGroupAdapter(
-                        this,
-                        requireContext()
-                )
-        rv_notifications_fragments.adapter = mAdapterNotification
+        }
     }
 
     override fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem) {
