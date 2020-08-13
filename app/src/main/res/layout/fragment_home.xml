@@ -50,8 +50,7 @@
         <LinearLayout
             android:id="@+id/orderItemsContainer"
             android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginTop="56dp"
+            android:layout_height="wrap_content"
             android:background="@drawable/order_process_orange_header"
             android:elevation="5dp"
             android:orientation="vertical"
@@ -60,8 +59,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="1.0"
             tools:visibility="visible">
 
             <View
@@ -92,11 +89,11 @@
             <androidx.core.widget.NestedScrollView
                 android:id="@+id/nested_scroll_view"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:fillViewport="true"
+                android:layout_height="@dimen/_140sdp"
+                android:background="@drawable/driver_new_order_bg"
                 android:clickable="true"
-                android:focusable="true"
-                android:background="@drawable/driver_new_order_bg">
+                android:fillViewport="true"
+                android:focusable="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -142,8 +139,8 @@
                         android:layout_marginTop="10dp"
                         android:layout_marginEnd="25dp"
                         android:layout_marginBottom="10dp"
-                        android:visibility="gone"
                         android:background="@drawable/unactive_btn_rounded_bg"
+                        android:visibility="gone"
                         app:layout_constraintBottom_toTopOf="@+id/rvOrderItems"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"

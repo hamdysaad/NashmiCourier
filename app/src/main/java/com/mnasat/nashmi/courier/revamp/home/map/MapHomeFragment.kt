@@ -40,6 +40,7 @@ import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
 import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
+import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -71,7 +72,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         addListeners()
 
-        moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
+//        moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
 
         addObservers()
     }
@@ -87,7 +88,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     }
 
     private fun displayReceivedOrder(orderModel: OrderModel?) {
-
+        nested_scroll_view.visibility = View.VISIBLE
+        tvProductsDummy.visibility = View.VISIBLE
         showViewWithSlideUp(driver_new_order_footer)
         orderItemsContainer.visibility = View.VISIBLE
         showViewWithSlideUp(orderItemsContainer)
@@ -180,6 +182,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     ?: OrderType.NORMAL)
 
             rvOrderItems?.adapter = orderDetailsAdapter
+            rvOrderItems?.visibility = View.VISIBLE
         }
 
         if (!extraOrderItems.isNullOrEmpty()) {
@@ -187,6 +190,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, requireContext(),
                     orderType = orderModel.orderType?.toInt() ?: OrderType.NORMAL)
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+            rvExtraStoreItems?.visibility = View.VISIBLE
+            extraStoreContainerHome.visibility =View.VISIBLE
         }
 
 
@@ -361,12 +366,17 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         if (tvProductsDummy.visibility == View.VISIBLE) {
 
-            moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
+//            moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
+            nested_scroll_view.visibility = View.GONE
+            rvOrderItems.visibility = View.GONE
             tvProductsDummy.visibility = View.GONE
             extraStoreContainerHome.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE
         } else {
-            moveViewUpVertically(orderItemsContainer)
+//            moveViewUpVertically(orderItemsContainer)
+            nested_scroll_view.visibility = View.VISIBLE
+            rvOrderItems.visibility = View.VISIBLE
+
             tvProductsDummy?.visibility = View.VISIBLE
 
             if ((orderModel.extraStoreFee?.compareTo(0.0) ?: 0) > 0) {
