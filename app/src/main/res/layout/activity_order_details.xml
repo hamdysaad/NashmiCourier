@@ -256,6 +256,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="horizontal"
+                                android:visibility="gone"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
@@ -303,10 +304,12 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="نقدا"
+                                    android:id="@+id/text_view_payment_method"
                                     app:layout_constraintTop_toTopOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     android:textColor="@color/black"
                                     android:layout_marginTop="@dimen/_11sdp"
+                                    android:textSize="@dimen/_14ssp"
 
 
                                     />

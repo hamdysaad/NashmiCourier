@@ -50,6 +50,7 @@ import com.squareup.picasso.Picasso
 import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
+import kotlinx.android.synthetic.main.item_running_oder.*
 import kotlinx.android.synthetic.main.total_details_card.*
 import java.math.BigDecimal
 
@@ -460,6 +461,12 @@ class OrderDetailsActivity
                 tv_total_two.text = totalTwo.toString()
 
 
+
+                //Accessing the payment method
+                if (orderResponse!!.order.deliveryPaymentType != null &&
+                        orderResponse!!.order.deliveryPaymentType == 1){
+                    layout_cash_method.visibility = View.VISIBLE
+                }
             }
         } catch (e: Exception) {
 
