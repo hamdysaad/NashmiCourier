@@ -598,6 +598,7 @@
     <string name="please_enter_valid_phone_number">برجاء ادخال رقم هاتف صحيح</string>
     <string name="withdrawal_through">سحب من خلال</string>
     <string name="select_service">برجاء اختيار احدى طرق السحب المتاحة</string>
+    <string name="you_have_no_mobile">You have no phone</string>
 
 
 </resources>

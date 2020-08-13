@@ -24,16 +24,17 @@ import org.json.JSONObject
 
 object Parser {
 
-    fun extractError(jsonString: String?): String {
+    fun extractError(jsonString: String?): String? {
         try {
             val jsonObject: JSONObject? = JSONObject(jsonString)
-            val message = jsonObject?.get("message").toString()
-            if (message.isNullOrEmpty())
-                return " "
+            val message = jsonObject?.get("message")?.toString()
+
+            return if (!message.isNullOrEmpty())
+                message
             else
-                return message
+                null
         } catch (e: Exception) {
-            return " "
+            return null
         }
     }
 

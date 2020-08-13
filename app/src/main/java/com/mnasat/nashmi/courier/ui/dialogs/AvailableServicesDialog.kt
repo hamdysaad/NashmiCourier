@@ -46,6 +46,16 @@ class AvailableServicesDialog {
             cl_ncb?.visibility = View.GONE
         if (stc?.isAvailable == false)
             cl_stc?.visibility = View.GONE
+
+
+        radioButtonNcb?.setOnClickListener {
+            cl_ncb?.performClick()
+        }
+
+        radioButtonStc?.setOnClickListener {
+            cl_stc?.performClick()
+        }
+
         cl_ncb?.setOnClickListener {
             radioButtonNcb?.isChecked = true
             radioButtonStc?.isChecked = false
