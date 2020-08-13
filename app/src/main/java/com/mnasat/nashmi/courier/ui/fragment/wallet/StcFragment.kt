@@ -81,6 +81,11 @@ class StcFragment : BaseFragment() {
 
 
     private fun validate(): Boolean {
+
+        etConfirmPhoneNumberStc.error= null
+        etAmountStc.error= null
+        etPhoneNumberStc.error= null
+
         if (walletValue <= 0.0) {
             doToast(requireContext(), getString(R.string.not_enough_balance))
             return false
