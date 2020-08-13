@@ -12,9 +12,12 @@
             type="com.mnasat.nashmi.courier.model.old_order_details.Response" />
 
         <variable
-            name="imageUrl"
+            name="imageUserPhoto"
             type="String" />
 
+        <variable
+            name="imageBilligPicture"
+            type="String" />
 
     </data>
 
@@ -157,7 +160,7 @@
                                 android:layout_marginStart="@dimen/_30sdp"
                                 android:src="@drawable/profile_default_image"
 
-                                app:imageUrl="@{String.valueOf(orderResponse.user.profilePictureUrl)}"
+                                app:imageUserPhoto="@{String.valueOf(orderResponse.user.profilePictureUrl)}"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
@@ -243,6 +246,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="27dp"
                             android:orientation="vertical"
+                            android:paddingStart="@dimen/_5sdp"
                             app:layout_constraintEnd_toEndOf="@+id/mapContainer"
                             app:layout_constraintStart_toStartOf="@+id/mapContainer"
                             app:layout_constraintTop_toBottomOf="@+id/mapContainer">
@@ -331,7 +335,7 @@
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="@dimen/_15sdp"
-                                    android:background="@drawable/gray_border_bg"
+                                    android:background="@drawable/snow_border_bg"
                                     android:padding="@dimen/_10sdp"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
@@ -407,12 +411,11 @@
                                     app:layout_constraintStart_toEndOf="@id/image_to"
                                     app:layout_constraintTop_toTopOf="parent" />
 
-
                                 <androidx.constraintlayout.widget.ConstraintLayout
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="@dimen/_15sdp"
-                                    android:background="@drawable/gray_border_bg"
+                                    android:background="@drawable/snow_border_bg"
                                     android:padding="@dimen/_10sdp"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
@@ -488,7 +491,6 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/linearLayout">
 
-
                             <View
                                 android:id="@+id/view_top_color"
                                 android:layout_width="match_parent"
@@ -530,7 +532,7 @@
                                 android:layout_marginStart="@dimen/_40sdp"
                                 android:layout_marginTop="@dimen/_15sdp"
                                 android:layout_marginEnd="@dimen/_30sdp"
-                                android:background="@drawable/gray_border_bg"
+                                android:background="@drawable/snow_border_bg"
                                 android:gravity="center"
                                 android:padding="@dimen/_5sdp"
                                 android:text="@{orderResponse.order.notes}"
@@ -614,7 +616,6 @@
                                 android:visibility="gone" />
 
                             <androidx.recyclerview.widget.RecyclerView
-                                android:id="@+id/rvExtraStoreItems"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="22dp"
@@ -661,11 +662,10 @@
                                 app:layout_constraintTop_toBottomOf="@id/view_top_color_products"
                                 app:layout_constraintTop_toTopOf="parent"
 
-
                                 >
 
                                 <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/layout_products_top_view"
+                                    android:id="@+id/text_view_products"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="@dimen/_8sdp"
@@ -694,63 +694,103 @@
 
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/layout_products_header_view"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_17sdp"
-                                android:layout_marginTop="@dimen/_14sdp"
+                                android:layout_marginTop="@dimen/_10sdp"
+                                android:layout_marginStart="@dimen/_20sdp"
                                 android:layout_marginEnd="@dimen/_20sdp"
-                                android:background="@drawable/top_corner_gray"
-                                android:paddingStart="@dimen/_15sdp"
-                                android:paddingTop="@dimen/_5sdp"
-                                android:paddingBottom="@dimen/_10sdp"
+                                android:background="@drawable/gray_border_bg"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toBottomOf="@id/layout_header_products">
 
-                                <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/text_number"
-                                    android:layout_width="wrap_content"
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:id="@+id/layout_products_header_view"
+                                    android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:text="عدد"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_13ssp"
-                                    android:textStyle="bold"
-                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    android:paddingStart="@dimen/_15sdp"
+                                    android:paddingTop="@dimen/_5sdp"
+                                    android:paddingBottom="@dimen/_10sdp"
+                                    app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintStart_toStartOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
+                                    android:background="@drawable/top_corner_gray"
+
+                                    >
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/text_number"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="عدد"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_13ssp"
+                                        android:textStyle="bold"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+
+                                        />
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/text_category"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/_20sdp"
+                                        android:text="الصنف"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_13ssp"
+                                        android:textStyle="bold"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintStart_toEndOf="@id/text_number"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/itemsList"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:visibility="visible"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@id/layout_products_header_view"
+                                    tools:itemCount="5"
+                                    tools:listitem="@layout/order_list_item" />
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:id="@+id/text_view_extra_items"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/sharper_border_view"
+                                    android:paddingStart="@dimen/_40sdp"
+                                    android:text="طلب علي الطريق"
+                                    android:paddingBottom="@dimen/_6sdp"
+                                    android:paddingTop="@dimen/_6sdp"
+                                    android:textColor="@color/outerspace"
+                                    android:textSize="@dimen/_13ssp"
+                                    android:textStyle="bold"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@id/itemsList"
 
                                     />
 
-                                <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/text_category"
-                                    android:layout_width="wrap_content"
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvExtraStoreItems"
+                                    android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_20sdp"
-                                    android:text="الصنف"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_13ssp"
-                                    android:textStyle="bold"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintStart_toEndOf="@id/text_number"
-                                    app:layout_constraintTop_toTopOf="parent" />
+                                    android:visibility="visible"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@id/text_view_extra_items"
+                                    tools:itemCount="5"
+                                    tools:listitem="@layout/order_list_item"
 
+                                    />
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
-
-                            <androidx.recyclerview.widget.RecyclerView
-                                android:id="@+id/itemsList"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="22dp"
-                                android:layout_marginTop="5dp"
-                                android:layout_marginEnd="22dp"
-                                android:visibility="visible"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/layout_products_header_view"
-                                tools:itemCount="2"
-                                tools:listitem="@layout/order_list_item" />
 
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -850,6 +890,7 @@
                                     android:layout_height="@dimen/_90sdp"
                                     android:scaleType="fitCenter"
                                     android:src="@drawable/billing_pic"
+                                    app:imageBilligPicture="@{String.valueOf(orderResponse.order.invoiceImageUrl)}"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
@@ -879,7 +920,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:visibility="gone"
+                            android:visibility="visible"
                             app:layout_constraintEnd_toEndOf="@+id/linearLayout"
                             app:layout_constraintStart_toStartOf="@+id/linearLayout"
                             app:layout_constraintTop_toBottomOf="@+id/total_details_card"
@@ -1067,7 +1108,7 @@
                                 android:background="@drawable/bill_bg"
                                 android:paddingTop="10dp"
                                 android:paddingBottom="10dp"
-                                android:visibility="gone">
+                                android:visibility="visible">
 
                                 <ImageView
                                     android:id="@+id/ivExtraFees"
@@ -1228,7 +1269,7 @@
                                 android:background="@drawable/bill_bg"
                                 android:paddingTop="10dp"
                                 android:paddingBottom="10dp"
-                                android:visibility="gone">
+                                android:visibility="visible">
 
 
                                 <ImageView
@@ -1291,7 +1332,7 @@
                                 android:background="@drawable/bill_bg"
                                 android:paddingTop="10dp"
                                 android:paddingBottom="10dp"
-                                android:visibility="gone">
+                                android:visibility="visible">
 
                                 <ImageView
                                     android:id="@+id/ivStoreReceivables"

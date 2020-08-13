@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <import type="android.view.View" />
 
         <variable
@@ -18,8 +19,7 @@
         android:background="@color/white"
         android:padding="@dimen/_10sdp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        >
+        app:layout_constraintStart_toStartOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -66,12 +66,14 @@
                             app:layout_constraintTop_toTopOf="parent">
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/delivery_fees_layout"
+                                android:id="@+id/layout_order_price"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+
                                 android:paddingEnd="@dimen/_10sdp">
 
                                 <TextView
+                                    android:id="@+id/tv_set_order_price"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:paddingStart="@dimen/_15sdp"
@@ -95,12 +97,12 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="SAR"
+                                    tools:text="@string/sar"
 
                                     />
 
                                 <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/extra_fees_number"
+                                    android:id="@+id/tv_order_price"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:textColor="@color/dim_gray"
@@ -109,7 +111,7 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toStartOf="@id/fees_currency"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="100"
+                                    tools:text="@{String.valueOf(orderResponse.order.price)}"
 
                                     />
 
@@ -148,7 +150,7 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="SAR"
+                                    tools:text="@string/sar"
 
                                     />
 
@@ -162,7 +164,7 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toStartOf="@id/fees_currency2"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="100"
+                                    tools:text="@{String.valueOf(orderResponse.order.extraStoreFee)}"
 
                                     />
 
@@ -215,12 +217,12 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="SAR"
+                                    tools:text="@string/sar"
 
                                     />
 
                                 <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/extra_fees_number3"
+                                    android:id="@+id/tv_total_one"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:textColor="@color/black"
@@ -241,11 +243,12 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_10sdp"
                                 android:paddingEnd="@dimen/_10sdp"
-
+                                android:id="@+id/layout_delivery_fees_container"
 
                                 >
 
                                 <TextView
+                                    android:id="@+id/tv_deliver_fees"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:paddingStart="@dimen/_15sdp"
@@ -270,7 +273,7 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="SAR"
+                                    tools:text="@string/sar"
 
                                     />
 
@@ -278,14 +281,13 @@
                                     android:id="@+id/extra_fees_number4"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-
+                                    android:text="@{String.valueOf(orderResponse.order.deliveryFee)}"
                                     android:textColor="@color/dim_gray"
                                     android:textDirection="anyRtl"
                                     android:textSize="@dimen/_16ssp"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toStartOf="@id/fees_currency4"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="100"
 
                                     />
 
@@ -296,6 +298,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_10sdp"
                                 android:paddingEnd="@dimen/_10sdp"
+                                android:visibility="@{(orderResponse.order.notes != 0.0) ? View.GONE : View.VISIBLE}"
+
 
                                 >
 
@@ -324,7 +328,7 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="SAR"
+                                    tools:text="@string/sar"
 
                                     />
 
@@ -338,16 +342,17 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toStartOf="@id/fees_currency5"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="100"
+                                    tools:text="@{String.valueOf(orderResponse.order.femaleFee)}"
 
                                     />
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/tips_shgardi_layout"
+                                android:id="@+id/layout_extra_fees_container"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:visibility="@{(orderResponse.order.notes > 0.0) ? View.GONE : View.VISIBLE}"
                                 android:layout_marginTop="@dimen/_10sdp"
                                 android:paddingEnd="@dimen/_10sdp">
 
@@ -376,7 +381,7 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="SAR"
+                                    tools:text="@string/sar"
 
                                     />
 
@@ -390,7 +395,7 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toStartOf="@id/fees_currency6"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="100"
+                                    tools:text="@{String.valueOf(orderResponse.order.extraFee)}"
 
                                     />
 
@@ -409,6 +414,7 @@
                                 app:layout_constraintTop_toBottomOf="@+id/tips_shgardi_layout" />
 
                             <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/layout_sub_total"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_10sdp"
@@ -441,12 +447,12 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="SAR"
+                                    tools:text="@string/sar"
 
                                     />
 
                                 <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/extra_fees_number7"
+                                    android:id="@+id/tv_total_two"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:textColor="@color/black"
@@ -465,8 +471,10 @@
                             <androidx.constraintlayout.widget.ConstraintLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:id="@+id/layout_promo_container"
                                 android:layout_marginTop="@dimen/_10sdp"
                                 android:paddingEnd="@dimen/_10sdp"
+                                android:visibility="@{(orderResponse.order.promoCode == null) ? View.GONE : View.VISIBLE}"
 
                                 >
 
@@ -495,7 +503,7 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="SAR"
+                                    tools:text="@string/sar"
 
                                     />
 
@@ -509,14 +517,14 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toStartOf="@id/fees_currency8"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="100"
+                                    tools:text="@{String.valueOf(orderResponse.order.deliveryFee - orderResponse.order.deliveryFeeAfterDiscount)}"
 
                                     />
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/extra_store_fees_layout"
+                                android:id="@+id/layout_total_after_discount"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_10sdp"
@@ -525,6 +533,7 @@
                                 android:paddingTop="@dimen/_10sdp"
                                 android:paddingEnd="@dimen/_10sdp"
                                 android:paddingBottom="@dimen/_10sdp"
+                                android:visibility="@{(orderResponse.order.promoCode == null) ? View.GONE : View.VISIBLE}"
 
 
                                 >
@@ -571,12 +580,12 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="SAR"
+                                    tools:text="@string/sar"
 
                                     />
 
                                 <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/extra_fees_number9"
+                                    android:id="@+id/tv_total_three"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:textColor="@color/black"
@@ -585,7 +594,8 @@
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toStartOf="@id/fees_currency9"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    tools:text="100" />
+                                    android:text="@{String.valueOf(orderResponse.order.finalTotal)}"
+                                    />
 
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -630,7 +640,6 @@
 
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
-
 
                         </LinearLayout>
                     </androidx.constraintlayout.widget.ConstraintLayout>
