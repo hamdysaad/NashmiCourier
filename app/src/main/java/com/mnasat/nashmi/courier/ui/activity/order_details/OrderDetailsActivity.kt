@@ -22,6 +22,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.App_base.AppBaseFragment
 import com.bumptech.glide.Glide
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
@@ -34,6 +35,9 @@ import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.Order
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
+import com.mnasat.nashmi.courier.databinding.ActivityMainBinding
+import com.mnasat.nashmi.courier.databinding.ActivityOrderDetailsBinding
+import com.mnasat.nashmi.courier.databinding.OrderDetailsItemBinding
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
@@ -58,7 +62,8 @@ const val SPECIAL_ORDER = "4"
 const val ORDER_PACKAGE = "2"
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
 
-class OrderDetailsActivity : BaseActivity(),
+class OrderDetailsActivity
+    : BaseActivity<ActivityOrderDetailsBinding>(),
         OnMapReadyCallback,
         LocationListener,
         View.OnClickListener,
@@ -93,7 +98,6 @@ class OrderDetailsActivity : BaseActivity(),
             image_view_billing -> {
                 handelBillingImageClicked()
             }
-
 
         }
     }
@@ -164,13 +168,13 @@ class OrderDetailsActivity : BaseActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-
         intent?.getStringExtra(ORDER_ID)?.let {
             if (it.isNullOrEmpty()) onBackPressed()
             orderId = it
         }
 
         setContentView(R.layout.activity_order_details)
+
 
         val mapFragment = this.supportFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
@@ -291,14 +295,21 @@ class OrderDetailsActivity : BaseActivity(),
                         orderResponse!!.order.orderType == OrderType.GROCERY -> {
                             setServiceColor(R.color.dark_slate_blue, R.drawable.bg_details_grocery)
                             setContainersBackground(subTotalContainer, R.drawable.bg_details_grocery)
+
+                            text_view_from.text = "اقرب سوبر ماركت"
+
                         }
                         orderResponse!!.order.orderType == OrderType.PHARMACY -> {
                             setServiceColor(R.color.mountain_meadow, R.drawable.bg_details_pharmacy)
                             setContainersBackground(subTotalContainer, R.drawable.bg_details_pharmacy)
+
+                            text_view_from.text = "اقرب صيدليه"
+
                         }
                     }
                 }
-//
+
+
                 //done
 //                if (orderResponse!!.user != null) {
 //                    if (orderResponse!!.user.fullName != null) {
@@ -333,7 +344,6 @@ class OrderDetailsActivity : BaseActivity(),
 //                    calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
 
 
-
                 //done
 //                if (orderResponse!!.order != null && orderResponse!!.order.extraFee > 0.0) {
 //                    extraFeesContainer.visibility = View.VISIBLE
@@ -363,10 +373,15 @@ class OrderDetailsActivity : BaseActivity(),
                     clientLatLng = LatLng(orderResponse!!.order.dropOffLocation!!.latitude, orderResponse!!.order.dropOffLocation!!.longitude)
 
                     if (orderResponse?.order?.extraStoreFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD) {
-                        tvExtraStoresDummy.visibility = View.VISIBLE
+//                        tvExtraStoresDummy.visibility = View.VISIBLE
+//                        rvExtraStoreItems.visibility = View.VISIBLE
+//                        extraStoresContainer.visibility = View.VISIBLE
+//                        tvExtraStoreFees.text = orderResponse?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
+//
+                        text_view_extra_items.visibility = View.VISIBLE
                         rvExtraStoreItems.visibility = View.VISIBLE
-                        extraStoresContainer.visibility = View.VISIBLE
-                        tvExtraStoreFees.text = orderResponse?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
+
+
                     }
 
                     //done
@@ -445,10 +460,6 @@ class OrderDetailsActivity : BaseActivity(),
                 tv_total_two.text = totalTwo.toString()
 
 
-
-
-
-
             }
         } catch (e: Exception) {
 
@@ -501,7 +512,6 @@ class OrderDetailsActivity : BaseActivity(),
 //        tvOrderPrice.text = number.toString().plus(" ").plus(getString(R.string.sar))
 
 
-
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
         tv_set_order_price.text = number.toString().plus(" ").plus(getString(R.string.sar))
@@ -524,7 +534,6 @@ class OrderDetailsActivity : BaseActivity(),
 //        tvFee.text = getString(R.string.service_fees)
 //        orderFeeContainer.visibility = View.GONE
 //        extraFeesContainer.visibility = View.GONE
-
 
 
         tv_deliver_fees.text = getString(R.string.service_fees)

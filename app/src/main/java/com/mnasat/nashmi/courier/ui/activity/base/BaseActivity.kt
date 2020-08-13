@@ -8,6 +8,7 @@ import android.os.Handler
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.ViewDataBinding
+import base.shgardi.basestructure.base.BaseActivity
 import com.google.android.gms.maps.MapView
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseActivity
@@ -20,10 +21,7 @@ import rx.android.schedulers.AndroidSchedulers
 import rx.schedulers.Schedulers
 
 
-open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
-
-
-
+open class BaseActivity<T : ViewDataBinding> : CourierAppBaseActivity<ViewDataBinding>() {
 
     private val TAG = BaseActivity::class.java.simpleName
     private val DEEP_LINK_DELAY = 3500

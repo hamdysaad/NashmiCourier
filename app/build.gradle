@@ -43,6 +43,9 @@ android {
     }
 
 
+//    kapt.includeCompileClasspath = false
+
+
     // Butterknife requires Java 8.
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
