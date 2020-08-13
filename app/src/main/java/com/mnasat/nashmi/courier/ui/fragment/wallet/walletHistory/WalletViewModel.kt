@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -19,7 +20,7 @@ import kotlinx.coroutines.withTimeout
 
 class WalletViewModel : ViewModel() {
 
-    companion object{
+    companion object {
         var TAG = WalletViewModel::class.java.simpleName
     }
 
@@ -54,17 +55,15 @@ class WalletViewModel : ViewModel() {
 
     suspend fun claimMoney(request: UserClaimRequest) {
         viewModelScope.launch {
-            when (val response = repo.claimMoney(request)) {
-                is APICallResult.Success<*> -> {
-                    claimResponse.postValue((response.data as UserClaimResponse))
-                }
+            val response = repo.claimMoney(request)
+            if (response.isSuccessful)
+                claimResponse.postValue(response.body())
+            else
+                claimError.postValue(Parser.extractError(response.errorBody()?.string()))
 
-                is APICallResult.Error<*> -> {
-                    claimError.postValue(response.toErrorMessage().toString())
-                }
-            }
         }
     }
+
 
     internal val banksResponse = MutableLiveData<AvailableClaimsResponse>()
     internal val banksResponseError = MutableLiveData<Int>()

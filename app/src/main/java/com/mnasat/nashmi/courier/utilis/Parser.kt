@@ -260,6 +260,7 @@ object Parser {
         return jsonObject.get("status").asInt
 
     }
+
     fun getOrderId(jsonObject: JsonObject): String {
         return jsonObject.get("orderId").asString
 
@@ -291,8 +292,6 @@ object Parser {
         }
         return orders
     }
-
-
 
 
     fun getCompensationsList(response: CompensationListResponse?): java.util.ArrayList<CompensationItem> {
