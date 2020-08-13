@@ -51,7 +51,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     private lateinit var rootView: View
     private var isExpanded: Boolean = false
     private var walletValue: Double = 0.0
-    val model by viewModels<WalletViewModel>()
+    val model by viewModel<WalletViewModel>()
     var emptyView: View? = null
     val TAG = WalletFragment::class.java.simpleName
     lateinit var withdrawOptionsDialog: BottomSheetDialog

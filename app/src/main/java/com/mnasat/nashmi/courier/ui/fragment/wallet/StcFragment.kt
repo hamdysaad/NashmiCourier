@@ -25,10 +25,12 @@ import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class StcFragment : BaseFragment() {
-    val mainActivityViewModel by viewModels<MainActivityViewModel>()
-    private val walletViewModel by viewModels<WalletViewModel>()
+
+    val mainActivityViewModel by viewModel<MainActivityViewModel>()
+    private val walletViewModel by viewModel<WalletViewModel>()
     private lateinit var rootview: View
     lateinit var request: UserClaimRequest
     var showDialog = false
@@ -74,7 +76,7 @@ class StcFragment : BaseFragment() {
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
-            ClaimResponseDialog().showDialog(activity = requireActivity(), amount = null, remaining = null, type = CLAIM_FAILED, errorString = it)
+            ClaimResponseDialog().showDialog(activity = activity, amount = null, remaining = null, type = CLAIM_FAILED, errorString = it)
 
         })
     }
@@ -143,7 +145,7 @@ class StcFragment : BaseFragment() {
 
                 try {
                     if (showDialog) {
-                        ClaimResponseDialog().showDialog(activity = requireActivity(), amount = etAmountStc.text.toString(), remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null)
+                        ClaimResponseDialog().showDialog(activity = activity, amount = etAmountStc.text.toString(), remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null)
                         showDialog = false
                     }
                 } catch (e: Exception) {

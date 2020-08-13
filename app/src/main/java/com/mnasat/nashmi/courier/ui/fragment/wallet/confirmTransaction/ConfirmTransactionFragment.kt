@@ -38,7 +38,7 @@ class ConfirmTransactionFragment : BaseFragment() {
     var amount = ""
     var chosenBank: Item? = null
     private val mainActivityViewModel : MainActivityViewModel by viewModel()
-    private val walletViewModel by viewModels<WalletViewModel>()
+    private val walletViewModel by viewModel<WalletViewModel>()
     var showDialog = false
     lateinit var rootview: View
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
