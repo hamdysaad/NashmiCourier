@@ -31,14 +31,14 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class ConfirmTransactionFragment : BaseFragment() {
-    var isClicked = false
+    private var isClicked = false
 
     lateinit var request: UserClaimRequest
-    var walletValue: Double = 0.0
+    private var walletValue: Double = 0.0
     var amount = ""
     var chosenBank: Item? = null
     private val mainActivityViewModel : MainActivityViewModel by viewModel()
-    private val walletViewModel by viewModels<WalletViewModel>()
+    private val walletViewModel by viewModel<WalletViewModel>()
     var showDialog = false
     lateinit var rootview: View
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -59,14 +59,14 @@ class ConfirmTransactionFragment : BaseFragment() {
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
-            ClaimResponseDialog().showDialog(activity = activity!!, amount = null, remaining = null, type = CLAIM_FAILED)
+            activity?.let { it1 -> ClaimResponseDialog().showDialog(activity = it1, amount = null, remaining = null, type = CLAIM_FAILED, errorString = it) }
 
         })
     }
 
     private fun navigateToWallet() {
-        (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.walletFragment)
+        (activity as MainActivity).navController?.popBackStack()
+        (activity as MainActivity).navController?.navigate(R.id.walletFragment)
     }
 
     @SuppressLint("NewApi")
@@ -103,26 +103,26 @@ class ConfirmTransactionFragment : BaseFragment() {
             return false
         }
         if (rootview.etAmount.text.isEmpty()) {
-            rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
+            rootview.etAmount.error = context?.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
         if (Integer.parseInt(rootview.etAmount.text.toString()) == 0 ) {
-            rootview.etAmount.error = context!!.getString(R.string.please_insert_the_amount_to_be_transferred)
+            rootview.etAmount.error = context?.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
         if (Integer.parseInt(etAmount.text.toString()) > 2000) {
-            doToast(context!!, getString(R.string.max_value_for_transaction))
+            context?.let { doToast(it, getString(R.string.max_value_for_transaction)) }
             return false
         }
         if (Integer.parseInt(etAmount.text.toString()) > walletValue) {
-            doToast(context!!, getString(R.string.not_enough_balance))
-            rootview.etAmount.error = context!!.getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
+            context?.let { doToast(it, getString(R.string.not_enough_balance)) }
+            rootview.etAmount.error = context?.getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
             return false
         }
 
 
         if (chosenBank == null) {
-            doToast(context!!, "Error choosing bank, please try again!")
+            context?.let { doToast(it, "Error choosing bank, please try again!") }
             return false
         }
         amount = rootview.etAmount.text.toString()
@@ -144,7 +144,7 @@ class ConfirmTransactionFragment : BaseFragment() {
     fun getDriverBalance() {
         if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getBalance()
-            mainActivityViewModel.balanceResponseLiveData.observe(this, Observer {
+            mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
                 if (it.response != null) {
                     rootview.tv_wallet_value_wallet_main.text = it.response.balance.toString()
                     walletValue = it.response.balance
@@ -152,7 +152,7 @@ class ConfirmTransactionFragment : BaseFragment() {
 
                 try {
                     if (showDialog) {
-                        ClaimResponseDialog().showDialog(activity = activity!!, amount = amount, remaining = walletValue.toString(), type = CLAIM_SUCCESS)
+                        activity?.let { it1 -> ClaimResponseDialog().showDialog(activity = it1, amount = amount, remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null) }
                         showDialog = false
                     }
                 } catch (e: Exception) {

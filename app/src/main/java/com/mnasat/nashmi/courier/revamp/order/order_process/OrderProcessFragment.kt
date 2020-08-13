@@ -151,10 +151,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 override fun onClick() {
 
                     order?.id?.let {
-                        orderProcessViewModel.orderRepo.callGerOrderDetails(it).observe(viewLifecycleOwner , Observer {
+                        orderProcessViewModel.orderRepo.callGerOrderDetails(it).observe(viewLifecycleOwner, Observer {
                             hideDialogLoading()
 
-                            when(it.status){
+                            when (it.status) {
                                 Status.LOADING -> showDialogLoading()
                                 Status.SUCCESS -> {
 
@@ -179,9 +179,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                         it ?: return@getCurrentLocation
 
                                         if (isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
-                                                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+                                                        ?: 0.0, order?.dropOffLocation?.longitude
+                                                        ?: 0.0))
                                                 || isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
-                                                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+                                                        ?: 0.0, order?.dropOffLocation?.longitude
+                                                        ?: 0.0))
                                                 || isLatLngEmptyOrNull(LatLng(it.latitude, it.longitude)))
                                             return@getCurrentLocation
 
@@ -475,35 +477,42 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         getCurrentLocation {
 
-            it ?: return@getCurrentLocation
+            try {
 
-            val myLatLng = LatLng(it.latitude, it.longitude)
+                it ?: return@getCurrentLocation
 
-            val builder = LatLngBounds.Builder()
+                val myLatLng = LatLng(it.latitude, it.longitude)
 
-            if (!isLatLngEmptyOrNull(myLatLng))
-                builder.include(myLatLng)
+                val builder = LatLngBounds.Builder()
 
-
-            if (!isLatLngEmptyOrNull(LatLng(order?.pickupLocation?.latitude
-                            ?: 0.0, order?.pickupLocation?.longitude ?: 0.0)))
-                builder.include(LatLng(order?.pickupLocation?.latitude
-                        ?: 0.0, order?.pickupLocation?.longitude ?: 0.0))
+                if (!isLatLngEmptyOrNull(myLatLng))
+                    builder.include(myLatLng)
 
 
-            if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
-                            ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0)))
-                builder.include(LatLng(order?.dropOffLocation?.latitude
-                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+                if (!isLatLngEmptyOrNull(LatLng(order?.pickupLocation?.latitude
+                                ?: 0.0, order?.pickupLocation?.longitude ?: 0.0)))
+
+                    builder.include(LatLng(order?.pickupLocation?.latitude
+                            ?: 0.0, order?.pickupLocation?.longitude ?: 0.0))
 
 
-
-            if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                                ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0)))
+                    builder.include(LatLng(order?.dropOffLocation?.latitude
                             ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
-                    || !isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
-                            ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
-                    || !isLatLngEmptyOrNull(myLatLng))
-                map?.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
+
+
+
+                if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                                ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+                        || !isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                                ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
+                        || !isLatLngEmptyOrNull(myLatLng))
+                    map?.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
+
+            } catch (ex: Exception) {
+                ex.printStackTrace()
+            }
         }
 
     }
@@ -1288,8 +1297,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         super.onResume()
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
-        easyWayLocation?.beginUpdates()
 
+        getCurrentLocation {
+            easyWayLocation?.beginUpdates()
+        }
     }
 
     override fun onPause() {
@@ -1301,10 +1312,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
 
         when (requestCode) {
             1001 ->

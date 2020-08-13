@@ -48,7 +48,7 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
              fusedLocationModel?.getLocation {
 
                  if(it == null){
-                     doToast(requireContext() , getString(R.string.need_open_location))
+                     context?.let { context -> doToast(context , getString(R.string.need_open_location)) }
                  }
 
                  callback.invoke(it)
@@ -59,6 +59,12 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
          }
      }
 
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+    }
     override fun onDestroy() {
         hideDialogLoading()
         hideKeyboard()
