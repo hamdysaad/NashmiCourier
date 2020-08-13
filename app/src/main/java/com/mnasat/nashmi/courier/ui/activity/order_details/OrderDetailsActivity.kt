@@ -16,16 +16,19 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
+import androidx.databinding.BindingAdapter
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
+import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.Order
@@ -40,6 +43,7 @@ import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkNetworkPermission
 import com.squareup.picasso.Picasso
+import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
 import java.math.BigDecimal
@@ -146,7 +150,7 @@ class OrderDetailsActivity : BaseActivity(),
 
 
         intent?.getStringExtra(ORDER_ID)?.let {
-            if(it.isNullOrEmpty()) onBackPressed()
+            if (it.isNullOrEmpty()) onBackPressed()
             orderId = it
         }
 
@@ -292,20 +296,22 @@ class OrderDetailsActivity : BaseActivity(),
                     tvStoreReceivablesValue.text = if (orderResponse!!.order.storeReceivables > 0) orderResponse!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar)) else " 0 ".plus(getString(R.string.sar))
                 }
 
+//
+//                if (orderResponse!!.user != null) {
+//                    if (orderResponse!!.user.fullName != null) {
+//                        tvName.text = orderResponse!!.user.fullName
+//                        tvRating.text = round(orderResponse!!.user.rate.toFloat(), 1).toString()
+//                    }
+//
+//                    if (orderResponse!!.user.profilePictureUrl != null && orderResponse!!.user.profilePictureUrl.isNotEmpty()) {
+//                        Picasso.get().load(imageBaseUrl + orderResponse!!.user.profilePictureUrl).into(ivUserPhoto)
+//                    }
+//                }
 
-                if (orderResponse!!.user != null) {
-                    if (orderResponse!!.user.fullName != null) {
-                        tvName.text = orderResponse!!.user.fullName
-                        tvRating.text = round(orderResponse!!.user.rate.toFloat(), 1).toString()
+//                tvPickUp.text = orderResponse!!.order.pickupGeoLocation
+//                tvDestination.text = orderResponse!!.order.dropOffGeoLocation
 
-                    }
 
-                    if (orderResponse!!.user.profilePictureUrl != null && orderResponse!!.user.profilePictureUrl.isNotEmpty()) {
-                        Picasso.get().load(imageBaseUrl + orderResponse!!.user.profilePictureUrl).into(ivUserPhoto)
-                    }
-                }
-                tvPickUp.text = orderResponse!!.order.pickupGeoLocation
-                tvDestination.text = orderResponse!!.order.dropOffGeoLocation
                 var calculatedPlaceDistance: BigDecimal? = null
 
 
@@ -318,10 +324,11 @@ class OrderDetailsActivity : BaseActivity(),
                 } else {
                     showPrice(orderResponse?.order?.price!!)
                 }
-                if (orderResponse!!.order.distance != null)
-                    calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
-                else
-                    calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
+//                if (orderResponse!!.order.distance != null)
+//                    calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
+//                else
+//                    calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
+
 
                 if (orderResponse!!.order != null) {
                     tvDeliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
@@ -348,6 +355,7 @@ class OrderDetailsActivity : BaseActivity(),
 
                     storeLocationLiveData.postValue(storeLatLng)
                     clientLocationLiveData.postValue(clientLatLng)
+
                 }
 
 
@@ -384,7 +392,7 @@ class OrderDetailsActivity : BaseActivity(),
                 }
 
 
-                tv_distance_from.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
+//                tv_distance_from.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
 
                 extraStoresItems.clear()
                 orderItems.clear()
@@ -407,6 +415,17 @@ class OrderDetailsActivity : BaseActivity(),
 
         }
     }
+
+
+    @BindingAdapter("imageUrl")
+    fun loadImage(ivUserPhoto: CircleImageView, imageUrl: String?) {
+        if (!imageUrl.isNullOrEmpty()) {
+//            Picasso.get().load(imageUrl).into(ivUserPhoto)
+            Glide.with(applicationContext).load(imageBaseUrl + imageUrl).into(ivUserPhoto)
+            
+        }
+    }
+
 
     private fun setPayemntText(paymentType: Int?) {
         when (paymentType) {
