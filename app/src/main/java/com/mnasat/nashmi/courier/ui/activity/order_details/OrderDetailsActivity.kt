@@ -385,11 +385,11 @@ class OrderDetailsActivity : BaseActivity(),
                 tvSubtotal.text = (orderResponse!!.order?.finalTotal!! + (orderResponse?.order?.deliveryFee!! - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
 
 
-                if (orderResponse?.order?.notes != null && orderResponse!!.order?.notes!!.isNotEmpty()) {
-                    tvNotes.visibility = View.VISIBLE
-                    tvNotesDummy.visibility = View.VISIBLE
-                    tvNotes.text = orderResponse?.order?.notes
-                }
+//                if (orderResponse?.order?.notes != null && orderResponse!!.order?.notes!!.isNotEmpty()) {
+//                    tvNotes.visibility = View.VISIBLE
+//                    tvNotesDummy.visibility = View.VISIBLE
+//                    tvNotes.text = orderResponse?.order?.notes
+//                }
 
 
 //                tv_distance_from.text = calculatedPlaceDistance.toString() + " " + getString(R.string.kilometers)
@@ -422,7 +422,7 @@ class OrderDetailsActivity : BaseActivity(),
         if (!imageUrl.isNullOrEmpty()) {
 //            Picasso.get().load(imageUrl).into(ivUserPhoto)
             Glide.with(applicationContext).load(imageBaseUrl + imageUrl).into(ivUserPhoto)
-            
+
         }
     }
 

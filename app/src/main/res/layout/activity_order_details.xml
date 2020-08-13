@@ -485,34 +485,33 @@
                             android:id="@+id/layout_notes"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_20sdp"
-                            android:visibility="visible"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:visibility="@{(orderResponse.order.notes != null &amp;&amp; orderResponse.order.notes != ``) ? View.GONE : View.VISIBLE}"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/linearLayout">
 
 
-                            <View
-                                android:id="@+id/view_top_color"
-                                android:layout_width="match_parent"
-                                android:layout_height="@dimen/_10sdp"
-                                android:background="@color/white_smoke"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
+                                <View
+                                    android:id="@+id/view_top_color"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/_10sdp"
+                                    android:background="@color/white_smoke"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"
 
-                                />
-
+                                    />
 
                             <androidx.appcompat.widget.AppCompatImageView
                                 android:id="@+id/image_notes"
                                 android:layout_width="@dimen/_20sdp"
                                 android:layout_height="@dimen/_20sdp"
                                 android:layout_marginStart="@dimen/_20sdp"
-                                android:layout_marginTop="@dimen/_14sdp"
                                 android:scaleType="centerCrop"
-                                app:layout_constraintStart_toStartOf="parent"
+                                android:layout_marginTop="@dimen/_11sdp"
                                 app:layout_constraintTop_toBottomOf="@id/view_top_color"
+                                app:layout_constraintStart_toStartOf="parent"
                                 app:srcCompat="@drawable/icon_vector_notes" />
 
                             <androidx.appcompat.widget.AppCompatTextView
@@ -524,9 +523,10 @@
                                 android:text="ملاحظات"
                                 android:textColor="@color/black"
                                 android:textSize="@dimen/_15ssp"
+                                app:layout_constraintTop_toBottomOf="@id/view_top_color"
                                 android:textStyle="bold"
                                 app:layout_constraintStart_toEndOf="@id/image_notes"
-                                app:layout_constraintTop_toBottomOf="@id/view_top_color" />
+                                />
 
                             <androidx.appcompat.widget.AppCompatTextView
                                 android:layout_width="match_parent"
@@ -537,7 +537,7 @@
                                 android:background="@drawable/gray_border_bg"
                                 android:gravity="center"
                                 android:padding="@dimen/_5sdp"
-                                android:text="الدور الثالث"
+                                android:text="@{orderResponse.order.notes}"
                                 android:textColor="@color/outerspace"
                                 android:textSize="@dimen/_13ssp"
                                 android:textStyle="normal"
@@ -547,7 +547,9 @@
 
                                 />
 
+
                         </androidx.constraintlayout.widget.ConstraintLayout>
+
 
                         <LinearLayout
                             android:id="@+id/itemsContainer"
