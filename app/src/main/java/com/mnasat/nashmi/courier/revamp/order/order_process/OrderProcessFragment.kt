@@ -1288,8 +1288,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         super.onResume()
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
-        easyWayLocation?.beginUpdates()
 
+        getCurrentLocation {
+            easyWayLocation?.beginUpdates()
+        }
     }
 
     override fun onPause() {
@@ -1301,10 +1303,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
 
         when (requestCode) {
             1001 ->
