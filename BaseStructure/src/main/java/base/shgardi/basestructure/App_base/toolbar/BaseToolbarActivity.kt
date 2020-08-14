@@ -27,5 +27,4 @@ abstract class BaseToolbarActivity<T : ViewDataBinding> : AppBaseActivity<T>() {
 
     abstract fun createToolbarView(): View?
 
-
 }

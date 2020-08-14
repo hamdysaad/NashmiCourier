@@ -1,36 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+<!--<layout-->
 
-    <data>
+<!--    xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--    xmlns:bind="http://schemas.android.com/apk/res-auto"-->
+<!--    xmlns:tools="http://schemas.android.com/tools"-->
 
-        <import type="android.view.View" />
+<!--    >-->
 
-        <variable
-            name="orderResponse"
-            type="com.mnasat.nashmi.courier.model.old_order_details.Response" />
+<!--    <data>-->
 
-        <variable
-            name="imageUserPhoto"
-            type="String" />
+<!--&lt;!&ndash;        <import type="android.view.View" />&ndash;&gt;-->
 
-        <variable
-            name="imageBilligPicture"
-            type="String" />
+<!--        <variable-->
+<!--            name="orderResponse"-->
+<!--            type="com.mnasat.nashmi.courier.model.old_order_details.Response" />-->
 
-    </data>
+<!--        <variable-->
+<!--            name="imageUserPhoto"-->
+<!--            type="String" />-->
+
+<!--        <variable-->
+<!--            name="imageBilligPicture"-->
+<!--            type="String" />-->
+
+<!--&lt;!&ndash;        <variable&ndash;&gt;-->
+<!--&lt;!&ndash;            name="onInvoiceImageClick"&ndash;&gt;-->
+<!--&lt;!&ndash;            type="android.view.View.OnClickListener" />&ndash;&gt;-->
+<!--&lt;!&ndash;        &ndash;&gt;-->
 
 
-    <LinearLayout
+<!--    </data>-->
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layoutDirection="locale"
         android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+
+    tools:context=".ui.activity.order_details.OrderDetailsActivity"
         android:textDirection="locale">
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/scrollView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true">
@@ -61,6 +82,7 @@
                         app:layout_constraintVertical_bias="1.0">
 
                         <include
+                            bind:orderResponse="@{orderResponse}"
                             android:id="@+id/include"
                             layout="@layout/close_order_toolbar"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -291,25 +313,25 @@
                                 <View
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/_1sdp"
+                                    android:layout_marginTop="@dimen/_5sdp"
                                     android:background="@color/grey_200"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintStart_toStartOf="parent"
                                     app:layout_constraintTop_toBottomOf="@id/image_cash_method"
-                                    android:layout_marginTop="@dimen/_5sdp"
 
 
                                     />
 
                                 <androidx.appcompat.widget.AppCompatTextView
+                                    android:id="@+id/text_view_payment_method"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="نقدا"
-                                    android:id="@+id/text_view_payment_method"
-                                    app:layout_constraintTop_toTopOf="parent"
-                                    app:layout_constraintEnd_toEndOf="parent"
-                                    android:textColor="@color/black"
                                     android:layout_marginTop="@dimen/_11sdp"
+                                    android:text="نقدا"
+                                    android:textColor="@color/black"
                                     android:textSize="@dimen/_14ssp"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"
 
 
                                     />
@@ -319,9 +341,9 @@
 
                             <androidx.constraintlayout.widget.ConstraintLayout
                                 android:layout_width="match_parent"
-                                android:layout_marginTop="@dimen/_10sdp"
+                                android:layout_height="wrap_content"
 
-                                android:layout_height="wrap_content">
+                                android:layout_marginTop="@dimen/_10sdp">
 
                                 <androidx.constraintlayout.widget.ConstraintLayout
                                     android:id="@+id/layout_destination"
@@ -415,7 +437,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginStart="10dp"
-                                        android:text="@{String.valueOf(orderResponse.order.pickupLocation)}"
+                                        android:text="@{String.valueOf(orderResponse.order.pickupGeoLocation)}"
                                         android:textColor="@color/outerspace"
                                         android:textStyle="bold"
                                         app:layout_constraintBottom_toBottomOf="parent"
@@ -437,7 +459,7 @@
                                         app:layout_constraintBottom_toBottomOf="@+id/imageView3"
                                         app:layout_constraintEnd_toStartOf="@+id/imageView3"
                                         app:layout_constraintTop_toTopOf="@+id/imageView3"
-                                        tools:text="@{String.valueOf(Math.round(orderResponse.order.distance, 2)) + ' ' +  @string/km}" />
+                                        tools:text="@{String.valueOf(Math.round(orderResponse.order.distance, 2)) + `  ` +  @string/km}" />
 
                                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -495,7 +517,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginStart="10dp"
-                                        android:text="@{String.valueOf(orderResponse.order.dropOffLocation)}"
+                                        android:text="@{String.valueOf(orderResponse.order.dropOffGeoLocation)}"
                                         android:textColor="@color/outerspace"
                                         android:textStyle="bold"
                                         app:layout_constraintBottom_toBottomOf="@+id/imageView5"
@@ -516,7 +538,7 @@
                                         app:layout_constraintBottom_toBottomOf="@+id/imageView3"
                                         app:layout_constraintEnd_toStartOf="@+id/imageView3"
                                         app:layout_constraintTop_toTopOf="@+id/imageView3"
-                                        tools:text="@{String.valueOf(Math.round(orderResponse.order.distance, 2)) + ' ' +  @string/km}"
+                                        tools:text="@{String.valueOf(Math.round(orderResponse.order.distance, 2)) + `  ` +  @string/km}"
 
 
                                         />
@@ -554,7 +576,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_10sdp"
-                            android:visibility="@{(orderResponse.order.notes != null &amp;&amp; orderResponse.order.notes != ``) ? View.GONE : View.VISIBLE}"
+                            android:visibility="@{(orderResponse.order.notes != null &amp;&amp; orderResponse.order.notes != ``) ? false : true}"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/linearLayout">
@@ -981,6 +1003,7 @@
                             layout="@layout/total_details_card"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            bind:include_order_response="@{orderResponse}"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/layout_billing_top_view" />
@@ -1669,7 +1692,7 @@
             android:visibility="gone">
 
         </FrameLayout>
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-</layout>
+<!--</layout>-->

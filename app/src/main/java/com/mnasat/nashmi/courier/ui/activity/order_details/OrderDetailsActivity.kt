@@ -14,9 +14,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
+import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
@@ -63,12 +65,21 @@ const val SPECIAL_ORDER = "4"
 const val ORDER_PACKAGE = "2"
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
 
-class OrderDetailsActivity
-    : BaseActivity<ActivityOrderDetailsBinding>(),
+class OrderDetailsActivity :
+//        BaseActivity<ActivityOrderDetailsBinding>(),
+        BaseActivity(),
+//        AppCompatActivity(),
         OnMapReadyCallback,
         LocationListener,
         View.OnClickListener,
         OrderDetailsAdapter.OnItemClickListener {
+
+    lateinit var mainBinding : ActivityOrderDetailsBinding
+
+//    override val layoutRes: Int
+//        get() = R.layout.activity_order_details
+//
+//    override fun initUI(savedInstanceState: Bundle?) {}
 
 
     override fun onOrderDetailsItemClick(pos: Int) {
@@ -174,7 +185,10 @@ class OrderDetailsActivity
             orderId = it
         }
 
-        setContentView(R.layout.activity_order_details)
+//        setContentView(R.layout.activity_order_details)
+//        val activityOrderDetailsBinding =
+//                DataBindingUtil.setContentView<ActivityOrderDetailsBinding>(this, R.layout.activity_order_details)
+        mainBinding = DataBindingUtil.setContentView(this, R.layout.activity_order_details)
 
 
         val mapFragment = this.supportFragmentManager
@@ -193,6 +207,7 @@ class OrderDetailsActivity
                     ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
                     isImageInvoiced = true
                 }
+                mainBinding.orderResponse = it.response
                 setUserData()
             }
         })
@@ -461,10 +476,9 @@ class OrderDetailsActivity
                 tv_total_two.text = totalTwo.toString()
 
 
-
                 //Accessing the payment method
                 if (orderResponse!!.order.deliveryPaymentType != null &&
-                        orderResponse!!.order.deliveryPaymentType == 1){
+                        orderResponse!!.order.deliveryPaymentType == 1) {
                     layout_cash_method.visibility = View.VISIBLE
                 }
             }
@@ -472,6 +486,10 @@ class OrderDetailsActivity
 
         }
     }
+
+//    override val layoutRes: Int
+//        get() = R.layout.activity_order_details
+
 
     @BindingAdapter("imageUserPhoto")
     fun loadImageUserAvatar(ivUserPhoto: CircleImageView, imageUrl: String?) {
