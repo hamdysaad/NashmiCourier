@@ -609,5 +609,7 @@
     <string name="delivery_place">مكان التوصيل</string>
     <string name="quantitiy">عدد</string>
     <string name="category">الصنف</string>
+    <string name="fee_will_added_to_wallet">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
+    <string name="billing_image">صورة الفاتورة</string>
 
 </resources>

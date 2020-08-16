@@ -286,8 +286,8 @@ class OrderDetailsActivity :
         try {
 
 
+            //Setting the pickup location initially
             tvPickUp.text = orderResponse!!.order.pickupGeoLocation
-
 
             if (orderResponse != null) {
                 if (orderResponse!!.order != null && orderResponse!!.order.orderType != null) {
@@ -317,6 +317,7 @@ class OrderDetailsActivity :
                             setServiceColor(R.color.dark_slate_blue, R.drawable.bg_details_grocery)
                             setContainersBackground(subTotalContainer, R.drawable.bg_details_grocery)
 
+                            //overwrite pickup location inCaseOf
                             tvPickUp.text = getString(R.string.nearest_grocery)
 
                         }
@@ -324,6 +325,7 @@ class OrderDetailsActivity :
                             setServiceColor(R.color.mountain_meadow, R.drawable.bg_details_pharmacy)
                             setContainersBackground(subTotalContainer, R.drawable.bg_details_pharmacy)
 
+                            //overwrite pickup location inCaseOf
                             tvPickUp.text = getString(R.string.nearest_pharmacy)
 
                         }
@@ -331,6 +333,7 @@ class OrderDetailsActivity :
                 }
 
 
+                //user image, name and rating
                 if (orderResponse!!.user != null) {
                     if (orderResponse!!.user.fullName != null) {
                         tvName.text = orderResponse!!.user.fullName
@@ -342,6 +345,7 @@ class OrderDetailsActivity :
                     }
                 }
 
+                //destination
                 tvDestination.text = orderResponse!!.order.dropOffGeoLocation
 
 
@@ -355,14 +359,15 @@ class OrderDetailsActivity :
                     showPrice(orderResponse?.order?.price!!)
                 }
 
-
                 if (orderResponse!!.order.distance != null) {
                     calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
 
-                    tv_distance_to.text = calculatedPlaceDistance.toString()
+                    //is gone yet - According to
+                    tv_distance_from.text = calculatedPlaceDistance.toString()
                             .plus(" ")
                             .plus(getString(R.string.km))
-                    tv_distance_from.text = calculatedPlaceDistance.toString()
+
+                    tv_distance_to.text = calculatedPlaceDistance.toString()
                             .plus(" ")
                             .plus(getString(R.string.km))
 
@@ -374,19 +379,18 @@ class OrderDetailsActivity :
                 tv_order_price.text = orderResponse!!.order.price.toString()
 
 
-
                 if (orderResponse!!.order != null && orderResponse!!.order.extraFee > 0.0) {
                     layout_extra_fees_container.visibility = View.VISIBLE
 //                    tvExtraFees.text = orderResponse!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
                     text_extra_fees.text = orderResponse!!.order.extraFee.toString()
                 }
 
-                //Not used
+                //Not used - According to design and business
 //                if (orderResponse!!.order != null && orderResponse!!.order.storeDiscount != null) {
 //                    tvStoreDiscountValue.text = orderResponse!!.order.storeDiscount.toString().plus(" ").plus(getString(R.string.sar))
 //                }
 
-
+                //Not used - According to design and business
                 if (orderResponse!!.order != null && orderResponse!!.order.storeReceivables != null
                         && orderResponse!!.order.orderType == OrderType.MERCHANT) {
                     storeReceivablesContainer.visibility = View.VISIBLE
@@ -394,7 +398,8 @@ class OrderDetailsActivity :
                 }
 
                 if (orderResponse!!.order != null) {
-                    tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+//                    tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+                    tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString()
 
 //                    if (orderResponse!!.order.orderStatus == 2 || orderResponse!!.order.orderStatus == 3 || orderResponse!!.order.orderStatus == 4 || orderResponse!!.order.orderStatus == 5) {
 //                        ibCall.visibility = View.VISIBLE
@@ -403,6 +408,7 @@ class OrderDetailsActivity :
                     storeLatLng = LatLng(orderResponse!!.order.pickupLocation!!.latitude, orderResponse!!.order.pickupLocation!!.longitude)
                     clientLatLng = LatLng(orderResponse!!.order.dropOffLocation!!.latitude, orderResponse!!.order.dropOffLocation!!.longitude)
 
+                    //Showing up the extraStore recyclerView if list is not empty
                     if (orderResponse?.order?.extraStoreFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD) {
                         rvExtraStoreItems.visibility = View.VISIBLE
                         text_view_extra_items.visibility = View.VISIBLE
@@ -413,7 +419,8 @@ class OrderDetailsActivity :
 
                     if (orderResponse?.order?.femaleFee != 0.0) {
                         layout_female_fees.visibility = View.VISIBLE
-                        tv_female_extraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
+//                        tv_female_extraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
+                        tv_female_extraFee.text = "${orderResponse?.order?.femaleFee.toString()}"
                     }
 
                     setPayemntText(orderResponse?.order?.paymentType)
@@ -475,7 +482,7 @@ class OrderDetailsActivity :
                             orderItems.add(orderResponse!!.order.items[i])
                         }
                     }
-                    
+
                     initListItems(mapItems(orderItems) as ArrayList<Item>)
                     initExtraStoreOrderDetailsList(mapItems(extraStoresItems) as ArrayList<Item>)
                 }
@@ -564,7 +571,7 @@ class OrderDetailsActivity :
 
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
-        tv_set_order_price.text = number.toString().plus(" ").plus(getString(R.string.sar))
+        tv_set_order_price.text = number.toString()
 
     }
 
