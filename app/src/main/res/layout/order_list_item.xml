@@ -9,7 +9,7 @@
 
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/text_view_order_number"
+        android:id="@+id/tv_quantity"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
@@ -18,31 +18,32 @@
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
 
         />
 
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/txtOrderName"
+        android:id="@+id/tv_details"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
         android:padding="5dp"
         android:textColor="@color/outer_space"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/order_image"
+        app:layout_constraintStart_toEndOf="@id/iv_order_image"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Order name" />
 
     <de.hdodenhof.circleimageview.CircleImageView
-        android:id="@+id/order_image"
+        android:id="@+id/iv_order_image"
         android:layout_width="@dimen/_40sdp"
         android:layout_height="@dimen/_40sdp"
-        android:layout_marginStart="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_50sdp"
         android:scaleType="centerCrop"
         android:src="@drawable/billing_pic"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/text_view_order_number"
+        app:layout_constraintStart_toEndOf="@id/tv_quantity"
         app:layout_constraintTop_toTopOf="parent"
 
         />

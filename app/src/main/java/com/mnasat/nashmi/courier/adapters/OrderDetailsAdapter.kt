@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.utilis.identityURL
 import com.mnasat.nashmi.courier.utilis.orderingURL
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_details_item.view.*
+import kotlinx.android.synthetic.main.order_list_item.view.*
 import java.util.*
 
 /**
@@ -34,8 +35,8 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                           val orderType: Int = OrderType.NORMAL) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context)
-                .inflate(R.layout.order_details_item, parent, false)
+//        val v = LayoutInflater.from(parent.context).inflate(R.layout.order_details_item, parent, false)
+        val v = LayoutInflater.from(parent.context).inflate(R.layout.order_list_item, parent, false)
         return ViewHolder(v)
     }
 
@@ -88,9 +89,9 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
     }
 
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
-        val tvQuantity: TextView = itemView.tvQuantity
-        val tvDetails: TextView = itemView.tvDetails
-        val ivOrderImage: ImageView = itemView.ivOrderImage
+        val tvQuantity: TextView = itemView.tv_quantity
+        val tvDetails: TextView = itemView.tv_details
+        val ivOrderImage: ImageView = itemView.iv_order_image
     }
 
     interface OnItemClickListener {

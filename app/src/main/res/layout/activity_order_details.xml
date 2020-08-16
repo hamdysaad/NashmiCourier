@@ -322,7 +322,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="@dimen/_15sdp"
-                                    android:text="مكان التوصيل"
+                                    android:text="@string/delivery_place"
                                     android:textSize="@dimen/_17ssp"
                                     android:textStyle="bold"
                                     app:layout_constraintBottom_toBottomOf="parent"
@@ -727,7 +727,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="@dimen/_8sdp"
-                                android:text="المنتجات"
+                                android:text="@string/products"
                                 android:textColor="@color/black"
                                 android:textSize="@dimen/_15ssp"
                                 android:textStyle="bold"
@@ -780,7 +780,7 @@
                                     android:id="@+id/text_number"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="عدد"
+                                    android:text="@string/quantitiy"
                                     android:textColor="@color/black"
                                     android:textSize="@dimen/_13ssp"
                                     android:textStyle="bold"
@@ -794,8 +794,8 @@
                                     android:id="@+id/text_category"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_40sdp"
-                                    android:text="الصنف"
+                                    android:layout_marginStart="@dimen/_45sdp"
+                                    android:text="@string/category"
                                     android:textColor="@color/black"
                                     android:textSize="@dimen/_13ssp"
                                     android:textStyle="bold"
@@ -825,7 +825,7 @@
                                 android:paddingStart="@dimen/_40sdp"
                                 android:paddingTop="@dimen/_6sdp"
                                 android:paddingBottom="@dimen/_6sdp"
-                                android:text="طلب علي الطريق"
+                                android:text="@string/order_on_way"
                                 android:textColor="@color/outerspace"
                                 android:textSize="@dimen/_13ssp"
                                 android:textStyle="bold"
@@ -957,7 +957,8 @@
                                 app:riv_corner_radius="@dimen/_10sdp"
                                 app:riv_mutate_background="true"
                                 app:riv_oval="false"
-                                app:riv_tile_mode="repeat" />
+
+                                />
 
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
