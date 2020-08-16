@@ -215,7 +215,7 @@
             android:maxLines="1"
             android:inputType="phone"
             android:paddingBottom="10dp"
-            android:hint="+699 053 394 3484"
+            android:hint="@string/phone_number"
             android:textAlignment="center"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"

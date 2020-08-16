@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
@@ -17,9 +16,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ClaimType
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import com.mnasat.nashmi.courier.utilis.doToast
-import kotlinx.android.synthetic.main.fragment_confirm_transaction.view.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +31,8 @@ class StcFragment : BaseFragment() {
     private lateinit var rootview: View
     lateinit var request: UserClaimRequest
     var showDialog = false
+    var phoneNumber = ""
+    var comfirmPhoneNumber = ""
 
     private var walletValue: Double = 0.0
 
@@ -75,63 +74,61 @@ class StcFragment : BaseFragment() {
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
-            ClaimResponseDialog().showDialog(activity = activity, amount = null, remaining = null, type = CLAIM_FAILED, errorString =  it ?: context?.getString(R.string.incorrect_phone_number))
+            ClaimResponseDialog().showDialog(activity = activity, amount = null, remaining = null, type = CLAIM_FAILED, errorString = it
+                    ?: context?.getString(R.string.incorrect_phone_number))
         })
     }
 
 
     private fun validate(): Boolean {
 
-        etConfirmPhoneNumberStc.error= null
-        etAmountStc.error= null
-        etPhoneNumberStc.error= null
-
         if (walletValue <= 0.0) {
             doToast(requireContext(), getString(R.string.not_enough_balance))
             return false
         }
-        /*if (rootview.etConfirmPhoneNumberStc.text.isEmpty()) {
-            rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
-            return false
-        }*/
 
-       /* if (rootview.etConfirmPhoneNumberStc.text.toString().length !in 9..13) {
-            rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
+        if (rootview.etPhoneNumberStc.text.isEmpty()) {
+            rootview.etPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
             return false
-        }*/
-
-        if(PrefsUtils.getUserInfo(requireContext()).phoneNumber.isNullOrEmpty()){
-            context?.let { doToast(it, getString(R.string.you_have_no_mobile)) }
+        }
+        if (!rootview.etPhoneNumberStc.text.toString()
+                        .matches(Regex("^(009665|9665|\\+9665|05|5)(5|0|3|6|4|9|1|8|7)([0-9]{7})\$"))) {
+            rootview.etPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
             return false
         }
 
-        if (PrefsUtils.getUserInfo(requireContext()).phoneNumber.isNotEmpty()) {
+        if (rootview.etConfirmPhoneNumberStc.text.isEmpty()) {
+            rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
+            return false
+        }
 
-            if ((rootview.etConfirmPhoneNumberStc.text.toString()  != rootview.etPhoneNumberStc.text.toString())  ) {
-                rootview.etConfirmPhoneNumberStc.error = getString(R.string.phone_number_not_match)
-                return false
-            }
+        if ((rootview.etConfirmPhoneNumberStc.text.toString() != rootview.etPhoneNumberStc.text.toString())) {
+            rootview.etConfirmPhoneNumberStc.error = getString(R.string.phone_number_not_match)
+            return false
         }
 
         if (rootview.etAmountStc.text.isEmpty()) {
             rootview.etAmountStc.error = getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
+        try {
+            if (Integer.parseInt(rootview.etAmountStc.text.toString()) == 0) {
+                rootview.etAmountStc.error = getString(R.string.please_insert_the_amount_to_be_transferred)
+                return false
+            }
+            if (Integer.parseInt(etAmountStc.text.toString()) > 2000) {
+                doToast(requireContext(), getString(R.string.max_value_for_transaction))
+                return false
+            }
+            if (Integer.parseInt(etAmountStc.text.toString()) > walletValue) {
+                doToast(requireContext(), getString(R.string.not_enough_balance))
+                rootview.etAmountStc.error = getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
+                return false
+            }
+        } catch (e: Exception) {
+            return false
+        }
 
-
-        if (Integer.parseInt(rootview.etAmountStc.text.toString()) == 0) {
-            rootview.etAmountStc.error = getString(R.string.please_insert_the_amount_to_be_transferred)
-            return false
-        }
-        if (Integer.parseInt(etAmountStc.text.toString()) > 2000) {
-            doToast(requireContext(), getString(R.string.max_value_for_transaction))
-            return false
-        }
-        if (Integer.parseInt(etAmountStc.text.toString()) > walletValue) {
-            doToast(requireContext(), getString(R.string.not_enough_balance))
-            rootview.etAmount.error = getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
-            return false
-        }
 
         request = UserClaimRequest(amount = Integer.parseInt(rootview.etAmountStc.text.toString()), claimType = ClaimType.STCPay.value, mobileNumber = rootview.etConfirmPhoneNumberStc.text.toString())
         return true
@@ -165,7 +162,6 @@ class StcFragment : BaseFragment() {
             })
         }
     }
-
 
 
     override fun onResume() {
