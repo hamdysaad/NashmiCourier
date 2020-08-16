@@ -34,9 +34,9 @@ import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkNetworkPermission
 import com.squareup.picasso.Picasso
@@ -151,7 +151,7 @@ class OrderDetailsActivity : BaseActivity(),
 
 
         intent?.getStringExtra(ORDER_ID)?.let {
-            if(it.isNullOrEmpty()) onBackPressed()
+            if (it.isNullOrEmpty()) onBackPressed()
             orderId = it
         }
 
@@ -309,7 +309,11 @@ class OrderDetailsActivity : BaseActivity(),
                         Picasso.get().load(imageBaseUrl + orderResponse!!.user.profilePictureUrl).into(ivUserPhoto)
                     }
                 }
-                tvPickUp.text = orderResponse!!.order.pickupGeoLocation
+                tvPickUp.text = when (orderResponse?.order?.orderType) {
+                    OrderType.PHARMACY -> getString(R.string.nearest_pharmacy)
+                    OrderType.GROCERY -> getString(R.string.nearest_gorcery)
+                    else -> orderResponse!!.order.pickupGeoLocation
+                }
                 tvDestination.text = orderResponse!!.order.dropOffGeoLocation
                 var calculatedPlaceDistance: BigDecimal? = null
 
