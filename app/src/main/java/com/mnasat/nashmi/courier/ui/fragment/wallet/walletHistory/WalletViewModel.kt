@@ -58,8 +58,9 @@ class WalletViewModel : ViewModel() {
             val response = repo.claimMoney(request)
             if (response.isSuccessful)
                 claimResponse.postValue(response.body())
-            else
+            else {
                 claimError.postValue(Parser.extractError(response.errorBody()?.string()))
+            }
 
         }
     }

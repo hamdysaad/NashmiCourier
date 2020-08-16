@@ -75,7 +75,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        mainActivityViewModel.getBalance()
+
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
             walletValue = it.response.balance
             tv_wallet_value_wallet_main.text = walletValue.toString()
@@ -261,8 +261,11 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
     override fun onResume() {
         super.onResume()
+
+        mainActivityViewModel.getBalance()
         (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
         (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+
     }
 
     override fun onStop() {

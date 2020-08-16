@@ -48,7 +48,7 @@ class StcFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         getWalletValue()
         observeClaimResponse()
-        rootview.etPhoneNumberStc.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
+//        rootview.etPhoneNumberStc.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
 
         btnTransferStc.setOnClickListener {
             if (validate()) {
@@ -64,7 +64,6 @@ class StcFragment : BaseFragment() {
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
             walletValue = it.response.balance
             tv_wallet_value_wallet_stc.text = walletValue.toString()
-
         })
     }
 
@@ -76,32 +75,43 @@ class StcFragment : BaseFragment() {
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
-            ClaimResponseDialog().showDialog(activity = activity, amount = null, remaining = null, type = CLAIM_FAILED, errorString = it)
-
+            ClaimResponseDialog().showDialog(activity = activity, amount = null, remaining = null, type = CLAIM_FAILED, errorString =  it ?: context?.getString(R.string.incorrect_phone_number))
         })
     }
 
 
     private fun validate(): Boolean {
+
+        etConfirmPhoneNumberStc.error= null
+        etAmountStc.error= null
+        etPhoneNumberStc.error= null
+
         if (walletValue <= 0.0) {
             doToast(requireContext(), getString(R.string.not_enough_balance))
             return false
         }
-        if (rootview.etConfirmPhoneNumberStc.text.isEmpty()) {
+        /*if (rootview.etConfirmPhoneNumberStc.text.isEmpty()) {
             rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
+            return false
+        }*/
+
+       /* if (rootview.etConfirmPhoneNumberStc.text.toString().length !in 9..13) {
+            rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
+            return false
+        }*/
+
+        if(PrefsUtils.getUserInfo(requireContext()).phoneNumber.isNullOrEmpty()){
+            context?.let { doToast(it, getString(R.string.you_have_no_mobile)) }
             return false
         }
 
-        if (rootview.etConfirmPhoneNumberStc.text.toString().length !in 9..13) {
-            rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
-            return false
+        if (PrefsUtils.getUserInfo(requireContext()).phoneNumber.isNotEmpty()) {
+
+            if ((rootview.etConfirmPhoneNumberStc.text.toString()  != rootview.etPhoneNumberStc.text.toString())  ) {
+                rootview.etConfirmPhoneNumberStc.error = getString(R.string.phone_number_not_match)
+                return false
+            }
         }
-//        if (PrefsUtils.getUserInfo(requireContext()).phoneNumber.isNotEmpty()) {
-//            if (rootview.etConfirmPhoneNumberStc.text.toString() != PrefsUtils.getUserInfo(requireContext()).phoneNumber) {
-//                rootview.etConfirmPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
-//                return false
-//            }
-//        }
 
         if (rootview.etAmountStc.text.isEmpty()) {
             rootview.etAmountStc.error = getString(R.string.please_insert_the_amount_to_be_transferred)
