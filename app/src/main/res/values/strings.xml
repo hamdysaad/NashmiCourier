@@ -579,8 +579,11 @@
     <string name="total_after_discount">Total Price</string>
     <string name="promo_code_discount">Total Price</string>
     <string name="delivery_price">Delivery Price</string>
-
-
+    <string name="paid_with_cash2">Cash</string>
+    <string name="paid_with_wallet2">Wallet</string>
+    <string name="paid_with_bank2">Bank Account</string>
+    <string name="nearest_pharmacy">Nearest pharmacy</string>
+    <string name="nearest_grocery">Nearest grocery</string>
 
 
 </resources>
