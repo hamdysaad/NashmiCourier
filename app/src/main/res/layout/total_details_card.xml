@@ -1,20 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--<layout xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
-<!--    xmlns:tools="http://schemas.android.com/tools"-->
-
-<!--    >-->
-
-<!--    <data>-->
-
-<!--&lt;!&ndash;        <import type="android.view.View" />&ndash;&gt;-->
-
-<!--        <variable-->
-<!--            name="include_order_response"-->
-<!--            type="com.mnasat.nashmi.courier.model.old_order_details.Response" />-->
-
-<!--    </data>-->
-
 <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:tools="http://schemas.android.com/tools"
@@ -640,6 +624,3 @@ android:visibility="gone"
             </androidx.cardview.widget.CardView>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-<!--</layout>-->
-                    

@@ -1,37 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?><!--<layout-->
 
-<!--    xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
-<!--    xmlns:bind="http://schemas.android.com/apk/res-auto"-->
-<!--    xmlns:tools="http://schemas.android.com/tools"-->
-
-<!--    >-->
-
-<!--    <data>-->
-
-<!--&lt;!&ndash;        <import type="android.view.View" />&ndash;&gt;-->
-
-<!--        <variable-->
-<!--            name="orderResponse"-->
-<!--            type="com.mnasat.nashmi.courier.model.old_order_details.Response" />-->
-
-<!--        <variable-->
-<!--            name="imageUserPhoto"-->
-<!--            type="String" />-->
-
-<!--        <variable-->
-<!--            name="imageBilligPicture"-->
-<!--            type="String" />-->
-
-<!--&lt;!&ndash;        <variable&ndash;&gt;-->
-<!--&lt;!&ndash;            name="onInvoiceImageClick"&ndash;&gt;-->
-<!--&lt;!&ndash;            type="android.view.View.OnClickListener" />&ndash;&gt;-->
-<!--&lt;!&ndash;        &ndash;&gt;-->
-
-
-<!--    </data>-->
-
-
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/apk/res-auto"
@@ -1691,6 +1659,3 @@
 
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    <!--</layout>-->
