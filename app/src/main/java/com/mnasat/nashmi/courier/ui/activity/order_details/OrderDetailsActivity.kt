@@ -39,9 +39,6 @@ import com.mnasat.nashmi.courier.data.Order
 import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
-import com.mnasat.nashmi.courier.databinding.ActivityMainBinding
-import com.mnasat.nashmi.courier.databinding.ActivityOrderDetailsBinding
-import com.mnasat.nashmi.courier.databinding.OrderDetailsItemBinding
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
@@ -69,21 +66,18 @@ const val ORDER_PACKAGE = "2"
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
 
 class OrderDetailsActivity :
-//        BaseActivity<ActivityOrderDetailsBinding>(),
         BaseActivity(),
-//        AppCompatActivity(),
         OnMapReadyCallback,
         LocationListener,
         View.OnClickListener,
         OrderDetailsAdapter.OnItemClickListener {
 
-    lateinit var mainBinding: ActivityOrderDetailsBinding
+//    lateinit var mainBinding: ActivityOrderDetailsBinding
 
 //    override val layoutRes: Int
 //        get() = R.layout.activity_order_details
 //
 //    override fun initUI(savedInstanceState: Bundle?) {}
-
 
     override fun onOrderDetailsItemClick(pos: Int) {
 
@@ -208,8 +202,13 @@ class OrderDetailsActivity :
                 orderResponse = it.response
                 if (it.response.order != null && it.response.order.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
                     issueInvoiceImage = it.response.order.invoiceImageUrl
+                    Log.e(TAG, "issueInvoiceImage: ${issueInvoiceImage}")
                     ivOrderPrice.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_order_price))
                     isImageInvoiced = true
+                } else {
+                    //hiding the invoice image container
+                    layout_invoice_image_container.visibility = View.GONE
+
                 }
 //                mainBinding.orderResponse = it.response
                 setUserData()
@@ -411,8 +410,10 @@ class OrderDetailsActivity :
 
 
                 if (orderResponse!!.order.distance != null) {
+
                     calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
                     Log.e(TAG, "calculatedPlaceDistance: ${calculatedPlaceDistance}")
+
 
                     //is gone yet - According to
                     tv_distance_from.text = calculatedPlaceDistance.toString()
@@ -430,6 +431,7 @@ class OrderDetailsActivity :
 //                    tvExtraFees.text = orderResponse!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
                     text_extra_fees.text = orderResponse!!.order.extraFee.toString()
                 }
+
 
                 //Not used - According to design and business
 //                if (orderResponse!!.order != null && orderResponse!!.order.storeDiscount != null) {
@@ -465,12 +467,15 @@ class OrderDetailsActivity :
                         text_view_extra_items.visibility = View.VISIBLE
                         tv_extra_store_fees.text = orderResponse?.order?.extraStoreFee.toString()
                         text_view_extra_items.visibility = View.VISIBLE
+                        layout_extra_order_fees_container.visibility = View.VISIBLE
+
 
                         //old
                         tvExtraStoresDummy.visibility = View.VISIBLE
                         rvExtraStoreItems.visibility = View.VISIBLE
                         extraStoresContainer.visibility = View.VISIBLE
                         tvExtraStoreFees.text = orderResponse?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
+
 
                     }
 
@@ -553,18 +558,18 @@ class OrderDetailsActivity :
                 tvOrderSum.text = orderResponse!!.order.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
                 tvSubtotal.text = (orderResponse!!.order?.finalTotal!! + (orderResponse?.order?.deliveryFee!! - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
 
-                //new
-                tv_total_three.text = orderResponse!!.order.finalTotal.toString()
+                //the total after discount - final total
+                text_view_total_after_discount.text = orderResponse!!.order.finalTotal.toString()
+
+                //the first total
                 //Adding the sub total for the deliveryPrice + extreFees
-                val totalOne = orderResponse!!.order.price + orderResponse!!.order.extraStoreFee
-                tv_total_one.text = totalOne.toString()
-                //Adding the above totalPrice + the below three
-                val totalTwo = totalOne +
+                val totalAfterDiscount =
+                        orderResponse!!.order.price +
+                        orderResponse!!.order.extraStoreFee +
                         orderResponse!!.order.deliveryFee +
                         orderResponse!!.order.femaleFee +
                         orderResponse!!.order.extraFee
-                tv_total_two.text = totalTwo.toString()
-
+                text_view_sub_total.text = totalAfterDiscount.toString()
 
                 if (orderResponse!!.order.orderType == OrderType.MERCHANT) {
                     layout_fees_container_merchant.visibility = View.VISIBLE
@@ -575,6 +580,8 @@ class OrderDetailsActivity :
                     paymentTypeContainer.visibility = View.GONE
                     layout_fees_new.visibility = View.VISIBLE
                 }
+
+
 
             }
         } catch (e: Exception) {
@@ -637,14 +644,17 @@ class OrderDetailsActivity :
     }
 
     private fun showPrice(number: Double) {
+        Log.e(TAG, "showPrice: ".plus(number))
+
+        //old
         tvOrderPrice.isEnabled = false
         tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
         tvOrderPrice.text = number.toString().plus(" ").plus(getString(R.string.sar))
 
-
+        //new
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
-        tv_set_order_price.text = number.toString()
+        tv_order_price.text = number.toString()
 
     }
 
@@ -689,8 +699,8 @@ class OrderDetailsActivity :
         setTextColor(colorId, text_view_notes)
         setTextColor(colorId, text_view_billing)
         setTextColor(colorId, text_view_products)
-        setContainersBackground(layout_sub_total, drawableId)
-        setContainersBackground(layout_total_after_discount, drawableId)
+//        setContainersBackground(layout_sub_total, drawableId)
+//        setContainersBackground(layout_total_after_discount, drawableId)
 
 
     }

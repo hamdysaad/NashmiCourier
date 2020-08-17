@@ -126,7 +126,7 @@
     <string name="accept">Accept</string>
     <string name="reject">Reject</string>
     <string name="from">From</string>
-    <string name="to">to</string>
+    <string name="to">To</string>
     <string name="profit">Today\'s profit</string>
     <string name="requests">Requests</string>
     <string name="my_wallet">My Wallet</string>
@@ -575,9 +575,9 @@
     <string name="total_order_price">Total Price</string>
     <string name="delivery_fees_amount">سعر التوصيل</string>
     <string name="female_shgardi">Total Price</string>
-    <string name="tips_for_shgardi">Total Price</string>
-    <string name="total_after_discount">Total Price</string>
-    <string name="promo_code_discount">Total Price</string>
+    <string name="tips_for_shgardi">Shgardi Tip</string>
+    <string name="total_after_discount">Total After Discount</string>
+    <string name="promo_code_discount">To</string>
     <string name="delivery_price">Delivery Price</string>
     <string name="paid_with_cash2">Cash</string>
     <string name="paid_with_wallet2">Wallet</string>
