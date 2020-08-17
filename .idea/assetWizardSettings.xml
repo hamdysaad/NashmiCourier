@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="cash_method" />
-                            <entry key="sourceFile" value="$PROJECT_DIR$/../../../android/drawable/group_372.svg" />
+                            <entry key="outputName" value="invoice_placeholder_image" />
+                            <entry key="sourceFile" value="$PROJECT_DIR$/../../../android/drawable/icon_awesome_file_invoice.svg" />
                           </map>
                         </option>
                       </PersistentState>

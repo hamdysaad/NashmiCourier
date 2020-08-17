@@ -142,9 +142,8 @@
                             android:id="@+id/ivUserPhoto"
                             android:layout_width="@dimen/_50sdp"
                             android:layout_height="@dimen/_50sdp"
-                            android:layout_marginStart="@dimen/_30sdp"
+                            android:layout_marginStart="@dimen/_15sdp"
                             android:src="@drawable/profile_default_image"
-
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -152,6 +151,7 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
+                            android:visibility="visible"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent">
@@ -166,33 +166,34 @@
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
 
-
                                 />
 
                             <androidx.appcompat.widget.AppCompatImageView
-                                android:id="@+id/image_delivered"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:id="@+id/image_order_status"
+                                android:layout_width="@dimen/_20sdp"
+                                android:layout_height="@dimen/_20sdp"
                                 android:layout_marginStart="@dimen/_15sdp"
+                                android:padding="@dimen/_3sdp"
                                 android:scaleType="centerCrop"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="@id/view_separator"
                                 app:layout_constraintTop_toTopOf="parent"
-                                app:srcCompat="@drawable/vector_delivered"
+                                app:srcCompat="@drawable/ic_error_red"
 
                                 />
 
                             <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tv_order_status"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginEnd="@dimen/_5sdp"
-                                android:paddingStart="@dimen/_10sdp"
-                                android:paddingEnd="@dimen/_30sdp"
+                                android:paddingStart="@dimen/_5sdp"
+                                android:paddingEnd="@dimen/_12sdp"
                                 android:text="Delivered"
-                                android:textSize="@dimen/_15ssp"
+                                android:textSize="@dimen/_12ssp"
                                 android:textStyle="bold"
                                 app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintStart_toEndOf="@id/image_delivered"
+                                app:layout_constraintStart_toEndOf="@id/image_order_status"
                                 app:layout_constraintTop_toTopOf="parent"
 
                                 />
@@ -420,7 +421,7 @@
                                     android:textColor="@color/silver"
                                     android:textDirection="locale"
                                     android:textStyle="bold"
-                                    android:visibility="visible"
+                                    android:visibility="invisible"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintStart_toEndOf="@+id/tvPickUp"
@@ -820,10 +821,10 @@
                                 android:id="@+id/text_view_extra_items"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@drawable/sharper_border_view"
-                                android:paddingStart="@dimen/_40sdp"
-                                android:paddingTop="@dimen/_6sdp"
-                                android:paddingBottom="@dimen/_6sdp"
+                                android:background="@drawable/sharper_border_view_on_way"
+                                android:paddingStart="@dimen/_85sdp"
+                                android:paddingTop="@dimen/_8sdp"
+                                android:paddingBottom="@dimen/_8sdp"
                                 android:text="@string/order_on_way"
                                 android:textColor="@color/outerspace"
                                 android:textSize="@dimen/_13ssp"
@@ -946,13 +947,13 @@
                                 android:id="@+id/image_view_billing"
                                 android:layout_width="@dimen/_150sdp"
                                 android:layout_height="@dimen/_90sdp"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/billing_pic"
+                                android:src="@drawable/invoice_placeholder_image"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
                                 app:riv_border_color="#333333"
-                                app:riv_border_width="1dip"
+                                app:riv_border_width="0dip"
+                                android:padding="@dimen/_10sdp"
                                 app:riv_corner_radius="@dimen/_10sdp"
                                 app:riv_mutate_background="true"
                                 app:riv_oval="false"
@@ -966,22 +967,26 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <include
-                        android:id="@+id/total_details_card"
+                        android:id="@+id/layout_fees_new"
                         layout="@layout/total_details_card"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:visibility="gone"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/layout_billing_top_view" />
 
                     <LinearLayout
+                        android:id="@+id/layout_fees_container_merchant"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_marginEnd="@dimen/_15sdp"
                         android:orientation="vertical"
                         android:visibility="visible"
-                        app:layout_constraintEnd_toEndOf="@+id/linearLayout"
-                        app:layout_constraintStart_toStartOf="@+id/linearLayout"
-                        app:layout_constraintTop_toBottomOf="@+id/total_details_card"
+                        app:layout_constraintEnd_toEndOf="@+id/layout_fees_new"
+                        app:layout_constraintStart_toStartOf="@+id/layout_fees_new"
+                        app:layout_constraintTop_toBottomOf="@+id/layout_fees_new"
 
                         >
 
@@ -993,7 +998,8 @@
                             android:layout_marginTop="10dp"
                             android:background="@drawable/bill_bg"
                             android:paddingTop="10dp"
-                            android:paddingBottom="10dp">
+                            android:paddingBottom="10dp"
+                            android:visibility="visible">
 
 
                             <ImageView
@@ -1053,7 +1059,8 @@
                             android:layout_marginTop="10dp"
                             android:background="@drawable/bill_bg"
                             android:paddingTop="10dp"
-                            android:paddingBottom="10dp">
+                            android:paddingBottom="10dp"
+                            android:visibility="visible">
 
 
                             <ImageView
@@ -1104,7 +1111,7 @@
                             android:background="@drawable/bill_bg"
                             android:paddingTop="10dp"
                             android:paddingBottom="10dp"
-                            android:visibility="gone">
+                            android:visibility="visible">
 
 
                             <ImageView
@@ -1166,7 +1173,7 @@
                             android:background="@drawable/bill_bg"
                             android:paddingTop="10dp"
                             android:paddingBottom="10dp"
-                            android:visibility="visible">
+                            android:visibility="gone">
 
                             <ImageView
                                 android:id="@+id/ivExtraFees"
@@ -1219,7 +1226,6 @@
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
                         <!-- female fee-->
-
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/femaleFeeView"
                             android:layout_width="match_parent"
@@ -1289,7 +1295,7 @@
                             android:background="@drawable/close_order_sum_bg"
                             android:paddingTop="15dp"
                             android:paddingBottom="15dp"
-                            android:visibility="gone">
+                            android:visibility="visible">
 
 
                             <TextView
@@ -1390,7 +1396,7 @@
                             android:background="@drawable/bill_bg"
                             android:paddingTop="10dp"
                             android:paddingBottom="10dp"
-                            android:visibility="visible">
+                            android:visibility="gone">
 
                             <ImageView
                                 android:id="@+id/ivStoreReceivables"

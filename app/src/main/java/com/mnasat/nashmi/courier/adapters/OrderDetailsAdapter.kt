@@ -90,7 +90,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
 
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
         val tvQuantity: TextView = itemView.tv_quantity
-        val tvDetails: TextView = itemView.tv_details
+        val tvDetails: TextView = itemView.txtOrderName
         val ivOrderImage: ImageView = itemView.iv_order_image
     }
 

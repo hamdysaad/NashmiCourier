@@ -571,7 +571,7 @@
     <string name="no_phone_number">No phone number found</string>
     <string name="has_aproblem">Has a problem</string>
     <string name="make_complain">Make complain</string>
-    <string name="order_on_way">Order On Way</string>
+    <string name="order_on_way">Extra Order</string>
     <string name="total_order_price">Total Price</string>
     <string name="delivery_fees_amount">سعر التوصيل</string>
     <string name="female_shgardi">Total Price</string>
@@ -587,8 +587,9 @@
     <string name="delivery_place">Delivery place</string>
     <string name="quantitiy">Qty.</string>
     <string name="category">Category</string>
-    <string name="fee_will_added_to_wallet">The fees will be added to wallet after delivery.</string>
-    <string name="billing_image">Billing image</string>
+    <string name="fee_will_added_to_wallet">
+        The amount will be added to the wallet after the delivery is completed</string>
+    <string name="billing_image">Invoice Image</string>
 
 
 </resources>
