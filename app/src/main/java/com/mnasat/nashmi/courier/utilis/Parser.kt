@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.utilis
 
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
+import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.model.compensation.create.request.CompensationAttachment
@@ -223,34 +224,36 @@ object Parser {
         val messageResponse = MessageResponse()
 
         try {
-            messageResponse.orderId = jsonObject.get("orderId")?.asString
-            messageResponse.connectionId = jsonObject.get("connectionId")?.asString
-            messageResponse.type = jsonObject.get("type")?.asInt ?: 0
-            messageResponse.isDriver = jsonObject.get("isDriver")?.asBoolean ?: false
-            messageResponse.messageDate = jsonObject.get("messageDate")?.asString ?: ""
-            messageResponse.senderName = jsonObject.get("senderName")?.asString
-            messageResponse.senderType = jsonObject.get("senderType")?.asInt
+            messageResponse.orderId = getJsonString(jsonObject , "orderId" )
+            messageResponse.connectionId =   getJsonString(jsonObject , "connectionId" )
+            messageResponse.type =  getJsonInt(jsonObject , "type" ) ?: 0
+
+
+            messageResponse.isDriver = jsonObject.get("isDriver")?.let { if(it is JsonNull) null else it.asBoolean  } ?: false
+            messageResponse.messageDate = getJsonString(jsonObject , "messageDate" ) ?: ""
+            messageResponse.senderName = getJsonString(jsonObject , "senderName" )
+            messageResponse.senderType =  getJsonInt(jsonObject , "senderType")
 
             if (!jsonObject.get("senderImageUrl").isJsonNull)
-                messageResponse.senderImageUrl = jsonObject.get("senderImageUrl")?.asString
+                messageResponse.senderImageUrl = getJsonString(jsonObject , "senderImageUrl" )
 
 
 
             when (messageResponse.type) {
 
                 MessageResponse.TEXT -> {
-                    messageResponse.message = jsonObject.get("message")?.asString
+                    messageResponse.message = getJsonString(jsonObject , "message" )
                 }
                 MessageResponse.IMAGE -> {
-                    messageResponse.imageUrl = jsonObject.get("imageUrl")?.asString
+                    messageResponse.imageUrl = getJsonString(jsonObject , "imageUrl" )
                 }
                 MessageResponse.LOCATION -> {
-                    val locationObject = jsonObject.get("location")?.asJsonObject
-                    messageResponse.location?.latitude = locationObject?.get("latitude")?.asDouble ?: 0.0
-                    messageResponse.location?.longitude = locationObject?.get("longitude")?.asDouble ?: 0.0
+                    val locationObject = jsonObject.get("location")?.let { if(it is JsonNull) null else it.asJsonObject}
+                    messageResponse.location?.latitude = getJsonDouble(locationObject , "latitude")  ?: 0.0
+                    messageResponse.location?.longitude =  getJsonDouble(locationObject , "longitude") ?: 0.0
                 }
                 MessageResponse.VOICE -> {
-                    messageResponse.voiceNoteUrl = jsonObject.get("voiceNoteUrl")?.asString
+                    messageResponse.voiceNoteUrl =  getJsonString(jsonObject , "voiceNoteUrl" )
                 }
             }
 
@@ -258,6 +261,31 @@ object Parser {
         }catch (ex : Exception){
             ex.printStackTrace()
             return null
+        }
+    }
+
+    private fun getJsonDouble(jsonObject: JsonObject?, s: String): Double?{
+      return  jsonObject?.get(s)?.let {
+          if(it is JsonNull) null
+          else it.asDouble
+
+      }
+    }
+
+
+    private fun getJsonInt(jsonObject: JsonObject, s: String): Int?{
+      return  jsonObject.get(s)?.let {
+          if(it is JsonNull) null
+          else it.asInt
+
+      }
+    }
+
+    private fun getJsonString(jsonObject: JsonObject, s: String): String? {
+        return jsonObject.get(s)?.let {
+            if(it is JsonNull) null
+            else it.asString
+
         }
     }
 

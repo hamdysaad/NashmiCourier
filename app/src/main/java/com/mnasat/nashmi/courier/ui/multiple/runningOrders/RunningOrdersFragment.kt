@@ -50,8 +50,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         initAdapter()
 
-//        listenSocketMethods()
-
         addObservers()
 
         initSwipeToRefresh()
@@ -88,6 +86,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
             getRunningOrders()
         })
 
+        runningOrderVM.errorMessage.observe(viewLifecycleOwner, Observer {
+            swipeRefreshLayout.isRefreshing = false
+
+        })
+
 
         runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
 
@@ -110,11 +113,8 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     }
 
-    private fun listenSocketMethods() {
-        mainFragmentModel.listenSocketMethods()
-    }
-
     private fun getRunningOrders() {
+        swipeRefreshLayout.isRefreshing = true
         runningOrderVM.getRunningOrders()
     }
 

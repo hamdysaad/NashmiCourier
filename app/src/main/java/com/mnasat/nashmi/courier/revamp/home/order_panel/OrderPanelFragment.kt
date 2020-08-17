@@ -186,6 +186,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     }
 
 
+//    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+//        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//
+//    }
+
     private fun initQueueAdapter() {
 
         orderQueuelistItemsUtils = ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)

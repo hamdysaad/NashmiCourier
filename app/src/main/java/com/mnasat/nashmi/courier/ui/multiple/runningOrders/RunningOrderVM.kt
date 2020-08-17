@@ -38,7 +38,7 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
         clearMessageChat()
 
-        viewModelScope.launch(Dispatchers.Main) {
+        viewModelScope.launch(Dispatchers.IO) {
 
             when (val response = repo.getRunningOrders()) {
                 is APICallResult.Success<*> -> {
