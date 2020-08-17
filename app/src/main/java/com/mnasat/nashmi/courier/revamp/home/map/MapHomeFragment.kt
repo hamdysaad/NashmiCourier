@@ -403,16 +403,18 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     }
 
     private fun dismissOrderView() {
-
-        model.orderModel ?: return
-
-        model.onDismissOrder()
-
-        btn_detect_location.visibility = View.VISIBLE
-        hideViewWithSlideDown(driver_new_order_footer)
-        hideViewWithSlideDown(orderItemsContainer)
-       detectCurrentLocation()
-        navigateToOrderPanel()
+        try {
+            model.orderModel ?: return
+            model.onDismissOrder()
+            btn_detect_location?.visibility = View.VISIBLE
+            hideViewWithSlideDown(driver_new_order_footer)
+            hideViewWithSlideDown(orderItemsContainer)
+            detectCurrentLocation()
+            navigateToOrderPanel()
+        }catch (ex : Exception){
+            ex.printStackTrace()
+            navigateToOrderPanel()
+        }
     }
 
     private fun acceptOrder() {

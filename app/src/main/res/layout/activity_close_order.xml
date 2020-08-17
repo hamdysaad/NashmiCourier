@@ -885,7 +885,9 @@
                             android:background="@drawable/bill_bg"
                             android:paddingTop="10dp"
                             android:paddingBottom="10dp"
-                            android:visibility="gone">
+                            android:visibility="gone"
+                            tools:visibility="visible"
+                            >
 
 
                             <ImageView
