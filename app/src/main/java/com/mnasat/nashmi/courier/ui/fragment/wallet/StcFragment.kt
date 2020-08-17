@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.dialogs.BottomDialogConfirmationDialog
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_FAILED
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
@@ -51,8 +52,22 @@ class StcFragment : BaseFragment() {
 
         btnTransferStc.setOnClickListener {
             if (validate()) {
-                GlobalScope.launch(Dispatchers.Main) {
-                    walletViewModel.claimMoney(request)
+
+
+                activity?.let { activity ->
+
+                    BottomDialogConfirmationDialog.showDialog(
+                            activity = activity ,
+                            icon = R.drawable.ic_stc,
+                            title =  activity.getString(R.string.withdraw_confirmation_title),
+                            description = String.format(activity.getString(R.string.withdraw_confirmation_desc) ,  rootview.etAmountStc.text.toString() ,  rootview.etPhoneNumberStc.text.toString()),
+                            onYesClickCallback = {
+                                GlobalScope.launch(Dispatchers.Main) {
+                                    walletViewModel.claimMoney(request)
+                                }
+                            },
+                            onNoClickCallback = {}
+                    )
                 }
             }
         }

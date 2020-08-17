@@ -580,6 +580,8 @@
     <string name="select_service">Please select one of the available Services</string>
     <string name="you_have_no_mobile">You have no phone</string>
     <string name="phone_number_not_match">Phone number  not match</string>
+    <string name="withdraw_confirmation_title">Withdraw Confirmation</string>
+    <string name="withdraw_confirmation_desc">The amount of %s from your wallet will be transferred to your STC pay account at %s</string>
 
 
 </resources>

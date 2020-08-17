@@ -75,16 +75,18 @@ class AvailableServicesDialog {
                 doToast(activity, activity.getString(R.string.select_service))
                 return@setOnClickListener
             }
+
             if(radioButtonNcb?.isChecked!!)
                 (activity as MainActivity).navController!!.navigate(R.id.accountDetailsFragment)
 
             if(radioButtonStc?.isChecked!!)
-                (activity as MainActivity).navController!!.navigate(R.id.stcFragment)
+                (activity as MainActivity).navController?.navigate(R.id.stcFragment)
+
             dialog?.dismiss()
 
         }
 
-        dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         if (!activity.isFinishing)
             dialog?.show()
     }

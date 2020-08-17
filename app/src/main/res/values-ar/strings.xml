@@ -602,6 +602,8 @@
     <string name="select_service">برجاء اختيار احدى طرق السحب المتاحة</string>
     <string name="you_have_no_mobile">ليس عندك رقم جوال</string>
     <string name="phone_number_not_match">رقم الجوال ليس متطابق</string>
+    <string name="withdraw_confirmation_title">تأكيد السحب</string>
+    <string name="withdraw_confirmation_desc">سيتم تحويل مبلغ %s من محفظتك إلي حسابك STC pay علي الرقم %S</string>
 
 
 </resources>
