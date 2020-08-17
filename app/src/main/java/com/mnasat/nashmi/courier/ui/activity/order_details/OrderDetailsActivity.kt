@@ -15,24 +15,18 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
-import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
-import androidx.databinding.BindingAdapter
-import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import base.shgardi.basestructure.App_base.AppBaseFragment
-import com.bumptech.glide.Glide
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
-import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.Order
@@ -48,13 +42,10 @@ import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkNetworkPermission
 import com.squareup.picasso.Picasso
-import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
-import kotlinx.android.synthetic.main.item_running_oder.*
 import kotlinx.android.synthetic.main.total_details_card.*
 import java.math.BigDecimal
-import kotlin.math.round
 
 const val USER_CURRENT_LOCATION_TYPE = 1
 const val INVOICE_NOT_ISSUED = "-1.0"
@@ -270,10 +261,10 @@ class OrderDetailsActivity :
 
 
     private fun initListItems(items: ArrayList<Item>) {
-        itemsList?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
+        rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
         orderDetailsAdapter = OrderDetailsAdapter(items, this, this,
                 orderResponse!!.order.orderType.toInt())
-        itemsList?.adapter = orderDetailsAdapter
+        rvMainItems?.adapter = orderDetailsAdapter
     }
 
     private fun initExtraStoreOrderDetailsList(extraStoresItems: ArrayList<Item>) {
@@ -552,6 +543,28 @@ class OrderDetailsActivity :
                     }
                     initListItems(mapItems(orderItems) as ArrayList<Item>)
                     initExtraStoreOrderDetailsList(mapItems(extraStoresItems) as ArrayList<Item>)
+
+
+                    //handling the bottom corner radius for last recycler item
+                    if (extraStoresItems.isNotEmpty() && orderItems.isNotEmpty()) {
+                        val lastRecyclerItemMainItems = rvMainItems.getChildAt(orderItems.size - 1)
+                        val viewBottomSeparator = lastRecyclerItemMainItems.findViewById<View>(R.id.view_bottom_separator)
+                        //hiding the separator for last recycler item
+                        viewBottomSeparator.visibility = View.GONE
+
+                        val lastRecyclerItemExtraOrders = rvExtraStoreItems.getChildAt(extraStoresItems.size - 1)
+                        val viewBottomSeparatorExtra = lastRecyclerItemExtraOrders.findViewById<View>(R.id.view_bottom_separator)
+                        //hiding the separator for last recycler item
+                        viewBottomSeparatorExtra.visibility = View.GONE
+                    }
+                    if (orderItems.isNotEmpty()) {
+                        val lastRecyclerItemMainItems = rvMainItems.getChildAt(orderItems.size - 1)
+                        val viewBottomSeparatorMain = lastRecyclerItemMainItems.findViewById<View>(R.id.view_bottom_separator)
+                        //hiding the separator for last recycler item
+                        viewBottomSeparatorMain.visibility = View.GONE
+                    }
+
+
                 }
 
                 //sub total , final total - old
@@ -565,10 +578,10 @@ class OrderDetailsActivity :
                 //Adding the sub total for the deliveryPrice + extreFees
                 val totalAfterDiscount =
                         orderResponse!!.order.price +
-                        orderResponse!!.order.extraStoreFee +
-                        orderResponse!!.order.deliveryFee +
+                                orderResponse!!.order.extraStoreFee +
+                                orderResponse!!.order.deliveryFee +
 //                        orderResponse!!.order.femaleFee +
-                        orderResponse!!.order.extraFee
+                                orderResponse!!.order.extraFee
                 text_view_sub_total.text = totalAfterDiscount.toString()
 
                 if (orderResponse!!.order.orderType == OrderType.MERCHANT) {
@@ -580,7 +593,6 @@ class OrderDetailsActivity :
                     paymentTypeContainer.visibility = View.GONE
                     layout_fees_new.visibility = View.VISIBLE
                 }
-
 
 
             }
@@ -656,7 +668,7 @@ class OrderDetailsActivity :
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
         tv_order_price.text = number.toString()
 
-        if (number == -1.0){
+        if (number == -1.0) {
             tv_order_price.text = "0.00"
         }
 

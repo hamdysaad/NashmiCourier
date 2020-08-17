@@ -230,8 +230,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="27dp"
                         android:orientation="vertical"
-                        android:paddingEnd="@dimen/_6sdp"
                         android:paddingStart="@dimen/_5sdp"
+                        android:paddingEnd="@dimen/_6sdp"
                         app:layout_constraintEnd_toEndOf="@+id/mapContainer"
                         app:layout_constraintStart_toStartOf="@+id/mapContainer"
                         app:layout_constraintTop_toBottomOf="@+id/mapContainer">
@@ -648,7 +648,7 @@
                             android:textSize="15sp" />
 
                         <!--                        <androidx.recyclerview.widget.RecyclerView-->
-                        <!--                            android:id="@+id/itemsList"-->
+                        <!--                            android:id="@+id/rvMainItemsms"-->
                         <!--                            android:layout_width="match_parent"-->
                         <!--                            android:layout_height="wrap_content"-->
                         <!--                            android:layout_marginStart="22dp"-->
@@ -757,6 +757,7 @@
                             android:layout_marginTop="@dimen/_10sdp"
                             android:layout_marginEnd="@dimen/_20sdp"
                             android:background="@drawable/gray_border_bg"
+                            android:paddingBottom="@dimen/_5sdp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/layout_header_products">
@@ -806,7 +807,7 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
                             <androidx.recyclerview.widget.RecyclerView
-                                android:id="@+id/itemsList"
+                                android:id="@+id/rvMainItems"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:visibility="visible"
@@ -815,6 +816,7 @@
                                 app:layout_constraintTop_toBottomOf="@id/layout_products_header_view"
                                 tools:itemCount="4"
                                 tools:listitem="@layout/order_list_item" />
+
 
                             <androidx.appcompat.widget.AppCompatTextView
                                 android:id="@+id/text_view_extra_items"
@@ -831,7 +833,7 @@
                                 android:visibility="gone"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/itemsList"
+                                app:layout_constraintTop_toBottomOf="@id/rvMainItems"
 
                                 />
 
