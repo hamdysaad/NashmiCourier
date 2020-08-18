@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.utilis.catalogURL
 import com.mnasat.nashmi.courier.utilis.identityURL
 import com.mnasat.nashmi.courier.utilis.orderingURL
 import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.order_details_item.view.*
 import kotlinx.android.synthetic.main.order_list_item.view.*
 import java.util.*
@@ -44,7 +45,6 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         holder.tvQuantity.text = items[position].quantity.toString()
 
         holder.tvDetails.text = items[position].name
-
 
         if (items[position].imageUrl != null && items[position].imageUrl.isNotEmpty()) {
             Picasso.get().load(orderItemsImageBaseUrl + items[position].imageUrl).into(holder.ivOrderImage)
@@ -81,8 +81,14 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
 
             mListener!!.onOrderDetailsItemClick(position)
         }
-    }
 
+        //checking if the pos == the last recyclerView item
+        //for the main and extra oder recyclerViews
+        if (position == items.size - 1){
+            holder.view_bottom_separator.visibility = View.GONE
+        }
+
+    }
 
     override fun getItemCount(): Int {
         return items.size
@@ -92,6 +98,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         val tvQuantity: TextView = itemView.tv_quantity
         val tvDetails: TextView = itemView.txtOrderName
         val ivOrderImage: ImageView = itemView.iv_order_image
+        val view_bottom_separator: View = itemView.view_bottom_separator
     }
 
     interface OnItemClickListener {

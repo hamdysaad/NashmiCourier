@@ -817,7 +817,6 @@
                                 tools:itemCount="4"
                                 tools:listitem="@layout/order_list_item" />
 
-
                             <androidx.appcompat.widget.AppCompatTextView
                                 android:id="@+id/text_view_extra_items"
                                 android:layout_width="match_parent"

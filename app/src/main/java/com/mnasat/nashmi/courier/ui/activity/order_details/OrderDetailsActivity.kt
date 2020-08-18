@@ -62,13 +62,7 @@ class OrderDetailsActivity :
         LocationListener,
         View.OnClickListener,
         OrderDetailsAdapter.OnItemClickListener {
-
-//    lateinit var mainBinding: ActivityOrderDetailsBinding
-
-//    override val layoutRes: Int
-//        get() = R.layout.activity_order_details
-//
-//    override fun initUI(savedInstanceState: Bundle?) {}
+    val space = "".plus("    ")
 
     override fun onOrderDetailsItemClick(pos: Int) {
 
@@ -175,9 +169,6 @@ class OrderDetailsActivity :
         }
 
         setContentView(R.layout.activity_order_details)
-//        val activityOrderDetailsBinding =
-//                DataBindingUtil.setContentView<ActivityOrderDetailsBinding>(this, R.layout.activity_order_details)
-//        mainBinding = DataBindingUtil.setContentView(this, R.layout.activity_order_details)
 
 
         val mapFragment = this.supportFragmentManager
@@ -201,7 +192,6 @@ class OrderDetailsActivity :
                     layout_invoice_image_container.visibility = View.GONE
 
                 }
-//                mainBinding.orderResponse = it.response
                 setUserData()
             }
         })
@@ -389,15 +379,23 @@ class OrderDetailsActivity :
                 //old
                 var calculatedPlaceDistance: BigDecimal? = null
                 if (orderResponse?.order?.price == null || orderResponse?.order?.price!! == INVOICE_NOT_ISSUED.toDouble()) {
-                    if (orderResponse?.order?.orderStatus in Order.ASSIGNING_DRIVER..Order.Delivering)
+                    if (orderResponse?.order?.orderStatus in Order.ASSIGNING_DRIVER..Order.Delivering) {
                         showAddInvoice()
-                    else
+                        Log.e(TAG, "shoePrice: 1")
+                        checkIfPriceEqualsMinus(orderResponse!!.order.price)
+                    } else {
                         showPrice(0.0)
+                        Log.e(TAG, "shoePrice: 2")
+                    }
+
                 } else {
+
                     showPrice(orderResponse?.order?.price!!)
+                    Log.e(TAG, "shoePrice: 3")
+
                 }
                 //new
-                tv_order_price.text = orderResponse!!.order.price.toString()
+                tv_order_price.text = orderResponse!!.order.price.toString().plus(space).plus(getString(R.string.sar))
 
 
                 if (orderResponse!!.order.distance != null) {
@@ -420,7 +418,7 @@ class OrderDetailsActivity :
                 if (orderResponse!!.order != null && orderResponse!!.order.extraFee > 0.0) {
                     layout_extra_fees_container.visibility = View.VISIBLE
 //                    tvExtraFees.text = orderResponse!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
-                    text_extra_fees.text = orderResponse!!.order.extraFee.toString()
+                    text_extra_fees.text = orderResponse!!.order.extraFee.toString().plus(space).plus(getString(R.string.sar))
                 }
 
 
@@ -432,15 +430,18 @@ class OrderDetailsActivity :
                 if (orderResponse!!.order != null && orderResponse!!.order.storeReceivables != null
                         && orderResponse!!.order.orderType == OrderType.MERCHANT) {
                     storeReceivablesContainer.visibility = View.VISIBLE
-                    tvStoreReceivablesValue.text = if (orderResponse!!.order.storeReceivables > 0) orderResponse!!.order.storeReceivables.toString().plus(" ").plus(getString(R.string.sar)) else " 0 ".plus(getString(R.string.sar))
+                    tvStoreReceivablesValue.text = if (orderResponse!!.order.storeReceivables > 0)
+                        orderResponse!!.order.storeReceivables.toString().plus(space).plus(getString(R.string.sar))
+                    else
+                        " 0 ".plus(getString(R.string.sar))
                 }
 
                 if (orderResponse!!.order != null) {
                     //new
-//                    tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
-                    tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString()
+                    tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(space).plus(getString(R.string.sar))
+//                    tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString()
                     //old
-                    tvDeliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(" ").plus(getString(R.string.sar))
+                    tvDeliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(space).plus(getString(R.string.sar))
 
 
                     //Disabled yet - According to design  -> Marian
@@ -456,7 +457,7 @@ class OrderDetailsActivity :
 
                         //new
                         text_view_extra_items.visibility = View.VISIBLE
-                        tv_extra_store_fees.text = orderResponse?.order?.extraStoreFee.toString()
+                        tv_extra_store_fees.text = orderResponse?.order?.extraStoreFee.toString().plus(space).plus(getString(R.string.sar))
                         text_view_extra_items.visibility = View.VISIBLE
                         layout_extra_order_fees_container.visibility = View.VISIBLE
 
@@ -465,7 +466,7 @@ class OrderDetailsActivity :
                         tvExtraStoresDummy.visibility = View.VISIBLE
                         rvExtraStoreItems.visibility = View.VISIBLE
                         extraStoresContainer.visibility = View.VISIBLE
-                        tvExtraStoreFees.text = orderResponse?.order?.extraStoreFee.toString().plus(" ").plus(getString(R.string.sar))
+                        tvExtraStoreFees.text = orderResponse?.order?.extraStoreFee.toString().plus(space).plus(getString(R.string.sar))
 
 
                     }
@@ -507,9 +508,11 @@ class OrderDetailsActivity :
                     tvCashRequirment.visibility = View.VISIBLE
                     dummyPromoCost.visibility = View.VISIBLE
                     textView9.visibility = View.VISIBLE
-                    tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+                    tvSubtotal.text = totalPrice.toString().plus(space).plus(getString(R.string.sar))
                     val discount = orderResponse?.order!!.deliveryFee - orderResponse!!.order.deliveryFeeAfterDiscount
-                    tvPromoCost.text = (discount).toString().plus(" ").plus(getString(R.string.sar))
+                    tvPromoCost.text = (discount).toString()
+                            .plus(space)
+                            .plus(getString(R.string.sar))
                 }
 
                 //there is a discount - new
@@ -520,8 +523,10 @@ class OrderDetailsActivity :
                     layout_total_after_discount.visibility = View.VISIBLE
 //                    tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                     val discount = orderResponse?.order!!.deliveryFee - orderResponse!!.order.deliveryFeeAfterDiscount
-//                    text_view_promo_code.text = (discount).toString().plus(" ").plus(getString(R.string.sar))
                     text_view_promo_code.text = (discount).toString()
+                            .plus(space)
+                            .plus(getString(R.string.sar))
+//                    text_view_promo_code.text = (discount).toString()
                 }
 
                 //Handling notes view for all types - old and new
@@ -544,35 +549,19 @@ class OrderDetailsActivity :
                     initListItems(mapItems(orderItems) as ArrayList<Item>)
                     initExtraStoreOrderDetailsList(mapItems(extraStoresItems) as ArrayList<Item>)
 
-
-                    //handling the bottom corner radius for last recycler item
-                    if (extraStoresItems.isNotEmpty() && orderItems.isNotEmpty()) {
-                        val lastRecyclerItemMainItems = rvMainItems.getChildAt(orderItems.size - 1)
-                        val viewBottomSeparator = lastRecyclerItemMainItems.findViewById<View>(R.id.view_bottom_separator)
-                        //hiding the separator for last recycler item
-                        viewBottomSeparator.visibility = View.GONE
-
-                        val lastRecyclerItemExtraOrders = rvExtraStoreItems.getChildAt(extraStoresItems.size - 1)
-                        val viewBottomSeparatorExtra = lastRecyclerItemExtraOrders.findViewById<View>(R.id.view_bottom_separator)
-                        //hiding the separator for last recycler item
-                        viewBottomSeparatorExtra.visibility = View.GONE
-                    }
-                    if (orderItems.isNotEmpty()) {
-                        val lastRecyclerItemMainItems = rvMainItems.getChildAt(orderItems.size - 1)
-                        val viewBottomSeparatorMain = lastRecyclerItemMainItems.findViewById<View>(R.id.view_bottom_separator)
-                        //hiding the separator for last recycler item
-                        viewBottomSeparatorMain.visibility = View.GONE
-                    }
-
-
                 }
 
                 //sub total , final total - old
-                tvOrderSum.text = orderResponse!!.order.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
-                tvSubtotal.text = (orderResponse!!.order?.finalTotal!! + (orderResponse?.order?.deliveryFee!! - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
+                tvOrderSum.text = orderResponse!!.order.finalTotal.toString().plus(space).plus(getString(R.string.sar))
+                tvSubtotal.text = (orderResponse!!.order?.finalTotal!! + (orderResponse?.order?.deliveryFee!!
+                        - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
+                        .plus(space)
+                        .plus(getString(R.string.sar))
 
                 //the total after discount - final total
                 text_view_total_after_discount.text = orderResponse!!.order.finalTotal.toString()
+                        .plus(space)
+                        .plus(getString(R.string.sar))
 
                 //the first total
                 //Adding the sub total for the deliveryPrice + extreFees
@@ -583,7 +572,10 @@ class OrderDetailsActivity :
 //                        orderResponse!!.order.femaleFee +
                                 orderResponse!!.order.extraFee
                 text_view_sub_total.text = totalAfterDiscount.toString()
+                        .plus(space)
+                        .plus(getString(R.string.sar))
 
+                //handling the toggling among old/new invoice
                 if (orderResponse!!.order.orderType == OrderType.MERCHANT) {
                     layout_fees_container_merchant.visibility = View.VISIBLE
                     paymentTypeContainer.visibility = View.VISIBLE
@@ -598,6 +590,14 @@ class OrderDetailsActivity :
             }
         } catch (e: Exception) {
 
+        }
+    }
+
+    private fun checkIfPriceEqualsMinus(price: Double) {
+        //Setting the price 0.00 if it equals -1
+        if (price == -1.0) {
+            tv_order_price.text = "0.00".plus(" ").plus(getString(R.string.sar))
+            Log.e(TAG, "checkIfPriceEqualsMinus: 000" )
         }
     }
 
@@ -666,11 +666,8 @@ class OrderDetailsActivity :
         //new
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
-        tv_order_price.text = number.toString()
+        tv_order_price.text = number.toString().plus(" ").plus(getString(R.string.sar))
 
-        if (number == -1.0) {
-            tv_order_price.text = "0.00"
-        }
 
     }
 
@@ -701,7 +698,6 @@ class OrderDetailsActivity :
     }
 
     private fun setServiceColor(@ColorRes colorId: Int, @DrawableRes drawableId: Int) {
-
 
         //old
         setTextColor(colorId, tvNotesDummy)

@@ -81,7 +81,7 @@
 
                             <TextView
                                 android:id="@+id/fees_currency"
-                                android:layout_width="wrap_content"
+                                android:layout_width="0dp"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
@@ -91,6 +91,7 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
                                 tools:text="@string/sar"
+                                android:visibility="gone"
 
                                 />
 
@@ -126,7 +127,6 @@
                                 android:paddingStart="@dimen/_20sdp"
                                 android:text="@string/delivery_price"
                                 android:textColor="@color/dim_gray"
-
                                 android:textSize="17sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -135,17 +135,17 @@
 
                             <TextView
                                 android:id="@+id/fees_currency4"
-                                android:layout_width="wrap_content"
+                                android:layout_width="0dp"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/dim_gray"
-
-                                android:textSize="@dimen/_8ssp"
+                                android:textSize="@dimen/_13ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
                                 tools:text="@string/sar"
+                                android:visibility="gone"
 
                                 />
 
@@ -193,6 +193,7 @@
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/dim_gray"
+                                android:visibility="gone"
 
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
@@ -247,6 +248,7 @@
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/dim_gray"
+                                android:visibility="gone"
 
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
@@ -298,6 +300,7 @@
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_20sdp"
                                 android:textColor="@color/dim_gray"
+                                android:visibility="gone"
 
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
@@ -361,6 +364,8 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
                                 tools:text="@string/sar"
+                                android:visibility="gone"
+
 
                                 />
 
@@ -412,12 +417,12 @@
                                 android:layout_marginTop="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_15sdp"
                                 android:textColor="@color/dim_gray"
-
                                 android:textSize="@dimen/_8ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
                                 tools:text="@string/sar"
+                                android:visibility="gone"
 
                                 />
 
@@ -495,6 +500,7 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
                                 tools:text="@string/sar"
+                                android:visibility="gone"
 
                                 />
 
