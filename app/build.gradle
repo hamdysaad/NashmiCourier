@@ -313,8 +313,8 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    implementation project(path: ':BaseStructure')
-//    implementation 'com.github.Shgardi:ShgardiBase:v1.1.6'
+//    implementation project(path: ':BaseStructure')
+    implementation 'com.github.Shgardi:ShgardiBase:v1.1.8'
 
     //multidex
     implementation 'androidx.multidex:multidex:2.0.1'
