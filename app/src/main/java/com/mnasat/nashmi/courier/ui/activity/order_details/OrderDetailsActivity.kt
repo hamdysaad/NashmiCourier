@@ -377,8 +377,8 @@ class OrderDetailsActivity : BaseActivity(),
                     dummyPromoCost.visibility = View.VISIBLE
                     textView9.visibility = View.VISIBLE
                     tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-                    val discount = orderResponse?.order!!.deliveryFee - orderResponse!!.order.deliveryFeeAfterDiscount
-                    tvPromoCost.text = (discount).toString().plus(" ").plus(getString(R.string.sar))
+                    val discount = orderResponse?.order?.deliveryFee?.let{ it - (orderResponse?.order?.deliveryFeeAfterDiscount ?: 0.0) } ?: 0.0
+                    tvPromoCost.text = String.format("%.2f" , discount).plus(" ").plus(getString(R.string.sar))
                 }
 
                 //sub total , final total
