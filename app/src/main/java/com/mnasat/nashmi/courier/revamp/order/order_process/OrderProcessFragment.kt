@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
@@ -320,6 +321,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             //Set change btn text
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
+
+            hideStoreMapIcon()
         }
 
     }
@@ -340,8 +343,14 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             //Set change btn text
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
+
+            hideStoreMapIcon()
         }
 
+    }
+
+    private fun hideStoreMapIcon() {
+        linearStoreGoogleMap?.visibility = View.GONE
     }
 
 
@@ -718,7 +727,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 orderProcessViewModel.orderModel?.let { order ->
                     if (order.id == it) {
                         doToast(requireContext(), getString(R.string.order_cancelled))
-                        finishOrder(order)
+                        orderCenceled()
                     }
                 }
             }
@@ -729,7 +738,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 orderProcessViewModel.orderModel?.let { order ->
                     if (order.id == it) {
                         doToast(requireContext(), getString(R.string.order_canceled_from_store))
-                        finishOrder(order)
+                        orderCenceled()
                     }
                 }
             }
@@ -794,6 +803,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
             }
         })
+    }
+
+    private fun orderCenceled() {
+        orderProcessViewModel.finishOrder()
+        mainActivity?.onBackPressed()
     }
 
     val orderProcessViewModel by viewModel<OrderProcessViewModel>()
@@ -1043,8 +1057,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 val order = orderProcessViewModel.orderModel
 
-                loadNavigation(order?.pickupLocation?.latitude, order?.pickupLocation?.longitude
-                        , order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)
+                loadNavigation(
+                        order?.pickupLocation?.latitude,
+                        order?.pickupLocation?.longitude,
+
+                        order?.dropOffLocation?.latitude,
+                        order?.dropOffLocation?.longitude)
             }
 
             linearStoreGoogleMap -> {
@@ -1282,9 +1300,20 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 mainActivity = activity
 
             mListener = activity as OnOrderProcessFragmentInteract?
+
+//            mainActivity?.showOrHideToolbarButtonsButton(false)
+            mainActivity?.hideNotificationIcon()
+
         } catch (e: ClassCastException) {
 //            throw ClassCastException(activity.toString() + " must implement OnOrderProcessFragmentInteract")
         }
+    }
+
+    override fun onDetach() {
+        super.onDetach()
+
+//        mainActivity?.showOrHideToolbarButtonsButton(true)
+        mainActivity?.showNotificationIcon()
     }
 
     override fun onMapReady(googleMap: GoogleMap) {
@@ -1301,6 +1330,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         super.onResume()
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
+        mainActivity?.hideNotificationIcon()
 
         getCurrentLocation {
             easyWayLocation?.beginUpdates()

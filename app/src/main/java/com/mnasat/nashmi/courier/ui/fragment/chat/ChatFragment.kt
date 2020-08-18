@@ -148,11 +148,11 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         initVoiceFooter()
         RecordHelper.init(requireActivity())
 
-        if (Locale.getDefault().language == "ar") {
-            gif_voice_note.rotationY = 180f
-            btn_send_message.rotationY = 180f
-            linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
-        }
+//        if (Locale.getDefault().language == "ar") {
+//            gif_voice_note.rotationY = 180f
+//            btn_send_message.rotationY = 180f
+//            linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
+//        }
 
 
         /*requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {

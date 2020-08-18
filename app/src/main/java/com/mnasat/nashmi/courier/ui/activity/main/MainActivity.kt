@@ -1400,6 +1400,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun navigateToPutPriceFragment(id: String?) {
         id?.let { PutPriceFragment.newInstance(it) }?.let { addFragmentWithMargin(it) }
     }
+
+    fun hideNotificationIcon() {
+        ibNotification?.visibility = View.GONE
+    }
+
+    fun showNotificationIcon() {
+        ibNotification?.visibility = View.VISIBLE
+    }
 }
 
 

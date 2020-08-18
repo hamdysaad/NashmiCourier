@@ -93,6 +93,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 SoundUtils.playReceiveChatMessageSound()
                 SignalRService.getInstance()?.receiveMessage?.postValue(messageJson)
 
+                sendNotification(remoteMessage)
 
                 //Send Message broadcast
                 LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(Intent(NotificationType.CHAT_MESSAGE).apply {
@@ -113,7 +114,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             SoundUtils.playReceiveSupportMessageSound()
             FloatingButtonObserver.isVisible.postValue(true)
             FloatingButtonObserver.notificationCount.postValue(++FloatingButtonObserver.count)
-
+            sendNotification(remoteMessage)
             return
         }
 
@@ -336,7 +337,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
-
         }
 
         val ringTone = RingtoneManager.getRingtone(this, notificationSound)
