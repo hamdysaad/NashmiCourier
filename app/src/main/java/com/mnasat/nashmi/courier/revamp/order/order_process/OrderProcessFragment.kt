@@ -961,8 +961,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 onChangeBtnClick()
             }
             tvLocationName, btnOrderDetails -> handleVisibilityRelatedToSlider()
-            ivFloatingButton -> handleSlider()
+            ivFloatingButton -> {
+                handleSlider()
+                if(isExpanded)
+                    handleVisibilityRelatedToSlider()
+            }
             tvCancelOrder -> {
+
                 if (ivIssueInvoice.visibility == View.GONE) {
                     val order = orderProcessViewModel.orderModel
                     cancelOrder(order)
@@ -1095,7 +1100,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         order ?: return
 
-        if (isExpanded!!) {
+        if (isExpanded) {
             include2.visibility = View.GONE
             rvDetails.visibility = View.GONE
             if (order.extraStoreFee != NO_EXTRA_PRODUCT_ON_ROAD.toDouble()) {
@@ -1109,6 +1114,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 setOrderDetailsVisibility(true)
             }
             isExpanded = true
+
+            slideViewUpWithAlpha(cancelOrderContainer)//collapse floating btn
         }
     }
 
