@@ -565,9 +565,10 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         })
 
         model.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
-            it ?: return@Observer
 
             hideDialogLoading()
+
+            it ?: return@Observer
 
             when (it.status) {
 
@@ -635,8 +636,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         }catch (ex : Exception){
             ex.printStackTrace()
         }
-
-
 
     }
 
