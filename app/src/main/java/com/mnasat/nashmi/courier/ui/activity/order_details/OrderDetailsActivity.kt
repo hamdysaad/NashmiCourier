@@ -479,18 +479,18 @@ class OrderDetailsActivity :
 
                     }
 
-                    if (orderResponse?.order?.femaleFee != 0.0) {
-                        //old
-                        femaleFeeView.visibility = View.VISIBLE
-                        tvFemaleExtraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
-
-
-                        //new
-                        layout_female_fees.visibility = View.VISIBLE
-//                        tv_female_extraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
-                        tv_female_extraFee.text = "${orderResponse?.order?.femaleFee.toString()}"
-
-                    }
+//                    if (orderResponse?.order?.femaleFee != 0.0) {
+//                        //old
+//                        femaleFeeView.visibility = View.VISIBLE
+//                        tvFemaleExtraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
+//
+//
+//                        //new
+//                        layout_female_fees.visibility = View.VISIBLE
+////                        tv_female_extraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
+//                        tv_female_extraFee.text = "${orderResponse?.order?.femaleFee.toString()}"
+//
+//                    }
 
                     setPayemntText(orderResponse?.order?.paymentType)
 
@@ -567,7 +567,7 @@ class OrderDetailsActivity :
                         orderResponse!!.order.price +
                         orderResponse!!.order.extraStoreFee +
                         orderResponse!!.order.deliveryFee +
-                        orderResponse!!.order.femaleFee +
+//                        orderResponse!!.order.femaleFee +
                         orderResponse!!.order.extraFee
                 text_view_sub_total.text = totalAfterDiscount.toString()
 
