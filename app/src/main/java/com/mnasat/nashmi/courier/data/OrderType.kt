@@ -8,4 +8,5 @@ object OrderType {
     const val MERCHANT = 5
     const val GROCERY = 6
     const val PHARMACY = 7
+    const val INTEGRATION = 8
 }

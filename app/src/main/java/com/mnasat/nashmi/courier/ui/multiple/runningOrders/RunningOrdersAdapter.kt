@@ -5,6 +5,7 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -18,10 +19,8 @@ import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.identityURL
 import com.shuhart.stepview.StepView
-import kotlinx.android.synthetic.main.item_queue_order.view.*
 import kotlinx.android.synthetic.main.item_running_oder.view.*
-import java.util.ArrayList
-import java.util.HashMap
+import java.util.*
 
 class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                            private var mContext: Context,
@@ -46,6 +45,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                     .plus(" ")
                     .plus(mContext.getString(R.string.sar))
 
+
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
             tvOrderState.text = mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex - 1].toString()
@@ -58,6 +58,11 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                     .load(identityURL + orders?.get(position)?.profileImageURL)
                     .apply(options)
                     .into(tvClientImage)
+
+            if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
+                ibChatRunningOrder.setImageResource(R.drawable.iv_whatsapp)
+            else
+                ibChatRunningOrder.setImageResource(R.drawable.ic_chat)
 
             //customize color
             when (orders?.get(position)?.orderType) {
@@ -150,6 +155,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         internal var tvStoreName: TextView = itemView.findViewById(R.id.tvStoreNameRunningOrder)
         internal var tvOrderState: TextView = itemView.findViewById(R.id.tvOrderStateRunningOrder)
         internal var tvClientNAme: TextView = itemView.findViewById(R.id.tvClientNameRunningOrder)
+        internal var ibChatRunningOrder: ImageButton = itemView.findViewById(R.id.ibChatRunningOrder)
         internal var tvClientImage: ImageView = itemView.findViewById(R.id.ivClientImageRunningOrder)
         internal var tvDeliveryFee: TextView = itemView.findViewById(R.id.tvDeliveryFeeRunningItem)
         internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
