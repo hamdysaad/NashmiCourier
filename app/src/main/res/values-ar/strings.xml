@@ -610,7 +610,7 @@
     <string name="category">الصنف</string>
     <string name="fee_will_added_to_wallet">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
     <string name="billing_image">صورة الفاتورة</string>
-    <string name="order_submitted">تم الارسال</string>
     <string name="driver_not_found">لايوجد شقرديه</string>
+    <string name="order_assigned_to_another_driver2" >تم الارسال الي شقردي اخر</string>
 
 </resources>

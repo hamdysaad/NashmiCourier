@@ -590,8 +590,8 @@
     <string name="fee_will_added_to_wallet">
         The amount will be added to the wallet after the delivery is completed</string>
     <string name="billing_image">Invoice Image</string>
-    <string name="order_submitted">Submitted</string>
     <string name="driver_not_found">Driver Not Found</string>
+    <string name="order_assigned_to_another_driver2" >Assigned to another shqardi</string>
 
 
 </resources>

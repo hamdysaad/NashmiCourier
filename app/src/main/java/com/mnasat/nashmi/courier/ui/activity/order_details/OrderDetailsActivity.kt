@@ -336,21 +336,36 @@ class OrderDetailsActivity :
 
                 //maximiaing the height of dashed separator view from/to
                 //in case of the textPickUp lines 3
-//                tvPickUp.post(Runnable {
-//                    val lineCount: Int = tvPickUp.lineCount
-//                    // Use lineCount here
-//                    if (lineCount == 3) {
-//                        val params: LinearLayout.LayoutParams = view_dashed_from_to.layoutParams as LinearLayout.LayoutParams
-//                        params.setMargins(0, -70, 3, 0); //substitute parameters for left, top, right, bottom
-//                        view_dashed_from_to.layoutParams = params
-//                        Log.e(TAG, "number_of_lines: ${lineCount}")
-//                    }
-//                })
+                tvPickUp.post(Runnable {
+                    val lineCount: Int = tvPickUp.lineCount
+                    when (lineCount) {
+                        1 -> {
+                            separator_one_line.visibility = View.VISIBLE
+                            separator_two_lines.visibility = View.GONE
+                            separator_three_lines.visibility = View.GONE
+
+                        }
+                        2 -> {
+                            separator_one_line.visibility = View.GONE
+                            separator_two_lines.visibility = View.VISIBLE
+                            separator_three_lines.visibility = View.GONE
+
+                        }
+                        3 -> {
+                            separator_one_line.visibility = View.GONE
+                            separator_two_lines.visibility = View.GONE
+                            separator_three_lines.visibility = View.VISIBLE
+
+                        }
+                    }
+
+                })
 
                 Log.e(TAG, "OrderStatus: ${orderResponse!!.order.orderStatus}")
                 when (orderResponse!!.order.orderStatus) {
                     OrderStatus.ASSIGNING_DRIVER -> {
                         tv_order_status.text = getString(R.string.order_assiging)
+                        image_order_status.setImageResource(R.drawable.vector_delivered)
                     }
                     OrderStatus.CANCELED -> {
                         tv_order_status.text = getString(R.string.order_cancelled)
@@ -364,6 +379,7 @@ class OrderDetailsActivity :
 
                     OrderStatus.DELIVERING -> {
                         tv_order_status.text = getString(R.string.order_delivering)
+                        image_order_status.setImageResource(R.drawable.vector_delivered)
                     }
 
                     OrderStatus.SUBMITTED -> {
@@ -387,7 +403,7 @@ class OrderDetailsActivity :
                     }
 
                     OrderStatus.DRIVER_ASSIGNED -> {
-                        tv_order_status.text = getString(R.string.order_assigned_to_another_driver)
+                        tv_order_status.text = getString(R.string.order_assigned_to_another_driver2)
                         image_order_status.setImageResource(R.drawable.vector_delivered)
                     }
 
