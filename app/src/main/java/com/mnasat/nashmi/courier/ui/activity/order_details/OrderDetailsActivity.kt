@@ -793,7 +793,7 @@ class OrderDetailsActivity :
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
             container.background = ContextCompat.getDrawable(this, drawableId)
         }else{
-            container.background = getDrawable(drawableId)
+            container.setBackgroundResource(drawableId)
         }
     }
 
@@ -858,4 +858,6 @@ class OrderDetailsActivity :
     fun refreshOrder() {
         viewModel.getOldOrdersDetails(orderId)
     }
+
+
 }
