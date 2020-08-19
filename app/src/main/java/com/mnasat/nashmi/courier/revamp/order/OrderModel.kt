@@ -103,6 +103,7 @@ open class OrderModel(
         OrderType.SEARCH.type -> OrderType.SEARCH
         OrderType.PHARMACY.type -> OrderType.PHARMACY
         OrderType.SERVE.type -> OrderType.SERVE
+        OrderType.INTEGRATION.type -> OrderType.INTEGRATION
 
         else -> OrderType.NORMAL
     }
