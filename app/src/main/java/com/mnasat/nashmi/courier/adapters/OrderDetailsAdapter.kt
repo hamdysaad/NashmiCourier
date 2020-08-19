@@ -64,7 +64,9 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         }
 
         val photoURL = baseURL + items[position].imageUrl
-        Glide.with(mContext).load(photoURL).into(holder.ivOrderImage)
+        Glide.with(mContext).load(photoURL)
+                .placeholder(R.drawable.placeholder_order_image)
+                .into(holder.ivOrderImage)
 
         if (orderType == OrderType.MERCHANT) {
             holder.tvQuantity.visibility = View.GONE

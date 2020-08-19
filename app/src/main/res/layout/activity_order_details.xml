@@ -46,7 +46,7 @@
                     app:layout_constraintVertical_bias="1.0">
 
                     <include
-                        android:id="@+id/include"
+                        android:id="@+id/include_view_tool_bar"
                         layout="@layout/close_order_toolbar"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -60,7 +60,7 @@
                         android:elevation="5dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/include">
+                        app:layout_constraintTop_toBottomOf="@+id/include_view_tool_bar">
 
                         <ImageButton
                             android:id="@+id/ibCall"
@@ -226,7 +226,6 @@
                     <LinearLayout
                         android:id="@+id/linearLayout"
                         android:layout_width="0dp"
-
                         android:layout_height="wrap_content"
                         android:layout_marginTop="27dp"
                         android:orientation="vertical"
@@ -256,6 +255,7 @@
                                 android:text="@string/payment_type"
                                 android:textSize="@dimen/_15ssp"
                                 android:textStyle="bold"
+                                android:textColor="@color/outer_space"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@id/image_cash_method"
                                 app:layout_constraintTop_toTopOf="parent" />
@@ -278,6 +278,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="@dimen/_1sdp"
                                 android:layout_marginTop="@dimen/_5sdp"
+                                android:layout_marginEnd="@dimen/_15sdp"
                                 android:background="@color/grey_200"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -291,7 +292,9 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_9sdp"
+                                android:layout_marginEnd="@dimen/_15sdp"
                                 android:text="@string/paid_with_cash2"
+
                                 android:textColor="@color/black"
                                 android:textSize="@dimen/_14ssp"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -324,6 +327,7 @@
                                     android:text="@string/delivery_place"
                                     android:textSize="@dimen/_15ssp"
                                     android:textStyle="bold"
+                                    android:textColor="@color/outer_space"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintStart_toEndOf="@id/image_current_location"
                                     app:layout_constraintTop_toTopOf="parent" />
@@ -349,125 +353,182 @@
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
+                        <LinearLayout
+                            android:orientation="vertical"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-
-                            android:layout_marginTop="@dimen/_15sdp"
-                            app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/layout_destination">
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:id="@+id/layout_from_container"
+                            android:layout_height="wrap_content">
 
-                            <androidx.appcompat.widget.AppCompatImageView
-                                android:id="@+id/image_from"
-                                android:layout_width="@dimen/_10sdp"
-                                android:layout_height="@dimen/_10sdp"
-                                android:layout_marginTop="@dimen/_9sdp"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:srcCompat="@drawable/oval"
-
-                                />
-
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/text_view_from"
-                                android:layout_width="@dimen/_40sdp"
+                            <LinearLayout
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_5sdp"
-                                android:text="@string/from"
-                                android:textSize="@dimen/_15ssp"
-                                android:textStyle="bold"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintStart_toEndOf="@id/image_from"
-                                app:layout_constraintTop_toTopOf="parent" />
-
-                            <androidx.constraintlayout.widget.ConstraintLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_5sdp"
-                                android:background="@drawable/snow_border_bg"
-                                android:padding="@dimen/_10sdp"
-                                app:layout_constraintBottom_toBottomOf="parent"
+                                android:orientation="horizontal"
                                 app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toEndOf="@id/text_view_from"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent">
 
-                                >
-
-                                <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/tvPickUp"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="10dp"
-                                    android:layout_marginEnd="@dimen/_10sdp"
-                                    android:ellipsize="end"
-                                    android:maxLines="3"
-                                    android:text="معادي الخبيري الشرقيهو رقم،الهق بق بيلق الهق بق بيلق"
-                                    android:textColor="@color/outerspace"
-                                    android:textStyle="bold"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintEnd_toStartOf="@id/tv_distance_from"
-                                    app:layout_constraintStart_toStartOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-                                <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/tv_distance_from"
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:id="@+id/layout_from"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_gravity="end"
-                                    android:layout_marginEnd="@dimen/_1sdp"
-                                    android:text="505km"
-                                    android:textColor="@color/silver"
-                                    android:textDirection="locale"
-                                    android:textStyle="bold"
-                                    android:visibility="invisible"
+                                    android:layout_marginTop="@dimen/_15sdp"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@id/layout_destination">
+
+                                    <androidx.constraintlayout.widget.ConstraintLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent">
+
+                                        <androidx.appcompat.widget.AppCompatImageView
+                                            android:id="@+id/image_from"
+                                            android:layout_width="@dimen/_10sdp"
+                                            android:layout_height="@dimen/_10sdp"
+                                            android:layout_marginTop="@dimen/_9sdp"
+                                            app:layout_constraintBottom_toBottomOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toTopOf="parent"
+                                            app:srcCompat="@drawable/oval"
+
+                                            />
+
+                                        <androidx.appcompat.widget.AppCompatTextView
+                                            android:id="@+id/text_view_from"
+                                            android:layout_width="@dimen/_40sdp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="@dimen/_5sdp"
+                                            android:text="@string/from"
+                                            android:textSize="@dimen/_12ssp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/davy_gray2"
+                                            app:layout_constraintBottom_toBottomOf="parent"
+                                            app:layout_constraintStart_toEndOf="@id/image_from"
+                                            app:layout_constraintTop_toTopOf="parent" />
+
+                                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_5sdp"
+                                    android:background="@drawable/snow_border_bg"
+                                    android:padding="@dimen/_10sdp"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
-                                    app:layout_constraintStart_toEndOf="@+id/tvPickUp"
-                                    app:layout_constraintTop_toTopOf="parent" />
+                                    app:layout_constraintStart_toEndOf="@id/layout_from"
+                                    android:layout_marginTop="@dimen/_10sdp"
+                                    >
 
-                            </androidx.constraintlayout.widget.ConstraintLayout>
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/tvPickUp"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginEnd="@dimen/_10sdp"
+                                        android:ellipsize="end"
+                                        android:maxLines="3"
+                                        android:text="d dsd ssd sd sd sd  sdsd sd"
+                                        android:textColor="@color/outerspace"
+                                        android:textStyle="bold"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintEnd_toStartOf="@id/tv_distance_from"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+
+                                        />
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/tv_distance_from"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="end"
+                                        android:layout_marginEnd="@dimen/_1sdp"
+                                        android:text="505km"
+                                        android:textColor="@color/silver"
+                                        android:textDirection="locale"
+                                        android:textStyle="bold"
+                                        android:visibility="invisible"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toEndOf="@+id/tvPickUp"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                            </LinearLayout>
 
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
                         <View
+                            android:layout_marginBottom="-25dp"
+                            android:layout_marginTop="-20dp"
+                            android:id="@+id/view_dashed_from_to"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/layout_from_container"
                             android:layout_width="@dimen/_3sdp"
+                            app:layout_constraintBottom_toTopOf="@id/layout_to_container"
                             android:layout_height="@dimen/_50sdp"
                             android:layout_marginStart="@dimen/_3sdp"
-                            android:layout_marginTop="-10dp"
-                            android:layout_marginBottom="-35dp"
                             android:background="@drawable/dash_line_from_to" />
 
-                        <androidx.constraintlayout.widget.ConstraintLayout
+                        <LinearLayout
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/view_dashed_from_to"
+                            android:id="@+id/layout_to_container"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:paddingTop="10dp">
-
-                            <androidx.appcompat.widget.AppCompatImageView
-                                android:id="@+id/image_to"
-                                android:layout_width="@dimen/_10sdp"
-                                android:layout_height="@dimen/_10sdp"
-                                android:layout_marginTop="@dimen/_9sdp"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:srcCompat="@drawable/oval_dark" />
-
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/text_view_to"
-                                android:layout_width="@dimen/_40sdp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_5sdp"
-                                android:text="@string/to"
-                                android:textSize="@dimen/_15ssp"
-                                android:textStyle="bold"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintStart_toEndOf="@id/image_to"
-                                app:layout_constraintTop_toTopOf="parent" />
+                            android:orientation="horizontal"
+                            >
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:layout_width="0dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingTop="10dp">
+
+                                <androidx.appcompat.widget.AppCompatImageView
+                                    android:id="@+id/image_to"
+                                    android:layout_width="@dimen/_10sdp"
+                                    android:layout_height="@dimen/_10sdp"
+                                    android:layout_marginTop="@dimen/_9sdp"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    app:srcCompat="@drawable/oval_dark" />
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:id="@+id/text_view_to"
+                                    android:layout_width="@dimen/_40sdp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_5sdp"
+                                    android:text="@string/to"
+                                    android:textColor="@color/davy_gray2"
+                                    android:textSize="@dimen/_12ssp"
+                                    android:textStyle="bold"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintStart_toEndOf="@id/image_to"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="@dimen/_5sdp"
                                 android:background="@drawable/snow_border_bg"
@@ -485,7 +546,7 @@
                                     android:layout_marginEnd="@dimen/_10sdp"
                                     android:ellipsize="end"
                                     android:maxLines="3"
-                                    android:text="معادي الخبيري الشرقيهو رقم،الهق بق بيلق الهق بق بيلق"
+                                    android:text=" sd sd sd sd sd sd sd sd s d   sdsd sd sd ssd "
                                     android:textColor="@color/outerspace"
                                     android:textStyle="bold"
                                     app:layout_constraintBottom_toBottomOf="parent"
@@ -512,31 +573,35 @@
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/tvDistinationDistance"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginEnd="8dp"
-                                android:visibility="gone"
-                                app:layout_constraintBottom_toBottomOf="@+id/imageView6"
-                                app:layout_constraintEnd_toStartOf="@+id/imageView6"
-                                app:layout_constraintTop_toTopOf="@+id/imageView6"
-                                tools:text="2.5Km" />
+                        </LinearLayout>
 
-                            <androidx.appcompat.widget.AppCompatImageView
-                                android:id="@+id/imageView6"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:visibility="gone"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:srcCompat="@drawable/location_yellow" />
-
-                        </androidx.constraintlayout.widget.ConstraintLayout>
+                        </LinearLayout>
 
 
                     </LinearLayout>
+
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvDistinationDistance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@+id/imageView6"
+                        app:layout_constraintEnd_toStartOf="@+id/imageView6"
+                        app:layout_constraintTop_toTopOf="@+id/imageView6"
+                        tools:text="2.5Km" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/imageView6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/location_yellow" />
+
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/layout_notes"
@@ -727,7 +792,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="@dimen/_8sdp"
                                 android:text="@string/products"
-                                android:textColor="@color/black"
+                                android:textColor="@color/outer_space"
                                 android:textSize="@dimen/_15ssp"
                                 android:textStyle="bold"
                                 app:layout_constraintBottom_toBottomOf="parent"
@@ -794,7 +859,7 @@
                                     android:id="@+id/text_category"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_45sdp"
+                                    android:layout_marginStart="@dimen/_60sdp"
                                     android:text="@string/category"
                                     android:textColor="@color/black"
                                     android:textSize="@dimen/_13ssp"
@@ -907,7 +972,7 @@
                             android:layout_marginStart="@dimen/_10sdp"
                             android:layout_marginTop="@dimen/_8sdp"
                             android:text="@string/bill"
-                            android:textColor="@color/black"
+                            android:textColor="@color/outer_space"
                             android:textSize="@dimen/_15ssp"
                             android:textStyle="bold"
                             app:layout_constraintStart_toEndOf="@id/image_billing"
