@@ -98,7 +98,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="55.0"
                                 android:textColor="@color/mid_jungle_green"
-                                android:textSize="@dimen/_16ssp"
+                                android:textSize="@dimen/_14ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency"
                                 app:layout_constraintTop_toTopOf="parent"
@@ -153,7 +153,7 @@
                                 android:text="100"
                                 android:textColor="@color/dim_gray"
 
-                                android:textSize="@dimen/_16ssp"
+                                android:textSize="@dimen/_14ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency4"
                                 app:layout_constraintTop_toTopOf="parent"
@@ -207,7 +207,7 @@
                                 android:text="100"
                                 android:textColor="@color/dim_gray"
 
-                                android:textSize="@dimen/_16ssp"
+                                android:textSize="@dimen/_14ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency2"
                                 app:layout_constraintTop_toTopOf="parent"
@@ -261,7 +261,7 @@
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/dim_gray"
 
-                                android:textSize="@dimen/_16ssp"
+                                android:textSize="@dimen/_14ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency6"
                                 app:layout_constraintTop_toTopOf="parent" />
@@ -313,7 +313,7 @@
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/dim_gray"
 
-                                android:textSize="@dimen/_16ssp"
+                                android:textSize="@dimen/_14ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency5"
                                 app:layout_constraintTop_toTopOf="parent"
@@ -342,7 +342,6 @@
                                 android:paddingBottom="@dimen/_5sdp"
                                 android:text="@string/sum"
                                 android:textColor="@color/mid_jungle_green"
-
                                 android:textSize="17sp"
                                 android:textStyle="bold"
                                 app:layout_constraintBottom_toBottomOf="parent"
@@ -371,8 +370,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/mid_jungle_green"
-
-                                android:textSize="@dimen/_16ssp"
+                                android:textSize="@dimen/_14ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency7"
                                 app:layout_constraintTop_toTopOf="parent"
@@ -400,7 +398,6 @@
                                 android:paddingStart="@dimen/_20sdp"
                                 android:text="@string/promo_code_discount"
                                 android:textColor="@color/dim_gray"
-
                                 android:textSize="17sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -429,7 +426,7 @@
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/dim_gray"
 
-                                android:textSize="@dimen/_16ssp"
+                                android:textSize="@dimen/_14ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency8"
                                 app:layout_constraintTop_toTopOf="parent"
@@ -506,7 +503,7 @@
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/black"
 
-                                android:textSize="@dimen/_16ssp"
+                                android:textSize="@dimen/_14ssp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/fees_currency9"
                                 app:layout_constraintTop_toTopOf="parent" />

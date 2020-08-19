@@ -35,6 +35,10 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                           internal var mListener: OnItemClickListener? = null,
                           val orderType: Int = OrderType.NORMAL) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
 
+    companion object{
+        val TAG = OrderDetailsAdapter::class.simpleName
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 //        val v = LayoutInflater.from(parent.context).inflate(R.layout.order_details_item, parent, false)
         val v = LayoutInflater.from(parent.context).inflate(R.layout.order_list_item, parent, false)
@@ -63,9 +67,12 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
             else -> orderingURL
         }
 
-        val photoURL = baseURL + items[position].imageUrl
+        val imageEndPoint = items[position].imageUrl
+        val photoURL = baseURL + imageEndPoint
+        Log.e(TAG, "imageEndPoint: ${imageEndPoint}" )
+
         Glide.with(mContext).load(photoURL)
-                .placeholder(R.drawable.placeholder_order_image)
+//                .placeholder(R.drawable.placeholder_order_image)
                 .into(holder.ivOrderImage)
 
         if (orderType == OrderType.MERCHANT) {
@@ -77,10 +84,14 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                     .putExtra(PHOTO_URL, photoURL))
         }
 
+        //disabling the imagePreviewing if the endPoint is null
+        if (imageEndPoint.isEmpty()){
+            holder.ivOrderImage.setOnClickListener(null)
+        }
+
         holder.itemView.setOnClickListener {
             if (mListener == null)
                 return@setOnClickListener
-
             mListener!!.onOrderDetailsItemClick(position)
         }
 

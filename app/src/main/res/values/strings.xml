@@ -577,7 +577,7 @@
     <string name="female_shgardi">Total Price</string>
     <string name="tips_for_shgardi">Shgardi Tip</string>
     <string name="total_after_discount">Total After Discount</string>
-    <string name="promo_code_discount">To</string>
+    <string name="promo_code_discount">Promo code Discount</string>
     <string name="delivery_price">Delivery Price</string>
     <string name="paid_with_cash2">Cash</string>
     <string name="paid_with_wallet2">Wallet</string>
@@ -586,12 +586,12 @@
     <string name="nearest_grocery">Nearest grocery</string>
     <string name="delivery_place">Delivery place</string>
     <string name="quantitiy">Qty.</string>
-    <string name="category">Category</string>
+    <string name="category">Item</string>
     <string name="fee_will_added_to_wallet">
         The amount will be added to the wallet after the delivery is completed</string>
     <string name="billing_image">Invoice Image</string>
     <string name="driver_not_found">Driver Not Found</string>
-    <string name="order_assigned_to_another_driver2" >Assigned to another shqardi</string>
+    <string name="order_assigned_to_another_driver2" >Courier Assigned</string>
 
 
 </resources>

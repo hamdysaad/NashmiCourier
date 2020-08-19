@@ -175,7 +175,6 @@ class OrderDetailsActivity :
 
         setContentView(R.layout.activity_order_details)
 
-
         val mapFragment = this.supportFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
 
@@ -183,7 +182,6 @@ class OrderDetailsActivity :
         lastLocationLiveData.observe(this, Observer {
             detectLocation(false)
         })
-
 
         viewModel.oldOrderDetailsLiveData.observe(this, Observer {
             if (it != null) {
@@ -223,7 +221,7 @@ class OrderDetailsActivity :
 
         tvOrderPrice.setOnClickListener(this)
         ivOrderPrice.setOnClickListener(this)
-        layout_order_price.setOnClickListener(this)
+//        layout_order_price.setOnClickListener(this)
         image_view_billing.setOnClickListener(this)
 
 
@@ -618,10 +616,15 @@ class OrderDetailsActivity :
                         .plus(space)
                         .plus(getString(R.string.sar))
 
+                var orderPrice = orderResponse!!.order.price
+                if (orderPrice == -1.0) {
+                    orderPrice = 0.0
+                }
+
                 //the first total
                 //Adding the sub total for the deliveryPrice + extreFees
                 val totalAfterDiscount =
-                        orderResponse!!.order.price +
+                        orderPrice +
                                 orderResponse!!.order.extraStoreFee +
                                 orderResponse!!.order.deliveryFee +
 //                        orderResponse!!.order.femaleFee +
@@ -733,13 +736,16 @@ class OrderDetailsActivity :
     }
 
     private fun showAddInvoice() {
+
+        //old for merchant usage
         tvOrderPrice.isEnabled = true
         tvOrderPrice.text = getString(R.string.set_a_price)
         tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
 
+
         layout_order_price.isEnabled = true
-        tv_set_order_price.text = getString(R.string.set_a_price)
-        tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
+//        tv_set_order_price.text = getString(R.string.set_a_price)
+//        tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
 
 
     }

@@ -255,7 +255,7 @@
                                 android:layout_marginStart="@dimen/_15sdp"
                                 android:text="@string/payment_type"
                                 android:textColor="@color/outer_space"
-                                android:textSize="@dimen/_15ssp"
+                                android:textSize="@dimen/_14ssp"
                                 android:textStyle="bold"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@id/image_cash_method"
@@ -295,12 +295,10 @@
                                 android:layout_marginTop="@dimen/_9sdp"
                                 android:layout_marginEnd="@dimen/_15sdp"
                                 android:text="@string/paid_with_cash2"
-
                                 android:textColor="@color/black"
-                                android:textSize="@dimen/_14ssp"
+                                android:textSize="@dimen/_11ssp"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
-
                                 />
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -327,7 +325,7 @@
                                     android:layout_marginStart="@dimen/_15sdp"
                                     android:text="@string/delivery_place"
                                     android:textColor="@color/outer_space"
-                                    android:textSize="@dimen/_15ssp"
+                                    android:textSize="@dimen/_14ssp"
                                     android:textStyle="bold"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintStart_toEndOf="@id/image_current_location"
@@ -526,7 +524,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:paddingTop="10dp">
-                                    
+
                                     <androidx.appcompat.widget.AppCompatImageView
                                         android:id="@+id/image_to"
                                         android:layout_width="@dimen/_10sdp"
@@ -819,7 +817,7 @@
                                 android:layout_marginStart="@dimen/_8sdp"
                                 android:text="@string/products"
                                 android:textColor="@color/outer_space"
-                                android:textSize="@dimen/_15ssp"
+                                android:textSize="@dimen/_14ssp"
                                 android:textStyle="bold"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@id/image_products"
@@ -999,7 +997,7 @@
                             android:layout_marginTop="@dimen/_8sdp"
                             android:text="@string/bill"
                             android:textColor="@color/outer_space"
-                            android:textSize="@dimen/_15ssp"
+                            android:textSize="@dimen/_14ssp"
                             android:textStyle="bold"
                             app:layout_constraintStart_toEndOf="@id/image_billing"
                             app:layout_constraintTop_toBottomOf="@id/view_top_color_billing" />
@@ -1743,7 +1741,9 @@
                 android:text="@string/close_order"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                android:visibility="visible" />
+                android:visibility="gone"
+
+                />
 
         </LinearLayout>
 

@@ -222,7 +222,7 @@
     <string name="sar">ريال</string>
     <string name="mapbox_">MapBox</string>
     <string name="google_map">Google map</string>
-    <string name="sum">الأجمالى</string>
+    <string name="sum">الإجمالي</string>
     <string name="products">المنتجات</string>
     <string name="payment_type">طريقة الدفع</string>
 
@@ -256,7 +256,7 @@
     <string name="order_assiging">بحث عن نشمي</string>
     <string name="order_is_accepted">تم قبول الطلب</string>
     <string name="order_picking_up">تجهيز الطلبات</string>
-    <string name="order_delivering">بالطريق</string>
+    <string name="order_delivering">في الطريق</string>
     <string name="order_delivered">تم التوصيل</string>
     <string name="order_cancelled">تم الإلغاء</string>
     <string name="order_cancelled_by_system">لا يوجد شقردى</string>
@@ -611,6 +611,6 @@
     <string name="fee_will_added_to_wallet">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
     <string name="billing_image">صورة الفاتورة</string>
     <string name="driver_not_found">لايوجد شقرديه</string>
-    <string name="order_assigned_to_another_driver2" >تم الارسال الي شقردي اخر</string>
+    <string name="order_assigned_to_another_driver2" >تم اسناد الطلب</string>
 
 </resources>
