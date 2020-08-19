@@ -349,6 +349,26 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     }
 
+    val orderIntegrationViewHandler = object : IOrderTypeView {
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+
+            cv_info_process_order.visibility = if (order?.isPaid == true || order?.isDelivered == true) View.GONE else View.VISIBLE
+            ib_chat_driver_order_process.setImageResource(R.drawable.iv_whatsapp)
+            tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
+
+            selectColorsBasedOnOrderType(R.drawable.order_process_pharmacy_header, R.drawable.cornered_pharmacy)
+            setStepsColors(R.color.mountain_meadow)
+
+            //Set change btn text
+            setButtonAndContainerSteps((order?.orderStatus
+                    ?: OrderStateEnum.DriverAssigned.status) - 3)
+
+            hideStoreMapIcon()
+        }
+
+    }
+
     private fun hideStoreMapIcon() {
         linearStoreGoogleMap?.visibility = View.GONE
     }
@@ -369,6 +389,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         put(OrderType.MERCHANT, orderMerchantViewHandler)
         put(OrderType.GROCERY, orderGroceryViewHandler)
         put(OrderType.PHARMACY, orderPharamacyViewHandler)
+        put(OrderType.INTEGRATION, orderIntegrationViewHandler)
     }
 
     private fun finishOrder(order: OrderModel?) {
