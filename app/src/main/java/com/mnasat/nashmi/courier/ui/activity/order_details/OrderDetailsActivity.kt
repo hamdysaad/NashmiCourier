@@ -8,6 +8,7 @@ import android.location.Criteria
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -789,7 +790,11 @@ class OrderDetailsActivity :
     }
 
     private fun setContainersBackground(container: ConstraintLayout, @DrawableRes drawableId: Int) {
-        container.background = ContextCompat.getDrawable(this, drawableId)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+            container.background = ContextCompat.getDrawable(this, drawableId)
+        }else{
+            container.background = getDrawable(drawableId)
+        }
     }
 
     override fun onBackPressed() {
