@@ -592,6 +592,7 @@
     <string name="billing_image">Invoice Image</string>
     <string name="driver_not_found">Driver Not Found</string>
     <string name="order_assigned_to_another_driver2" >Courier Assigned</string>
+    <string name="service_type">Service type</string>
 
 
 </resources>
