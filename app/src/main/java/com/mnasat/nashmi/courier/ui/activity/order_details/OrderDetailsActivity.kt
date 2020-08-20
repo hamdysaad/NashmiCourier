@@ -391,17 +391,16 @@ class OrderDetailsActivity :
                         image_order_status.setImageResource(R.drawable.vector_delivered)
                     }
 
-                    OrderStatus.NO_DRIVER_FOUND -> {
-                        tv_order_status.text = getString(R.string.driver_not_found)
-                        image_order_status.setImageResource(R.drawable.ic_error_red)
-                    }
-
                     OrderStatus.PICKING_UP -> {
                         tv_order_status.text = getString(R.string.order_picking_up)
                         image_order_status.setImageResource(R.drawable.vector_delivered)
                     }
 
                     OrderStatus.DRIVER_ASSIGNED -> {
+                        tv_order_status.text = getString(R.string.order_assigned_to_another_driver2)
+                        image_order_status.setImageResource(R.drawable.vector_delivered)
+                    }
+                    else -> {
                         tv_order_status.text = getString(R.string.order_assigned_to_another_driver2)
                         image_order_status.setImageResource(R.drawable.vector_delivered)
                     }
@@ -565,7 +564,7 @@ class OrderDetailsActivity :
                     textView9.visibility = View.VISIBLE
                     tvSubtotal.text = totalPrice.toString().plus(space).plus(getString(R.string.sar))
                     val discount = orderResponse?.order!!.deliveryFee - orderResponse!!.order.deliveryFeeAfterDiscount
-                    tvPromoCost.text = (discount).toString()
+                    tvPromoCost.text = "- "+(discount).toString()
                             .plus(space)
                             .plus(getString(R.string.sar))
                 }
@@ -578,7 +577,7 @@ class OrderDetailsActivity :
                     layout_total_after_discount.visibility = View.VISIBLE
 //                    tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                     val discount = orderResponse?.order!!.deliveryFee - orderResponse!!.order.deliveryFeeAfterDiscount
-                    text_view_promo_code.text = (discount).toString()
+                    text_view_promo_code.text = "- "+(discount).toString()
                             .plus(space)
                             .plus(getString(R.string.sar))
 //                    text_view_promo_code.text = (discount).toString()
