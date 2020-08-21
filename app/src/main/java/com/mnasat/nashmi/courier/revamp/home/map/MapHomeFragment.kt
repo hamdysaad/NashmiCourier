@@ -223,9 +223,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             OrderType.SEARCH -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
-                if (extraFeesContainer != null) {
-                    extraFeesContainer.visibility = View.GONE
-                }
+//                if (extraFeesContainer != null) {
+//                    extraFeesContainer.visibility = View.GONE
+//                }
 
                 customizeStuffColors(R.color.yellow_orange)
 

@@ -593,6 +593,7 @@
     <string name="driver_not_found">Driver Not Found</string>
     <string name="order_assigned_to_another_driver2" >Courier Assigned</string>
     <string name="service_type">Service type</string>
+    <string name="cash_to_store">Cash to Store</string>
 
 
 </resources>

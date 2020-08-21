@@ -12,15 +12,12 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import android.widget.LinearLayout
-import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
-import androidx.core.view.marginTop
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
@@ -82,14 +79,6 @@ class OrderDetailsActivity :
             btnCloseOrder -> finish()
 
             ivBack -> finish()
-
-            //old
-            tvOrderPrice -> {
-                checkOrderPriceState()
-            }
-            ivOrderPrice -> {
-                handelBillingImageClicked()
-            }
 
             //new
             layout_order_price -> {
@@ -220,8 +209,8 @@ class OrderDetailsActivity :
         btnCloseOrder.setOnClickListener(this)
         ivBack.setOnClickListener(this)
 
-        tvOrderPrice.setOnClickListener(this)
-        ivOrderPrice.setOnClickListener(this)
+//        tvOrderPrice.setOnClickListener(this)
+//        ivOrderPrice.setOnClickListener(this)
 //        layout_order_price.setOnClickListener(this)
         image_view_billing.setOnClickListener(this)
 
@@ -294,29 +283,29 @@ class OrderDetailsActivity :
                     when {
                         orderResponse!!.order.orderType.toString() == EXTRA_FEES -> {
                             setServiceColor(R.color.Blush, R.drawable.close_order_pink_bg)
-                            setContainersBackground(subTotalContainer, R.drawable.sum_bg_blush)
+//                            setContainersBackground(subTotalContainer, R.drawable.sum_bg_blush)
                             hideViews()
                         }
                         orderResponse!!.order.orderType.toString() == ORDER_PACKAGE -> {
                             setServiceColor(R.color.international_orange, R.drawable.close_order_orange_bg)
-                            setContainersBackground(subTotalContainer, R.drawable.bg_details_package)
+//                            setContainersBackground(subTotalContainer, R.drawable.bg_details_package)
 
                         }
 
                         orderResponse!!.order.orderType.toString() == SPECIAL_ORDER -> {
                             setServiceColor(R.color.selective_yellow, R.drawable.close_order_selective_yellow_bg)
-                            setContainersBackground(subTotalContainer, R.drawable.bg_details_special)
+//                            setContainersBackground(subTotalContainer, R.drawable.bg_details_special)
                             hideViews()
                         }
 
                         orderResponse!!.order.orderType == OrderType.MERCHANT -> {
                             setServiceColor(R.color.brightMaroon, R.drawable.close_order_bright_marron_bg)
-                            setContainersBackground(subTotalContainer, R.drawable.bg_details_merchant)
+//                            setContainersBackground(subTotalContainer, R.drawable.bg_details_merchant)
                         }
 
                         orderResponse!!.order.orderType == OrderType.GROCERY -> {
                             setServiceColor(R.color.dark_slate_blue, R.drawable.bg_details_grocery)
-                            setContainersBackground(subTotalContainer, R.drawable.bg_details_grocery)
+//                            setContainersBackground(subTotalContainer, R.drawable.bg_details_grocery)
 
                             //overwrite pickup location inCaseOf
                             tvPickUp.text = getString(R.string.nearest_grocery)
@@ -324,7 +313,7 @@ class OrderDetailsActivity :
                         }
                         orderResponse!!.order.orderType == OrderType.PHARMACY -> {
                             setServiceColor(R.color.mountain_meadow, R.drawable.bg_details_pharmacy)
-                            setContainersBackground(subTotalContainer, R.drawable.bg_details_pharmacy)
+//                            setContainersBackground(subTotalContainer, R.drawable.bg_details_pharmacy)
 
                             //overwrite pickup location inCaseOf
                             tvPickUp.text = getString(R.string.nearest_pharmacy)
@@ -476,32 +465,14 @@ class OrderDetailsActivity :
                 }
 
 
-                //Not used - According to design and business
-//                if (orderResponse!!.order != null && orderResponse!!.order.storeDiscount != null) {
-//                    tvStoreDiscountValue.text = orderResponse!!.order.storeDiscount.toString().plus(" ").plus(getString(R.string.sar))
-//                }
 
-                if (orderResponse!!.order != null && orderResponse!!.order.storeReceivables != null
-                        && orderResponse!!.order.orderType == OrderType.MERCHANT) {
-                    storeReceivablesContainer.visibility = View.VISIBLE
-                    tvStoreReceivablesValue.text = if (orderResponse!!.order.storeReceivables > 0)
-                        orderResponse!!.order.storeReceivables.toString().plus(space).plus(getString(R.string.sar))
-                    else
-                        " 0 ".plus(getString(R.string.sar))
+                if (orderResponse?.order != null && orderResponse?.order?.orderType == OrderType.MERCHANT) {
+                    tv_store_discount.text = if (orderResponse?.order?.storeDiscount != 0.0) orderResponse?.order?.storeDiscount.toString() else ""
                 }
-
-                if (orderResponse!!.order != null) {
+                if (orderResponse?.order != null) {
                     //new
                     tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(space).plus(getString(R.string.sar))
-//                    tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString()
-                    //old
-                    tvDeliveryFees.text = orderResponse!!.order.deliveryFee.toString().plus(space).plus(getString(R.string.sar))
 
-
-                    //Disabled yet - According to design  -> Marian
-//                    if (orderResponse!!.order.orderStatus == 2 || orderResponse!!.order.orderStatus == 3 || orderResponse!!.order.orderStatus == 4 || orderResponse!!.order.orderStatus == 5) {
-//                        ibCall.visibility = View.VISIBLE
-//                    }
 
                     storeLatLng = LatLng(orderResponse!!.order.pickupLocation!!.latitude, orderResponse!!.order.pickupLocation!!.longitude)
                     clientLatLng = LatLng(orderResponse!!.order.dropOffLocation!!.latitude, orderResponse!!.order.dropOffLocation!!.longitude)
@@ -516,57 +487,14 @@ class OrderDetailsActivity :
                         layout_extra_order_fees_container.visibility = View.VISIBLE
 
 
-                        //old
-                        tvExtraStoresDummy.visibility = View.VISIBLE
-                        rvExtraStoreItems.visibility = View.VISIBLE
-                        extraStoresContainer.visibility = View.VISIBLE
-                        tvExtraStoreFees.text = orderResponse?.order?.extraStoreFee.toString().plus(space).plus(getString(R.string.sar))
-
-
                     }
 
-//                    if (orderResponse?.order?.femaleFee != 0.0) {
-//                        //old
-//                        femaleFeeView.visibility = View.VISIBLE
-//                        tvFemaleExtraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
-//
-//
-//                        //new
-//                        layout_female_fees.visibility = View.VISIBLE
-////                        tv_female_extraFee.text = "${orderResponse?.order?.femaleFee.toString()} ${getString(R.string.sar)}"
-//                        tv_female_extraFee.text = "${orderResponse?.order?.femaleFee.toString()}"
-//
-//                    }
 
                     setPayemntText(orderResponse?.order?.paymentType)
 
                     storeLocationLiveData.postValue(storeLatLng)
                     clientLocationLiveData.postValue(clientLatLng)
 
-                }
-
-                //Disabled from revamp branch
-//                if (orderResponse?.order!!.price != null && orderResponse?.order!!.price.toDouble() !=
-//                        INVOICE_NOT_ISSUED.toDouble()) {
-//                    totalPrice = orderResponse?.order!!.deliveryFee +
-//                            orderResponse?.order!!.price +
-//                            orderResponse?.order!!.extraFee.toFloat() +
-//                            orderResponse!!.order.extraStoreFee
-//                } else {
-//                    totalPrice = orderResponse?.order!!.deliveryFee + orderResponse?.order!!.extraFee.toFloat() + orderResponse!!.order.extraStoreFee
-//                }
-
-                //there is a discount - old
-                if (orderResponse!!.order.deliveryFeeAfterDiscount != orderResponse!!.order.deliveryFee
-                        && orderResponse!!.order.orderType != OrderType.MERCHANT) {
-                    tvCashRequirment.visibility = View.VISIBLE
-                    dummyPromoCost.visibility = View.VISIBLE
-                    textView9.visibility = View.VISIBLE
-                    tvSubtotal.text = totalPrice.toString().plus(space).plus(getString(R.string.sar))
-                    val discount = orderResponse?.order!!.deliveryFee - orderResponse!!.order.deliveryFeeAfterDiscount
-                    tvPromoCost.text = "- "+(discount).toString()
-                            .plus(space)
-                            .plus(getString(R.string.sar))
                 }
 
                 //there is a discount - new
@@ -577,7 +505,7 @@ class OrderDetailsActivity :
                     layout_total_after_discount.visibility = View.VISIBLE
 //                    tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
                     val discount = orderResponse?.order!!.deliveryFee - orderResponse!!.order.deliveryFeeAfterDiscount
-                    text_view_promo_code.text = "- "+(discount).toString()
+                    text_view_promo_code.text = "- " + (discount).toString()
                             .plus(space)
                             .plus(getString(R.string.sar))
 //                    text_view_promo_code.text = (discount).toString()
@@ -604,12 +532,12 @@ class OrderDetailsActivity :
                     initExtraStoreOrderDetailsList(mapItems(extraStoresItems) as ArrayList<Item>)
                 }
 
-                //sub total , final total - old
-                tvOrderSum.text = orderResponse!!.order.finalTotal.toString().plus(space).plus(getString(R.string.sar))
-                tvSubtotal.text = (orderResponse!!.order?.finalTotal!! + (orderResponse?.order?.deliveryFee!!
-                        - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
-                        .plus(space)
-                        .plus(getString(R.string.sar))
+//                //sub total , final total - old
+//                tvOrderSum.text = orderResponse!!.order.finalTotal.toString().plus(space).plus(getString(R.string.sar))
+//                tvSubtotal.text = (orderResponse!!.order?.finalTotal!! + (orderResponse?.order?.deliveryFee!!
+//                        - orderResponse?.order?.deliveryFeeAfterDiscount!!)).toString()
+//                        .plus(space)
+//                        .plus(getString(R.string.sar))
 
                 //the total after discount - final total
                 text_view_total_after_discount.text = orderResponse!!.order.finalTotal.toString()
@@ -634,14 +562,33 @@ class OrderDetailsActivity :
                         .plus(getString(R.string.sar))
 
                 //handling the toggling among old/new invoice
-                if (orderResponse!!.order.orderType == OrderType.MERCHANT) {
-                    layout_fees_container_merchant.visibility = View.VISIBLE
-                    paymentTypeContainer.visibility = View.VISIBLE
-                    layout_fees_new.visibility = View.GONE
+                if (orderResponse?.order?.orderType == OrderType.MERCHANT) {
+//                    layout_fees_container_merchant.visibility = View.VISIBLE
+                    if (orderResponse?.order?.storeDiscount != 0.0) {
+
+                        layout_store_discount.visibility = View.VISIBLE
+                        layout_total_after_discount.visibility = View.VISIBLE
+                        tv_store_discount.text = "- " + orderResponse?.order?.storeDiscount.toString()
+                    } else {
+                        layout_store_discount.visibility = View.GONE
+                    }
+
+                    if (orderResponse?.order?.storeReceivables != 0.0) {
+                        layout_cash_to_store.visibility = View.VISIBLE
+                        tv_cash_to_store.text = orderResponse?.order?.storeReceivables.toString()
+                    } else {
+                        layout_cash_to_store.visibility = View.GONE
+                    }
+
+
+//                    if (orderResponse?.order != null) {
+//                        tv_store_discount.text = if (orderResponse?.order?.storeDiscount != 0.0) orderResponse?.order?.storeDiscount.toString() else ""
+//                    }
                 } else {
-                    layout_fees_container_merchant.visibility = View.GONE
-                    paymentTypeContainer.visibility = View.GONE
-                    layout_fees_new.visibility = View.VISIBLE
+//                    layout_fees_container_merchant.visibility = View.GONE
+                    layout_store_discount.visibility = View.GONE
+                    layout_cash_to_store.visibility = View.GONE
+
                 }
 
 
@@ -661,34 +608,9 @@ class OrderDetailsActivity :
         }
     }
 
-//    override val layoutRes: Int
-//        get() = R.layout.activity_order_details
-
-
-//    @BindingAdapter("imageUserPhoto")
-//    fun loadImageUserAvatar(ivUserPhoto: CircleImageView, imageUrl: String?) {
-//        if (!imageUrl.isNullOrEmpty()) {
-////            Picasso.get().load(imageUrl).into(ivUserPhoto)
-//            Glide.with(applicationContext).load(imageBaseUrl + imageUrl).into(ivUserPhoto)
-//        }
-//    }
-//
-//    @BindingAdapter("imageBilligPicture")
-//    fun loadImageBillingImage(ivBillingImage: RoundedImageView, imageBilligPicture: String?) {
-//        if (!imageBilligPicture.isNullOrEmpty()) {
-////            Picasso.get().load(imageUrl).into(ivUserPhoto)
-//            Glide.with(applicationContext).load(imageBaseUrl + imageBilligPicture).into(ivBillingImage)
-//        }
-//    }
 
     private fun setPayemntText(paymentType: Int?) {
-        //old
-        when (paymentType) {
-            PaymentType.Cash -> tvPaymentType.text = getString(R.string.paid_with_cash)
-            PaymentType.NWallet -> tvPaymentType.text = getString(R.string.paid_with_wallet)
-            PaymentType.Online -> tvPaymentType.text = getString(R.string.paid_with_bank)
-            else -> tvPaymentType.text = getString(R.string.paid_with_cash)
-        }
+
 
         //new
         when (paymentType) {
@@ -716,14 +638,6 @@ class OrderDetailsActivity :
     }
 
     private fun showPrice(number: Double) {
-        Log.e(TAG, "showPrice: ".plus(number))
-
-        //old
-        tvOrderPrice.isEnabled = false
-        tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
-        tvOrderPrice.text = number.toString().plus(space).plus(getString(R.string.sar))
-        Log.e(TAG, "checkIfPriceEqualsMinus: 002")
-
 
         //new
         layout_order_price.isEnabled = false
@@ -738,9 +652,9 @@ class OrderDetailsActivity :
     private fun showAddInvoice() {
 
         //old for merchant usage
-        tvOrderPrice.isEnabled = true
-        tvOrderPrice.text = getString(R.string.set_a_price)
-        tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
+//        tvOrderPrice.isEnabled = true
+//        tvOrderPrice.text = getString(R.string.set_a_price)
+//        tvOrderPrice.setTextColor(ContextCompat.getColor(this, R.color.yellow_orange))
 
 
         layout_order_price.isEnabled = true
@@ -752,9 +666,9 @@ class OrderDetailsActivity :
 
     private fun hideViews() {
         //old
-        tvFee.text = getString(R.string.service_fees)
-        orderFeeContainer.visibility = View.GONE
-        extraFeesContainer.visibility = View.GONE
+//        tvFee.text = getString(R.string.service_fees)
+//        orderFeeContainer.visibility = View.GONE
+//        extraFeesContainer.visibility = View.GONE
 
         //new
         tv_deliver_fees.text = getString(R.string.service_fees)
@@ -770,8 +684,8 @@ class OrderDetailsActivity :
         setTextColor(colorId, tvNotesDummy)
         setTextColor(colorId, tvBill)
         setTextColor(colorId, tvProductsDummy)
-        setContainersBackground(subTotalContainer, drawableId)
-        setContainersBackground(totalContainer, drawableId)
+//        setContainersBackground(subTotalContainer, drawableId)
+//        setContainersBackground(totalContainer, drawableId)
 
 
         //new
@@ -791,7 +705,7 @@ class OrderDetailsActivity :
     private fun setContainersBackground(container: ConstraintLayout, @DrawableRes drawableId: Int) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
             container.background = ContextCompat.getDrawable(this, drawableId)
-        }else{
+        } else {
             container.setBackgroundResource(drawableId)
         }
     }
