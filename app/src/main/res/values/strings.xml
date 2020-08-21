@@ -574,7 +574,7 @@
     <string name="order_on_way">Extra Order</string>
     <string name="total_order_price">Total Price</string>
     <string name="delivery_fees_amount">سعر التوصيل</string>
-    <string name="female_shgardi">Total Price</string>
+    <string name="female_shgardi">Female Courier Fee</string>
     <string name="tips_for_shgardi">Shgardi Tip</string>
     <string name="total_after_discount">Total After Discount</string>
     <string name="promo_code_discount">Promo code Discount</string>
@@ -594,6 +594,7 @@
     <string name="order_assigned_to_another_driver2" >Courier Assigned</string>
     <string name="service_type">Service type</string>
     <string name="cash_to_store">Cash to Store</string>
+    <string name="no_notes">No Notes</string>
 
 
 </resources>

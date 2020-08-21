@@ -614,5 +614,6 @@
     <string name="order_assigned_to_another_driver2" >تم اسناد الطلب</string>
     <string name="service_type">نوع الخدمة</string>
     <string name="cash_to_store">النقدية المسلمة للمتجر</string>
+    <string name="no_notes">لا يوجد</string>
 
 </resources>
