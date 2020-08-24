@@ -304,14 +304,12 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
         }
 
-
         if (remoteMessage.data["notificationType"] != NEW_ORDER) {
 
             withSound = true
             notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             try {
                 setNotificationBuilder(withSound, remoteMessage, pendingIntent)
-
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
@@ -328,6 +326,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
+
         } else {
             withSound = false
 

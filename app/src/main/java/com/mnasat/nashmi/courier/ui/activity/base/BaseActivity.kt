@@ -8,6 +8,7 @@ import android.os.Handler
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.ViewDataBinding
+import base.shgardi.basestructure.base.BaseActivity
 import com.google.android.gms.maps.MapView
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseActivity
@@ -20,10 +21,8 @@ import rx.android.schedulers.AndroidSchedulers
 import rx.schedulers.Schedulers
 
 
+//open class BaseActivity<T : ViewDataBinding> : CourierAppBaseActivity<ViewDataBinding>() {
 open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
-
-
-
 
     private val TAG = BaseActivity::class.java.simpleName
     private val DEEP_LINK_DELAY = 3500
@@ -36,17 +35,17 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
         myTrace.start()
 
         Handler().postDelayed({
-                    getDeepLink(this, SplashActivity::class.java, TAG)
-                }, DEEP_LINK_DELAY.toLong())
+            getDeepLink(this, SplashActivity::class.java, TAG)
+        }, DEEP_LINK_DELAY.toLong())
 
         initializeGoogleMap()
-       // FCMManager.prepareFCMToken(baseContext)
+        // FCMManager.prepareFCMToken(baseContext)
 
         //  Fixed Portrait orientation
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
     }
 
-    private fun initializeGoogleMap(){
+    private fun initializeGoogleMap() {
         Observable.fromCallable {
             val mapView = MapView(this@BaseActivity)
             mapView.onCreate(null)
@@ -54,7 +53,7 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
         }.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
-                { Log.i("Google Maps", "Initialised Google Maps.") },
+                        { Log.i("Google Maps", "Initialised Google Maps.") },
                         { ignorable ->
                             Log.w("Google Maps", "[EXPECTED] Initialized Google Maps but got: " + ignorable.message)
                         })

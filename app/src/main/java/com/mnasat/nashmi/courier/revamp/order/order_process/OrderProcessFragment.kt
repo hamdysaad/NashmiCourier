@@ -1408,11 +1408,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             LOCATION_SETTING_REQUEST_CODE ->
-                easyWayLocation?.onActivityResult(resultCode);
+                easyWayLocation?.onActivityResult(resultCode)
         }
     }
 
     override fun changeStatus(id: Int) {
+
     }
 
     override fun onUpdateOrderCanceled() {

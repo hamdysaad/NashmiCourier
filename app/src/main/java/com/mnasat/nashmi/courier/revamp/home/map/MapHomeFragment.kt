@@ -32,7 +32,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.activity_close_order.*
+import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
@@ -244,9 +244,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             OrderType.SEARCH -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
-                if (extraFeesContainer != null) {
-                    extraFeesContainer.visibility = View.GONE
-                }
+//                if (extraFeesContainer != null) {
+//                    extraFeesContainer.visibility = View.GONE
+//                }
 
                 customizeStuffColors(R.color.yellow_orange)
 
@@ -259,9 +259,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 //                StoreInfo.visibility = View.VISIBLE
 
                 val storeProfilePic = identityURL + orderModel.store?.profilePictureUrl
-
                 setImage(storeProfilePic, civStoreImage as ImageView, requireContext())
-
                 tvStoreName.text = orderModel.store?.fullName
                 tvLocationName.text = orderModel.store?.fullName
 

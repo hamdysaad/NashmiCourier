@@ -52,9 +52,9 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String = ""
     val mainActivityViewModel: MainActivityViewModel by viewModel()
-
-
     var v: View? = null
+
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         v = inflater.inflate(R.layout.layout_put_price, container, false)

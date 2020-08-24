@@ -126,7 +126,7 @@
     <string name="accept">Accept</string>
     <string name="reject">Reject</string>
     <string name="from">From</string>
-    <string name="to">to</string>
+    <string name="to">To</string>
     <string name="profit">Today\'s profit</string>
     <string name="requests">Requests</string>
     <string name="my_wallet">My Wallet</string>
@@ -454,9 +454,7 @@
     <string name="permission_tawakkalna">Check for Tawakkalna Permission</string>
     <string name="you_can_retry_now">You can retry now</string>
     <string name="order_from_nearest_pharmacy">Go to nearest pharmacy</string>
-    <string name="nearest_pharmacy">Nearest pharmacy</string>
     <string name="order_from_nearest_gorcery">Go to nearest supermarket</string>
-    <string name="nearest_gorcery">Nearest supermarket</string>
     <string name="your_order_will_appear_here">Orders will appear here</string>
     <string name="change_status_to_accept_order">Change status to connect to accept order</string>
     <string name="inactive">Inactive</string>
@@ -506,10 +504,10 @@
         <item>Change status to completing delivery</item>
         <item>Completed delivery</item>
     </string-array>
-    <string name="transfer_done">تم ارسال المعامله للبنك بملغ 450 ريال</string>
-    <string name="n_450">تم ارسال المعامله للبنك بملغ 450 ريال</string>
-    <string name="transfer_applicable_amount">الرصيد القابل للسحب (0) ريال</string>
-    <string name="resource">موافق</string>
+    <string name="transfer_done" translatable="false">تم ارسال المعامله للبنك بملغ 450 ريال</string>
+    <string name="n_450" translatable="false">تم ارسال المعامله للبنك بملغ 450 ريال</string>
+    <string name="transfer_applicable_amount" translatable="false">الرصيد القابل للسحب (0) ريال</string>
+    <string name="resource" translatable="false">موافق</string>
     <string name="transfer_sorry">ناسف تعذر تحويل الملغ</string>
     <string name="transfer_try_again">ناسف تعذر تحويل الملغ</string>
     <string name="all_data_will_removed">سيتم مسح جميع بيانات الحساب</string>
@@ -583,6 +581,32 @@
     <string name="phone_number_not_match">Phone number  not match</string>
     <string name="withdraw_confirmation_title">Withdraw Confirmation</string>
     <string name="withdraw_confirmation_desc">The amount of %s from your wallet will be transferred to your STC pay account at %s</string>
+    <string name="has_aproblem">Has a problem</string>
+    <string name="make_complain">Make complain</string>
+    <string name="order_on_way">Extra Order</string>
+    <string name="total_order_price">Total Price</string>
+    <string name="delivery_fees_amount">سعر التوصيل</string>
+    <string name="female_shgardi">Female Courier Fee</string>
+    <string name="tips_for_shgardi">Shgardi Tip</string>
+    <string name="total_after_discount">Total After Discount</string>
+    <string name="promo_code_discount">Promo code Discount</string>
+    <string name="delivery_price">Delivery Price</string>
+    <string name="paid_with_cash2">Cash</string>
+    <string name="paid_with_wallet2">Wallet</string>
+    <string name="paid_with_bank2">Bank Account</string>
+    <string name="nearest_pharmacy">Nearest pharmacy</string>
+    <string name="nearest_grocery">Nearest grocery</string>
+    <string name="delivery_place">Delivery place</string>
+    <string name="quantitiy">Qty.</string>
+    <string name="category">Item</string>
+    <string name="fee_will_added_to_wallet">
+        The amount will be added to the wallet after the delivery is completed</string>
+    <string name="billing_image">Invoice Image</string>
+    <string name="driver_not_found">Driver Not Found</string>
+    <string name="order_assigned_to_another_driver2" >Courier Assigned</string>
+    <string name="service_type">Service type</string>
+    <string name="cash_to_store">Cash to Store</string>
+    <string name="no_notes">No Notes</string>
 
 
 </resources>

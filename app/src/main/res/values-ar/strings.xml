@@ -223,7 +223,7 @@
     <string name="sar">ريال</string>
     <string name="mapbox_">MapBox</string>
     <string name="google_map">Google map</string>
-    <string name="sum">الأجمالى</string>
+    <string name="sum">الإجمالي</string>
     <string name="products">المنتجات</string>
     <string name="payment_type">طريقة الدفع</string>
 
@@ -253,12 +253,11 @@
 
     <string name="exit">انهاء</string>
     <string name="start_now">ابدا الان</string>
-
     <string name="order_submit">تم إستلام الطلب</string>
     <string name="order_assiging">بحث عن نشمي</string>
     <string name="order_is_accepted">تم قبول الطلب</string>
     <string name="order_picking_up">تجهيز الطلبات</string>
-    <string name="order_delivering">بالطريق</string>
+    <string name="order_delivering">في الطريق</string>
     <string name="order_delivered">تم التوصيل</string>
     <string name="order_cancelled">تم الإلغاء</string>
     <string name="order_cancelled_by_system">لا يوجد شقردى</string>
@@ -492,9 +491,7 @@
     <string name="withdraw_from_bank_account">السحب من الحساب البنكي</string>
     <string name="account_details_will_be_deleted">سيتم مسح جميع بيانات الحساب</string>
     <string name="order_from_nearest_pharmacy"> توجه الى اقرب صيدلية</string>
-    <string name="nearest_pharmacy">اقرب صيدلية</string>
     <string name="order_from_nearest_gorcery">توجه الى اقرب سوبر ماركت</string>
-    <string name="nearest_gorcery">اقرب سوبر ماركت</string>
     <string name="your_order_will_appear_here">"سيتم اظهار الطلبات هنا "</string>
     <string name="change_status_to_accept_order">غير الحالة لمتصل لقبول الطلبات</string>
     <string name="inactive">غير نشط</string>
@@ -595,6 +592,31 @@
     <string name="poorConnectionPleaseTryAgain">Poor connection, please try again</string>
     <string name="cant_cancel_order">Can\'t cancel order</string>
     <string name="no_phone_number">لا يوجد رقم جوال</string>
+    <string name="has_aproblem">اواجه مشكلة</string>
+    <string name="make_complain">ارفع شكوى</string>
+    <string name="order_on_way">طلب في الطريق</string>
+    <string name="total_order_price">الاجمالي</string>
+    <string name="delivery_fees_amount">سعر التوصيل</string>
+    <string name="female_shgardi">الشقردية امرأة</string>
+    <string name="tips_for_shgardi">الشقردي يستاهل</string>
+    <string name="total_after_discount">الاجمالي بعد الخصم</string>
+    <string name="promo_code_discount">خصم برومو كود</string>
+    <string name="delivery_price">سعر التوصيل</string>
+    <string name="paid_with_cash2">نقدا</string>
+    <string name="paid_with_wallet2">محفظه</string>
+    <string name="paid_with_bank2">حساب بنكي</string>
+    <string name="nearest_pharmacy">اقرب صيدليه</string>
+    <string name="nearest_grocery">اقرب سوبر ماركت</string>
+    <string name="delivery_place">مكان التوصيل</string>
+    <string name="quantitiy">عدد</string>
+    <string name="category">الصنف</string>
+    <string name="fee_will_added_to_wallet">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
+    <string name="billing_image">صورة الفاتورة</string>
+    <string name="driver_not_found">لايوجد شقرديه</string>
+    <string name="order_assigned_to_another_driver2" >تم اسناد الطلب</string>
+    <string name="service_type">نوع الخدمة</string>
+    <string name="cash_to_store">النقدية المسلمة للمتجر</string>
+    <string name="no_notes">لا يوجد</string>
     <string name="withdraw_from">سحب من خلال</string>
     <string name="confirm_phone_number">اعادة ادخال رقم الهاتف</string>
     <string name="withdrawal_amount">مبلغ السحب</string>

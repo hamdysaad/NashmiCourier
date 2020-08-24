@@ -44,7 +44,6 @@ class AppAPIConfig(
 
     override fun addRetrofitConfig(retrofitBuilder: Retrofit.Builder) {
 
-
         retrofitBuilder
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())

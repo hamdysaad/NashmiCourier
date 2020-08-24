@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="iv_info" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\baskins\iv_info\android\drawable\group_4320.svg" />
+                            <entry key="outputName" value="ic_female" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\female_icon_2\android\drawable\icon_awesome_female.svg" />
                           </map>
                         </option>
                       </PersistentState>
