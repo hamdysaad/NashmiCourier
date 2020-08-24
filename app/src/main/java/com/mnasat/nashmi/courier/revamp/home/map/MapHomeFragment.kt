@@ -26,13 +26,14 @@ import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
-import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
+import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
@@ -55,7 +56,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private var mOverlay: TileOverlay? = null
     private var map: GoogleMap? = null
     private var currentLatLng: LatLng? = null
-    val sharedViewModel by viewModel<SharedViewModel>()
 
     val model by viewModel<MapOrderDetailsViewModel>()
 
@@ -123,6 +123,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             tvUserName.text = orderModel.buyerInfo?.fullName
             clientProfilePic = identityURL + orderModel.buyerInfo?.profilePictureUrl
         }
+
+        // todo handle for order merchant
+//        if (orderModel.orderType == OrderType.INTEGRATION) {
+//            ll_pickup_distance.visibility = View.GONE
+//            ll_integration_determined_later.visibility = View.VISIBLE
+//        }
 
 
         orderModel.buyerInfo?.let { user ->
@@ -227,6 +233,20 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
             }
 
+            // todo handle for order merchant
+//            OrderType.INTEGRATION -> {
+//                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
+//                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
+//
+//
+//                customizeStuffColors(R.color.yellow_orange)
+//
+//                civStoreImage.setImageResource(R.drawable.bask)
+//
+//
+//            }
+
+
             OrderType.SEARCH -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
@@ -328,20 +348,22 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     }
 
-    /* private fun updateHeatMap() {
-         if (!::mProvider.isInitialized)
-             return
+   /* private fun updateHeatMap() {
+        if (!::mProvider.isInitialized)
+            return
 
-         map?.clear()
-         addMarkers(model.orderModel)
-         drawHeatMap()
-     }*/
+        map?.clear()
+        addMarkers(model.orderModel)
+        drawHeatMap()
+    }*/
 
 
     @SuppressLint("ClickableViewAccessibility")
     private fun addListeners() {
 
-
+        ll_integration_determined_later.setOnClickListener {
+            LocationDeterminedLaterDialog(requireContext()).showDialog()
+        }
         btn_detect_location.setOnClickListener { detectCurrentLocation() }
 
         btnAccept.setOnClickListener {
@@ -411,7 +433,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             hideViewWithSlideDown(orderItemsContainer)
             detectCurrentLocation()
             navigateToOrderPanel()
-        } catch (ex: Exception) {
+        }catch (ex : Exception){
             ex.printStackTrace()
             navigateToOrderPanel()
         }
@@ -438,13 +460,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
             if (orderModel.id == null) {
                 showOrderNotFoundError()
-                return@checkInternetConnection
-            }
-
-            if (walletValueLiveData.value ?: 0.0 <= -100.0) {
-                DisallowedToAcceptOrderDialog().showDialog(requireActivity()){
-                    CourierChargeWalletActivity.startChargeWallet(context)
-                }
                 return@checkInternetConnection
             }
 
@@ -600,7 +615,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                         return@Observer
                     }
 
-
                     model.getOrderDetails(model.orderModel?.id!!)
                 }
             }
@@ -613,7 +627,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         val activity = activity
 
-        if (activity is MainActivity)
+        if(activity is MainActivity)
             return activity.orderPanelFragment?.getDriverState()
 
         return null
@@ -641,7 +655,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 updateDistances(model.orderModel)
                 drawHeatMap()
             }
-        } catch (ex: Exception) {
+        }catch (ex : Exception){
             ex.printStackTrace()
         }
 
@@ -726,18 +740,18 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
 
         try {
-            map ?: return
+            map?: return
 
             map?.addMarker(MarkerOptions().apply {
                 position(LatLng(location.latitude, location.longitude))
-                icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
-            })
+                icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location)) })
 
             map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
 
-        } catch (ex: Exception) {
+        }catch (ex : Exception){
             ex.printStackTrace()
         }
+
 
 
     }
@@ -757,17 +771,10 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             return
     }
 
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
 
-        if (context is MainActivity)
-            context.mapHomeFragment = this
-    }
-
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        Timber.e("onRequestPermissionsResult")
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    }
+//    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+//        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//    }
 
 }
