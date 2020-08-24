@@ -69,10 +69,8 @@ class MainFragment : BaseFragment() {
 //            Toast.makeText(context , "MainFragment updateLocation ${it.toString()}" , Toast.LENGTH_LONG).show() // Todo will be removed
 
 
-            // todo change latlng for testing
-//            currentLatLng = LatLng(it.latitude, it.longitude)
-            currentLatLng = LatLng(29.965050619011372,31.248923242092129)
-            model.getOrderQueue(29.965050619011372, 31.248923242092129)
+            currentLatLng = LatLng(it.latitude, it.longitude)
+            model.getOrderQueue(it.latitude, it.longitude)
             sendCurrentLocation(currentLatLng)
         })
     }

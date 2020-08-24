@@ -178,13 +178,9 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
                     return@getCurrentLocation
                 }
 
-                // todo replace after testing
-                val location = Location("")
-                location.latitude = 29.965050619011372
-                location.longitude = 31.248923242092129
-                orderPanelVM.currentLocaton = location
+                orderPanelVM.currentLocaton = it
 
-                val latLng = it.let { LatLng(29.965050619011372,31.248923242092129) }
+                val latLng = it.let { LatLng(it.latitude, it.longitude) }
                 orderPanelVM.getOrderQueue(latLng, filterType)
             }
         }
