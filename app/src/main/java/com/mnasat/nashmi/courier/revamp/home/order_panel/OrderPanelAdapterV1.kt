@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 import android.content.Context
 import android.location.Location
+import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.data_layer.Resource
@@ -12,15 +13,14 @@ import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.ui.multiple.other.ListQueueAdapter
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 
 class OrderPanelAdapterV1(
         val mContext: Context,
-         val currentLatLng : Location?,
-         val refresh : () -> Unit,
-        val onItemClick : ((OrderModel?) -> Unit) ? = null) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
+        val currentLatLng: Location?,
+        val refresh: () -> Unit,
+        val onItemClick: ((OrderModel?) -> Unit)? = null) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
 
 
     override val emptylayout: Int
@@ -33,6 +33,11 @@ class OrderPanelAdapterV1(
         binding?.root?.apply {
 
             //update UI
+            if (item?.orderType == OrderType.INTEGRATION) {
+                ivStore.setImageResource(R.drawable.bask)
+                ll_dropoff_distance.visibility = View.GONE
+                ll_integration_determined_later.visibility = View.VISIBLE
+            }
             tvNameQueueItem.text = item?.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
@@ -47,8 +52,9 @@ class OrderPanelAdapterV1(
                     item?.pickupLocation?.latitude,
                     item?.pickupLocation?.longitude
             )
+            Log.d("TestingDistance ", distanceToPickup.toString())
 
-            tvDistanceFromCourierToStore.text =  item?.let {
+            tvDistanceFromCourierToStore.text = item?.let {
                 it.distanceToPickup = distanceToPickup
                 item.getFromCourierToStoreDistanceFormat()
             }
@@ -80,20 +86,20 @@ class OrderPanelAdapterV1(
                 }
                 OrderType.PHARMACY -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pharmacy_view)
-                    tvOrderNearest.text=context.getString(R.string.order_from_nearest_pharmacy)
-                    tvOrderNearest.setTextColor( ContextCompat.getColor(context , R.color.mountain_meadow))
+                    tvOrderNearest.text = context.getString(R.string.order_from_nearest_pharmacy)
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.mountain_meadow))
                     ivOrderSeparator.setImageResource(R.drawable.ic_pharmacy_item)
                 }
                 OrderType.GROCERY -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
-                    tvOrderNearest.text=context.getString(R.string.order_from_nearest_gorcery)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(context , R.color.dark_slate_blue))
+                    tvOrderNearest.text = context.getString(R.string.order_from_nearest_gorcery)
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.dark_slate_blue))
                     ivOrderSeparator.setImageResource(R.drawable.ic_garcey_item)
                 }
 
-                else ->{
+                else -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(context , R.color.white))
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.white))
                 }
 
             }
@@ -105,14 +111,14 @@ class OrderPanelAdapterV1(
         }
     }
 
-    override fun bindEmptyViewHolder(holder:  BaseRVAdapter<*, *>.EmptyItem, resource: Resource<ArrayList<OrderModel?>?>?) {}
+    override fun bindEmptyViewHolder(holder: BaseRVAdapter<*, *>.EmptyItem, resource: Resource<ArrayList<OrderModel?>?>?) {}
 
 
     override fun onRetry() {
         refresh.invoke()
     }
 
-    fun addItem( orderModel : OrderModel?) {
+    fun addItem(orderModel: OrderModel?) {
 
         orderModel ?: return
 
@@ -136,12 +142,12 @@ class OrderPanelAdapterV1(
             list.iterator()?.let { itr ->
 
                 var index = -1
-                while (itr.hasNext()){
-                    index ++
+                while (itr.hasNext()) {
+                    index++
                     itr.next()?.let { orderModel ->
-                        if(orderModel.id == orderId){
+                        if (orderModel.id == orderId) {
                             itr.remove()
-                            resource?.status = if(list.size > 0) Status.SUCCESS else Status.EMPTY
+                            resource?.status = if (list.size > 0) Status.SUCCESS else Status.EMPTY
                             notifyItemRemoved(index)
                         }
                     }

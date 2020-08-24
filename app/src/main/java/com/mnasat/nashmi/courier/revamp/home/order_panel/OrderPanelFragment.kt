@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 
 import android.content.Context
+import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -177,9 +178,13 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
                     return@getCurrentLocation
                 }
 
-                orderPanelVM.currentLocaton = it
+                // todo replace after testing
+                val location = Location("")
+                location.latitude = 29.965050619011372
+                location.longitude = 31.248923242092129
+                orderPanelVM.currentLocaton = location
 
-                val latLng = it.let { LatLng(it.latitude, it.longitude) }
+                val latLng = it.let { LatLng(29.965050619011372,31.248923242092129) }
                 orderPanelVM.getOrderQueue(latLng, filterType)
             }
         }

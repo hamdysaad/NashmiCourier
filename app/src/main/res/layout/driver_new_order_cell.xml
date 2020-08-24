@@ -342,28 +342,16 @@
                             app:layout_constraintTop_toTopOf="parent"
                             tools:ignore="UseCompoundDrawables">
 
-                            <FrameLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content">
 
-                                <de.hdodenhof.circleimageview.CircleImageView
-                                    android:id="@+id/image_background_marker"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:minWidth="@dimen/_30sdp"
-                                    android:minHeight="@dimen/_30sdp"
-                                    android:src="@drawable/ic_shagardi_map_icon"
-                                    tools:ignore="ContentDescription" />
-                                <de.hdodenhof.circleimageview.CircleImageView
+                                <ImageView
                                     android:id="@+id/iv_user"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:minWidth="@dimen/_30sdp"
-                                    android:minHeight="@dimen/_30sdp"
-                                    android:src="@drawable/ic_shagardi_map_icon"
+                                    android:minWidth="@dimen/_35sdp"
+                                    android:minHeight="@dimen/_35sdp"
+                                    android:src="@drawable/ic_man_marker"
                                     tools:ignore="ContentDescription" />
 
-                            </FrameLayout>
 
                             <TextView
                                 android:id="@+id/tvUserName"
