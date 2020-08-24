@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.graphics.Color
 import android.graphics.PorterDuff
 import android.location.Location
@@ -36,6 +37,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_close_order.*
+import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
@@ -749,12 +751,18 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             return
     }
 
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+
+        if(context is MainActivity)
+            context.mapHomeFragment = this
+    }
 
 
 
-//    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-//        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-//        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-//    }
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        Timber.e("onRequestPermissionsResult")
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
 
 }

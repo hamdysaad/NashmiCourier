@@ -33,6 +33,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
+import base.shgardi.basestructure.base.FusedLocation
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
@@ -143,6 +144,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
+    private var fusedLocation: FusedLocation? = null
+    var mapHomeFragment: MapHomeFragment? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
@@ -414,6 +417,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        detectCurrentLocation()
+
         setContentView(R.layout.activity_main)
         instance = this
 
@@ -460,6 +465,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+    }
+
+    private fun detectCurrentLocation() {
+        fusedLocation = FusedLocation(this)
+        fusedLocation?.getLocation {  }
     }
 
     private fun addObserve() {
@@ -1407,6 +1417,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     fun showNotificationIcon() {
         ibNotification?.visibility = View.VISIBLE
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        fusedLocation?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        orderPanelFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        mapHomeFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
     }
 }
 
