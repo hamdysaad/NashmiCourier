@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 
@@ -44,6 +45,9 @@ class OrderPanelAdapterV1(
             tvDeliveryFee.text = item?.finalTotal?.toString()
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
+            ll_integration_determined_later.setOnClickListener {
+                LocationDeterminedLaterDialog(context).showDialog()
+            }
 
             //distance from courier to store
             val distanceToPickup = calcDistanceBetweenTwoLocations(

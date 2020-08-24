@@ -24,7 +24,7 @@ class LocationDeterminedLaterDialog(var context: Context) {
         dialog = Dialog(context)
         dialog?.window?.setGravity(Gravity.CENTER)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog?.setContentView(R.layout.dialog_confirm_client_finish_order)
+        dialog?.setContentView(R.layout.dialog_location_determined_later)
         dialog?.setCancelable(true)
         btnConfirm = dialog?.findViewById(R.id.btnConfirmClaim)
         btnConfirm?.setOnClickListener {
