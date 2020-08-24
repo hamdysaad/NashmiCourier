@@ -78,11 +78,11 @@ fun goToWhatsapp(context: Context, number: String, text: String) {
 
 }
 
-fun goToWhatsappIfNotInContacts(context: Context, number: String, text: String) {
+fun goToWhatsappIfNotInContacts(context: Context, number: String?, text: String?) {
     try {
         val i = Intent(Intent.ACTION_SEND)
         i.setType("text/plain")
-        i.putExtra(Intent.EXTRA_TEXT, "This is my text to send.")
+        i.putExtra(Intent.EXTRA_TEXT, text)
         i.putExtra("jid", number + "@s.whatsapp.net")
         i.setPackage("com.whatsapp")
         context.startActivity(i)

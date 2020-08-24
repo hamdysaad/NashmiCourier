@@ -173,13 +173,14 @@
                     android:id="@+id/ibChatRunningOrder"
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:background="@drawable/black_oval"
-                    android:contentDescription="@null"
+                    android:background="@android:color/transparent"
                     android:paddingBottom="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_chat_msg"
+                    android:contentDescription="@null"
                     app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
                     app:layout_constraintEnd_toStartOf="@id/ibCallRunningOrder"
-                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
-                    app:srcCompat="@drawable/ic_chat" />
+                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
 
                 <ImageButton
                     android:visibility="gone"

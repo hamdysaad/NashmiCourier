@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.NotificationType
 import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.utilis.goToWhatsappIfNotInContacts
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -188,6 +189,10 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     override fun onClickChat(pos: Int) {
         (activity as MainActivity).navigateToChat(orders[pos].id)
+    }
+
+    override fun onClickWhatsApp(pos: Int) {
+//        goToWhatsappIfNotInContacts()
     }
 
 

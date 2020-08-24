@@ -11,7 +11,6 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
@@ -42,7 +41,6 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
 import io.sentry.core.Sentry
@@ -52,7 +50,6 @@ import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import pl.aprilapps.easyphotopicker.EasyImage
 import timber.log.Timber
 
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
@@ -353,13 +350,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderIntegrationViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-
-            cv_info_process_order.visibility = if (order?.isPaid == true || order?.isDelivered == true) View.GONE else View.VISIBLE
+            cv_info_process_order.visibility = View.GONE
             ib_chat_driver_order_process.setImageResource(R.drawable.iv_whatsapp)
             tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
 
-            selectColorsBasedOnOrderType(R.drawable.order_process_pharmacy_header, R.drawable.cornered_pharmacy)
-            setStepsColors(R.color.mountain_meadow)
+            selectColorsBasedOnOrderType(R.drawable.order_process_selective_yellow_header, R.drawable.cornered_yellow_bg)
+            setStepsColors(R.color.yellow_orange)
 
             //Set change btn text
             setButtonAndContainerSteps((order?.orderStatus
@@ -999,7 +995,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             tvLocationName, btnOrderDetails -> handleVisibilityRelatedToSlider()
             ivFloatingButton -> {
                 handleSlider()
-                if(isExpanded)
+                if (isExpanded)
                     handleVisibilityRelatedToSlider()
             }
             tvCancelOrder -> {
@@ -1067,7 +1063,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             }
 
-            ib_chat_driver_order_process -> navigateToChat()
+            ib_chat_driver_order_process -> navigateToEitherWhatsappOrChat()
 
             ib_call_driver_order_process -> {
 
@@ -1120,6 +1116,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
 
         }
+    }
+
+    private fun navigateToEitherWhatsappOrChat() {
+        val order = orderProcessViewModel.orderModel
+        if (order?.orderType == OrderType.INTEGRATION.type) {
+            val number: String? = if (order.buyerInfo?.phoneNumber?.first() == '+')
+                order.buyerInfo?.phoneNumber?.substring(1) else order.buyerInfo?.phoneNumber
+            goToWhatsappIfNotInContacts(requireContext(), number, "Shgardi")
+        } else
+            navigateToChat()
     }
 
     private fun navigateToOrderDetailsActivity(id: String?) {

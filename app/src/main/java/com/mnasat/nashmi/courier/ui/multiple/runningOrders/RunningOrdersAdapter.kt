@@ -62,7 +62,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
             if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
                 ibChatRunningOrder.setImageResource(R.drawable.iv_whatsapp)
             else
-                ibChatRunningOrder.setImageResource(R.drawable.ic_chat)
+                ibChatRunningOrder.setImageResource(R.drawable.ic_chat_msg)
 
             //customize color
             when (orders?.get(position)?.orderType) {
@@ -105,6 +105,9 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
 
             }
             ibChatRunningOrder.setOnClickListener {
+                if(orders?.get(position)?.orderType == OrderType.INTEGRATION)
+                mListener.onClickWhatsApp(position)
+                else
                 mListener.onClickChat(position)
 
             }
@@ -180,6 +183,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         fun onClickCall(pos: Int)
         fun onClickBill(pos: Int)
         fun onClickChat(pos: Int)
+        fun onClickWhatsApp(pos:Int)
     }
 
 }
