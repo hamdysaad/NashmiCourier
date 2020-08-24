@@ -353,6 +353,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         linearStoreGoogleMap?.visibility = View.GONE
     }
 
+    private fun hideClientMapIcon() {
+        linearClientGoogleMap?.visibility = View.GONE
+    }
+
 
     val orderStepsMap = HashMap<OrderStateEnum, StepViewHandler>().apply {
         put(OrderStateEnum.DriverAssigned, orderAcceptanceViewHandler)
@@ -434,13 +438,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         orderModel ?: return
 
-        addStoreMarker(orderModel)
+        // todo order merchant
+//        if (orderModel.orderType == OrderType.INTEGRATION.type)
+//            addStoreMarker(orderModel, R.drawable.bask)
+//        else
+//            addStoreMarker(orderModel, R.drawable.bitmap_store_new)
         addUserMarker(orderModel)
         animateToAvailableMarkers(orderModel)
 
     }
 
-    private fun addStoreMarker(order: OrderModel?) {
+    private fun addStoreMarker(order: OrderModel?, icon: Int) {
 
         storeMarker?.remove()
 
@@ -455,7 +463,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     MarkerOptions()
                             .title(getString(R.string.pick_up))
                             .position(storeLatLng!!)
-                            .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
+                            .icon(BitmapDescriptorFactory.fromResource(icon))
 
             )
     }
