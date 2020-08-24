@@ -12,7 +12,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
-import com.mnasat.nashmi.courier.model.runningOrders.Response
+import com.mnasat.nashmi.courier.model.newRunningOrders.Response
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL

@@ -10,17 +10,21 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.runningOrders.Response
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.model.newRunningOrders.Response
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.order.OrderType
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.NotificationType
-import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.utilis.isLatLngEmptyOrNull
+import com.mnasat.nashmi.courier.utilis.makeCall
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -92,7 +96,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         })
 
 
-        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
+        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, Observer {
 
             it ?: return@Observer
 
@@ -100,14 +104,14 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
             swipeRefreshLayout.isRefreshing = false
 
-            if (it.response.isEmpty()) {
+            if (it.response?.isEmpty() == true) {
                 displayNoRunningOrders()
                 return@Observer
             }
 
             layoutNoRunningOrders.visibility = View.GONE
             rvRunningOrders.visibility = View.VISIBLE
-            orders.addAll(it.response.toMutableList())
+            orders.addAll(it.response?.toMutableList()!!)
             adapter.notifyDataSetChanged()
         })
 
@@ -115,7 +119,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     private fun getRunningOrders() {
         swipeRefreshLayout.isRefreshing = true
-        runningOrderVM.getRunningOrders()
+        runningOrderVM.getNewRunningOrders()
     }
 
     private fun displayNoRunningOrders() {
@@ -157,7 +161,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         try {
             if (orders.isNotEmpty()) {
                 runningOrderVM.clearMessageChat()
-                navigateToOrderProcess(orders[pos].id)
+                navigateToOrderProcess(orders.get(pos).id ?: "")
             }
         } catch (ex: IndexOutOfBoundsException) {
             Sentry.captureException(ex)
@@ -173,29 +177,35 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClickCall(pos: Int) {
-        /*val phone = orders[pos].?. phoneNumber
+        val phone = orders.get(pos).phoneNumber
 
-                if (phone.isNullOrEmpty())
-                    return
+        if (phone.isNullOrEmpty())
+            return
 
-        makeCall(activity!!, phone)*/
+        makeCall(requireActivity(), phone)
     }
 
     override fun onClickBill(pos: Int) {
-        (activity as MainActivity).navigateToOrderDetailsActivity(orders[pos].id)
+        if (orders.get(pos).orderType == OrderType.MERCHANT.type &&
+                isLatLngEmptyOrNull(LatLng(orders.get(pos).dropOffLocation?.latitude
+                        ?: 0.0, orders.get(pos).dropOffLocation?.longitude ?: 0.0))) {
+            doToast(requireContext(), getString(R.string.invoice_available_after_adding_location))
+            return
+        }
+        (activity as MainActivity).navigateToOrderDetailsActivity(orders.get(pos).id ?: "")
 
     }
 
     override fun onClickChat(pos: Int) {
-        (activity as MainActivity).navigateToChat(orders[pos].id)
+        (activity as MainActivity).navigateToChat(orders.get(pos).id ?: "")
     }
 
 
-    val messageRecieveBroadcast = object  : BroadcastReceiver(){
+    val messageRecieveBroadcast = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             Timber.e("${intent?.getStringExtra("argChatMessage")}")
             intent?.getStringExtra("argChatMessage")?.let {
-                runningOrderVM.onRecieveMessage(Gson().fromJson(it , JsonObject::class.java))
+                runningOrderVM.onRecieveMessage(Gson().fromJson(it, JsonObject::class.java))
             }
         }
     }
@@ -203,12 +213,12 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     private fun registerMessageBroadcastReceiver(b: Boolean = true) {
 
         if (!b) {
-            LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(messageRecieveBroadcast )
+            LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(messageRecieveBroadcast)
             return
         }
 
 
-        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(messageRecieveBroadcast , IntentFilter(NotificationType.CHAT_MESSAGE))
+        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(messageRecieveBroadcast, IntentFilter(NotificationType.CHAT_MESSAGE))
 
 
     }

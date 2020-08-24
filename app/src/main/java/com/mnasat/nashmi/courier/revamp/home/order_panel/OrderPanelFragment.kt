@@ -82,7 +82,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
         orderPanelVM.changeDriverStatusLiveData.value = null
         orderPanelVM.getDriverStatusLiveData.value = null
-        runningOrderVM.runningOrdersLiveData.value = null
+        runningOrderVM.newRunningOrdersLiveData.value = null
 
         orderPanelVM.getDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
             if (it?.response == null)
@@ -102,7 +102,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             updateViewBasedConnected(it)
         })
 
-        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
+        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, Observer {
             hideDialogLoading()
             it ?: return@Observer
             switchConnect(!it.response.isNullOrEmpty())
@@ -118,7 +118,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
                             changeDriverState(isOn)
                         } else {
                             showDialogLoading()
-                            runningOrderVM.getRunningOrders()
+                            runningOrderVM.getNewRunningOrders()
                         }
                     }
                 }

@@ -150,7 +150,7 @@ class SettingsFragment : BaseFragment() {
 
 
 
-        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner , androidx.lifecycle.Observer {
+        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner , androidx.lifecycle.Observer {
 
             hideDialogLoading()
 
@@ -175,7 +175,7 @@ class SettingsFragment : BaseFragment() {
 
         checkInternetConnection{
             showDialogLoading()
-            runningOrderVM.getRunningOrders()
+            runningOrderVM.getNewRunningOrders()
         }
     }
 

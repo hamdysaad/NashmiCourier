@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
@@ -23,6 +24,7 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
 
     val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse?>()
+    val newRunningOrdersLiveData = MutableLiveData<NewRunningOrdersResponse?>()
 
 
 
@@ -34,16 +36,35 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
     val orderCanceled = signalRService.orderedCanceled
 
-    fun getRunningOrders() {
+//    fun getRunningOrders() {
+//
+//        clearMessageChat()
+//
+//        viewModelScope.launch(Dispatchers.IO) {
+//
+//            when (val response = repo.getRunningOrders()) {
+//                is APICallResult.Success<*> -> {
+//                    val responseBody = response.data as RunningOrdersResponse
+//                    runningOrdersLiveData.postValue(responseBody)
+//                }
+//
+//                is APICallResult.Error<*> -> {
+//                    errorMessage.postValue(response.toErrorMessage().toString())
+//                }
+//            }
+//        }
+//    }
+
+    fun getNewRunningOrders() {
 
         clearMessageChat()
 
         viewModelScope.launch(Dispatchers.IO) {
 
-            when (val response = repo.getRunningOrders()) {
+            when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
-                    val responseBody = response.data as RunningOrdersResponse
-                    runningOrdersLiveData.postValue(responseBody)
+                    val responseBody = response.data as NewRunningOrdersResponse
+                    newRunningOrdersLiveData.postValue(responseBody)
                 }
 
                 is APICallResult.Error<*> -> {
@@ -53,7 +74,8 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
         }
     }
 
-     fun clearMessageChat() {
+
+    fun clearMessageChat() {
         messagesChatMap.clear()
         messageBadgesCount.value = messagesChatMap
     }
