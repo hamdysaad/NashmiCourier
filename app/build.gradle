@@ -90,6 +90,15 @@ android {
 
 }
 
+configurations {
+    devDebugImplementation
+    prodDebugImplementation
+    stagingDebugImplementation
+    devReleaseImplementation
+    prodReleaseImplementation
+    stagingReleaseImplementation
+}
+
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 //    implementation 'androidx.appcompat:appcompat:1.0.0'
@@ -313,8 +322,9 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-//    implementation project(path: ':BaseStructure')
-    implementation 'com.github.Shgardi:ShgardiBase:v1.1.8'
+    def coreModule = "com.github.Shgardi:ShgardiBase"
+    implementation "$coreModule:v1.3.8"
+
 
     //multidex
     implementation 'androidx.multidex:multidex:2.0.1'
