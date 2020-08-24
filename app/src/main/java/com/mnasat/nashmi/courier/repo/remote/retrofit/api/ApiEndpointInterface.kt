@@ -67,6 +67,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
 import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
+import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
@@ -350,6 +351,10 @@ interface ApiEndpointInterface {
     fun getRunningOrdersAsync()
             : Deferred<Response<RunningOrdersResponse>>
 
+
+    @GET(ApiUrls.NEW_RUNNING_ORDERS)
+    fun getNewRunningOrders()
+            : Deferred<Response<NewRunningOrdersResponse>>
     @GET(ApiUrls.ORDER_QUEUE)
     fun getOrderQueueAsync(
             @Query("Location.Latitude") latitude: Double?,
