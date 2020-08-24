@@ -361,13 +361,18 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
 
-            hideStoreMapIcon()
+            hideClientMapIcon()
+
         }
 
     }
 
     private fun hideStoreMapIcon() {
         linearStoreGoogleMap?.visibility = View.GONE
+    }
+
+    private fun hideClientMapIcon() {
+        linearClientGoogleMap?.visibility = View.GONE
     }
 
 
@@ -452,13 +457,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         orderModel ?: return
 
-        addStoreMarker(orderModel)
+        if (orderModel.orderType == OrderType.INTEGRATION.type)
+            addStoreMarker(orderModel, R.drawable.bask)
+        else
+            addStoreMarker(orderModel, R.drawable.bitmap_store_new)
         addUserMarker(orderModel)
         animateToAvailableMarkers(orderModel)
 
     }
 
-    private fun addStoreMarker(order: OrderModel?) {
+    private fun addStoreMarker(order: OrderModel?, icon: Int) {
 
         storeMarker?.remove()
 
@@ -473,7 +481,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     MarkerOptions()
                             .title(getString(R.string.pick_up))
                             .position(storeLatLng!!)
-                            .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
+                            .icon(BitmapDescriptorFactory.fromResource(icon))
 
             )
     }
