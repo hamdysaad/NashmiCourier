@@ -153,7 +153,7 @@
                     android:textColor="@color/outer_space"
                     android:textDirection="ltr"
                     android:textSize="13sp"
-                    app:layout_constraintEnd_toStartOf="@id/ibChatRunningOrder"
+                    app:layout_constraintEnd_toStartOf="@+id/ibCallRunningOrder"
                     app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toEndOf="@id/cardViewClientImageRunningOrder"
                     app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
@@ -174,25 +174,24 @@
                     android:layout_width="45dp"
                     android:layout_height="45dp"
                     android:background="@android:color/transparent"
+                    android:contentDescription="@null"
                     android:paddingBottom="5dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_chat_msg"
-                    android:contentDescription="@null"
                     app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
-                    app:layout_constraintEnd_toStartOf="@id/ibCallRunningOrder"
+                    app:layout_constraintEnd_toStartOf="@+id/ibBillRunningOrder"
                     app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
 
                 <ImageButton
-                    android:visibility="gone"
                     android:id="@+id/ibCallRunningOrder"
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:background="@drawable/phone_oval"
+                    android:background="@drawable/phone_yellow"
                     android:contentDescription="@null"
-                    android:paddingBottom="7dp"
                     android:elevation="3dp"
+                    android:paddingBottom="7dp"
                     app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
-                    app:layout_constraintEnd_toStartOf="@id/ibBillRunningOrder"
+                    app:layout_constraintEnd_toStartOf="@+id/ibChatRunningOrder"
                     app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
                     app:srcCompat="@drawable/ic_phone" />
 

@@ -101,7 +101,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
             }
 
             ibCallRunningOrder.setOnClickListener {
-//                mListener.onClickCall(position)
+                mListener.onClickCall(position)
 
             }
             ibChatRunningOrder.setOnClickListener {
