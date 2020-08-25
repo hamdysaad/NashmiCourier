@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.adapters
 
 import android.content.Context
 import android.content.Intent
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,8 +19,6 @@ import com.mnasat.nashmi.courier.utilis.catalogURL
 import com.mnasat.nashmi.courier.utilis.identityURL
 import com.mnasat.nashmi.courier.utilis.orderingURL
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_order_details.*
-import kotlinx.android.synthetic.main.order_details_item.view.*
 import kotlinx.android.synthetic.main.order_list_item.view.*
 import java.util.*
 
@@ -35,7 +32,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                           internal var mListener: OnItemClickListener? = null,
                           val orderType: Int = OrderType.NORMAL) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
 
-    companion object{
+    companion object {
         val TAG = OrderDetailsAdapter::class.simpleName
     }
 
@@ -67,9 +64,9 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
             else -> orderingURL
         }
 
-        val imageEndPoint = items[position].imageUrl
-        val photoURL = baseURL + imageEndPoint
-        Log.e(TAG, "imageEndPoint: ${imageEndPoint}" )
+        val imageEndPoint: String? = items[position].imageUrl
+        val photoURL: String? = baseURL + imageEndPoint
+//        Log.e(TAG, "imageEndPoint: ${imageEndPoint}" )
 
         Glide.with(mContext).load(photoURL)
 //                .placeholder(R.drawable.placeholder_order_image)
@@ -85,7 +82,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         }
 
         //disabling the imagePreviewing if the endPoint is null
-        if (imageEndPoint.isEmpty()){
+        if (imageEndPoint.isNullOrEmpty()) {
             holder.ivOrderImage.setOnClickListener(null)
         }
 
@@ -97,7 +94,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
 
         //checking if the pos == the last recyclerView item
         //for the main and extra oder recyclerViews
-        if (position == items.size - 1){
+        if (position == items.size - 1) {
             holder.view_bottom_separator.visibility = View.GONE
         }
 
