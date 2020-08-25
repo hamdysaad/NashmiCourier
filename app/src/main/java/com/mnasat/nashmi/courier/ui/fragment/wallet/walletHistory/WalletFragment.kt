@@ -13,6 +13,7 @@ import android.view.Window
 import android.widget.Button
 import androidx.activity.addCallback
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -21,6 +22,7 @@ import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
+import com.mnasat.nashmi.courier.ui.activity.PersistantViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
@@ -57,6 +59,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
+    val persistantViewModel by activityViewModels<PersistantViewModel>()
 
     var ncb: ClaimResponse? = null
     var stc: ClaimResponse? = null
@@ -75,6 +78,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
 
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
+            persistantViewModel.updateWalletValue(it.response.balance)
+
             walletValue = it.response.balance
             tv_wallet_value_wallet_main.text = walletValue.toString()
 
@@ -182,7 +187,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 return@Observer
             }
 
-                    availableServicesDialog.showDialog(requireActivity(), ncb, stc)
+            availableServicesDialog.showDialog(requireActivity(), ncb, stc)
 
 
             btnWithdraw.isEnabled = true

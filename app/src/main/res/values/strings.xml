@@ -582,6 +582,9 @@
     <string name="phone_number_not_match">Phone number  not match</string>
     <string name="withdraw_confirmation_title">Withdraw Confirmation</string>
     <string name="withdraw_confirmation_desc">The amount of %s from your wallet will be transferred to your STC pay account at %s</string>
+    <string name="you_cannot_receice_order_now">You are not allowed to receive order now.</string>
+    <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
+    <string name="go_to_wallet">Go to wallet</string>
 
 
 </resources>

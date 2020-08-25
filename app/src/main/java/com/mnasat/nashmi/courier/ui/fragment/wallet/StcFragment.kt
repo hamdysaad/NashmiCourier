@@ -4,12 +4,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
+import com.mnasat.nashmi.courier.ui.activity.PersistantViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.BottomDialogConfirmationDialog
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_FAILED
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
@@ -35,6 +38,8 @@ class StcFragment : BaseFragment() {
     var showDialog = false
     var phoneNumber = ""
     var comfirmPhoneNumber = ""
+    val sharedViewModel by viewModel<SharedViewModel>()
+    val persistantViewModel by activityViewModels<PersistantViewModel>()
 
     private var walletValue: Double = 0.0
 
@@ -79,6 +84,7 @@ class StcFragment : BaseFragment() {
     private fun getWalletValue() {
         mainActivityViewModel.getBalance()
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
+            persistantViewModel.updateWalletValue(it.response.balance)
             walletValue = it.response.balance
             tv_wallet_value_wallet_stc.text = walletValue.toString()
         })
@@ -168,6 +174,7 @@ class StcFragment : BaseFragment() {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
                 if (it.response != null) {
+                    persistantViewModel.updateWalletValue(it.response.balance)
                     rootview.tv_wallet_value_wallet_stc.text = it.response.balance.toString()
                     walletValue = it.response.balance
                 }

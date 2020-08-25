@@ -91,6 +91,7 @@ import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
+import com.mnasat.nashmi.courier.ui.activity.PersistantViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
@@ -149,6 +150,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
+    val persistantViewModel by viewModels<PersistantViewModel>()
     val authViewModel by viewModel<AuthViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     val orderProcessViewModel: OrderProcessViewModel by viewModel()
@@ -566,6 +568,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         GlobalScope.launch(Dispatchers.Main) {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
+                persistantViewModel.updateWalletValue(it.response.balance)
                 walletValue = it.response.balance
                 navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
                         .plus("  ")
