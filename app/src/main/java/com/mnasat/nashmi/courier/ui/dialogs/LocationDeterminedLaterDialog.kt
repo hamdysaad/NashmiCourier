@@ -8,6 +8,7 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
+import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 
 /**
@@ -15,10 +16,11 @@ import com.mnasat.nashmi.courier.R
  */
 
 
-class LocationDeterminedLaterDialog(var context: Context) {
+class LocationDeterminedLaterDialog(var context: Context, var text: String) {
     var dialog: Dialog? = null
 
     var btnConfirm: Button? = null
+    var tvDesc: TextView? = null
 
     fun showDialog() {
         dialog = Dialog(context)
@@ -27,6 +29,10 @@ class LocationDeterminedLaterDialog(var context: Context) {
         dialog?.setContentView(R.layout.dialog_location_determined_later)
         dialog?.setCancelable(true)
         btnConfirm = dialog?.findViewById(R.id.btnConfirmClaim)
+        tvDesc = dialog?.findViewById(R.id.tvDesc)
+
+        tvDesc?.text = text
+
         btnConfirm?.setOnClickListener {
             dialog?.dismiss()
         }

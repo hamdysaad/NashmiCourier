@@ -543,6 +543,7 @@
     <string name="upload_license_image">Upload you License Image</string>
     <string name="confirm_client_message">Before departure, ask the customer to confirm receipt of the request through the phone application until the order is completed</string>
     <string name="location_determined_later">Location will be determined later by the user, after you accept the order, via a call or sending the location</string>
+    <string name="ask_user_for_location">Contact the customer to locate the order delivery location.</string>
     <string name="client_pay_online">The customer paid for our electronics</string>
     <string name="pay_online_message">The full amount of the order will be added to your wallet after confirmation of receipt</string>
     <string name="client_pay_online_with_wallet">The customer paid via wallet </string>

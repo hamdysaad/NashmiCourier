@@ -36,10 +36,7 @@ import com.mnasat.nashmi.courier.revamp.order.*
 import com.mnasat.nashmi.courier.revamp.order.order_step_view.StepViewHandler
 import com.mnasat.nashmi.courier.revamp.order.order_type.IOrderTypeView
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.dialogs.ChangeDriverStatusCustomDialog
-import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
-import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
-import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
+import com.mnasat.nashmi.courier.ui.dialogs.*
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
@@ -157,6 +154,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                 Status.SUCCESS -> {
 
                                     val order = it.data
+
+                                    if (order?.orderType == OrderType.INTEGRATION.type)
+                                        LocationDeterminedLaterDialog(requireContext(), requireContext().getString(R.string.ask_user_for_location)).showDialog()
+
 
                                     if (order?.isPaid == false && order.paymentType != PaymentType.Cash) {
                                         doToast(requireContext(), getString(R.string.ask_customer_to_pay))

@@ -356,7 +356,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private fun addListeners() {
 
         ll_integration_determined_later.setOnClickListener {
-            LocationDeterminedLaterDialog(requireContext()).showDialog()
+            LocationDeterminedLaterDialog(requireContext(), getString(R.string.location_determined_later)).showDialog()
         }
         btn_detect_location.setOnClickListener { detectCurrentLocation() }
 

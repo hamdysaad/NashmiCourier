@@ -46,7 +46,7 @@ class OrderPanelAdapterV1(
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
             ll_integration_determined_later.setOnClickListener {
-                LocationDeterminedLaterDialog(context).showDialog()
+                LocationDeterminedLaterDialog(context, context.getString(R.string.location_determined_later)).showDialog()
             }
 
             //distance from courier to store
