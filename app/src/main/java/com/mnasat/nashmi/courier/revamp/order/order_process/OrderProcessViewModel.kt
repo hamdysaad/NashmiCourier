@@ -1,35 +1,23 @@
 package com.mnasat.nashmi.courier.revamp.order.order_process
 
-import android.annotation.SuppressLint
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
-import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
-import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
-import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.revamp.order.OrderRepo
 import com.mnasat.nashmi.courier.socket.MessageResponse
-
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.MessageChatBadge
-import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.Parser
-import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -38,10 +26,10 @@ import retrofit2.Response
 import timber.log.Timber
 
 
-class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : OrderProcess) : ViewModel() {
+class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderProcess) : ViewModel() {
 
 
-    val messagesChatMap = HashMap<String , ArrayList<MessageResponse>>()
+    val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
 
     val messageBadgesCount = MutableLiveData<MessageChatBadge>()
 
@@ -58,7 +46,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     //Start Cancel Order livedata
     val cancelOrderReqLivedata = MutableLiveData<CancelOrderModel>()
 
-    val cancelOrderBySocket = Transformations.switchMap(cancelOrderReqLivedata){
+    val cancelOrderBySocket = Transformations.switchMap(cancelOrderReqLivedata) {
         orderProcess.cancelOrderBySocket(it)
     }
     //End Cancel Order livedata
@@ -67,25 +55,25 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     // Start invoke ShowU ser Confirmed
     val ShowUserConfirmedModelLD = MutableLiveData<ShowUserConfirmedModel>()
 
-    val showUserConfirmedModelRes = Transformations.switchMap(ShowUserConfirmedModelLD){
+    val showUserConfirmedModelRes = Transformations.switchMap(ShowUserConfirmedModelLD) {
         orderRepo.showUserConfirmedMode(it)
     }
     //Start invoke ShowU ser Confirmed
 
     val orderProcessLivedata = MutableLiveData<OrderModel>()
 
-    val orderStateChanged = Transformations.switchMap(orderProcessLivedata){
+    val orderStateChanged = Transformations.switchMap(orderProcessLivedata) {
         orderProcess.changeOrderState(it)
     }
 
     /*Initialize Order*/
     private val initializwOrderLivedata = MutableLiveData<String>()
 
-    private val orderDetailsRes = Transformations.switchMap(initializwOrderLivedata){
+    private val orderDetailsRes = Transformations.switchMap(initializwOrderLivedata) {
         orderRepo.callGerOrderDetails(it)
     }
 
-    val initializeOrderRes = Transformations.map(orderDetailsRes){
+    val initializeOrderRes = Transformations.map(orderDetailsRes) {
         Timber.e("status ${it.status}")
         orderModel = it.data
         clearMessageChat()
@@ -113,7 +101,6 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     var observerRateResponse = MutableLiveData<RateUserResponse>()
     private var rateUserResponse: RateUserResponse? = null
     var rateStatusCode = MutableLiveData<Int>()
-
 
 
     fun sendCancelReason(request: CancelOrderModel) {
@@ -178,7 +165,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
     }
 
 
-    fun reset(){
+    fun reset() {
         userOrderPaidConfirmation.value = null
         orderDeliveredConfirmation.value = null
     }
@@ -202,7 +189,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
     fun invokeShowUserConfirmed(order: OrderModel) {
 
-        ShowUserConfirmedModelLD.value =  ShowUserConfirmedModel().apply {
+        ShowUserConfirmedModelLD.value = ShowUserConfirmedModel().apply {
 
             buyerId = order.buyerId
             orderId = order.id
@@ -218,7 +205,7 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
     fun resubmitUserConfirmation() {
         ShowUserConfirmedModelLD.value?.let {
-            ShowUserConfirmedModelLD.value  = it
+            ShowUserConfirmedModelLD.value = it
         }
     }
 
@@ -235,21 +222,22 @@ class OrderProcessViewModel(val orderRepo : OrderRepo , val orderProcess : Order
 
         message?.orderId?.let { orderId ->
 
-            val list =  messagesChatMap[orderId] ?: ArrayList()
+            val list = messagesChatMap[orderId] ?: ArrayList()
 
             //if messageFound
             list.forEach {
-                if(it.messageDate == message.messageDate)   {
-                    messageBadgesCount.value = MessageChatBadge(orderId , list.size.toString())
+                if (it.messageDate == message.messageDate) {
+                    messageBadgesCount.value = MessageChatBadge(orderId, list.size.toString())
                     return
                 }
             }
 
             list.add(message)
             messagesChatMap[orderId] = list
-            messageBadgesCount.value = MessageChatBadge(orderId , list.size.toString())
+            messageBadgesCount.value = MessageChatBadge(orderId, list.size.toString())
 
         }
     }
+
 
 }

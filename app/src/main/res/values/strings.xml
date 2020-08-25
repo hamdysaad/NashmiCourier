@@ -590,10 +590,10 @@
     <string name="tips_for_shgardi">Shgardi Tip</string>
     <string name="total_after_discount">Total After Discount</string>
     <string name="promo_code_discount">Promo code Discount</string>
-    <string name="delivery_price">Delivery Price</string>
+    <string name="delivery_price">Delivery Fee</string>
     <string name="paid_with_cash2">Cash</string>
     <string name="paid_with_wallet2">Wallet</string>
-    <string name="paid_with_bank2">Bank Account</string>
+    <string name="paid_with_bank2">Online Payment</string>
     <string name="nearest_pharmacy">Nearest pharmacy</string>
     <string name="nearest_grocery">Nearest grocery</string>
     <string name="delivery_place">Delivery place</string>
@@ -607,6 +607,8 @@
     <string name="service_type">Service type</string>
     <string name="cash_to_store">Cash to Store</string>
     <string name="no_notes">No Notes</string>
+    <string name="delivery_fee_discount">Delivery Fee Discount</string>
+    <string name="to_be_determined">To be determined</string>
 
 
 </resources>

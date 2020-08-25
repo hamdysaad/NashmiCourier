@@ -11,6 +11,7 @@ import android.location.LocationManager
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
@@ -29,9 +30,11 @@ import com.mnasat.nashmi.courier.data.Order
 import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
+import com.mnasat.nashmi.courier.model.IntegrationSettings
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
@@ -41,6 +44,10 @@ import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
 import kotlinx.android.synthetic.main.total_details_card.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
 const val USER_CURRENT_LOCATION_TYPE = 1
@@ -76,6 +83,7 @@ class OrderDetailsActivity :
             image_view_billing -> {
                 handelBillingImageClicked()
             }
+            ivBack -> finish()
 
         }
     }
@@ -141,7 +149,8 @@ class OrderDetailsActivity :
     private var imageBaseUrlInvoiceImages = NetworkConstants.getBaseUrl() + "ordering/"
     private var extraStoresItems: ArrayList<com.mnasat.nashmi.courier.model.old_order_details.Item> = ArrayList()
     private var orderItems: ArrayList<com.mnasat.nashmi.courier.model.old_order_details.Item> = ArrayList()
-
+    private val orderProcessViewModel by viewModels<OrderProcessViewModel>()
+    private var settings: com.mnasat.nashmi.courier.model.settingsResponse.Response? = com.mnasat.nashmi.courier.model.settingsResponse.Response()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -156,10 +165,12 @@ class OrderDetailsActivity :
         val mapFragment = this.supportFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
 
+
         viewModel = ViewModelProviders.of(this).get(OrderDetailsViewModel::class.java)
         lastLocationLiveData.observe(this, Observer {
             detectLocation(false)
         })
+        observeSettings()
 
         viewModel.oldOrderDetailsLiveData.observe(this, Observer {
             if (it != null) {
@@ -192,6 +203,7 @@ class OrderDetailsActivity :
         mapFragment.getMapAsync(this)
         ibCall.setOnClickListener(this)
         btnCloseOrder.setOnClickListener(this)
+        ivBack.setOnClickListener(this)
 
 //        tvOrderPrice.setOnClickListener(this)
 //        ivOrderPrice.setOnClickListener(this)
@@ -222,6 +234,40 @@ class OrderDetailsActivity :
         }
 
 
+    }
+
+    private fun observeSettings() {
+
+        viewModel.settingsLiveData.observe(this@OrderDetailsActivity, Observer {
+            if (it?.response == null) return@Observer
+
+            CoroutineScope(Dispatchers.Main).launch {
+                async {
+                    settings = it.response?.first {
+                        it.type == IntegrationSettings.CourierFixedDeliveryFees
+                    }
+                }.await()
+                async {
+                    tv_deliveryFees.text = settings?.value
+                    layout_delivery_fees_discount.visibility = View.VISIBLE
+                    tv_delivery_fee_discount.text = "- " + settings?.value
+                    layout_total_after_discount.visibility = View.VISIBLE
+                    val totalAfterDiscount =
+                            orderResponse!!.order.price +
+                                    orderResponse!!.order.extraStoreFee +
+                                    settings?.value?.toDouble()!! +
+//                        orderResponse!!.order.femaleFee +
+                                    orderResponse!!.order.extraFee
+                    text_view_sub_total.text = totalAfterDiscount.toString()
+
+                }.await()
+            }
+
+
+        })
+        viewModel.settingsError.observe(this@OrderDetailsActivity, Observer {
+            doToast(this@OrderDetailsActivity, getString(it))
+        })
     }
 
     override fun onMapReady(googleMap: GoogleMap?) {
@@ -257,7 +303,10 @@ class OrderDetailsActivity :
     private fun setUserData() {
 
         try {
-
+            if (orderResponse?.order?.orderType == OrderType.INTEGRATION) {
+                viewModel.getSettings(orderResponse?.order?.storeId
+                        ?: "", IntegrationSettings.CourierFixedDeliveryFees)
+            }
 
             //Setting the pickup location initially
             tvPickUp.text = orderResponse!!.order.pickupGeoLocation
@@ -400,7 +449,11 @@ class OrderDetailsActivity :
                     showPrice(orderResponse?.order?.price)
                 }
                 //new
-                tv_order_price.text = orderResponse?.order?.price.toString()
+                if (orderResponse?.order?.price == 0.0) {
+                    tv_order_price.text = getString(R.string.to_be_determined)
+                    fees_currency.visibility = View.GONE
+
+                } else orderResponse?.order?.price.toString()
                 checkIfPriceEqualsMinus(orderResponse?.order?.price)
 
                 if (orderResponse?.order?.distance != null) {
@@ -442,6 +495,7 @@ class OrderDetailsActivity :
 
                         //new
                         text_view_extra_items.visibility = View.VISIBLE
+                        rvExtraStoreItems.visibility = View.VISIBLE
                         tv_extra_store_fees.text = orderResponse?.order?.extraStoreFee.toString()
                         text_view_extra_items.visibility = View.VISIBLE
                         layout_extra_order_fees_container.visibility = View.VISIBLE
@@ -513,22 +567,17 @@ class OrderDetailsActivity :
 
                 //handling the toggling among old/new invoice
                 if (orderResponse?.order?.orderType == OrderType.MERCHANT) {
+                    layout_total_after_discount.visibility = View.VISIBLE
+
 //                    layout_fees_container_merchant.visibility = View.VISIBLE
-                    if (orderResponse?.order?.storeDiscount != 0.0) {
 
-                        layout_store_discount.visibility = View.VISIBLE
-                        layout_total_after_discount.visibility = View.VISIBLE
-                        tv_store_discount.text = "- " + orderResponse?.order?.storeDiscount.toString()
-                    } else {
-                        layout_store_discount.visibility = View.GONE
-                    }
+                    layout_store_discount.visibility = View.VISIBLE
+                    layout_total_after_discount.visibility = View.VISIBLE
+                    tv_store_discount.text = "- " + orderResponse?.order?.storeDiscount.toString()
 
-                    if (orderResponse?.order?.storeReceivables != 0.0) {
-                        layout_cash_to_store.visibility = View.VISIBLE
-                        tv_cash_to_store.text = orderResponse?.order?.storeReceivables.toString()
-                    } else {
-                        layout_cash_to_store.visibility = View.GONE
-                    }
+
+                    layout_cash_to_store.visibility = View.VISIBLE
+                    tv_cash_to_store.text = orderResponse?.order?.storeReceivables.toString()
 
 
 //                    if (orderResponse?.order != null) {
@@ -553,14 +602,13 @@ class OrderDetailsActivity :
     private fun checkIfPriceEqualsMinus(price: Double?) {
         //Setting the price 0.00 if it equals -1
         if (price == -1.0) {
-            tv_order_price.text = "0.0"
+            tv_order_price.text = getString(R.string.to_be_determined)
+            fees_currency.visibility = View.GONE
         }
     }
 
 
     private fun setPayemntText(paymentType: Int?) {
-
-
         //new
         when (paymentType) {
             PaymentType.Cash -> text_view_payment_method.text = getString(R.string.paid_with_cash2)
@@ -591,7 +639,8 @@ class OrderDetailsActivity :
         //new
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
-        tv_order_price.text = number?.toString()
+//        tv_order_price.text = number?.toString()
+        tv_order_price.text = if (number == 0.0) getString(R.string.to_be_determined) else orderResponse?.order?.price.toString()
 
 
     }

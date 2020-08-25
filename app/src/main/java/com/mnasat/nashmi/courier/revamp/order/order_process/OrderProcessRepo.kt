@@ -4,6 +4,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -19,7 +20,7 @@ import java.net.UnknownHostException
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 
-class OrderProcessRepo {
+class OrderProcessRepo: BaseRepository() {
 
     private val disposables = CompositeDisposable()
     private var getOrderStatusResponse = GetOrderStatusResponse()
@@ -27,7 +28,11 @@ class OrderProcessRepo {
     companion object {
         var orderStatusCounter = 0
     }
-
+    suspend fun getSettings(storeId: String, type: Int): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.getSettings(storeId, type).await()
+        })
+    }
     fun getOrderStatus(): GetOrderStatusResponse {
         ApiManager().networkInterface.getOrderStatus()
                 .subscribeOn(Schedulers.io())

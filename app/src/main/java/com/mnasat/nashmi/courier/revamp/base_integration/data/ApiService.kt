@@ -2,16 +2,17 @@ package com.mnasat.nashmi.courier.revamp.base_integration.data
 
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.data_layer.ApiResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
+import com.mnasat.nashmi.courier.model.settingsResponse.SettingsResponse
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
 import com.mnasat.nashmi.courier.revamp.order.OrderDetailsRes
+import kotlinx.coroutines.Deferred
+import retrofit2.Response
 import retrofit2.http.GET
+import retrofit2.http.Query
 import retrofit2.http.QueryMap
-import kotlin.collections.HashMap
 
 
 interface ApiService {
-
 
 
     @GET("ordering/api/1/Orders/Driver/State")
@@ -19,7 +20,7 @@ interface ApiService {
 
 
     @GET("ordering/api/1/Orders/OrderQueue")
-    fun getOrderQueueAsync(@QueryMap map: HashMap<String, Any>):LiveData<ApiResponse<OrderQueueResponse?>>
+    fun getOrderQueueAsync(@QueryMap map: HashMap<String, Any>): LiveData<ApiResponse<OrderQueueResponse?>>
 
 
 //    @POST("npay/api/1/Checkout/ProviderCheckout")
