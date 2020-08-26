@@ -123,7 +123,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnWithdraw">
+        app:layout_constraintTop_toBottomOf="@+id/btnTopupWallet">
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tv_recent_transaction_main_wallet"
@@ -248,4 +248,21 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/constraintLayout18" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnTopupWallet"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/extra_rounded_yellow_orange"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:text="@string/topUp"
+        android:textAllCaps="false"
+        android:textColor="@color/black"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnWithdraw" />
 </androidx.constraintlayout.widget.ConstraintLayout>

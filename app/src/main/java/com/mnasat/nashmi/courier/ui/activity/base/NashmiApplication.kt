@@ -15,10 +15,12 @@ import android.os.Bundle
 import android.util.Log
 import androidx.annotation.RequiresApi
 import base.shgardi.basestructure.App_base.data.ApiConstants
+import base.shgardi.basestructure.base.FlavorType
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.instabug.library.Instabug
 import com.instabug.library.invocation.InstabugInvocationEvent
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.di.network.DaggerNetworkComponent

@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.activity.completeprofile
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import android.util.Log
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.data.User
@@ -12,13 +13,16 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
 import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.utilis.*
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.net.SocketTimeoutException
 
-class CompleteProfileViewModel : ViewModel() {
+class CompleteProfileViewModel : ViewModel() , KoinComponent {
 
+    val auth : Auth by inject()
 
     var repository :CompleteProfileRepo? =null
 
@@ -89,6 +93,13 @@ class CompleteProfileViewModel : ViewModel() {
                 //parse response
                 val baseResponse: CompleteProfileResponse = response.body()!!
                 if (baseResponse.status == "Success") {
+
+                    //Save Access token
+                    auth.saveAuthData(auth.getAuthData()?.also {
+                        it.accessToken  = baseResponse.response.accessToken
+                        it.refreshToken  = baseResponse.response.refreshToken
+                    })
+
                     FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.accessToken)
                     FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
                     FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)

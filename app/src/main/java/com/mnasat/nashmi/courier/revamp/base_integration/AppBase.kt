@@ -5,6 +5,8 @@ import android.util.Log
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.App_base.data.ApiConstants
 import base.shgardi.basestructure.App_base.data.LogoutCallback
+import base.shgardi.basestructure.base.FlavorType
+import com.mnasat.nashmi.courier.BuildConfig
 import org.koin.core.module.Module
 
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.appModule
@@ -36,6 +38,13 @@ open class AppBase : App() {
            }
 
        }
+    }
+
+    override fun getBuildType(): FlavorType = when( BuildConfig.QA){
+        FlavorType.DEV.value -> FlavorType.DEV
+        FlavorType.STAGING.value -> FlavorType.STAGING
+        else-> FlavorType.PROD
+
     }
 
 

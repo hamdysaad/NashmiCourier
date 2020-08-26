@@ -19,6 +19,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
@@ -88,6 +89,10 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
             btnWithdraw.isEnabled = false
         }
 
+
+        btnTopupWallet?.setOnClickListener {
+            startActivity(Intent(context , ChargeWalletActivity::class.java))
+        }
 
 
         if (NetworkingUtils.isNetworkConnected) {

@@ -42,6 +42,35 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
 
+        <activity
+            android:name="base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <data android:scheme="@string/schemaCallback" />
+
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+        </activity>
+
+<!--        <activity-->
+<!--            android:name="com.oppwa.mobile.connect.checkout.dialog.CheckoutActivity"-->
+<!--            android:exported="false"-->
+<!--            android:launchMode="singleTop"-->
+<!--            android:theme="@style/Theme.Checkout.Light"-->
+<!--            tools:replace="android:theme">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="checkout_activity_continue" />-->
+
+<!--                <category android:name="android.intent.category.DEFAULT" />-->
+<!--            </intent-filter>-->
+<!--        </activity>-->
+
+
+
 
         <!--DSN or Data Source Name-->
         <meta-data
@@ -142,10 +171,6 @@
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
-
-        <service
-            android:name=".service.signalr.SignalRService"
-            android:enabled="true" />
 
         <service
             android:name=".fcm.MyFirebaseMessagingService"

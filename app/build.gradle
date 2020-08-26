@@ -64,7 +64,7 @@ android {
         buildConfigField "int", "QA", "" + QA
     }
     productFlavors {
-        developing {
+        dev {
             dimension "developer"
             QA = 0
             buildConfigField "int", "QA", "" + QA
@@ -74,7 +74,7 @@ android {
             QA = 1
             buildConfigField "int", "QA", "" + QA
         }
-        production {
+        prod {
             dimension "developer"
             QA = 2
             buildConfigField "int", 'QA', "" + QA
@@ -87,16 +87,6 @@ android {
 
         viewBinding = true
     }
-
-}
-
-configurations {
-    devDebugImplementation
-    prodDebugImplementation
-    stagingDebugImplementation
-    devReleaseImplementation
-    prodReleaseImplementation
-    stagingReleaseImplementation
 }
 
 dependencies {
@@ -322,15 +312,30 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.Shgardi:ShgardiBase"
-    implementation "$coreModule:v1.3.8"
-
+    def coreModule = "com.github.Shgardi:ShgardiBase:v1.5.5"
+    implementation "$coreModule"
 
     //multidex
     implementation 'androidx.multidex:multidex:2.0.1'
 
-
     implementation 'com.github.nkzawa:socket.io-client:0.6.0'
+
+    //Hyperpay
+//    implementation 'androidx.browser:browser:1.0.0'
+//    implementation 'com.android.support:customtabs:30.0.0'
+//    implementation 'com.google.android.gms:play-services-wallet:18.0.0'
+//    implementation 'com.github.hamdysaad:HyperpaySDKLib:1.0.7'
+
+
+//    implementation 'com.android.support:support-v4:28.0.0'
+//    implementation 'com.android.support:appcompat-v7:28.0.0'
+//    implementation 'com.android.support:design:28.0.0'
+//    implementation 'com.android.support:customtabs:28.0.0'
+//    implementation 'com.google.android.gms:play-services-wallet:16.0.1'
+//
+//    implementation 'androidx.browser:browser:1.0.0'
+//    implementation 'com.android.support:customtabs:30.0.0'
+//    implementation 'com.google.android.gms:play-services-wallet:18.0.0'
 }
 
 
