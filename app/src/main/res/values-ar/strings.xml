@@ -468,7 +468,7 @@
     <string name="you_can_retry_after">يمكنك المحاولة مرة اخرى بعد</string>
     <string name="seconds">ثانية</string>
     <string name="you_can_retry_now">يمكنك المحاولة الان</string>
-    <string name="money_withdraw">سحب الرصيد</string>
+    <string name="money_withdraw">سحب</string>
     <string name="available_bank_only">متاح الان فقط السحب من البنك الاهلي التجاري</string>
     <string name="available_balance">الرصيد المتاح للسحب</string>
     <string name="please_insert_the_amount_to_be_transferred">ادخل المبلغ المراد تحويلة</string>
@@ -594,7 +594,7 @@
     <string name="poorConnectionPleaseTryAgain">Poor connection, please try again</string>
     <string name="cant_cancel_order">Can\'t cancel order</string>
     <string name="no_phone_number">لا يوجد رقم جوال</string>
-    <string name="withdraw_from">سحب من خلال</string>
+    <string name="withdraw_from">يمكنك السحب من خلال</string>
     <string name="confirm_phone_number">اعادة ادخال رقم الهاتف</string>
     <string name="withdrawal_amount">مبلغ السحب</string>
     <string name="please_enter_valid_phone_number">برجاء ادخال رقم هاتف صحيح</string>
@@ -607,6 +607,7 @@
     <string name="you_cannot_receice_order_now">لا يمكنك قبول طلبات الان</string>
     <string name="you_have_excede_limit_fess">تم تعدي الحد المسموح للعموله</string>
     <string name="go_to_wallet">الذهاب الي المحفظه</string>
+    <string name="charge">شحن</string>
 
 
 </resources>

@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:layoutDirection="locale"
     android:layout_height="match_parent">
 
     <View
@@ -123,7 +124,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnTopupWallet">
+        app:layout_constraintTop_toBottomOf="@+id/btnLayout">
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tv_recent_transaction_main_wallet"
@@ -176,7 +177,7 @@
         android:layout_marginTop="10dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/new_rounded_grey"
-        app:layout_constraintBottom_toTopOf="@+id/btnWithdraw"
+        app:layout_constraintBottom_toTopOf="@+id/btnLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cl_wallet_value_main">
@@ -232,37 +233,53 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnWithdraw"
-        android:layout_width="200dp"
-        android:layout_height="50dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/extra_rounded_yellow_orange"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:text="@string/money_withdraw"
-        android:textAllCaps="false"
-        android:textColor="@color/black"
-        android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/constraintLayout18" />
+    <LinearLayout
+        android:id="@+id/btnLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@+id/constraintLayout18">
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnTopupWallet"
-        android:layout_width="200dp"
-        android:layout_height="50dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/extra_rounded_yellow_orange"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:text="@string/topUp"
-        android:textAllCaps="false"
-        android:textColor="@color/black"
-        android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnWithdraw" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnTopupWallet"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/extra_rounded_yellow_orange"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:text="@string/charge"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/btnWithdraw"
+            app:layout_constraintBottom_toBottomOf="@+id/btnWithdraw"
+            app:layout_constraintStart_toEndOf="@+id/btnWithdraw"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnWithdraw"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/extra_rounded_yellow_orange"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:layout_marginStart="20dp"
+            android:text="@string/money_withdraw"
+            android:textAllCaps="false"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:textColor="@color/black"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/constraintLayout18" />
+    </LinearLayout>
+
+
 </androidx.constraintlayout.widget.ConstraintLayout>
