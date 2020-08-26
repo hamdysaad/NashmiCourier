@@ -342,7 +342,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             try {
                 val activity = activity
                 if(activity is MainActivity){
-                    orderDetails?.id?.let { it1 -> activity.navigateToOrderDetailsActivity(it1) }
+                    orderDetails?.id?.let { it1 -> activity.navigateToOrderDetailsActivity(it1, true) }
                 }
 
             } catch (e: Exception) {

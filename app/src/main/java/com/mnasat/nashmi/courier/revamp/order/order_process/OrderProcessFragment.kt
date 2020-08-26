@@ -1140,7 +1140,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun navigateToOrderDetailsActivity(id: String?) {
         val activity = activity
         if (activity is MainActivity)
-            id?.let { activity.navigateToOrderDetailsActivity(it) }
+            id?.let { activity.navigateToOrderDetailsActivity(it, true) }
     }
 
     private fun onChangeBtnClick() {

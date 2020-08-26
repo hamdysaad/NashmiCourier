@@ -9,6 +9,7 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -31,12 +32,15 @@ import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.model.IntegrationSettings
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkNetworkPermission
@@ -48,6 +52,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.math.BigDecimal
 
 const val USER_CURRENT_LOCATION_TYPE = 1
@@ -72,8 +77,8 @@ class OrderDetailsActivity :
     override fun onClick(v: View?) {
         when (v) {
             ibCall -> {
-                if (orderResponse?.user != null && orderResponse?.user?.phoneNumber != null)
-                    makeCall(this, orderResponse?.user!!.phoneNumber)
+                if (phoneNumber != null)
+                    makeCall(this, phoneNumber ?: "")
             }
             btnCloseOrder -> finish()
             //new
@@ -128,6 +133,39 @@ class OrderDetailsActivity :
 
     }
 
+    /* common vars in 2 apis */
+
+    //    var invoiceImageUrl: String? = ""
+    var orderType: Int? = 0
+    var storeId: String? = ""
+    var deliveryFee: Double? = 0.0
+    var dropOffGeoLocation: String? = ""
+    var pickupGeoLocation: String? = ""
+    var profilePictureUrl: String? = ""
+    var orderStatus: Int? = 0
+    var orderNumber: String? = ""
+    var phoneNumber: String? = ""
+    var fullName: String? = ""
+    var rate: Double? = 0.0
+    var price: Double? = -1.0
+    var extraStoreFee: Double? = 0.0
+    var extraFee: Double? = 0.0
+    var distance: Double? = 0.0
+    var pickupLat: Double? = 0.0
+    var pickupLng: Double? = 0.0
+    var dropoffLat: Double? = 0.0
+    var dropoffLng: Double? = 0.0
+    var paymentType: Int? = 0
+    var deliveryFeeAfterDiscount: Double? = 0.0
+    var storeDiscount: Double? = 0.0
+    var storeReceivables: Double? = 0.0
+    var notes: String? = ""
+    var finalTotal: Double? = 0.0
+
+    private var issueInvoiceImage = ""
+
+    var isRunning = false
+
     private lateinit var orderId: String
     private var clientLatLng: LatLng? = null
     private var storeLatLng: LatLng? = null
@@ -138,19 +176,22 @@ class OrderDetailsActivity :
     private val lastLocationLiveData = MutableLiveData<Location>()
     private var map: GoogleMap? = null
     private var orderResponse: com.mnasat.nashmi.courier.model.old_order_details.Response? = null
+    private var getDriveOrderState: GetDriverOrderStatesResponse? = null
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
     private lateinit var viewModel: OrderDetailsViewModel
     private var isImageInvoiced = false
-    private var issueInvoiceImage = ""
     private var storeLocationLiveData = MutableLiveData<LatLng>()
     private var clientLocationLiveData = MutableLiveData<LatLng>()
     private var imageBaseUrlIdentity = NetworkConstants.getBaseUrl() + "identity/"
     private var imageBaseUrlInvoiceImages = NetworkConstants.getBaseUrl() + "ordering/"
     private var extraStoresItems: ArrayList<com.mnasat.nashmi.courier.model.old_order_details.Item> = ArrayList()
+    private var extraStoresItemsNew: ArrayList<Item> = ArrayList()
     private var orderItems: ArrayList<com.mnasat.nashmi.courier.model.old_order_details.Item> = ArrayList()
+    private var orderItemsNew: ArrayList<Item> = ArrayList()
     private val orderProcessViewModel by viewModels<OrderProcessViewModel>()
     private var settings: com.mnasat.nashmi.courier.model.settingsResponse.Response? = com.mnasat.nashmi.courier.model.settingsResponse.Response()
+    val mainActivityViewModel: MainActivityViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -172,8 +213,47 @@ class OrderDetailsActivity :
         })
         observeSettings()
 
+
+
+
+
+        mainActivityViewModel.mLDDriverStateResponse.observe(this@OrderDetailsActivity, Observer {
+
+            if (it?.response == null)
+                return@Observer
+            isRunning = true
+
+            getDriveOrderState = it
+            Log.d("TestingInvv", "deliveryfee " + it.response.order.deliveryFee)
+            Log.d("TestingInvv", "deliveryfee assigned " + getDriveOrderState?.response?.order?.deliveryFee)
+            if (it.response?.order != null && it.response?.order?.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
+                issueInvoiceImage = it.response.order.invoiceImageUrl
+                Log.d("TestingInvv", "image invoice is not empty")
+
+                val fullPath = imageBaseUrlInvoiceImages + issueInvoiceImage
+
+                //Setting the InvoiceImage
+                Glide.with(applicationContext).load(fullPath)
+//                            .placeholder(R.drawable.placeholder_order_image)
+                        .into(image_view_billing)
+                isImageInvoiced = true
+
+            } else {
+                Log.d("TestingInvv", "image invoice is empty")
+
+                layout_invoice_image_container.visibility = View.GONE
+            }
+            assignVarsRunning(it)
+            Log.d("TestingInvv", "after assigning vars func")
+
+            setUserData()
+
+        })
+
         viewModel.oldOrderDetailsLiveData.observe(this, Observer {
             if (it != null) {
+                isRunning = false
+                assignVarsOld(it)
                 orderResponse = it.response
                 if (it?.response?.order != null && it?.response?.order?.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
                     issueInvoiceImage = it.response.order.invoiceImageUrl
@@ -212,21 +292,35 @@ class OrderDetailsActivity :
 
 
         val userDataIntent = intent
+        Log.d("TestingIsRunning ", userDataIntent.getBooleanExtra(IS_RUNNING, false).toString())
         if (userDataIntent != null) {
             if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
-                if (orderResponse != null && orderResponse?.order != null) {
-                    if (NetworkingUtils.isNetworkConnected) {
+                Log.d("TestingIsRunning ", "execute first ")
+
+                if (NetworkingUtils.isNetworkConnected) {
+                    if (userDataIntent.getBooleanExtra(IS_RUNNING, false))
+                        mainActivityViewModel.getDriverStates((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
+                    else
                         viewModel.getOldOrdersDetails((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
+
 //                        setUserData()
-                    } else {
-                        Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                    }
+                    // todo call new order details
+
+
+                } else {
+                    Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
 
+
             } else if (userDataIntent.getStringExtra(ORDER_ID) != null) {
+                Log.d("TestingIsRunning ", "execute second ")
+
                 val orderId = userDataIntent.getStringExtra(ORDER_ID)
                 if (NetworkingUtils.isNetworkConnected)
-                    viewModel.getOldOrdersDetails(orderId!!)
+                    if (userDataIntent.getBooleanExtra(IS_RUNNING, false))
+                        mainActivityViewModel.getDriverStates(orderId!!)
+                    else
+                        viewModel.getOldOrdersDetails(orderId!!)
                 else {
                     Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -235,6 +329,7 @@ class OrderDetailsActivity :
 
 
     }
+
 
     private fun observeSettings() {
 
@@ -253,11 +348,10 @@ class OrderDetailsActivity :
                     tv_delivery_fee_discount.text = "- " + settings?.value
                     layout_total_after_discount.visibility = View.VISIBLE
                     val totalAfterDiscount =
-                            orderResponse!!.order.price +
-                                    orderResponse!!.order.extraStoreFee +
-                                    settings?.value?.toDouble()!! +
+                            (price ?: 0.0) + (extraStoreFee ?: 0.0) + (settings?.value?.toDouble()
+                                    ?: 0.0) + (extraFee ?: 0.0)
 //                        orderResponse!!.order.femaleFee +
-                                    orderResponse!!.order.extraFee
+
                     text_view_sub_total.text = totalAfterDiscount.toString()
 
                 }.await()
@@ -289,9 +383,10 @@ class OrderDetailsActivity :
     private fun initListItems(items: ArrayList<Item>) {
         rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
         orderDetailsAdapter = OrderDetailsAdapter(items, this, this,
-                orderResponse!!.order.orderType)
+                orderType!!)
         rvMainItems?.adapter = orderDetailsAdapter
     }
+
 
     private fun initExtraStoreOrderDetailsList(extraStoresItems: ArrayList<Item>) {
         rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
@@ -299,301 +394,394 @@ class OrderDetailsActivity :
         rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
     }
 
+
+    private fun assignVarsRunning(response: GetDriverOrderStatesResponse?) {
+        try {
+            Log.d("TestingInvv", "assignVarsRunning")
+
+            orderType = response?.response?.order?.orderType?.toInt()
+            pickupGeoLocation = response?.response?.order?.pickupGeoLocation
+            dropOffGeoLocation = response?.response?.order?.dropOffGeoLocation
+            storeId = response?.response?.store?.id
+            deliveryFee = response?.response?.order?.deliveryFee
+            Log.d("TestingInvv", "deliveryfee assigned after " + deliveryFee)
+
+            profilePictureUrl = response?.response?.order?.buyerInfo?.profilePictureUrl
+            orderStatus = response?.response?.order?.orderStatus
+            orderNumber = response?.response?.order?.orderNumber
+            phoneNumber = response?.response?.order?.buyerInfo?.phoneNumber
+            fullName = response?.response?.order?.buyerInfo?.fullName
+            rate = response?.response?.order?.buyerInfo?.rate
+            price = response?.response?.order?.price
+            Log.d("TestingPriceInvv", "price assigned running " + price + " price from api " + response?.response?.order?.price)
+
+            extraStoreFee = response?.response?.order?.extraStoreFee
+            extraFee = response?.response?.order?.extraFee
+            distance = response?.response?.order?.distance
+            pickupLat = response?.response?.order?.pickupLocation?.latitude
+            pickupLng = response?.response?.order?.pickupLocation?.longitude
+            dropoffLat = response?.response?.order?.dropOffLocation?.longitude
+            dropoffLng = response?.response?.order?.dropOffLocation?.longitude
+            paymentType = response?.response?.order?.paymentType
+            deliveryFeeAfterDiscount = response?.response?.order?.deliveryFeeAfterDiscount
+            storeDiscount = response?.response?.order?.storeDiscount
+            storeReceivables = response?.response?.order?.storeReceivables
+            notes = response?.response?.order?.notes
+            finalTotal = response?.response?.order?.finalTotal
+
+        } catch (e: Exception) {
+            Log.d("TestingInvv", "assignVarsRunning catch " + e.localizedMessage)
+
+        }
+    }
+
+    private fun assignVarsOld(response: OldOrderDetails?) {
+        try {
+            orderType = response?.response?.order?.orderType
+            pickupGeoLocation = response?.response?.order?.pickupGeoLocation
+            dropOffGeoLocation = response?.response?.order?.dropOffGeoLocation
+            storeId = response?.response?.order?.storeId
+            deliveryFee = response?.response?.order?.deliveryFee
+            profilePictureUrl = response?.response?.user?.profilePictureUrl
+            orderStatus = response?.response?.order?.orderStatus
+            orderNumber = response?.response?.order?.orderNumber
+            phoneNumber = response?.response?.user?.phoneNumber
+            fullName = response?.response?.user?.fullName
+            rate = response?.response?.user?.rate
+            price = response?.response?.order?.price
+            Log.d("TestingPriceInvv", "price assigned " + price + " price from api " + response?.response?.order?.price)
+            extraStoreFee = response?.response?.order?.extraStoreFee
+            extraFee = response?.response?.order?.extraFee
+            distance = response?.response?.order?.distance
+            pickupLat = response?.response?.order?.pickupLocation?.latitude
+            pickupLng = response?.response?.order?.pickupLocation?.longitude
+            dropoffLat = response?.response?.order?.dropOffLocation?.longitude
+            dropoffLng = response?.response?.order?.dropOffLocation?.longitude
+            paymentType = response?.response?.order?.paymentType
+            deliveryFeeAfterDiscount = response?.response?.order?.deliveryFeeAfterDiscount
+            storeDiscount = response?.response?.order?.storeDiscount
+            storeReceivables = response?.response?.order?.storeReceivables
+            notes = response?.response?.order?.notes
+            finalTotal = response?.response?.order?.finalTotal
+
+        } catch (e: Exception) {
+
+        }
+    }
+
     @SuppressLint("SetTextI18n")
     private fun setUserData() {
+        Log.d("TestingInvv", "setUserData called")
 
-        try {
-            if (orderResponse?.order?.orderType == OrderType.INTEGRATION) {
-                viewModel.getSettings(orderResponse?.order?.storeId
-                        ?: "", IntegrationSettings.CourierFixedDeliveryFees)
+        if (orderType == OrderType.INTEGRATION) {
+            viewModel.getSettings(storeId
+                    ?: "", IntegrationSettings.CourierFixedDeliveryFees)
+            Log.d("TestingInvv", "setUserData order integration")
+
+        }
+
+        //Setting the pickup location initially
+        tvPickUp.text = pickupGeoLocation
+
+        if (orderType != null) {
+            when {
+                orderType.toString() == EXTRA_FEES -> {
+                    hideViews()
+                }
+                orderType.toString() == ORDER_PACKAGE -> {
+                }
+
+                orderType.toString() == SPECIAL_ORDER -> {
+                    hideViews()
+                }
+
+                orderType == OrderType.GROCERY -> {
+                    //overwrite pickup location inCaseOf
+                    tvPickUp.text = getString(R.string.nearest_grocery)
+
+                }
+                orderType == OrderType.PHARMACY -> {
+                    //overwrite pickup location inCaseOf
+                    tvPickUp.text = getString(R.string.nearest_pharmacy)
+
+                }
+            }
+        }
+
+        //maximiaing the height of dashed separator view from/to
+        //in case of the textPickUp lines 3
+        tvPickUp.post({
+            val lineCount: Int = tvPickUp.lineCount
+            when (lineCount) {
+                1 -> {
+                    separator_one_line.visibility = View.VISIBLE
+                    separator_two_lines.visibility = View.GONE
+                    separator_three_lines.visibility = View.GONE
+
+                }
+                2 -> {
+                    separator_one_line.visibility = View.GONE
+                    separator_two_lines.visibility = View.VISIBLE
+                    separator_three_lines.visibility = View.GONE
+
+                }
+                3 -> {
+                    separator_one_line.visibility = View.GONE
+                    separator_two_lines.visibility = View.GONE
+                    separator_three_lines.visibility = View.VISIBLE
+
+                }
             }
 
-            //Setting the pickup location initially
-            tvPickUp.text = orderResponse!!.order.pickupGeoLocation
+        })
 
-            if (orderResponse != null) {
-                if (orderResponse?.order != null && orderResponse?.order?.orderType != null) {
-                    when {
-                        orderResponse!!.order.orderType.toString() == EXTRA_FEES -> {
-                            hideViews()
-                        }
-                        orderResponse!!.order.orderType.toString() == ORDER_PACKAGE -> {
+        when (orderStatus) {
+            OrderStatus.ASSIGNING_DRIVER -> {
+                tv_order_status.text = getString(R.string.order_assiging)
+                image_order_status.setImageResource(R.drawable.vector_delivered)
+            }
+            OrderStatus.CANCELED -> {
+                tv_order_status.text = getString(R.string.order_cancelled)
+                image_order_status.setImageResource(R.drawable.ic_error_red)
+            }
 
-                        }
+            OrderStatus.CANCELED_BY_SYSTEM -> {
+                tv_order_status.text = getString(R.string.order_cancelled_by_system)
+                image_order_status.setImageResource(R.drawable.ic_error_red)
+            }
 
-                        orderResponse!!.order.orderType.toString() == SPECIAL_ORDER -> {
-                            hideViews()
-                        }
+            OrderStatus.DELIVERING -> {
+                tv_order_status.text = getString(R.string.order_delivering)
+                image_order_status.setImageResource(R.drawable.vector_delivered)
+            }
 
+            OrderStatus.SUBMITTED -> {
+                tv_order_status.text = getString(R.string.order_submit)
+                image_order_status.setImageResource(R.drawable.vector_delivered)
+            }
 
-                        orderResponse!!.order.orderType == OrderType.GROCERY -> {
-                            //overwrite pickup location inCaseOf
-                            tvPickUp.text = getString(R.string.nearest_grocery)
+            OrderStatus.DELIVERED -> {
+                tv_order_status.text = getString(R.string.order_delivered)
+                image_order_status.setImageResource(R.drawable.vector_delivered)
+            }
 
-                        }
-                        orderResponse!!.order.orderType == OrderType.PHARMACY -> {
-                            //overwrite pickup location inCaseOf
-                            tvPickUp.text = getString(R.string.nearest_pharmacy)
+            OrderStatus.PICKING_UP -> {
+                tv_order_status.text = getString(R.string.order_picking_up)
+                image_order_status.setImageResource(R.drawable.vector_delivered)
+            }
 
-                        }
-                    }
-                }
+            OrderStatus.DRIVER_ASSIGNED -> {
+                tv_order_status.text = getString(R.string.order_assigned_to_another_driver2)
+                image_order_status.setImageResource(R.drawable.vector_delivered)
+            }
+            else -> {
+                tv_order_status.text = getString(R.string.order_assigned_to_another_driver2)
+                image_order_status.setImageResource(R.drawable.vector_delivered)
+            }
 
-                //maximiaing the height of dashed separator view from/to
-                //in case of the textPickUp lines 3
-                tvPickUp.post({
-                    val lineCount: Int = tvPickUp.lineCount
-                    when (lineCount) {
-                        1 -> {
-                            separator_one_line.visibility = View.VISIBLE
-                            separator_two_lines.visibility = View.GONE
-                            separator_three_lines.visibility = View.GONE
+        }
 
-                        }
-                        2 -> {
-                            separator_one_line.visibility = View.GONE
-                            separator_two_lines.visibility = View.VISIBLE
-                            separator_three_lines.visibility = View.GONE
-
-                        }
-                        3 -> {
-                            separator_one_line.visibility = View.GONE
-                            separator_two_lines.visibility = View.GONE
-                            separator_three_lines.visibility = View.VISIBLE
-
-                        }
-                    }
-
-                })
-
-                when (orderResponse?.order?.orderStatus) {
-                    OrderStatus.ASSIGNING_DRIVER -> {
-                        tv_order_status.text = getString(R.string.order_assiging)
-                        image_order_status.setImageResource(R.drawable.vector_delivered)
-                    }
-                    OrderStatus.CANCELED -> {
-                        tv_order_status.text = getString(R.string.order_cancelled)
-                        image_order_status.setImageResource(R.drawable.ic_error_red)
-                    }
-
-                    OrderStatus.CANCELED_BY_SYSTEM -> {
-                        tv_order_status.text = getString(R.string.order_cancelled_by_system)
-                        image_order_status.setImageResource(R.drawable.ic_error_red)
-                    }
-
-                    OrderStatus.DELIVERING -> {
-                        tv_order_status.text = getString(R.string.order_delivering)
-                        image_order_status.setImageResource(R.drawable.vector_delivered)
-                    }
-
-                    OrderStatus.SUBMITTED -> {
-                        tv_order_status.text = getString(R.string.order_submit)
-                        image_order_status.setImageResource(R.drawable.vector_delivered)
-                    }
-
-                    OrderStatus.DELIVERED -> {
-                        tv_order_status.text = getString(R.string.order_delivered)
-                        image_order_status.setImageResource(R.drawable.vector_delivered)
-                    }
-
-                    OrderStatus.PICKING_UP -> {
-                        tv_order_status.text = getString(R.string.order_picking_up)
-                        image_order_status.setImageResource(R.drawable.vector_delivered)
-                    }
-
-                    OrderStatus.DRIVER_ASSIGNED -> {
-                        tv_order_status.text = getString(R.string.order_assigned_to_another_driver2)
-                        image_order_status.setImageResource(R.drawable.vector_delivered)
-                    }
-                    else -> {
-                        tv_order_status.text = getString(R.string.order_assigned_to_another_driver2)
-                        image_order_status.setImageResource(R.drawable.vector_delivered)
-                    }
-
-                }
-
-                //Setting the order number
-                tvOrderNumber.text = orderResponse?.order?.orderNumber
+        //Setting the order number
+        tvOrderNumber.text = orderNumber
 
 
-                //user image, name and rating
-                if (orderResponse?.user != null) {
-                    if (orderResponse?.user?.fullName != null) {
-                        tvName.text = orderResponse?.user?.fullName
-                        val rating = round(orderResponse?.user?.rate?.toFloat()
-                                ?: 0.0f, 1).toString()
-                        rateBar_rate.rating = rating.toFloat()
+        //user image, name and rating
 
-                    }
+        if (fullName != null) {
+            tvName.text = fullName
+            val rating = round(rate?.toFloat()
+                    ?: 0.0f, 1).toString()
+            rateBar_rate.rating = rating.toFloat()
 
-                    if (orderResponse?.user?.profilePictureUrl != null && orderResponse?.user?.profilePictureUrl?.isNotEmpty() == true) {
-                        val fullPath = imageBaseUrlIdentity + orderResponse?.user?.profilePictureUrl
-                        Picasso.get().load(fullPath).into(ivUserPhoto)
-                    }
-                }
+        }
 
-                //destination
-                tvDestination.text = orderResponse?.order?.dropOffGeoLocation
+        if (profilePictureUrl != null && profilePictureUrl?.isNotEmpty() == true) {
+            val fullPath = imageBaseUrlIdentity + profilePictureUrl
+            Picasso.get().load(fullPath).into(ivUserPhoto)
+        }
 
 
-                //old
-                var calculatedPlaceDistance: BigDecimal? = null
-                if (orderResponse?.order?.price == null || orderResponse?.order?.price == INVOICE_NOT_ISSUED.toDouble()) {
-                    if (orderResponse?.order?.orderStatus in Order.ASSIGNING_DRIVER..Order.Delivering) {
-                        showAddInvoice()
-                    } else {
-                        showPrice(0.0)
-                    }
+        //destination
+        tvDestination.text = dropOffGeoLocation
 
-                } else {
-                    showPrice(orderResponse?.order?.price)
-                }
-                //new
-                if (orderResponse?.order?.price == 0.0) {
-                    tv_order_price.text = getString(R.string.to_be_determined)
-                    fees_currency.visibility = View.GONE
 
-                } else orderResponse?.order?.price.toString()
-                checkIfPriceEqualsMinus(orderResponse?.order?.price)
+        //old
+        var calculatedPlaceDistance: BigDecimal? = null
+        if (price == null || price == INVOICE_NOT_ISSUED.toDouble()) {
+            if (orderStatus in Order.ASSIGNING_DRIVER..Order.Delivering) {
+                showAddInvoice()
+            } else {
+                showPrice(0.0)
+            }
 
-                if (orderResponse?.order?.distance != null) {
+        } else {
+            showPrice(price)
+        }
+        //new
+        if (price == 0.0) {
+            tv_order_price.text = getString(R.string.to_be_determined)
+            fees_currency.visibility = View.GONE
 
-                    calculatedPlaceDistance = round(orderResponse!!.order.distance.toFloat(), 2)
+        } else price.toString()
+        checkIfPriceEqualsMinus(price)
 
-                    //is gone yet - According to
-                    tv_distance_from.text = calculatedPlaceDistance.toString()
-                            .plus(" ")
-                            .plus(getString(R.string.km))
+        if (distance != null) {
+            calculatedPlaceDistance = round(distance?.toFloat() ?: 0.0f, 2)
 
-                    tv_distance_to.text = calculatedPlaceDistance.toString()
-                            .plus(" ")
-                            .plus(getString(R.string.km))
+            //is gone yet - According to
+            tv_distance_from.text = calculatedPlaceDistance.toString()
+                    .plus(" ")
+                    .plus(getString(R.string.km))
 
-                }
+            tv_distance_to.text = calculatedPlaceDistance.toString()
+                    .plus(" ")
+                    .plus(getString(R.string.km))
 
-                if (orderResponse?.order != null && orderResponse?.order?.extraFee ?: 0.0 > 0.0) {
-                    layout_extra_fees_container.visibility = View.VISIBLE
+        }
+
+        if (extraFee ?: 0.0 > 0.0) {
+            layout_extra_fees_container.visibility = View.VISIBLE
 //                    tvExtraFees.text = orderResponse!!.order.extraFee.toString().plus(" ").plus(getString(R.string.sar))
-                    text_extra_fees.text = orderResponse!!.order.extraFee.toString()
-                }
+            text_extra_fees.text = extraFee.toString()
+        }
+
+
+        //new
+        Log.d("TestingInvv", "deliveryFee " + deliveryFee.toString())
+        tv_deliveryFees.text = deliveryFee.toString()
+        Log.d("TestingInvv", "deliveryFee tv text " + tv_deliveryFees.text.toString())
 
 
 
+        storeLatLng = LatLng(pickupLat ?: 0.0,
+                pickupLng ?: 0.0)
+        clientLatLng = LatLng(dropoffLat ?: 0.0,
+                dropoffLng ?: 0.0)
 
-                if (orderResponse?.order != null) {
-                    //new
-                    tv_deliveryFees.text = orderResponse!!.order.deliveryFee.toString()
+        //Showing up the extraStore recyclerView if list is not empty
+        if (extraFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD) {
 
-
-                    storeLatLng = LatLng(orderResponse?.order?.pickupLocation?.latitude ?: 0.0,
-                            orderResponse?.order?.pickupLocation?.longitude ?: 0.0)
-                    clientLatLng = LatLng(orderResponse?.order?.dropOffLocation?.latitude ?: 0.0,
-                            orderResponse?.order?.dropOffLocation?.longitude ?: 0.0)
-
-                    //Showing up the extraStore recyclerView if list is not empty
-                    if (orderResponse?.order?.extraStoreFee.toString() != NO_EXTRA_PRODUCT_ON_ROAD) {
-
-                        //new
-                        text_view_extra_items.visibility = View.VISIBLE
-                        rvExtraStoreItems.visibility = View.VISIBLE
-                        tv_extra_store_fees.text = orderResponse?.order?.extraStoreFee.toString()
-                        text_view_extra_items.visibility = View.VISIBLE
-                        layout_extra_order_fees_container.visibility = View.VISIBLE
+            //new
+            text_view_extra_items.visibility = View.VISIBLE
+            rvExtraStoreItems.visibility = View.VISIBLE
+            tv_extra_store_fees.text = extraStoreFee.toString()
+            text_view_extra_items.visibility = View.VISIBLE
+            layout_extra_order_fees_container.visibility = View.VISIBLE
 
 
-                    }
+        }
 
 
-                    setPayemntText(orderResponse?.order?.paymentType)
+        setPayemntText(paymentType)
 
-                    storeLocationLiveData.postValue(storeLatLng)
-                    clientLocationLiveData.postValue(clientLatLng)
+        storeLocationLiveData.postValue(storeLatLng)
+        clientLocationLiveData.postValue(clientLatLng)
 
-                }
 
-                //there is a discount - new
-                if (orderResponse!!.order.deliveryFeeAfterDiscount != orderResponse!!.order.deliveryFee
-                        && orderResponse!!.order.orderType != OrderType.MERCHANT) {
+        //there is a discount - new
+        if (deliveryFeeAfterDiscount != deliveryFee
+                && orderType != OrderType.MERCHANT) {
 //                    tvCashRequirment.visibility = View.VISIBLE
-                    layout_promo_container.visibility = View.VISIBLE
-                    layout_total_after_discount.visibility = View.VISIBLE
+            layout_promo_container.visibility = View.VISIBLE
+            layout_total_after_discount.visibility = View.VISIBLE
 //                    tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-                    val discount = orderResponse?.order!!.deliveryFee - orderResponse!!.order.deliveryFeeAfterDiscount
-                    text_view_promo_code.text = "- " + (discount).toString()
+            val discount = deliveryFee!! - deliveryFeeAfterDiscount!!
+            text_view_promo_code.text = "- " + (discount).toString()
 
 //                    text_view_promo_code.text = (discount).toString()
-                }
+        }
 
-                //Handling notes view for all types - old and new
-                if (orderResponse?.order?.notes != null && orderResponse!!.order.notes.isNotEmpty()) {
-                    text_view_notes.text = orderResponse?.order?.notes
-                } else
-                    text_view_notes.text = getString(R.string.no_notes)
+        //Handling notes view for all types - old and new
+        if (notes != null && notes?.isNotEmpty() == true) {
+            text_view_notes.text = notes
+        } else
+            text_view_notes.text = getString(R.string.no_notes)
 
-                //recyclers old and new
-                extraStoresItems.clear()
-                orderItems.clear()
-                if (orderResponse?.order?.items != null) {
-                    for (i in orderResponse?.order?.items?.indices!!) {
-                        if (orderResponse!!.order.items[i].isExtra) {
-                            extraStoresItems.add(orderResponse!!.order.items[i])
-                        } else {
-                            orderItems.add(orderResponse!!.order.items[i])
-                        }
-                    }
-                    initListItems(mapItems(orderItems) as ArrayList<Item>)
-                    initExtraStoreOrderDetailsList(mapItems(extraStoresItems) as ArrayList<Item>)
-                }
+        //recyclers old and new
+        if (isRunning)
+            inflateOrderItemsNew()
+        else
+            inflateOrderItems()
 
-                //the total after discount - final total
-                text_view_total_after_discount.text = orderResponse!!.order.finalTotal.toString()
+        //the total after discount - final total
+        text_view_total_after_discount.text = finalTotal.toString()
 
 
-                var orderPrice = orderResponse!!.order.price
-                if (orderPrice == -1.0) {
-                    orderPrice = 0.0
-                }
+        var orderPrice = price
+        if (orderPrice == -1.0) {
+            orderPrice = 0.0
+        }
 
-                //the first total
-                //Adding the sub total for the deliveryPrice + extreFees
-                val totalAfterDiscount =
-                        orderPrice +
-                                orderResponse!!.order.extraStoreFee +
-                                orderResponse!!.order.deliveryFee +
-//                        orderResponse!!.order.femaleFee +
-                                orderResponse!!.order.extraFee
-                text_view_sub_total.text = totalAfterDiscount.toString()
+        //the first total
+        //Adding the sub total for the deliveryPrice + extreFees
+        Log.d("TestingDeliveryFee ", " deliveryFee  assigned " + deliveryFee)
+        val totalAfterDiscount =
+                (orderPrice ?: 0.0) +
+                        (extraStoreFee ?: 0.0) +
+                        (deliveryFee ?: 0.0) +
+                        (extraFee ?: 0.0)
+//                        orderResponse!!.order.femaleFee
+
+        text_view_sub_total.text = totalAfterDiscount.toString()
 
 
-                //handling the toggling among old/new invoice
-                if (orderResponse?.order?.orderType == OrderType.MERCHANT) {
-                    layout_total_after_discount.visibility = View.VISIBLE
+        //handling the toggling among old/new invoice
+        if (orderType == OrderType.MERCHANT) {
+            layout_total_after_discount.visibility = View.VISIBLE
 
 //                    layout_fees_container_merchant.visibility = View.VISIBLE
 
-                    layout_store_discount.visibility = View.VISIBLE
-                    layout_total_after_discount.visibility = View.VISIBLE
-                    tv_store_discount.text = "- " + orderResponse?.order?.storeDiscount.toString()
+            layout_store_discount.visibility = View.VISIBLE
+            layout_total_after_discount.visibility = View.VISIBLE
+            tv_store_discount.text = "- " + storeDiscount.toString()
 
 
-                    layout_cash_to_store.visibility = View.VISIBLE
-                    tv_cash_to_store.text = orderResponse?.order?.storeReceivables.toString()
+            layout_cash_to_store.visibility = View.VISIBLE
+            tv_cash_to_store.text = storeReceivables.toString()
 
 
 //                    if (orderResponse?.order != null) {
 //                        tv_store_discount.text = if (orderResponse?.order?.storeDiscount != 0.0) orderResponse?.order?.storeDiscount.toString() else ""
 //                    }
-                } else {
+        } else {
 //                    layout_fees_container_merchant.visibility = View.GONE
-                    layout_store_discount.visibility = View.GONE
-                    layout_cash_to_store.visibility = View.GONE
+            layout_store_discount.visibility = View.GONE
+            layout_cash_to_store.visibility = View.GONE
 
+        }
+
+
+    }
+
+    private fun inflateOrderItems() {
+        extraStoresItems.clear()
+        orderItems.clear()
+        if (orderResponse?.order?.items != null) {
+            for (i in orderResponse?.order?.items?.indices!!) {
+                if (orderResponse!!.order.items[i].isExtra) {
+                    extraStoresItems.add(orderResponse!!.order.items[i])
+                } else {
+                    orderItems.add(orderResponse!!.order.items[i])
                 }
-
-
             }
-        } catch (e: Exception) {
+            initListItems(mapOldItems(orderItems) as ArrayList<Item>)
+            initExtraStoreOrderDetailsList(mapOldItems(extraStoresItems) as ArrayList<Item>)
+        }
+    }
 
+    private fun inflateOrderItemsNew() {
+        extraStoresItemsNew.clear()
+        orderItemsNew.clear()
+        if (getDriveOrderState?.response?.order?.items != null) {
+            for (i in getDriveOrderState?.response?.order?.items?.indices!!) {
+                if (getDriveOrderState?.response?.order?.items?.get(i)?.isExtra == true) {
+                    extraStoresItemsNew.add(getDriveOrderState?.response?.order?.items?.get(i)!!)
+                } else {
+                    orderItemsNew.add(getDriveOrderState?.response?.order?.items?.get(i)!!)
+                }
+            }
+            initListItems(orderItemsNew)
+            initExtraStoreOrderDetailsList(extraStoresItemsNew)
         }
     }
 
@@ -619,7 +807,7 @@ class OrderDetailsActivity :
 
     }
 
-    fun mapItems(oldItems: MutableList<com.mnasat.nashmi.courier.model.old_order_details.Item>): MutableList<Item> {
+    fun mapOldItems(oldItems: MutableList<com.mnasat.nashmi.courier.model.old_order_details.Item>): MutableList<Item> {
         val newItems: MutableList<Item> = mutableListOf()
         oldItems.forEach {
             val item = Item()
@@ -634,13 +822,28 @@ class OrderDetailsActivity :
         return newItems
     }
 
+    fun mapNewItems(oldItems: MutableList<Item>): MutableList<com.mnasat.nashmi.courier.model.old_order_details.Item> {
+        val newItems: MutableList<com.mnasat.nashmi.courier.model.old_order_details.Item> = mutableListOf()
+        oldItems.forEach {
+            val item = com.mnasat.nashmi.courier.model.old_order_details.Item()
+            item.quantity = it.quantity
+            item.name = it.name
+            item.isExtra = it.extra
+            item.isFromCatalog = it.fromCatalog
+            item.imageUrl = it.imageUrl
+            newItems.add(item)
+        }
+
+        return newItems
+    }
+
     private fun showPrice(number: Double?) {
 
         //new
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
 //        tv_order_price.text = number?.toString()
-        tv_order_price.text = if (number == 0.0) getString(R.string.to_be_determined) else orderResponse?.order?.price.toString()
+        tv_order_price.text = if (number == 0.0) getString(R.string.to_be_determined) else price.toString()
 
 
     }
@@ -711,8 +914,8 @@ class OrderDetailsActivity :
                 onMapReady(map)
             }
             REQUEST_CALL_PERMISSIONS -> if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                if (orderResponse?.user?.phoneNumber != null)
-                    makeCall(this, orderResponse?.user?.phoneNumber.toString())
+                if (phoneNumber != null)
+                    makeCall(this, phoneNumber.toString())
             }
         }
     }

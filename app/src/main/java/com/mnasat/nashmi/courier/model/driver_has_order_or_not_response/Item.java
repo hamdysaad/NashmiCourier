@@ -29,7 +29,7 @@ public class Item implements Serializable
     @SerializedName("isExtra")
     @Expose
     @Nullable
-    private Boolean isExtra;
+     public Boolean isExtra;
 
     public Boolean getFromCatalog() {
         return isFromCatalog;
@@ -42,7 +42,7 @@ public class Item implements Serializable
     @SerializedName("isFromCatalog")
     @Expose
     @Nullable
-    private Boolean isFromCatalog;
+    public Boolean isFromCatalog;
 
     @SerializedName("note")
     @Expose

@@ -90,6 +90,10 @@ public class Order implements Serializable {
     @Nullable
     private Double deliveryFee;
 
+    public void setBuyerInfo(@Nullable User buyerInfo) {
+        this.buyerInfo = buyerInfo;
+    }
+
     @SerializedName("buyerInfo")
     @Expose
     @Nullable

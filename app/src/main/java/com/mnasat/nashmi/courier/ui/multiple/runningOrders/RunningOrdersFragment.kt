@@ -183,7 +183,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClickBill(pos: Int) {
-        (activity as MainActivity).navigateToOrderDetailsActivity(orders.get(pos).id ?: "")
+        (activity as MainActivity).navigateToOrderDetailsActivity(orders.get(pos).id ?: "", true)
 
     }
 

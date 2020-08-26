@@ -168,7 +168,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             DRIVER_HAS_ORDER_ASSIGNED ->
                 Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
 
-            DRIVER_DOESNT_HAVE_ORDER -> navigateToOrderDetailsActivity(orderId)
+            DRIVER_DOESNT_HAVE_ORDER -> navigateToOrderDetailsActivity(orderId, false)
 
         }
     }
@@ -1393,8 +1393,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         return true
     }
 
-    fun navigateToOrderDetailsActivity(id: String) {
-        startActivity(Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, id))
+    fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
+        startActivity(Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, id).putExtra(IS_RUNNING, isRunning))
     }
 
     fun navigateToPutPriceFragment(id: String?) {
