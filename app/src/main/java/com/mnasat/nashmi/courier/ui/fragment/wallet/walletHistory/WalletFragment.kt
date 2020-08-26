@@ -6,7 +6,6 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,9 +13,7 @@ import android.view.Window
 import android.widget.Button
 import androidx.activity.addCallback
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
@@ -30,11 +27,8 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.AvailableServicesDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
-import com.mnasat.nashmi.courier.utilis.ARG_TRANASCTION_DETAILS
-import com.mnasat.nashmi.courier.utilis.AnimationsUtils
+import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.DateUtils.getMonthName
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.doToast
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import kotlinx.android.synthetic.main.fragment_wallet.*
 import kotlinx.android.synthetic.main.layout_wallet_main_content.*
@@ -46,8 +40,9 @@ import java.net.UnknownHostException
 
 class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener {
 
+    var availableServicesDialog = AvailableServicesDialog()
     private lateinit var rvHistory: RecyclerView
-    private var adapterHistory: TransactionHistoryAdapter ? = null
+    private var adapterHistory: TransactionHistoryAdapter? = null
     var transactions: MutableList<Any> = mutableListOf()
     private lateinit var rootView: View
     private var isExpanded: Boolean = false
@@ -78,6 +73,8 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
 
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
+            updateWalletValue(it.response.balance)
+
             walletValue = it.response.balance
             tv_wallet_value_wallet_main.text = walletValue.toString()
 
@@ -169,7 +166,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
     private fun observeBanksResponse() {
         model.banksResponse.observe(viewLifecycleOwner, Observer {
-            btnWithdraw.isEnabled = true
+
 
             Timber.e("observeBanksResponse: ")
 
@@ -188,12 +185,15 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 showNotAvailableDialog()
                 return@Observer
             }
-            AvailableServicesDialog().showDialog(requireActivity(), ncb, stc)
 
+            availableServicesDialog.showDialog(requireActivity(), ncb, stc)
+
+
+            btnWithdraw.isEnabled = true
         })
         model.banksResponseError.observe(viewLifecycleOwner, Observer {
-            btnWithdraw.isEnabled = true
             context?.let { it1 -> doToast(it1, getString(it)) }
+            btnWithdraw.isEnabled = true
         })
     }
 

@@ -88,6 +88,7 @@ class AvailableServicesDialog {
 
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         if (!activity.isFinishing)
+            if(!dialog?.isShowing!!)
             dialog?.show()
     }
 }

@@ -320,16 +320,15 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     }
 
     private fun navigateToHome(orderId: String) {
-
         if (activity is MainActivity) {
             (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId)
         }
     }
 
-   /* override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        Timber.e("onRequestPermissionsResult")
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    }*/
+    }
 
 
     override fun onAttach(context: Context) {

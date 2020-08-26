@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
@@ -13,6 +12,7 @@ import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_FAILED
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewMode
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
 import com.mnasat.nashmi.courier.utilis.hideBankAccountNumber
+import com.mnasat.nashmi.courier.utilis.updateWalletValue
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.view.*
 import kotlinx.android.synthetic.main.item_bank_accounts.view.tvAccountNumber
@@ -37,10 +38,13 @@ class ConfirmTransactionFragment : BaseFragment() {
     private var walletValue: Double = 0.0
     var amount = ""
     var chosenBank: Item? = null
-    private val mainActivityViewModel : MainActivityViewModel by viewModel()
+    private val mainActivityViewModel: MainActivityViewModel by viewModel()
     private val walletViewModel by viewModel<WalletViewModel>()
     var showDialog = false
     lateinit var rootview: View
+
+    val sharedViewModel by viewModel<SharedViewModel>()
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         getPassedArgs()
@@ -54,11 +58,14 @@ class ConfirmTransactionFragment : BaseFragment() {
     private fun observeClaimResponse() {
         walletViewModel.claimResponse.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
+            btnTransfer.isEnabled = true
+
             showDialog = true
             getDriverBalance()
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
+            btnTransfer.isEnabled = true
             activity?.let { it1 -> ClaimResponseDialog().showDialog(activity = it1, amount = null, remaining = null, type = CLAIM_FAILED, errorString = it) }
 
         })
@@ -78,6 +85,7 @@ class ConfirmTransactionFragment : BaseFragment() {
         }
         rootview.btnTransfer.setOnClickListener {
             if (validate()) {
+                btnTransfer.isEnabled = false
                 GlobalScope.launch(Dispatchers.Main) {
                     walletViewModel.claimMoney(request)
                 }
@@ -106,7 +114,7 @@ class ConfirmTransactionFragment : BaseFragment() {
             rootview.etAmount.error = context?.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
-        if (Integer.parseInt(rootview.etAmount.text.toString()) == 0 ) {
+        if (Integer.parseInt(rootview.etAmount.text.toString()) == 0) {
             rootview.etAmount.error = context?.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
@@ -146,6 +154,8 @@ class ConfirmTransactionFragment : BaseFragment() {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
                 if (it.response != null) {
+                    updateWalletValue(it.response.balance)
+
                     rootview.tv_wallet_value_wallet_main.text = it.response.balance.toString()
                     walletValue = it.response.balance
                 }

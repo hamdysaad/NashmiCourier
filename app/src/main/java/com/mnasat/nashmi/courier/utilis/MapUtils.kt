@@ -242,10 +242,13 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
 }
 
 
-fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String, activity: Activity) {
+fun loadNavigationView(sourceLat: String?, sourceLng: String?, destinationLat: String, destinationLng: String, activity: Activity) {
     try {
 
-        val uri = """http://maps.google.com/maps?saddr=$sourceLat,$sourceLng&daddr=$destinationLat,$destinationLng"""
+        val sourseAddress =  if(sourceLat.isNullOrBlank() || sourceLng.isNullOrBlank()) "" else "saddr=$sourceLat,$sourceLng&"
+        val distinationAddtess = "daddr=$destinationLat,$destinationLng"
+
+        val uri = """http://maps.google.com/maps?${sourseAddress+distinationAddtess}"""
         //  val uri = """http://maps.google.com/maps?daddr=$destinationLat,$destinationLng"""
         val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
         mapIntent.setPackage("com.google.android.apps.maps")

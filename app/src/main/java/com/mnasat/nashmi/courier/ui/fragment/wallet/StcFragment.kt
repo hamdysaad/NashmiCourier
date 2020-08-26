@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.BottomDialogConfirmationDialog
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_FAILED
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
@@ -18,6 +19,7 @@ import com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ClaimType
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.utilis.updateWalletValue
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.Dispatchers
@@ -27,6 +29,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class StcFragment : BaseFragment() {
 
+    val claimResponseDialog = ClaimResponseDialog()
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
     private val walletViewModel by viewModel<WalletViewModel>()
     private lateinit var rootview: View
@@ -34,6 +37,7 @@ class StcFragment : BaseFragment() {
     var showDialog = false
     var phoneNumber = ""
     var comfirmPhoneNumber = ""
+    val sharedViewModel by viewModel<SharedViewModel>()
 
     private var walletValue: Double = 0.0
 
@@ -55,18 +59,20 @@ class StcFragment : BaseFragment() {
 
 
                 activity?.let { activity ->
-
+                    btnTransferStc.isEnabled = false
                     BottomDialogConfirmationDialog.showDialog(
-                            activity = activity ,
+                            activity = activity,
                             icon = R.drawable.ic_stc,
-                            title =  activity.getString(R.string.withdraw_confirmation_title),
-                            description = String.format(activity.getString(R.string.withdraw_confirmation_desc) ,  rootview.etAmountStc.text.toString() ,  rootview.etPhoneNumberStc.text.toString()),
+                            title = activity.getString(R.string.withdraw_confirmation_title),
+                            description = String.format(activity.getString(R.string.withdraw_confirmation_desc), rootview.etAmountStc.text.toString(), rootview.etPhoneNumberStc.text.toString()),
                             onYesClickCallback = {
                                 GlobalScope.launch(Dispatchers.Main) {
                                     walletViewModel.claimMoney(request)
                                 }
                             },
-                            onNoClickCallback = {}
+                            onNoClickCallback = {
+                                btnTransferStc.isEnabled = true
+                            }
                     )
                 }
             }
@@ -76,6 +82,7 @@ class StcFragment : BaseFragment() {
     private fun getWalletValue() {
         mainActivityViewModel.getBalance()
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
+            updateWalletValue(it.response.balance)
             walletValue = it.response.balance
             tv_wallet_value_wallet_stc.text = walletValue.toString()
         })
@@ -85,12 +92,16 @@ class StcFragment : BaseFragment() {
         walletViewModel.claimResponse.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             showDialog = true
+            btnTransferStc.isEnabled = true
+
             getDriverBalance()
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
-            ClaimResponseDialog().showDialog(activity = activity, amount = null, remaining = null, type = CLAIM_FAILED, errorString = it
+            claimResponseDialog.showDialog(activity = activity, amount = null, remaining = null, type = CLAIM_FAILED, errorString = it
                     ?: context?.getString(R.string.incorrect_phone_number))
+            btnTransferStc.isEnabled = true
+
         })
     }
 
@@ -161,13 +172,14 @@ class StcFragment : BaseFragment() {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
                 if (it.response != null) {
+                    updateWalletValue(it.response.balance)
                     rootview.tv_wallet_value_wallet_stc.text = it.response.balance.toString()
                     walletValue = it.response.balance
                 }
 
                 try {
                     if (showDialog) {
-                        ClaimResponseDialog().showDialog(activity = activity, amount = etAmountStc.text.toString(), remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null)
+                        claimResponseDialog.showDialog(activity = activity, amount = etAmountStc.text.toString(), remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null)
                         showDialog = false
                     }
                 } catch (e: Exception) {
