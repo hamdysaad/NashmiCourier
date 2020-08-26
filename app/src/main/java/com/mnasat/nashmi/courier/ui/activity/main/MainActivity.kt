@@ -20,14 +20,12 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.viewModels
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
@@ -48,14 +46,12 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
-import com.mnasat.nashmi.courier.model.side_menu.MenuModel
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.revamp.order.OrderContants
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
@@ -91,7 +87,6 @@ import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
-import com.mnasat.nashmi.courier.ui.activity.PersistantViewModel
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
@@ -150,7 +145,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
-    val persistantViewModel by viewModels<PersistantViewModel>()
     val authViewModel by viewModel<AuthViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     val orderProcessViewModel: OrderProcessViewModel by viewModel()
@@ -568,7 +562,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         GlobalScope.launch(Dispatchers.Main) {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
-                persistantViewModel.updateWalletValue(it.response.balance)
+                updateWalletValue(it.response.balance)
+                Log.d("TestingWalletValue ", "Main "+it.response.balance.toString())
                 walletValue = it.response.balance
                 navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
                         .plus("  ")

@@ -10,7 +10,6 @@ import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -30,7 +29,6 @@ import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.ui.activity.PersistantViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
@@ -57,7 +55,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private var map: GoogleMap? = null
     private var currentLatLng: LatLng? = null
     val sharedViewModel by viewModel<SharedViewModel>()
-    val persistantViewModel by activityViewModels<PersistantViewModel>()
 
     val model by viewModel<MapOrderDetailsViewModel>()
 
@@ -443,7 +440,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 return@checkInternetConnection
             }
 
-            if (persistantViewModel.walletValueLiveData.value ?: 0.0 <= -100.0) {
+            if (walletValueLiveData.value ?: 0.0 <= -100.0) {
                 DisallowedToAcceptOrderDialog().showDialog(requireActivity())
                 return@checkInternetConnection
             }
