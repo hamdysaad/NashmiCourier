@@ -12,6 +12,7 @@ import org.koin.core.module.Module
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.appModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.repoModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.viewModelModule
+import com.mnasat.nashmi.courier.utilis.logOut
 
 
 import timber.log.Timber
@@ -35,6 +36,7 @@ open class AppBase : App() {
     override fun getLogoutCallback(): LogoutCallback {
        return object : LogoutCallback{
            override fun onLogout() {
+               logOut()
            }
 
        }
