@@ -18,6 +18,7 @@ import android.graphics.Bitmap
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
@@ -32,6 +33,7 @@ import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
 import kotlinx.android.synthetic.main.toolbar_signup.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
@@ -39,6 +41,8 @@ import java.io.File
 import java.io.FileNotFoundException
 
 class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListener {
+
+    val auth by inject<Auth>()
 
     override fun regionCities(regionObject: RegionResponse, position: Int, type: Int) {
         if (type == 1) {
@@ -209,8 +213,16 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
                 NashmiApplication.accessToken = driverStatusResponse!!.response.access_token
                 NashmiApplication.refreshToken = driverStatusResponse.response.refreshToken
-                FastSave.getInstance().saveString(USER_ACCESS_TOKEN, driverStatusResponse!!.response.access_token)
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN, driverStatusResponse?.response.access_token)
                 FastSave.getInstance().saveString(REFRESH_TOKEN, driverStatusResponse.response.refreshToken)
+
+                //Save Access token
+                auth.saveAuthData(auth.getAuthData()?.also {
+                    it.accessToken  = driverStatusResponse?.response.access_token
+                    it.refreshToken  = driverStatusResponse?.response.refreshToken
+                })
+
+
 
                 val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 

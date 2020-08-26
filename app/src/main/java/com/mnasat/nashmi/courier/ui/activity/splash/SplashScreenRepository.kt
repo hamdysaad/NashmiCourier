@@ -55,11 +55,6 @@ class SplashScreenRepository : KoinComponent {
                     override fun onNext(response: Response<LoginResponse>) {
                         val statusCode = response.code()
                         if (statusCode == 200) {
-                            //Save Access token
-//                            auth.saveAuthData(auth.getAuthData()?.also {
-//                                it.accessToken  = response.body()?.response?.access_token
-//                                it.refreshToken  = response.body()?.response?.access_token
-//                            })
                             responseListener.onSuccess(response)
                         } else if (statusCode == 400 || statusCode == 401) {
                             Log.d("SplashScreen", "" + FastSave.getInstance().getString(IS_TOKEN_REFRESHED, ""))

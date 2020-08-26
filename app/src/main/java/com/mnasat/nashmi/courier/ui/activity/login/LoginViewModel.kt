@@ -85,11 +85,13 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) ,
                         Log.d("LoginViewModel", "refresh token: " + loginResponse.response.refreshToken)
 
 
-                        //Save access token
+                        //Save Access token
                         auth.saveAuthData(auth.getAuthData()?.also {
                             it.accessToken  = loginResponse.response.access_token
                             it.refreshToken  = loginResponse.response.refreshToken
                         })
+
+
 
                         isLogin.value = loginResponse.message
                         observableLoginResponse.value = loginResponse

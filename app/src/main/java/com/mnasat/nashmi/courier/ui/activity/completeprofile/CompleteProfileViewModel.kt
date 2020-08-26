@@ -103,6 +103,14 @@ class CompleteProfileViewModel : ViewModel() , KoinComponent {
                     FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.accessToken)
                     FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
                     FastSave.getInstance().saveBoolean(IS_PROFILE_COMPLETED,true)
+
+                    //Save Access token
+                    auth.saveAuthData(auth.getAuthData()?.also {
+                        it.accessToken  = baseResponse.response.accessToken
+                        it.refreshToken  = baseResponse.response.refreshToken
+                    })
+
+
                 }
                 state.value = baseResponse.status
                 message.value = baseResponse.message

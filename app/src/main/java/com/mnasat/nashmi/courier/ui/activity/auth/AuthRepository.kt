@@ -54,12 +54,6 @@ class AuthRepository : KoinComponent {
                         val userPasswordResponse = response.body()
                         when {
                             response.isSuccessful ->  {
-
-                                //Save Access token
-                                auth.saveAuthData(auth.getAuthData()?.also {
-                                    it.accessToken  = userPasswordResponse?.response?.accessToken
-                                    it.refreshToken  = userPasswordResponse?.response?.refreshToken
-                                })
                                 _userPasswordResponseLiveData.postValue(userPasswordResponse)
                             }
                             else -> _errorMessageLiveData.postValue(userPasswordResponse?.message)
@@ -167,13 +161,6 @@ class AuthRepository : KoinComponent {
                         val validatePhoneNumberResponse = response.body()
                         when {
                             response.isSuccessful -> {
-
-                                //Save Access token
-                                auth.saveAuthData(auth.getAuthData()?.also {
-                                    it.accessToken  = validatePhoneNumberResponse?.response?.accessToken
-                                    it.refreshToken  = validatePhoneNumberResponse?.response?.refreshToken
-                                })
-
                                 _changePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
                             }
                             else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
@@ -208,13 +195,6 @@ class AuthRepository : KoinComponent {
                         val validatePhoneNumberResponse = response.body()
                         when {
                             response.isSuccessful -> {
-
-                                //Save Access token
-                                auth.saveAuthData(auth.getAuthData()?.also {
-                                    it.accessToken  = validatePhoneNumberResponse?.response?.access_token
-                                    it.refreshToken  = validatePhoneNumberResponse?.response?.refreshToken
-                                })
-
                                 newChangePhoneLiveData.postValue(validatePhoneNumberResponse)
                             }
                             else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
@@ -256,13 +236,6 @@ class AuthRepository : KoinComponent {
                         val validatePhoneNumberResponse = response.body()
                         when {
                             response.isSuccessful -> {
-
-                                //Save Access token
-                                auth.saveAuthData(auth.getAuthData()?.also {
-                                    it.accessToken  = validatePhoneNumberResponse?.response?.accessToken
-                                    it.refreshToken  = validatePhoneNumberResponse?.response?.refreshToken
-                                })
-
                                 _forgetPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
                             }
                             else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
@@ -333,13 +306,6 @@ class AuthRepository : KoinComponent {
                         val changePasswordResponse = response.body()
                         when {
                             response.isSuccessful -> {
-
-                                //Save Access token
-                                auth.saveAuthData(auth.getAuthData()?.also {
-                                    it.accessToken  = changePasswordResponse?.response?.accessToken
-                                    it.refreshToken  = changePasswordResponse?.response?.refreshToken
-                                })
-
                                 _changePasswordResponseLiveData.postValue(changePasswordResponse)
                             }
                             else -> _errorMessageLiveData.postValue(changePasswordResponse?.message)
@@ -376,13 +342,6 @@ class AuthRepository : KoinComponent {
                         val changePasswordResponse = response.body()
                         when {
                             response.isSuccessful -> {
-
-                                //Save Access token
-                                auth.saveAuthData(auth.getAuthData()?.also {
-                                    it.accessToken  = changePasswordResponse?.response?.accessToken
-                                    it.refreshToken  = changePasswordResponse?.response?.refreshToken
-                                })
-
                                 _loginWithPasswordResponseLiveData.postValue(changePasswordResponse)
                             }
                             else -> _errorMessageLiveData.postValue(changePasswordResponse?.message)

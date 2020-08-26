@@ -1,13 +1,18 @@
 package com.mnasat.nashmi.courier.utilis
 
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import java.io.IOException
 import okhttp3.Authenticator
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.Route
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 
-class TokenAuthenticator : Authenticator {
+class TokenAuthenticator : Authenticator , KoinComponent {
+
+    val auth by inject<Auth>()
 
     companion object {
         var tokenAuthenticator: TokenAuthenticator? = null
@@ -27,7 +32,7 @@ class TokenAuthenticator : Authenticator {
             if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNotEmpty()) {
 //                refreshToken()
              //   if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
-                    syncRefreshToken()
+                    syncRefreshToken(auth)
 
                     return response.request().newBuilder()
                             .addHeader("Authorization", "Bearer " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
