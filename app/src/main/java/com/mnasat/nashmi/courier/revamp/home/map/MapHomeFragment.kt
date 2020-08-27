@@ -32,12 +32,8 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
-import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
-import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
-import kotlinx.android.synthetic.main.item_queue_order.view.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
@@ -131,7 +127,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             clientProfilePic = identityURL + user.profilePictureUrl
         }
 
-        tvTotalCost.text = orderModel.finalTotal?.toString()
+        tvTotalCost.text = if (orderModel.orderType == OrderType.INTEGRATION) orderModel.deliveryFee.toString() else orderModel.finalTotal?.toString()
 
         if (orderModel.distance != null) {
             val calculatedPlaceDistance = round(orderModel.distance.toFloat(), 1)

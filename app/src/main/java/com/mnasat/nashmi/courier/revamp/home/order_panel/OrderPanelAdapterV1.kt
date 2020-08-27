@@ -42,7 +42,7 @@ class OrderPanelAdapterV1(
             tvNameQueueItem.text = item?.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
-            tvDeliveryFee.text = item?.finalTotal?.toString()
+            tvDeliveryFee.text =  if(item?.orderType == OrderType.INTEGRATION) item.deliveryFee?.toString() else  item?.finalTotal?.toString()
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
             ll_integration_determined_later.setOnClickListener {
