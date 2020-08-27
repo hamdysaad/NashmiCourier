@@ -38,11 +38,15 @@ class OrderPanelAdapterV1(
                 ivStore.setImageResource(R.drawable.bask)
                 ll_dropoff_distance.visibility = View.GONE
                 ll_integration_determined_later.visibility = View.VISIBLE
+            } else {
+                ivStore.setImageResource(R.drawable.ic_store_location)
+                ll_dropoff_distance.visibility = View.GONE
+                ll_integration_determined_later.visibility = View.GONE
             }
             tvNameQueueItem.text = item?.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
-            tvDeliveryFee.text =  if(item?.orderType == OrderType.INTEGRATION) item.deliveryFee?.toString() else  item?.finalTotal?.toString()
+            tvDeliveryFee.text = if (item?.orderType == OrderType.INTEGRATION) item.deliveryFee?.toString() else item?.finalTotal?.toString()
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
             ll_integration_determined_later.setOnClickListener {
@@ -101,9 +105,9 @@ class OrderPanelAdapterV1(
                     ivOrderSeparator.setImageResource(R.drawable.ic_garcey_item)
                 }
 
-                else -> {
+                OrderType.INTEGRATION, OrderType.NORMAL -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.white))
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.black))
                 }
 
             }

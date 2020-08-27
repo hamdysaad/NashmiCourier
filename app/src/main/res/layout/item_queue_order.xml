@@ -416,8 +416,7 @@
 
             <LinearLayout
                 android:gravity="center"
-
-                android:background="@drawable/ic_rectangle_cost"
+                android:layout_marginStart="35dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
@@ -456,13 +455,6 @@
 
             </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:text="@string/all_delivery_values_is_yours"
-                android:textColor="@color/mango_tango"
-                android:textSize="10sp" />
 
             <View
                 android:layout_width="2dp"
