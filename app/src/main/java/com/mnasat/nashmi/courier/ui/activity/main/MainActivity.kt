@@ -56,12 +56,9 @@ import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderContants
-<<<<<<< HEAD
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
-=======
->>>>>>> c9ff62d920fe16b1ec1e48721369c5166f6410f4
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
@@ -164,7 +161,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private var walletValue: Double = 0.0
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
-
 
     override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
         when (type) {
@@ -468,7 +464,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun detectCurrentLocation() {
         fusedLocation = FusedLocation(this)
-        fusedLocation?.getLocation {  }
+        fusedLocation?.getLocation { }
     }
 
     private fun addObserve() {
@@ -499,7 +495,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         model.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response!!
 
-            Log.e(TAG, "loadInitialAPI: ${it.response.compensationFeature}"  )
+            Log.e(TAG, "loadInitialAPI: ${it.response.compensationFeature}")
 
             //For testing if it true
 //            it.response.compensationFeature = true
@@ -581,7 +577,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
                 updateWalletValue(it.response.balance)
-                Log.d("TestingWalletValue ", "Main "+it.response.balance.toString())
+                Log.d("TestingWalletValue ", "Main " + it.response.balance.toString())
                 walletValue = it.response.balance
                 navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
                         .plus("  ")

@@ -37,7 +37,6 @@ android {
         }
     }
 
-
     lintOptions {
         abortOnError false
     }
@@ -319,6 +318,7 @@ dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
 
     implementation 'com.github.nkzawa:socket.io-client:0.6.0'
+
 }
 
 
