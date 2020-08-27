@@ -66,10 +66,13 @@ class WalletViewModel : ViewModel() {
     }
 
 
-    internal val banksResponse = MutableLiveData<AvailableClaimsResponse>()
+
     internal val banksResponseError = MutableLiveData<Int>()
 
-    fun getAvailableClaims() {
+    fun getAvailableClaims(): MutableLiveData<AvailableClaimsResponse> {
+
+        val banksResponse = MutableLiveData<AvailableClaimsResponse>()
+
         viewModelScope.launch {
             when (val response = repo.getAvailableClaims()) {
                 is APICallResult.Success<*> -> {
@@ -82,5 +85,7 @@ class WalletViewModel : ViewModel() {
                 }
             }
         }
+
+        return banksResponse
     }
 }

@@ -20,8 +20,11 @@ import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentWalletBinding
 import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
+import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
@@ -38,13 +41,13 @@ import timber.log.Timber
 import java.net.UnknownHostException
 
 
-class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener {
+class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), TransactionHistoryAdapter.OnItemClickListener {
 
-    var availableServicesDialog = AvailableServicesDialog()
+
+    private var availableServicesDialog: AvailableServicesDialog? = null
     private lateinit var rvHistory: RecyclerView
     private var adapterHistory: TransactionHistoryAdapter? = null
     var transactions: MutableList<Any> = mutableListOf()
-    private lateinit var rootView: View
     private var isExpanded: Boolean = false
     private var walletValue: Double = 0.0
     val model by viewModel<WalletViewModel>()
@@ -60,30 +63,26 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
     var stc: ClaimResponse? = null
 
 
-    @SuppressLint("WrongConstant")
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        rootView = inflater.inflate(R.layout.fragment_wallet, container, false)
-        emptyView = rootView.findViewById(R.id.transactionHistoryEmptyView)
-        return rootView
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+
+        initBottomDialogWithdraw()
 
 
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
             updateWalletValue(it.response.balance)
 
             walletValue = it.response.balance
-            tv_wallet_value_wallet_main.text = walletValue.toString()
+
+            binding.balanceValue =  walletValue
 
         })
         observeBanksResponse()
 
         btnWithdraw.setOnClickListener {
-            doRequest()
-            btnWithdraw.isEnabled = false
+            showBottomDialogWithdraw()
         }
 
 
@@ -159,14 +158,23 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         })
     }
 
-    private fun doRequest() {
-        Timber.e("doRequest: step1")
-        model.getAvailableClaims()
+    private fun initBottomDialogWithdraw() {
+        availableServicesDialog = AvailableServicesDialog(requireActivity(), ncb, stc)
     }
 
-    private fun observeBanksResponse() {
-        model.banksResponse.observe(viewLifecycleOwner, Observer {
+    private fun showBottomDialogWithdraw() {
+        if(availableServicesDialog?.dialog?.isShowing == true) return
 
+
+        doRequest()
+    }
+
+    private fun doRequest() {
+        Timber.e("doRequest: step1")
+        showDialogLoading()
+        model.getAvailableClaims().observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
 
             Timber.e("observeBanksResponse: ")
 
@@ -185,15 +193,14 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
                 showNotAvailableDialog()
                 return@Observer
             }
-
-            availableServicesDialog.showDialog(requireActivity(), ncb, stc)
-
-
-            btnWithdraw.isEnabled = true
+            availableServicesDialog?.showDialog()
         })
+    }
+
+    private fun observeBanksResponse() {
         model.banksResponseError.observe(viewLifecycleOwner, Observer {
+            hideDialogLoading()
             context?.let { it1 -> doToast(it1, getString(it)) }
-            btnWithdraw.isEnabled = true
         })
     }
 
@@ -280,7 +287,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
     @SuppressLint("WrongConstant")
     private fun displayAllTransactionHistory() {
-        rvHistory = rootView.findViewById(R.id.rv_transaction_history) as RecyclerView
+        rvHistory = binding.layoutWalletTransaction.rvTransactionHistory
         rvHistory.setHasFixedSize(true)
         rvHistory.layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
         adapterHistory = context?.let { TransactionHistoryAdapter(it, transactions, this) }
@@ -297,7 +304,7 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
         }
 
         val adapterRecent = context?.let { TransactionHistoryAdapter(it, recentTransactions, this) }
-        val rvRecent = rootView.findViewById(R.id.rv_recent_transaction) as AnimatedRecyclerView
+        val rvRecent = binding.layoutWalletMain.rvRecentTransaction
         rvRecent.adapter = adapterRecent
         adapterRecent?.notifyDataSetChanged()
         rvRecent.scheduleLayoutAnimation()
@@ -340,5 +347,10 @@ class WalletFragment : Fragment(), TransactionHistoryAdapter.OnItemClickListener
 
 
     }
+
+    override val layoutRes: Int
+        get() = R.layout.fragment_wallet
+
+    override fun initUI(savedInstanceState: Bundle?) {}
 
 }
