@@ -500,17 +500,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             //For testing if it true
 //            it.response.compensationFeature = true
 
-            //If compensationFeature is true
-            if (it.response.compensationFeature) {
 
-                //Getting the main nav header menu
-                val mainNavMenu: Menu = nav_view.menu
-                //Getting the compensationFeature menu item
-                val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
-                //Setting the visibility of the menu item
-                compensationFeatureMenuItem.isVisible = it.response.compensationFeature
+            //Getting the main nav header menu
+            val mainNavMenu: Menu = nav_view.menu
+            //Getting the compensationFeature menu item
+            val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
+            //Setting the visibility of the menu item
+            compensationFeatureMenuItem.isVisible = it.response.compensationFeature
 
-            }
 
         })
 
