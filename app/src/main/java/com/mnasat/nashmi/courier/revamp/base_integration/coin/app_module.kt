@@ -22,10 +22,10 @@ val appModule: Module = module {
 
 
     single { ApiServiceFactory.getService<ApiService>( AppAPIConfig(get () , get() , get() , get() , get() ,get())) }//ApiService
-    single { ContextProviders.getInstance() }//ContextProvidersd
-    single { NetworkModule().loggingInterceptor() }//loggingInterceptor
-    single { NetworkModule().dispatcher() }//dispatcher
-    single { NetworkModule().gson() }//Gson
+//    single { ContextProviders.getInstance() }//ContextProvidersd
+//    single { NetworkModule().loggingInterceptor() }//loggingInterceptor
+//    single { NetworkModule().dispatcher() }//dispatcher
+//    single { NetworkModule().gson() }//Gson
     single { NetworkModule().remoteConfig() }//FirebaseRemoteConfig
     single { NetworkModule().cheExpiration(get()) }//cheExpiration
     single { Auth(get ()) }

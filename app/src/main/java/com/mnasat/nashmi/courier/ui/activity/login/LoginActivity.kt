@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
@@ -22,10 +23,13 @@ import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.sign_in_layout.*
 import org.json.JSONObject
+import org.koin.android.ext.android.inject
 import java.util.*
 
 
 class LoginActivity : BaseActivity() {
+
+    val auth by inject<Auth>()
 
     private val TAG = "LoginActivity"
     private var countryCode: String? = ""
@@ -172,10 +176,18 @@ class LoginActivity : BaseActivity() {
 
             PrefsUtils.setUserInfo(user, this)
 
-            NashmiApplication.accessToken = it!!.response.access_token
+            NashmiApplication.accessToken = it.response.access_token
             NashmiApplication.refreshToken = it.response.refreshToken
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it!!.response.access_token)
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+
+            //Save Access token
+            auth.saveAuthData(auth.getAuthData()?.also { auth ->
+                auth.accessToken  = it.response.access_token
+                auth.refreshToken  = it.response.refreshToken
+            })
+
+
         })
     }
 

@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.utilis
 
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
@@ -13,7 +14,7 @@ import retrofit2.Response
 
 
 @Synchronized
-fun refreshToken() {
+fun refreshToken(auth: Auth) {
     var oldAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 
     var baseResponse: LoginResponse
@@ -42,6 +43,12 @@ fun refreshToken() {
                         if (oldAccessToken != baseResponse.response.access_token) {
                             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
                             FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+                            //Save Access token
+                            auth.saveAuthData(auth.getAuthData()?.also {
+                                it.accessToken  = baseResponse.response.access_token
+                                it.refreshToken  = baseResponse.response.refreshToken
+                            })
+
                         } else {
                             logOut()
                             return
@@ -68,7 +75,7 @@ fun refreshToken() {
 
 
 @Synchronized
-fun refreshToken(responseListener: ResponseListener) {
+fun refreshToken(responseListener: ResponseListener , auth : Auth) {
     var oldAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 
     var baseResponse: LoginResponse
@@ -100,7 +107,16 @@ fun refreshToken(responseListener: ResponseListener) {
                         if (oldAccessToken != baseResponse.response.access_token) {
                             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
                             FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+
+                            //Save Access token
+                            auth.saveAuthData(auth.getAuthData()?.also {
+                                it.accessToken  = baseResponse.response.access_token
+                                it.refreshToken  = baseResponse.response.refreshToken
+                            })
+
+
                             responseListener.onSuccess(refreshResponse)
+
                         } else {
                             logOut()
                             return
@@ -134,7 +150,7 @@ fun logOut() {
 }
 
 @Synchronized
-fun syncRefreshToken() {
+fun syncRefreshToken(auth : Auth) {
     var oldAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
 
     var baseResponse: LoginResponse
@@ -151,6 +167,12 @@ fun syncRefreshToken() {
                 if (oldAccessToken != baseResponse.response.access_token) {
                     FastSave.getInstance().saveString(USER_ACCESS_TOKEN, baseResponse.response.access_token)
                     FastSave.getInstance().saveString(REFRESH_TOKEN, baseResponse.response.refreshToken)
+                    //Save Access token
+                    auth.saveAuthData(auth.getAuthData()?.also {
+                        it.accessToken  = baseResponse.response.access_token
+                        it.refreshToken  = baseResponse.response.refreshToken
+                    })
+
                 } else {
                     logOut()
                     return

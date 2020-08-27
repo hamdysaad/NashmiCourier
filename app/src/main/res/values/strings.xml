@@ -462,7 +462,7 @@
     <string name="inactive">Inactive</string>
     <string name="contact_us_with_support">Or contact support to inquire about the reason for suspending your account</string>
     <string name="sagardi_agancy">Shgardia agency</string>
-    <string name="money_withdraw">Money Withdrawal</string>
+    <string name="money_withdraw">Withdraw</string>
     <string name="available_bank_only">Withdrawal is available only through National Commercial Bank&quot;</string>
     <string name="available_balance">Available Balance</string>
     <string name="please_insert_the_amount_to_be_transferred">Please insert the amount to be transferred</string>
@@ -572,7 +572,7 @@
     <string name="poorConnectionPleaseTryAgain">Poor connection, Do you want resend?</string>
     <string name="cant_cancel_order">Can\'t cancel order</string>
     <string name="no_phone_number">No phone number found</string>
-    <string name="withdraw_from">Withdraw from</string>
+    <string name="withdraw_from">You can withdraw via</string>
     <string name="confirm_phone_number">Confirm Phone Number</string>
     <string name="withdrawal_amount">Withdrawal Amount</string>
     <string name="please_enter_valid_phone_number">Please Enter Valid Phone Number</string>
@@ -582,6 +582,10 @@
     <string name="phone_number_not_match">Phone number  not match</string>
     <string name="withdraw_confirmation_title">Withdraw Confirmation</string>
     <string name="withdraw_confirmation_desc">The amount of %s from your wallet will be transferred to your STC pay account at %s</string>
+    <string name="you_cannot_receice_order_now">You are not allowed to receive order now.</string>
+    <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
+    <string name="go_to_wallet">Go to wallet</string>
+    <string name="charge">Charge</string>
 
 
 </resources>

@@ -1,25 +1,40 @@
-<com.sothree.slidinguppanel.SlidingUpPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:sothree="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/sliding_layout"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/transparent"
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:sothree="http://schemas.android.com/apk/res-auto">
 
-    android:gravity="bottom"
-    sothree:umanoPanelHeight="@dimen/wallet_transcation_history_panel_height"
-    sothree:umanoShadowHeight="0dp">
+    <data>
 
+        <variable
+            name="balanceValue"
+            type="Double" />
 
-    <include
-        layout="@layout/layout_wallet_main_content"
+    </data>
+
+    <com.sothree.slidinguppanel.SlidingUpPanelLayout
+        android:id="@+id/sliding_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:background="@color/transparent"
+
+        android:gravity="bottom"
+        sothree:umanoPanelHeight="@dimen/wallet_transcation_history_panel_height"
+        sothree:umanoShadowHeight="0dp">
 
 
-    <include
-        layout="@layout/layout_wallet_transaction_history"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        <include
+            android:id="@+id/layoutWalletMain"
+            layout="@layout/layout_wallet_main_content"
+            android:layout_width="match_parent"
+            sothree:balanceValue="@{balanceValue}"
+            android:layout_height="match_parent" />
 
 
-</com.sothree.slidinguppanel.SlidingUpPanelLayout>
+        <include
+            android:id="@+id/layoutWalletTransaction"
+            layout="@layout/layout_wallet_transaction_history"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+
+    </com.sothree.slidinguppanel.SlidingUpPanelLayout>
+</layout>

@@ -9,6 +9,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
@@ -30,10 +31,13 @@ import kotlinx.android.synthetic.main.activity_create_password.constraintLayout5
 import kotlinx.android.synthetic.main.activity_create_password.etPassword
 import kotlinx.android.synthetic.main.activity_create_password.etUserNumber
 import kotlinx.android.synthetic.main.activity_create_password.ivPasswordVisibility
+import org.koin.android.ext.android.inject
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 
 class CreatePasswordActivity : BaseActivity(), View.OnClickListener {
+
+    val auth by inject<Auth>()
 
     private var isClicked = false
 
@@ -203,8 +207,16 @@ class CreatePasswordActivity : BaseActivity(), View.OnClickListener {
 
                 NashmiApplication.accessToken = it.response!!.accessToken!!
                 NashmiApplication.refreshToken = it.response!!.refreshToken!!
-                FastSave.getInstance().saveString(USER_ACCESS_TOKEN,  it.response!!.accessToken!!)
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN,  it.response?.accessToken)
                 FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.refreshToken!!)
+
+                //Save Access token
+                auth.saveAuthData(auth.getAuthData()?.also { auth ->
+                    auth.accessToken  = it.response?.accessToken
+                    auth.refreshToken  = it.response?.refreshToken
+                })
+
+
 
                 if (!userDetails.isComplete) {
                     startActivity(Intent(this, CompleteProfileActivity::class.java))
@@ -288,8 +300,14 @@ class CreatePasswordActivity : BaseActivity(), View.OnClickListener {
 
             NashmiApplication.accessToken = userDetails.accessToken
             NashmiApplication.refreshToken = userDetails.refreshToken
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN,  it.response!!.accessToken!!)
-            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response!!.refreshToken!!)
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN,  it.response?.accessToken)
+            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response?.refreshToken)
+
+            //Save Access token
+            auth.saveAuthData(auth.getAuthData()?.also {auth ->
+                auth.accessToken  = it.response?.accessToken
+                auth.refreshToken  = it.response?.refreshToken
+            })
 
 
             if (!userDetails.isComplete) {

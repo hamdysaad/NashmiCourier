@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.service.signalr
 
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
@@ -23,9 +24,15 @@ import com.mnasat.nashmi.courier.utilis.syncRefreshToken
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.*
+import org.koin.android.ext.android.inject
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 import timber.log.Timber
 
-class SignalRService {
+class SignalRService : KoinComponent{
+
+    val auth by inject<Auth>()
+
 
     var isSoketError: Boolean = false
 
@@ -187,7 +194,7 @@ class SignalRService {
         try {
             if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true) {
                 Timber.e("401 or transport")
-                syncRefreshToken()
+                syncRefreshToken(auth)
                 openSocket()
             } else openSocket()
         }catch (ex : java.lang.Exception){

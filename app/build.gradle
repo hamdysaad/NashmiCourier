@@ -64,7 +64,7 @@ android {
         buildConfigField "int", "QA", "" + QA
     }
     productFlavors {
-        developing {
+        dev {
             dimension "developer"
             QA = 0
             buildConfigField "int", "QA", "" + QA
@@ -74,7 +74,7 @@ android {
             QA = 1
             buildConfigField "int", "QA", "" + QA
         }
-        production {
+        prod {
             dimension "developer"
             QA = 2
             buildConfigField "int", 'QA', "" + QA
@@ -87,7 +87,6 @@ android {
 
         viewBinding = true
     }
-
 }
 
 dependencies {
@@ -313,12 +312,11 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    implementation project(path: ':BaseStructure')
-//    implementation 'com.github.Shgardi:ShgardiBase:v1.1.6'
+    def coreModule = "com.github.Shgardi:ShgardiBase:v1.5.6"
+    implementation "$coreModule"
 
     //multidex
     implementation 'androidx.multidex:multidex:2.0.1'
-
 
     implementation 'com.github.nkzawa:socket.io-client:0.6.0'
 }

@@ -15,6 +15,7 @@ import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.FirebaseException
 import com.google.firebase.FirebaseTooManyRequestsException
@@ -36,8 +37,12 @@ import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.verification_layout.*
+import org.koin.android.ext.android.inject
 
 class VerificationActivity : BaseActivity(), View.OnClickListener {
+
+
+    val baseAuth by inject<Auth>()
 
     private val TAG = "VerificationActivity"
 
@@ -349,6 +354,13 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
                     NashmiApplication.refreshToken = it.response.refreshToken
                     FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
                     FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+                    //Save Access token
+                    baseAuth.saveAuthData(baseAuth.getAuthData()?.also {auth ->
+                        auth.accessToken  = it.response.access_token
+                        auth.refreshToken  = it.response.refreshToken
+                    })
+
+
                     hideKeyboard(this)
 
                     try {
@@ -410,10 +422,16 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
             PrefsUtils.setUserInfo(userDetails, this)
 
-            NashmiApplication.accessToken = it!!.response.access_token
+            NashmiApplication.accessToken = it.response.access_token
             NashmiApplication.refreshToken = it.response.refreshToken
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it!!.response.access_token)
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+            //Save Access token
+            baseAuth.saveAuthData(baseAuth.getAuthData()?.also {auth ->
+                auth.accessToken  = it.response.access_token
+                auth.refreshToken  = it.response.refreshToken
+            })
+
         })
     }
 

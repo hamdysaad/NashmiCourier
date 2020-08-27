@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorAccent">#faaf3b</color>
+    <color name="colorPrimary">#faaf3b</color>
+    <color name="darkjunglegreen_3">#1f1f1f</color>
+    <color name="dimgray_opcity">#546c6c6c</color>
+    <color name="lightgray">#cccccc</color>
+    <color name="munsell">#ebedf3</color>
+    <color name="outer_space">#4a4a4a</color>
+    <color name="platinum">#e1e1e1</color>
+    <color name="transparent">#00000000</color>
+    <color name="white">#ffffff</color>
+    <color name="whitesmoke">#f7f7f7</color>
+    <color name="yellow_orange">#faaf3b</color>
+    <dimen name="toolbarIconSize">30dp</dimen>
+    <string name="change_langauge">العربية</string>
+    <string name="menu_be_with_nashmi_team">Join Shgardia</string>
+    <string name="mpos_retry_button">Retry</string>
+    <string name="no">No</string>
+    <string name="ok">Ok</string>
+    <string name="yes">Yes</string>
+    <style name="toolbarIconStyle">
+        <item name="android:layout_width">@dimen/toolbarIconSize</item>
+        <item name="android:layout_height">@dimen/toolbarIconSize</item>
+    </style>
+</resources>

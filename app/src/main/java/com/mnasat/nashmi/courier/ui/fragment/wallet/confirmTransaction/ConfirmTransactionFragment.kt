@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_FAILED
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
@@ -19,6 +20,7 @@ import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewMode
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
 import com.mnasat.nashmi.courier.utilis.hideBankAccountNumber
+import com.mnasat.nashmi.courier.utilis.updateWalletValue
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.view.*
 import kotlinx.android.synthetic.main.item_bank_accounts.view.tvAccountNumber
@@ -40,6 +42,9 @@ class ConfirmTransactionFragment : BaseFragment() {
     private val walletViewModel by viewModel<WalletViewModel>()
     var showDialog = false
     lateinit var rootview: View
+
+    val sharedViewModel by viewModel<SharedViewModel>()
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         getPassedArgs()
@@ -149,6 +154,8 @@ class ConfirmTransactionFragment : BaseFragment() {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
                 if (it.response != null) {
+                    updateWalletValue(it.response.balance)
+
                     rootview.tv_wallet_value_wallet_main.text = it.response.balance.toString()
                     walletValue = it.response.balance
                 }

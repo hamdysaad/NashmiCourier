@@ -32,6 +32,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
+import base.shgardi.basestructure.base.FusedLocation
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
@@ -55,9 +56,12 @@ import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderContants
+<<<<<<< HEAD
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
+=======
+>>>>>>> c9ff62d920fe16b1ec1e48721369c5166f6410f4
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
@@ -140,6 +144,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
+    private var fusedLocation: FusedLocation? = null
+    var mapHomeFragment: MapHomeFragment? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
@@ -410,6 +416,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        detectCurrentLocation()
+
         setContentView(R.layout.activity_main)
         instance = this
 
@@ -456,6 +464,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+    }
+
+    private fun detectCurrentLocation() {
+        fusedLocation = FusedLocation(this)
+        fusedLocation?.getLocation {  }
     }
 
     private fun addObserve() {
@@ -567,6 +580,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         GlobalScope.launch(Dispatchers.Main) {
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
+                updateWalletValue(it.response.balance)
+                Log.d("TestingWalletValue ", "Main "+it.response.balance.toString())
                 walletValue = it.response.balance
                 navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
                         .plus("  ")
@@ -1414,6 +1429,14 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     fun showNotificationIcon() {
         ibNotification?.visibility = View.VISIBLE
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        fusedLocation?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        orderPanelFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        mapHomeFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
     }
 }
 
