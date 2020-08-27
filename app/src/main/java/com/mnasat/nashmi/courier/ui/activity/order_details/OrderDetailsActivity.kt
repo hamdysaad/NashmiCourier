@@ -341,6 +341,9 @@ class OrderDetailsActivity :
 
                     text_view_sub_total.text = totalAfterDiscount.toString()
 
+                    showAmountWillBeAdded(settings?.value)
+
+
                 }.await()
             }
 
@@ -481,7 +484,8 @@ class OrderDetailsActivity :
         //old
         setPriceOld()
         //new
-        setPrice()
+        checkIfPriceEqualsMinus(price)
+
 
         setDistance()
 
@@ -518,6 +522,8 @@ class OrderDetailsActivity :
 
 
     }
+
+
 
     private fun inflateOrderItemsFinal() {
         if (isRunning)
@@ -729,14 +735,7 @@ class OrderDetailsActivity :
         }
     }
 
-    private fun setPrice() {
-        if (price == 0.0) {
-            tv_order_price.text = getString(R.string.to_be_determined)
-            fees_currency.visibility = View.GONE
 
-        } else price.toString()
-        checkIfPriceEqualsMinus(price)
-    }
 
     private fun setExtraFees() {
         if (extraFee ?: 0.0 > 0.0) {
@@ -778,8 +777,16 @@ class OrderDetailsActivity :
             val discount = deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)
             text_view_promo_code.text = "- ${(discount).toString()}"
 
+            showAmountWillBeAdded(discount.toString())
+
+
 //                    text_view_promo_code.text = (discount).toString()
         }
+    }
+
+    private fun showAmountWillBeAdded(value: String?) {
+        will_be_added_to_wallet.text = "${getString(R.string.fee_will_added_to_wallet_part1)} ${value} ${getString(R.string.sar)} ${getString(R.string.fee_will_added_to_wallet_part2)}"
+        cl_amount_added.visibility = View.VISIBLE
     }
 
     private fun setNotesText() {
@@ -825,10 +832,19 @@ class OrderDetailsActivity :
     @SuppressLint("SetTextI18n")
     private fun checkIfPriceEqualsMinus(price: Double?) {
         //Setting the price 0.00 if it equals -1
-        if (price == -1.0) {
+        if (orderType == OrderType.INTEGRATION) {
+            tv_order_price.text = finalTotal.toString()
+            return
+        }
+
+        if (price ?: 0.0 <= -1.0) {
             tv_order_price.text = getString(R.string.to_be_determined)
             fees_currency.visibility = View.GONE
+            return
         }
+
+        tv_order_price.text = price.toString()
+
     }
 
 

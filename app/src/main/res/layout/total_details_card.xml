@@ -642,6 +642,7 @@
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/cl_amount_added"
+                            android:visibility="gone"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal">
@@ -667,7 +668,6 @@
                                 android:layout_marginTop="@dimen/_10sdp"
                                 android:padding="@dimen/_5sdp"
                                 android:paddingStart="@dimen/_25sdp"
-                                android:text="@string/fee_will_added_to_wallet"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toEndOf="@id/image_circle_"
