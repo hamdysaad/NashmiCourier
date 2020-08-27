@@ -892,6 +892,8 @@ class OrderDetailsActivity :
         if (orderType.toString() == EXTRA_FEES || orderType.toString() == SPECIAL_ORDER) {  //new
             tv_deliver_fees.text = getString(R.string.service_fees)
             layout_order_price.visibility = View.GONE
+            layout_sub_total.visibility = View.GONE
+            cl_amount_added.visibility = View.GONE
             layout_extra_fees_container.visibility = View.GONE
         }
     }
