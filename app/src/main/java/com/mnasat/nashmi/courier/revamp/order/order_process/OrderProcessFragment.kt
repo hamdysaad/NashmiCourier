@@ -529,6 +529,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     private fun assignViews(order: OrderModel) {
+
+
+        ibIssueInvoice.visibility = if (needInvoice()) View.VISIBLE else View.GONE
+
+
+
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + order?.orderNumber)
@@ -984,7 +990,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     val order = orderProcessViewModel.orderModel
                     cancelOrder(order)
                 } else {
-                    if (!needInvoice())
+                    if (needInvoice())
+                        navigatToPutPriceFragment(orderProcessViewModel.orderModel ?: return)
+                    else
                         navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
                 }
             }
@@ -1160,7 +1168,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 if (order.price != -1.0)
                     return false
 
-                navigatToPutPriceFragment(order)
                 return true
             }
             else -> return false
