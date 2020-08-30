@@ -155,7 +155,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                                     val order = it.data
 
-                                    if (order?.orderType == OrderType.INTEGRATION.type)
+                                    if (order?.orderType == OrderType.INTEGRATION.type && order.orderStatus == OrderStateEnum.PICKUP.status)
                                         LocationDeterminedLaterDialog(requireContext(), requireContext().getString(R.string.ask_user_for_location)).showDialog()
 
 
@@ -170,6 +170,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                                 orderProcessViewModel.invokeShowUserConfirmed(order)
                                             }
                                         })
+                                        return@Observer
+                                    }
+
+
+                                    // finish order in type integration
+                                    if (order?.orderType == OrderType.INTEGRATION.type) {
+                                        defaultChangeStatusBtnBahavoir?.onClick()
                                         return@Observer
                                     }
 
