@@ -155,8 +155,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                                     val order = it.data
 
-                                    if (order?.orderType == OrderType.INTEGRATION.type && order.orderStatus == OrderStateEnum.PICKUP.status)
-                                        LocationDeterminedLaterDialog(requireContext(), requireContext().getString(R.string.ask_user_for_location)).showDialog()
 
 
                                     if (order?.isPaid == false && order.paymentType != PaymentType.Cash) {
@@ -644,6 +642,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             showOrderNotFoundError()
             activity?.onBackPressed()
         }
+        if(it.orderModel?.orderType == OrderType.INTEGRATION.type && it.orderModel?.orderStatus == OrderStateEnum.DELIVERING.status)
+            LocationDeterminedLaterDialog(requireContext(), requireContext().getString(R.string.ask_user_for_location)).showDialog()
+
+
 
         initializeOrderProcessView(it)
         it.updateView(orderStepsMap[it.getOrderStateEnum()], orderTypesMap[it.orderType])
