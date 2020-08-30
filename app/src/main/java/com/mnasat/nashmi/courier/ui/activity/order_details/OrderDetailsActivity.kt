@@ -334,9 +334,11 @@ class OrderDetailsActivity :
                     layout_delivery_fees_discount.visibility = View.VISIBLE
                     tv_delivery_fee_discount.text = "- " + settings?.value
                     layout_total_after_discount.visibility = View.VISIBLE
-                    val totalAfterDiscount =
-                            (price ?: 0.0) + (extraStoreFee ?: 0.0) + (settings?.value?.toDouble()
-                                    ?: 0.0) + (extraFee ?: 0.0)
+                    val totalAfterDiscount = if (orderType == OrderType.INTEGRATION)
+                        (finalTotal ?: 0.0) + (settings?.value?.toDouble() ?: 0.0)
+                    else
+                        (price ?: 0.0) + (extraStoreFee ?: 0.0) +  (extraFee ?: 0.0)
+
 //                        orderResponse!!.order.femaleFee +
 
                     text_view_sub_total.text = totalAfterDiscount.toString()
@@ -522,7 +524,6 @@ class OrderDetailsActivity :
 
 
     }
-
 
 
     private fun inflateOrderItemsFinal() {
@@ -736,7 +737,6 @@ class OrderDetailsActivity :
     }
 
 
-
     private fun setExtraFees() {
         if (extraFee ?: 0.0 > 0.0) {
             layout_extra_fees_container.visibility = View.VISIBLE
@@ -774,7 +774,8 @@ class OrderDetailsActivity :
             layout_promo_container.visibility = View.VISIBLE
             layout_total_after_discount.visibility = View.VISIBLE
 //                    tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
-            val discount = round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat() ?: 0.0f, 2)
+            val discount = round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat()
+                    ?: 0.0f, 2)
             text_view_promo_code.text = "- ${(discount).toString()}"
 
             showAmountWillBeAdded(discount.toString())
