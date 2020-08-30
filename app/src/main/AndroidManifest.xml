@@ -43,11 +43,11 @@
         tools:targetApi="n">
 
         <activity
-            android:name="base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity"
+            android:name=".revamp.charge_wallet.CourierChargeWalletActivity"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <data android:scheme="@string/schemaCallback" />
+                <data android:scheme="@string/courierSchemaCallback" />
 
                 <action android:name="android.intent.action.VIEW" />
 

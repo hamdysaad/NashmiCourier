@@ -60,10 +60,6 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
                         })
     }
 
-//    override fun attachBaseContext(base: Context) {
-//        super.attachBaseContext(LocaleUtils.onAttach(base))
-//    }
-
     override val layoutRes: Int
         get() = 0
 

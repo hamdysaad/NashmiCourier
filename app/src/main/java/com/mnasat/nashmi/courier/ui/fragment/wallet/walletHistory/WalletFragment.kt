@@ -24,6 +24,7 @@ import com.mnasat.nashmi.courier.databinding.FragmentWalletBinding
 import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -72,6 +73,9 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
 
         mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
             updateWalletValue(it.response.balance)
 
             walletValue = it.response.balance
@@ -87,7 +91,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
 
         btnTopupWallet?.setOnClickListener {
-            startActivity(Intent(context , ChargeWalletActivity::class.java))
+            startActivity(Intent(context , CourierChargeWalletActivity::class.java))
         }
 
 
@@ -274,6 +278,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     override fun onResume() {
         super.onResume()
 
+        showDialogLoading()
         mainActivityViewModel.getBalance()
         (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
         (activity as MainActivity).setMarginBetweenToolbarAndFrag()

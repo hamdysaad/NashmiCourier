@@ -586,6 +586,7 @@
     <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
     <string name="go_to_wallet">Go to wallet</string>
     <string name="charge">Charge</string>
+    <string name="courierSchemaCallback" translatable="false">couriershgardicheckout</string>
 
 
 </resources>
