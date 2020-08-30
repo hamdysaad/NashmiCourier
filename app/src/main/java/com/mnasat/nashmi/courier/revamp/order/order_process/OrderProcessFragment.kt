@@ -1148,11 +1148,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         order ?: return false
 
-        if ((order.orderStatus
-                        ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
-            doToast(requireActivity(), getString(R.string.cant_issue_invoice))
-            return false
-        }
+//        if ((order.orderStatus
+//                        ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
+//            doToast(requireActivity(), getString(R.string.cant_issue_invoice))
+//            return false
+//        }
 
         when (order.orderType) {
             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
