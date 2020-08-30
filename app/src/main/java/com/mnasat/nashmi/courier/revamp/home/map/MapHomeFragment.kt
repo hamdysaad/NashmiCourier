@@ -257,7 +257,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 val storeProfilePic = identityURL + orderModel.store?.profilePictureUrl
                 setImage(storeProfilePic, civStoreImage as ImageView, requireContext())
                 tvStoreName.text = orderModel.store?.fullName
-                tvLocationName.text = orderModel.store?.fullName
+//                tvLocationName.text = orderModel.store?.fullName
 
                 customizeStuffColors(R.color.merchantColor)
 
