@@ -1019,7 +1019,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 val order = orderProcessViewModel.orderModel
 
-                navigateToOrderDetailsActivity(order?.id)
+//                navigateToOrderDetailsActivity(order?.id)
+
+                navigatToPutPriceFragment(order ?: return)
 
                 /*
 
