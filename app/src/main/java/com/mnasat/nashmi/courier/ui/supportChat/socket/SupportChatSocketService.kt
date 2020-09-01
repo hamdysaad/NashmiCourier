@@ -96,7 +96,7 @@ class SupportChatSocketService : LifecycleService() , KoinComponent {
     @Synchronized
     private fun openSocket() {
         connection = HubConnectionBuilder.create(ApiUrls.SUPPORT_SOCKET_URL)
-                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                .withAccessTokenProvider(Single.just(auth.getAccessToken()))
                 .build()
 
 

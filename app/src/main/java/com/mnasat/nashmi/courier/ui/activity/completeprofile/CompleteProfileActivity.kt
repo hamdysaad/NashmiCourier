@@ -224,9 +224,9 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
 
 
-                val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+                val userAccessToken = auth.getAccessToken()
 
-                if (userAccessToken.isNotEmpty()) {
+                if (!userAccessToken.isNullOrEmpty()) {
                     if (isActivated && !isSuspended) {
                         val intent = Intent(this, MainActivity::class.java)
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -428,7 +428,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
 
         //check if token not found
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") {
+        if (auth.getAccessToken() == "") {
             Toast.makeText(this, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()
             return false
         }
@@ -446,7 +446,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         user.name = et_full_name.text.toString().trim()
         user.email = et_email.text.toString().trim()
 //        user.token = getTokenFromsharedPreference(context = baseContext)
-        user.token = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+        user.token = auth.getAccessToken() ?: ""
         user.gender = if (radioMale.isChecked) GENDER_MALE else GENDER_FEMALE
         user.nationalId = et_idNumber.text.toString().trim()
 

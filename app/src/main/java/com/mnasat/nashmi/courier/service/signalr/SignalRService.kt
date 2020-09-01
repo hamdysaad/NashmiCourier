@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.service.signalr
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
@@ -32,6 +33,8 @@ import timber.log.Timber
 class SignalRService : KoinComponent{
 
     val auth by inject<Auth>()
+
+    val unAuthorizeIntercepter by inject<UnAuthorizeIntercepter>()
 
 
     var isSoketError: Boolean = false
@@ -141,17 +144,14 @@ class SignalRService : KoinComponent{
     @Synchronized
     fun openSocket() {
 
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isNullOrEmpty()) return
+        if (auth.getAccessToken().isNullOrEmpty()) return
 
         Timber.e("openSocket")
         try {
             hubConnection = HubConnectionBuilder.create(SOCKET_URL)
-                    .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                    .withAccessTokenProvider(Single.just(auth.getAccessToken()))
                     .shouldSkipNegotiate(true)
                     .build()
-
-//            hubConnection?.keepAliveInterval = 10 * 1000 //10000000  // 1000 seconds
-//            hubConnection?.serverTimeout = 10000000      // 1000 seconds
 
             subscribeConnectionInfo()
             initialListener()
@@ -194,13 +194,17 @@ class SignalRService : KoinComponent{
         try {
             if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true) {
                 Timber.e("401 or transport")
-                syncRefreshToken(auth)
+                RefreshToken()
                 openSocket()
             } else openSocket()
         }catch (ex : java.lang.Exception){
             ex.printStackTrace()
         }
 
+    }
+
+    private fun RefreshToken() {
+        unAuthorizeIntercepter.callRefreshAuthData()
     }
 
 

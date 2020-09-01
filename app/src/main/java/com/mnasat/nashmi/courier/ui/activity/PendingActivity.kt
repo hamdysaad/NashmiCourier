@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
@@ -28,9 +29,12 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_pending.*
 import kotlinx.android.synthetic.main.custom_toolbar.view.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class PendingActivity : BaseActivity(), View.OnClickListener {
+
+    val auth by inject<Auth>()
 
     var isSuspended: String = ""
     private lateinit var model: SettingViewModel
@@ -112,9 +116,9 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
             if (driverStatusResponse != null) {
                 val isActivated = driverStatusResponse.response.isActivated
                 val isSuspended = driverStatusResponse.response.isSuspended
-                val userAccessToken = FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")
+                val userAccessToken = auth.getAccessToken()
 
-                if (userAccessToken.isNotEmpty()) {
+                if (!userAccessToken.isNullOrEmpty()) {
                     if (isActivated && !isSuspended) {
                         val intent = Intent(this, MainActivity::class.java)
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

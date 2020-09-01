@@ -16,7 +16,7 @@ class DisallowedToAcceptOrderDialog {
     var dialog: Dialog? = null
 
     var goToWallet: Button? = null
-    fun showDialog(activity: Activity) {
+    fun showDialog(activity: Activity , callback : (() -> Unit)? = null) {
         dialog = Dialog(activity)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(false)
@@ -40,6 +40,7 @@ class DisallowedToAcceptOrderDialog {
             //todo navigate to charge wallet
 //            (activity as MainActivity).navController?.navigate(R.id.walletFragment)
             dialog!!.dismiss()
+            callback?.invoke()
         }
     }
 }

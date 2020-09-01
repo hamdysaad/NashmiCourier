@@ -16,6 +16,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.App_base.auth.AuthPreference
 import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mlsdev.animatedrv.AnimatedRecyclerView
@@ -88,7 +90,6 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         btnWithdraw.setOnClickListener {
             showBottomDialogWithdraw()
         }
-
 
         btnTopupWallet?.setOnClickListener {
             startActivity(Intent(context , CourierChargeWalletActivity::class.java))

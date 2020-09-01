@@ -26,6 +26,7 @@ import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
@@ -441,7 +442,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             }
 
             if (walletValueLiveData.value ?: 0.0 <= -100.0) {
-                DisallowedToAcceptOrderDialog().showDialog(requireActivity())
+                DisallowedToAcceptOrderDialog().showDialog(requireActivity()){
+                    CourierChargeWalletActivity.startChargeWallet(context)
+                }
                 return@checkInternetConnection
             }
 

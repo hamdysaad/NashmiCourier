@@ -2,7 +2,9 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.content.Context
 import base.shgardi.basestructure.localization.LocaleHelper
+import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import java.util.*
 
 fun getAppLanguage(): String {

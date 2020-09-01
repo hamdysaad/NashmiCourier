@@ -9,8 +9,6 @@ import com.mnasat.nashmi.courier.utilis.showErrorToast
 
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseActivity<T>() {
 
-    override fun initTheme() {}
-
 
     fun checkInternetConnection(action: (() -> Unit)?) {
         if (!checkInternet(this)) {

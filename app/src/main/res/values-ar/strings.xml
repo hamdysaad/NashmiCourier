@@ -291,7 +291,7 @@
     <string name="details">تفاصيل العملية</string>
     <string name="wallet_deposit">محفظة الودائع</string>
     <string name="transaction_id">رقم المعاملة : </string>
-    <string name="recent_transaction">احدث المعاملات</string>
+    <string name="recent_transaction">اخر التعاملات</string>
     <string name="transaction_history">سجل المعاملات</string>
     <string name="currency_unit">ريال</string>
     <string name="wallet">المحفظة</string>

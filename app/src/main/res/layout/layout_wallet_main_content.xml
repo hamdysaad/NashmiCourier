@@ -99,7 +99,7 @@
             android:id="@+id/cl_wallet_value_main"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="20dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cl_header_wallet_main_fragment">
@@ -184,7 +184,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayout18"
-            android:layout_width="250dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
@@ -196,7 +196,7 @@
 
             <TextView
                 android:id="@+id/textView67"
-                android:layout_width="91dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/withdraw_from"
                 android:textColor="@color/taupe_2"
@@ -259,7 +259,7 @@
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnTopupWallet"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:background="@drawable/extra_rounded_yellow_orange"
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp"
@@ -276,8 +276,8 @@
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnWithdraw"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@{balanceValue > 0.0 ? @drawable/extra_rounded_yellow_orange : @drawable/inactive_bg_gray}"
+                android:layout_height="40dp"
+                android:background="@{balanceValue > 0.0 ? @drawable/bg_rounded_green : @drawable/inactive_bg_gray}"
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp"
                 android:paddingTop="0dp"

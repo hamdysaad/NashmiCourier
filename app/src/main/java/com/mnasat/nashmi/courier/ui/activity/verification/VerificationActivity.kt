@@ -120,19 +120,23 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
 
         user.deviceId = "" + FastSave.getInstance().getString(FIREBASE_TOKEN, "")
         Log.d(TAG, "deviceId " + FastSave.getInstance().getString(FIREBASE_TOKEN, ""))
-        Log.d(TAG, "ACCESS TOKEN " + FastSave.getInstance().getString(USER_ACCESS_TOKEN, ""))
+        Log.d(TAG, "ACCESS TOKEN " + baseAuth.getAccessToken())
 
 
 
-        model!!.refreshTokenMutableLiveData.observe(this, Observer<String> {
+        model.refreshTokenMutableLiveData.observe(this, Observer<String> {
             if (it != null && it != "") {
-                FastSave.getInstance().saveString(REFRESH_TOKEN, it)
-                Log.d(TAG, "refresh token: " + FastSave.getInstance().getString(REFRESH_TOKEN, ""))
+
+                baseAuth.saveAuthData(
+                        baseAuth.getAuthData()?.apply {
+                            refreshToken = it
+                        }
+                )
             }
 
         })
 
-        model!!.isFCMTokenSent.observe(this, Observer<Boolean> {
+        model.isFCMTokenSent.observe(this, Observer<Boolean> {
             isFCMTokenSent = it
         })
 

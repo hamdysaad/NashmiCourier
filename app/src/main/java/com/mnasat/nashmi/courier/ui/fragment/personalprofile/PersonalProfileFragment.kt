@@ -477,7 +477,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
 
         //check if accessToken not found
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") {
+        if (auth.getAccessToken() == "") {
             Toast.makeText(context, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()
             return false
         }

@@ -1,18 +1,20 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
-import com.mnasat.nashmi.courier.di.network.DaggerNetworkComponent
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.networkComponent
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 
 
-class ApiManager() {
-    lateinit var networkInterface: ApiEndpointInterface
+class ApiManager() : KoinComponent {
 
-    init {
-        init()
-    }
 
-    private fun init() {
-        networkInterface = networkComponent.getApiManager()
-    }
+    val networkInterface: ApiEndpointInterface by inject()
+
+//    init {
+//        init()
+//    }
+//
+//    private fun init() {
+//        networkInterface = networkComponent.getApiManager()
+//    }
 
 }
