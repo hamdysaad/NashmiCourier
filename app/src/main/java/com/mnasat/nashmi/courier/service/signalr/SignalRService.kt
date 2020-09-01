@@ -32,12 +32,18 @@ import timber.log.Timber
 
 class SignalRService : KoinComponent{
 
+
+    var onSocketErrorHandler : ((JsonObject) -> Unit) ? = null
+
     val auth by inject<Auth>()
 
     val unAuthorizeIntercepter by inject<UnAuthorizeIntercepter>()
 
 
     var isSoketError: Boolean = false
+
+
+    var soketError: JsonObject? = null
 
     private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
@@ -124,7 +130,7 @@ class SignalRService : KoinComponent{
     internal inline fun <reified T> subscribe(event: String, callback: Action1<T>) {
 
         hubConnection?.on(event, callback, T::class.java)
-        Log.e(SOCKET_TAG, "subscribe=$event")
+        Timber.e( "subscribe=$event")
 
     }
 
@@ -224,12 +230,18 @@ class SignalRService : KoinComponent{
         Timber.e("invokeing... Method $event parameter : ${Gson().toJson(parameters)}")
 
         isSoketError = false
+        soketError = null
+
 
         runBlocking(Dispatchers.IO) {
 
             GlobalScope.launch(Dispatchers.IO) {
 
                 try {
+
+                    onSocketErrorHandler = {
+
+                    }
 
                     hubConnection?.invoke(event, parameters)?.blockingAwait()
 
@@ -240,7 +252,7 @@ class SignalRService : KoinComponent{
                     } else {
 
                         if (count > 10) {
-                            onError.invoke(null)
+                            onError.invoke(Gson().fromJson(soketError , SocketErrorHandler::class.java)?.message)
                             return@launch
                         }
                         openSocket()

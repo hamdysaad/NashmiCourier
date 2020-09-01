@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
@@ -448,6 +449,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 return@checkInternetConnection
             }
 
+
+
             model.onAcceptOrder(orderModel, isFromQueue)
         }
 
@@ -600,6 +603,11 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                         return@Observer
                     }
 
+                    it.message?.let {
+                        activity?.let { it1 -> showErrorToast(it1, it , Toast.LENGTH_LONG) }
+                        dismissOrderView()
+                        return@Observer
+                    }
 
                     model.getOrderDetails(model.orderModel?.id!!)
                 }

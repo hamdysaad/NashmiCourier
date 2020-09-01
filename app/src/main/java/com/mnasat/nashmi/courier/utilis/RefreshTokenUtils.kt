@@ -146,6 +146,8 @@ fun logOut() {
     FastSave.getInstance().clearSession()
     FirebaseAuth.getInstance().signOut()
  //   restartApp(NashmiApplication.instance!!)
+
+
     restartToActivity(NashmiApplication.instance!!.baseContext)
 }
 

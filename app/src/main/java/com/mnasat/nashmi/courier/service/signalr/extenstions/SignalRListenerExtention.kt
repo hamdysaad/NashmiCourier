@@ -324,7 +324,10 @@ private fun SignalRService.userOrderPaidConfirmation() {
 private fun SignalRService.subscribeSocketError() {
     subscribe(SocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
         isSoketError = true
+        soketError = infoObject
         Timber.e("${SocketMethodListener.SOCKET_ERROR.method} ${Gson().toJson(infoObject)}") // SocketError {"errorType":0,"message":"Invalid access token","connectionId":"-0ntfMOCszudSskCMoTMfA"}
+        onSocketErrorHandler?.invoke(infoObject)
+
 //        val errorType = infoObject.get("errorType").asInt
 //        if (errorType == INVALID_TOKEN) {
            /* GlobalScope.launch(Dispatchers.Main) {

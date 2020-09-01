@@ -25,9 +25,9 @@ open class AppBase : App() {
 
         Timber.e( ApiConstants.getBaseUrl())
 
-//        if (BuildConfig.DEBUG) {
-//            Timber.plant(Timber.DebugTree())
-//        }
+        if (BuildConfig.DEBUG) {
+            Timber.plant(Timber.DebugTree())
+        }
     }
 
     override fun getAndroidContext(): Context = applicationContext

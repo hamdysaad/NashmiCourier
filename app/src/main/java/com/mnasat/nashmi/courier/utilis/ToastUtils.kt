@@ -33,7 +33,7 @@ fun showSuccessToast(context: Activity,message : String) {
     toast.show()
 }
 
-fun showErrorToast(context: Activity, message: String) {
+fun showErrorToast(context: Activity, message: String , duration : Int = Toast.LENGTH_SHORT) {
     val inflater = context.layoutInflater
     val layout = inflater.inflate(R.layout.custom_toast_layout, null)
     val tvToastText: TextView = layout.findViewById(R.id.tvToastText)
@@ -47,7 +47,7 @@ fun showErrorToast(context: Activity, message: String) {
     icon.setImageResource(R.drawable.ic_wrong)
     val toast = Toast(context.applicationContext)
     toast.setGravity(Gravity.FILL_HORIZONTAL or Gravity.BOTTOM, 10, 30)
-    toast.duration = Toast.LENGTH_SHORT
+    toast.duration = duration
     toast.view = layout
     toast.show()
 }
