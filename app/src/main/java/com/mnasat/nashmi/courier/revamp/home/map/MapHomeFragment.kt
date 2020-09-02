@@ -604,7 +604,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     }
 
                     it.message?.let {
-                        activity?.let { it1 -> showErrorToast(it1, it , Toast.LENGTH_LONG) }
+                        activity?.let { it1 -> doToast(it1, it , Toast.LENGTH_LONG) }
                         dismissOrderView()
                         return@Observer
                     }

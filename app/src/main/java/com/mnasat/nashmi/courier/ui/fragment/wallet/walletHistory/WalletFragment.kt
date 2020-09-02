@@ -2,7 +2,10 @@ package com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory
 
 import android.annotation.SuppressLint
 import android.app.Dialog
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
@@ -14,6 +17,7 @@ import android.widget.Button
 import androidx.activity.addCallback
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.App_base.auth.Auth
@@ -279,11 +283,23 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     override fun onResume() {
         super.onResume()
 
-        showDialogLoading()
-        mainActivityViewModel.getBalance()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
-        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+        try {
+            registerBroadcastUpdateWallet()
 
+            showDialogLoading()
+            mainActivityViewModel.getBalance()
+            (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
+            (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+        }catch (ex : java.lang.Exception){
+            ex.printStackTrace()
+        }
+
+    }
+
+    override fun onPause() {
+        super.onPause()
+
+        registerBroadcastUpdateWallet(true)
     }
 
     override fun onStop() {
@@ -358,5 +374,27 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         get() = R.layout.fragment_wallet
 
     override fun initUI(savedInstanceState: Bundle?) {}
+
+    private fun registerBroadcastUpdateWallet(b: Boolean = true) {
+
+        if (!b) {
+            context?.let { LocalBroadcastManager.getInstance(it).unregisterReceiver(mFCMWalletUpdated) }
+            return
+        }
+
+        context?.let {
+            LocalBroadcastManager.getInstance(it)
+                .registerReceiver(
+                        mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT))
+        }
+
+    }
+
+    private val mFCMWalletUpdated = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            mainActivityViewModel.getBalance()
+        }
+    }
+
 
 }

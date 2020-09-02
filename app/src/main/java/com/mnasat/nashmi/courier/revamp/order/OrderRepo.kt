@@ -114,66 +114,6 @@ class OrderRepo(
 
         }.asLiveData()
 
-
-        /*val liveData = MediatorLiveData<Resource<String?>>()
-
-        liveData.postValue(Resource.loading(null))
-
-        var counter : CountDownTimer ? = null
-
-
-        GlobalScope.launch(contextProviders.IO) {
-
-
-            GlobalScope.launch(contextProviders.Main) {
-
-                counter = object  : CountDownTimer(10 * 1000 , 1 * 1000){
-                    override fun onFinish() {
-                        liveData.postValue(Resource.error<String?>(null , null ))
-                    }
-
-                    override fun onTick(millisUntilFinished: Long) {}
-                }
-            }
-
-
-            val acceptModel = AcceptOrderModel().apply {
-                orderId = req.orderModel.id
-            }
-
-            val vent = if (req.fromQueue) ACCEPT_ORDER_FROM_LIST_QUEUE else ACCEPT_ORDER
-
-            liveData.postValue(Resource.loading(null))
-
-
-            val methodConfirm = signalRService.driverAcceptedOrder
-
-            signalRService.invokeMethod(event = vent, parameters = acceptModel, onSuccess = {
-
-                counter?.cancel()
-                counter?.start()
-
-                GlobalScope.launch(contextProviders.Main) {
-                    liveData.removeSource(methodConfirm)
-                    liveData.addSource(methodConfirm) {
-                        counter?.cancel()
-                        liveData.removeSource(methodConfirm)
-                        if (it.status == Status.SUCCESS) {
-                            liveData.postValue(if(it.data == true) Resource.success(req.orderModel.id) else null)
-                        } else
-                            liveData.postValue(Resource.error<String?>(null , null ))
-                    }
-                }
-
-            }, onError = {
-                liveData.postValue(Resource.error(it))
-                counter?.cancel()
-            })
-
-        }
-
-        return liveData*/
-
     }
 
     fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {

@@ -577,7 +577,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
                 updateWalletValue(it.response.balance)
-                Log.d("TestingWalletValue ", "Main " + it.response.balance.toString())
+                Timber.d("TestingWalletValue main %s", it.response.balance.toString())
                 walletValue = it.response.balance
                 navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
                         .plus("  ")
@@ -594,6 +594,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         registerBroadcastReceiver()
 
+        registerBroadcastUpdateWallet()
+
         isAppInForeground = true
 
         try {
@@ -606,14 +608,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     .getInstance(this)
                     .registerReceiver(
                             mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
-
-
-            LocalBroadcastManager.getInstance(this)
-                    .registerReceiver(
-                            mFCMWalletUpdated, IntentFilter(PAYMENT))
-
-//        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).registerReceiver(
-//                BatteryUtils.mBatInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
 
         } catch (ex: Exception) {
             Sentry.captureException(ex)
@@ -642,10 +636,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private val mFCMWalletUpdated = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if (NetworkingUtils.isNetworkConnected) {
                 setWalletValue()
-                Log.d(TAG, "Wallet updated")
-            }
         }
     }
 
@@ -751,6 +742,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
         registerBroadcastReceiver(false)
+        registerBroadcastUpdateWallet(false)
 
 
         try {
@@ -865,6 +857,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.complainRunningOrderFragment, args, navOptions)
     }
 
+
+    private fun registerBroadcastUpdateWallet(b: Boolean = true) {
+
+        if (!b) {
+            LocalBroadcastManager.getInstance(this).unregisterReceiver(mFCMWalletUpdated)
+            return
+        }
+
+        LocalBroadcastManager.getInstance(this)
+                .registerReceiver(
+                        mFCMWalletUpdated, IntentFilter(PAYMENT))
+
+    }
 
     private fun registerBroadcastReceiver(b: Boolean = true) {
 

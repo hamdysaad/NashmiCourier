@@ -325,6 +325,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
                 setNotificationBuilder(withSound, remoteMessage, pendingIntent)
                 ringTone.play()
+
+                onWalletUpdated()
+
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }

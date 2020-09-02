@@ -1,11 +1,9 @@
 package com.mnasat.nashmi.courier.service.signalr
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -15,17 +13,12 @@ import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.FailedMessage
-import com.mnasat.nashmi.courier.service.refreshAccessToken
-import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.service.signalr.extenstions.subscribeConnectionInfo
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
-import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import com.mnasat.nashmi.courier.utilis.syncRefreshToken
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.*
-import org.koin.android.ext.android.inject
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import timber.log.Timber
@@ -255,7 +248,8 @@ class SignalRService : KoinComponent{
                             onError.invoke(Gson().fromJson(soketError , SocketErrorHandler::class.java)?.message)
                             return@launch
                         }
-                        openSocket()
+
+                        if(!isConnected() || isUnauthorized(soketError)) openSocket()
                         invokeMethod(event, parameters, onSuccess, onError, count + 1)
                     }
 
@@ -275,6 +269,19 @@ class SignalRService : KoinComponent{
             }
         }
 
+    }
+
+    private fun isUnauthorized(soketError: JsonObject?): Boolean {
+
+        try {
+
+           return Gson().fromJson(soketError , SocketErrorHandler::class.java)?.type == 0
+
+        }catch (ex : java.lang.Exception){
+            ex.printStackTrace()
+        }
+
+        return false
     }
 
     private fun isInvokeError(): Boolean {
