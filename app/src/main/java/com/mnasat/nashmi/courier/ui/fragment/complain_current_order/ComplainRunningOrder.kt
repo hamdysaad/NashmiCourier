@@ -44,7 +44,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
             }
 
             ibCall -> {
-                makeCallInFragment(this.requireActivity(), supportCallNumber , this)
+                supportCallNumber?.let { activity?.let { it1 -> makeCallInFragment(it1, it, this) } }
             }
 
             ibChat -> {
@@ -73,11 +73,11 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     }
 
     private var mListener: OnComplainRunningOrderInteractionListener? = null
-    private var orderNumber = ""
-    private var orderId = ""
-    private var complainReasonId = ""
-    private var supportCallNumber = ""
-    private var orderType = 0
+    private var orderNumber  : String ? = null
+    private var orderId  : String ? = null
+    private var complainReasonId : String ? = null
+    private var supportCallNumber : String ? = null
+    private var orderType : Int ? = null
     private lateinit var viewModel: SuggestAndComplainViewModel
     private var modelRequest: ComplainsModel? = null
     private var complainReasonsAdapter: ComplainReasonsAdapter? = null
@@ -93,10 +93,11 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
 
         viewModel = ViewModelProviders.of(this).get(SuggestAndComplainViewModel::class.java)
 
-        orderNumber = requireArguments().getString(ORDER_NUMBER)!!
-        orderId = requireArguments().getString(ORDER_ID)!!
-        orderType = requireArguments().getInt(ORDER_TYPE)
-        supportCallNumber = requireArguments().getString(PHONE_NUMBER)!!
+        orderNumber = arguments?.getString(ORDER_NUMBER)
+        orderId = arguments?.getString(ORDER_ID)
+        orderType = arguments?.getInt(ORDER_TYPE)
+        supportCallNumber = arguments?.getString(PHONE_NUMBER)
+
 
         return rootView
     }
@@ -114,7 +115,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         if (NetworkingUtils.isNetworkConnected) {
-            viewModel.getComplainReasonsList(orderType)
+            orderType?.let { viewModel.getComplainReasonsList(it) }
         }
 
         observeComplainReasons()
@@ -150,14 +151,14 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
             if (it == null) return@Observer
 
             val complainDialog = ComplainCustomDialog()
-            complainDialog.showComplainDialog(orderNumber, requireActivity())
+            orderNumber?.let { it1 -> complainDialog.showComplainDialog(it1, requireActivity()) }
         })
     }
 
 
     private fun initComplainReasonsList() {
         rvComplainReasons?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
-        complainReasonsAdapter = ComplainReasonsAdapter(requireActivity(), reasonsList!!, this)
+        complainReasonsAdapter = activity?.let { ComplainReasonsAdapter(it, reasonsList, this) }
         rvComplainReasons?.adapter = complainReasonsAdapter
     }
 
@@ -194,7 +195,9 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
         when (requestCode) {
-            REQUEST_CALL_PERMISSIONS -> { call(requireActivity(), orderId) }
+            REQUEST_CALL_PERMISSIONS -> {
+                orderId?.let { call(requireActivity(), it) }
+            }
         }
 
     }

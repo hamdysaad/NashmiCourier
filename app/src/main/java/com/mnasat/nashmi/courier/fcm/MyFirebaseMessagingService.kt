@@ -362,9 +362,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 notificationChannel.setSound(notificationSound, attributes)
                 notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                 notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
-                assert(notificationManager != null)
-                notificationBuilder!!.setChannelId(NOTIFICATION_CHANNEL_ID)
-                notificationBuilder!!.build().flags = NotificationCompat.PRIORITY_HIGH
+                notificationBuilder?.setChannelId(NOTIFICATION_CHANNEL_ID)
+                notificationBuilder?.build()?.flags = NotificationCompat.PRIORITY_HIGH
                 notificationManager.createNotificationChannel(notificationChannel)
 
             }
@@ -381,11 +380,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     private fun setNotificationBuilder(withSound: Boolean, remoteMessage: RemoteMessage, pendingIntent: PendingIntent) {
         if (withSound) {
             notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
+                    .setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher))
                     .setSmallIcon(R.drawable.ic_notification)
-                    .setLargeIcon(BitmapFactory.decodeResource(this.resources,
-                            R.mipmap.ic_launcher))
-                    .setContentTitle(remoteMessage.notification!!.title)
-                    .setContentText(remoteMessage.notification!!.body)
+                    .setContentTitle(remoteMessage.notification?.title)
+                    .setContentText(remoteMessage.notification?.body)
                     .setAutoCancel(true)
                     .setOngoing(false)
                     .setLights(Color.RED, 1000, 1000)
@@ -399,11 +397,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         } else {
             notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
+                    .setLargeIcon(BitmapFactory.decodeResource(this.resources, R.mipmap.ic_launcher))
                     .setSmallIcon(R.drawable.ic_notification)
-                    .setLargeIcon(BitmapFactory.decodeResource(this.resources,
-                            R.mipmap.ic_launcher))
-                    .setContentTitle(remoteMessage.notification!!.title)
-                    .setContentText(remoteMessage.notification!!.body)
+                    .setContentTitle(remoteMessage.notification?.title)
+                    .setContentText(remoteMessage.notification?.body)
                     .setAutoCancel(true)
                     .setOngoing(false)
                     .setLights(Color.RED, 1000, 1000)

@@ -1118,11 +1118,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     override fun onBackPressed() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawer(GravityCompat.START)
-            return
+        try {
+
+            if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return
+            }
+            super.onBackPressed()
+        }catch (ex : java.lang.Exception){
+            ex.printStackTrace()
         }
-        super.onBackPressed()
+
     }
 
 

@@ -114,7 +114,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
                 model.orderModelResponse = orderStateResponse.response
 
-                if (orderStateResponse.response.order.deliveryFeeAfterDiscount != orderStateResponse.response?.order?.deliveryFee) {
+                if (orderStateResponse.response?.order?.deliveryFeeAfterDiscount != orderStateResponse.response?.order?.deliveryFee) {
                     promoCodeContainer.visibility = View.VISIBLE
                 }
             }
