@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.notifications
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -28,6 +29,7 @@ class NotificationsFragment : BaseFragment(),
         NotificationItemAdapter.NotificationsItemClickListener {
 
 
+    private var mainActivity: MainActivity? = null
     private lateinit var rootView: View
     private lateinit var mAdapterNotification: NotificationGroupAdapter
     val model by viewModels<NotificationsViewModel>()
@@ -46,6 +48,8 @@ class NotificationsFragment : BaseFragment(),
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        showDialogLoading()
 
         initRecyclerView()
 
@@ -90,7 +94,7 @@ class NotificationsFragment : BaseFragment(),
                 include_no_internet_notifications_fragment.visibility = View.GONE
                 return@Observer
             }
-            Log.d("TestingNotifi ", "size " + it.size)
+            Timber.d( "size %s", it.size)
             mAdapterNotification.setNotifications(it)
             include_no_internet_notifications_fragment.visibility = View.GONE
             rv_notifications_fragments.visibility = View.VISIBLE
@@ -135,6 +139,21 @@ class NotificationsFragment : BaseFragment(),
             activity?.onBackPressed()
 
         }
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+
+        if(context is MainActivity) {
+            mainActivity = context
+            mainActivity?.hideNotificationIcon()
+        }
+    }
+
+    override fun onDetach() {
+        super.onDetach()
+
+        mainActivity?.showNotificationIcon()
     }
 
     override fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem) {

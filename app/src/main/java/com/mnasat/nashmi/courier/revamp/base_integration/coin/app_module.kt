@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.revamp.base_integration.data.EndPointApiConfig
 import com.mnasat.nashmi.courier.revamp.base_integration.data.NetworkModule
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.utilis.LogoutUtils
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -59,6 +60,8 @@ val appModule: Module = module {
     single { NetworkModule.remoteConfig() }//FirebaseRemoteConfig
 
     single { NetworkModule.cheExpiration(get()) }//cheExpiration
+
+    single { LogoutUtils(get()) }//LogoutUtils
 
 
 

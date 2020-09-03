@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.service.signalr
 
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.App_base.auth.AuthData
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
@@ -15,6 +16,7 @@ import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.FailedMessage
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.service.signalr.extenstions.subscribeConnectionInfo
+import com.mnasat.nashmi.courier.service.signalr.extenstions.subscribeSocketError
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
@@ -23,10 +25,10 @@ import org.koin.core.KoinComponent
 import org.koin.core.inject
 import timber.log.Timber
 
-class SignalRService : KoinComponent{
+class SignalRService : KoinComponent {
 
 
-    var onSocketErrorHandler : ((JsonObject) -> Unit) ? = null
+    var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
 
     val auth by inject<Auth>()
 
@@ -123,7 +125,7 @@ class SignalRService : KoinComponent{
     internal inline fun <reified T> subscribe(event: String, callback: Action1<T>) {
 
         hubConnection?.on(event, callback, T::class.java)
-        Timber.e( "subscribe=$event")
+        Timber.e("subscribe=$event")
 
     }
 
@@ -145,6 +147,8 @@ class SignalRService : KoinComponent{
 
         if (auth.getAccessToken().isNullOrEmpty()) return
 
+        if(isConnected()) return
+
         Timber.e("openSocket")
         try {
             hubConnection = HubConnectionBuilder.create(SOCKET_URL)
@@ -152,7 +156,7 @@ class SignalRService : KoinComponent{
                     .shouldSkipNegotiate(true)
                     .build()
 
-            subscribeConnectionInfo()
+
             initialListener()
 
             Timber.e("connecting...")
@@ -175,8 +179,8 @@ class SignalRService : KoinComponent{
 
                 Timber.e("connected")
                 connected.postValue(true)
-            } else
-                openSocket()
+
+            } else openSocket()
 
         } catch (e: Exception) {
             e.printStackTrace()
@@ -190,32 +194,39 @@ class SignalRService : KoinComponent{
     @Synchronized
     fun onExceptionConnection(it: java.lang.Exception?) {
         Timber.e("onExceptionConnection")
+        Timber.e("onExceptionConnection ${soketError.toString()}")
         try {
-            if (it?.message?.contains("401") == true || it?.message?.contains("transport") == true) {
-                Timber.e("401 or transport")
-                RefreshToken()
-                openSocket()
+
+
+            /*if(isUnauthorized(soketError)){
+                refreshToken(
+                        onSuccess = {
+                            openSocket()
+                        })
+            }else openSocket()*/
+
+            if (it?.message?.contains("401 Unauthorized") == true /*|| it?.message?.contains("transport") == true*/) {
+                Timber.e("401")
+                refreshToken(
+                        onSuccess = {
+                            openSocket()
+                        })
+
             } else openSocket()
-        }catch (ex : java.lang.Exception){
+        } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
 
     }
 
-    private fun RefreshToken() {
-        unAuthorizeIntercepter.callRefreshAuthData()
+    private fun refreshToken(onSuccess: (AuthData?) -> Unit, onFailed: (() -> Unit)? = null) {
+        unAuthorizeIntercepter.callRefreshAuthData(onSuccess, onFailed)
     }
 
 
     private fun isConnected(): Boolean {
         return hubConnection?.connectionState == HubConnectionState.CONNECTED
     }
-
-
-    fun closeSocket() {
-        hubConnection?.stop()
-    }
-
 
     @Synchronized
     fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit, count: Int = 0) {
@@ -244,12 +255,25 @@ class SignalRService : KoinComponent{
                         return@launch
                     } else {
 
-                        if (count > 10) {
-                            onError.invoke(Gson().fromJson(soketError , SocketErrorHandler::class.java)?.message)
+                        if (!isConnected() || isUnauthorized(soketError)) {
+                            refreshToken(
+                                    onSuccess = {
+                                        openSocket()
+                                        invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                                    },
+                                    onFailed = {
+                                        onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
+                                    }
+                            )
                             return@launch
                         }
 
-                        if(!isConnected() || isUnauthorized(soketError)) openSocket()
+                        if (count > 10) {
+                            onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
+                            return@launch
+                        }
+
+                        openSocket()
                         invokeMethod(event, parameters, onSuccess, onError, count + 1)
                     }
 
@@ -272,12 +296,9 @@ class SignalRService : KoinComponent{
     }
 
     private fun isUnauthorized(soketError: JsonObject?): Boolean {
-
         try {
-
-           return Gson().fromJson(soketError , SocketErrorHandler::class.java)?.type == 0
-
-        }catch (ex : java.lang.Exception){
+            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.type == 0
+        } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
 

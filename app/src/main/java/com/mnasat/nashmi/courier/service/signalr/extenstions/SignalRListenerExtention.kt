@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.service.signalr.extenstions
 
-import android.annotation.SuppressLint
 import android.util.Log
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
@@ -8,21 +7,14 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.service.refreshAccessToken
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
-import com.mnasat.nashmi.courier.socket.INVALID_TOKEN
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
-import com.mnasat.nashmi.courier.utilis.syncRefreshToken
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.lang.Exception
-import kotlin.time.TimedValue
 
 fun SignalRService.initialListener() {
-//    subscribeConnectionInfo()
+    subscribeConnectionInfo()
     subscribeSocketError()
     orderReceived()
     receiveMessage()
@@ -120,14 +112,14 @@ private fun SignalRService.orderStatusUpdated() {
 
 private fun SignalRService.orderHitMap() {
     subscribe<JsonObject>(SocketMethodListener.ORDERS_HIT_MAP.method, Action1 {
-        Log.e(SOCKET_TAG, "ORDERS_HIT_MAP listener=$it")
+        Timber.e("ORDERS_HIT_MAP listener = $it")
         orderHitMap.onNext(it)
     })
 }
 
 private fun SignalRService.orderDecline() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_DECLINED.method, Action1 {
-        Log.e(SOCKET_TAG, "ORDER_DECLINED listener=$it")
+        Timber.e( "ORDER_DECLINED listener = $it")
         orderDecline.onNext(it)
     })
 }
@@ -186,7 +178,7 @@ private fun SignalRService.invoiceIssued() {
 
 private fun SignalRService.invoiceIssuedUpdated() {
     subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED_UPDATED.method, Action1 {
-        Log.e(SOCKET_TAG, "INVOICE_ISSUED_UPDATED listener=$it")
+        Timber.e( "INVOICE_ISSUED_UPDATED listener = $it")
         invoiceIssuedUpdated.onNext(it)
     })
 }
@@ -210,14 +202,14 @@ private fun SignalRService.closeOrderBySystem() {
 
 private fun SignalRService.orderReassignedBySupport() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method, Action1 {
-        Log.e(SOCKET_TAG, "ORDER_REASSIGNED_BY_SUPPORT listener=$it")
+        Timber.e("ORDER_REASSIGNED_BY_SUPPORT listener = $it")
         orderReassignedBySupport.onNext(it)
     })
 }
 
 private fun SignalRService.receiveListQueue() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVE_LIST_QUEUE.method, Action1 {
-        Log.e(SOCKET_TAG, "RECEIVE_LIST_QUEUE listener=$it")
+        Timber.e("RECEIVE_LIST_QUEUE listener = $it")
         receiveListQueue.onNext(it)
     })
 }
@@ -321,7 +313,7 @@ private fun SignalRService.userOrderPaidConfirmation() {
 
 }
 
-private fun SignalRService.subscribeSocketError() {
+fun SignalRService.subscribeSocketError() {
     subscribe(SocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
         isSoketError = true
         soketError = infoObject

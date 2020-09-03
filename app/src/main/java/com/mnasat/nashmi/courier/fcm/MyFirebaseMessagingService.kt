@@ -30,7 +30,6 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -46,7 +45,6 @@ import com.mnasat.nashmi.courier.utilis.NotificationType.USER_ORDER__PAID_CONFIR
 import org.koin.android.ext.android.inject
 import timber.log.Timber
 
-//import io.intercom.android.sdk.push.IntercomPushClient
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
@@ -60,9 +58,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     val signalRService : SignalRService by inject()
 
+    val logoutUtils by inject<LogoutUtils>()
+
     override fun onNewToken(s: String) {
         super.onNewToken(s)
-        Log.e("NEW_TOKEN", s)
+        Timber.e("NEW_TOKEN $s")
     }
 
 
@@ -121,7 +121,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
             doHandlerToast(this, this.getString(R.string.signed_in_from_another_device))
-            logOut()
+            logoutUtils.logOut()
             return
         }
 

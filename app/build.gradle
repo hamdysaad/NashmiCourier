@@ -213,13 +213,6 @@ dependencies {
     /*//fresh chat
     implementation 'com.github.freshdesk:freshchat-android:1.5.3'*/
 
-    //dagger
-    implementation 'com.google.dagger:dagger-android:2.27'
-    implementation 'com.google.dagger:dagger-android-support:2.27'
-    // if you use the support libraries
-    kapt 'com.google.dagger:dagger-android-processor:2.27'
-    kapt 'com.google.dagger:dagger-compiler:2.27'
-
     //google directions library
     implementation 'com.akexorcist:googledirectionlibrary:1.1.1'
 
@@ -311,7 +304,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.Shgardi:ShgardiBase:v1.6.8"
+    def coreModule = "com.github.Shgardi:ShgardiBase:v1.7.0"
     implementation "$coreModule"
 
     //multidex

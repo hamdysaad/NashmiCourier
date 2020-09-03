@@ -39,6 +39,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import retrofit2.Response
+import timber.log.Timber
 import java.net.ConnectException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
@@ -49,6 +50,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
     val auth by inject<Auth>()
+    val logoutUtils by inject<LogoutUtils>()
 
     private var mainIntent: Intent? = null
     private var SPLASH_DISPLAY_LENGTH = 1100
@@ -62,10 +64,9 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_splash)
         Fabric.with(this, Crashlytics())
         enableFullScreen(this)
-        setContentView(R.layout.activity_splash)
-
     }
 
 
@@ -89,7 +90,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                     if (!isSessionValidate())
                         return@launch
                     Handler().postDelayed({
-                        Log.d("TestingSplash", "calling check validation from oncreate")
+                        Timber.d( "calling check validation from oncreate")
                         finalCheck()
                     }, SPLASH_DISPLAY_LENGTH.toLong())
                 }
@@ -107,18 +108,18 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
         try {
             response = viewModel.checkSession()
-            if (!response!!.isSuccessful) {
-                logOut()
+            if (response?.isSuccessful == false) {
+                logoutUtils.logOut()
                 return false
             }
 
-            if (!response!!.body()!!.response.refreshTokenIsValid) {
+            if (response?.body()?.response?.refreshTokenIsValid == false) {
                 doToast(this, getString(R.string.signed_in_from_another_device))
-                logOut()
+                logoutUtils.logOut()
                 return false
             }
         } catch (e: Exception) {
-            Log.d("TestingSplash", "calling check validation from catch isSessionValidate")
+            Timber.d("calling check validation from catch isSessionValidate")
 
             finalCheck()
         } catch (e: SSLHandshakeException) {
@@ -226,7 +227,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     private fun finalCheck() {
         val user = PrefsUtils.getUserInfo(this@SplashActivity)
-        if (auth.getAccessToken().isNullOrEmpty()) {
+        if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
             if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
                 startActivity(Intent(this, TutorialActivity::class.java))
                 finish()
@@ -281,8 +282,6 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                     finish()
                     return@Observer
                 }
-
-
 
                 startActivity(Intent(this, SetPasswordActivity::class.java))
                 finish()
