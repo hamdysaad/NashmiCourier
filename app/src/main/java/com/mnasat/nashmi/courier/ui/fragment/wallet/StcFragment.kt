@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
@@ -17,15 +19,14 @@ import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ClaimType
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import com.mnasat.nashmi.courier.utilis.doToast
-import com.mnasat.nashmi.courier.utilis.updateWalletValue
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class StcFragment : BaseFragment() {
@@ -40,6 +41,8 @@ class StcFragment : BaseFragment() {
     var comfirmPhoneNumber = ""
     val sharedViewModel by viewModel<SharedViewModel>()
 
+    val walletVM by sharedViewModel<WalletVM>()
+
     private var walletValue: Double = 0.0
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -51,8 +54,11 @@ class StcFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         initView()
-        getWalletValue()
+
+        observeWalletValueUpdate()
+
         observeClaimResponse()
 //        rootview.etPhoneNumberStc.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
 
@@ -85,14 +91,27 @@ class StcFragment : BaseFragment() {
         etPhoneNumberStc?.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
     }
 
-    private fun getWalletValue() {
-        mainActivityViewModel.getBalance()
-        mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
-            updateWalletValue(it.response.balance)
-            walletValue = it.response.balance
-            tv_wallet_value_wallet_stc.text = walletValue.toString()
+    private fun observeWalletValueUpdate() {
+
+        walletVM.onWalletValueRes.observe(requireActivity(), Observer {
+
+            hideDialogLoading()
+
+            when(it.status ){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+                    tv_wallet_value_wallet_stc?.text = walletValue.toString()}
+
+                else -> showErrorMsgDialog(it.message ?: context?.getString(R.string.anErrorOccured))
+
+            }
+
         })
     }
+
 
     private fun observeClaimResponse() {
         walletViewModel.claimResponse.observe(viewLifecycleOwner, Observer {
@@ -100,9 +119,23 @@ class StcFragment : BaseFragment() {
             showDialog = true
             btnTransferStc.isEnabled = true
 
-            getDriverBalance()
+            updateWallet()
+
+            try {
+                if (showDialog) {
+                    claimResponseDialog.showDialog(activity = activity, amount = etAmountStc.text.toString(), remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null)
+                    showDialog = false
+                }
+            } catch (e: Exception) {
+
+            }
+
+
+
             navigateToWallet()
         })
+
+
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
             claimResponseDialog.showDialog(activity = activity, amount = null, remaining = null, type = CLAIM_FAILED, errorString = it
                     ?: context?.getString(R.string.incorrect_phone_number))
@@ -173,34 +206,15 @@ class StcFragment : BaseFragment() {
         (activity as MainActivity).navController!!.navigate(R.id.walletFragment)
     }
 
-    private fun getDriverBalance() {
-        if (NetworkingUtils.isNetworkConnected) {
-            mainActivityViewModel.getBalance()
-            mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
-                if (it.response != null) {
-                    updateWalletValue(it.response.balance)
-                    rootview.tv_wallet_value_wallet_stc.text = it.response.balance.toString()
-                    walletValue = it.response.balance
-                }
-
-                try {
-                    if (showDialog) {
-                        claimResponseDialog.showDialog(activity = activity, amount = etAmountStc.text.toString(), remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null)
-                        showDialog = false
-                    }
-                } catch (e: Exception) {
-
-                }
-
-            })
-        }
-    }
-
-
     override fun onResume() {
         super.onResume()
         MainActivity.instance?.showOrHideToolbar(false)
+        updateWallet()
 
+    }
+
+    private fun updateWallet() {
+        walletVM.updateWalletValue()
     }
 
     override fun onStop() {

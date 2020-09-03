@@ -8,8 +8,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.logging.Handler
 
-val walletValueLiveData = MutableLiveData<Double>().default(0.0)
-fun updateWalletValue(walletValue : Double){
-    walletValueLiveData.postValue(walletValue)
-
-}
+//val walletValueLiveData = MutableLiveData<Double>().default(0.0)
+//fun updateWalletValue(walletValue : Double){
+//    walletValueLiveData.postValue(walletValue)
+//
+//}

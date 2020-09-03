@@ -23,7 +23,7 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
     var balanceResponse = BalanceResponse()
     var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
-    var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
+//    var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
 
 
@@ -80,27 +80,27 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
     }
 
 
-    fun getBalance(){
-        myJob = CoroutineScope(Dispatchers.IO).launch {
-            mainActivityRepo?.getBalance(object : ResponseListener {
-                override fun onSuccess(response: retrofit2.Response<*>) {
-                    balanceResponse = response.body() as BalanceResponse
-                    balanceResponseLiveData.postValue(balanceResponse)
-                }
-
-                override fun onFailure(response: retrofit2.Response<*>) {
-                    if (response.body() !=null){
-                        balanceResponse = response.body() as BalanceResponse
-                        balanceResponseLiveData.postValue(balanceResponse)
-                    }
-                }
-
-                override fun onFailure() {
-
-                }
-            })
-        }
-    }
+//    fun getBalance(){
+//        myJob = CoroutineScope(Dispatchers.IO).launch {
+//            mainActivityRepo?.getBalance(object : ResponseListener {
+//                override fun onSuccess(response: retrofit2.Response<*>) {
+//                    balanceResponse = response.body() as BalanceResponse
+//                    balanceResponseLiveData.postValue(balanceResponse)
+//                }
+//
+//                override fun onFailure(response: retrofit2.Response<*>) {
+//                    if (response.body() !=null){
+//                        balanceResponse = response.body() as BalanceResponse
+//                        balanceResponseLiveData.postValue(balanceResponse)
+//                    }
+//                }
+//
+//                override fun onFailure() {
+//
+//                }
+//            })
+//        }
+//    }
 
     override fun onCleared() {
         super.onCleared()

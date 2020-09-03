@@ -32,8 +32,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
-import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.FusedLocation
+import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
@@ -65,7 +65,6 @@ import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
@@ -101,7 +100,6 @@ import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
-import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
@@ -143,6 +141,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
+
+
     private var fusedLocation: FusedLocation? = null
     var mapHomeFragment: MapHomeFragment? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -152,6 +152,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     val orderProcessViewModel: OrderProcessViewModel by viewModel()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
+    val walletVM by viewModel<WalletVM>()
+
 
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
@@ -451,7 +453,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
         }
 
-        setWalletValue()
+        observeWalletValue()
+
         checkNotification()
         observeSupportNotifications()
         addSideMenuListeners()
@@ -498,7 +501,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         model.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response!!
 
-            Log.e(TAG, "loadInitialAPI: ${it.response.compensationFeature}")
+            Timber.e( "loadInitialAPI: ${it.response.compensationFeature}")
 
             //For testing if it true
 //            it.response.compensationFeature = true
@@ -569,23 +572,17 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ibNotification.setImageResource(drawable)
     }
 
-    fun setWalletValue() {
-        if (!isInternetConnected(this@MainActivity))
-            return
+    fun observeWalletValue() {
 
-        GlobalScope.launch(Dispatchers.Main) {
-            mainActivityViewModel.getBalance()
-            mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
-                updateWalletValue(it.response.balance)
-                Timber.d("TestingWalletValue main %s", it.response.balance.toString())
-                walletValue = it.response.balance
-                navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
-                        .plus("  ")
-                        .plus(walletValue)
-                        .plus(" ")
-                        .plus(getString(R.string.currency_unit))
-            })
-        }
+        walletVM.onWalletValueRes.observe(this , Observer {
+            Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
+            walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+            navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
+                    .plus("  ")
+                    .plus(walletValue)
+                    .plus(" ")
+                    .plus(getString(R.string.currency_unit))
+        })
     }
 
 
@@ -629,15 +626,19 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             val locationLat = intent.getStringExtra(UPDATED_LOCATION_LAT)
             val locationLng = intent.getStringExtra(UPDATED_LOCATION_LNG)
             sharedViewModel.locationUpdated(locationLat, locationLng)
-            Log.d(TAG, "location updated")
+            Timber.d("location updated")
         }
     }
 
 
     private val mFCMWalletUpdated = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-                setWalletValue()
+                updateWalletValue()
         }
+    }
+
+    private fun updateWalletValue() {
+        walletVM.updateWalletValue()
     }
 
 
@@ -645,7 +646,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         override fun onReceive(context: Context, intent: Intent) {
             counter = 0
             val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
-            Log.d(TAG, "Received Order")
+            Timber.d( "Received Order")
 
             rateDialog?.dismissRateDialog()
             checkFloatingButtonVisibility(orderDetails)
@@ -929,6 +930,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             MENU_MY_WALLET -> {
 
+                navController?.popBackStack()
+
                 val bundle = Bundle()
                 setFragmentDestination(R.id.walletFragment, bundle)
 
@@ -1149,7 +1152,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
                 drawerLayout.closeDrawer(GravityCompat.START)
             }
-            navController!!.navigate(resId, bundle, navOptions)
+            navController?.navigate(resId, bundle, navOptions)
         }
 
     }
@@ -1340,10 +1343,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
 
             R.id.nav_wallet -> {
-
                 val bundle = Bundle()
                 setFragmentDestination(R.id.walletFragment, bundle)
-
 
             }
             R.id.nav_bank -> {

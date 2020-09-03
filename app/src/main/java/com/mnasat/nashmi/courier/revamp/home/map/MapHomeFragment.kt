@@ -15,6 +15,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.wallet.WalletVM
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -41,6 +42,7 @@ import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
 import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
@@ -59,6 +61,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     val sharedViewModel by viewModel<SharedViewModel>()
 
     val model by viewModel<MapOrderDetailsViewModel>()
+    val walletVM by sharedViewModel<WalletVM>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_home
@@ -442,16 +445,18 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 return@checkInternetConnection
             }
 
-            if (walletValueLiveData.value ?: 0.0 <= -100.0) {
-                DisallowedToAcceptOrderDialog().showDialog(requireActivity()){
-                    CourierChargeWalletActivity.startChargeWallet(context)
+
+            walletVM.onWalletValueRes.observe(viewLifecycleOwner , Observer {
+                val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+
+                if (walletValue <= -100.0) {
+                    DisallowedToAcceptOrderDialog().showDialog(requireActivity()){
+                        CourierChargeWalletActivity.startChargeWallet(context)
+                    }
+                    return@Observer
                 }
-                return@checkInternetConnection
-            }
-
-
-
-            model.onAcceptOrder(orderModel, isFromQueue)
+                model.onAcceptOrder(orderModel, isFromQueue)
+            })
         }
 
 
