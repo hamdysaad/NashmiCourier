@@ -602,7 +602,7 @@
     <string name="delivery_fees_amount">سعر التوصيل</string>
     <string name="female_shgardi">الشقردية امرأة</string>
     <string name="tips_for_shgardi">الشقردي يستاهل</string>
-    <string name="total_after_discount">الاجمالي بعد الخصم</string>
+    <string name="total_after_discount">الأجمالي المستلم من العميل</string>
     <string name="promo_code_discount">خصم برومو كود</string>
     <string name="delivery_price">سعر التوصيل</string>
     <string name="paid_with_cash2">نقدا</string>

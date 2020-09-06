@@ -607,7 +607,7 @@ class OrderDetailsActivity :
 
 //                    layout_fees_container_merchant.visibility = View.VISIBLE
 
-            layout_store_discount.visibility = View.VISIBLE
+           if(storeDiscount?: 0.0 != 0.0) layout_store_discount.visibility = View.VISIBLE
             layout_total_after_discount.visibility = View.VISIBLE
             tv_store_discount.text = "- " + storeDiscount.toString()
 
