@@ -588,7 +588,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 ?: 0.0) + (order.deliveryFee ?: 0.0) + (order?.extraFee
                 ?: 0.0) + (order.extraStoreFee ?: 0.0)
 
-        binding.tvLocationName.text = order.pickupLocationDetails
+        binding.tvLocationName.text = when (order.orderType) {
+            OrderType.PHARMACY.type -> getString(R.string.order_from_nearest_pharmacy)
+            OrderType.GROCERY.type -> getString(R.string.order_from_nearest_gorcery)
+            else -> order.pickupLocationDetails
+        }
         binding.tvOrderNumberOrderProcess.text = "${getString(R.string.order_number)} ${order?.orderNumber}"
         binding.tvDriverNameProcessOrder.text = order.buyerInfo?.fullName
 
@@ -657,7 +661,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             showOrderNotFoundError()
             activity?.onBackPressed()
         }
-        if(it.orderModel?.orderType == OrderType.INTEGRATION.type && it.orderModel?.orderStatus == OrderStateEnum.DELIVERING.status)
+        if (it.orderModel?.orderType == OrderType.INTEGRATION.type && it.orderModel?.orderStatus == OrderStateEnum.DELIVERING.status)
             LocationDeterminedLaterDialog(requireContext()).showDialog(requireContext().getString(R.string.ask_user_for_location))
 
 
@@ -1255,8 +1259,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     makeCallInFragment(requireActivity(), phoneNumber, this@OrderProcessFragment)
                 }
             })
-        }catch (ex : Exception){
-         ex.printStackTrace()
+        } catch (ex: Exception) {
+            ex.printStackTrace()
         }
 
 
