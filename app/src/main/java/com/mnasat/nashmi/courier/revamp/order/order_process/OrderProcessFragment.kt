@@ -11,7 +11,6 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
@@ -42,7 +41,6 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
 import io.sentry.core.Sentry
@@ -52,7 +50,6 @@ import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import pl.aprilapps.easyphotopicker.EasyImage
 import timber.log.Timber
 
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
@@ -95,7 +92,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             changeStatusBtnBahavoir = defaultChangeStatusBtnBahavoir
 
-
         }
     }
 
@@ -106,7 +102,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             Timber.e("orderstatus ${order?.orderStatus}")
 
-            showIssueInvoiceBtn(order)
+//            showIssueInvoiceBtn(order)
+
+            hideCancelOrder()
 
             //Set Step Number to 2
             setStepNember(2)
@@ -424,6 +422,35 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         data?.orderModel?.let { assignViews(it) }
 
+        data?.orderModel?.let { initFloatingLayout(it) }
+
+    }
+
+    private fun initFloatingLayout(model: OrderModel) {
+
+        hideIssueInvoice()
+        showCancelOrder()
+
+        if(model.orderStatus ?: 0 >= OrderStateEnum.PICKUP.status){
+            hideCancelOrder()
+            if(needInvoice()) showIssueInvoice()
+        }
+    }
+
+    private fun showIssueInvoice() {
+       CLIssueIncoice.visibility = View.VISIBLE
+    }
+
+    private fun hideCancelOrder() {
+        CLcancelOrder.visibility = View.GONE
+    }
+
+    private fun showCancelOrder() {
+        CLcancelOrder.visibility = View.VISIBLE
+    }
+
+    private fun hideIssueInvoice() {
+        CLIssueIncoice.visibility = View.GONE
     }
 
     private fun initOrderOnMap(orderModel: OrderModel?) {
@@ -891,16 +918,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         btn_cancel_order_order_process.setOnClickListener(this)
         linearStoreGoogleMap.setOnClickListener(this)
         linearClientGoogleMap.setOnClickListener(this)
-        tvCancelOrder.setOnClickListener(this)
-        ivIssueInvoice.setOnClickListener(this)
-        tvComplain.setOnClickListener(this)
+        CLcancelOrder.setOnClickListener(this)
+        CLIssueIncoice.setOnClickListener(this)
+        CLComplain.setOnClickListener(this)
         btn_complain.setOnClickListener(this)
         ivInfo.setOnClickListener(this)
 
     }
 
 
-    private fun showIssueInvoiceBtn(orderModel: OrderModel?) {
+   /* private fun showIssueInvoiceBtn(orderModel: OrderModel?) {
 
         when (orderModel?.orderType) {
             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
@@ -909,7 +936,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 binding.tvCancelOrder.text = getString(R.string.issuing_an_invoice)
             }
         }
-    }
+    }*/
 
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
@@ -980,36 +1007,22 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 if(isExpanded)
                     handleVisibilityRelatedToSlider()
             }
-            tvCancelOrder -> {
 
-                if (ivIssueInvoice.visibility == View.GONE) {
-                    val order = orderProcessViewModel.orderModel
-                    cancelOrder(order)
-                } else {
+            CLIssueIncoice -> {
+
                     if (!needInvoice())
                         navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
-                }
+
+
             }
 
+            CLcancelOrder -> {
 
-            btn_cancel_order_order_process -> {
-                if (ivIssueInvoice.visibility == View.GONE) {
-                    val order = orderProcessViewModel.orderModel
-                    cancelOrder(order)
-                }
+                val order = orderProcessViewModel.orderModel
+                cancelOrder(order)
             }
 
-            btn_detect_location -> animateToAvailableMarkers(orderProcessViewModel.orderModel)
-
-            tvComplain, btn_complain -> {
-                try {
-                    val order = orderProcessViewModel.orderModel
-                    mainActivity?.navigateToComplainCurrentOrder(order?.orderNumber, order?.id, order?.orderType)
-                } catch (ex: KotlinNullPointerException) {
-                    Sentry.captureException(ex)
-                }
-            }
-            ivIssueInvoice, ibIssueInvoice -> {
+            ibIssueInvoice -> {
 
                 val order = orderProcessViewModel.orderModel
 
@@ -1035,6 +1048,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     navigateToOrderDetailsActivity(order?.id)*/
 
 
+            }
+
+            btn_detect_location -> animateToAvailableMarkers(orderProcessViewModel.orderModel)
+
+            CLComplain -> {
+                try {
+                    val order = orderProcessViewModel.orderModel
+                    mainActivity?.navigateToComplainCurrentOrder(order?.orderNumber, order?.id, order?.orderType)
+                } catch (ex: KotlinNullPointerException) {
+                    Sentry.captureException(ex)
+                }
             }
 
             iv_search_driver_loading -> {

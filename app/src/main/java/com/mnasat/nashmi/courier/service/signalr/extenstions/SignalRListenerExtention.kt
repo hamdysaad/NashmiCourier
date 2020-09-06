@@ -5,6 +5,8 @@ import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonObject
+import com.google.gson.internal.LinkedHashTreeMap
+import com.google.gson.internal.LinkedTreeMap
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
@@ -216,14 +218,16 @@ private fun SignalRService.receiveListQueue() {
 
 private fun SignalRService.removeOrderFromListQueue() {
     subscribe<Any>(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method, Action1 {
-        Timber.e("$SOCKET_TAG ${SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method} listener = $${Gson().toJson(it)}")
-        try {
 
-            if(it is JsonObject)
-                removeOrderFromListQueue.postValue(it.get("orderId").asString)
+        try {
+            Timber.e("$SOCKET_TAG ${SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method} listener = ${Gson().toJson(it)}")
+            if(it is LinkedTreeMap<* , *>)
+                removeOrderFromListQueue.postValue(it["orderId"]?.toString())
         }catch (ex : Exception){
             ex.printStackTrace()
         }
+
+        removeOrderFromListQueue.postValue("")
     })
 }
 
