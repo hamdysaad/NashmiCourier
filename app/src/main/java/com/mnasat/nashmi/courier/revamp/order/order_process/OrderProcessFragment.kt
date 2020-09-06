@@ -300,6 +300,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             //Set change btn text
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
+            if (orderProcessViewModel.orderModel?.deliveryFee == 0.0 &&
+                    orderProcessViewModel.orderModel?.distance == 0.0) {
+                hideClientMapIcon()
+            } else
+                showClientMapIcon()
         }
 
     }
@@ -352,6 +357,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun hideClientMapIcon() {
         linearClientGoogleMap?.visibility = View.GONE
+    }
+
+    private fun showClientMapIcon() {
+        linearClientGoogleMap?.visibility = View.VISIBLE
     }
 
 
@@ -540,7 +549,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
 //        ibIssueInvoice.visibility = if (needInvoice()) View.VISIBLE else View.GONE
-
 
 
         (activity as MainActivity).setFloatingButtonVisibility(false)
