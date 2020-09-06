@@ -85,43 +85,6 @@ class SignalRService : KoinComponent {
 
     }
 
-
-    fun sendMessage(event: String, parameters: Any) {
-
-        FailedMessage.event = event
-        FailedMessage.parameters = parameters
-
-        try {
-            if (hubConnection?.connectionState == HubConnectionState.CONNECTED) {
-                hubConnection?.invoke(event, parameters)
-                Timber.e("$SOCKET_TAG invoke Successfully : $event")
-            } else {
-                openSocket()
-            }
-        } catch (e: RuntimeException) {
-            onInvokeError(e)
-        }
-    }
-
-
-    private fun onInvokeError(e: RuntimeException) {
-        e.printStackTrace()
-        Timber.e("$SOCKET_TAG invoke failed")
-        openSocket()
-    }
-
-
-    private fun sendFailedMessageIfFound() {
-        if (FailedMessage.event.isEmpty()) {
-            return
-        }
-
-        if (hubConnection?.connectionState == HubConnectionState.CONNECTED)
-            hubConnection?.invoke(FailedMessage.event, FailedMessage.parameters)
-        FailedMessage.clear()
-    }
-
-
     internal inline fun <reified T> subscribe(event: String, callback: Action1<T>) {
 
         hubConnection?.on(event, callback, T::class.java)
@@ -143,13 +106,16 @@ class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    fun openSocket() {
+    suspend fun openSocket(count: Int = 0) {
+
+        if(count > 20 ) return
 
         if (auth.getAccessToken().isNullOrEmpty()) return
 
         if(isConnected()) return
 
         Timber.e("openSocket")
+
         try {
             hubConnection = HubConnectionBuilder.create(SOCKET_URL)
                     .withAccessTokenProvider(Single.just(auth.getAccessToken()))
@@ -180,43 +146,33 @@ class SignalRService : KoinComponent {
                 Timber.e("connected")
                 connected.postValue(true)
 
-            } else openSocket()
+            } else if(count < 20 )openSocket(count + 1)
 
         } catch (e: Exception) {
             e.printStackTrace()
             Timber.e("Exception message  ${e.message}")
             Timber.e("Exception ${Gson().toJson(e)}")
 
-            onExceptionConnection(e)
+            if(count < 20 ) onExceptionConnection(e , count + 1)
         }
     }
 
     @Synchronized
-    fun onExceptionConnection(it: java.lang.Exception?) {
+    fun onExceptionConnection(it: java.lang.Exception? , count: Int = 0) {
         Timber.e("onExceptionConnection")
         Timber.e("onExceptionConnection ${soketError.toString()}")
         try {
-
-
-            /*if(isUnauthorized(soketError)){
-                refreshToken(
-                        onSuccess = {
-                            openSocket()
-                        })
-            }else openSocket()*/
-
             if (it?.message?.contains("401 Unauthorized") == true /*|| it?.message?.contains("transport") == true*/) {
                 Timber.e("401")
                 refreshToken(
                         onSuccess = {
-                            openSocket()
+                            GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
                         })
 
-            } else openSocket()
+            } else  GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
-
     }
 
     private fun refreshToken(onSuccess: (AuthData?) -> Unit, onFailed: (() -> Unit)? = null) {
@@ -258,7 +214,7 @@ class SignalRService : KoinComponent {
                         if (!isConnected() || isUnauthorized(soketError)) {
                             refreshToken(
                                     onSuccess = {
-                                        openSocket()
+                                        GlobalScope.launch(Dispatchers.IO) {  openSocket() }
                                         invokeMethod(event, parameters, onSuccess, onError, count + 1)
                                     },
                                     onFailed = {

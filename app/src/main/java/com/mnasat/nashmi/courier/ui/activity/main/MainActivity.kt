@@ -7,7 +7,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
-import android.net.ConnectivityManager
+import android.net.ConnectivityManager.NetworkCallback
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -52,6 +55,7 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
+import com.mnasat.nashmi.courier.revamp.ConnectivityLiveData
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
@@ -59,6 +63,7 @@ import com.mnasat.nashmi.courier.revamp.order.OrderContants
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
@@ -416,6 +421,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        ConnectivityLiveData(this).observe(this , Observer {
+            if (!it.isConnected) {
+                startActivity(Intent(this, NoInternetConnection::class.java))
+            }else
+                SignalRService.getInstance()?.reconnect()
+        })
+
 
         detectCurrentLocation()
 
@@ -467,6 +479,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ibNotification.setOnClickListener(this)
 
     }
+
 
     private fun detectCurrentLocation() {
         fusedLocation = FusedLocation(this)
@@ -588,8 +601,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onResume() {
         super.onResume()
-
-        registerBroadcastReceiver()
 
         registerBroadcastUpdateWallet()
 
@@ -738,11 +749,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         if (isVisible) fbOrderReceived.visibility = View.VISIBLE else fbOrderReceived.visibility = View.GONE
     }
 
+
     override fun onPause() {
         super.onPause()
 
 
-        registerBroadcastReceiver(false)
         registerBroadcastUpdateWallet(false)
 
 
@@ -872,19 +883,21 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
-    private fun registerBroadcastReceiver(b: Boolean = true) {
+    private fun registerNetworkBroadcastReceiver(b: Boolean = true) {
 
         if (!b) {
-            unregisterReceiver(connectivityReceiver)
+
+            this.unregisterReceiver(connectivityReceiver)
+
             return
         }
 
+        this.registerReceiver(connectivityReceiver, IntentFilter(ConnectivityReceiver.ConnectivityAction))
 
-        val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
-        registerReceiver(connectivityReceiver, filter)
+
         connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
 
-            if (isConnect!!) {
+            if (isConnect == true) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
             }
         })
@@ -1228,6 +1241,8 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     override fun onDestroy() {
         super.onDestroy()
+
+//        registerNetworkBroadcastReceiver(false)
 
 //        stopService()
         if (ServiceUtils.getStopService(applicationContext)) {
