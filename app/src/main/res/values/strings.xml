@@ -504,10 +504,10 @@
         <item>Change status to completing delivery</item>
         <item>Completed delivery</item>
     </string-array>
-    <string name="transfer_done" translatable="false">تم ارسال المعامله للبنك بملغ 450 ريال</string>
-    <string name="n_450" translatable="false">تم ارسال المعامله للبنك بملغ 450 ريال</string>
-    <string name="transfer_applicable_amount" translatable="false">الرصيد القابل للسحب (0) ريال</string>
-    <string name="resource" translatable="false">موافق</string>
+    <string name="transfer_done">تم ارسال المعامله للبنك بملغ 450 ريال</string>
+    <string name="n_450">تم ارسال المعامله للبنك بملغ 450 ريال</string>
+    <string name="transfer_applicable_amount">الرصيد القابل للسحب (0) ريال</string>
+    <string name="resource">موافق</string>
     <string name="transfer_sorry">ناسف تعذر تحويل الملغ</string>
     <string name="transfer_try_again">ناسف تعذر تحويل الملغ</string>
     <string name="all_data_will_removed">سيتم مسح جميع بيانات الحساب</string>
@@ -582,6 +582,9 @@
     <string name="phone_number_not_match">Phone number  not match</string>
     <string name="withdraw_confirmation_title">Withdraw Confirmation</string>
     <string name="withdraw_confirmation_desc">The amount of %s from your wallet will be transferred to your STC pay account at %s</string>
+    <string name="you_cannot_receice_order_now">You are not allowed to receive order now.</string>
+    <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
+    <string name="go_to_wallet">Go to wallet</string>
     <string name="has_aproblem">Has a problem</string>
     <string name="make_complain">Make complain</string>
     <string name="order_on_way">Extra Order</string>

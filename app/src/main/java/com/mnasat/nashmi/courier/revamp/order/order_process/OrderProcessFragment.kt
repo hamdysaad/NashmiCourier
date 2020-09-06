@@ -564,6 +564,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     private fun assignViews(order: OrderModel) {
+
+
+        ibIssueInvoice.visibility = if (needInvoice()) View.VISIBLE else View.GONE
+
+
+
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + order?.orderNumber)
@@ -1010,7 +1016,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             btnChangeStatus -> {
                 onChangeBtnClick()
             }
-            tvLocationName, btnOrderDetails -> handleVisibilityRelatedToSlider()
+            btnOrderDetails -> navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
+            tvLocationName -> handleVisibilityRelatedToSlider()
             ivFloatingButton -> {
                 handleSlider()
                 if (isExpanded)
@@ -1022,7 +1029,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     val order = orderProcessViewModel.orderModel
                     cancelOrder(order)
                 } else {
-                    if (!needInvoice())
+                    if (needInvoice())
+                        navigatToPutPriceFragment(orderProcessViewModel.orderModel ?: return)
+                    else
                         navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
                 }
             }
@@ -1049,7 +1058,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 val order = orderProcessViewModel.orderModel
 
-                navigateToOrderDetailsActivity(order?.id)
+//                navigateToOrderDetailsActivity(order?.id)
+
+                navigatToPutPriceFragment(order ?: return)
 
                 /*
 
@@ -1196,11 +1207,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         order ?: return false
 
-        if ((order.orderStatus
-                        ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
-            doToast(requireActivity(), getString(R.string.cant_issue_invoice))
-            return false
-        }
+//        if ((order.orderStatus
+//                        ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
+//            doToast(requireActivity(), getString(R.string.cant_issue_invoice))
+//            return false
+//        }
 
         when (order.orderType) {
             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
@@ -1208,7 +1219,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 if (order.price != -1.0)
                     return false
 
-                navigatToPutPriceFragment(order)
                 return true
             }
             else -> return false

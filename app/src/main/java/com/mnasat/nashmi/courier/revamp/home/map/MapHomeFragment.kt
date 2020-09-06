@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.graphics.Color
 import android.graphics.PorterDuff
 import android.location.Location
@@ -13,6 +14,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
+import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -25,15 +27,22 @@ import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
+import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
+import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
@@ -49,6 +58,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private var mOverlay: TileOverlay? = null
     private var map: GoogleMap? = null
     private var currentLatLng: LatLng? = null
+    val sharedViewModel by viewModel<SharedViewModel>()
 
     val model by viewModel<MapOrderDetailsViewModel>()
 
@@ -64,7 +74,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         addListeners()
 
-//        moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
+
+//       moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
 
         addObservers()
     }
@@ -105,6 +116,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo(orderModel: OrderModel?) {
+
 
 
         orderModel ?: return
@@ -453,6 +465,11 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 return@checkInternetConnection
             }
 
+            if (walletValueLiveData.value ?: 0.0 <= -100.0) {
+                DisallowedToAcceptOrderDialog().showDialog(requireActivity())
+                return@checkInternetConnection
+            }
+
             model.onAcceptOrder(orderModel, isFromQueue)
         }
 
@@ -604,6 +621,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                         dismissOrderView()
                         return@Observer
                     }
+
 
                     model.getOrderDetails(model.orderModel?.id!!)
                 }
@@ -761,10 +779,14 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             return
     }
 
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
 
-//    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-//        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-//        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-//    }
+        if (context is MainActivity)
+            context.mapHomeFragment = this
+    }
+
+
+
 
 }

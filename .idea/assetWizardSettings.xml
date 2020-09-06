@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_female" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\female_icon_2\android\drawable\icon_awesome_female.svg" />
+                            <entry key="outputName" value="disallowed_to_accept_orders" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\disallowed_to_accept_orders\android\drawable\group_4285.svg" />
                           </map>
                         </option>
                       </PersistentState>
