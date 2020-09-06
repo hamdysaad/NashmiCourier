@@ -59,7 +59,11 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Item>, var mContext: Co
 
         holder.tvName.text = myOrderList[position].orderNumber
         holder.tvPrice.text = myOrderList[position].finalTotal.toString().plus(" ").plus(mContext.getString(R.string.sar))
-        holder.tvPickUp.text = myOrderList[position].pickupDetails
+        holder.tvPickUp.text = when(myOrderList[position].orderType){
+            OrderType.PHARMACY -> mContext.getString(R.string.nearest_pharmacy)
+            OrderType.GROCERY -> mContext.getString(R.string.nearest_pharmacy)
+            else -> myOrderList[position].pickupDetails
+        }
         holder.tvDistination.text = myOrderList[position].dropOffDetails
         holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus.toString(), mContext)
 
