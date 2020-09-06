@@ -21,12 +21,7 @@ import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
-import com.mnasat.nashmi.courier.utilis.NotificationType
-import com.mnasat.nashmi.courier.utilis.doToast
-import com.mnasat.nashmi.courier.utilis.isLatLngEmptyOrNull
-import com.mnasat.nashmi.courier.utilis.makeCall
-import com.mnasat.nashmi.courier.utilis.goToWhatsappIfNotInContacts
-import com.mnasat.nashmi.courier.utilis.makeCall
+import com.mnasat.nashmi.courier.utilis.*
 import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -203,18 +198,17 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClickWhatsApp(pos: Int) {
-        val number: String? = if (orders.get(pos).phoneNumber?.first() == '+')
-            orders.get(pos).phoneNumber?.substring(1) else orders.get(pos).phoneNumber
-        goToWhatsappIfNotInContacts(requireContext(), number, "Shgardi")
+
+        goToWhatsappIfNotInContacts(requireContext(), orders.get(pos).phoneNumber)
 
     }
 
 
-    val messageRecieveBroadcast = object  : BroadcastReceiver(){
+    val messageRecieveBroadcast = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             Timber.e("${intent?.getStringExtra("argChatMessage")}")
             intent?.getStringExtra("argChatMessage")?.let {
-                runningOrderVM.onRecieveMessage(Gson().fromJson(it , JsonObject::class.java))
+                runningOrderVM.onRecieveMessage(Gson().fromJson(it, JsonObject::class.java))
             }
         }
     }

@@ -78,18 +78,22 @@ fun goToWhatsapp(context: Context, number: String, text: String) {
 
 }
 
-fun goToWhatsappIfNotInContacts(context: Context, number: String?, text: String?) {
-    try {
-        val i = Intent(Intent.ACTION_SEND)
-        i.setType("text/plain")
-        i.putExtra(Intent.EXTRA_TEXT, text)
-        i.putExtra("jid", number + "@s.whatsapp.net")
-        i.setPackage("com.whatsapp")
+fun goToWhatsappIfNotInContacts(context: Context, phoneNumber: String?) {
+        val url = "https://api.whatsapp.com/send?phone=$phoneNumber"
+        val i = Intent(Intent.ACTION_VIEW)
+        i.data = Uri.parse(url)
         context.startActivity(i)
-
-    } catch (e: Exception) {
-        doToast(context, "Whatsapp not installed")
-    }
+//    try {
+//        val i = Intent(Intent.ACTION_SEND)
+//        i.setType("text/plain")
+//        i.putExtra(Intent.EXTRA_TEXT, text)
+//        i.putExtra("jid", number + "@s.whatsapp.net")
+//        i.setPackage("com.whatsapp")
+//        context.startActivity(i)
+//
+//    } catch (e: Exception) {
+//        doToast(context, "Whatsapp not installed")
+//    }
 }
 
 

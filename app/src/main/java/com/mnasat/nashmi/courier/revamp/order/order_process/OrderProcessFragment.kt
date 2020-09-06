@@ -1164,9 +1164,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun navigateToEitherWhatsappOrChat() {
         val order = orderProcessViewModel.orderModel
         if (order?.orderType == OrderType.INTEGRATION.type) {
-            val number: String? = if (order.buyerInfo?.phoneNumber?.first() == '+')
-                order.buyerInfo?.phoneNumber?.substring(1) else order.buyerInfo?.phoneNumber
-            goToWhatsappIfNotInContacts(requireContext(), number, "Shgardi")
+//            val number: String? = if (order.buyerInfo?.phoneNumber?.first() == '+')
+//                order.buyerInfo?.phoneNumber?.substring(1) else order.buyerInfo?.phoneNumber
+            goToWhatsappIfNotInContacts(requireContext(), order.buyerInfo?.phoneNumber)
         } else
             navigateToChat()
     }
