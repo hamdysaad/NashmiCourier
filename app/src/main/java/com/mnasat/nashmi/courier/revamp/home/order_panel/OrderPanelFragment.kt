@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 
 import android.content.Context
-import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -18,7 +17,6 @@ import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.base_integration.ListItemsUtils
-import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
@@ -30,7 +28,6 @@ import com.mnasat.nashmi.courier.utilis.VibrationUtils
 import com.mnasat.nashmi.courier.utilis.checkInternet
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_order_panel.*
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
@@ -131,12 +128,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         Timber.e("isOnline $isOnline")
         checkOnlineStatus(isOnline)
 
-        if(toggleSwitch?.isOn != isOnline)
+        if (toggleSwitch?.isOn != isOnline)
             toggleSwitch?.isOn = isOnline
     }
 
     private fun checkOnlineStatus(isOnline: Boolean) {
-        when(isOnline) {
+        when (isOnline) {
             false -> showNotConnected()
             else -> visibleOrderList()
         }
@@ -222,7 +219,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             return
         }
 
-        it.id?.let { it1 -> navigateToHome(it1) }
+        it.id?.let { it1 -> navigateToMapOrderDetails(it1, it.deliveryFee) }
     }
 
     private fun refresh() {
@@ -315,14 +312,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         if (position >= queue.size)
             return
 
-        navigateToHome(queue[position].id)
+        navigateToMapOrderDetails(queue[position].id, queue[position].deliveryFee)
 
 
     }
 
-    private fun navigateToHome(orderId: String) {
+    private fun navigateToMapOrderDetails(orderId: String, integrationDeliveryFee: Double?) {
         if (activity is MainActivity) {
-            (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId)
+            (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId, integrationDeliveryFee)
         }
     }
 
@@ -336,7 +333,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         super.onAttach(context)
         Timber.e("onAttach")
 
-        if(context is MainActivity)
+        if (context is MainActivity)
             context.orderPanelFragment = this
     }
 

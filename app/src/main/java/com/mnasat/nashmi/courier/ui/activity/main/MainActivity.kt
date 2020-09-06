@@ -13,7 +13,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.provider.Settings
-import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -98,7 +97,9 @@ import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import org.json.JSONObject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -153,7 +154,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     val orderProcessViewModel: OrderProcessViewModel by viewModel()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
-
 
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
@@ -501,7 +501,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         model.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response!!
 
-            Timber.e( "loadInitialAPI: ${it.response.compensationFeature}")
+            Timber.e("loadInitialAPI: ${it.response.compensationFeature}")
 
             //For testing if it true
 //            it.response.compensationFeature = true
@@ -574,7 +574,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     fun observeWalletValue() {
 
-        walletVM.onWalletValueRes.observe(this , Observer {
+        walletVM.onWalletValueRes.observe(this, Observer {
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
             walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
             navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
@@ -633,7 +633,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private val mFCMWalletUpdated = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-                updateWalletValue()
+            updateWalletValue()
         }
     }
 
@@ -646,7 +646,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         override fun onReceive(context: Context, intent: Intent) {
             counter = 0
             val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
-            Timber.d( "Received Order")
+            Timber.d("Received Order")
 
             rateDialog?.dismissRateDialog()
             checkFloatingButtonVisibility(orderDetails)
@@ -1128,7 +1128,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 return
             }
             super.onBackPressed()
-        }catch (ex : java.lang.Exception){
+        } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
 
@@ -1269,10 +1269,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         })
     }
 
-    fun navigateToMapOrderDetailsFragment(orderId: String) {
+    fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
 //        navController?.popBackStack()
         navController?.navigate(R.id.homeFragment, Bundle().apply {
             putString(ORDER_ID_LIST_QUEUE, orderId)
+            putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
             putBoolean(ORDER_IS_FROM_QUEUE, true)
         })
     }

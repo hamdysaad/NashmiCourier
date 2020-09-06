@@ -9,13 +9,14 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
+import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentLifecycle {
 
-
+    var deliveryFeeFromOrderQueue: Double? = null
     val orderDetailsViewModel : OrderDetailsViewModel by viewModel()
 
     override val layoutRes: Int
@@ -34,6 +35,7 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
     private fun checkOrderFromQueue() {
 
         val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
+         deliveryFeeFromOrderQueue = arguments?.getDouble(DELIVERY_FEE_ORDER_INTEGRATION)
         isFromQueue = arguments?.getBoolean(ORDER_IS_FROM_QUEUE) ?: false
 
 
@@ -61,6 +63,10 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
 
                 Status.SUCCESS -> {
                     model.orderModel = it.data
+                    if(it.data?.orderType == OrderType.INTEGRATION.type){
+                        model.orderModel?.deliveryFee = deliveryFeeFromOrderQueue
+                        it.data?.deliveryFee = deliveryFeeFromOrderQueue
+                    }
 //                    showSuccessMsgDialog("success")
                     addOrderDetailsPandelView(it.data)
                 }
