@@ -46,6 +46,8 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                     .plus(mContext.getString(R.string.sar))
 
 
+                holder.itemView.ibBillRunningOrder.visibility =  if(orders?.get(position)?.isInvoiceIssued == true) View.GONE else View.VISIBLE
+
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
             tvOrderState.text = mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex - 1].toString()
